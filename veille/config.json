@@ -1,0 +1,154 @@
+{
+  "pays": ["FR", "US"],
+  "langues": { "FR": "fr", "US": "en" },
+  "annonceurs": [
+    { "nom": "Speechify", "pageId": "248986568895243" },
+    { "nom": "Headway", "pageId": "250289965916061" },
+    { "nom": "Blinkist", "pageId": "400646766650321" },
+    { "nom": "Imprint", "pageId": "2093351790978732" },
+    { "nom": "Quizlet", "pageId": "328205367199071" },
+    { "nom": "Readwise", "pays": ["US"] },
+    { "nom": "Knowt", "pays": ["US"] }
+  ],
+  "sources": {
+    "meta_ads": { "active": true, "frequenceJours": 14 },
+    "tiktok_organique": { "active": true, "frequenceJours": 7 }
+  },
+  "motsCles": {
+    "FR": [
+      "retenir ce que je lis",
+      "retenir ce qu'on lit",
+      "répétition espacée",
+      "mémoriser ses cours",
+      "mémoriser ses leçons",
+      "fiches de révision",
+      "oublier ce qu'on apprend",
+      "ne plus oublier",
+      "apprendre plus vite",
+      "apprendre plus efficacement"
+    ],
+    "US": [
+      "remember what you read",
+      "remember everything you read",
+      "spaced repetition",
+      "flashcards app",
+      "flashcard app",
+      "forget what you learn",
+      "stop forgetting",
+      "learn faster",
+      "learn anything faster"
+    ]
+  },
+  "exploration": {
+    "sondePubs": 20,
+    "vagueTaille": 10,
+    "seuilPromotion": 0.3,
+    "seuilRetrait": 0.1,
+    "seuilSaturation": 0.1,
+    "budgetSondeUsd": 0.5
+  },
+  "collecte": {
+    "sourceUE": "auto",
+    "actor": "economique",
+    "pubsParAnnonceur": { "FR": 40, "US": 15 },
+    "pubsParMotCle": 20,
+    "pageIdObligatoire": ["US"],
+    "tri": "total_impressions",
+    "fenetreMois": 6,
+    "ancienneteMinJours": 30,
+    "metaVersion": "v23.0"
+  },
+  "selection": {
+    "joursMin": 60,
+    "joursMinAvecVariantes": 30,
+    "variantesMin": 3,
+    "exigerActive": false,
+    "filtrePertinence": true,
+    "joursPermanente": 365,
+    "porteeForte": 100000
+  },
+  "analyse": {
+    "modele": "claude-sonnet-5",
+    "effort": "medium",
+    "modeleTri": "claude-haiku-4-5",
+    "maxPubsParExecution": 15
+  },
+  "rapport": { "lignesParAnnonceur": 3, "angleValideAnnonceurs": 3 },
+  "video": {
+    "active": true,
+    "python": "python",
+    "hookSecondes": 3,
+    "hookImagesParSeconde": 2,
+    "hookResolution": 1024,
+    "planResolution": 512,
+    "planImagesMax": 20,
+    "tailleMaxMo": 80,
+    "police": "C:/Windows/Fonts/arial.ttf"
+  },
+  "couts": {
+    "plafondUsdParExecution": 5,
+    "apify": {
+      "economique": { "parPub": 0.00075, "parRun": 0.0075 },
+      "officiel": { "parPub": 0.0058, "parRun": 0 }
+    },
+    "claude": {
+      "claude-sonnet-5": { "entreeUsdParMTok": 2, "sortieUsdParMTok": 10 },
+      "claude-haiku-4-5": { "entreeUsdParMTok": 1, "sortieUsdParMTok": 5 },
+      "claude-opus-5": { "entreeUsdParMTok": 5, "sortieUsdParMTok": 25 }
+    },
+    "groqUsdParHeure": 0.111,
+    "estimationsUsd": {
+      "video": 0.042,
+      "image": 0.01,
+      "texte": 0.008,
+      "triParMessage": 0.0003,
+      "videoTiktok": 0.1,
+      "carrouselTiktok": 0.04,
+      "commentairesParVideo": 0.004
+    },
+    "apifyTiktok": {
+      "clockworks": { "parVideo": 0.0037, "parRun": 0.001 },
+      "apidojo": { "parVideo": 0.0003, "parRun": 0 },
+      "commentaire": 0.00125,
+      "telechargement": 0.0013
+    }
+  },
+  "tiktok": {
+    "pays": "FR",
+    "hashtags": ["revision", "methodederevision", "etudiant", "apprendrelanglais", "anglais", "apprendreanglais", "vocabulaireanglais", "etudes", "bac"],
+    "motsCles": [
+      "j'ai révisé et j'ai tout oublié",
+      "je retiens rien",
+      "fiches de révision",
+      "méthode de révision",
+      "j'oublie tout ce que je lis",
+      "retenir ce que je lis",
+      "apprendre l'anglais vocabulaire",
+      "anki",
+      "répétition espacée"
+    ],
+    "comptes": ["robin.stud", "farida_autrice", "appinglish", "hola_en_francais", "betheone00", "mrmalalenglish", "erina..smr", "tresor.english"],
+    "videosParHashtag": 20,
+    "videosParMotCle": 20,
+    "videosParMotCleSpecifique": { "apprendre l'anglais vocabulaire": 40, "méthode de révision": 40 },
+    "sondeVideos": 10,
+    "videosParCompte": 10,
+    "fenetreJours": 90,
+    "budgetSondeUsd": 0.5,
+    "surperformance": {
+      "vuesParAbonne": 1,
+      "petitCompteAbonnes": 5000,
+      "vuesPetitCompte": 50000,
+      "ratioLikesGagnant": 10,
+      "ratioLikesEcarte": 3,
+      "multiplicateurMediane": 5,
+      "videosMediane": 10,
+      "cacheMedianeJours": 30,
+      "medianesMaxParExecution": 25
+    },
+    "gagnantesMax": 8,
+    "commentairesParVideo": 30,
+    "chronologieImagesMax": 60,
+    "plancheImages": 10
+  }
+}

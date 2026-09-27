@@ -1,0 +1,343 @@
+// lib/sources/tiktok.mjs
+// Source « tiktok_organique » : vidéos et carrousels TikTok, sans compte ni cookie.
+//
+// Actors Apify :
+//   - clockworks/tiktok-scraper : découverte (hashtags, mots-clés, comptes) et vidéos récentes
+//     d'un créateur, pour sa médiane de vues. Seul à rendre les stats du créateur (abonnés,
+//     likes totaux, nombre de vidéos), sur lesquelles repose le critère de surperformance ;
+//   - apidojo/tiktok-scraper : URL directe du fichier vidéo des seules gagnantes, 12 fois moins
+//     cher que le téléchargement de clockworks, qui reste en secours ;
+//   - clockworks/tiktok-comments-scraper : commentaires des gagnantes.
+// La comparaison du 24/09/2026 sur 3 hashtags a écarté apidojo pour la découverte : 4 % de
+// vidéos en commun avec clockworks, et aucune stat de créateur.
+//
+// Gagnant : surperformance face aux habitudes du créateur, jamais les vues brutes (voir
+// `selectionner`).
+
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+import { lancerRun, parLots } from "../apify.mjs";
+
+const ACTORS = {
+  clockworks: "clockworks~tiktok-scraper",
+  apidojo: "apidojo~tiktok-scraper",
+  commentaires: "clockworks~tiktok-comments-scraper",
+};
+// clockworks refuse un plafond de run sous 0,50 $ : c'est une borne, la facture reste à la vidéo.
+const PLAFOND_MIN_CLOCKWORKS = 0.5;
+const JOUR_MS = 86_400_000;
+const estUneVideo = (i) => Boolean(i.id && i.authorMeta);
+
+export const mediane = (valeurs) => {
+  const v = [...valeurs].sort((a, b) => a - b);
+  if (!v.length) return null;
+  const m = Math.floor(v.length / 2);
+  return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+};
+
+/** Vidéo ou carrousel rendu par clockworks → contenu au format commun (lib/pubs.mjs). */
+export function depuisTiktok(item, pays, aujourdhui) {
+  const a = item.authorMeta ?? {};
+  const cree = new Date(item.createTimeISO ?? item.createTime * 1000);
+  const images = (item.slideshowImageLinks ?? []).map((l) => l.downloadLink || l.tiktokLink).filter(Boolean);
+  return {
+    id: String(item.id),
+    source: "tiktok_organique",
+    collecteur: "apify:clockworks",
+    pays,
+    annonceur: `@${a.name}`,
+    pageId: String(a.id ?? a.name),
+    debut: cree.toISOString().slice(0, 10),
+    fin: null,
+    actif: true,
+    // Pour une vidéo organique, « jours » est l'âge du post, pas une durée de diffusion.
+    jours: Math.max(0, Math.round((aujourdhui - cree) / JOUR_MS)),
+    plateformes: ["TIKTOK"],
+    texte: item.text ?? "",
+    titre: "",
+    cta: "",
+    format: item.isSlideshow ? "carrousel" : "video",
+    videoUrl: null,
+    imageUrl: item.videoMeta?.coverUrl ?? null,
+    images,
+    creation: null,
+    collation: 1,
+    portee: null,
+    lien: item.webVideoUrl,
+    recherche: "",
+    publicite: Boolean(item.isAd || item.isSponsored),
+    metriques: {
+      vues: item.playCount ?? 0,
+      likes: item.diggCount ?? 0,
+      enregistrements: item.collectCount ?? 0,
+      partages: item.shareCount ?? 0,
+      commentaires: item.commentCount ?? 0,
+      abonnes: a.fans ?? 0,
+      likesCreateur: a.heart ?? 0,
+      videosCreateur: a.video ?? 0,
+      duree: item.videoMeta?.duration ?? null,
+    },
+  };
+}
+
+/**
+ * Filtre grossier, gratuit : la vidéo a fait beaucoup plus de vues que son créateur n'a
+ * d'abonnés, ou beaucoup de vues pour un petit compte.
+ */
+export function passeFiltreGrossier(m, s) {
+  return m.vues >= s.vuesParAbonne * m.abonnes || (m.abonnes < s.petitCompteAbonnes && m.vues >= s.vuesPetitCompte);
+}
+
+/**
+ * Référence gratuite : likes de la vidéo rapportés à la moyenne de likes du créateur (total de
+ * ses likes / nombre de vidéos). Rend « gagnante », « ecartee » ou « mediane » (il faut la
+ * médiane de ses vues pour trancher). La moyenne est tirée vers le haut par les vidéos virales :
+ * la dépasser de 10 fois est une vraie surperformance.
+ */
+export function classerParLikes(m, s) {
+  if (!m.videosCreateur || !m.likesCreateur) return { verdict: "mediane", ratioLikes: null };
+  const ratioLikes = m.likes / (m.likesCreateur / m.videosCreateur);
+  if (ratioLikes >= s.ratioLikesGagnant) return { verdict: "gagnante", ratioLikes };
+  if (ratioLikes < s.ratioLikesEcarte) return { verdict: "ecartee", ratioLikes };
+  return { verdict: "mediane", ratioLikes };
+}
+
+const pseudo = (g) => g.annonceur.replace(/^@/, "");
+
+/** Multiplicateur rapporté au seuil de sa base : 1 = tout juste gagnante. */
+export const margeAuSeuil = (sp, s) =>
+  sp.multiplicateur / (sp.base === "mediane" ? s.multiplicateurMediane : s.ratioLikesGagnant);
+
+function lireMedianes(racine) {
+  const chemin = join(racine, "donnees", "medianes-tiktok.json");
+  return existsSync(chemin) ? JSON.parse(readFileSync(chemin, "utf8")) : {};
+}
+
+export const tiktok = {
+  id: "tiktok_organique",
+  libelle: "TikTok organique",
+  critere: "surperformance face à la médiane du créateur",
+
+  cleRecherche: (r) => `tiktok:${r.type === "sonde" ? "motcle" : r.type}:${r.valeur}`,
+
+  coutMax(r, config) {
+    const p = config.couts.apifyTiktok.clockworks;
+    return p.parRun + r.limite * p.parVideo;
+  },
+
+  /** Recherches de la semaine : hashtags d'abord, comptes suivis, mots-clés actifs et en sonde. */
+  planifier({ config, motsCles }) {
+    const t = config.tiktok;
+    const pays = t.pays;
+    const cleEtat = `tiktok_organique:${pays}`;
+    const plan = motsCles.planifier(cleEtat, t.motsCles, config.exploration);
+    const sondes = [];
+    let reste = t.budgetSondeUsd;
+    let sondeCoupee = null;
+    for (const motCle of plan.sondes) {
+      const r = { pays, type: "sonde", origine: "motcle", valeur: motCle, motCle, limite: t.sondeVideos };
+      const cout = this.coutMax(r, config);
+      if (cout > reste + 1e-9) {
+        sondeCoupee = `plafond de sonde atteint, reportés : ${plan.sondes.slice(sondes.length).join(", ")}`;
+        break;
+      }
+      reste -= cout;
+      sondes.push(r);
+    }
+    const recherches = [
+      ...t.hashtags.map((h) => ({ pays, type: "hashtag", origine: "hashtag", valeur: h, limite: t.videosParHashtag })),
+      ...t.comptes.map((c) => ({ pays, type: "compte", origine: "compte", valeur: c, limite: t.videosParCompte })),
+      ...plan.normaux.map((m) => ({ pays, type: "motcle", origine: "motcle", valeur: m, motCle: m, limite: t.videosParMotCleSpecifique[m] ?? t.videosParMotCle })),
+      ...sondes,
+    ];
+    return [{ pays, cleEtat, libelle: `TikTok ${pays}`, recherches, plan, sondes, sondeCoupee }];
+  },
+
+  async chercher({ pays, recherches, config, cles, plafondUsd, aujourdhui }) {
+    if (!cles.apify) throw new Error("APIFY_TOKEN absent du .env : collecte impossible");
+    const t = config.tiktok;
+    const p = config.couts.apifyTiktok.clockworks;
+    const parRecherche = new Map(recherches.map((r) => [this.cleRecherche(r), []]));
+    const journal = [];
+    let reserve = 0;
+    let cout = 0;
+    let payees = 0;
+    const limiteDate = aujourdhui.getTime() - t.fenetreJours * JOUR_MS;
+
+    await parLots(recherches, 3, async (r) => {
+      const cle = this.cleRecherche(r);
+      const max = this.coutMax(r, config);
+      if (reserve + max > plafondUsd) {
+        journal.push({ url: cle, pubs: 0, raison: "plafond atteint" });
+        return;
+      }
+      reserve += max;
+      const entree = { resultsPerPage: r.limite, shouldDownloadSlideshowImages: true };
+      if (r.type === "hashtag") Object.assign(entree, { hashtags: [r.valeur], oldestPostDateUnified: `${t.fenetreJours} days` });
+      else if (r.type === "compte") Object.assign(entree, { profiles: [r.valeur], profileSorting: "latest", excludePinnedPosts: true, oldestPostDateUnified: `${t.fenetreJours} days` });
+      // Recherche : sans filtre de date payant, la date est filtrée ici.
+      else Object.assign(entree, { searchQueries: [r.valeur], searchSection: "/video" });
+      try {
+        const run = await lancerRun({
+          token: cles.apify, actor: ACTORS.clockworks, entree, maxItems: r.limite,
+          plafondUsd: Math.max(PLAFOND_MIN_CLOCKWORKS, max), garder: estUneVideo, delaiMaxMs: 10 * 60_000,
+        });
+        cout += p.parRun + run.items.length * p.parVideo;
+        payees += run.items.length;
+        const gardes = run.items
+          .map((i) => depuisTiktok(i, pays, aujourdhui))
+          // Organique seulement, et publié dans la fenêtre.
+          .filter((c) => !c.publicite && new Date(c.debut).getTime() >= limiteDate);
+        parRecherche.get(cle).push(...gardes);
+        journal.push({ url: cle, pubs: gardes.length });
+      } catch (erreur) {
+        journal.push({ url: cle, pubs: 0, raison: erreur.message });
+      }
+    });
+    return { parRecherche, cout, payees, journal, collecteur: "apify:clockworks" };
+  },
+
+  /**
+   * Gagnantes, en trois temps pour limiter le coût :
+   *   1. ratio de likes face à la moyenne du créateur, gratuit, sur toutes les vidéos :
+   *      ≥ ratioLikesGagnant gagnante ; < ratioLikesEcarte écartée, sauf si la vidéo a au moins
+   *      autant de vues que le créateur a d'abonnés : elle est alors « repêchée » vers la médiane ;
+   *   2. entre les deux seulement : filtre grossier gratuit (vues face aux abonnés) ;
+   *   3. pour les ambiguës qui le passent et les repêchées : médiane des vues des dernières vidéos
+   *      du créateur (en cache 30 jours, medianesMaxParExecution au plus) ; gagnante à
+   *      multiplicateurMediane fois cette médiane.
+   * Le filtre grossier ne passe pas en premier : les vues d'un compte moyen ou gros restent
+   * normalement sous ses abonnés, et il écartait leurs surperformances avant tout calcul.
+   * Le repêchage vient de la moyenne de likes, calculée sur toute la carrière du créateur : un
+   * ancien succès la gonfle et ferait écarter une vraie surperformance récente.
+   * Enregistrements / vues et partages / vues sont calculés pour le rapport, sans servir de critère.
+   */
+  async selectionner({ groupes, config, cles, budget, dryRun, racine, date }) {
+    const s = config.tiktok.surperformance;
+    const p = config.couts.apifyTiktok.clockworks;
+    const notes = { ambigues: 0, candidates: 0, gagnantesParLikes: 0, ecarteesParLikes: 0, repechees: 0, medianesEnCache: 0, medianesCalculees: 0, medianesReportees: 0, cout: 0, estimation: 0 };
+    const gagnants = [];
+    const aMesurer = [];
+
+    for (const g of groupes) {
+      const m = g.representante.metriques;
+      g.metriques = { ...m, enregistrementsParVue: m.vues ? m.enregistrements / m.vues : 0, partagesParVue: m.vues ? m.partages / m.vues : 0 };
+      const { verdict, ratioLikes } = classerParLikes(m, s);
+      g.surperformance = { base: "likes", ratioLikes, multiplicateur: ratioLikes, mediane: null };
+      if (verdict === "gagnante") {
+        notes.gagnantesParLikes++;
+        gagnants.push(g);
+      } else if (verdict === "ecartee") {
+        if (m.vues < m.abonnes) notes.ecarteesParLikes++;
+        else {
+          notes.repechees++;
+          aMesurer.push(g);
+        }
+      } else {
+        notes.ambigues++;
+        if (!passeFiltreGrossier(m, s)) continue;
+        notes.candidates++;
+        aMesurer.push(g);
+      }
+    }
+
+    const chemin = join(racine, "donnees", "medianes-tiktok.json");
+    const cache = lireMedianes(racine);
+    const frais = (c) => c && (Date.parse(date) - Date.parse(c.date)) / JOUR_MS < s.cacheMedianeJours;
+    const createurs = [...new Set(aMesurer.map(pseudo))];
+    const aCalculer = createurs.filter((c) => !frais(cache[c]));
+    notes.medianesEnCache = createurs.length - aCalculer.length;
+    const coutParCreateur = s.videosMediane * p.parVideo;
+    let lot = aCalculer.slice(0, s.medianesMaxParExecution);
+    while (lot.length && !dryRun && !budget.peut(p.parRun + lot.length * coutParCreateur)) lot = lot.slice(0, -1);
+    notes.medianesReportees = aCalculer.length - lot.length;
+    notes.estimation = lot.length ? p.parRun + lot.length * coutParCreateur : 0;
+
+    if (lot.length && !dryRun) {
+      const idsCandidats = new Set(aMesurer.map((g) => g.representante.id));
+      const run = await lancerRun({
+        token: cles.apify, actor: ACTORS.clockworks, garder: estUneVideo, delaiMaxMs: 15 * 60_000,
+        entree: { profiles: lot, resultsPerPage: s.videosMediane, profileSorting: "latest", excludePinnedPosts: true },
+        maxItems: lot.length * s.videosMediane,
+        plafondUsd: Math.max(PLAFOND_MIN_CLOCKWORKS, notes.estimation),
+      });
+      notes.cout = p.parRun + run.items.length * p.parVideo;
+      budget.ajouter("apify", notes.cout);
+      for (const createur of lot) {
+        // La vidéo candidate elle-même ne compte pas dans la référence de son créateur.
+        const vues = run.items
+          .filter((i) => i.authorMeta?.name === createur && !idsCandidats.has(String(i.id)))
+          .map((i) => i.playCount ?? 0);
+        if (vues.length) cache[createur] = { date, mediane: mediane(vues), videos: vues.length };
+      }
+      notes.medianesCalculees = lot.length;
+      writeFileSync(chemin, JSON.stringify(cache, null, 1));
+    }
+
+    for (const g of aMesurer) {
+      const c = cache[pseudo(g)];
+      if (!frais(c) || !c.mediane) continue;
+      const multiplicateur = g.metriques.vues / c.mediane;
+      g.surperformance = { ...g.surperformance, base: "mediane", mediane: c.mediane, multiplicateur };
+      if (multiplicateur >= s.multiplicateurMediane) gagnants.push(g);
+    }
+    // Deux bases, deux échelles : on classe sur la marge au-dessus du seuil de chaque base
+    // (×20 likes pour un seuil de 10 vaut ×10 vues pour un seuil de 5), jamais sur le chiffre brut.
+    for (const g of gagnants) g.surperformance.marge = margeAuSeuil(g.surperformance, s);
+    gagnants.sort((a, b) => b.surperformance.marge - a.surperformance.marge);
+    return { gagnants, notes };
+  },
+
+  /** Fichier vidéo des gagnantes à analyser : apidojo, puis téléchargement clockworks en secours. */
+  async completer({ gagnants, config, cles, budget }) {
+    const videos = gagnants.filter((g) => g.representante.format === "video" && !g.representante.videoUrl);
+    if (!videos.length || !cles.apify) return;
+    const prix = config.couts.apifyTiktok;
+    const coutApidojo = videos.length * prix.apidojo.parVideo;
+    if (budget.peut(coutApidojo)) {
+      const run = await lancerRun({
+        token: cles.apify, actor: ACTORS.apidojo, garder: (i) => Boolean(i.id),
+        entree: { startUrls: videos.map((g) => g.representante.lien), maxItems: videos.length },
+        maxItems: videos.length, plafondUsd: Math.max(0.01, coutApidojo * 2),
+      }).catch(() => ({ items: [] }));
+      budget.ajouter("apify", run.items.length * prix.apidojo.parVideo);
+      const parId = new Map(run.items.map((i) => [String(i.id), i.video?.url]));
+      for (const g of videos) g.representante.videoUrl = parId.get(g.representante.id) ?? null;
+    }
+    const manquantes = videos.filter((g) => !g.representante.videoUrl);
+    const coutSecours = prix.clockworks.parRun + manquantes.length * (prix.clockworks.parVideo + prix.telechargement);
+    if (!manquantes.length || !budget.peut(coutSecours)) return;
+    const run = await lancerRun({
+      token: cles.apify, actor: ACTORS.clockworks, garder: estUneVideo,
+      entree: { postURLs: manquantes.map((g) => g.representante.lien), shouldDownloadVideos: true },
+      maxItems: manquantes.length, plafondUsd: Math.max(PLAFOND_MIN_CLOCKWORKS, coutSecours),
+    }).catch(() => ({ items: [] }));
+    budget.ajouter("apify", prix.clockworks.parRun + run.items.length * (prix.clockworks.parVideo + prix.telechargement));
+    for (const g of manquantes) {
+      const item = run.items.find((i) => String(i.id) === g.representante.id);
+      // Fichier rangé dans le stockage Apify du run : il se lit avec le jeton.
+      if (item?.mediaUrls?.[0]) Object.assign(g.representante, { videoUrl: item.mediaUrls[0], mediaApify: true });
+    }
+  },
+
+  /** Commentaires les plus likés des gagnantes analysées, par URL de post. */
+  async commentaires({ gagnants, config, cles, budget }) {
+    const n = config.tiktok.commentairesParVideo;
+    const cout = gagnants.length * n * config.couts.apifyTiktok.commentaire;
+    if (!gagnants.length || !cles.apify || !budget.peut(cout)) return new Map();
+    const run = await lancerRun({
+      token: cles.apify, actor: ACTORS.commentaires, garder: (i) => Boolean(i.cid && i.text),
+      entree: { postURLs: gagnants.map((g) => g.representante.lien), commentsPerPost: n, maxRepliesPerComment: 0 },
+      maxItems: gagnants.length * n, plafondUsd: Math.max(PLAFOND_MIN_CLOCKWORKS, cout),
+    });
+    budget.ajouter("apify", run.items.length * config.couts.apifyTiktok.commentaire);
+    const parPost = new Map();
+    for (const g of gagnants) {
+      const id = g.representante.id;
+      const siens = run.items.filter((c) => (c.videoWebUrl ?? c.submittedVideoUrl ?? "").includes(id));
+      parPost.set(id, siens.sort((a, b) => (b.diggCount ?? 0) - (a.diggCount ?? 0)).slice(0, n));
+    }
+    return parPost;
+  },
+};

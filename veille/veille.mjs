@@ -1,0 +1,502 @@
+#!/usr/bin/env node
+// veille.mjs
+// Veille concurrentielle : collecte les contenus d'acteurs proches de Kairn (publicités Meta,
+// TikTok organique), garde ceux qui réussissent, en extrait hooks et angles.
+//
+//   node veille.mjs                  sources dues, tri, analyse, rapport
+//   node veille.mjs --dry-run        aucun appel payant : volumes et coûts estimés
+//   node veille.mjs --collecte-seule collecte (payante), sélection, estimation, arrêt
+//   node veille.mjs --sans-analyse   rapport sur la collecte seule, sans appel à Claude
+//   options : --sources meta_ads,tiktok_organique (force ces sources)  --forcer (toutes)
+//             --pays FR,US (Meta)  --recollecter  --sans-video
+
+import { mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+
+import { analyserPub } from "./lib/analyse.mjs";
+import { coutClaude, creerBudget, estimerAnalyse, journaliserCouts, usd } from "./lib/budget.mjs";
+import { collecter } from "./lib/collecte.mjs";
+import { chargerEnv, lireConfig } from "./lib/config.mjs";
+import { ecrireFiche, produirePlanche } from "./lib/fiche.mjs";
+import { absoudre, estDue, ouvrirHistorique } from "./lib/historique.mjs";
+import { lireMesTests } from "./lib/mestests.mjs";
+import { ouvrirMotsCles } from "./lib/motscles.mjs";
+import { extraireParoles } from "./lib/paroles.mjs";
+import { CRITERE_VERSION, trierPertinence } from "./lib/pertinence.mjs";
+import { classer, filtrerAnnonceurs, fusionnerParEmpreinte, regrouper } from "./lib/pubs.mjs";
+import { ecrireRapport } from "./lib/rapport.mjs";
+import { metaAds } from "./lib/sources/meta-ads.mjs";
+import { tiktok } from "./lib/sources/tiktok.mjs";
+import { mesurerVideo, telechargerImage } from "./lib/video.mjs";
+
+// Sources branchées, au contrat décrit dans lib/sources/meta-ads.mjs.
+const SOURCES = [metaAds, tiktok];
+
+const RACINE = dirname(fileURLToPath(import.meta.url));
+
+const { values: options } = parseArgs({
+  options: {
+    "dry-run": { type: "boolean", default: false },
+    "collecte-seule": { type: "boolean", default: false },
+    recollecter: { type: "boolean", default: false },
+    "sans-video": { type: "boolean", default: false },
+    "sans-analyse": { type: "boolean", default: false },
+    forcer: { type: "boolean", default: false },
+    sources: { type: "string" },
+    pays: { type: "string" },
+  },
+});
+const dryRun = options["dry-run"];
+const sansAnalyse = options["sans-analyse"];
+const sansTri = dryRun || sansAnalyse || options["collecte-seule"];
+const sansDepenseSelection = dryRun || options["collecte-seule"];
+
+const config = lireConfig(RACINE);
+const cles = chargerEnv(RACINE);
+const aujourdhui = new Date();
+const date = new Date(aujourdhui.getTime() - aujourdhui.getTimezoneOffset() * 60_000)
+  .toISOString()
+  .slice(0, 10);
+const listePays = options.pays ? options.pays.split(",").map((p) => p.trim().toUpperCase()) : config.pays;
+const videoActive = config.video.active && !options["sans-video"];
+const budget = creerBudget(config.couts.plafondUsdParExecution);
+const couts = { tri: 0, paroles: 0 };
+mkdirSync(join(RACINE, "donnees"), { recursive: true });
+mkdirSync(join(RACINE, "rapports"), { recursive: true });
+
+const historique = ouvrirHistorique(RACINE);
+const motsCles = ouvrirMotsCles(RACINE);
+const entetesApify = cles.apify ? { Authorization: `Bearer ${cles.apify}` } : undefined;
+
+// Ce qui a été payé doit apparaître dans le cumul du mois, même si l'exécution plante ensuite.
+let coutsJournalises = false;
+const journaliser = () => {
+  if (coutsJournalises || dryRun) return null;
+  coutsJournalises = true;
+  // Une exécution qui n'a rien payé ne s'inscrit pas au journal, mais lit le cumul.
+  return journaliserCouts(RACINE, { date, lignes: { ...budget.lignes }, inscrire: budget.total() > 0 });
+};
+process.on("exit", (code) => {
+  if (code !== 0 && budget.total() > 0) journaliser();
+});
+
+// ─── 0. Sources de cette exécution ─────────────────────────────────────────────────────────
+
+const forcees = options.sources?.split(",").map((s) => s.trim());
+const actives = SOURCES.filter((s) => config.sources[s.id]?.active);
+const aCollecter = actives.filter((s) =>
+  forcees ? forcees.includes(s.id) : options.forcer || estDue(historique.derniereCollecte(s.id), config.sources[s.id].frequenceJours, date),
+);
+const reprises = actives.filter((s) => !aCollecter.includes(s));
+
+console.log(`Veille du ${date}${dryRun ? " — DRY RUN, aucun appel payant" : ""}`);
+console.log(`Sources collectées : ${aCollecter.map((s) => s.libelle).join(", ") || "aucune"}`);
+for (const s of reprises) {
+  const d = historique.derniereCollecte(s.id);
+  console.log(`Source reprise sans collecte : ${s.libelle} (dernière collecte le ${d}, tous les ${config.sources[s.id].frequenceJours} jours)`);
+}
+console.log(`Plafond de l'exécution : ${usd(budget.plafond)}\n`);
+
+// ─── 1. Collecte ────────────────────────────────────────────────────────────────────────────
+
+const quoi = (url) =>
+  url.startsWith("tiktok:") ? url.split(":").slice(2).join(":") : decodeURIComponent(url.match(/[?&](?:q|view_all_page_id|id)=([^&]+)/)?.[1] ?? url).replace(/\+/g, " ");
+const plans = [];
+let estimationCollecte = 0;
+let collecteConnue = true;
+
+for (const source of aCollecter) {
+  for (const plan of source.planifier({ config, motsCles, cles, listePays })) {
+    const nb = (t) => plan.recherches.filter((r) => r.type === t).length;
+    const types = [...new Set(plan.recherches.map((r) => r.type))].map((t) => `${nb(t)} ${t}`).join(", ");
+    console.log(`Collecte ${plan.libelle} : ${types}`);
+    if (plan.sondeCoupee) console.log(`  ⚠ sonde réduite : ${plan.sondeCoupee}`);
+
+    const res = await collecter({
+      source, pays: plan.pays, recherches: plan.recherches, config, cles, budget, dryRun,
+      recollecter: options.recollecter, racine: RACINE, aujourdhui, date,
+    });
+    const enCache = res.recherches.filter((r) => r.depuisCache).length;
+    const lancees = res.recherches.filter((r) => !r.depuisCache && r.contenus).length;
+    if (enCache) console.log(`  ${enCache} recherche(s) reprise(s) du cache (gratuit)`);
+    if (dryRun && res.estimation) {
+      const coutSondes = plan.sondes.reduce((s, r) => s + source.coutMax(r, config, cles), 0);
+      console.log(`  ${res.recherches.length - enCache} à lancer : coût maximal ${usd(res.estimation)} (dont sondes ${usd(coutSondes)})`);
+      estimationCollecte += res.estimation;
+      collecteConnue = false;
+    }
+    if (lancees) console.log(`  ${lancees} recherche(s) lancée(s) : ${res.payees} résultats payés, ${usd(res.cout)}`);
+    const secours = res.journal.filter((j) => j.secours).map((j) => ({ quoi: quoi(j.url), raison: j.raison, pubs: j.pubs }));
+    for (const s of secours) console.log(`  secours : ${s.quoi} (${s.raison}) → ${s.pubs} résultats`);
+    const echecs = res.journal.filter((j) => j.raison && !j.secours && j.raison !== "plafond atteint");
+    for (const e of echecs) console.log(`  échec : ${quoi(e.url)} (${e.raison})`);
+
+    plans.push({ source, ...plan, recherches: res.recherches, res, enCache, lancees, secours });
+  }
+}
+
+// Un contenu trouvé par plusieurs recherches n'est gardé qu'une fois.
+const contenus = [
+  ...new Map(
+    plans.flatMap((p) => p.recherches.flatMap((r) => r.contenus ?? [])).map((c) => [`${c.source}|${c.pays}|${c.id}`, c]),
+  ).values(),
+];
+
+// ─── 2. Tri : pertinence et langue ──────────────────────────────────────────────────────────
+
+const retenus = filtrerAnnonceurs(contenus, config.annonceurs);
+const groupes = regrouper(retenus);
+const triDe = (g) => historique.tri(g, CRITERE_VERSION);
+const aTrier = config.selection.filtrePertinence ? groupes.filter((g) => !triDe(g)) : [];
+const estimationTri = aTrier.length * config.couts.estimationsUsd.triParMessage;
+
+if (aTrier.length && !sansTri) {
+  if (!cles.anthropic) throw new Error("ANTHROPIC_API_KEY absent du .env (ou lance avec --sans-analyse)");
+  console.log(`\nTri de ${aTrier.length} messages (${config.analyse.modeleTri})…`);
+  const { decisions, usages } = await trierPertinence({
+    messages: aTrier.map((g) => ({ annonceur: g.annonceur, texte: g.representante.texte || g.representante.titre })),
+    modele: config.analyse.modeleTri,
+    cleApi: cles.anthropic,
+  });
+  couts.tri = usages.reduce((s, u) => s + coutClaude(u.usage, u.modele, config.couts), 0);
+  budget.ajouter("claude", couts.tri);
+  aTrier.forEach((g, i) => historique.noterTri(g, { ...decisions[i], critere: CRITERE_VERSION, date }));
+  historique.sauver();
+  console.log(`  ${decisions.filter((d) => d.pertinent).length} pertinents, ${decisions.filter((d) => !d.pertinent).length} hors sujet (${usd(couts.tri)})`);
+}
+
+// Une légende vide (fréquente sur TikTok) donne une langue indéterminée : le contenu est gardé,
+// et sa langue réelle est vérifiée à l'analyse.
+const langueOk = (g, tri) => !tri?.langue || tri.langue === "xx" || tri.langue === config.langues[g.pays];
+const ecartes = { horsSujet: [], langue: 0, languesVues: new Set() };
+for (const g of groupes) {
+  g.tri = config.selection.filtrePertinence ? triDe(g) : { pertinent: true, langue: null };
+  // Sans verdict (dry-run, --sans-analyse), le groupe est gardé : on compte large.
+  g.utile = !g.tri || (g.tri.pertinent && langueOk(g, g.tri));
+  if (!g.tri) continue;
+  if (!langueOk(g, g.tri)) {
+    ecartes.langue++;
+    ecartes.languesVues.add(g.tri.langue);
+  } else if (!g.tri.pertinent) ecartes.horsSujet.push(g);
+}
+
+// Exploration : ce que chaque mot-clé sondé a rapporté d'utile, et de jamais vu.
+const cleVues = (p) => (p.source.id === "meta_ads" ? p.pays : `${p.source.id}:${p.pays}`);
+const exploration = [];
+const groupeParContenu = new Map(groupes.flatMap((g) => g.membres.map((c) => [`${c.source}|${c.pays}|${c.id}`, g])));
+for (const p of plans) {
+  const vuesAvant = historique.vues(cleVues(p));
+  const idsHorsSonde = new Set(p.recherches.filter((r) => r.type !== "sonde").flatMap((r) => (r.contenus ?? []).map((c) => c.id)));
+  const stats = new Map();
+  let triComplet = true;
+  for (const r of p.recherches.filter((r) => r.type === "sonde" && r.contenus)) {
+    const s = { total: r.contenus.length, utiles: 0, nouvellesUtiles: 0 };
+    for (const c of r.contenus) {
+      const g = groupeParContenu.get(`${c.source}|${c.pays}|${c.id}`);
+      if (!g) continue;
+      if (!g.tri) triComplet = false;
+      if (!g.tri || !g.utile) continue;
+      s.utiles++;
+      if (!vuesAvant.has(c.id) && !idsHorsSonde.has(c.id)) s.nouvellesUtiles++;
+    }
+    stats.set(r.motCle, s);
+  }
+  const vague = p.sondes.filter((r) => p.plan.vague.includes(r.motCle)).map((r) => r.motCle);
+  const bilan =
+    stats.size && triComplet && !sansTri
+      ? motsCles.evaluer(p.cleEtat, stats, vague, config.exploration, date)
+      : { changements: [], saturation: null };
+  const etat = motsCles.pour(p.cleEtat);
+  // Rien d'évalué cette fois (rapport régénéré, --sans-analyse) : on relit les décisions du jour.
+  if (!bilan.changements.length) {
+    bilan.changements = Object.entries(etat.mots).filter(([, m]) => m.date === date && !m.note).map(([mot, m]) => ({ mot, ...m }));
+    const vagueDuJour = etat.vagues.findLast((v) => v.date === date);
+    if (vagueDuJour) bilan.saturation = { taux: vagueDuJour.taux, sature: vagueDuJour.taux < config.exploration.seuilSaturation };
+  }
+  exploration.push({
+    pays: p.libelle,
+    ...bilan,
+    seuil: config.exploration.seuilSaturation,
+    sature: etat.sature,
+    actifs: Object.entries(etat.mots).filter(([, m]) => m.statut === "actif").map(([mot]) => mot),
+    retires: Object.entries(etat.mots).filter(([, m]) => m.statut === "retire" && !m.note).map(([mot, m]) => ({ mot, taux: m.taux })),
+    remplaces: Object.entries(etat.mots).filter(([, m]) => m.statut === "retire" && m.note).map(([mot, m]) => ({ mot, taux: m.taux })),
+    enAttente: p.plan.enAttente,
+    sondeCoupee: p.sondeCoupee,
+  });
+}
+
+// ─── 3. Sélection, par source ───────────────────────────────────────────────────────────────
+
+const limiteAnalyses = (source) => (source.id === "tiktok_organique" ? config.tiktok.gagnantesMax : config.analyse.maxPubsParExecution);
+const e = config.couts.estimationsUsd;
+const estimerGagnant = (source, g) => {
+  if (source.id !== "tiktok_organique") return estimerAnalyse(g.representante.format, config.couts, videoActive);
+  const t = config.couts.apifyTiktok;
+  const extras = config.tiktok.commentairesParVideo * t.commentaire + e.commentairesParVideo + t.apidojo.parVideo;
+  return (g.representante.format === "carrousel" ? e.carrouselTiktok : e.videoTiktok) + extras;
+};
+
+const parSource = new Map();
+console.log("\nSélection");
+for (const source of aCollecter) {
+  const utiles = groupes.filter((g) => g.source === source.id && g.utile);
+  const { gagnants, notes } = await source.selectionner({
+    groupes: utiles, config, cles, budget, dryRun: sansDepenseSelection, racine: RACINE, date,
+  });
+  for (const g of gagnants) {
+    const connu = historique.connu(g);
+    g.analyse = connu?.analyse ?? null;
+    g.mesures = connu?.mesures ?? null;
+    // Des extras passés, seuls les produits de l'analyse reviennent ; les chiffres (vues,
+    // surperformance) sont ceux de la semaine.
+    // fiche/archive sont stockés relatifs à la racine : on les rend absolus pour le rapport.
+    const { paroles, fiche, archive } = connu?.extras ?? {};
+    Object.assign(g, { paroles, fiche: absoudre(RACINE, fiche), archive: absoudre(RACINE, archive) });
+    g.nouveau = !connu?.premiereFoisGagnante || connu.premiereFoisGagnante === date;
+    g.langue = triDe(g)?.langue ?? null;
+  }
+  const aAnalyser = sansAnalyse ? [] : gagnants.filter((g) => !g.analyse).slice(0, limiteAnalyses(source));
+  parSource.set(source.id, { source, gagnants, notes, aAnalyser });
+
+  if (!collecteConnue) continue;
+  const avantTri = aTrier.length && sansTri ? " (avant tri)" : "";
+  console.log(`  ${source.libelle} : ${utiles.length} messages utiles${avantTri}, ${gagnants.length} gagnants, ${aAnalyser.length} à analyser`);
+  if (notes) {
+    console.log(
+      `    par les likes : ${notes.gagnantesParLikes} gagnantes, ${notes.ecarteesParLikes} écartées, ${notes.repechees} repêchées (vues ≥ abonnés), ${notes.ambigues} entre les deux, ` +
+        `dont ${notes.candidates} passent le filtre grossier ; ` +
+        `médianes : ${notes.medianesEnCache} en cache, ${sansDepenseSelection ? `${notes.estimation ? "à calculer" : "aucune à calculer"}` : `${notes.medianesCalculees} calculées`}` +
+        `${notes.medianesReportees ? `, ${notes.medianesReportees} reportées` : ""}`,
+    );
+  }
+  const reportes = gagnants.filter((g) => !g.analyse).length - aAnalyser.length;
+  if (reportes > 0 && !sansAnalyse) console.log(`    ${reportes} reporté(s) à l'exécution suivante (limite ${limiteAnalyses(source)})`);
+}
+if (ecartes.langue || ecartes.horsSujet.length) {
+  console.log(`  écartés : ${ecartes.langue} messages dans une autre langue, ${ecartes.horsSujet.length} hors sujet`);
+}
+
+let estimationSuite = estimationTri;
+for (const { source, aAnalyser, notes } of parSource.values()) {
+  estimationSuite += aAnalyser.reduce((s, g) => s + estimerGagnant(source, g), 0);
+  if (sansDepenseSelection && notes?.estimation) estimationSuite += notes.estimation;
+}
+if (!collecteConnue) {
+  // Sans collecte, on ne connaît pas les volumes : on chiffre le pire cas.
+  for (const source of aCollecter) {
+    const t = config.tiktok.surperformance;
+    const pire = { representante: { format: "video" } };
+    estimationSuite += limiteAnalyses(source) * estimerGagnant(source, pire);
+    if (source.id === "tiktok_organique") {
+      const p = config.couts.apifyTiktok.clockworks;
+      estimationSuite += p.parRun + t.medianesMaxParExecution * t.videosMediane * p.parVideo;
+    }
+  }
+  console.log("  volumes inconnus avant la collecte : estimation au pire cas");
+}
+
+console.log("\nCoûts");
+console.log(`  collecte : ${usd(dryRun ? estimationCollecte : budget.lignes.apify)}${dryRun ? " (maximum)" : ""}`);
+console.log(`  médianes, médias, commentaires, tri, analyses estimés : ${usd(estimationSuite)}`);
+const totalEstime = (dryRun ? estimationCollecte : budget.total()) + estimationSuite;
+console.log(`  total estimé : ${usd(totalEstime)} / plafond ${usd(budget.plafond)}`);
+if (totalEstime > budget.plafond) console.log("  → au-delà du plafond : l'exécution s'arrêtera proprement en l'atteignant");
+
+if (dryRun || options["collecte-seule"]) {
+  console.log(dryRun ? "\nDry run : rien n'a été payé." : "\nCollecte seule : relance sans option pour analyser (la collecte est reprise pendant 3 jours).");
+  process.exit(0);
+}
+
+// ─── 4. Analyse ────────────────────────────────────────────────────────────────────────────
+
+if (!sansAnalyse && !cles.anthropic) throw new Error("ANTHROPIC_API_KEY absent du .env (ou lance avec --sans-analyse)");
+
+const archiveTiktok = join(RACINE, "archives", "tiktok", date);
+const surApify = (url) => /api\.apify\.com/.test(url ?? "");
+
+/** Médias d'une gagnante organique : vidéo mesurée et conservée, ou images du carrousel. */
+async function preparerTiktok(g) {
+  const pub = g.representante;
+  if (pub.format === "carrousel") {
+    const images = [];
+    for (const [n, url] of pub.images.slice(0, 20).entries()) {
+      const chemin = join(archiveTiktok, `${pub.id}_${String(n + 1).padStart(2, "0")}.jpg`);
+      const image = await telechargerImage(url, { entetes: surApify(url) ? entetesApify : undefined, conserverVers: chemin }).catch(() => null);
+      if (image) images.push({ ...image, chemin });
+    }
+    return { mesures: null, images, archive: images[0]?.chemin ?? null };
+  }
+  if (!pub.videoUrl || !videoActive) return { mesures: null, images: null, archive: null };
+  const archive = join(archiveTiktok, `${pub.id}.mp4`);
+  const mesures = await mesurerVideo({
+    url: pub.videoUrl, racine: RACINE, id: pub.id, reglages: config.video,
+    entetes: pub.mediaApify ? entetesApify : undefined,
+    conserverVers: archive, chronologieImagesMax: config.tiktok.chronologieImagesMax,
+  });
+  return { mesures, images: null, archive };
+}
+
+let plafondAtteint = false;
+for (const { source, aAnalyser } of parSource.values()) {
+  if (!aAnalyser.length) continue;
+  await source.completer?.({ gagnants: aAnalyser, config, cles, budget, aujourdhui });
+  console.log(`\nAnalyse de ${aAnalyser.length} gagnants (${source.libelle})`);
+  const organique = source.id === "tiktok_organique";
+
+  for (const [n, g] of aAnalyser.entries()) {
+    const pub = g.representante;
+    const prefixe = `  [${n + 1}/${aAnalyser.length}] ${pub.annonceur} (${g.pays}), ${pub.format}`;
+    if (plafondAtteint || !budget.peut(estimerGagnant(source, g))) {
+      plafondAtteint = true;
+      g.erreur = "plafond de coût atteint, reporté";
+      continue;
+    }
+    try {
+      let mesures = null;
+      let image = null;
+      let images = null;
+      if (organique) {
+        ({ mesures, images, archive: g.archive } = await preparerTiktok(g));
+      } else if (pub.format === "video" && pub.videoUrl && videoActive) {
+        mesures = await mesurerVideo({ url: pub.videoUrl, racine: RACINE, id: pub.id, reglages: config.video }).catch((erreur) => {
+          console.log(`${prefixe} — vidéo : ${erreur.message} ; repli sur l'aperçu`);
+          return null;
+        });
+      }
+      if (mesures?.transcription) budget.ajouter("groq", (mesures.duree_s / 3600) * config.couts.groqUsdParHeure);
+      if (!mesures && !images?.length && pub.imageUrl) image = await telechargerImage(pub.imageUrl).catch(() => null);
+
+      const { analyse, usage } = await analyserPub({
+        pub, groupe: g, mesures, image, images,
+        reglages: config.analyse, cleApi: cles.anthropic, libelleSource: source.libelle,
+      });
+      const cout = coutClaude(usage, config.analyse.modele, config.couts);
+      budget.ajouter("claude", cout);
+      g.analyse = analyse;
+      if (mesures) {
+        const { hook_images, plan_images, chrono_images, ...reste } = mesures;
+        g.mesures = reste;
+      }
+      // La légende disait « français » (ou rien) mais le contenu parle une autre langue : écarté,
+      // et le tri s'en souviendra.
+      if (organique && analyse.langue_contenu && analyse.langue_contenu !== config.langues[g.pays]) {
+        historique.noterTri(g, { pertinent: g.tri?.pertinent ?? true, langue: analyse.langue_contenu, critere: CRITERE_VERSION, date });
+        g.horsLangue = analyse.langue_contenu;
+      }
+      historique.noterGagnant(g, { analyse, mesures: g.mesures, date });
+      historique.sauver();
+      console.log(`${prefixe} → ${analyse.angle}${g.horsLangue ? ` (écartée : contenu en ${g.horsLangue})` : ""} (${usd(cout)})`);
+    } catch (erreur) {
+      // Une ligne suffit dans le rapport : le détail d'une erreur de validation tient sur vingt.
+      g.erreur = erreur.message.split("\n")[0].slice(0, 200);
+      console.log(`${prefixe} → échec : ${g.erreur}`);
+    }
+  }
+
+  if (!organique) continue;
+  // Organique : commentaires des gagnantes analysées, puis fiche de décomposition.
+  const analysees = aAnalyser.filter((g) => g.analyse && !g.horsLangue);
+  const coutParoles = analysees.length * config.couts.estimationsUsd.commentairesParVideo;
+  if (analysees.length && budget.peut(coutParoles + analysees.length * config.tiktok.commentairesParVideo * config.couts.apifyTiktok.commentaire)) {
+    const parPost = await tiktok.commentaires({ gagnants: analysees, config, cles, budget }).catch((erreur) => {
+      console.log(`  commentaires : échec (${erreur.message})`);
+      return new Map();
+    });
+    for (const g of analysees) {
+      const commentaires = parPost.get(g.representante.id) ?? [];
+      try {
+        const { paroles, rejetees, usage } = await extraireParoles({ commentaires, modele: config.analyse.modeleTri, cleApi: cles.anthropic });
+        const cout = coutClaude(usage, config.analyse.modeleTri, config.couts);
+        couts.paroles += cout;
+        budget.ajouter("claude", cout);
+        g.paroles = paroles;
+        const n = paroles.douleurs.length + paroles.abandons.length + paroles.questions.length;
+        console.log(`  paroles ${g.annonceur} : ${commentaires.length} commentaires → ${n} citations${rejetees ? ` (${rejetees} rejetées, pas mot pour mot)` : ""}`);
+      } catch (erreur) {
+        console.log(`  paroles ${g.annonceur} : échec (${erreur.message.split("\n")[0]})`);
+      }
+    }
+  }
+  for (const g of analysees) {
+    const dossierFiches = join(RACINE, "fiches", "tiktok");
+    const planche = join(dossierFiches, `${g.representante.id}.jpg`);
+    const imagesCarrousel = g.archive && g.representante.format === "carrousel"
+      ? g.representante.images.slice(0, 20).map((_, n) => join(archiveTiktok, `${g.representante.id}_${String(n + 1).padStart(2, "0")}.jpg`))
+      : null;
+    const faite = await produirePlanche({
+      racine: RACINE, reglages: config.video, sortie: planche, nombreImages: config.tiktok.plancheImages,
+      video: g.archive && !imagesCarrousel ? g.archive : null, images: imagesCarrousel,
+    }).then(() => planche).catch(() => null);
+    g.fiche = ecrireFiche({ racine: RACINE, l: g, planche: faite, archive: g.archive });
+    historique.noterGagnant(g, { date, extras: { paroles: g.paroles ?? null, fiche: g.fiche, archive: g.archive ?? null, surperformance: g.surperformance, metriques: g.metriques } });
+  }
+  historique.sauver();
+}
+if (plafondAtteint) {
+  console.log(`  plafond de ${usd(budget.plafond)} atteint : arrêt propre, les restants passeront à la prochaine exécution`);
+}
+
+// ─── 5. Rapport ────────────────────────────────────────────────────────────────────────────
+
+const sections = [];
+for (const source of actives) {
+  const ps = parSource.get(source.id);
+  if (!ps) {
+    const instantane = historique.lireGagnants(source.id);
+    sections.push({ source, lignes: instantane?.lignes ?? [], reprise: true, reprisDu: instantane?.date ?? null, notes: null });
+    continue;
+  }
+  let lignes = ps.gagnants.filter((g) => !g.horsLangue);
+  if (source.id === "meta_ads") lignes = classer(fusionnerParEmpreinte(lignes), config.selection);
+  for (const g of lignes) {
+    if (!g.analyse && !g.erreur) {
+      g.erreur = sansAnalyse ? "pas analysé à cette exécution (--sans-analyse)" : `reporté (limite de ${limiteAnalyses(source)} analyses par exécution)`;
+    }
+    historique.noterGagnant(g, { analyse: g.analyse, mesures: g.mesures, date });
+  }
+  historique.sauverGagnants(source.id, date, lignes);
+  historique.noterCollecte(source.id, date);
+  sections.push({ source, lignes, reprisDu: null, notes: ps.notes });
+}
+for (const p of plans) historique.noterVues(cleVues(p), p.recherches.flatMap((r) => (r.contenus ?? []).map((c) => c.id)));
+const dernierRapport = historique.rapportPrecedent(date);
+historique.noterRapport(date);
+historique.sauver();
+motsCles.sauver();
+
+const mois = journaliser();
+const { cheminMd, cheminCsv } = ecrireRapport({
+  racine: RACINE,
+  date,
+  sections,
+  contexte: {
+    reglages: config.rapport,
+    contenus: retenus.length,
+    groupes: groupes.length,
+    selection: config.selection,
+    tiktok: config.tiktok,
+    couts: { execution: { ...budget.lignes }, tri: couts.tri, paroles: couts.paroles, mois },
+    collectes: plans.map((p) => ({
+      pays: p.libelle,
+      lancees: p.lancees,
+      enCache: p.enCache,
+      payees: p.res.payees,
+      cout: p.res.cout,
+      uniques: new Set(p.recherches.flatMap((r) => (r.contenus ?? []).map((c) => c.id))).size,
+      gardees: retenus.filter((c) => c.source === p.source.id && c.pays === p.pays).length,
+      secours: p.secours,
+    })),
+    dernierRapport,
+    ecartes: { ...ecartes, languesVues: [...ecartes.languesVues].join(", ") },
+    exploration,
+    tests: lireMesTests(RACINE),
+  },
+});
+
+console.log(`\nCoût réel : Apify ${usd(budget.lignes.apify)}, Claude ${usd(budget.lignes.claude)} (dont tri ${usd(couts.tri)}, commentaires ${usd(couts.paroles)}), Groq ${usd(budget.lignes.groq)} — total ${usd(budget.total())}`);
+console.log(`Cumul du mois : ${usd(mois.total)} sur ${mois.executions} exécution(s)`);
+console.log(`Rapport : ${cheminMd}`);
+console.log(`CSV : ${cheminCsv}`);

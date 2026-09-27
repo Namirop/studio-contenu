@@ -1,0 +1,18 @@
+# Dépôt de contenu Kairn : veille/ + studio/ + commun/.
+# (L'app vit ailleurs, dans kairn/code, hors de ce dépôt.)
+
+# Secrets : jamais versionnés. Seuls les .env.example le sont.
+**/.env
+commun/.env
+
+# Dépendances (aussi couvert par veille/.gitignore).
+**/node_modules/
+
+# studio : vidéos de travail (rendus lourds, inutiles à versionner) — gardées sur le disque.
+studio/**/*.mp4
+studio/**/*.mov
+studio/**/*.webm
+
+# Config d'assistant IA propre à la machine (le CLAUDE.md de reprise reste, lui, versionné).
+.mcp.json
+.claude/

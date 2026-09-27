@@ -1,0 +1,8 @@
+node_modules/
+.env
+donnees/
+tmp/
+__pycache__/
+# Contenus de tiers conservés pour référence personnelle : jamais publiés.
+archives/
+fiches/
