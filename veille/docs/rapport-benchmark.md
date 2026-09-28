@@ -10,9 +10,11 @@ détail périphérique — comptée mais non éliminatoire).
 | Tâche | Proposé | Mode | Coût réel /contenu | Réf. (statut) | Pourquoi |
 |---|---|---|---|---|---|
 | **T1** | **luna** (`openai/gpt-5.6-luna`) | texte + couverture | ~0,0015 $ | haiku (battue) | meilleur premiers_mots (90 %), #1 à l'aveugle, le moins cher |
-| **T2** | **qwen-vl** (`qwen/qwen3-vl-32b-instruct`) | **mosaïque (b)** | ~0,0005 $ | haiku (**éliminée**) | visage 100 %, 0 invention, le moins cher ; réf. haiku éliminée (2 visages inventés) |
-| **T3** | **qwen-omni** (`qwen/qwen3.8-omni-flash`) *(à confirmer)* | vidéo native | ~0,009 $ | sonnet (tenue) | 0 invention, vidéo complète, ~10× moins cher que Sonnet ; **serré avec luna → ton classement** |
-| **T4** | **luna** *(en attente de ta vérif)* | 30 commentaires | ~0,00 $ | haiku | le moins cher ; catégories à confirmer post-émission |
+| **T2** | **qwen-vl** (`qwen/qwen3-vl-32b-instruct`) | **images (a)** | ~0,0005 $ | haiku (**éliminée**) | (a) : visage 100 %, 0 invention. réf. haiku éliminée (2 visages inventés) |
+| **T3** | **qwen-omni** (`qwen/qwen3.8-omni-flash`) | vidéo native | ~0,009 $ | sonnet (tenue) | fidélité 78,5 %, 0 invention, vidéo complète, ~10× moins cher que Sonnet (91,5 %). luna éliminée (fidélité 39 %) |
+| **T4** | **luna** *(en attente de ta vérif)* | 30 commentaires | ~0,00 $ | haiku | le moins cher ; `verif-t4.md` (59 % d'accord des 3, désaccords à arbitrer) |
+
+⚠ **Fragilité fournisseur** : qwen-vl et qwen-omni sont **mono-fournisseur (Alibaba)** sur OpenRouter → secours au pilote : **T2 → gemini-flash**, **T3 → sonnet** (§8).
 
 **Les gagnants sont tous des modèles non-US** (Qwen, OpenAI-Luna), pas les références Anthropic — nettement moins chers à qualité égale ou supérieure.
 
@@ -26,12 +28,12 @@ détail périphérique — comptée mais non éliminatoire).
 ## 2. T2 — 3 premières secondes → **qwen-vl**, mode mosaïque
 
 - **Factuel** : gemini-flash et qwen-vl → visage 100 %, texte ~90 %, **0 invention**. haiku et luna → **2 visages inventés chacun** (visage affirmé absent) = invention grave ×2 → **éliminés**.
-- **Mode** : mosaïque (b) fait jeu égal avec images séparées (a) → §8, (b) l'emporte (moins de tokens). qwen-vl:b ≈ 0,00 $, qwen-vl:a 0,01 $.
+- **Mode a vs b** : qwen-vl **images (a) = visage 100 %, 0 invention** ; **mosaïque (b) = visage 93 %, 1 invention**. La mosaïque ne tient donc PAS l'égalité ici. L'économie (a) vs (b) sur la grosse passe est < 2 $ → règle §8 « le plus fiable » → **on prend (a) images**. (correction de la version précédente qui disait (b).)
 - **Coût réel** : qwen-vl 0,00–0,01 $ / gemini-flash 0,05–0,13 $ (sur 20).
-- **Verdict** : qwen-vl (mosaïque) — le moins cher et propre. **La référence haiku est éliminée** (invente des visages). Suivant propre : gemini-flash, ~10× plus cher.
+- **Verdict** : **qwen-vl mode (a)** — le moins cher ET le plus fiable. **La référence haiku est éliminée** (invente des visages). Suivant propre : gemini-flash (aussi 0 invention, ~10× plus cher) = **secours** (qwen-vl est mono-fournisseur).
 - Vidéo native (c) légèrement en dessous sur le texte (83 %) : pas retenue pour T2.
 
-## 3. T3 — décomposition → **qwen-omni** (à confirmer par ton classement)
+## 3. T3 — décomposition → **qwen-omni** (mesures objectives, luna éliminée)
 
 - **Invention grave = timecodes faux sur toute la vidéo** (fin > durée + 2 s, mesuré en code) :
   - **gemini-pro : 7/10** (inflation ×1,37–1,57 systématique) → **ÉLIMINÉ**
@@ -39,14 +41,25 @@ détail périphérique — comptée mais non éliminatoire).
   - luna 0/10, qwen-omni 0/10, sonnet 0/10 (1 chronologie [0-0s] sur un carrousel = 1 échec mineur, toléré)
 - **Coût réel** (sur 10) : sonnet **0,95 $** (très verbeux) · gemini-pro 0,40 · gemini-flash 0,12 · qwen-omni 0,09 · luna 0,08.
 - **Survivants** : sonnet (réf.), luna, qwen-omni — tous sans invention de timecode.
-- **⚠ Biais à corriger** : bug `framesT3` (images coupées à 120 s) → **luna (mode images) n'a pas vu les 20–25 dernières secondes** de 3 vidéos (139–144 s). qwen-omni (vidéo native) a tout vu. À qualité de description égale, qwen-omni part avec une info complète pour ~le même prix.
-- **Proposition** : **qwen-omni** (vidéo native, 0 invention, complet, 0,09 $) — ~10× moins cher que Sonnet. **Mais c'est serré** avec luna sur la qualité de chronologie → voir §7 (ton classement de 3 contenus).
+- **Mesures objectives** (moyennes sur les 8 vidéos T3) :
+
+  | Modèle | segments | **fidélité verbatim** au texte parlé | coût |
+  |---|---|---|---|
+  | sonnet (réf.) | 18,6 | **91,5 %** | 0,95 $ |
+  | **qwen-omni** | 8,4 | **78,5 %** | 0,09 $ |
+  | luna | 11,4 | **39 %** | 0,08 $ |
+
+  Fidélité = rappel des mots du texte parlé (Groq) dans le champ « entend », sans pénaliser les corrections (une correction = 1 mot sur des dizaines). L'« écart timecodes↔coupes » **ne discrimine pas** : ces vidéos n'ont aucune coupe franche (>0,2), talking-head/screen-rec.
+- **Les mesures départagent** : qwen-omni (78,5 %) **écrase luna (39 %)** → pas de classement manuel nécessaire. luna est en plus désavantagée par le bug `framesT3` (images coupées à 120 s → 20–25 dernières s non vues sur 3 vidéos), mais l'écart est trop grand pour que ça change le verdict.
+- **Arbitrage restant qwen-omni vs sonnet** : sonnet plus fidèle (+13 pts) et plus fin (18 vs 8 segments), mais **×10 le prix** (0,95 vs 0,09) et éliminerait ~13 $ d'économie sur la grosse passe. Règle §8 (économie ≥ 2 $ → le moins cher qui tient) → **qwen-omni**, fidélité 78,5 % jugée suffisante. **Sonnet si tu veux la fidélité maximale** (ton appel).
+- **Proposition** : **qwen-omni** (vidéo native + son, 0 invention, 78,5 % fidélité, 0,09 $), **sonnet en secours** (mono-fournisseur qwen — §8).
 
 ## 4. T4 — commentaires → en attente de ta vérification
 
 Aucun gold pré-étiqueté (méthode post-émission décidée à l'Arrêt A). Les 3 candidats (haiku, luna, gemini-flash)
-ont tourné (8 contenus × 30 commentaires, 0 échec). Coût réel : luna ~0,00 $, haiku 0,03 $, gemini-flash 0,04 $.
-**Je te présenterai les catégories des 3 candidats à confirmer** (accords en bloc, désaccords arbitrés) avant de trancher. luna est le moins cher si la qualité tient.
+ont tourné (8 contenus, 237 commentaires, 0 échec). Coût réel : luna ~0,00 $, haiku 0,03 $, gemini-flash 0,04 $.
+**Fichier de vérif prêt : `donnees/moteur/verif-t4.md`** — 237 commentaires, **59 % d'accord total** des 3 candidats ;
+confirme les accords en bloc, arbitre les 41 % de désaccords (lignes ⚠). luna est le moins cher si la qualité tient.
 
 ## 5. Coût réel du banc vs estimation
 
@@ -64,7 +77,7 @@ des contenus (≈ 150), niveaux légers (T1/T2) sur les 1 000.
 | Collecte Apify (méta + téléchargements) | ~5 $ | ~5 $ | ~5 $ |
 | Transcription Groq | ~1 $ | ~1 $ | ~1 $ |
 | T1 luna (1 000) | ~1,5 $ | ~0,75 $ | 3–5 $ (Haiku) |
-| T2 qwen-vl mosaïque (1 000) | ~0,5 $ | ~0,25 $ | 5–10 $ (Haiku vision) |
+| T2 qwen-vl images (a) (1 000) | ~0,5 $ | ~0,25 $ | 5–10 $ (Haiku vision) |
 | T3 qwen-omni (~150) | ~1,4 $ | ~0,7 $ | 6–15 $ (Sonnet) |
 | T4 (~150 × 30) modèles | ~0,7 $ | ~0,35 $ | 7 $ + Haiku |
 | Commentaires Apify (~150 × 30) | ~5,6 $ | ~5,6 $ | (inclus ci-dessus) |
@@ -77,13 +90,14 @@ et la collecte — pas les modèles. Si on prenait Sonnet en T3 (au lieu de qwen
 
 ## 7. Ce qu'il me faut de toi pour finaliser
 
-1. **T3 — départage** (c'est serré entre qwen-omni, luna, sonnet, tous sans invention). Classe **3 contenus** dans `jugement-t3.md` : **7642009435614842145** (réussite robin), **7657530666363440416** (réussite, 144 s — celui où luna a été pénalisée par le bug images), **7683858420713262368** (flop). Je combine avec la mesure objective (geminis déjà éliminés).
-2. **T4 — vérif des catégories** : dis-moi quand tu veux, je te sors les étiquettes des 3 candidats par commentaire.
-3. **Sonnet 5 vs 5.5** : je propose Sonnet 5 pour le banc (cohérence, même prix) et **5.5 au pilote**. OK ?
+1. **T3 : tranché par les mesures** (luna éliminée, fidélité 39 %). Reste **ton appel qwen-omni (0,09 $) vs sonnet (0,95 $)** — je recommande qwen-omni (économie ~13 $, fidélité 78,5 % suffisante). Dis oui, ou « sonnet ».
+2. **T4 — vérif** : `donnees/moteur/verif-t4.md` (237 commentaires, confirme/arbitre). Une fois relu, je fige le gagnant T4.
+3. **Sonnet 5 (banc) / 5.5 (pilote)** : ✅ confirmé par toi.
 
-## 8. Notes pour le pilote
+## 8. Robustesse & notes pour le pilote
 
-- Corriger `framesT3` (fait : `fps = min(0.5, 60/durée)`), rejouer T3 si on veut lever le désavantage luna.
+- **Fournisseurs (OpenRouter)** : qwen-omni et qwen-vl = **1 seul fournisseur (Alibaba)** → fragiles. luna 7, gemini-flash 6, sonnet (Anthropic/Bedrock) robuste. **Secours à câbler** : **T2 → gemini-flash**, **T3 → sonnet** (bascule automatique si le primaire est indisponible).
+- Corriger `framesT3` (fait : `fps = min(0.5, 60/durée)`) ; rejouer T3 seulement si on veut lever le désavantage luna (sans objet vu l'écart).
 - Garder le **retry format** et le **comptage des échecs** dans le budget (sinon plafond non fiable).
 - Budget de sortie T3 généreux (8000) car chronologie longue.
 - Épingler le **palier Flex** de Gemini ; reasoning obligatoire sur Gemini 3 (le signaler dans les coûts).

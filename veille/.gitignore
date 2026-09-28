@@ -11,6 +11,7 @@ donnees/moteur/*
 !donnees/moteur/catalogue-openrouter.json
 !donnees/moteur/commentaires.json
 !donnees/moteur/verif-inventions-t3.md
+!donnees/moteur/verif-t4.md
 tmp/
 __pycache__/
 # Contenus de tiers conservés pour référence personnelle : jamais publiés.
