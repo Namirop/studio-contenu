@@ -136,6 +136,8 @@ Candidats : Haiku 4.5 (réf.), Luna, Gemini 3.7 Flash.
 
 **Score automatique** sur les champs or : exact / partiel / faux, et **invention** (texte, visage ou événement absent du contenu) comptée à part.
 
+Pour le **texte incrusté**, le score porte sur le texte **principal** (hook/titre, mots enseignés) ; le texte **secondaire** (noms sur maillots, @compte, texte de fond des feuilles) est neutre : l'**omettre n'est pas une erreur**, le **rapporter n'est pas une invention**. Les sous-titres automatiques sont traités de même (neutres). Le **`nb_plans_0_3s`** de la grille sert à **caler le seuil du détecteur** (le seuil retenu est celui qui reproduit le comptage manuel de Romain), pas à noter un modèle — les modèles ne comptent pas les plans.
+
 **Jugement aveuglé** pour les champs libres de T1 (hook, structure) et pour T3 :
 
 - fichier `donnees/moteur/jugement-aveugle.md`, colonnes A/B/C/D mélangées **par contenu** ;
