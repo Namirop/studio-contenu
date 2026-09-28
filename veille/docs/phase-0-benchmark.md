@@ -97,7 +97,7 @@ Trois modes d'entrée, à comparer entre eux autant qu'entre modèles :
 
 Sortie JSON : visage à l'écran sur la première image (oui/non), texte incrusté **verbatim** avec son instant d'apparition, cadrage, hook visuel décrit en une phrase. (Le nombre de plans sur 0–3 s n'est pas demandé au modèle : il vient de la détection de plans.)
 
-Candidats : Haiku 4.5 (réf.) en a et b, Luna en a et b, Gemini 3.7 Flash en a, b et c.
+Candidats : Haiku 4.5 (réf.) en a et b, Luna en a et b, Gemini 3.7 Flash en a, b et c. Ajouts (arrêt A) : `qwen/qwen3-vl-32b-instruct` en a et b (vision ~1,9× moins chère que Luna en entrée, pas de taxe reasoning) ; `qwen/qwen3.8-omni-flash` en c (le non-Gemini le moins cher qui lit vidéo + son).
 
 Carrousels : la première slide seule, mêmes champs sauf nombre de plans.
 
@@ -113,6 +113,7 @@ Candidats :
 - Gemini 3.7 Flash en vidéo native, son compris ;
 - `google/gemini-3.1-pro-preview` (le Gemini de gamme supérieure) en vidéo native ;
 - Luna : images à **1 image / 2 s, 60 max** (même cadence que Sonnet) + transcription.
+- Ajout (arrêt A) : `qwen/qwen3.8-omni-flash` en vidéo native, son compris (le non-Gemini le moins cher qui lit vidéo + audio).
 
 Cadence et plafond d'images **identiques pour Sonnet et Luna** (`analyse.t3` dans `moteur/config.json`).
 

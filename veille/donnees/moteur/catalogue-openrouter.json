@@ -44,7 +44,25 @@
       "entree": 1.25, "sortie": 10.0, "modalites": ["texte", "image", "file", "audio", "video"],
       "gaStable": true, "reasoningCoupable": true, "context": 1048576, "maxSortie": 65536,
       "palier": { "seuilTokens": 200000, "entree": 2.5, "sortie": 15.0 }
+    },
+    "qwen/qwen3.8-omni-flash": {
+      "entree": 0.15, "sortie": 0.47, "modalites": ["texte", "image", "audio", "video"],
+      "reasoningCoupable": true, "context": 1000000, "maxSortie": 131072,
+      "role": "candidat supplémentaire T2 (c, vidéo+son) et T3 — le non-Gemini le moins cher qui lit vidéo+audio",
+      "verifieLe": "2026-09-28 (API live)"
+    },
+    "qwen/qwen3-vl-32b-instruct": {
+      "entree": 0.104, "sortie": 0.416, "modalites": ["texte", "image"],
+      "reasoningCoupable": false, "context": 131072, "maxSortie": 32768,
+      "role": "candidat supplémentaire T2 images (a/b) — ~1,9x moins cher que Luna en entrée, pas de taxe reasoning",
+      "verifieLe": "2026-09-28 (API live)"
     }
   },
-  "aEviter": ["*-latest (alias non épinglés)", "auto-routers"]
+  "balayageNonUS": {
+    "verifieLe": "2026-09-28",
+    "note": "Beaucoup de modèles chinois lisent l'image ; ~46 lisent la vidéo. Seuls Qwen omni-flash, Xiaomi MiMo et Perceptron lisent aussi l'audio. DeepSeek : image seule. Kimi k3 / MiniMax m3 : vidéo sans audio.",
+    "retenus": ["qwen/qwen3.8-omni-flash", "qwen/qwen3-vl-32b-instruct"],
+    "aEviterExemples": ["stealth/space-bunny-alpha (cloaké, prix placeholder 0)", "qwen/qwen3.7-flash (prix par paliers dès 32k tokens)"]
+  },
+  "aEviter": ["*-latest / :free / :online (alias non épinglés)", "auto-routers"]
 }

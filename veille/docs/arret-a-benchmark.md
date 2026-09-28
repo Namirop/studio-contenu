@@ -99,7 +99,19 @@ dans chaque palier. Pour le banc (latence indifférente) : **on épingle Flex** 
 préférences provider OpenRouter — sinon le routage par défaut peut prendre Standard. Prix réel appliqué à
 nos entrées = **0,375 $/Mtok** (nos entrées sont petites, aucun palier au volume ne s'applique).
 
-**Candidats ajoutés** : aucun. Gemini haut de gamme de T3 = **`gemini-3.1-pro-preview`** (ton choix).
+**Gemini haut de gamme de T3** = **`gemini-3.1-pro-preview`** (ton choix).
+
+**Candidats supplémentaires (balayage non-US, vérifiés sur l'API live le 2026-09-28)** — au plus 1 par créneau, comme demandé :
+
+| Créneau | Candidat ajouté | Prix $/Mtok | Modalités | Justification |
+|---|---|---|---|---|
+| T2 (c) vidéo + T3 | `qwen/qwen3.8-omni-flash` | 0,15 / 0,47 | texte+image+**audio+vidéo**, 1M ctx, reasoning coupable | le non-Gemini le moins cher qui lit **vidéo + son** (moins cher que Gemini Flash Flex) |
+| T2 images (a/b) | `qwen/qwen3-vl-32b-instruct` | 0,104 / 0,416 | texte+image, 131k ctx, pas de reasoning | vision **~1,9× moins chère que Luna** en entrée, sans taxe reasoning |
+
+Balayage : beaucoup de modèles chinois lisent l'image, ~46 lisent la vidéo, mais seuls Qwen omni-flash, Xiaomi
+MiMo et Perceptron lisent aussi l'**audio** (DeepSeek = image seule ; Kimi k3 / MiniMax m3 = vidéo sans son).
+Mêmes règles que les autres candidats (même budget de sortie ; un seul échec de schéma = éliminé). Détail dans
+`donnees/moteur/catalogue-openrouter.json`.
 
 ## 5. Plan à sec chiffré (coût du banc émis)
 
@@ -117,8 +129,11 @@ Flash au palier Flex (0,375/1,875)** ; **T3 : 1 image/2 s, 60 max** pour Sonnet 
 | **Total** | | | **~270** | **~2,0 $** |
 
 **Le poste T3 reste dominant** (~1,40 $), tiré par Sonnet à 60 images/vidéo. Le plafond 60 images (au lieu de
-~100 à 1 image/s) a déjà ramené T3 de ~1,87 $ à ~1,40 $. Total banc (collecte 0,40 $ déjà payée + émission
-~2,0 $) ≈ **2,4 $**, sous le plafond 5 $.
+~100 à 1 image/s) a déjà ramené T3 de ~1,87 $ à ~1,40 $.
+
+**Surcoût des 2 candidats non-US : ~+0,04 $** (négligeable) — `qwen3-vl-32b` sur T2 a/b ≈ +0,014 $ ;
+`qwen3.8-omni-flash` sur T2c + T3 ≈ +0,027 $ (les deux sont si peu chers qu'ils pourraient l'emporter à
+l'Arrêt C si la qualité tient). **Émission ~2,05 $**, total banc (collecte 0,40 $ + émission) ≈ **2,45 $**, sous 5 $.
 
 ## 6. Grille or
 
@@ -154,3 +169,5 @@ fiable. Pour T2, la mosaïque (b) l'emporte sur les images séparées (a) à mod
 - **Prix Gemini Flash corrigé** : 3 paliers (Flex 0,375/1,875 retenu, Standard 0,75/3,75, Priority 1,35/6,75).
 - **Champ `dans_niche` + `sous_niche`** ajouté à T1 (jugé depuis transcription + légende vs `niche.description`),
   étiqueté aussi dans la grille or ; au pilote, il limitera les niveaux 2–3 aux contenus dans la niche.
+- **Candidats supplémentaires non-US** (balayage gratuit, vérifiés API) : `qwen/qwen3.8-omni-flash` (T2c + T3,
+  vidéo+son) et `qwen/qwen3-vl-32b-instruct` (T2 images). Surcoût ~+0,04 $. Voir §4/§5.
