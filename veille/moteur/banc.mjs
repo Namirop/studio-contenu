@@ -21,6 +21,7 @@ import { construireMessages, decouperVideo } from "./lib/entrees.mjs";
 import { schemaT2, promptT2 } from "./lib/taches.mjs";
 import { emettreTache, transcrire, framesT3 } from "./lib/runner.mjs";
 import { creerCache } from "./lib/cache.mjs";
+import { scoreOr, coutParColonne, genererJugement, rendreT1, rendreT3 } from "./lib/arretb.mjs";
 
 const racine = dirname(fileURLToPath(import.meta.url));
 const veilleRacine = join(racine, "..");
@@ -368,6 +369,38 @@ async function testApi({ cles }) {
   }
 }
 
+function arretB() {
+  const scores = scoreOr(dataDir);
+  const couts = coutParColonne(dataDir, ["t1", "t2", "t3", "t4"]);
+  // Complétude par colonne : appels réels vs attendus (une colonne incomplète = échec de schéma
+  // ou indisponibilité — voir le journal si présent).
+  const plan = planAsec(chargerJeu(), dataDir).lignes;
+  const attendu = Object.fromEntries(plan.map((l) => [`${l.tache}:${l.colonne}`, l.appels]));
+
+  console.log("=== Scoring or (factuel) ===");
+  const pct = (s, tot) => (tot ? `${Math.round((100 * s) / tot)}%` : "—");
+  console.log("\nT1 :");
+  for (const [col, s] of Object.entries(scores.t1)) {
+    const pm = s.premiers_mots;
+    const nPm = pm.exact + pm.partiel + pm.faux;
+    console.log(`  ${col.padEnd(14)} premiers_mots exact ${pct(pm.exact, nPm)} · dans_niche ${pct(s.dans_niche.ok, s.dans_niche.ok + s.dans_niche.faux)} · sous_niche ${pct(s.sous_niche.ok, s.sous_niche.ok + s.sous_niche.faux)}`);
+  }
+  console.log("\nT2 :");
+  for (const [col, s] of Object.entries(scores.t2)) {
+    const nt = s.texte.exact + s.texte.partiel + s.texte.faux;
+    console.log(`  ${col.padEnd(14)} visage ${pct(s.visage.ok, s.visage.ok + s.visage.faux)} · texte exact ${pct(s.texte.exact, nt)} (part ${s.texte.partiel}) · inventions ${s.inventions}`);
+  }
+  console.log("\n=== Coût réel + complétude par colonne ===");
+  for (const [k, c] of Object.entries(couts)) {
+    const att = attendu[k];
+    const complet = att ? (c.appels >= att ? "✓" : `⚠ ${c.appels}/${att}`) : "?";
+    console.log(`  ${k.padEnd(24)} ${usd(c.cout)} · ${complet}`);
+  }
+  const nT1 = genererJugement(dataDir, "t1", rendreT1);
+  const nT3 = genererJugement(dataDir, "t3", rendreT3);
+  console.log(`\nJugement aveuglé écrit : jugement-t1.md (${nT1} contenus, A–C), jugement-t3.md (${nT3} contenus, A–E). Correspondance dans correspondance.json (ne pas ouvrir avant le verdict).`);
+}
+
 async function main() {
   const { commande, dryRun } = analyserArgs(process.argv.slice(2));
   const config = lireConfig(racine);
@@ -380,6 +413,7 @@ async function main() {
   else if (commande === "preparer") await preparer({ config, cles });
   else if (commande === "emettre") await emettre({ config, cles, dryRun });
   else if (commande === "test-api") await testApi({ cles });
+  else if (commande === "arret-b") arretB();
   else etat({ config, cles, dryRun });
 }
 
