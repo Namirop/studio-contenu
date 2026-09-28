@@ -44,6 +44,7 @@ export async function appelerModele({
   schemaNom = "sortie",
   maxSortie = 1024,
   flex = false,
+  provider = null,
   temperature = 0,
   reasoning = false,
   essaisMax = 4,
@@ -63,7 +64,9 @@ export async function appelerModele({
       json_schema: { name: schemaNom, strict: true, schema: z.toJSONSchema(schema) },
     },
   };
-  if (flex) corps.provider = { sort: "price", allow_fallbacks: true };
+  // `provider` explicite prime (ex. forcer Vertex pour la vidéo base64) ; sinon Flex = le moins cher.
+  if (provider) corps.provider = provider;
+  else if (flex) corps.provider = { sort: "price", allow_fallbacks: true };
 
   let derniereIndispo = null;
   for (let essai = 0; essai < essaisMax; essai++) {

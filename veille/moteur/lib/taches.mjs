@@ -84,13 +84,16 @@ export const promptT4 =
 
 // --- Candidats (modèle OpenRouter, palier Flex pour Gemini) -----------------------------------
 
-const HAIKU = { id: "haiku", modele: "anthropic/claude-haiku-4.5", flex: false };
-const SONNET = { id: "sonnet", modele: "anthropic/claude-sonnet-5", flex: false };
-const LUNA = { id: "luna", modele: "openai/gpt-5.6-luna", flex: false };
-const GEMINI_FLASH = { id: "gemini-flash", modele: "google/gemini-3.7-flash", flex: true };
-const GEMINI_PRO = { id: "gemini-pro", modele: "google/gemini-3.1-pro-preview", flex: true };
-const QWEN_VL = { id: "qwen-vl", modele: "qwen/qwen3-vl-32b-instruct", flex: false };
-const QWEN_OMNI = { id: "qwen-omni", modele: "qwen/qwen3.8-omni-flash", flex: false };
+// reasoning : coupé par défaut ; OBLIGATOIRE sur Gemini 3 (« Reasoning is mandatory for this
+// endpoint and cannot be disabled » — vérifié à l'émission), donc activé pour les Gemini et signalé
+// au rapport (exception prévue par la fiche §6). Le runner élargit alors leur budget de sortie.
+const HAIKU = { id: "haiku", modele: "anthropic/claude-haiku-4.5", flex: false, reasoning: false };
+const SONNET = { id: "sonnet", modele: "anthropic/claude-sonnet-5", flex: false, reasoning: false };
+const LUNA = { id: "luna", modele: "openai/gpt-5.6-luna", flex: false, reasoning: false };
+const GEMINI_FLASH = { id: "gemini-flash", modele: "google/gemini-3.7-flash", flex: true, reasoning: true };
+const GEMINI_PRO = { id: "gemini-pro", modele: "google/gemini-3.1-pro-preview", flex: true, reasoning: true };
+const QWEN_VL = { id: "qwen-vl", modele: "qwen/qwen3-vl-32b-instruct", flex: false, reasoning: false };
+const QWEN_OMNI = { id: "qwen-omni", modele: "qwen/qwen3.8-omni-flash", flex: false, reasoning: false };
 
 export const taches = {
   t1: {

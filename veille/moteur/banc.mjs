@@ -16,6 +16,9 @@ import { telechargerMedias, chargerContenusParId } from "./lib/media.mjs";
 import { analyser } from "./lib/extraction.mjs";
 import { tiktok } from "../lib/sources/tiktok.mjs";
 import { planAsec } from "./lib/emission.mjs";
+import { appelerModele } from "./lib/openrouter.mjs";
+import { construireMessages, decouperVideo } from "./lib/entrees.mjs";
+import { schemaT2, promptT2 } from "./lib/taches.mjs";
 
 const racine = dirname(fileURLToPath(import.meta.url));
 const veilleRacine = join(racine, "..");
@@ -238,6 +241,37 @@ async function emettre({ config, cles, dryRun }) {
   console.log("\n[runner d'émission en construction — pas encore d'appels réels]");
 }
 
+async function testApi({ cles }) {
+  // Test à quelques appels réels (~0,003 $) : vérifie les 3 chemins d'entrée avant les 318 appels.
+  if (!cles.openrouter) {
+    console.error("MOTEUR_OPENROUTER_API_KEY absente : impossible de tester.");
+    process.exitCode = 1;
+    return;
+  }
+  const id = "7682107678453157153"; // laurevread_, 13 s (petit)
+  const mosaique = join(dataDir, "extraction", id, "mosaique.jpg");
+  const clip = decouperVideo(join(dataDir, "videos", `${id}.mp4`), join(dataDir, "tmp-clip.mp4"), 0, 3);
+  const essais = [
+    { nom: "gemini-flash image (mosaïque)", modele: "google/gemini-3.7-flash", flex: true, reasoning: true, medias: [{ type: "image", chemin: mosaique }] },
+    { nom: "gemini-flash vidéo base64 (Flex)", modele: "google/gemini-3.7-flash", flex: true, reasoning: true, medias: [{ type: "video", chemin: clip }] },
+    { nom: "gemini-flash vidéo base64 (Vertex)", modele: "google/gemini-3.7-flash", flex: true, reasoning: true, vertex: true, medias: [{ type: "video", chemin: clip }] },
+    { nom: "qwen-omni vidéo base64", modele: "qwen/qwen3.8-omni-flash", flex: false, medias: [{ type: "video", chemin: clip }] },
+  ];
+  for (const e of essais) {
+    const messages = construireMessages(promptT2, "Transcription 0–3 s : (test)", e.medias);
+    try {
+      const r = await appelerModele({
+        cle: cles.openrouter, modele: e.modele, messages, schema: schemaT2, schemaNom: "t2",
+        maxSortie: 800, flex: e.flex, reasoning: !!e.reasoning, essaisMax: 2,
+        provider: e.vertex ? { order: ["google-vertex"], allow_fallbacks: false } : undefined,
+      });
+      console.log(`✅ ${e.nom} — ${usd(r.coutUsd ?? 0)} · provider ${r.provider ?? "?"} · visage=${r.valeur.visage_premiere_image}`);
+    } catch (err) {
+      console.log(`❌ ${e.nom} — ${err.name}: ${err.message.slice(0, 160)}`);
+    }
+  }
+}
+
 async function main() {
   const { commande, dryRun } = analyserArgs(process.argv.slice(2));
   const config = lireConfig(racine);
@@ -248,6 +282,7 @@ async function main() {
   else if (commande === "extraire") await extraire();
   else if (commande === "commentaires") await commentaires({ config, cles, dryRun });
   else if (commande === "emettre") await emettre({ config, cles, dryRun });
+  else if (commande === "test-api") await testApi({ cles });
   else etat({ config, cles, dryRun });
 }
 
