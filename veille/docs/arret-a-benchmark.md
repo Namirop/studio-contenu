@@ -99,6 +99,10 @@ dans chaque palier. Pour le banc (latence indifférente) : **on épingle Flex** 
 préférences provider OpenRouter — sinon le routage par défaut peut prendre Standard. Prix réel appliqué à
 nos entrées = **0,375 $/Mtok** (nos entrées sont petites, aucun palier au volume ne s'applique).
 
+**Règle Flex (émission)** : une indisponibilité (timeout, 429, surcharge) n'est **pas** un échec de format et ne
+disqualifie pas — on réessaie. Si le palier Flex est indisponible de façon répétée, on **bascule sur Standard**
+(0,75/3,75) et on le **note au rapport avec l'écart de prix**. Seul un échec de format élimine un candidat.
+
 **Gemini haut de gamme de T3** = **`gemini-3.1-pro-preview`** (ton choix).
 
 **Candidats supplémentaires (balayage non-US, vérifiés sur l'API live le 2026-09-28)** — au plus 1 par créneau, comme demandé :

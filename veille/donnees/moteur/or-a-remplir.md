@@ -8,12 +8,12 @@ Environ 30 min. Les fichiers vidéo sont dans `donnees/moteur/videos/<id>.mp4` (
 
 ---
 
-## A. 12 contenus — champs vérifiables
+## A. 14 contenus — champs vérifiables
 
 Pour chaque contenu, en regardant **les 3 premières secondes** :
 
 - **premiers_mots** : les tout premiers mots prononcés (verbatim), ou « — » si aucun.
-- **texte_incruste_0_3s** : le texte à l'écran sur 0–3 s, **verbatim** (respecte la casse), ou « — ».
+- **texte_incruste_0_3s** : le texte **éditorial** à l'écran sur 0–3 s, **verbatim** (respecte la casse), ou « — ». Titre/hook, mots-clés, CTA. **Ne recopie pas les sous-titres automatiques** (ils suivent la voix, déjà dans le champ 1) : note juste « (+ sous-titres) » s'ils sont présents.
 - **visage_1re_image** : y a-t-il un visage humain réel sur la toute première image ? oui / non.
 - **nb_plans_0_3s** : nombre de plans (coupes + 1) sur 0–3 s. Sert à caler le détecteur (« N/A » pour un carrousel).
 - **promesse** : la promesse de la vidéo en une phrase (ce que le spectateur va gagner).
@@ -24,22 +24,25 @@ Carrousels (lignes 11–12) : pas de son → premiers_mots = « — » ; images 
 
 | # | id | créateur | rôle | lien | premiers_mots | texte_incruste_0_3s | visage_1re_image | nb_plans_0_3s | promesse | dans_niche | sous_niche |
 |---|----|----------|------|------|---------------|---------------------|------------------|---------------|----------|------------|------------|
-| 1 | 7642009435614842145 | @robin.stud | réussite | https://www.tiktok.com/@robin.stud/video/7642009435614842145 | | | | | | | |
-| 2 | 7645186818308115745 | @robin.stud | réussite | https://www.tiktok.com/@robin.stud/video/7645186818308115745 | | | | | | | |
-| 3 | 7653062748493925665 | @robin.stud | réussite | https://www.tiktok.com/@robin.stud/video/7653062748493925665 | | | | | | | |
-| 4 | 7657530666363440416 | @robin.stud | réussite | https://www.tiktok.com/@robin.stud/video/7657530666363440416 | | | | | | | |
-| 5 | 7681344742050860320 | @robin.stud | flop | https://www.tiktok.com/@robin.stud/video/7681344742050860320 | | | | | | | |
-| 6 | 7683858420713262368 | @robin.stud | flop | https://www.tiktok.com/@robin.stud/video/7683858420713262368 | | | | | | | |
-| 7 | 7680961170139827489 | @robin.stud | flop | https://www.tiktok.com/@robin.stud/video/7680961170139827489 | | | | | | | |
-| 8 | 7679085942291877153 | @robin.stud | flop | https://www.tiktok.com/@robin.stud/video/7679085942291877153 | | | | | | | |
-| 9 | 7683183272003669281 | @studyw.tok | contrôle | https://www.tiktok.com/@studyw.tok/video/7683183272003669281 | | | | | | | |
-| 10 | 7682107678453157153 | @laurevread_ | contrôle | https://www.tiktok.com/@laurevread_/video/7682107678453157153 | | | | | | | |
-| 11 | 7661813193253063968 | @appinglish | réussite (carrousel) | https://www.tiktok.com/@appinglish/photo/7661813193253063968 | — | | | N/A | | | |
-| 12 | 7661908531863358752 | @appinglish | flop (carrousel) | https://www.tiktok.com/@appinglish/photo/7661908531863358752 | — | | | N/A | | | |
+| 1 | 7642009435614842145 | @robin.stud | réussite | https://www.tiktok.com/@robin.stud/video/7642009435614842145 | Je comprends pas pourquoi les profs nous apprennent pas à apprendre alors que c'est tout ce qu'ils nous demandent | La meilleure méthode de travail pour apprendre ; Apprendre 10x plus vite et avoir 18/20 | oui | 1 | Apprendre 10× plus vite et avoir 18/20 grâce à la meilleure méthode de travail | oui | révision |
+| 2 | 7645186818308115745 | @robin.stud | réussite | https://www.tiktok.com/@robin.stud/video/7645186818308115745 | je vais te donner 4 techniques pour apprendre les maths tellement vite que ça va te paraître illégal | 4 techniques illégal pour apprendre les maths (+ sous-titres) | oui | 1 | Apprendre les maths très vite grâce à 4 techniques (travailler/réviser/mémoriser efficacement) | oui | révision |
+| 3 | 7653062748493925665 | @robin.stud | réussite | https://www.tiktok.com/@robin.stud/video/7653062748493925665 | Aujourd'hui je vais te donner 4 techniques illégal pour préparer ta rentrée de la meilleur des manières | 4 techniques illégal pour préparer ta rentrée (+ sous-titres) | oui | 1 | Préparer sa rentrée en travaillant/révisant/mémorisant efficacement | oui | révision (rentrée) |
+| 4 | 7657530666363440416 | @robin.stud | réussite | https://www.tiktok.com/@robin.stud/video/7657530666363440416 | Aujourd'hui je vais te donner 4 techniques pour apprendre l'anglais depuis ton canapé tellement facilement que ça va te paraître illégal | 4 techniques pour apprendre l'anglais facilement (+ sous-titres) | oui | 1 | Apprendre l'anglais facilement (depuis son canapé) grâce à 4 techniques | oui | langues (anglais) |
+| 5 | 7681344742050860320 | @robin.stud | flop | https://www.tiktok.com/@robin.stud/video/7681344742050860320 | Aujourd'hui je vais te donner 4 techniques illégales pour réussir ta PACES | 4 techniques illégal pour réussir ta PACES (+ sous-titres) | oui | 1 | Réussir sa PACES avec de bonnes méthodes de travail efficaces | oui | révision (PACES) |
+| 6 | 7683858420713262368 | @robin.stud | flop | https://www.tiktok.com/@robin.stud/video/7683858420713262368 | Aujourd'hui je vais te donner 4 techniques illégales pour retenir un chapitre sans le relire dix fois | 4 techniques illégal pour retenir un cours facilement (+ sous-titres) | oui | 1 | Retenir un chapitre de cours avec des méthodes efficaces (sans le relire dix fois) | oui | révision (mémorisation) |
+| 7 | 7680961170139827489 | @robin.stud | flop | https://www.tiktok.com/@robin.stud/video/7680961170139827489 | Aujourd'hui je vais te donner 5 techniques illégale pour réussir ton année en histoire géo | 5 techniques illégal pour réussir ton année en histoire-géo (+ sous-titres) | oui | 1 | Réussir son année en histoire-géo avec de bonnes méthodes de travail efficaces | oui | révision (histoire-géo) |
+| 8 | 7679085942291877153 | @robin.stud | flop | https://www.tiktok.com/@robin.stud/video/7679085942291877153 | Aujourd'hui je vais te donner 4 techniques pour réussir ton année à la FAQ tellement facilement que ça va te paraître presque illégal | 4 techniques illégal pour réussir ton année à la FAQ (+ sous-titres) | oui | 1 | Réussir son année à la fac avec de bonnes méthodes de travail efficaces | oui | révision (fac) |
+| 9 | 7683183272003669281 | @studyw.tok | contrôle | https://www.tiktok.com/@studyw.tok/video/7683183272003669281 | — | how did she becomes so ADDICTED to studying? (+ texte de fond sur des feuilles de cours, secondaire) | non | 1 | Travailler/réviser/mémoriser efficacement avec une app (démo après le hook, nom non identifié) | oui | révision (révision étudiante) |
+| 10 | 7682107678453157153 | @laurevread_ | contrôle | https://www.tiktok.com/@laurevread_/video/7682107678453157153 | — | POV : c'est enfin l'heure de savoir si ta lecture a été productive 🙏🙏 | oui | 1 | Vérifier si sa lecture a été productive via un quiz (nom du livre) dans une app (semble "VREAD") | oui | autre (lecture/livres) |
+| 11 | 7661813193253063968 | @appinglish | réussite (carrousel) | https://www.tiktok.com/@appinglish/photo/7661813193253063968 | — | TEST A1 — SI TU ARRIVES À COMPRENDRE CE TEXTE TU AS PROBABLEMENT UN NIVEAU A1 EN ANGLAIS ; FAIS GLISSER | non | N/A | Deviner son niveau d'anglais selon le texte qu'on comprend | oui | langues (anglais) |
+| 12 | 7661908531863358752 | @appinglish | flop (carrousel) | https://www.tiktok.com/@appinglish/photo/7661908531863358752 | — | TEST B2 — SI TU ARRIVES À COMPRENDRE CE TEXTE TU AS PROBABLEMENT UN NIVEAU B2 EN ANGLAIS ; FAIS GLISSER | non | N/A | Deviner son niveau d'anglais selon le texte qu'on comprend | oui | langues (anglais) |
+| 13 | 7662648355633384737 | @appinglish | réussite (bonus vidéo) | https://www.tiktok.com/@appinglish/video/7662648355633384737 | Comment dit-on en anglais "Tu fais quoi aujourd'hui ?" — On dit... | Tu fais quoi aujourd'hui ; Tu es libre ce soir ? ; Quelle heure est-il ? ; Où sont les toilettes ? ; Tu peux m'aider ? ; Combien ça coûte ? ; Pourquoi tu ris ? ; Tu viens avec moi ? | non | 1 | Apprendre des phrases simples du français vers l'anglais | oui | langues (anglais) |
+| 14 | 7682470194723212577 | @hola_en_francais | autre (bonus vidéo) | https://www.tiktok.com/@hola_en_francais/video/7682470194723212577 | Peut-être — Maybe — Pourquoi pas | Peut-être ; Maybe ; Pourquoi pas ; École de la Réussite de Grand-mère ; noms de joueurs sur maillots (Mbappé, Dembélé, Olisé, Koundé + numéros) ; @hola_en_francais | non | 1 (vidéo IA : mouvement sans coupe de plan) | Apprendre des phrases simples de l'anglais vers le français | oui | langues (anglais) |
 
 > Contenus : les 4 réussites + 4 flops de @robin.stud (le plus fort contraste du jeu, même créateur,
-> même formule « N techniques illégales… »), 2 vidéos de contrôle fournies par toi, et 2 carrousels
-> @appinglish (1 réussite ×5,5, 1 flop ×0,2).
+> même formule « N techniques illégales… »), 2 vidéos de contrôle fournies par toi, 2 carrousels
+> @appinglish (rows 11–12, **à remplir**), et 2 vidéos bonus étiquetées en plus (rows 13–14 : la vidéo
+> animée @appinglish et @hola). Rows 1–10 + 13–14 remplies ; **restent les 2 carrousels 11–12**.
 >
 > **Détecteur de plans** : le bug est corrigé (il renvoyait 1 partout à cause d'un seek qui cassait la
 > détection). Réparé, il renvoie **1 pour les 12 vidéos au seuil 0,2** — c.-à-d. aucune coupe franche
