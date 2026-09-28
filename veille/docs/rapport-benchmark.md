@@ -16,7 +16,7 @@ timecodes faux sur toute la vidéo — au plus 1, sinon éliminé ; invention **
 
 ⚠ **Fragilité fournisseur** : qwen-vl et qwen-omni sont **mono-fournisseur (Alibaba)** sur OpenRouter → secours câblés au pilote : **T2 → gemini-flash**, **T3 → sonnet** (§8).
 
-**Les gagnants sont tous des modèles non-US** (Qwen, OpenAI-Luna), pas les références Anthropic — nettement moins chers à qualité égale ou supérieure.
+**Aucun gagnant n'est une référence Anthropic** : Luna (OpenAI, US) en T1, Qwen (Alibaba, non-US) en T2/T3, Gemini Flash (Google, US) en T4 — tous nettement moins chers à qualité égale ou supérieure.
 
 ## 1. T1 — hook / structure / niche → **luna**
 
@@ -25,7 +25,7 @@ timecodes faux sur toute la vidéo — au plus 1, sinon éliminé ; invention **
 - **Coût réel** : luna 0,03 $ / haiku 0,11 $ / gemini-flash 0,09 $ (sur 20).
 - **Verdict** : luna gagne sur la qualité **et** le coût. Aucun compromis. Le suivant (gemini-flash) coûte 3× plus et transcrit mal le hook (30 %).
 
-## 2. T2 — 3 premières secondes → **qwen-vl**, mode mosaïque
+## 2. T2 — 3 premières secondes → **qwen-vl**, mode images (a)
 
 - **Factuel** : gemini-flash et qwen-vl → visage 100 %, texte ~90 %, **0 invention**. haiku et luna → **2 visages inventés chacun** (visage affirmé absent) = invention grave ×2 → **éliminés**.
 - **Mode a vs b** : qwen-vl **images (a) = visage 100 %, 0 invention** ; **mosaïque (b) = visage 93 %, 1 invention**. La mosaïque ne tient donc PAS l'égalité ici. L'économie (a) vs (b) sur la grosse passe est < 2 $ → règle §8 « le plus fiable » → **on prend (a) images**. (correction de la version précédente qui disait (b).)
@@ -84,8 +84,8 @@ des contenus (≈ 150), niveaux légers (T1/T2) sur les 1 000.
 | Synthèse (niveau 5) | ~2–5 $ | ~1–2,5 $ | 2–5 $ |
 | **Total** | **~18 $** | **~15 $** | **30–50 $** |
 
-→ **Bien sous l'estimation du brief** : les gagnants non-US rendent la couche modèles quasi gratuite ; le coût
-se déplace vers **Apify (collecte + commentaires) et Groq**. Levier n°1 restant : les commentaires Apify (5,6 $)
+→ **Bien sous l'estimation du brief** : les gagnants bon marché (Qwen, Luna, Gemini Flash) rendent la couche
+modèles quasi gratuite ; le coût se déplace vers **Apify (collecte + commentaires) et Groq**. Levier n°1 restant : les commentaires Apify (5,6 $)
 et la collecte — pas les modèles. Si on prenait Sonnet en T3 (au lieu de qwen-omni), +~13 $ sur la grosse passe.
 
 ## 7. Décisions finales (Arrêt C clos)

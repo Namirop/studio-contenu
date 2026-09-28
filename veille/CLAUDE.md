@@ -111,6 +111,13 @@ commentaires/vidéo 0,004 $.
 
 ## État et à faire
 
+- **Moteur de hooks — Phase 0 (benchmark) CLOSE** (voir `docs/rapport-benchmark.md`). Code du banc
+  dans `moteur/` (réutilisable au pilote). Gagnants par tâche : **T1 luna**, **T2 qwen-vl images (a)**,
+  **T3 qwen-omni** (verbatim réinjecté du Groq au pilote), **T4 gemini-flash Flex** ; secours T2 gemini-flash,
+  T3 sonnet. Sonnet 5.5 réservé au pilote (grille passe 1 + synthèse). Banc réel **3,95 $** ; grosse passe
+  projetée **~15–18 $** (coût dominé par Apify/Groq, pas les modèles). Correctifs déjà en place (framesT3,
+  comptage des échecs, retry format, disjoncteur, palier Flex Gemini + reasoning obligatoire, mono-fournisseur
+  Qwen). **Prochaine étape : Phase 1 pilote** (`docs/phase-1-pilote.md`).
 - **API officielle Meta** (`lib/meta.mjs`, `ads_archive`) prête mais **non branchée** :
   `sourceUE: "auto"` ne s'en sert que si `META_ACCESS_TOKEN` est défini (vide aujourd'hui).
   L'activer donnerait une collecte UE gratuite.
