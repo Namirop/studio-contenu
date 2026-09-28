@@ -125,6 +125,8 @@ def main() -> None:
     # Passe 3, facultative : une image par seconde sur toute la vidéo, pour une chronologie fine.
     p.add_argument("--chronologie-images-max", type=int, default=0)
     p.add_argument("--chronologie-resolution", type=int, default=384)
+    # Fenêtre (secondes) sur laquelle compter les plans du hook, pour le banc. Défaut = hook.
+    p.add_argument("--plans-hook-secondes", type=float, default=None)
     args = p.parse_args()
 
     travail = Path(args.travail)
@@ -156,6 +158,17 @@ def main() -> None:
                 max_frames=args.chronologie_images_max,
             )
 
+        # Plans sur la fenêtre du hook (détection de plans restreinte à 0–N s) : le banc s'en sert
+        # pour « nombre de plans sur 0–3 s », jamais demandé aux modèles (la grille or le vérifie).
+        fenetre_hook = args.plans_hook_secondes if args.plans_hook_secondes is not None else args.hook_secondes
+        nb_plans_hook = None
+        if duree:
+            candidats_hook = frames.extract_scene_candidates(
+                args.video, travail / "plans_hook", resolution=args.plan_resolution,
+                max_frames=None, start_seconds=0.0, end_seconds=min(fenetre_hook, duree),
+            )
+            nb_plans_hook = len(candidats_hook)
+
         segments, erreur_transcription = None, None
         cle = os.environ.get("GROQ_API_KEY", "").strip()
         if not meta["has_audio"]:
@@ -186,6 +199,9 @@ def main() -> None:
         "nb_plans": nb_plans,
         "coupes": coupes,
         "coupes_par_s": round(coupes / duree, 3) if duree else None,
+        "coupes_par_min": round(coupes / duree * 60, 2) if duree else None,
+        "nb_plans_hook": nb_plans_hook,
+        "coupes_hook": (nb_plans_hook - 1) if nb_plans_hook else None,
         "empreinte": empreinte_premiere_image([f["path"] for f in hook]) if hook else None,
         "transcription": segments,
         "transcription_erreur": erreur_transcription,

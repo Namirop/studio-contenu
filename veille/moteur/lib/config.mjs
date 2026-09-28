@@ -28,6 +28,24 @@ const Config = z.object({
   }),
   // Comptes TikTok suivis (identifiants sans @). Rien de propre à la niche n'est en dur dans le code.
   comptes: z.array(z.string().regex(/^[^@\s]+$/, "compte sans @ ni espace")).min(1),
+  // Paramètres de collecte du jeu (banc). Le plafond Apify borne la dépense de l'Arrêt A.
+  collecte: z.object({
+    plafondApifyUsd: z.number().positive(),
+    contenusParPrincipal: z.number().int().positive(),
+    principaux: z.array(z.string().regex(/^[^@\s]+$/)).length(2),
+    autreCreateur: z.string().regex(/^[^@\s]+$/),
+    contenusAutre: z.number().int().positive(),
+    videosRomain: z.array(z.string().url()).min(1),
+  }),
+  // Composition du jeu figé (§5.2 de la fiche).
+  jeu: z.object({
+    tailleTotale: z.number().int().positive(),
+    parPrincipal: z.number().int().positive(),
+    reussitesParPrincipal: z.number().int().positive(),
+    flopsParPrincipal: z.number().int().positive(),
+    autres: z.number().int().positive(),
+    flopAgeMinJours: z.number().int().min(0),
+  }),
 });
 
 export function lireConfig(racine) {

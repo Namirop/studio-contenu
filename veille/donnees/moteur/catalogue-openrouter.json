@@ -1,0 +1,42 @@
+{
+  "verifieLe": "2026-09-28",
+  "source": "https://openrouter.ai/api/v1/models (JSON public)",
+  "prixUsdParMTok": "entree/sortie par million de tokens (l'API donne par token, ×1e6)",
+  "geminiVideoNativeViaOpenRouter": true,
+  "geminiVideoNote": "mp4 accepté en base64 data-URL ; envoi par URL limité à YouTube côté AI Studio. Donc PAS de clé Google directe nécessaire.",
+  "geminiVideoFacturation": "vidéo facturée en tokens d'entrée au tarif prompt ; ~100 tok/s (basse résolution) à ~300 tok/s (haute) ; media_resolution pilote le coût. Pas de barème par seconde chez OpenRouter.",
+  "modeles": {
+    "anthropic/claude-haiku-4.5": {
+      "entree": 1.0, "sortie": 5.0, "modalites": ["texte", "image", "file"],
+      "reasoningCoupable": true, "context": 200000, "maxSortie": 64000,
+      "cacheLectureEcriture": [0.1, 1.25], "ecartReference": 0
+    },
+    "anthropic/claude-sonnet-5": {
+      "entree": 2.0, "sortie": 10.0, "modalites": ["texte", "image", "file"],
+      "reasoningCoupable": true, "context": 1000000, "maxSortie": 128000,
+      "cacheLectureEcriture": [0.2, 2.5], "ecartReference": 0
+    },
+    "openai/gpt-5.6-luna": {
+      "entree": 0.2, "sortie": 1.2, "modalites": ["texte", "image", "file"],
+      "pasDeVideo": true, "pasDAudio": true,
+      "reasoningCoupable": true, "context": 1050000, "maxSortie": 128000,
+      "palier": { "seuilTokens": 272000, "entree": 0.4, "sortie": 1.8 }
+    },
+    "google/gemini-3.7-flash": {
+      "entree": 0.75, "sortie": 3.75, "modalites": ["texte", "image", "video", "file", "audio"],
+      "reasoningCoupable": true, "context": 1048576, "maxSortie": 65536, "audioUsdParMTok": 0.75
+    },
+    "google/gemini-3.1-pro-preview": {
+      "entree": 2.0, "sortie": 12.0, "modalites": ["texte", "image", "video", "file", "audio"],
+      "preview": true, "reasoningMinimalNonCoupable": "à confirmer côté Google",
+      "context": 1048576, "maxSortie": 65536,
+      "palier": { "seuilTokens": 200000, "entree": 4.0, "sortie": 18.0 }
+    },
+    "google/gemini-2.5-pro": {
+      "entree": 1.25, "sortie": 10.0, "modalites": ["texte", "image", "file", "audio", "video"],
+      "gaStable": true, "reasoningCoupable": true, "context": 1048576, "maxSortie": 65536,
+      "palier": { "seuilTokens": 200000, "entree": 2.5, "sortie": 15.0 }
+    }
+  },
+  "aEviter": ["*-latest (alias non épinglés)", "auto-routers"]
+}

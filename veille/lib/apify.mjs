@@ -235,6 +235,22 @@ export async function lancerRun({ token, actor, entree, maxItems, plafondUsd, de
   return { statut: run.status, runId: run.id, items: items.filter(garder) };
 }
 
+/**
+ * Coût réel facturé d'un run terminé (`usageTotalUsd`), lu sur l'API Apify. Sert au moteur, qui
+ * journalise le coût réel du run plutôt qu'une estimation. Rend `null` si l'info est illisible
+ * (l'appelant retombe alors sur son estimation).
+ */
+export async function coutRun(token, runId) {
+  try {
+    const reponse = await fetch(`${API}/actor-runs/${runId}`, { headers: { Authorization: `Bearer ${token}` } });
+    if (!reponse.ok) return null;
+    const data = (await reponse.json()).data ?? {};
+    return typeof data.usageTotalUsd === "number" ? data.usageTotalUsd : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Réessaie sur erreur réseau, 429 et 5xx ; rend la réponse sinon. */
 async function avecReprise(requete, essais = 4) {
   for (let i = 0; ; i++) {

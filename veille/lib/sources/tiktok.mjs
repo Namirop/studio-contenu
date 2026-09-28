@@ -17,7 +17,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { lancerRun, parLots } from "../apify.mjs";
+import { lancerRun, parLots, coutRun } from "../apify.mjs";
 
 const ACTORS = {
   clockworks: "clockworks~tiktok-scraper",
@@ -339,5 +339,63 @@ export const tiktok = {
       parPost.set(id, siens.sort((a, b) => (b.diggCount ?? 0) - (a.diggCount ?? 0)).slice(0, n));
     }
     return parPost;
+  },
+
+  // --- Collecte pour le moteur (banc Phase 0) ---------------------------------------------------
+  // Le moteur ne lit les contenus QUE par ces méthodes : elles rendent le format commun
+  // (depuisTiktok) et gardent tout appel Apify ici, dans la source. `plafondUsd` borne la charge
+  // réelle du run (maxTotalChargeUsd) ; le coût réel du run est lu sur l'API (usageTotalUsd) et
+  // retombe sur l'estimation si illisible. Additif : la veille hebdomadaire n'appelle rien de ceci.
+
+  /**
+   * Profil complet d'un créateur : les `nombre` derniers contenus (vidéos ET carrousels) au format
+   * commun, plus les items bruts (pour l'audit champ×remplissage du §5.1) et le coût réel. Les
+   * épinglées sont gardées par défaut (le banc doit pouvoir les repérer) ; la date n'est pas filtrée.
+   */
+  async collecterProfil({ compte, pays, nombre, cles, plafondUsd, aujourdhui, avecEpinglees = true }) {
+    if (!cles.apify) throw new Error("APIFY_TOKEN absent : collecte impossible");
+    const run = await lancerRun({
+      token: cles.apify,
+      actor: ACTORS.clockworks,
+      garder: estUneVideo,
+      delaiMaxMs: 15 * 60_000,
+      entree: {
+        profiles: [compte],
+        resultsPerPage: nombre,
+        profileSorting: "latest",
+        excludePinnedPosts: !avecEpinglees,
+        shouldDownloadSlideshowImages: true,
+      },
+      maxItems: nombre,
+      plafondUsd,
+    });
+    return {
+      contenus: run.items.map((i) => depuisTiktok(i, pays, aujourdhui)),
+      bruts: run.items,
+      coutReel: await coutRun(cles.apify, run.runId),
+      runId: run.runId,
+      statut: run.statut,
+    };
+  },
+
+  /** Contenus précis par URL de post (vidéos fournies à la main), au format commun. */
+  async collecterPosts({ urls, pays, cles, plafondUsd, aujourdhui }) {
+    if (!cles.apify) throw new Error("APIFY_TOKEN absent : collecte impossible");
+    const run = await lancerRun({
+      token: cles.apify,
+      actor: ACTORS.clockworks,
+      garder: estUneVideo,
+      delaiMaxMs: 15 * 60_000,
+      entree: { postURLs: urls, shouldDownloadSlideshowImages: true },
+      maxItems: urls.length,
+      plafondUsd,
+    });
+    return {
+      contenus: run.items.map((i) => depuisTiktok(i, pays, aujourdhui)),
+      bruts: run.items,
+      coutReel: await coutRun(cles.apify, run.runId),
+      runId: run.runId,
+      statut: run.statut,
+    };
   },
 };

@@ -22,5 +22,25 @@
     "mrmalalenglish",
     "erina..smr",
     "tresor.english"
-  ]
+  ],
+  "collecte": {
+    "plafondApifyUsd": 0.5,
+    "contenusParPrincipal": 50,
+    "principaux": ["appinglish", "robin.stud"],
+    "autreCreateur": "hola_en_francais",
+    "contenusAutre": 12,
+    "videosRomain": [
+      "https://www.tiktok.com/@laurevread_/video/7682107678453157153",
+      "https://www.tiktok.com/@studyw.tok/video/7683183272003669281",
+      "https://www.tiktok.com/@slowinternetclub/photo/7690060477006679326"
+    ]
+  },
+  "jeu": {
+    "tailleTotale": 20,
+    "parPrincipal": 8,
+    "reussitesParPrincipal": 4,
+    "flopsParPrincipal": 4,
+    "autres": 4,
+    "flopAgeMinJours": 7
+  }
 }

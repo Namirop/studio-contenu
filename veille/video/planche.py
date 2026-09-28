@@ -6,7 +6,11 @@ Usage :
   python planche.py video  <video.mp4> <sortie.jpg> [--images 10] [--police chemin.ttf]
   python planche.py images <sortie.jpg> <image1> <image2> ... [--police chemin.ttf]
 
-Bibliothèque standard + ffmpeg. Les vignettes font 360×640 (format vertical), 5 par ligne.
+Options communes : --colonnes N (images par ligne), --largeur / --hauteur (taille d'une vignette).
+Par défaut, les vignettes font 360×640 (format vertical), 5 par ligne. Le moteur s'en sert pour la
+mosaïque 3×3 (--colonnes 3) avec une cellule plus petite (moins de tokens image).
+
+Bibliothèque standard + ffmpeg.
 """
 from __future__ import annotations
 
@@ -27,8 +31,11 @@ def echapper_filtre(texte: str) -> str:
 
 
 def filtre_vignette(etiquette: str, police: str | None) -> str:
+    # force_divisible_by=2 : arrondit les dimensions réduites vers le bas (≤ cible), sinon un
+    # dépassement d'1 px après « decrease » fait échouer pad (« Padded dimensions cannot be
+    # smaller than input dimensions »).
     cadre = (
-        f"scale={LARGEUR}:{HAUTEUR}:force_original_aspect_ratio=decrease,"
+        f"scale={LARGEUR}:{HAUTEUR}:force_original_aspect_ratio=decrease:force_divisible_by=2,"
         f"pad={LARGEUR}:{HAUTEUR}:(ow-iw)/2:(oh-ih)/2:color=black"
     )
     if not police or not Path(police).exists():
@@ -99,7 +106,19 @@ def main() -> None:
     p.add_argument("args", nargs="+")
     p.add_argument("--images", type=int, default=10)
     p.add_argument("--police", default=None)
+    p.add_argument("--colonnes", type=int, default=None, help="images par ligne (défaut 5)")
+    p.add_argument("--largeur", type=int, default=None, help="largeur d'une vignette (défaut 360)")
+    p.add_argument("--hauteur", type=int, default=None, help="hauteur d'une vignette (défaut 640)")
     a = p.parse_args()
+
+    # Réglages de grille surchargés par la ligne de commande (mosaïque 3×3 du moteur, p.ex.).
+    global LARGEUR, HAUTEUR, PAR_LIGNE
+    if a.colonnes:
+        PAR_LIGNE = a.colonnes
+    if a.largeur:
+        LARGEUR = a.largeur
+    if a.hauteur:
+        HAUTEUR = a.hauteur
 
     travail = Path(tempfile.mkdtemp(prefix="planche-"))
     try:
