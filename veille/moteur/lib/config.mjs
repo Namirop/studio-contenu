@@ -13,6 +13,22 @@ const Config = z.object({
     nom: z.string().min(1),
     langue: z.string().regex(/^[a-z]{2}$/),
     pays: z.string().regex(/^[A-Z]{2}$/),
+    // Sert à juger dans_niche / sous_niche (T1) et à remplir la grille or.
+    description: z.string().min(1),
+    sousNiches: z.array(z.string().min(1)).min(1),
+  }),
+  // Décisions d'analyse figées à l'Arrêt A (consommées par les tâches T1–T4 à l'émission).
+  analyse: z.object({
+    t3: z.object({
+      imagesParSeconde: z.number().positive(),
+      imagesMax: z.number().int().positive(),
+      geminiHautDeGamme: z.string().min(1),
+    }),
+    geminiFlash: z.object({
+      palier: z.string().min(1),
+      entreeUsdParMTok: z.number().positive(),
+      sortieUsdParMTok: z.number().positive(),
+    }),
   }),
   plafonds: z.object({
     // Plafond dur du banc, tout compris (Apify + Groq + modèles), sur toute la phase.

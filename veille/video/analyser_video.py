@@ -65,6 +65,21 @@ def recouvrement(a: list[tuple[float, float]], b: list[tuple[float, float]]) -> 
     return sum(max(0.0, min(f1, f2) - max(d1, d2)) for d1, f1 in a for d2, f2 in b)
 
 
+def compter_plans_fenetre(video: str, fenetre: float, seuil: float) -> int:
+    """Nombre de plans sur [0, fenetre] : coupes détectées avant `fenetre`, plus le plan initial.
+
+    La détection se fait sur TOUTE la vidéo, sans seek : un `-ss` avant `-i` (seek rapide) casse la
+    détection de scène (elle ne renvoie plus que la première image). On lit les instants des coupes
+    et on compte celles qui tombent dans la fenêtre. `seuil` = sensibilité (plus bas = plus de coupes)."""
+    resultat = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-nostats", "-i", video, "-an",
+         "-vf", f"select='gt(scene,{seuil})',showinfo", "-vsync", "vfr", "-f", "null", "-"],
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+    )
+    coupes = [float(m.group(1)) for m in re.finditer(r"pts_time:([0-9.]+)", resultat.stderr)]
+    return 1 + sum(1 for t in coupes if 0.0 < t <= fenetre)
+
+
 def complement(intervalles: list[tuple[float, float]], duree: float) -> list[tuple[float, float]]:
     trous, curseur = [], 0.0
     for d, f in sorted(intervalles):
@@ -127,6 +142,8 @@ def main() -> None:
     p.add_argument("--chronologie-resolution", type=int, default=384)
     # Fenêtre (secondes) sur laquelle compter les plans du hook, pour le banc. Défaut = hook.
     p.add_argument("--plans-hook-secondes", type=float, default=None)
+    # Seuil de détection de plan (sensibilité). À caler sur la grille or avant l'émission.
+    p.add_argument("--scene-threshold", type=float, default=frames.SCENE_THRESHOLD)
     args = p.parse_args()
 
     travail = Path(args.travail)
@@ -158,16 +175,10 @@ def main() -> None:
                 max_frames=args.chronologie_images_max,
             )
 
-        # Plans sur la fenêtre du hook (détection de plans restreinte à 0–N s) : le banc s'en sert
-        # pour « nombre de plans sur 0–3 s », jamais demandé aux modèles (la grille or le vérifie).
+        # Plans sur la fenêtre du hook : le banc s'en sert pour « nombre de plans sur 0–3 s », jamais
+        # demandé aux modèles (la grille or le vérifie). Détection sans seek (voir compter_plans_fenetre).
         fenetre_hook = args.plans_hook_secondes if args.plans_hook_secondes is not None else args.hook_secondes
-        nb_plans_hook = None
-        if duree:
-            candidats_hook = frames.extract_scene_candidates(
-                args.video, travail / "plans_hook", resolution=args.plan_resolution,
-                max_frames=None, start_seconds=0.0, end_seconds=min(fenetre_hook, duree),
-            )
-            nb_plans_hook = len(candidats_hook)
+        nb_plans_hook = compter_plans_fenetre(args.video, min(fenetre_hook, duree), args.scene_threshold) if duree else None
 
         segments, erreur_transcription = None, None
         cle = os.environ.get("GROQ_API_KEY", "").strip()

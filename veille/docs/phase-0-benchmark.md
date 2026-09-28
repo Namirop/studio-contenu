@@ -83,7 +83,7 @@ Les candidats ci-dessous sont un point de départ. CC peut en ajouter **un** par
 
 Entrée : transcription horodatée + légende (+ image de couverture). Pour un carrousel : texte des slides (lu sur les images par le même modèle si nécessaire) + légende.
 
-Sortie JSON : premiers mots prononcés, promesse en une phrase, hook décrit librement en une phrase, **sujet** en quelques mots (séparé du hook : « N techniques illégales pour X » a un hook et un sujet), structure du script en étapes, seconde où la promesse est tenue.
+Sortie JSON : premiers mots prononcés, promesse en une phrase, hook décrit librement en une phrase, **sujet** en quelques mots (séparé du hook : « N techniques illégales pour X » a un hook et un sujet), structure du script en étapes, seconde où la promesse est tenue, **`dans_niche`** (oui / non / partiel) et **`sous_niche`** (langues / révision / autre) jugés depuis la transcription + la légende par rapport à `niche.description` de `moteur/config.json`. Ce champ est étiqueté aussi dans la grille or ; au pilote, il servira à ne lancer les niveaux 2–3 que sur les contenus dans la niche.
 
 Candidats : `anthropic/claude-haiku-4.5` (référence), `openai/gpt-5.6-luna`, `google/gemini-3.7-flash`.
 
@@ -109,10 +109,12 @@ Sortie JSON : chronologie plan par plan (début, fin, ce qu'on voit, ce qu'on en
 
 Candidats :
 
-- `anthropic/claude-sonnet-5` (réf.) : images à 1 image/s sur toute la durée + transcription complète ;
+- `anthropic/claude-sonnet-5` (réf.) : images à **1 image / 2 s, 60 max**, + transcription complète ;
 - Gemini 3.7 Flash en vidéo native, son compris ;
-- le modèle Gemini de gamme supérieure disponible (ID à vérifier) en vidéo native ;
-- Luna : images à 1 image/s + transcription.
+- `google/gemini-3.1-pro-preview` (le Gemini de gamme supérieure) en vidéo native ;
+- Luna : images à **1 image / 2 s, 60 max** (même cadence que Sonnet) + transcription.
+
+Cadence et plafond d'images **identiques pour Sonnet et Luna** (`analyse.t3` dans `moteur/config.json`).
 
 Vérifier aussi comment le coût d'une vidéo native est compté (tokens par seconde, résolution choisie) et le rapporter.
 

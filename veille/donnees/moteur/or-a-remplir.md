@@ -8,33 +8,43 @@ Environ 30 min. Les fichiers vidéo sont dans `donnees/moteur/videos/<id>.mp4` (
 
 ---
 
-## A. 10 contenus — champs vérifiables
+## A. 12 contenus — champs vérifiables
 
 Pour chaque contenu, en regardant **les 3 premières secondes** :
 
 - **premiers_mots** : les tout premiers mots prononcés (verbatim), ou « — » si aucun.
 - **texte_incruste_0_3s** : le texte à l'écran sur 0–3 s, **verbatim** (respecte la casse), ou « — ».
 - **visage_1re_image** : y a-t-il un visage humain réel sur la toute première image ? oui / non.
-- **nb_plans_0_3s** : nombre de plans (coupes + 1) sur 0–3 s. Sert à vérifier le détecteur.
+- **nb_plans_0_3s** : nombre de plans (coupes + 1) sur 0–3 s. Sert à caler le détecteur (« N/A » pour un carrousel).
 - **promesse** : la promesse de la vidéo en une phrase (ce que le spectateur va gagner).
+- **dans_niche** : le contenu est-il dans la niche décrite dans `moteur/config.json` (mémorisation / révision / répétition espacée / langues) ? oui / non / partiel.
+- **sous_niche** : langues / révision / autre.
 
-| # | id | créateur | rôle | lien | premiers_mots | texte_incruste_0_3s | visage_1re_image | nb_plans_0_3s | promesse |
-|---|----|----------|------|------|---------------|---------------------|------------------|---------------|----------|
-| 1 | 7642009435614842145 | @robin.stud | réussite | https://www.tiktok.com/@robin.stud/video/7642009435614842145 | | | | | |
-| 2 | 7645186818308115745 | @robin.stud | réussite | https://www.tiktok.com/@robin.stud/video/7645186818308115745 | | | | | |
-| 3 | 7653062748493925665 | @robin.stud | réussite | https://www.tiktok.com/@robin.stud/video/7653062748493925665 | | | | | |
-| 4 | 7657530666363440416 | @robin.stud | réussite | https://www.tiktok.com/@robin.stud/video/7657530666363440416 | | | | | |
-| 5 | 7681344742050860320 | @robin.stud | flop | https://www.tiktok.com/@robin.stud/video/7681344742050860320 | | | | | |
-| 6 | 7683858420713262368 | @robin.stud | flop | https://www.tiktok.com/@robin.stud/video/7683858420713262368 | | | | | |
-| 7 | 7680961170139827489 | @robin.stud | flop | https://www.tiktok.com/@robin.stud/video/7680961170139827489 | | | | | |
-| 8 | 7679085942291877153 | @robin.stud | flop | https://www.tiktok.com/@robin.stud/video/7679085942291877153 | | | | | |
-| 9 | 7683183272003669281 | @studyw.tok | contrôle | https://www.tiktok.com/@studyw.tok/video/7683183272003669281 | | | | | |
-| 10 | 7682107678453157153 | @laurevread_ | contrôle | https://www.tiktok.com/@laurevread_/video/7682107678453157153 | | | | | |
+Carrousels (lignes 11–12) : pas de son → premiers_mots = « — » ; images dans `donnees/moteur/images/<id>/`.
 
-> Contenus choisis : les 4 réussites + 4 flops de @robin.stud (le plus fort contraste du jeu, même
-> créateur, même formule de hook « N techniques illégales… ») + 2 vidéos de contrôle fournies par toi.
-> Le détecteur de plans a annoncé **1 plan sur 0–3 s pour les 12 vidéos** — probablement un
-> sous-comptage (studyw.tok fait 42 coupes/min au total). Tes valeurs `nb_plans_0_3s` trancheront.
+| # | id | créateur | rôle | lien | premiers_mots | texte_incruste_0_3s | visage_1re_image | nb_plans_0_3s | promesse | dans_niche | sous_niche |
+|---|----|----------|------|------|---------------|---------------------|------------------|---------------|----------|------------|------------|
+| 1 | 7642009435614842145 | @robin.stud | réussite | https://www.tiktok.com/@robin.stud/video/7642009435614842145 | | | | | | | |
+| 2 | 7645186818308115745 | @robin.stud | réussite | https://www.tiktok.com/@robin.stud/video/7645186818308115745 | | | | | | | |
+| 3 | 7653062748493925665 | @robin.stud | réussite | https://www.tiktok.com/@robin.stud/video/7653062748493925665 | | | | | | | |
+| 4 | 7657530666363440416 | @robin.stud | réussite | https://www.tiktok.com/@robin.stud/video/7657530666363440416 | | | | | | | |
+| 5 | 7681344742050860320 | @robin.stud | flop | https://www.tiktok.com/@robin.stud/video/7681344742050860320 | | | | | | | |
+| 6 | 7683858420713262368 | @robin.stud | flop | https://www.tiktok.com/@robin.stud/video/7683858420713262368 | | | | | | | |
+| 7 | 7680961170139827489 | @robin.stud | flop | https://www.tiktok.com/@robin.stud/video/7680961170139827489 | | | | | | | |
+| 8 | 7679085942291877153 | @robin.stud | flop | https://www.tiktok.com/@robin.stud/video/7679085942291877153 | | | | | | | |
+| 9 | 7683183272003669281 | @studyw.tok | contrôle | https://www.tiktok.com/@studyw.tok/video/7683183272003669281 | | | | | | | |
+| 10 | 7682107678453157153 | @laurevread_ | contrôle | https://www.tiktok.com/@laurevread_/video/7682107678453157153 | | | | | | | |
+| 11 | 7661813193253063968 | @appinglish | réussite (carrousel) | https://www.tiktok.com/@appinglish/photo/7661813193253063968 | — | | | N/A | | | |
+| 12 | 7661908531863358752 | @appinglish | flop (carrousel) | https://www.tiktok.com/@appinglish/photo/7661908531863358752 | — | | | N/A | | | |
+
+> Contenus : les 4 réussites + 4 flops de @robin.stud (le plus fort contraste du jeu, même créateur,
+> même formule « N techniques illégales… »), 2 vidéos de contrôle fournies par toi, et 2 carrousels
+> @appinglish (1 réussite ×5,5, 1 flop ×0,2).
+>
+> **Détecteur de plans** : le bug est corrigé (il renvoyait 1 partout à cause d'un seek qui cassait la
+> détection). Réparé, il renvoie **1 pour les 12 vidéos au seuil 0,2** — c.-à-d. aucune coupe franche
+> dans les 3 premières secondes à ce seuil. Il est maintenant sensible au seuil (ex. laurevread_ : 1 à
+> 0,2 → 4 à 0,05). **Tes valeurs `nb_plans_0_3s` fixeront le seuil** avant l'émission.
 
 ---
 

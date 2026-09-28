@@ -2,7 +2,21 @@
   "niche": {
     "nom": "apprentissage-memorisation",
     "langue": "fr",
-    "pays": "FR"
+    "pays": "FR",
+    "description": "Apprendre et surtout RETENIR : mémorisation, révision, répétition espacée, méthodes d'étude, apprentissage des langues. Cœur de cible : élèves/étudiants et apprenants de langues qui veulent ne plus oublier ce qu'ils étudient.",
+    "sousNiches": ["langues", "revision", "autre"]
+  },
+  "analyse": {
+    "t3": {
+      "imagesParSeconde": 0.5,
+      "imagesMax": 60,
+      "geminiHautDeGamme": "google/gemini-3.1-pro-preview"
+    },
+    "geminiFlash": {
+      "palier": "flex",
+      "entreeUsdParMTok": 0.375,
+      "sortieUsdParMTok": 1.875
+    }
   },
   "plafonds": {
     "plafondBancUsd": 5,

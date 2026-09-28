@@ -21,6 +21,8 @@ export const REGLAGES_DEFAUT = {
   hookResolution: 512,
   planResolution: 512,
   plansHookSecondes: 3,
+  // Seuil de détection de plan (null = défaut du vendor, 0.20). À caler sur la grille or.
+  sceneThreshold: null,
   // Cellule de la mosaïque (format vertical réduit : 3×256 = 768 px de large, peu de tokens).
   mosaiqueLargeur: 256,
   mosaiqueHauteur: 455,
@@ -79,6 +81,7 @@ export async function analyser({ video, sortieDir, racineVideo, reglages = {} })
       "--hook-resolution", String(r.hookResolution),
       "--plan-resolution", String(r.planResolution),
       "--plans-hook-secondes", String(r.plansHookSecondes),
+      ...(r.sceneThreshold != null ? ["--scene-threshold", String(r.sceneThreshold)] : []),
     ],
     { maxBuffer: 32 * 1024 * 1024, timeout: 10 * 60_000, env },
   );

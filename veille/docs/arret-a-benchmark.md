@@ -12,8 +12,9 @@ les modèles avant ton go. Dépense engagée à ce stade : **collecte seulement,
 - Collecte du jeu faite via `lib/sources/` uniquement (aucun appel Apify ailleurs). **0,398 $** réels.
 - Jeu de **20 contenus figé** (`donnees/moteur/jeu-banc.json`) : 8 carrousels + 12 vidéos.
 - Catalogue OpenRouter vérifié : **une seule clé suffit** (pas de clé Gemini séparée).
-- Plan à sec : le banc émis coûterait **~2,5 $** (modèles + Groq + Apify commentaires), sous le plafond 5 $.
-- Grille or à remplir par toi : `donnees/moteur/or-a-remplir.md` (~30 min).
+- Plan à sec : émission **~2,0 $**, banc total **~2,4 $** (avec Gemini Flash au palier Flex), sous le plafond 5 $.
+- Grille or à remplir par toi : `donnees/moteur/or-a-remplir.md` (12 contenus + 60 commentaires, ~30 min).
+- **Décisions d'Arrêt A appliquées** (voir §9) : @appinglish gardé, T3 = gemini-3.1-pro-preview + 1 img/2 s (60 max), détecteur réparé, champ dans_niche/sous_niche ajouté, prix Gemini Flash corrigé.
 
 ---
 
@@ -67,7 +68,7 @@ sépare 4 réussites (au-dessus) et 4 flops (en dessous, ≥ 7 j).
 
 ## 3. Points à corriger / surveiller avant l'émission
 
-1. **Détecteur de plans sur 0–3 s** : annonce 1 partout, incohérent avec studyw.tok (42 coupes/min au total). À durcir (seuil de scène, fenêtre) et à valider contre la grille or (`nb_plans_0_3s`). C'est prévu par la fiche (« la grille or vérifiera le détecteur »).
+1. **Détecteur de plans sur 0–3 s — RÉPARÉ.** Le bug : un `-ss` avant `-i` (seek rapide) cassait la détection de scène → 1 partout. Corrigé : détection sans seek sur toute la vidéo, comptage des coupes dans la fenêtre, **seuil exposé en paramètre** (`--scene-threshold`). Réparé, il rend **1 pour les 12 vidéos au seuil 0,2** (aucune coupe franche dans les 3 s à ce seuil) mais est maintenant **sensible au seuil** (ex. laurevread_ : 1 à 0,2 → 4 à 0,05 ; studyw.tok : 1 → 2 à 0,05 → 16 à 0,03). **Reste à caler le seuil sur tes valeurs `nb_plans_0_3s`** de la grille or avant l'émission (0,05 semble un point de départ).
 2. **@appinglish n'a rendu que 10 contenus** (juillet), 9/10 carrousels. Le contraste tient (×12→×0,2) mais le jeu penche côté carrousels appinglish. Si tu préfères, on peut remplacer le 2ᵉ principal par un compte plus fourni (mais re-collecte = re-dépense). **À valider.**
 3. **« Sans parole »** non déterminable sans transcription : sera tranché à l'émission (Groq).
 4. **Compteur / coût réel Apify** : corrigé (retombe sur l'estimation si `usageTotalUsd` en retard) ; couts.json réconcilié.
@@ -81,8 +82,8 @@ Tous les slugs existent, épinglables, **prix Anthropic identiques à la référ
 | Haiku 4.5 (réf. T1/T2/T4) | `anthropic/claude-haiku-4.5` | 1,00 | 5,00 | non | oui |
 | Sonnet 5 (réf. T3) | `anthropic/claude-sonnet-5` | 2,00 | 10,00 | non | oui |
 | GPT-5.6 Luna | `openai/gpt-5.6-luna` | 0,20 | 1,20 | **non (ni audio)** | oui |
-| Gemini 3.7 Flash | `google/gemini-3.7-flash` | 0,75 | 3,75 | **oui** | oui |
-| Gemini haut de gamme | `google/gemini-2.5-pro` (GA) ou `google/gemini-3.1-pro-preview` | 1,25 / 2,00 | 10,00 / 12,00 | **oui** | oui / partiel |
+| Gemini 3.7 Flash | `google/gemini-3.7-flash` | **0,375** (Flex) | **1,875** (Flex) | **oui** | oui |
+| Gemini haut de gamme | `google/gemini-3.1-pro-preview` (retenu) | 2,00 | 12,00 | **oui** | partiel |
 
 **Décision clé — clé Gemini** : OpenRouter **sert la vidéo native Gemini** (mp4 en base64 data-URL). Donc
 **pas besoin de `MOTEUR_GEMINI_API_KEY`** : la seule clé `MOTEUR_OPENROUTER_API_KEY` suffit pour tout le banc.
@@ -91,33 +92,40 @@ Notes : Luna ne prend **ni vidéo ni audio** → il ne peut pas porter les modes
 la fiche, qui les réserve à Gemini). Vidéo facturée en tokens d'entrée (~100–300 tok/s selon résolution).
 Détail dans `donnees/moteur/catalogue-openrouter.json`.
 
-**Candidats ajoutés** : aucun. Pour le Gemini haut de gamme de T3, je propose `gemini-2.5-pro` (GA, stable,
-1,25/10) plutôt que le `3.1-pro-preview` (preview, 2/12) — à trancher par toi.
+**Prix Gemini 3.7 Flash (vérifié)** : OpenRouter expose **3 paliers de service** (pas un palier au volume) :
+Flex **0,375 / 1,875** (ton chiffre d'août), Standard **0,75 / 3,75** (l'endpoint par défaut, lu par le
+sous-agent), Priority 1,35 / 6,75. L'image/l'audio/la vidéo sont au **même tarif par token que le prompt**
+dans chaque palier. Pour le banc (latence indifférente) : **on épingle Flex** (moitié prix), via les
+préférences provider OpenRouter — sinon le routage par défaut peut prendre Standard. Prix réel appliqué à
+nos entrées = **0,375 $/Mtok** (nos entrées sont petites, aucun palier au volume ne s'applique).
+
+**Candidats ajoutés** : aucun. Gemini haut de gamme de T3 = **`gemini-3.1-pro-preview`** (ton choix).
 
 ## 5. Plan à sec chiffré (coût du banc émis)
 
 Estimation (prompts pas encore figés → **ordres de grandeur**, à affiner à l'émission). Hypothèses : image
-512 px ≈ 600 tok ; mosaïque ≈ 1 400 tok ; transcription ≈ 450 tok ; sorties JSON 200–1 200 tok.
+512 px ≈ 600 tok ; mosaïque ≈ 1 400 tok ; transcription ≈ 450 tok ; sorties JSON 200–1 200 tok ; **Gemini
+Flash au palier Flex (0,375/1,875)** ; **T3 : 1 image/2 s, 60 max** pour Sonnet et Luna.
 
 | Tâche | Colonnes (modèle × mode) | Contenus | Appels | Coût estimé |
 |---|---|---|---|---|
-| T1 hook/structure | haiku, luna, gemini-flash | 20 | ~60 | ~0,10 $ |
-| T2 3 premières s | haiku (a,b), luna (a,b), gemini-flash (a,b,c) | 20 | ~124 | ~0,24 $ |
-| T3 décomposition | sonnet (img 1/s), gemini-flash (vidéo), gemini-2.5-pro (vidéo), luna (img) | 10 | ~40 | **~1,87 $** |
-| T4 commentaires | haiku, luna, gemini-flash | 8 | ~24 | ~0,09 $ modèles + ~0,19 $ Apify |
+| T1 hook/structure | haiku, luna, gemini-flash | 20 | ~60 | ~0,08 $ |
+| T2 3 premières s | haiku (a,b), luna (a,b), gemini-flash (a,b,c) | 20 | ~124 | ~0,19 $ |
+| T3 décomposition | sonnet (img 1/2 s, 60 max), gemini-flash (vidéo), gemini-3.1-pro-preview (vidéo), luna (img) | 10 | ~40 | **~1,40 $** |
+| T4 commentaires | haiku, luna, gemini-flash | 8 | ~24 | ~0,08 $ modèles + ~0,19 $ Apify |
 | Transcription Groq | large-v3 vs turbo | 12 | 24 | ~0,04 $ |
-| **Total** | | | **~270** | **~2,5 $** |
+| **Total** | | | **~270** | **~2,0 $** |
 
-**Le poste T3 domine** (~1,87 $), tiré par Sonnet à 1 image/s sur des vidéos de 100–140 s (~100 images/vidéo).
-**Levier** : plafonner à ~20 images (ou 1 image/2 s) ferait tomber T3 à ~0,5 $ sans perte évidente. À décider
-au moment de câbler T3. Total banc (collecte 0,40 $ déjà payée + émission ~2,5 $) ≈ **2,9 $**, sous le plafond 5 $.
+**Le poste T3 reste dominant** (~1,40 $), tiré par Sonnet à 60 images/vidéo. Le plafond 60 images (au lieu de
+~100 à 1 image/s) a déjà ramené T3 de ~1,87 $ à ~1,40 $. Total banc (collecte 0,40 $ déjà payée + émission
+~2,0 $) ≈ **2,4 $**, sous le plafond 5 $.
 
 ## 6. Grille or
 
-`donnees/moteur/or-a-remplir.md` : 10 contenus (les 8 réussites/flops de robin.stud + 2 contrôles de Romain)
-avec liens, à remplir (premiers mots, texte incrusté 0–3 s verbatim, visage 1re image, nb plans 0–3 s,
-promesse) + **60 commentaires à étiqueter** (question_app / intention_niche / reaction / hors_sujet).
-Environ 30 min, **avant** de voir la moindre sortie de modèle.
+`donnees/moteur/or-a-remplir.md` : **12 contenus** (8 réussites/flops de robin.stud + 2 contrôles de Romain
++ 2 carrousels @appinglish), à remplir (premiers mots, texte incrusté 0–3 s verbatim, visage 1re image,
+nb plans 0–3 s [sauf carrousels], promesse, **dans_niche + sous_niche**) + **60 commentaires à étiqueter**
+(question_app / intention_niche / reaction / hors_sujet). Environ 30 min, **avant** de voir la moindre sortie.
 
 ## 7. Règle de décision (rappel, écrite avant les chiffres)
 
@@ -128,11 +136,21 @@ fiable. Pour T2, la mosaïque (b) l'emporte sur les images séparées (a) à mod
 
 ## 8. À toi de jouer (avant le go émission)
 
-1. **Créer `MOTEUR_OPENROUTER_API_KEY`** dans `../commun/.env` : une clé OpenRouter dédiée, **limite de crédit
-   réglée à 5 $** côté console OpenRouter (openrouter.ai → Keys → credit limit). Aucune autre clé modèle nécessaire.
-2. **Vérifier les limites mensuelles côté fournisseurs** : Apify (limite de dépense mensuelle), Groq (idem si dispo).
-   Anthropic/OpenAI/Google passent tous par le plafond OpenRouter (5 $) → rien à régler chez eux.
-3. **Remplir la grille or** (`or-a-remplir.md`), ~30 min, sans regarder les sorties.
-4. **Valider le jeu** (§2/§3), notamment : garde-t-on @appinglish (10 contenus) comme 2ᵉ principal ?
-5. **Trancher** : `gemini-2.5-pro` (GA) ou `gemini-3.1-pro-preview` pour T3 ; plafond d'images T3.
-6. Donner le **go** → je branche T1–T4, j'émets (Arrêt B), je rends scores or + échecs de schéma + coût réel + fichier de jugement aveuglé.
+1. ✅ `MOTEUR_OPENROUTER_API_KEY` créée + limite mensuelle ajustée (fait).
+2. **Vérifier la limite de dépense mensuelle Apify** (et Groq si dispo). Anthropic/OpenAI/Google passent par le
+   plafond OpenRouter → rien à régler chez eux.
+3. **Remplir la grille or** (`or-a-remplir.md`) : 12 contenus + 60 commentaires, ~30 min, sans regarder les sorties.
+4. Donner le **go** → je branche T1–T4 (en épinglant le **palier Flex** de Gemini Flash et en calant le **seuil de
+   détection de plans** sur tes valeurs `nb_plans_0_3s`), j'émets (Arrêt B), et je rends scores or + échecs de
+   schéma + coût réel + fichier de jugement aveuglé.
+
+## 9. Décisions d'Arrêt A appliquées
+
+- **@appinglish gardé** comme 2ᵉ principal (pas de re-collecte).
+- **T3** : Gemini haut de gamme = `google/gemini-3.1-pro-preview` ; Sonnet et Luna à **1 image / 2 s, 60 max**
+  (identique). Figé dans `analyse.t3` de `moteur/config.json`.
+- **Grille or** : 2 carrousels @appinglish ajoutés (1 réussite, 1 flop), **12 contenus** ; nb_plans en N/A pour eux.
+- **Détecteur de plans réparé** (bug du seek), seuil paramétrable, à caler sur la grille or.
+- **Prix Gemini Flash corrigé** : 3 paliers (Flex 0,375/1,875 retenu, Standard 0,75/3,75, Priority 1,35/6,75).
+- **Champ `dans_niche` + `sous_niche`** ajouté à T1 (jugé depuis transcription + légende vs `niche.description`),
+  étiqueté aussi dans la grille or ; au pilote, il limitera les niveaux 2–3 aux contenus dans la niche.

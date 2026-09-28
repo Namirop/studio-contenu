@@ -23,8 +23,16 @@
       "palier": { "seuilTokens": 272000, "entree": 0.4, "sortie": 1.8 }
     },
     "google/gemini-3.7-flash": {
-      "entree": 0.75, "sortie": 3.75, "modalites": ["texte", "image", "video", "file", "audio"],
-      "reasoningCoupable": true, "context": 1048576, "maxSortie": 65536, "audioUsdParMTok": 0.75
+      "modalites": ["texte", "image", "video", "file", "audio"],
+      "reasoningCoupable": true, "context": 1048576, "maxSortie": 65536,
+      "paliersService": {
+        "flex": { "entree": 0.375, "sortie": 1.875, "note": "le moins cher ; latence/dispo plus faibles, ok pour un banc" },
+        "standard": { "entree": 0.75, "sortie": 3.75, "note": "endpoint par défaut du routage" },
+        "priority": { "entree": 1.35, "sortie": 6.75 }
+      },
+      "palierRetenu": "flex",
+      "entree": 0.375, "sortie": 1.875,
+      "note": "image/audio/vidéo facturés au même tarif par token que le prompt dans chaque palier. Épingler le palier flex via les préférences provider OpenRouter, sinon le routage peut prendre standard."
     },
     "google/gemini-3.1-pro-preview": {
       "entree": 2.0, "sortie": 12.0, "modalites": ["texte", "image", "video", "file", "audio"],
