@@ -147,17 +147,23 @@ export async function emettreTache({ tache, contenus, ctx, cle, budget, disjonct
           return journal;
         }
         try {
-          const r = await appelerModele({ cle, modele: c.modele, messages, schema: t.schema, schemaNom: t.schemaNom, maxSortie, flex: c.flex, reasoning: c.reasoning });
+          const r = await appelerModele({ cle, modele: c.modele, messages, schema: t.schema, schemaNom: t.schemaNom, maxSortie, flex: c.flex, reasoning: c.reasoning, retryFormat: 2 });
           const cout = r.coutUsd ?? 0;
           budget.ajouter("modeles", cout);
           cache.ecrire(cleCache, r.valeur, cout);
           mkdirSync(join(sortieDir, tache), { recursive: true });
           writeFileSync(join(sortieDir, tache, `${contenu.id}__${colonne.replace(/:/g, "_")}.json`),
-            JSON.stringify({ tache, colonne, id: contenu.id, modele: r.modele, provider: r.provider, coutUsd: cout, valeur: r.valeur }, null, 1));
-          journal.push({ tache, colonne, id: contenu.id, statut: "ok", cout, provider: r.provider });
+            JSON.stringify({ tache, colonne, id: contenu.id, modele: r.modele, provider: r.provider, coutUsd: cout, reessaisFormat: r.reessaisFormat ?? 0, valeur: r.valeur }, null, 1));
+          journal.push({ tache, colonne, id: contenu.id, statut: "ok", cout, provider: r.provider, reessais: r.reessaisFormat ?? 0 });
         } catch (err) {
           if (err instanceof ErreurFormat) {
             disqualifie = true; // un seul échec de format écarte le candidat pour la tâche
+            budget.ajouter("modeles", err.coutUsd ?? 0); // l'échec a coûté (tokens générés) : on le compte
+            mkdirSync(join(sortieDir, "..", "echecs"), { recursive: true });
+            writeFileSync(
+              join(sortieDir, "..", "echecs", `${tache}_${colonne.replace(/:/g, "_")}_${contenu.id}.txt`),
+              `finish_reason: ${err.raison ?? "?"}\nlongueur: ${(err.brut ?? "").length}\n\n${err.brut ?? ""}`,
+            );
             journal.push({ tache, colonne, id: contenu.id, statut: "echec-format", detail: err.message.slice(0, 200) });
           } else if (err instanceof ErreurIndispo) {
             journal.push({ tache, colonne, id: contenu.id, statut: "indispo", detail: err.message.slice(0, 200) });

@@ -56,6 +56,22 @@ test("503 persistant → ErreurIndispo après essaisMax", async () => {
   assert.equal(appels.length, 3);
 });
 
+test("retryFormat : JSON invalide puis valide → réussit, reessaisFormat=1", async () => {
+  const appels = fauxFetch([
+    { ok: true, status: 200, json: async () => ({ choices: [{ message: { content: "pas du json" } }], usage: {} }) },
+    reponseOk({ hook: "ok" }),
+  ]);
+  const r = await appelerModele({ cle: "k", modele: "m", messages: [], schema, baseDelaiMs: 1, retryFormat: 2 });
+  assert.equal(r.valeur.hook, "ok");
+  assert.equal(r.reessaisFormat, 1);
+  assert.equal(appels.length, 2);
+});
+
+test("retryFormat épuisé → ErreurFormat", async () => {
+  fauxFetch([{ ok: true, status: 200, json: async () => ({ choices: [{ message: { content: "nope" } }], usage: {} }) }]);
+  await assert.rejects(() => appelerModele({ cle: "k", modele: "m", messages: [], schema, baseDelaiMs: 1, retryFormat: 1 }), ErreurFormat);
+});
+
 test("flex ajoute le routage provider prix + fallback", async () => {
   const appels = fauxFetch([reponseOk({ hook: "ok" })]);
   await appelerModele({ cle: "k", modele: "google/gemini-3.7-flash", messages: [], schema, flex: true, baseDelaiMs: 1 });

@@ -321,16 +321,16 @@ async function lancerEmission({ config, cles }) {
     const j = await emettreTache({ tache, contenus, ctx, cle: cles.openrouter, budget, disjoncteur, cache, sortieDir });
     const parCol = {};
     for (const e of j) {
-      const s = (parCol[e.colonne] ??= { ok: 0, cache: 0, format: 0, indispo: 0, disq: 0, erreur: 0, cout: 0 });
+      const s = (parCol[e.colonne] ??= { ok: 0, cache: 0, format: 0, indispo: 0, disq: 0, erreur: 0, cout: 0, detail: "" });
       if (e.statut === "ok") { s.ok++; s.cout += e.cout; }
       else if (e.statut === "cache") s.cache++;
-      else if (e.statut === "echec-format") s.format++;
-      else if (e.statut === "indispo") s.indispo++;
+      else if (e.statut === "echec-format") { s.format++; s.detail ||= e.detail ?? ""; }
+      else if (e.statut === "indispo") { s.indispo++; s.detail ||= e.detail ?? ""; }
       else if (e.statut === "disqualifie") s.disq++;
-      else s.erreur++;
+      else { s.erreur++; s.detail ||= e.detail ?? ""; }
     }
     for (const [col, s] of Object.entries(parCol)) {
-      console.log(`  ${col.padEnd(16)} ok:${s.ok} cache:${s.cache} format✗:${s.format} indispo:${s.indispo} disq:${s.disq} err:${s.erreur} · ${usd(s.cout)}`);
+      console.log(`  ${col.padEnd(16)} ok:${s.ok} cache:${s.cache} format✗:${s.format} indispo:${s.indispo} disq:${s.disq} err:${s.erreur} · ${usd(s.cout)}${s.detail ? `\n      → ${s.detail}` : ""}`);
     }
   }
   // Journalisation unique en fin de run (le cache protège du re-paiement si crash).

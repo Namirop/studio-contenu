@@ -129,7 +129,7 @@ export const taches = {
     version: "1",
     schema: schemaT3,
     schemaNom: "t3_decomposition",
-    maxSortie: 1600,
+    maxSortie: 8000, // T3 : chronologie volumineuse ; Sonnet très verbeux tronquait à 4000 (finish_reason length)
     prompt: promptT3,
     // entree : images (1 img/2 s, 60 max) ou vidéo native.
     candidats: [

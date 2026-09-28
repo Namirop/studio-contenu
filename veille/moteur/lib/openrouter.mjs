@@ -48,6 +48,7 @@ export async function appelerModele({
   temperature = 0,
   reasoning = false,
   essaisMax = 4,
+  retryFormat = 0,
   delaiMaxMs = 180_000,
   baseDelaiMs = 2000,
 }) {
@@ -69,8 +70,16 @@ export async function appelerModele({
   else if (flex) corps.provider = { sort: "price", allow_fallbacks: true };
 
   let derniereIndispo = null;
-  for (let essai = 0; essai < essaisMax; essai++) {
-    if (essai > 0) await attendre(baseDelaiMs * 2 ** (essai - 1));
+  let essaisIndispo = 0; // borné par essaisMax
+  let reessaisFormat = 0; // borné par retryFormat (glitch JSON transitoire, cf. fiche « durcir : retry »)
+  const indisponible = (raison) => {
+    derniereIndispo = raison;
+    essaisIndispo += 1;
+    if (essaisIndispo >= essaisMax) throw new ErreurIndispo(`${modele} indisponible après ${essaisIndispo} essais (${derniereIndispo})`);
+  };
+
+  while (true) {
+    if (essaisIndispo + reessaisFormat > 0) await attendre(baseDelaiMs * 2 ** Math.min(essaisIndispo, 3));
     let reponse;
     try {
       reponse = await fetch(API, {
@@ -80,40 +89,51 @@ export async function appelerModele({
         signal: AbortSignal.timeout(delaiMaxMs),
       });
     } catch (e) {
-      derniereIndispo = `réseau/timeout : ${e.message}`;
+      indisponible(`réseau/timeout : ${e.message}`);
       continue;
     }
     if (STATUTS_INDISPO.has(reponse.status)) {
-      derniereIndispo = `HTTP ${reponse.status}`;
+      indisponible(`HTTP ${reponse.status}`);
       continue;
     }
     const data = await reponse.json().catch(() => null);
     if (!reponse.ok || !data) {
-      // 4xx hors indispo = requête refusée (clé, modèle, entrée) : ni format ni indispo.
       throw new Error(`OpenRouter refuse ${modele} (HTTP ${reponse.status}) : ${JSON.stringify(data).slice(0, 300)}`);
     }
     const texte = data.choices?.[0]?.message?.content;
     if (!texte) {
-      derniereIndispo = "réponse vide";
+      indisponible("réponse vide");
       continue;
     }
-    let brut;
+    // Parse + validation. Un échec de format transitoire est réessayé (retryFormat) avant de disqualifier.
+    let erreurFmt = null;
     try {
-      brut = JSON.parse(texte);
+      const brut = JSON.parse(texte);
+      const v = schema.safeParse(brut);
+      if (v.success) {
+        return {
+          valeur: v.data,
+          coutUsd: typeof data.usage?.cost === "number" ? data.usage.cost : null,
+          usage: data.usage ?? null,
+          provider: data.provider ?? null,
+          modele: data.model ?? modele,
+          reessaisFormat,
+        };
+      }
+      erreurFmt = `schéma non respecté par ${modele} : ${v.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ").slice(0, 300)}`;
     } catch {
-      throw new ErreurFormat(`JSON invalide de ${modele} : ${texte.slice(0, 200)}`);
+      erreurFmt = `JSON invalide de ${modele} (finish_reason ${data.choices?.[0]?.finish_reason ?? "?"}) : ${texte.slice(0, 150)}`;
     }
-    const v = schema.safeParse(brut);
-    if (!v.success) {
-      throw new ErreurFormat(`schéma non respecté par ${modele} : ${v.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ").slice(0, 300)}`);
+    if (reessaisFormat < retryFormat) {
+      reessaisFormat += 1;
+      continue;
     }
-    return {
-      valeur: v.data,
-      coutUsd: typeof data.usage?.cost === "number" ? data.usage.cost : null,
-      usage: data.usage ?? null,
-      provider: data.provider ?? null,
-      modele: data.model ?? modele,
-    };
+    const e = new ErreurFormat(`${erreurFmt} [après ${reessaisFormat} retry format]`);
+    e.brut = texte;
+    e.raison = data.choices?.[0]?.finish_reason ?? null;
+    // Un appel échoué a QUAND MÊME coûté (tokens générés avant la troncature) : on le remonte pour
+    // que le budget le compte (sinon la sécurité coût sous-compte les échecs).
+    e.coutUsd = typeof data.usage?.cost === "number" ? data.usage.cost : 0;
+    throw e;
   }
-  throw new ErreurIndispo(`${modele} indisponible après ${essaisMax} essais (${derniereIndispo})`);
 }
