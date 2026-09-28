@@ -65,18 +65,30 @@ def recouvrement(a: list[tuple[float, float]], b: list[tuple[float, float]]) -> 
     return sum(max(0.0, min(f1, f2) - max(d1, d2)) for d1, f1 in a for d2, f2 in b)
 
 
-def compter_plans_fenetre(video: str, fenetre: float, seuil: float) -> int:
+def _collapser(instants: list[float], gap: float = 0.3) -> list[float]:
+    """Fusionne les instants trop proches (< gap) : ffmpeg émet parfois plusieurs images au même
+    timestamp, et une rafale sub-0,3 s (écran qui change vite) n'est pas plusieurs coupes distinctes."""
+    gardes: list[float] = []
+    for t in sorted(instants):
+        if not gardes or t - gardes[-1] >= gap:
+            gardes.append(t)
+    return gardes
+
+
+def compter_plans_fenetre(video: str, fenetre: float, seuil: float, gap: float = 0.3) -> int:
     """Nombre de plans sur [0, fenetre] : coupes détectées avant `fenetre`, plus le plan initial.
 
     La détection se fait sur TOUTE la vidéo, sans seek : un `-ss` avant `-i` (seek rapide) casse la
-    détection de scène (elle ne renvoie plus que la première image). On lit les instants des coupes
-    et on compte celles qui tombent dans la fenêtre. `seuil` = sensibilité (plus bas = plus de coupes)."""
+    détection de scène (elle ne renvoie plus que la première image). On lit les instants des coupes,
+    on fusionne les doublons/rafales (`_collapser`), et on compte celles qui tombent dans la fenêtre.
+    `seuil` = sensibilité (plus bas = plus de coupes). Note : le détecteur voit le changement visuel,
+    pas la coupe de montage — un screen-recording qui change d'écran gonfle le compte."""
     resultat = subprocess.run(
         ["ffmpeg", "-hide_banner", "-nostats", "-i", video, "-an",
          "-vf", f"select='gt(scene,{seuil})',showinfo", "-vsync", "vfr", "-f", "null", "-"],
         capture_output=True, text=True, encoding="utf-8", errors="replace",
     )
-    coupes = [float(m.group(1)) for m in re.finditer(r"pts_time:([0-9.]+)", resultat.stderr)]
+    coupes = _collapser([float(m.group(1)) for m in re.finditer(r"pts_time:([0-9.]+)", resultat.stderr)], gap)
     return 1 + sum(1 for t in coupes if 0.0 < t <= fenetre)
 
 
