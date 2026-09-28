@@ -130,7 +130,9 @@ Candidats : Haiku 4.5 (réf.), Luna, Gemini 3.7 Flash.
 
 ## 7. Vérité terrain et jugement
 
-**Grille or, remplie par Romain avant de voir la moindre sortie.** CC la prépare à l'arrêt A dans `donnees/moteur/or-a-remplir.md` : 10 contenus du jeu, avec lien et horodatage, et pour chacun les champs vérifiables : premiers mots, texte incrusté sur 0–3 s (verbatim), visage sur la première image, nombre de plans sur 0–3 s, promesse en une phrase. Plus 60 commentaires tirés au hasard à étiqueter. Environ 30 minutes de son côté.
+**Grille or, remplie par Romain avant de voir la moindre sortie.** CC la prépare à l'arrêt A dans `donnees/moteur/or-a-remplir.md` : les contenus du jeu, avec lien, et pour chacun les champs vérifiables : premiers mots, texte incrusté sur 0–3 s (verbatim), visage sur la première image, nombre de plans sur 0–3 s, promesse en une phrase, `dans_niche` et `sous_niche`.
+
+**T4 (commentaires) — vérification post-émission** (décidé à l'arrêt A, faute de temps pour pré-étiqueter) : au lieu d'un gold de 60 commentaires étiquetés à l'avance, Romain vérifie **après l'émission** les catégories rendues par les candidats. CC présente chaque commentaire avec les étiquettes des 3 candidats ; accords confirmés en bloc, désaccords arbitrés par Romain. Nuance assumée : léger biais de confirmation vs un gold aveugle, limité en se concentrant sur les désaccords.
 
 **Score automatique** sur les champs or : exact / partiel / faux, et **invention** (texte, visage ou événement absent du contenu) comptée à part.
 

@@ -141,10 +141,13 @@ l'Arrêt C si la qualité tient). **Émission ~2,05 $**, total banc (collecte 0,
 
 ## 6. Grille or
 
-`donnees/moteur/or-a-remplir.md` : **12 contenus** (8 réussites/flops de robin.stud + 2 contrôles de Romain
-+ 2 carrousels @appinglish), à remplir (premiers mots, texte incrusté 0–3 s verbatim, visage 1re image,
-nb plans 0–3 s [sauf carrousels], promesse, **dans_niche + sous_niche**) + **60 commentaires à étiqueter**
-(question_app / intention_niche / reaction / hors_sujet). Environ 30 min, **avant** de voir la moindre sortie.
+`donnees/moteur/or-a-remplir.md` — **Section A remplie par Romain** : **14 contenus** (8 réussites/flops
+robin.stud + 2 contrôles + 2 carrousels @appinglish + 2 vidéos bonus), champs premiers mots, texte incrusté
+0–3 s, visage 1re image, nb plans 0–3 s (N/A carrousels), promesse, **dans_niche + sous_niche**. ✅
+
+**Section B (T4 commentaires) — vérification post-émission** : faute de temps pour pré-étiqueter 60
+commentaires, Romain vérifiera les catégories rendues par les candidats après l'émission (accords confirmés
+en bloc, désaccords arbitrés). Léger biais de confirmation assumé, limité aux désaccords.
 
 ## 7. Règle de décision (rappel, écrite avant les chiffres)
 
@@ -158,7 +161,7 @@ fiable. Pour T2, la mosaïque (b) l'emporte sur les images séparées (a) à mod
 1. ✅ `MOTEUR_OPENROUTER_API_KEY` créée + limite mensuelle ajustée (fait).
 2. **Vérifier la limite de dépense mensuelle Apify** (et Groq si dispo). Anthropic/OpenAI/Google passent par le
    plafond OpenRouter → rien à régler chez eux.
-3. **Remplir la grille or** (`or-a-remplir.md`) : 12 contenus + 60 commentaires, ~30 min, sans regarder les sorties.
+3. ✅ Grille or section A remplie (14 contenus). Section B (commentaires) = vérification post-émission.
 4. Donner le **go** → je branche T1–T4 (en épinglant le **palier Flex** de Gemini Flash et en calant le **seuil de
    détection de plans** sur tes valeurs `nb_plans_0_3s`), j'émets (Arrêt B), et je rends scores or + échecs de
    schéma + coût réel + fichier de jugement aveuglé.

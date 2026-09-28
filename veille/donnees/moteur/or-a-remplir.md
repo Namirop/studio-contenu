@@ -42,7 +42,7 @@ Carrousels (lignes 11–12) : pas de son → premiers_mots = « — » ; images 
 > Contenus : les 4 réussites + 4 flops de @robin.stud (le plus fort contraste du jeu, même créateur,
 > même formule « N techniques illégales… »), 2 vidéos de contrôle fournies par toi, 2 carrousels
 > @appinglish (rows 11–12, **à remplir**), et 2 vidéos bonus étiquetées en plus (rows 13–14 : la vidéo
-> animée @appinglish et @hola). Rows 1–10 + 13–14 remplies ; **restent les 2 carrousels 11–12**.
+> animée @appinglish et @hola). **Section A complète (14 contenus remplis).**
 >
 > **Détecteur de plans** : le bug est corrigé (il renvoyait 1 partout à cause d'un seek qui cassait la
 > détection). Réparé, il renvoie **1 pour les 12 vidéos au seuil 0,2** — c.-à-d. aucune coupe franche
@@ -51,9 +51,18 @@ Carrousels (lignes 11–12) : pas de son → premiers_mots = « — » ; images 
 
 ---
 
-## B. 60 commentaires — à étiqueter
+## B. 60 commentaires — vérification POST-émission (T4)
 
-Coche **une** case par commentaire (fiche §4 / T4) :
+**Changement de méthode (décidé à l'Arrêt A)** : au lieu de pré-étiqueter 60 commentaires, Romain
+**vérifiera les catégories rendues par les candidats T4 après l'émission**. À ce moment-là, CC présentera
+chaque commentaire avec les étiquettes des 3 candidats ; là où ils s'accordent, confirmation rapide ; là où
+ils divergent, Romain arbitre (c'est là que sa vérité terrain compte le plus). Le tableau ci-dessous reste
+la liste de référence.
+
+> Nuance : juger après avoir vu les réponses des modèles introduit un léger biais de confirmation (moindre
+> qu'un gold aveugle). On le limite en se concentrant sur les désaccords et en confirmant les accords en bloc.
+
+Catégories (fiche §4 / T4) :
 
 - **question_app** : demande ce qu'est l'app, où la trouver, si c'est payant.
 - **intention_niche** : veut apprendre / mémoriser, pose une question sur la méthode, partage sa situation d'élève.
