@@ -12,6 +12,7 @@ donnees/moteur/*
 !donnees/moteur/commentaires.json
 !donnees/moteur/verif-inventions-t3.md
 !donnees/moteur/verif-t4.md
+!donnees/moteur/arbitrage-t4.md
 tmp/
 __pycache__/
 # Contenus de tiers conservés pour référence personnelle : jamais publiés.
