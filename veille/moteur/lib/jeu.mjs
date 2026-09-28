@@ -28,6 +28,7 @@ function entree(c, role, med, raison) {
     vues: c.metriques.vues,
     likes: c.metriques.likes,
     enregistrements: c.metriques.enregistrements,
+    commentaires: c.metriques.commentaires,
     jours: c.jours,
     medianeCreateur: med,
     ratioMediane: ratio(c.metriques.vues, med),

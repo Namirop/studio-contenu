@@ -15,16 +15,27 @@ import { composerJeu, chargerCollectes } from "./lib/jeu.mjs";
 import { telechargerMedias, chargerContenusParId } from "./lib/media.mjs";
 import { analyser } from "./lib/extraction.mjs";
 import { tiktok } from "../lib/sources/tiktok.mjs";
-import { planAsec } from "./lib/emission.mjs";
+import { planAsec, contenusParTache } from "./lib/emission.mjs";
 import { appelerModele } from "./lib/openrouter.mjs";
 import { construireMessages, decouperVideo } from "./lib/entrees.mjs";
 import { schemaT2, promptT2 } from "./lib/taches.mjs";
+import { emettreTache, transcrire, framesT3 } from "./lib/runner.mjs";
+import { creerCache } from "./lib/cache.mjs";
 
 const racine = dirname(fileURLToPath(import.meta.url));
 const veilleRacine = join(racine, "..");
 const dataDir = join(racine, "..", "donnees", "moteur");
 
 const aujourdhui = () => new Date().toISOString().slice(0, 10);
+
+/** Charge le jeu figé et enrichit chaque entrée du compte de commentaires (depuis la collecte),
+ * nécessaire à la sélection T4 (les entrées de jeu-banc.json ne portent pas cette métrique). */
+function chargerJeu() {
+  const jeuFige = JSON.parse(readFileSync(join(dataDir, "jeu-banc.json"), "utf8")).jeu;
+  const parId = chargerContenusParId(dataDir);
+  for (const e of jeuFige) e.commentaires = parId.get(e.id)?.metriques?.commentaires ?? 0;
+  return jeuFige;
+}
 
 function analyserArgs(argv) {
   const commande = argv.find((a) => !a.startsWith("--")) ?? "etat";
@@ -124,7 +135,7 @@ function jeu({ config }) {
 
 async function medias({ config, cles, dryRun }) {
   const veille = lireConfigVeille(veilleRacine);
-  const jeuFige = JSON.parse(readFileSync(join(dataDir, "jeu-banc.json"), "utf8")).jeu;
+  const jeuFige = chargerJeu();
   const parId = chargerContenusParId(dataDir);
   const contenus = jeuFige.map((e) => parId.get(e.id)).filter(Boolean);
   const videos = contenus.filter((c) => c.format === "video");
@@ -188,7 +199,7 @@ async function commentaires({ config, cles, dryRun }) {
   // (appel Apify dans lib/sources). On prend les vidéos du jeu les plus commentées.
   const veille = lireConfigVeille(veilleRacine);
   const n = Number(process.argv.find((a) => a.startsWith("--videos="))?.split("=")[1] ?? 3);
-  const jeuFige = JSON.parse(readFileSync(join(dataDir, "jeu-banc.json"), "utf8")).jeu;
+  const jeuFige = chargerJeu();
   const parId = chargerContenusParId(dataDir);
   const videos = jeuFige
     .filter((e) => e.format === "video")
@@ -217,7 +228,7 @@ async function commentaires({ config, cles, dryRun }) {
 }
 
 async function emettre({ config, cles, dryRun }) {
-  const jeuFige = JSON.parse(readFileSync(join(dataDir, "jeu-banc.json"), "utf8")).jeu;
+  const jeuFige = chargerJeu();
   const { lignes, total } = planAsec(jeuFige, dataDir);
   const parTache = {};
   for (const l of lignes) (parTache[l.tache] ??= []).push(l);
@@ -235,10 +246,95 @@ async function emettre({ config, cles, dryRun }) {
   const cumuls = lireCumuls(dataDir, aujourdhui());
   console.log(`Déjà dépensé sur la phase : ${usd(cumuls.banc)}. Plafond phase : ${usd(config.plafonds.plafondBancUsd)}.`);
   if (dryRun) {
-    console.log("\nDry-run : aucun appel payant. Le runner d'émission (--emettre) est en construction.");
+    console.log("\nDry-run : aucun appel payant. Ajoute --emettre pour lancer (préparer d'abord).");
     return;
   }
-  console.log("\n[runner d'émission en construction — pas encore d'appels réels]");
+  if (!cles.openrouter) {
+    console.error("MOTEUR_OPENROUTER_API_KEY absente : émission impossible.");
+    process.exitCode = 1;
+    return;
+  }
+  await lancerEmission({ config, cles });
+}
+
+async function preparer({ config, cles }) {
+  const veille = lireConfigVeille(veilleRacine);
+  const jeuFige = chargerJeu();
+  const parId = chargerContenusParId(dataDir);
+  const sel = contenusParTache(jeuFige);
+  const date = aujourdhui();
+  const budget = creerBudget(config.plafonds, lireCumuls(dataDir, date));
+
+  console.log("Transcription (Groq large-v3) des vidéos…");
+  let duree = 0;
+  for (const e of jeuFige.filter((x) => x.format === "video")) {
+    const a = await transcrire(dataDir, e, veilleRacine);
+    duree += a?.duree_s ?? 0;
+    console.log(`  ${e.id} : ${a.transcription.length} segments, ${a.duree_s}s, débit ${a.debit.motsParSeconde} mots/s`);
+  }
+  budget.ajouter("groq", (duree / 3600) * veille.couts.groqUsdParHeure);
+
+  console.log("Frames T3 (1 img/2 s, 60 max)…");
+  for (const e of sel.t3.filter((x) => x.format === "video")) console.log(`  ${e.id} : ${framesT3(dataDir, e, veilleRacine).length} frames`);
+
+  console.log("Commentaires (T4)…");
+  const cheminC = join(dataDir, "commentaires.json");
+  const existant = existsSync(cheminC) ? JSON.parse(readFileSync(cheminC, "utf8")) : {};
+  const manquants = sel.t4.filter((e) => !existant[e.id]).map((e) => parId.get(e.id)).filter(Boolean);
+  if (manquants.length && cles.apify) {
+    const parPost = await tiktok.commentaires({ gagnants: manquants.map((c) => ({ representante: c })), config: veille, cles, budget });
+    for (const c of manquants) existant[c.id] = { createur: c.annonceur, lien: c.lien, commentaires: (parPost.get(c.id) ?? []).map((x) => ({ texte: x.text, likes: x.diggCount ?? 0 })) };
+    writeFileSync(cheminC, JSON.stringify(existant, null, 1));
+    console.log(`  +${manquants.length} contenus collectés`);
+  } else {
+    console.log("  (déjà complets)");
+  }
+  journaliserCouts(dataDir, { date, lignes: budget.lignes });
+  console.log(`\nPréparation faite. Groq ~${usd(budget.lignes.groq)}, Apify ~${usd(budget.lignes.apify)}. Cumul phase : ${usd(lireCumuls(dataDir, date).banc)}.`);
+}
+
+async function lancerEmission({ config, cles }) {
+  const args = process.argv.slice(2);
+  const filtreTache = args.find((a) => a.startsWith("--tache="))?.split("=")[1];
+  const limite = Number(args.find((a) => a.startsWith("--limite="))?.split("=")[1] ?? 0);
+  const jeuFige = chargerJeu();
+  const sel = contenusParTache(jeuFige);
+  const analyses = {};
+  for (const e of jeuFige.filter((x) => x.format === "video")) {
+    const p = join(dataDir, "analyse", `${e.id}.json`);
+    if (existsSync(p)) analyses[e.id] = JSON.parse(readFileSync(p, "utf8"));
+  }
+  const cheminC = join(dataDir, "commentaires.json");
+  const commentaires = existsSync(cheminC) ? JSON.parse(readFileSync(cheminC, "utf8")) : {};
+  const ctx = { dataDir, racineVideo: veilleRacine, python: "python", niche: config.niche, analyses, commentaires };
+  const date = aujourdhui();
+  const budget = creerBudget(config.plafonds, lireCumuls(dataDir, date));
+  const disjoncteur = creerDisjoncteur(config.disjoncteur);
+  const cache = creerCache(dataDir);
+  const sortieDir = join(dataDir, "sorties");
+
+  for (const tache of ["t1", "t2", "t3", "t4"].filter((t) => !filtreTache || t === filtreTache)) {
+    let contenus = sel[tache];
+    if (limite) contenus = contenus.slice(0, limite);
+    console.log(`\n=== ${tache.toUpperCase()} : ${contenus.length} contenus ===`);
+    const j = await emettreTache({ tache, contenus, ctx, cle: cles.openrouter, budget, disjoncteur, cache, sortieDir });
+    const parCol = {};
+    for (const e of j) {
+      const s = (parCol[e.colonne] ??= { ok: 0, cache: 0, format: 0, indispo: 0, disq: 0, erreur: 0, cout: 0 });
+      if (e.statut === "ok") { s.ok++; s.cout += e.cout; }
+      else if (e.statut === "cache") s.cache++;
+      else if (e.statut === "echec-format") s.format++;
+      else if (e.statut === "indispo") s.indispo++;
+      else if (e.statut === "disqualifie") s.disq++;
+      else s.erreur++;
+    }
+    for (const [col, s] of Object.entries(parCol)) {
+      console.log(`  ${col.padEnd(16)} ok:${s.ok} cache:${s.cache} format✗:${s.format} indispo:${s.indispo} disq:${s.disq} err:${s.erreur} · ${usd(s.cout)}`);
+    }
+  }
+  // Journalisation unique en fin de run (le cache protège du re-paiement si crash).
+  journaliserCouts(dataDir, { date, lignes: budget.lignes });
+  console.log(`\nCoût modèles réel : ${usd(budget.lignes.modeles)}. Cumul phase : ${usd(lireCumuls(dataDir, date).banc)} / ${usd(config.plafonds.plafondBancUsd)}.`);
 }
 
 async function testApi({ cles }) {
@@ -281,6 +377,7 @@ async function main() {
   else if (commande === "medias") await medias({ config, cles, dryRun });
   else if (commande === "extraire") await extraire();
   else if (commande === "commentaires") await commentaires({ config, cles, dryRun });
+  else if (commande === "preparer") await preparer({ config, cles });
   else if (commande === "emettre") await emettre({ config, cles, dryRun });
   else if (commande === "test-api") await testApi({ cles });
   else etat({ config, cles, dryRun });
