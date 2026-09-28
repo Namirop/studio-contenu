@@ -15,6 +15,7 @@ import { composerJeu, chargerCollectes } from "./lib/jeu.mjs";
 import { telechargerMedias, chargerContenusParId } from "./lib/media.mjs";
 import { analyser } from "./lib/extraction.mjs";
 import { tiktok } from "../lib/sources/tiktok.mjs";
+import { planAsec } from "./lib/emission.mjs";
 
 const racine = dirname(fileURLToPath(import.meta.url));
 const veilleRacine = join(racine, "..");
@@ -212,6 +213,31 @@ async function commentaires({ config, cles, dryRun }) {
   console.log(`${total} commentaires collectés → commentaires.json. Coût Apify : ${usd(budget.lignes.apify)}.`);
 }
 
+async function emettre({ config, cles, dryRun }) {
+  const jeuFige = JSON.parse(readFileSync(join(dataDir, "jeu-banc.json"), "utf8")).jeu;
+  const { lignes, total } = planAsec(jeuFige, dataDir);
+  const parTache = {};
+  for (const l of lignes) (parTache[l.tache] ??= []).push(l);
+  console.log("Plan à sec de l'émission (estimations) :\n");
+  let appelsTotal = 0;
+  for (const [t, ls] of Object.entries(parTache)) {
+    const sous = ls.reduce((s, l) => s + l.coutUsd, 0);
+    console.log(`# ${t.toUpperCase()} — ${usd(sous)}`);
+    for (const l of ls) {
+      appelsTotal += l.appels;
+      console.log(`   ${l.colonne.padEnd(16)} ${String(l.appels).padStart(3)} appels · ${String(l.tokIn).padStart(7)} tok in · ${usd(l.coutUsd)}${l.flex ? " (Flex)" : ""}`);
+    }
+  }
+  console.log(`\nTotal : ${appelsTotal} appels modèles, ~${usd(total)} (hors Groq ~0,04 $ et commentaires Apify ~0,19 $).`);
+  const cumuls = lireCumuls(dataDir, aujourdhui());
+  console.log(`Déjà dépensé sur la phase : ${usd(cumuls.banc)}. Plafond phase : ${usd(config.plafonds.plafondBancUsd)}.`);
+  if (dryRun) {
+    console.log("\nDry-run : aucun appel payant. Le runner d'émission (--emettre) est en construction.");
+    return;
+  }
+  console.log("\n[runner d'émission en construction — pas encore d'appels réels]");
+}
+
 async function main() {
   const { commande, dryRun } = analyserArgs(process.argv.slice(2));
   const config = lireConfig(racine);
@@ -221,6 +247,7 @@ async function main() {
   else if (commande === "medias") await medias({ config, cles, dryRun });
   else if (commande === "extraire") await extraire();
   else if (commande === "commentaires") await commentaires({ config, cles, dryRun });
+  else if (commande === "emettre") await emettre({ config, cles, dryRun });
   else etat({ config, cles, dryRun });
 }
 
