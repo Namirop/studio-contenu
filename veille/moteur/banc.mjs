@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { lireConfig, chargerCles } from "./lib/config.mjs";
 import { lireConfig as lireConfigVeille } from "../lib/config.mjs";
 import { creerBudget, lireCumuls, journaliserCouts, usd } from "./lib/budget.mjs";
-import { creerDisjoncteur } from "./lib/disjoncteur.mjs";
+import { creerDisjoncteur, ErreurDisjoncteur } from "./lib/disjoncteur.mjs";
 import { planifierCollecte, estimerTotal, executerCollecte } from "./lib/collecte.mjs";
 import { composerJeu, chargerCollectes } from "./lib/jeu.mjs";
 import { telechargerMedias, chargerContenusParId } from "./lib/media.mjs";
@@ -313,12 +313,24 @@ async function lancerEmission({ config, cles }) {
   const disjoncteur = creerDisjoncteur(config.disjoncteur);
   const cache = creerCache(dataDir);
   const sortieDir = join(dataDir, "sorties");
+  const estimations = Object.fromEntries(planAsec(jeuFige, dataDir).lignes.map((l) => [`${l.tache}:${l.colonne}`, l.coutUsd]));
 
   for (const tache of ["t1", "t2", "t3", "t4"].filter((t) => !filtreTache || t === filtreTache)) {
     let contenus = sel[tache];
     if (limite) contenus = contenus.slice(0, limite);
     console.log(`\n=== ${tache.toUpperCase()} : ${contenus.length} contenus ===`);
-    const j = await emettreTache({ tache, contenus, ctx, cle: cles.openrouter, budget, disjoncteur, cache, sortieDir });
+    let j;
+    try {
+      j = await emettreTache({ tache, contenus, ctx, cle: cles.openrouter, budget, disjoncteur, cache, sortieDir, estimations });
+    } catch (err) {
+      if (err instanceof ErreurDisjoncteur) {
+        journaliserCouts(dataDir, { date, lignes: budget.lignes });
+        console.error(`\n⛔ DISJONCTEUR : ${err.message}\nArrêt. Cumul phase : ${usd(lireCumuls(dataDir, date).banc)}. Le cache préserve les appels déjà réussis (reprise sans re-payer).`);
+        process.exitCode = 1;
+        return;
+      }
+      throw err;
+    }
     const parCol = {};
     for (const e of j) {
       const s = (parCol[e.colonne] ??= { ok: 0, cache: 0, format: 0, indispo: 0, disq: 0, erreur: 0, cout: 0, detail: "" });

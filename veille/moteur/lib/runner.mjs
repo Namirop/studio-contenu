@@ -48,17 +48,23 @@ export async function transcrire(dataDir, contenu, racineVideo) {
   return analyse;
 }
 
-/** Extrait les frames T3 (1 img/2 s, 60 max) d'une vidéo, en cache sur disque. Rend leurs chemins. */
+/**
+ * Extrait les frames T3 (≈ 1 img/2 s, 60 max) d'une vidéo, en cache sur disque. Rend leurs chemins.
+ * fps = min(0.5, 60/durée) : sans le second terme, `--max-frames 60` à 0,5 fps coupait à 120 s et
+ * privait les colonnes « images » des dernières secondes des vidéos > 120 s (bug repéré à l'Arrêt B).
+ */
 export function framesT3(dataDir, contenu, racineVideo, python = "python") {
   const dossier = join(dataDir, "extraction", contenu.id, "t3");
   const existant = jpgs(dossier);
   if (existant.length) return existant;
   mkdirSync(dossier, { recursive: true });
+  const duree = contenu.mesures?.duree_s ?? 0;
+  const fps = duree > 0 ? Math.min(0.5, 60 / duree) : 0.5;
   execFileSync(
     python,
     [join(racineVideo, "video", "vendor", "claude-video", "frames.py"),
       join(dataDir, "videos", `${contenu.id}.mp4`), dossier,
-      "--fps", "0.5", "--max-frames", "60", "--resolution", "512", "--no-dedup"],
+      "--fps", String(fps), "--max-frames", "60", "--resolution", "512", "--no-dedup"],
     { stdio: ["ignore", "ignore", "pipe"], maxBuffer: 8 * 1024 * 1024 },
   );
   return jpgs(dossier);
@@ -116,7 +122,7 @@ function entree(tache, mode, contenu, ctx) {
  * Émet une tâche : pour chaque contenu × candidat (× mode/entrée), appelle le modèle, valide,
  * met en cache, journalise le coût réel. Rend le journal (statuts, coûts, disqualifications).
  */
-export async function emettreTache({ tache, contenus, ctx, cle, budget, disjoncteur, cache, sortieDir }) {
+export async function emettreTache({ tache, contenus, ctx, cle, budget, disjoncteur, cache, sortieDir, estimations = {} }) {
   const t = taches[tache];
   const journal = [];
   for (const c of t.candidats) {
@@ -124,6 +130,8 @@ export async function emettreTache({ tache, contenus, ctx, cle, budget, disjonct
     for (const mode of variantes) {
       const colonne = `${c.id}${mode ? `:${mode}` : ""}`;
       let disqualifie = false;
+      let cumulCol = 0; // coût réel cumulé de la colonne (échecs compris) — surveillé par le disjoncteur
+      const estimeCol = estimations[`${tache}:${colonne}`] ?? Infinity;
       for (const contenu of contenus) {
         // T2 mode c (vidéo) : vidéos seulement. T3 images/vidéo : géré via ctx.entreeT3.
         if (tache === "t2" && mode === "c" && contenu.format !== "video") continue;
@@ -150,6 +158,8 @@ export async function emettreTache({ tache, contenus, ctx, cle, budget, disjonct
           const r = await appelerModele({ cle, modele: c.modele, messages, schema: t.schema, schemaNom: t.schemaNom, maxSortie, flex: c.flex, reasoning: c.reasoning, retryFormat: 2 });
           const cout = r.coutUsd ?? 0;
           budget.ajouter("modeles", cout);
+          cumulCol += cout;
+          disjoncteur.verifierCout(colonne, estimeCol, cumulCol); // arrêt si la colonne dépasse son estimation de +50 %
           cache.ecrire(cleCache, r.valeur, cout);
           mkdirSync(join(sortieDir, tache), { recursive: true });
           writeFileSync(join(sortieDir, tache, `${contenu.id}__${colonne.replace(/:/g, "_")}.json`),
@@ -159,6 +169,8 @@ export async function emettreTache({ tache, contenus, ctx, cle, budget, disjonct
           if (err instanceof ErreurFormat) {
             disqualifie = true; // un seul échec de format écarte le candidat pour la tâche
             budget.ajouter("modeles", err.coutUsd ?? 0); // l'échec a coûté (tokens générés) : on le compte
+            cumulCol += err.coutUsd ?? 0;
+            disjoncteur.verifierCout(colonne, estimeCol, cumulCol);
             mkdirSync(join(sortieDir, "..", "echecs"), { recursive: true });
             writeFileSync(
               join(sortieDir, "..", "echecs", `${tache}_${colonne.replace(/:/g, "_")}_${contenu.id}.txt`),

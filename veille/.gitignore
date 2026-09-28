@@ -10,6 +10,7 @@ donnees/moteur/*
 !donnees/moteur/or-a-remplir.md
 !donnees/moteur/catalogue-openrouter.json
 !donnees/moteur/commentaires.json
+!donnees/moteur/verif-inventions-t3.md
 tmp/
 __pycache__/
 # Contenus de tiers conservés pour référence personnelle : jamais publiés.
