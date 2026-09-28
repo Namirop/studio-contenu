@@ -1,0 +1,26 @@
+{
+  "niche": {
+    "nom": "apprentissage-memorisation",
+    "langue": "fr",
+    "pays": "FR"
+  },
+  "plafonds": {
+    "plafondBancUsd": 5,
+    "usdParExecution": 5,
+    "usdParJour": 5
+  },
+  "disjoncteur": {
+    "seuilDepassement": 0.5,
+    "echecsMax": 3
+  },
+  "comptes": [
+    "robin.stud",
+    "farida_autrice",
+    "appinglish",
+    "hola_en_francais",
+    "betheone00",
+    "mrmalalenglish",
+    "erina..smr",
+    "tresor.english"
+  ]
+}

@@ -1,0 +1,75 @@
+// moteur/lib/config.mjs
+// Config du banc (moteur/config.json) et clés dédiées. Réutilise chargerEnv de la veille (mêmes
+// fichiers .env, même précédence), mais lit sa propre clé modèle : MOTEUR_OPENROUTER_API_KEY.
+// Tous les modèles du banc passent par OpenRouter ; jamais de repli sur une clé de l'app.
+
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { z } from "zod";
+import { chargerEnv } from "../../lib/config.mjs";
+
+const Config = z.object({
+  niche: z.object({
+    nom: z.string().min(1),
+    langue: z.string().regex(/^[a-z]{2}$/),
+    pays: z.string().regex(/^[A-Z]{2}$/),
+  }),
+  plafonds: z.object({
+    // Plafond dur du banc, tout compris (Apify + Groq + modèles), sur toute la phase.
+    plafondBancUsd: z.number().positive(),
+    usdParExecution: z.number().positive(),
+    usdParJour: z.number().positive(),
+  }),
+  disjoncteur: z.object({
+    // Arrêt si le coût réel d'une étape dépasse son estimation de plus de ce ratio (0.5 = +50 %).
+    seuilDepassement: z.number().positive(),
+    // Arrêt quand une même requête atteint ce nombre d'échecs.
+    echecsMax: z.number().int().positive(),
+  }),
+  // Comptes TikTok suivis (identifiants sans @). Rien de propre à la niche n'est en dur dans le code.
+  comptes: z.array(z.string().regex(/^[^@\s]+$/, "compte sans @ ni espace")).min(1),
+});
+
+export function lireConfig(racine) {
+  const brut = JSON.parse(readFileSync(join(racine, "config.json"), "utf8"));
+  const resultat = Config.safeParse(brut);
+  if (!resultat.success) {
+    const details = resultat.error.issues.map((i) => `  - ${i.path.join(".")} : ${i.message}`).join("\n");
+    throw new Error(`moteur/config.json invalide :\n${details}`);
+  }
+  return resultat.data;
+}
+
+// Nom de la variable d'environnement pour chaque clé du banc (pour les messages d'erreur).
+const ENV = { openrouter: "MOTEUR_OPENROUTER_API_KEY", gemini: "MOTEUR_GEMINI_API_KEY" };
+
+/**
+ * Charge les clés utiles au banc. `chargerEnv` (partagé avec la veille) lit veille/.env puis
+ * ../commun/.env sans écraser une variable déjà posée ; on lui passe la racine de la veille
+ * (parent de moteur/) pour viser les bons fichiers. Apify et Groq sont partagés ; la seule clé
+ * propre au moteur est MOTEUR_OPENROUTER_API_KEY (Gemini seulement si OpenRouter ne sert pas la
+ * vidéo native). Le socle tourne sans aucune clé modèle : elles ne sont exigées qu'à l'émission.
+ */
+export function chargerCles(racineMoteur) {
+  const partagees = chargerEnv(join(racineMoteur, ".."));
+  const lire = (nom) => process.env[nom]?.trim() || null;
+  return {
+    apify: partagees.apify,
+    groq: partagees.groq,
+    openrouter: lire(ENV.openrouter),
+    gemini: lire(ENV.gemini),
+  };
+}
+
+/** Exige une clé au premier appel payant ; message clair et arrêt si elle manque. */
+export function exigerCle(cles, nom) {
+  const valeur = cles[nom];
+  if (!valeur) {
+    const env = ENV[nom] ?? nom;
+    throw new Error(
+      `Clé ${env} absente. Ajoute-la dans ../commun/.env (clé OpenRouter dédiée, ` +
+        `limite de crédit 5 $). Aucun repli sur une clé de l'app.`,
+    );
+  }
+  return valeur;
+}

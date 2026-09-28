@@ -11,7 +11,10 @@
   "scripts": {
     "veille": "node veille.mjs",
     "dry-run": "node veille.mjs --dry-run",
-    "test": "node --test \"lib/*.test.mjs\""
+    "banc": "node moteur/banc.mjs",
+    "banc:emettre": "node moteur/banc.mjs --emettre",
+    "test": "node --test \"lib/*.test.mjs\" \"moteur/**/*.test.mjs\"",
+    "test:moteur": "node --test \"moteur/**/*.test.mjs\""
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.128.0",
