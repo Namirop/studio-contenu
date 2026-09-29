@@ -213,7 +213,18 @@ async function collectePilote({ config, cles, dryRun }) {
     return;
   }
   console.log(`\nTéléchargement des médias (reste ${usd(budget.reste())})…`);
-  const journal = await collecterMediasPilote({ dataDir, config, veilleConfig: veille, cles, budget });
+  const disjoncteur = creerDisjoncteur(config.disjoncteur);
+  let journal = [];
+  try {
+    journal = await collecterMediasPilote({ dataDir, config, veilleConfig: veille, cles, budget, disjoncteur });
+  } catch (e) {
+    if (!(e instanceof ErreurDisjoncteur)) throw e;
+    journaliserCouts(dataDir, { date, lignes: budget.lignes });
+    console.error(`\n⚠️ ${e.message}`);
+    console.error(`Médias partiellement collectés (Apify ${usd(budget.lignes.apify)}, journalisé). Le secours a fait déraper : vérifie apidojo (0 résolu → clockworks ~17× plus cher) avant de relancer.`);
+    process.exitCode = 1;
+    return;
+  }
   for (const j of journal) {
     if (j.reporte) console.log(`  - ${j.compte} : REPORTÉ (${j.raison})`);
     else console.log(`  - ${j.compte} : ${j.videosOk} vidéos (${j.apidojo} apidojo, ${j.secours} secours, ${j.videosEchec} échec), ${j.carrouselsOk} carrousels, ${j.images} images`);

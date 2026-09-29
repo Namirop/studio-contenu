@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { planifierFiltre, estimerFiltreApify, proposerCreateur2, selectionnerEquilibre } from "./pilote.mjs";
+import { planifierFiltre, estimerFiltreApify, proposerCreateur2, selectionnerEquilibre, collecterMediasPilote } from "./pilote.mjs";
+import { creerBudget } from "./budget.mjs";
+import { creerDisjoncteur, ErreurDisjoncteur } from "./disjoncteur.mjs";
 
 const PRIX = { clockworks: { parRun: 0.001, parVideo: 0.0037 } };
 const config = {
@@ -53,4 +55,33 @@ test("selectionnerEquilibre : tourniquet entre sous-niches, meilleurs d'abord, �
   assert.ok(!r.some((c) => c.compte === "x")); // les non-retenus exclus
   // tourniquet : 1 langues (meilleur), 1 revision, puis 2e langues, 2e revision.
   assert.deepEqual(r.map((c) => c.compte), ["l1", "r1", "l2", "r2"]);
+});
+
+// --- Disjoncteur sur l'étape médias (incident du 30/09 : apidojo à 0 → secours clockworks ~17× plus cher) ---
+
+const veilleConfigMedias = { couts: { apifyTiktok: { apidojo: { parVideo: 0.0003 } } } };
+const cinquanteVideos = () => ({ contenus: Array.from({ length: 50 }, (_, i) => ({ id: String(i), format: "video" })) });
+
+test("collecterMediasPilote : le disjoncteur coupe quand le secours fait déraper le coût de l'étape", async () => {
+  const config = { pilote: { createurs: ["a", "b", "c"] }, disjoncteur: { seuilDepassement: 0.5, echecsMax: 3 } };
+  const budget = creerBudget({ usdParExecution: 100, usdParJour: 100, plafondBancUsd: 100 });
+  const disjoncteur = creerDisjoncteur(config.disjoncteur);
+  // Estimation dry-run/compte = 50×0.0003 + 0.05 = 0.065 $ (apidojo). Le secours (apidojo à 0)
+  // facture 0.31 $ : dès le 1er compte, réel (0.31) > estimation ×1.5 (0.0975) → coupe.
+  const telecharger = async ({ budget }) => { budget.ajouter("apify", 0.31); return { videosOk: 50, apidojo: 0, secours: 50, videosEchec: 0, carrouselsOk: 0, images: 0 }; };
+  await assert.rejects(
+    () => collecterMediasPilote({ dataDir: ".", config, veilleConfig: veilleConfigMedias, cles: {}, budget, disjoncteur, telecharger, charger: cinquanteVideos }),
+    ErreurDisjoncteur,
+  );
+  // Coupure au 1er compte : ~0.31 $ dépensé, pas les 3 comptes (~0.93 $).
+  assert.ok(budget.lignes.apify < 0.62, `coupé tôt (dépensé ${budget.lignes.apify})`);
+});
+
+test("collecterMediasPilote : pas de coupure quand le coût réel suit l'estimation (apidojo nominal)", async () => {
+  const config = { pilote: { createurs: ["a", "b"] }, disjoncteur: { seuilDepassement: 0.5, echecsMax: 3 } };
+  const budget = creerBudget({ usdParExecution: 100, usdParJour: 100, plafondBancUsd: 100 });
+  const disjoncteur = creerDisjoncteur(config.disjoncteur);
+  const telecharger = async ({ budget }) => { budget.ajouter("apify", 0.015); return { videosOk: 50, apidojo: 50, secours: 0, videosEchec: 0, carrouselsOk: 0, images: 0 }; };
+  const journal = await collecterMediasPilote({ dataDir: ".", config, veilleConfig: veilleConfigMedias, cles: {}, budget, disjoncteur, telecharger, charger: cinquanteVideos });
+  assert.equal(journal.length, 2);
 });

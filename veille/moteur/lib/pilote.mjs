@@ -93,20 +93,27 @@ export function chargerPiloteCompte(dataDir, compte) {
  * priorité de `config.pilote.createurs`. Un créateur est reporté si le budget ne couvre pas une
  * estimation prudente de ses médias (report de tresor.english avant le renouvellement, fiche §9).
  */
-export async function collecterMediasPilote({ dataDir, config, veilleConfig, cles, budget }) {
+export async function collecterMediasPilote({ dataDir, config, veilleConfig, cles, budget, disjoncteur, telecharger = telechargerMedias, charger = chargerPiloteCompte }) {
   const prixVideo = veilleConfig.couts.apifyTiktok.apidojo.parVideo;
   const journal = [];
+  const apifyDebut = budget.lignes.apify; // isole le coût réel de CETTE étape (primaire + secours)
+  let estimeCumul = 0;
   for (const compte of config.pilote.createurs) {
-    const { contenus } = chargerPiloteCompte(dataDir, compte);
+    const { contenus } = charger(dataDir, compte);
     const nVideos = contenus.filter((c) => c.format === "video").length;
-    // Estimation prudente : vidéos via apidojo (secours clockworks rare) + petite marge images.
+    // Estimation prudente du dry-run : vidéos via apidojo + petite marge images.
     const estimation = nVideos * prixVideo + 0.05;
     if (!budget.peut(estimation)) {
       journal.push({ compte, reporte: true, raison: `budget insuffisant (reste ${budget.reste().toFixed(3)} $, estimé ${estimation.toFixed(3)} $)` });
       continue;
     }
-    const media = await telechargerMedias({ contenus, cles, veilleConfig, budget, dataDir });
+    const media = await telecharger({ contenus, cles, veilleConfig, budget, dataDir });
     journal.push({ compte, ...media });
+    // Disjoncteur : coût réel TOTAL de l'étape médias (apidojo + secours clockworks) comparé à
+    // l'estimation cumulée du dry-run. Coupe si le secours fait déraper — sinon un apidojo à 0
+    // résultat bascule en silence sur clockworks (~17× plus cher) sans alerte (incident du 30/09).
+    estimeCumul += estimation;
+    if (disjoncteur) disjoncteur.verifierCout("médias", estimeCumul, budget.lignes.apify - apifyDebut);
   }
   return journal;
 }

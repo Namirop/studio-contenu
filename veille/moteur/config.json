@@ -1,6 +1,6 @@
 {
   "apify": {
-    "ordreCles": ["APIFY_TOKEN_2", "APIFY_TOKEN_4", "APIFY_TOKEN_3"]
+    "ordreCles": ["APIFY_TOKEN_5", "APIFY_TOKEN_4", "APIFY_TOKEN_3"]
   },
   "niche": {
     "nom": "apprentissage-memorisation",
@@ -33,9 +33,9 @@
     }
   },
   "plafonds": {
-    "plafondBancUsd": 16,
+    "plafondBancUsd": 18,
     "usdParExecution": 8,
-    "usdParJour": 13
+    "usdParJour": 15
   },
   "disjoncteur": {
     "seuilDepassement": 0.5,
