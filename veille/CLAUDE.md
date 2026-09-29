@@ -130,19 +130,24 @@ commentaires/vidéo 0,004 $.
   projetée **~15–18 $** (coût dominé par Apify/Groq, pas les modèles). Correctifs déjà en place (framesT3,
   comptage des échecs, retry format, disjoncteur, palier Flex Gemini + reasoning obligatoire, mono-fournisseur
   Qwen).
-- **Phase 1 pilote — Arrêt A ATTEINT** (`docs/arret-a-pilote.md`, STOP en attente de validation Romain).
-  Créateurs retenus : **robin.stud + mrmalalenglish + tresor.english** (2 langues = 1er test de
-  réplication, non concluant). Filtre §4.2, collecte, Niveau 1 (T1 Luna sur 148 contenus) faits.
-  Code pilote dans `moteur/lib/` (`filtre`, `performance`, `niveau0`, `classement`, `pilote`, `arret-a`)
-  + commandes banc `filtre` / `collecte-pilote` / `niveau1` / `arret-a`. Résultats : dans_niche 144/4/0 ;
-  contrastés robin 8×8 (×81), mrmal 6×6 (×43), tresor 8×8 (×102) ; désaccord pré-filtre/Niveau 1 **10 %
-  global** (mrmal 26 % seul, légendes vagues → durcir le 2e regard à la grosse passe). Coût Phase 1 à ce
-  stade **~2,1 $** (filtre 1,09 + médias 0,55 — apidojo a peu résolu, secours clockworks dominant — +
-  Niveau 1 modèles 0,10 / Groq 0,34). **Plafond `plafondBancUsd` 8 $ partagé avec la Phase 0** (≈ 3,96 $
-  déjà comptés) : reste ~1,95 $ sous le plafond, mais le reste du pilote est estimé ~3,04 $. **À trancher
-  avant les niveaux 2-4** : relever le plafond (le 8 $ visait la Phase 1 seule) ou archiver les coûts
-  Phase 0 de `donnees/moteur/couts.json`.
-- **Prochaine étape (après go) : niveaux 2-4 + grille passe 1 (Arrêt B)** (`docs/phase-1-pilote.md`).
+- **Phase 1 pilote — Arrêt B ATTEINT** (`docs/arret-b-pilote.md` + grille `docs/grille-v1.md`, STOP en
+  attente de validation de la grille par Romain). Créateurs : **robin.stud + mrmalalenglish + tresor.english**
+  (2 langues = 1er test de réplication, non concluant). Faits : filtre §4.2, collecte (148 contenus), niveaux
+  1-4, grille passe 1 (Sonnet 5.5 : hook 13 / sujet 14 / structure 11 / format 8, « autre » < 5 % partout).
+  Couverture : N1 148/148, N2 138/148 (10 échecs format), N3 43/44, N4 44/44 (372 comm.). Code pilote dans
+  `moteur/lib/` (`filtre`, `performance`, `niveau0`, `classement`, `reinjection`, `arret-a`, `grille`,
+  `pilote`) + commandes banc `filtre` / `collecte-pilote` / `niveau1..4` / `grille` / `arret-a`. **Coût
+  Phase 1 : 2,80 $** (Apify 1,83 / Groq 0,34 / modèles 0,63). Coûts Phase 0 archivés → `couts-phase0.json`,
+  plafond 8 $ pour la Phase 1 seule. Correctifs en cours de route : disqualification format (banc→pilote),
+  reinjection T3 (nom de colonne `_video`), Sonnet 5.5 reasoning obligatoire + digest trimé.
+- **À implémenter avant la grosse passe** (dans `docs/arret-b-pilote.md`) : (1) correctif **apidojo** (cap
+  ~10/run → lots de ≤ 10 URL, ~3,75 $ économisés sur 1000 vidéos) ; (2) **2 modèles Groq en parallèle**
+  (large-v3 + turbo, quotas séparés 28 800 s/j) + pause/reprise → transcription grosse passe **~1,5 j** au
+  lieu de ~3 j ; (3) **durcir le 2e regard** (mrmal 26 % de désaccord pré-filtre/N1). Reprise sans perte ni
+  double paiement **prouvée par test** (cache). Comparaison **turbo vs large-v3** faite (turbo ~= qualité,
+  plus rapide, dédoublonner l'ouverture).
+- **Prochaine étape (après validation grille) : passe 2 (classement) + calcul du lift → Arrêt C** (rapport
+  pilote), puis recollecte J+7 (§8) décalée.
 - **Quota Apify (plan gratuit) : 5 $/mois d'usage plateforme, renouvelé le 3 de chaque mois** (cycle
   courant 03/09 → 02/10/2026 ; **prochain crédit le 03/10/2026**). Conso au 29/09 : **~2,58 $ / 5 $**.
   Trois points : (1) les actors imposant un plafond de run ≥ 3 $ (`novi`, `xtdata`) sont **refusés
