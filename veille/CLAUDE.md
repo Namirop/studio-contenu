@@ -129,7 +129,20 @@ commentaires/vidéo 0,004 $.
   T3 sonnet. Sonnet 5.5 réservé au pilote (grille passe 1 + synthèse). Banc réel **3,95 $** ; grosse passe
   projetée **~15–18 $** (coût dominé par Apify/Groq, pas les modèles). Correctifs déjà en place (framesT3,
   comptage des échecs, retry format, disjoncteur, palier Flex Gemini + reasoning obligatoire, mono-fournisseur
-  Qwen). **Prochaine étape : Phase 1 pilote** (`docs/phase-1-pilote.md`).
+  Qwen).
+- **Phase 1 pilote — Arrêt A ATTEINT** (`docs/arret-a-pilote.md`, STOP en attente de validation Romain).
+  Créateurs retenus : **robin.stud + mrmalalenglish + tresor.english** (2 langues = 1er test de
+  réplication, non concluant). Filtre §4.2, collecte, Niveau 1 (T1 Luna sur 148 contenus) faits.
+  Code pilote dans `moteur/lib/` (`filtre`, `performance`, `niveau0`, `classement`, `pilote`, `arret-a`)
+  + commandes banc `filtre` / `collecte-pilote` / `niveau1` / `arret-a`. Résultats : dans_niche 144/4/0 ;
+  contrastés robin 8×8 (×81), mrmal 6×6 (×43), tresor 8×8 (×102) ; désaccord pré-filtre/Niveau 1 **10 %
+  global** (mrmal 26 % seul, légendes vagues → durcir le 2e regard à la grosse passe). Coût Phase 1 à ce
+  stade **~2,1 $** (filtre 1,09 + médias 0,55 — apidojo a peu résolu, secours clockworks dominant — +
+  Niveau 1 modèles 0,10 / Groq 0,34). **Plafond `plafondBancUsd` 8 $ partagé avec la Phase 0** (≈ 3,96 $
+  déjà comptés) : reste ~1,95 $ sous le plafond, mais le reste du pilote est estimé ~3,04 $. **À trancher
+  avant les niveaux 2-4** : relever le plafond (le 8 $ visait la Phase 1 seule) ou archiver les coûts
+  Phase 0 de `donnees/moteur/couts.json`.
+- **Prochaine étape (après go) : niveaux 2-4 + grille passe 1 (Arrêt B)** (`docs/phase-1-pilote.md`).
 - **Quota Apify (plan gratuit) : 5 $/mois d'usage plateforme, renouvelé le 3 de chaque mois** (cycle
   courant 03/09 → 02/10/2026 ; **prochain crédit le 03/10/2026**). Conso au 29/09 : **~2,58 $ / 5 $**.
   Trois points : (1) les actors imposant un plafond de run ≥ 3 $ (`novi`, `xtdata`) sont **refusés
