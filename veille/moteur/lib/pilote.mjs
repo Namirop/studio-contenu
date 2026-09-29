@@ -467,6 +467,8 @@ export async function filtrerCandidatsCollectes({ dataDir, config, cles, budget,
   mkdirSync(sortie, { recursive: true });
   const profils = [];
   for (const f of readdirSync(dossier).filter((x) => x.endsWith(".json"))) {
+    const cheminProfil = join(sortie, f);
+    if (existsSync(cheminProfil)) { profils.push(JSON.parse(readFileSync(cheminProfil, "utf8"))); continue; } // déjà classé : on ne repaie pas
     const o = JSON.parse(readFileSync(join(dossier, f), "utf8"));
     const textes = o.contenus.map((c) => c.texte);
     const fr = partFrancais(textes);
