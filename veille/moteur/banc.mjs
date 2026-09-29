@@ -274,8 +274,9 @@ async function niveau2({ config, cles, dryRun }) {
   if (dryRun) { console.log(`Dry-run : ~${usd(inNiche * 0.001)}. --emettre pour lancer.`); return; }
   if (!cles.openrouter) { console.error("MOTEUR_OPENROUTER_API_KEY absente. Arrêt."); process.exitCode = 1; return; }
   const disjoncteur = creerDisjoncteur(config.disjoncteur);
-  const { journal } = await executerNiveau2({ dataDir, config, cles, budget, disjoncteur, racineVideo: veilleRacine });
-  console.log("Statuts :", compteStatuts(journal));
+  const { journal, secours, nRates } = await executerNiveau2({ dataDir, config, cles, budget, disjoncteur, racineVideo: veilleRacine });
+  console.log("Statuts qwen-vl :", compteStatuts(journal));
+  if (nRates) console.log(`Secours gemini-flash sur ${nRates} ratés :`, compteStatuts(secours));
   journaliserCouts(dataDir, { date, lignes: budget.lignes });
   console.log(`Coût modèles : ${usd(budget.lignes.modeles)}. Journalisé.`);
 }

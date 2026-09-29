@@ -315,17 +315,29 @@ export function idsContrastes(dataDir, config, niveau1) {
 
 const ctxBase = (dataDir, racineVideo) => ({ dataDir, analyses: chargerAnalyses(dataDir), racineVideo, python: "python" });
 
-/** Niveau 2 (qwen-vl, mode « images séparées ») sur les contenus dans la niche (Niveau 1). */
+/** Un contenu a-t-il une sortie T2 (qwen-vl ou secours gemini-flash) ? */
+function aSortieT2(dataDir, id) {
+  const dir = join(dataDir, "sorties", "t2");
+  if (!existsSync(dir)) return false;
+  return readdirSync(dir).some((n) => n.startsWith(`${id}__qwen-vl`) || n.startsWith(`${id}__gemini-flash`));
+}
+
+/**
+ * Niveau 2 (qwen-vl, mode « images séparées ») sur les contenus dans la niche (Niveau 1), puis
+ * SECOURS gemini-flash (fiche §3) sur les contenus que qwen-vl a ratés (échec de format).
+ */
 export async function executerNiveau2({ dataDir, config, cles, budget, disjoncteur, racineVideo }) {
   const niveau1 = chargerNiveau1(dataDir);
   const contenus = tousLesContenus(dataDir, config).filter((c) => enNicheN1(niveau1[c.id]));
   const cache = creerCache(dataDir);
-  const journal = await emettreTache({
-    tache: "t2", contenus, ctx: ctxBase(dataDir, racineVideo), cle: cles.openrouter,
-    budget, disjoncteur, cache, sortieDir: join(dataDir, "sorties"),
-    filtreCandidats: ["qwen-vl"], filtreModes: ["a"], disqualifierSurFormat: false,
-  });
-  return { journal, nContenus: contenus.length };
+  const ctx = ctxBase(dataDir, racineVideo);
+  const commun = { tache: "t2", ctx, cle: cles.openrouter, budget, disjoncteur, cache, sortieDir: join(dataDir, "sorties"), filtreModes: ["a"], disqualifierSurFormat: false };
+  const journal = await emettreTache({ ...commun, contenus, filtreCandidats: ["qwen-vl"] });
+  // Secours : les contenus sans aucune sortie T2 après qwen-vl passent par gemini-flash.
+  const rates = contenus.filter((c) => !aSortieT2(dataDir, c.id));
+  let secours = [];
+  if (rates.length) secours = await emettreTache({ ...commun, contenus: rates, filtreCandidats: ["gemini-flash"] });
+  return { journal, secours, nContenus: contenus.length, nRates: rates.length };
 }
 
 /** Niveau 3 (qwen-omni, vidéo native) sur les contrastés, puis réinjection du verbatim Groq. */
