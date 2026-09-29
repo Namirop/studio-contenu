@@ -369,9 +369,10 @@ async function chercherCandidats({ config, dryRun }) {
   const veille = lireConfigVeille(veilleRacine);
   const prix = veille.couts.apifyTiktok.clockworks;
   const cles = clesApify(process.env, config.apify.ordreCles);
-  // Lot 2 (mémoire priorité, puis révision, puis lecture-apprendre) — sous-niches cœur sous-sourcées.
-  const HASH = { memorisation: "memoire", anki: "memoire", bac: "revision", partiels: "revision", prisedenotes: "lecture" };
-  const MOTS = { "mémoriser": "memoire", "répétition espacée": "memoire", "technique de mémorisation": "memoire", "ne plus oublier": "memoire", "méthode de révision": "revision", "réviser efficacement": "revision", "retenir ce qu'on lit": "lecture", "fiche de lecture": "lecture" };
+  // Lot 3 — recherches PRÉCISES (mémoire + lecture-apprendre), phrases ancrées à l'étude/l'apprentissage
+  // plutôt que mots-clés isolés (lot 2 trop bruité) ; termes neufs, non déjà cherchés au lot 2.
+  const HASH = {};
+  const MOTS = { "mémoriser ses cours": "memoire", "apprendre ses cours par coeur": "memoire", "lire et retenir": "lecture" };
   const termes = [...Object.keys(HASH).map((v) => ({ type: "hashtag", valeur: v })), ...Object.keys(MOTS).map((v) => ({ type: "motcle", valeur: v }))];
   const sousNicheParTerme = { ...HASH, ...MOTS };
   const nombre = 25;
