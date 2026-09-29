@@ -130,16 +130,18 @@ commentaires/vidéo 0,004 $.
   projetée **~15–18 $** (coût dominé par Apify/Groq, pas les modèles). Correctifs déjà en place (framesT3,
   comptage des échecs, retry format, disjoncteur, palier Flex Gemini + reasoning obligatoire, mono-fournisseur
   Qwen).
-- **Phase 1 pilote — Arrêt B ATTEINT** (`docs/arret-b-pilote.md` + grille `docs/grille-v1.md`, STOP en
-  attente de validation de la grille par Romain). Créateurs : **robin.stud + mrmalalenglish + tresor.english**
-  (2 langues = 1er test de réplication, non concluant). Faits : filtre §4.2, collecte (148 contenus), niveaux
-  1-4, grille passe 1 (Sonnet 5.5 : hook 13 / sujet 14 / structure 11 / format 8, « autre » < 5 % partout).
-  Couverture : N1 148/148, N2 138/148 (10 échecs format), N3 43/44, N4 44/44 (372 comm.). Code pilote dans
-  `moteur/lib/` (`filtre`, `performance`, `niveau0`, `classement`, `reinjection`, `arret-a`, `grille`,
-  `pilote`) + commandes banc `filtre` / `collecte-pilote` / `niveau1..4` / `grille` / `arret-a`. **Coût
-  Phase 1 : 2,80 $** (Apify 1,83 / Groq 0,34 / modèles 0,63). Coûts Phase 0 archivés → `couts-phase0.json`,
-  plafond 8 $ pour la Phase 1 seule. Correctifs en cours de route : disqualification format (banc→pilote),
-  reinjection T3 (nom de colonne `_video`), Sonnet 5.5 reasoning obligatoire + digest trimé.
+- **Phase 1 pilote — Arrêt C ATTEINT / chaîne complète validée** (`docs/rapport-pilote.md`, STOP ; décisions
+  30/50 et patterns à Romain). Créateurs : **robin.stud + mrmalalenglish + tresor.english** (2 langues = 1er
+  test de réplication, **non concluant**). Faits : filtre §4.2, collecte (148 contenus), niveaux 1-4, grille
+  **v2 validée** (`docs/grille-v2.md` : hook 12 / sujet 14 / structure 11 / format 9 + **5e axe traits**
+  multi-étiquettes), passe 2 (classement 5 axes, **gemini-flash retenu** vs Luna 124/79 face à Sonnet),
+  calcul des lifts par créateur/axe/**trait intra-créateur**, hook×sujet, déclinabilité, 30 vs 50 (→ 50).
+  **Coût Phase 1 : 3,95 $** (Apify 1,83 / Groq 0,34 / modèles 1,78), ~0,03 $/contenu. Code pilote dans
+  `moteur/lib/` (`filtre`, `performance`, `niveau0`, `classement`, `reinjection`, `grille`, `passe2`,
+  `calcul`, `rapport-c`, `arret-a`, `pilote`) + commandes banc `filtre`/`collecte-pilote`/`niveau1..4`/
+  `grille`/`passe2`/`arret-a`/`arret-c`. Grille validée locale : `donnees/moteur/grille-validee.json`.
+  Correctifs en route : disqualification format (banc→pilote), reinjection T3 (`_video`), Sonnet 5.5 reasoning
+  + digest trimé, **emoji coupé** (demi-surrogate → JSON rejeté par le fournisseur) au digest passe 2.
 - **À implémenter avant la grosse passe** (dans `docs/arret-b-pilote.md`) : (1) correctif **apidojo** (cap
   ~10/run → lots de ≤ 10 URL, ~3,75 $ économisés sur 1000 vidéos) ; (2) **2 modèles Groq en parallèle**
   (large-v3 + turbo, quotas séparés 28 800 s/j) + pause/reprise → transcription grosse passe **~1,5 j** au
