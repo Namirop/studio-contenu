@@ -445,20 +445,24 @@ async function collecteCandidats({ config, dryRun }) {
   const chemin = join(dataDir, "candidats.json");
   if (!existsSync(chemin)) { console.error("donnees/moteur/candidats.json absent."); process.exitCode = 1; return; }
   const liste = JSON.parse(readFileSync(chemin, "utf8")).candidats;
+  const dejaColl = existsSync(join(dataDir, "candidats-collecte")) ? new Set(readdirSync(join(dataDir, "candidats-collecte")).filter((x) => x.endsWith(".json")).map((x) => x.replace(".json", ""))) : new Set();
+  const aCollecter = liste.filter((c) => !dejaColl.has(c.compte));
   const n = config.pilote.metadataParCompte;
   const estim = n * veille.couts.apifyTiktok.clockworks.parVideo + veille.couts.apifyTiktok.clockworks.parRun;
+  const planifie = aCollecter.length * estim;
 
-  console.log(`Collecte candidats — ${liste.length} comptes × ${n} métadonnées (~${usd(estim)}/compte, total ~${usd(liste.length * estim)}).`);
-  console.log("Crédit des clés (ordre de priorité) :");
+  console.log(`Collecte candidats — ${aCollecter.length} à collecter (sur ${liste.length}, ${dejaColl.size} déjà faits) × ${n} méta (~${usd(estim)}/compte, total ~${usd(planifie)}).`);
+  console.log(`Crédit des clés (ordre ${cles.map((k) => k.nom.replace("APIFY_TOKEN_", "")).join("→")}) :`);
   let total = 0;
   for (const k of cles) {
     const cr = await creditApify(k.token);
     if (cr?.reste != null) total += cr.reste;
     console.log(`  ${k.nom} (${cr?.compte ?? "?"}) : reste ${cr?.reste != null ? usd(cr.reste) : "?"}`);
   }
-  console.log(`  Crédit cumulé disponible : ~${usd(total)}`);
-  if (dryRun) { console.log("\nDry-run : rien collecté. --emettre pour lancer (clés 1→2→3)."); return; }
+  console.log(`  Crédit cumulé disponible : ~${usd(total)} → prévu ${usd(planifie)} ${planifie <= total ? "✅ tient" : "⚠️ DÉPASSE (collecte partielle jusqu'à épuisement)"}`);
+  if (dryRun) { console.log("\nDry-run : rien collecté. --emettre pour lancer."); return; }
   if (!cles.length) { console.error("Aucune clé Apify. Arrêt."); process.exitCode = 1; return; }
+  if (planifie > total + 1e-9) { console.error(`\n⚠️ Le prévu (${usd(planifie)}) dépasse le crédit (${usd(total)}). Réduis candidats.json ou ajoute du crédit. Arrêt.`); process.exitCode = 1; return; }
 
   const gestionnaire = creerGestionnaireCles(cles);
   const journal = await executerCollecteCandidats({ dataDir, config, prixTiktok: veille.couts.apifyTiktok, gestionnaire, aujourdhui: new Date() });
