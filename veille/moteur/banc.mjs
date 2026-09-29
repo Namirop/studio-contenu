@@ -27,6 +27,7 @@ import { scoreOr, coutParColonne, genererJugement, rendreT1, rendreT3 } from "./
 import { ecrireRapportArretA, estimerReste } from "./lib/arret-a.mjs";
 import { executerGrillePasse1, formaterGrille, digestPourGrille } from "./lib/grille.mjs";
 import { executerPasse2, digestPasse2 } from "./lib/passe2.mjs";
+import { ecrireRapportC } from "./lib/rapport-c.mjs";
 
 const racine = dirname(fileURLToPath(import.meta.url));
 const veilleRacine = join(racine, "..");

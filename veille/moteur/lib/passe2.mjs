@@ -71,6 +71,9 @@ export function promptPasse2(niche, grille) {
 }
 
 const pseudo = (annonceur) => (annonceur ?? "").replace(/^@/, "");
+// Retire les demi-surrogates orphelins (emojis coupés par un slice) : un JSON les contenant est
+// rejeté par le fournisseur (« Invalid body: failed to parse JSON value »). Cf. bug « emoji coupé » 24/09.
+const sansSurrogats = (s) => (s ?? "").replace(/[\uD800-\uDFFF]/g, "");
 
 function mapDossierT2(dataDir) {
   const dir = join(dataDir, "sorties", "t2");
@@ -98,7 +101,7 @@ export function digestPasse2(dataDir, config) {
       `légende: ${(c.texte || "").replace(/\s+/g, " ").slice(0, 160)} | premiers_mots: ${t1.premiers_mots ?? ""} | ` +
       `hook: ${t1.hook ?? ""} | sujet: ${t1.sujet ?? ""} | structure: ${(t1.structure ?? []).join(" > ")} | ` +
       `visuel: ${t2 ? `${t2.cadrage ?? ""} ; ${t2.hook_visuel ?? ""}` : ""} | carrousel: ${c.format === "carrousel" ? "oui" : "non"}`;
-    return { id: c.id, compte: pseudo(c.annonceur), format: c.format, texte };
+    return { id: c.id, compte: pseudo(c.annonceur), format: c.format, texte: sansSurrogats(texte) };
   });
 }
 
