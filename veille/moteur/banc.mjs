@@ -369,11 +369,12 @@ async function chercherCandidats({ config, dryRun }) {
   const veille = lireConfigVeille(veilleRacine);
   const prix = veille.couts.apifyTiktok.clockworks;
   const cles = clesApify(process.env, config.apify.ordreCles);
-  const HASH = { culturegenerale: "culture_g", lesaviezvous: "culture_g", apprendresurtiktok: "autoformation", autodidacte: "autoformation", vocabulaireanglais: "langues", apprendrelanglais: "langues" };
-  const MOTS = { "apprendre seul": "autoformation", "culture générale": "culture_g", "apprendre l'anglais": "langues", "apprendre une langue": "langues" };
+  // Lot 2 (mémoire priorité, puis révision, puis lecture-apprendre) — sous-niches cœur sous-sourcées.
+  const HASH = { memorisation: "memoire", anki: "memoire", bac: "revision", partiels: "revision", prisedenotes: "lecture" };
+  const MOTS = { "mémoriser": "memoire", "répétition espacée": "memoire", "technique de mémorisation": "memoire", "ne plus oublier": "memoire", "méthode de révision": "revision", "réviser efficacement": "revision", "retenir ce qu'on lit": "lecture", "fiche de lecture": "lecture" };
   const termes = [...Object.keys(HASH).map((v) => ({ type: "hashtag", valeur: v })), ...Object.keys(MOTS).map((v) => ({ type: "motcle", valeur: v }))];
   const sousNicheParTerme = { ...HASH, ...MOTS };
-  const nombre = 30;
+  const nombre = 25;
 
   console.log(`Recherches ciblées — ${termes.length} recherches × ${nombre} contenus (~${usd(termes.length * (nombre * prix.parVideo + prix.parRun))}).`);
   for (const k of cles) { const cr = await creditApify(k.token); console.log(`  ${k.nom} : reste ${cr?.reste != null ? usd(cr.reste) : "?"}`); }
