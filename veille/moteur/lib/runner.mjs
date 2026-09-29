@@ -122,7 +122,7 @@ function entree(tache, mode, contenu, ctx) {
  * Émet une tâche : pour chaque contenu × candidat (× mode/entrée), appelle le modèle, valide,
  * met en cache, journalise le coût réel. Rend le journal (statuts, coûts, disqualifications).
  */
-export async function emettreTache({ tache, contenus, ctx, cle, budget, disjoncteur, cache, sortieDir, estimations = {}, filtreCandidats = null, filtreModes = null }) {
+export async function emettreTache({ tache, contenus, ctx, cle, budget, disjoncteur, cache, sortieDir, estimations = {}, filtreCandidats = null, filtreModes = null, disqualifierSurFormat = true }) {
   const t = taches[tache];
   const journal = [];
   for (const c of t.candidats) {
@@ -170,7 +170,9 @@ export async function emettreTache({ tache, contenus, ctx, cle, budget, disjonct
           journal.push({ tache, colonne, id: contenu.id, statut: "ok", cout, provider: r.provider, reessais: r.reessaisFormat ?? 0 });
         } catch (err) {
           if (err instanceof ErreurFormat) {
-            disqualifie = true; // un seul échec de format écarte le candidat pour la tâche
+            // Banc : un échec de format écarte le candidat pour la tâche (comparaison équitable).
+            // Pilote (modèle unique retenu) : on saute seulement CE contenu et on continue.
+            if (disqualifierSurFormat) disqualifie = true;
             budget.ajouter("modeles", err.coutUsd ?? 0); // l'échec a coûté (tokens générés) : on le compte
             cumulCol += err.coutUsd ?? 0;
             disjoncteur.verifierCout(colonne, estimeCol, cumulCol);

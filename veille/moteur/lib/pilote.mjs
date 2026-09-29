@@ -323,7 +323,7 @@ export async function executerNiveau2({ dataDir, config, cles, budget, disjoncte
   const journal = await emettreTache({
     tache: "t2", contenus, ctx: ctxBase(dataDir, racineVideo), cle: cles.openrouter,
     budget, disjoncteur, cache, sortieDir: join(dataDir, "sorties"),
-    filtreCandidats: ["qwen-vl"], filtreModes: ["a"],
+    filtreCandidats: ["qwen-vl"], filtreModes: ["a"], disqualifierSurFormat: false,
   });
   return { journal, nContenus: contenus.length };
 }
@@ -338,7 +338,7 @@ export async function executerNiveau3({ dataDir, config, cles, budget, disjoncte
   const journal = await emettreTache({
     tache: "t3", contenus, ctx: { ...ctxBase(dataDir, racineVideo), analyses }, cle: cles.openrouter,
     budget, disjoncteur, cache, sortieDir: join(dataDir, "sorties"),
-    filtreCandidats: ["qwen-omni"],
+    filtreCandidats: ["qwen-omni"], disqualifierSurFormat: false,
   });
   // Réinjection du texte parlé (Groq) dans la chronologie (§5), champ verbatim à côté de « entend ».
   const dir3 = join(dataDir, "sorties", "t3");
@@ -371,7 +371,7 @@ export async function executerNiveau4({ dataDir, config, veilleConfig, cles, bud
   const journal = await emettreTache({
     tache: "t4", contenus, ctx: { ...ctxBase(dataDir, racineVideo), commentaires }, cle: cles.openrouter,
     budget, disjoncteur, cache, sortieDir: join(dataDir, "sorties"),
-    filtreCandidats: ["gemini-flash"],
+    filtreCandidats: ["gemini-flash"], disqualifierSurFormat: false,
   });
   const totalComs = Object.values(commentaires).reduce((s, v) => s + v.commentaires.length, 0);
   return { journal, nContrastes: contenus.length, totalComs };
