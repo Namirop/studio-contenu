@@ -7,7 +7,11 @@
 //     likes totaux, nombre de vidéos), sur lesquelles repose le critère de surperformance ;
 //   - apidojo/tiktok-scraper : URL directe du fichier vidéo des seules gagnantes, 12 fois moins
 //     cher que le téléchargement de clockworks, qui reste en secours ;
-//   - clockworks/tiktok-comments-scraper : commentaires des gagnantes.
+//   - scrapeforge/tiktok-comments-extractor : commentaires des gagnantes (0,0005 $ l'un, -60 %),
+//     schéma d'entrée identique à clockworks ; clockworks/tiktok-comments-scraper (0,00125 $) en
+//     secours automatique (échec ou vide inattendu). Comparaison du catalogue le 29/09/2026 :
+//     apidojo/epctex plafonnent à 10 commentaires par vidéo, novi/xtdata exigent un plafond de
+//     run ≥ 3 $ qu'un compte Apify gratuit ne peut pas réserver (voir docs/arret-a-commentaires.md).
 // La comparaison du 24/09/2026 sur 3 hashtags a écarté apidojo pour la découverte : 4 % de
 // vidéos en commun avec clockworks, et aucune stat de créateur.
 //
@@ -22,7 +26,8 @@ import { lancerRun, parLots, coutRun } from "../apify.mjs";
 const ACTORS = {
   clockworks: "clockworks~tiktok-scraper",
   apidojo: "apidojo~tiktok-scraper",
-  commentaires: "clockworks~tiktok-comments-scraper",
+  commentaires: "scrapeforge~tiktok-comments-extractor",
+  commentairesSecours: "clockworks~tiktok-comments-scraper",
 };
 // clockworks refuse un plafond de run sous 0,50 $ : c'est une borne, la facture reste à la vidéo.
 const PLAFOND_MIN_CLOCKWORKS = 0.5;
@@ -78,6 +83,28 @@ export function depuisTiktok(item, pays, aujourdhui) {
       videosCreateur: a.video ?? 0,
       duree: item.videoMeta?.duration ?? null,
     },
+  };
+}
+
+const idDepuisUrl = (u) => u?.match(/\/(?:video|photo)\/(\d+)/)?.[1] ?? "";
+
+/**
+ * Commentaire brut de l'un des deux actors → forme commune lue en aval (paroles.mjs, banc.mjs) :
+ * `text` et `diggCount` suffisent au tri par likes et aux citations, `videoId` relie au post.
+ * scrapeforge rend commentId/videoId/videoUrl/createTimeISO/replies ; clockworks
+ * cid/videoWebUrl/submittedVideoUrl. `replies`/`replyCount` sont conservés mais non peuplés tant
+ * que la collecte reste à `maxRepliesPerComment: 0`.
+ */
+export function depuisCommentaire(item) {
+  const ref = item.videoUrl ?? item.videoWebUrl ?? item.submittedVideoUrl ?? "";
+  return {
+    cid: String(item.commentId ?? item.cid ?? ""),
+    text: item.text ?? "",
+    diggCount: item.diggCount ?? 0,
+    videoId: String(item.videoId ?? idDepuisUrl(ref)),
+    createTimeISO: item.createTimeISO ?? (item.createTime ? new Date(item.createTime * 1000).toISOString() : null),
+    replyCount: item.replyCount ?? 0,
+    replies: item.replies ?? [],
   };
 }
 
@@ -321,22 +348,52 @@ export const tiktok = {
     }
   },
 
-  /** Commentaires les plus likés des gagnantes analysées, par URL de post. */
+  /**
+   * Commentaires les plus likés des gagnantes analysées, par id de post. scrapeforge (économique)
+   * en primaire ; clockworks en secours si le run échoue ou revient totalement vide alors que des
+   * gagnantes populaires ont bien des commentaires (anomalie de l'actor, pas des vidéos sans
+   * commentaire). Les deux partagent le même schéma d'entrée ; la sortie est ramenée à la forme
+   * commune par `depuisCommentaire`.
+   */
   async commentaires({ gagnants, config, cles, budget }) {
     const n = config.tiktok.commentairesParVideo;
-    const cout = gagnants.length * n * config.couts.apifyTiktok.commentaire;
-    if (!gagnants.length || !cles.apify || !budget.peut(cout)) return new Map();
-    const run = await lancerRun({
-      token: cles.apify, actor: ACTORS.commentaires, garder: (i) => Boolean(i.cid && i.text),
-      entree: { postURLs: gagnants.map((g) => g.representante.lien), commentsPerPost: n, maxRepliesPerComment: 0 },
-      maxItems: gagnants.length * n, plafondUsd: Math.max(PLAFOND_MIN_CLOCKWORKS, cout),
-    });
-    budget.ajouter("apify", run.items.length * config.couts.apifyTiktok.commentaire);
+    if (!gagnants.length || !cles.apify) return new Map();
+    const prix = config.couts.apifyTiktok;
+    const entree = { postURLs: gagnants.map((g) => g.representante.lien), commentsPerPost: n, maxRepliesPerComment: 0 };
+    const garder = (i) => Boolean((i.commentId ?? i.cid) && i.text);
+    const maxItems = gagnants.length * n;
+
+    let items = [];
+    const coutPrimaire = maxItems * prix.commentaire;
+    if (budget.peut(coutPrimaire)) {
+      try {
+        const run = await lancerRun({
+          token: cles.apify, actor: ACTORS.commentaires, garder, entree,
+          // scrapeforge n'impose pas de plancher de plafond ; on borne la dérive éventuelle.
+          maxItems, plafondUsd: Math.max(0.05, coutPrimaire * 1.5),
+        });
+        items = run.items;
+        budget.ajouter("apify", run.items.length * prix.commentaire);
+      } catch {
+        // Le secours prend le relais ci-dessous.
+      }
+    }
+    const coutSecours = maxItems * prix.commentaireSecours;
+    if (!items.length && budget.peut(coutSecours)) {
+      const run = await lancerRun({
+        token: cles.apify, actor: ACTORS.commentairesSecours, garder, entree,
+        maxItems, plafondUsd: Math.max(PLAFOND_MIN_CLOCKWORKS, coutSecours),
+      });
+      items = run.items;
+      budget.ajouter("apify", run.items.length * prix.commentaireSecours);
+    }
+
+    const normalises = items.map(depuisCommentaire);
     const parPost = new Map();
     for (const g of gagnants) {
       const id = g.representante.id;
-      const siens = run.items.filter((c) => (c.videoWebUrl ?? c.submittedVideoUrl ?? "").includes(id));
-      parPost.set(id, siens.sort((a, b) => (b.diggCount ?? 0) - (a.diggCount ?? 0)).slice(0, n));
+      const siens = normalises.filter((c) => c.videoId === id);
+      parPost.set(id, siens.sort((a, b) => b.diggCount - a.diggCount).slice(0, n));
     }
     return parPost;
   },

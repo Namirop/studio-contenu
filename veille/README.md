@@ -157,9 +157,10 @@ derniers gagnants (`donnees/gagnants/<source>.json`).
   Le schéma d'analyse ajoute le format, le texte de chaque image, le produit et l'appel à
   l'action, la chronologie avec le rôle de chaque moment, la mécanique de rétention et le
   gabarit (la structure sans le sujet).
-- **Commentaires** : les 30 plus likés (`clockworks/tiktok-comments-scraper`, 0,00125 $ l'un),
-  passés à Haiku en un appel par vidéo. Il en sort des citations exactes de douleur, de
-  solutions abandonnées et de questions ; toute citation introuvable mot pour mot est rejetée.
+- **Commentaires** : les 30 plus likés (`scrapeforge/tiktok-comments-extractor`, 0,0005 $ l'un,
+  avec `clockworks/tiktok-comments-scraper` — 0,00125 $ — en secours automatique), passés à Haiku
+  en un appel par vidéo. Il en sort des citations exactes de douleur, de solutions abandonnées et
+  de questions ; toute citation introuvable mot pour mot est rejetée.
 - **Archives et fiches** : les fichiers des gagnantes sont conservés dans
   `archives/tiktok/AAAA-MM-JJ/`, pour une référence personnelle uniquement ; rien d'autre n'est
   gardé. Chaque gagnante a sa fiche `fiches/tiktok/<id>.md`, avec :

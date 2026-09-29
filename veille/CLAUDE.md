@@ -47,6 +47,15 @@ tri, la liste fermée d'angles et le rapport, pour être comparées.
 - **TikTok : `apidojo/tiktok-scraper` ne sert qu'à récupérer le fichier vidéo** (0,0003 $) :
   comparé à `clockworks`, seulement **4 % de vidéos en commun** et **aucune stat de créateur**.
   Découverte, likes et médianes viennent donc de `clockworks`.
+- **Commentaires : `scrapeforge/tiktok-comments-extractor`** (0,0005 $/commentaire, **-60 %** vs
+  `clockworks/tiktok-comments-scraper` à 0,00125 $), `clockworks` en **secours automatique** (échec
+  ou vide inattendu). Choisi après comparaison du catalogue Apify le **29/09/2026** : schéma d'entrée
+  identique à clockworks (`postURLs`/`commentsPerPost`/`maxRepliesPerComment`), champs équivalents
+  (texte, `diggCount`, date, `replies`), 30 commentaires triés par likes rendus au test. Les moins
+  chers écartés : `apidojo`/`epctex` **plafonnent à 10 commentaires/vidéo** ; `novi`/`xtdata`
+  (0,0003 $) imposent un plafond de run **≥ 3 $** qu'un compte Apify **gratuit** ne peut pas réserver.
+  Détail dans `docs/arret-a-commentaires.md`. Sortie ramenée à la forme commune par
+  `depuisCommentaire` (`lib/sources/tiktok.mjs`) : l'aval (paroles, banc) est inchangé.
 - **Mots-clés isolés retirés au profit d'expressions** : `retenir`, `mémoriser`, `oublier`,
   `flashcards`, `révision` mesurés puis retirés le 24/09 (trop bruités seuls) ; remplacés par des
   expressions (voir `donnees/mots-cles.json`, champ `note`).
@@ -118,6 +127,14 @@ commentaires/vidéo 0,004 $.
   projetée **~15–18 $** (coût dominé par Apify/Groq, pas les modèles). Correctifs déjà en place (framesT3,
   comptage des échecs, retry format, disjoncteur, palier Flex Gemini + reasoning obligatoire, mono-fournisseur
   Qwen). **Prochaine étape : Phase 1 pilote** (`docs/phase-1-pilote.md`).
+- **Quota Apify (plan gratuit) : 5 $/mois d'usage plateforme, renouvelé le 3 de chaque mois** (cycle
+  courant 03/09 → 02/10/2026 ; **prochain crédit le 03/10/2026**). Conso au 29/09 : **~2,58 $ / 5 $**.
+  Trois points : (1) les actors imposant un plafond de run ≥ 3 $ (`novi`, `xtdata`) sont **refusés
+  (HTTP 402)** en gratuit ; (2) le **pilote reste en gratuit** — part Apify **≈ 2 $** (filtre comptes
+  ~1 $ + téléchargements + commentaires ~0,45 $ + recollecte J+7), **à chiffrer précisément au dry-run
+  de l'Arrêt A du pilote**, en comptant ce que la **veille hebdo** consomme sur le même quota ;
+  (3) seule la **grosse passe ~15–18 $** (tous postes, `docs/rapport-benchmark.md`) dépasse un cycle
+  gratuit → l'étaler sur plusieurs mois ou passer à un plan payant.
 - **API officielle Meta** (`lib/meta.mjs`, `ads_archive`) prête mais **non branchée** :
   `sourceUE: "auto"` ne s'en sert que si `META_ACCESS_TOKEN` est défini (vide aujourd'hui).
   L'activer donnerait une collecte UE gratuite.

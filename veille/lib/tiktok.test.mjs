@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { estDue } from "./historique.mjs";
 import { verifierCitations } from "./paroles.mjs";
 import { cleGroupe, filtrerAnnonceurs, regrouper } from "./pubs.mjs";
-import { classerParLikes, depuisTiktok, mediane, passeFiltreGrossier } from "./sources/tiktok.mjs";
+import { classerParLikes, depuisCommentaire, depuisTiktok, mediane, passeFiltreGrossier } from "./sources/tiktok.mjs";
 
 const AUJOURDHUI = new Date("2026-09-24T12:00:00Z");
 const S = {
@@ -76,6 +76,30 @@ test("deux vidéos d'un créateur à la même légende restent deux gagnantes po
 test("les contenus trouvés par hashtag ne sont pas filtrés comme des annonceurs", () => {
   const c = { ...depuisTiktok(item(), "FR", AUJOURDHUI), origine: "hashtag" };
   assert.equal(filtrerAnnonceurs([c], [{ nom: "Speechify", pageId: "1" }]).length, 1);
+});
+
+test("commentaire → forme commune, quel que soit l'actor (scrapeforge ou clockworks)", () => {
+  const sf = depuisCommentaire({
+    commentId: "111", text: "je retiens rien", diggCount: 42, replyCount: 3, replies: [{ commentId: "999" }],
+    createTime: 1785823313, videoId: "7653062748493925665",
+    videoUrl: "https://www.tiktok.com/@robin.stud/video/7653062748493925665",
+  });
+  assert.equal(sf.cid, "111");
+  assert.equal(sf.diggCount, 42);
+  assert.equal(sf.videoId, "7653062748493925665");
+  assert.equal(sf.createTimeISO, "2026-08-04T06:01:53.000Z");
+  assert.equal(sf.replyCount, 3);
+
+  // clockworks : cid + URL du post (l'id se déduit de l'URL), déjà en ISO.
+  const cw = depuisCommentaire({
+    cid: "222", text: "c'est quoi l'appli ?", diggCount: 7,
+    createTimeISO: "2026-09-01T10:00:00.000Z",
+    videoWebUrl: "https://www.tiktok.com/@robin.stud/video/7653062748493925665",
+  });
+  assert.equal(cw.cid, "222");
+  assert.equal(cw.videoId, "7653062748493925665");
+  assert.equal(cw.replyCount, 0);
+  assert.deepEqual(cw.replies, []);
 });
 
 test("paroles : seules les citations mot pour mot survivent", () => {

@@ -109,6 +109,7 @@ const Config = z
         clockworks: z.object({ parVideo: z.number().positive(), parRun: z.number().min(0) }),
         apidojo: z.object({ parVideo: z.number().positive(), parRun: z.number().min(0) }),
         commentaire: z.number().positive(),
+        commentaireSecours: z.number().positive(),
         telechargement: z.number().positive(),
       }),
     }),
