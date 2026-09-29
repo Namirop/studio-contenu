@@ -8,6 +8,9 @@ import { join } from "node:path";
 import { z } from "zod";
 import { chargerEnv } from "../../lib/config.mjs";
 
+// Identifiant de compte TikTok, sans @ ni espace.
+const compte = z.string().regex(/^[^@\s]+$/, "compte sans @ ni espace");
+
 const Config = z.object({
   niche: z.object({
     nom: z.string().min(1),
@@ -15,7 +18,18 @@ const Config = z.object({
     pays: z.string().regex(/^[A-Z]{2}$/),
     // Sert à juger dans_niche / sous_niche (T1) et à remplir la grille or.
     description: z.string().min(1),
-    sousNiches: z.array(z.string().min(1)).min(1),
+    // Taxonomie des sous-niches (fiche §4.1). Le `type` porte la sémantique du filtre §4.2 :
+    //   coeur/niche = comptent « dans la niche » ; adjacent = proche mais hors du numérateur ;
+    //   hors = hors niche ; indetermine = exclu du pourcentage (num. et dénom.).
+    categories: z
+      .record(
+        z.string().min(1),
+        z.object({
+          type: z.enum(["coeur", "niche", "adjacent", "hors", "indetermine"]),
+          desc: z.string().min(1),
+        }),
+      )
+      .refine((c) => "indetermine" in c, "une catégorie 'indetermine' est requise"),
   }),
   // Décisions d'analyse figées à l'Arrêt A (consommées par les tâches T1–T4 à l'émission).
   analyse: z.object({
@@ -61,6 +75,24 @@ const Config = z.object({
     flopsParPrincipal: z.number().int().positive(),
     autres: z.number().int().positive(),
     flopAgeMinJours: z.number().int().min(0),
+  }),
+  // Paramètres propres au pilote (Phase 1, fiche §4). Le banc (Phase 0) ne les lit pas.
+  pilote: z.object({
+    createur1: compte,
+    candidatsCreateur2: z.array(compte).min(1),
+    contenusParCreateur: z.number().int().positive(),
+    metadataParCompte: z.number().int().positive(),
+    filtre: z.object({
+      // Fiche §4.2 : retenu ≥ seuilRetenu, écarté < seuilAregarder, entre les deux « à regarder ».
+      seuilRetenu: z.number().min(0).max(1),
+      seuilAregarder: z.number().min(0).max(1),
+      // Au-delà de cette part d'indéterminés, deuxième regard puis « à regarder ».
+      indetermineMax: z.number().min(0).max(1),
+    }),
+    medianeGlissanteN: z.number().int().positive(),
+    flopAgeMinJours: z.number().int().min(0),
+    contrastesPct: z.number().positive().max(0.5),
+    plafondApifyFiltreUsd: z.number().positive(),
   }),
 });
 
