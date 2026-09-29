@@ -94,7 +94,10 @@ export async function executerGrillePasse1({ dataDir, config, cle, budget }) {
     ],
     schema: schemaGrille,
     schemaNom: "grille",
-    maxSortie: 6000,
+    // Sonnet 5.5 sur OpenRouter EXIGE le reasoning (comme Gemini 3) : on l'active et on élargit le
+    // budget de sortie pour couvrir les tokens de raisonnement + la grille JSON.
+    reasoning: true,
+    maxSortie: 9000,
     retryFormat: 2,
   });
   budget.ajouter("modeles", r.coutUsd ?? 0);
