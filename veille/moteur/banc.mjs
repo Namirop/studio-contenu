@@ -11,7 +11,7 @@ import { lireConfig as lireConfigVeille } from "../lib/config.mjs";
 import { creerBudget, lireCumuls, journaliserCouts, usd } from "./lib/budget.mjs";
 import { creerDisjoncteur, ErreurDisjoncteur } from "./lib/disjoncteur.mjs";
 import { planifierCollecte, estimerTotal, executerCollecte } from "./lib/collecte.mjs";
-import { planifierFiltre, estimerFiltreApify, executerFiltre, proposerCreateur2 } from "./lib/pilote.mjs";
+import { planifierFiltre, estimerFiltreApify, executerFiltre, proposerCreateur2, assemblerDataset, collecterMediasPilote } from "./lib/pilote.mjs";
 import { composerJeu, chargerCollectes } from "./lib/jeu.mjs";
 import { telechargerMedias, chargerContenusParId } from "./lib/media.mjs";
 import { analyser } from "./lib/extraction.mjs";
@@ -176,6 +176,42 @@ async function filtre({ config, cles, dryRun }) {
 
   journaliserCouts(dataDir, { date, lignes: budget.lignes });
   console.log(`\nCoût réel : Apify ${usd(budget.lignes.apify)}, modèles ${usd(budget.lignes.modeles)}. Profils dans donnees/moteur/comptes/. Journalisé.`);
+}
+
+/**
+ * Collecte du pilote (Phase 1) : assemble le jeu des créateurs retenus depuis les runs déjà payés
+ * par le filtre (relecture gratuite), puis télécharge les médias (vidéos + images) dans l'ordre de
+ * priorité, en reportant les derniers si le quota manque (fiche §9).
+ */
+async function collectePilote({ config, cles, dryRun }) {
+  const veille = lireConfigVeille(veilleRacine);
+  if (!cles.apify) {
+    console.error("APIFY_TOKEN absent : collecte impossible. Arrêt.");
+    process.exitCode = 1;
+    return;
+  }
+  const date = aujourdhui();
+  const budget = creerBudget(config.plafonds, lireCumuls(dataDir, date));
+  console.log(`Collecte pilote — créateurs retenus : ${config.pilote.createurs.join(", ")}`);
+  const resume = await assemblerDataset({ dataDir, config, cles, aujourdhui: new Date() });
+  for (const r of resume) {
+    console.log(`  - ${r.compte} : ${r.contenus} contenus (${r.videos} vidéos, ${r.carrousels} carrousels, ${r.epingles} épinglés)`);
+  }
+  const nVideos = resume.reduce((s, r) => s + r.videos, 0);
+  const estMedias = nVideos * veille.couts.apifyTiktok.apidojo.parVideo + resume.length * 0.05;
+
+  if (dryRun) {
+    console.log(`\nDry-run : dataset assemblé (relecture gratuite des runs du filtre). Médias estimés ~${usd(estMedias)}. --emettre pour télécharger.`);
+    return;
+  }
+  console.log(`\nTéléchargement des médias (reste ${usd(budget.reste())})…`);
+  const journal = await collecterMediasPilote({ dataDir, config, veilleConfig: veille, cles, budget });
+  for (const j of journal) {
+    if (j.reporte) console.log(`  - ${j.compte} : REPORTÉ (${j.raison})`);
+    else console.log(`  - ${j.compte} : ${j.videosOk} vidéos (${j.apidojo} apidojo, ${j.secours} secours, ${j.videosEchec} échec), ${j.carrouselsOk} carrousels, ${j.images} images`);
+  }
+  journaliserCouts(dataDir, { date, lignes: budget.lignes });
+  console.log(`\nCoût Apify médias : ${usd(budget.lignes.apify)}. Journalisé.`);
 }
 
 function jeu({ config }) {
@@ -477,6 +513,7 @@ async function main() {
   const cles = chargerCles(racine);
   if (commande === "collecte") await collecte({ config, cles, dryRun });
   else if (commande === "filtre") await filtre({ config, cles, dryRun });
+  else if (commande === "collecte-pilote") await collectePilote({ config, cles, dryRun });
   else if (commande === "jeu") jeu({ config });
   else if (commande === "medias") await medias({ config, cles, dryRun });
   else if (commande === "extraire") await extraire();

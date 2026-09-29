@@ -80,6 +80,9 @@ const Config = z.object({
   pilote: z.object({
     createur1: compte,
     candidatsCreateur2: z.array(compte).min(1),
+    // Créateurs retenus pour la suite (collecte, niveaux, calcul), dans l'ordre de priorité de
+    // collecte (les derniers sont reportés si le quota Apify manque avant le renouvellement).
+    createurs: z.array(compte).min(1),
     contenusParCreateur: z.number().int().positive(),
     metadataParCompte: z.number().int().positive(),
     filtre: z.object({

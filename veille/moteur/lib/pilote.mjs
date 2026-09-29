@@ -5,16 +5,88 @@
 // les couvertures si trop d'indéterminés, puis sauvegarde de donnees/moteur/comptes/<compte>.json.
 // Tout appel payant est borné par le budget et le disjoncteur ; en dry-run, rien n'est appelé.
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { tiktok } from "../../lib/sources/tiktok.mjs";
+import { tiktok, depuisTiktok } from "../../lib/sources/tiktok.mjs";
 import { appelerModele } from "./openrouter.mjs";
 import { MODELES } from "./taches.mjs";
 import { schemaClassement, promptClassement, promptDeuxiemeRegard, texteContenus } from "./classement.mjs";
 import { profilCompte } from "./filtre.mjs";
+import { telechargerMedias } from "./media.mjs";
 
 const CAP_MIN_CLOCKWORKS = 0.5; // clockworks refuse un cap de run < 0,50 $ (borne, pas coût réel)
+const estContenu = (i) => Boolean(i.id && i.authorMeta);
+
+/** Lit le dataset d'un run terminé par son id (GRATUIT : simple récupération, aucun re-run). */
+export async function lireDatasetParRun(token, runId) {
+  const H = { Authorization: `Bearer ${token}` };
+  const run = await (await fetch(`https://api.apify.com/v2/actor-runs/${runId}`, { headers: H })).json();
+  const ds = run?.data?.defaultDatasetId;
+  if (!ds) return [];
+  return await (await fetch(`https://api.apify.com/v2/datasets/${ds}/items?clean=true`, { headers: H })).json();
+}
+
+/**
+ * Assemble le jeu du pilote à partir des runs DÉJÀ payés par le filtre (relecture gratuite des
+ * datasets). Chaque contenu est mis au format commun (depuisTiktok), enrichi de `dateMs` (timestamp
+ * complet, l'ISO `debut` ne garde que la date) et `isPinned`. Sauve donnees/moteur/pilote/<compte>.json.
+ */
+export async function assemblerDataset({ dataDir, config, cles, aujourdhui }) {
+  const dossier = join(dataDir, "pilote");
+  mkdirSync(dossier, { recursive: true });
+  const resume = [];
+  for (const compte of config.pilote.createurs) {
+    const prof = JSON.parse(readFileSync(join(dataDir, "comptes", `${compte}.json`), "utf8"));
+    const bruts = (await lireDatasetParRun(cles.apify, prof.runId)).filter(estContenu);
+    const contenus = bruts.map((i) => {
+      const c = depuisTiktok(i, config.niche.pays, aujourdhui);
+      c.dateMs = Date.parse(i.createTimeISO ?? "") || (i.createTime ?? 0) * 1000;
+      c.isPinned = Boolean(i.isPinned ?? i.pinned);
+      return c;
+    });
+    writeFileSync(
+      join(dossier, `${compte}.json`),
+      JSON.stringify({ compte, collecteLe: aujourdhui.toISOString(), runId: prof.runId, contenus, bruts }, null, 1),
+    );
+    resume.push({
+      compte,
+      contenus: contenus.length,
+      videos: contenus.filter((c) => c.format === "video").length,
+      carrousels: contenus.filter((c) => c.format === "carrousel").length,
+      epingles: contenus.filter((c) => c.isPinned).length,
+    });
+  }
+  return resume;
+}
+
+/** Charge les contenus assemblés d'un créateur (avec dateMs, isPinned). */
+export function chargerPiloteCompte(dataDir, compte) {
+  return JSON.parse(readFileSync(join(dataDir, "pilote", `${compte}.json`), "utf8"));
+}
+
+/**
+ * Télécharge les médias (vidéos + images de carrousels) des créateurs du pilote, dans l'ordre de
+ * priorité de `config.pilote.createurs`. Un créateur est reporté si le budget ne couvre pas une
+ * estimation prudente de ses médias (report de tresor.english avant le renouvellement, fiche §9).
+ */
+export async function collecterMediasPilote({ dataDir, config, veilleConfig, cles, budget }) {
+  const prixVideo = veilleConfig.couts.apifyTiktok.apidojo.parVideo;
+  const journal = [];
+  for (const compte of config.pilote.createurs) {
+    const { contenus } = chargerPiloteCompte(dataDir, compte);
+    const nVideos = contenus.filter((c) => c.format === "video").length;
+    // Estimation prudente : vidéos via apidojo (secours clockworks rare) + petite marge images.
+    const estimation = nVideos * prixVideo + 0.05;
+    if (!budget.peut(estimation)) {
+      journal.push({ compte, reporte: true, raison: `budget insuffisant (reste ${budget.reste().toFixed(3)} $, estimé ${estimation.toFixed(3)} $)` });
+      continue;
+    }
+    const media = await telechargerMedias({ contenus, cles, veilleConfig, budget, dataDir });
+    journal.push({ compte, ...media });
+  }
+  return journal;
+}
 
 /** Plan du filtre : créateur 1 + candidats créateur 2, chacun avec son estimation Apify. Pur. */
 export function planifierFiltre(config, prixTiktok) {
