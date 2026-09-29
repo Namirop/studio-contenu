@@ -89,11 +89,15 @@ export function promptNiveau1(niche) {
   );
 }
 
+// Retire les demi-surrogates orphelins (emojis coupés par slice) : un JSON les contenant est rejeté
+// par le fournisseur (« Invalid body: failed to parse JSON value »).
+const sansSurrogats = (s) => (s ?? "").replace(/[\uD800-\uDFFF]/g, "");
+
 /** Contenus numérotés (légende + hashtags) pour le message texte du pré-filtre. */
 export function texteContenus(contenus) {
   return contenus
     .map((c, i) => {
-      const legende = (c.texte || "(sans légende)").replace(/\s+/g, " ").trim().slice(0, 300);
+      const legende = sansSurrogats((c.texte || "(sans légende)").replace(/\s+/g, " ").trim().slice(0, 300));
       return `${i}. ${legende}`;
     })
     .join("\n");
