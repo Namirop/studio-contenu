@@ -20,6 +20,20 @@ const jpgs = (dossier) =>
 
 const transcriptionTexte = (segs) => (segs ?? []).map((s) => `[${s.start ?? 0}s] ${s.text}`).join("\n") || "(aucune)";
 
+/**
+ * Texte parlé sur les 0–3 s, reconstruit depuis les mots horodatés de Whisper. Les tokens portent
+ * leur propre espace de tête (" Je", " ne", "'est") : on les concatène SANS séparateur, puis on
+ * normalise les espaces. Rend "" si aucun mot avant 3 s.
+ */
+export function texte0_3DepuisMots(mots) {
+  return (mots ?? [])
+    .filter((m) => (m.start ?? 9) < 3)
+    .map((m) => m.word)
+    .join("")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 // --- Préparation --------------------------------------------------------------------------------
 
 /** Transcrit une vidéo (Groq large-v3) une fois, mise en cache dans analyse/{id}.json. */
@@ -34,14 +48,22 @@ export async function transcrire(dataDir, contenu, racineVideo) {
     reglages: { transcrire: true },
   });
   const segs = mesures.transcription ?? [];
+  const mots = mesures.transcription_mots ?? [];
+  // Hook 0–3 s : depuis les mots horodatés si on les a (OpenRouter segmente en blocs de ~30 s, trop
+  // grossier), sinon depuis les segments (Groq les rend déjà fins). Segment unique {0,3,texte}.
+  const texte03 = mots.length ? texte0_3DepuisMots(mots) : null;
+  const segments_0_3 = texte03 != null
+    ? (texte03 ? [{ start: 0, end: 3, text: texte03 }] : [])
+    : segs.filter((s) => (s.start ?? 0) < 3);
   const analyse = {
     id: contenu.id,
     duree_s: mesures.duree_s,
     debit,
     musique: mesures.musique,
+    backend: mesures.transcription_backend ?? null, // "openrouter" | "groq" | "groq(secours)" | null
     transcription: segs,
     texte_complet: segs.map((s) => s.text).join(" ").trim(),
-    segments_0_3: segs.filter((s) => (s.start ?? 0) < 3),
+    segments_0_3,
   };
   mkdirSync(join(dataDir, "analyse"), { recursive: true });
   writeFileSync(chemin, JSON.stringify(analyse, null, 1));

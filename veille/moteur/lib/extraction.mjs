@@ -68,7 +68,8 @@ export async function analyser({ video, sortieDir, racineVideo, reglages = {} })
   const r = { ...REGLAGES_DEFAUT, ...reglages };
   mkdirSync(sortieDir, { recursive: true });
   const env = { ...process.env, PYTHONIOENCODING: "utf-8" };
-  if (!r.transcrire) env.GROQ_API_KEY = ""; // coupe la dépense Groq tant qu'on n'émet pas
+  // Coupe la dépense de transcription (OpenRouter principal, Groq secours) tant qu'on n'émet pas.
+  if (!r.transcrire) { env.GROQ_API_KEY = ""; env.MOTEUR_OPENROUTER_API_KEY = ""; }
 
   const { stdout } = await executer(
     r.python,

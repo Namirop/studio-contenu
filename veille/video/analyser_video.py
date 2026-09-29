@@ -6,7 +6,7 @@ S'appuie sur frames.py et whisper.py de claude-video (vendor/, licence MIT) :
      texte incrusté ;
   2. la vidéo entière en mode changement de plan, en basse résolution ;
   3. durée, nombre de plans, coupes par seconde ;
-  4. transcription Whisper via Groq (si GROQ_API_KEY est défini) ;
+  4. transcription Whisper via OpenRouter (openai/whisper-large-v3), Groq en secours ;
   5. présence de musique, par une mesure du son hors des passages parlés.
 
 Usage : python analyser_video.py <video.mp4> <dossier_de_travail> [options]
@@ -29,6 +29,99 @@ import frames  # noqa: E402
 import whisper  # noqa: E402
 
 SILENCE_RE = re.compile(r"silence_(start|end): (-?[0-9.]+)")
+
+# STT OpenRouter (principal) : openai/whisper-large-v3, verbose_json → segments horodatés. Réutilise
+# l'extraction audio, le découpage > 25 Mo et le POST multipart de whisper.py (vendor) : même modèle
+# que Groq (secours), sans quota journalier.
+OPENROUTER_STT_ENDPOINT = "https://openrouter.ai/api/v1/audio/transcriptions"
+OPENROUTER_STT_MODEL = "openai/whisper-large-v3"
+
+
+def _post_stt_mots(endpoint: str, api_key: str, model: str, audio_path: Path) -> dict:
+    """POST audio en demandant segments ET mots horodatés (timestamp_granularities[]).
+
+    DeepInfra (via OpenRouter) segmente en blocs de ~30 s : trop grossier pour isoler les 0–3 s du
+    hook. On récupère donc aussi les mots (timestamps fins) pour reconstruire ces 0–3 s côté moteur.
+    Multipart bâti à la main (le champ tableau se répète, un dict ne le permet pas).
+    """
+    import io
+    import ssl
+    import time
+    import uuid
+    import mimetypes
+    import urllib.error
+    import urllib.request
+
+    boundary = f"----WatchBoundary{uuid.uuid4().hex}"
+    eol = b"\r\n"
+    buf = io.BytesIO()
+
+    def champ(nom: str, valeur: str) -> None:
+        buf.write(f"--{boundary}".encode()); buf.write(eol)
+        buf.write(f'Content-Disposition: form-data; name="{nom}"'.encode()); buf.write(eol); buf.write(eol)
+        buf.write(str(valeur).encode()); buf.write(eol)
+
+    champ("model", model)
+    champ("response_format", "verbose_json")
+    champ("temperature", "0")
+    champ("timestamp_granularities[]", "segment")
+    champ("timestamp_granularities[]", "word")
+    mimetype = mimetypes.guess_type(audio_path.name)[0] or "application/octet-stream"
+    buf.write(f"--{boundary}".encode()); buf.write(eol)
+    buf.write(f'Content-Disposition: form-data; name="file"; filename="{audio_path.name}"'.encode()); buf.write(eol)
+    buf.write(f"Content-Type: {mimetype}".encode()); buf.write(eol); buf.write(eol)
+    buf.write(audio_path.read_bytes()); buf.write(eol)
+    buf.write(f"--{boundary}--".encode()); buf.write(eol)
+
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": f"multipart/form-data; boundary={boundary}",
+        "User-Agent": "watch-skill/1.0 (+claude-code; python-urllib)",
+    }
+    ctx = ssl.create_default_context()
+    for essai in range(4):
+        try:
+            req = urllib.request.Request(endpoint, data=buf.getvalue(), headers=headers, method="POST")
+            with urllib.request.urlopen(req, timeout=300, context=ctx) as resp:
+                return json.loads(resp.read().decode("utf-8", errors="replace"))
+        except urllib.error.HTTPError as e:
+            corps = ""
+            with contextlib.suppress(Exception):
+                corps = e.read().decode("utf-8", errors="replace")[:300]
+            if 400 <= e.code < 500 and e.code != 429:
+                raise RuntimeError(f"STT HTTP {e.code}: {corps}")
+            if essai == 3:
+                raise RuntimeError(f"STT HTTP {e.code} après 4 essais: {corps}")
+            time.sleep(2.0 * (2 ** essai))
+        except Exception:
+            if essai == 3:
+                raise
+            time.sleep(2.0 * (essai + 1))
+    raise RuntimeError("STT: échec après 4 essais")
+
+
+def transcrire_openrouter(video: str, audio_out: Path, api_key: str) -> tuple[list[dict], list[dict]]:
+    """Rend (segments, mots). `mots` = [{start, end, word}] pour reconstruire les 0–3 s ; vide si
+    la vidéo dépasse la limite d'upload (découpée en chunks — cas rare pour un TikTok)."""
+    audio_path = whisper.extract_audio(video, audio_out)
+    if audio_path.stat().st_size <= whisper.MAX_UPLOAD_BYTES:
+        data = _post_stt_mots(OPENROUTER_STT_ENDPOINT, api_key, OPENROUTER_STT_MODEL, audio_path)
+        segments = whisper._segments_from_response(data)
+        # On garde le mot BRUT (espace de tête incluse) : la reconstruction du texte se fait en les
+        # concaténant sans séparateur (" Je"+" ne"+"'est" → " Je ne'est"), donc ne pas rogner ici.
+        mots = [
+            {"start": round(float(w.get("start") or 0.0), 2), "end": round(float(w.get("end") or 0.0), 2), "word": w.get("word") or ""}
+            for w in (data.get("words") or []) if (w.get("word") or "").strip()
+        ]
+        return segments, mots
+    duree = whisper.audio_duration(audio_path)
+    plan = whisper.plan_chunks(duree, audio_path.stat().st_size, whisper.MAX_UPLOAD_BYTES)
+    chunks = whisper.split_audio(audio_path, audio_out.parent / "chunks", plan)
+    segs = whisper.transcribe_chunks(
+        chunks,
+        lambda p: whisper._segments_from_response(whisper._post_whisper(OPENROUTER_STT_ENDPOINT, api_key, OPENROUTER_STT_MODEL, p)),
+    )
+    return segs, []
 
 
 def intervalles_sonores(video: str, duree: float) -> list[tuple[float, float]]:
@@ -192,19 +285,33 @@ def main() -> None:
         fenetre_hook = args.plans_hook_secondes if args.plans_hook_secondes is not None else args.hook_secondes
         nb_plans_hook = compter_plans_fenetre(args.video, min(fenetre_hook, duree), args.scene_threshold) if duree else None
 
-        segments, erreur_transcription = None, None
-        cle = os.environ.get("GROQ_API_KEY", "").strip()
+        segments, mots, erreur_transcription, backend_transcription = None, [], None, None
+        or_key = os.environ.get("MOTEUR_OPENROUTER_API_KEY", "").strip()
+        groq_key = os.environ.get("GROQ_API_KEY", "").strip()
         if not meta["has_audio"]:
             erreur_transcription = "pas de piste audio"
-        elif not cle:
-            erreur_transcription = "GROQ_API_KEY absent"
+        elif not or_key and not groq_key:
+            erreur_transcription = "aucune clé STT (MOTEUR_OPENROUTER_API_KEY / GROQ_API_KEY)"
         else:
-            try:
-                segments, _ = whisper.transcribe_video(
-                    args.video, travail / "audio.mp3", backend="groq", api_key=cle,
-                )
-            except SystemExit as e:
-                erreur_transcription = str(e)
+            # OpenRouter (whisper-large-v3) en principal ; Groq en secours automatique.
+            erreurs = []
+            if or_key:
+                try:
+                    segments, mots = transcrire_openrouter(args.video, travail / "audio.mp3", or_key)
+                    backend_transcription = "openrouter"
+                except BaseException as e:  # SystemExit compris (whisper.py sort ainsi en cas d'échec)
+                    erreurs.append(f"openrouter: {e}")
+            if segments is None and groq_key:
+                try:
+                    segments, _ = whisper.transcribe_video(
+                        args.video, travail / "audio.mp3", backend="groq", api_key=groq_key,
+                    )
+                    mots = []  # Groq rend des segments fins : pas besoin des mots pour les 0–3 s
+                    backend_transcription = "groq(secours)" if erreurs else "groq"
+                except SystemExit as e:
+                    erreurs.append(f"groq: {e}")
+            if segments is None:
+                erreur_transcription = " | ".join(erreurs) or "transcription indisponible"
 
         musique = detecter_musique(args.video, duree, meta["has_audio"], segments)
 
@@ -227,7 +334,9 @@ def main() -> None:
         "coupes_hook": (nb_plans_hook - 1) if nb_plans_hook else None,
         "empreinte": empreinte_premiere_image([f["path"] for f in hook]) if hook else None,
         "transcription": segments,
+        "transcription_mots": mots,
         "transcription_erreur": erreur_transcription,
+        "transcription_backend": backend_transcription,
         **musique,
     }, ensure_ascii=False))
 

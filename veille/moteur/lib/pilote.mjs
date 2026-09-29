@@ -232,8 +232,12 @@ export async function executerNiveau1({ dataDir, config, cles, budget, racineVid
         const dejaTranscrit = existsSync(join(dataDir, "analyse", `${contenu.id}.json`));
         try {
           analyse = await transcrire(dataDir, contenu, racineVideo);
-          // Groq facturé à la durée (large-v3, ~0,111 $/h) ; seulement pour une transcription fraîche.
-          if (!dejaTranscrit && analyse?.duree_s) budget.ajouter("groq", (analyse.duree_s / 3600) * 0.111);
+          // Transcription facturée à la durée, seulement si fraîche. OpenRouter (whisper-large-v3)
+          // ~0,0000075 $/s ; Groq (secours) ~0,111 $/h. Poste budget « groq » = transcription.
+          if (!dejaTranscrit && analyse?.duree_s) {
+            const parSeconde = analyse.backend === "openrouter" ? 0.0000075 : 0.111 / 3600;
+            budget.ajouter("groq", analyse.duree_s * parSeconde);
+          }
         } catch (e) {
           journal.push({ compte, id: contenu.id, statut: "transcription-echec", detail: e.message.slice(0, 120) });
         }
