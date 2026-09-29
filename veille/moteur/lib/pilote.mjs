@@ -93,7 +93,7 @@ export function chargerPiloteCompte(dataDir, compte) {
  * priorité de `config.pilote.createurs`. Un créateur est reporté si le budget ne couvre pas une
  * estimation prudente de ses médias (report de tresor.english avant le renouvellement, fiche §9).
  */
-export async function collecterMediasPilote({ dataDir, config, veilleConfig, cles, budget, disjoncteur, telecharger = telechargerMedias, charger = chargerPiloteCompte }) {
+export async function collecterMediasPilote({ dataDir, config, veilleConfig, cles, budget, disjoncteur, gestionnaire, telecharger = telechargerMedias, charger = chargerPiloteCompte }) {
   const prixVideo = veilleConfig.couts.apifyTiktok.apidojo.parVideo;
   const journal = [];
   const apifyDebut = budget.lignes.apify; // isole le coût réel de CETTE étape (primaire + secours)
@@ -107,7 +107,7 @@ export async function collecterMediasPilote({ dataDir, config, veilleConfig, cle
       journal.push({ compte, reporte: true, raison: `budget insuffisant (reste ${budget.reste().toFixed(3)} $, estimé ${estimation.toFixed(3)} $)` });
       continue;
     }
-    const media = await telecharger({ contenus, cles, veilleConfig, budget, dataDir });
+    const media = await telecharger({ contenus, cles, veilleConfig, budget, dataDir, gestionnaire });
     journal.push({ compte, ...media });
     // Disjoncteur : coût réel TOTAL de l'étape médias (apidojo + secours clockworks) comparé à
     // l'estimation cumulée du dry-run. Coupe si le secours fait déraper — sinon un apidojo à 0

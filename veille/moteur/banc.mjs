@@ -214,9 +214,12 @@ async function collectePilote({ config, cles, dryRun }) {
   }
   console.log(`\nTéléchargement des médias (reste ${usd(budget.reste())})…`);
   const disjoncteur = creerDisjoncteur(config.disjoncteur);
+  // Médias via le gestionnaire multi-clés (ordreCles) : apidojo ne rend l'URL vidéo que sur un compte
+  // Apify dont le tier gratuit l'inclut encore (clé 5), pas sur une clé déjà usée (clé 3, incident 30/09).
+  const gestionnaire = creerGestionnaireCles(clesApify(process.env, config.apify.ordreCles));
   let journal = [];
   try {
-    journal = await collecterMediasPilote({ dataDir, config, veilleConfig: veille, cles, budget, disjoncteur });
+    journal = await collecterMediasPilote({ dataDir, config, veilleConfig: veille, cles, budget, disjoncteur, gestionnaire });
   } catch (e) {
     if (!(e instanceof ErreurDisjoncteur)) throw e;
     journaliserCouts(dataDir, { date, lignes: budget.lignes });

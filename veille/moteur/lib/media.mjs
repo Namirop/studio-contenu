@@ -25,14 +25,17 @@ async function telechargerFichier(url, chemin, entetes = {}) {
   await pipeline(Readable.fromWeb(r.body), createWriteStream(chemin));
 }
 
-export async function telechargerMedias({ contenus, cles, veilleConfig, budget, dataDir }) {
+export async function telechargerMedias({ contenus, cles, veilleConfig, budget, dataDir, gestionnaire }) {
   const videos = contenus.filter((c) => c.format === "video");
   const carrousels = contenus.filter((c) => c.format === "carrousel");
   const journal = { videosOk: 0, videosEchec: 0, apidojo: 0, secours: 0, carrouselsOk: 0, carrouselsEchec: 0, images: 0 };
+  // Jeton pour lire un fichier rangé dans le stockage d'un run Apify (secours/carrousels) : la clé du
+  // gestionnaire (ordre multi-clés) si présent, sinon la clé unique. Doit être la clé qui a fait le run.
+  const tokenApify = gestionnaire ? gestionnaire.courante()?.token : cles.apify;
 
   if (videos.length) {
     // Résout videoUrl (apidojo puis secours clockworks) — l'appel Apify reste dans la source.
-    await tiktok.completer({ gagnants: videos.map((c) => ({ representante: c })), config: veilleConfig, cles, budget });
+    await tiktok.completer({ gagnants: videos.map((c) => ({ representante: c })), config: veilleConfig, cles, budget, gestionnaire });
     const dv = join(dataDir, "videos");
     mkdirSync(dv, { recursive: true });
     for (const c of videos) {
@@ -40,7 +43,7 @@ export async function telechargerMedias({ contenus, cles, veilleConfig, budget, 
         journal.videosEchec++;
         continue;
       }
-      const entetes = c.mediaApify ? { Authorization: `Bearer ${cles.apify}` } : {};
+      const entetes = c.mediaApify ? { Authorization: `Bearer ${tokenApify}` } : {};
       try {
         await telechargerFichier(c.videoUrl, join(dv, `${c.id}.mp4`), entetes);
         journal.videosOk++;
@@ -57,7 +60,7 @@ export async function telechargerMedias({ contenus, cles, veilleConfig, budget, 
     mkdirSync(d, { recursive: true });
     let n = 0;
     for (const [i, url] of (c.images ?? []).entries()) {
-      const entetes = String(url).includes("api.apify.com") ? { Authorization: `Bearer ${cles.apify}` } : {};
+      const entetes = String(url).includes("api.apify.com") ? { Authorization: `Bearer ${tokenApify}` } : {};
       try {
         await telechargerFichier(url, join(d, `${String(i).padStart(2, "0")}.jpg`), entetes);
         n++;

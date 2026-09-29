@@ -327,17 +327,34 @@ export const tiktok = {
       // apidojo/tiktok-scraper plafonne à ~10 vidéos résolues par run : on découpe en lots de 10
       // (frais de run apidojo = 0 $), sinon le reste tombe sur le secours clockworks, ~17× plus cher.
       const parId = new Map();
+      let resolus = 0;
       for (let i = 0; i < videos.length; i += 10) {
         const lot = videos.slice(i, i + 10);
-        const run = await lancerRun({
-          token, gestionnaire, actor: ACTORS.apidojo, garder: (x) => Boolean(x.id),
-          entree: { startUrls: lot.map((g) => g.representante.lien), maxItems: lot.length },
-          maxItems: lot.length, plafondUsd: Math.max(0.01, lot.length * prix.apidojo.parVideo * 2),
-        }).catch(() => ({ items: [] }));
+        let run;
+        try {
+          run = await lancerRun({
+            token, gestionnaire, actor: ACTORS.apidojo, garder: (x) => Boolean(x.id),
+            entree: { startUrls: lot.map((g) => g.representante.lien), maxItems: lot.length },
+            maxItems: lot.length, plafondUsd: Math.max(0.01, lot.length * prix.apidojo.parVideo * 2),
+          });
+        } catch (e) {
+          // Plus de .catch silencieux : un échec apidojo doit se voir (incident 30/09).
+          console.error(`[apidojo] lot ${Math.floor(i / 10) + 1} en échec : ${(e.message ?? "").slice(0, 200)}`);
+          run = { items: [] };
+        }
         budget.ajouter("apify", run.items.length * prix.apidojo.parVideo);
-        for (const it of run.items) parId.set(String(it.id), it.video?.url);
+        for (const it of run.items) {
+          const url = it.video?.url;
+          if (url) { parId.set(String(it.id), url); resolus += 1; }
+        }
       }
       for (const g of videos) g.representante.videoUrl = parId.get(g.representante.id) ?? null;
+      // « 0 (ou peu) résolu sur N » = échec visible : apidojo tourne mais ne rend pas d'URL vidéo
+      // (compte Apify dont le tier gratuit n'inclut plus le téléchargement — cas de la clé 3 le 30/09).
+      // On le signale avant de basculer sur le secours clockworks (~17× plus cher).
+      if (resolus < videos.length) {
+        console.error(`[apidojo] ${resolus}/${videos.length} vidéos résolues (URL présente) — ${videos.length - resolus} → secours clockworks. Vérifier la clé Apify si 0 résolu.`);
+      }
     }
     const manquantes = videos.filter((g) => !g.representante.videoUrl);
     const coutSecours = prix.clockworks.parRun + manquantes.length * (prix.clockworks.parVideo + prix.telechargement);
