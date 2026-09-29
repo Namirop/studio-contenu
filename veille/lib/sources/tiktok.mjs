@@ -316,27 +316,34 @@ export const tiktok = {
     return { gagnants, notes };
   },
 
-  /** Fichier vidéo des gagnantes à analyser : apidojo, puis téléchargement clockworks en secours. */
-  async completer({ gagnants, config, cles, budget }) {
+  /** Fichier vidéo des gagnantes à analyser : apidojo (par lots de 10), puis clockworks en secours. */
+  async completer({ gagnants, config, cles, budget, gestionnaire }) {
     const videos = gagnants.filter((g) => g.representante.format === "video" && !g.representante.videoUrl);
-    if (!videos.length || !cles.apify) return;
+    const token = gestionnaire ? gestionnaire.courante()?.token : cles?.apify;
+    if (!videos.length || !token) return;
     const prix = config.couts.apifyTiktok;
     const coutApidojo = videos.length * prix.apidojo.parVideo;
     if (budget.peut(coutApidojo)) {
-      const run = await lancerRun({
-        token: cles.apify, actor: ACTORS.apidojo, garder: (i) => Boolean(i.id),
-        entree: { startUrls: videos.map((g) => g.representante.lien), maxItems: videos.length },
-        maxItems: videos.length, plafondUsd: Math.max(0.01, coutApidojo * 2),
-      }).catch(() => ({ items: [] }));
-      budget.ajouter("apify", run.items.length * prix.apidojo.parVideo);
-      const parId = new Map(run.items.map((i) => [String(i.id), i.video?.url]));
+      // apidojo/tiktok-scraper plafonne à ~10 vidéos résolues par run : on découpe en lots de 10
+      // (frais de run apidojo = 0 $), sinon le reste tombe sur le secours clockworks, ~17× plus cher.
+      const parId = new Map();
+      for (let i = 0; i < videos.length; i += 10) {
+        const lot = videos.slice(i, i + 10);
+        const run = await lancerRun({
+          token, gestionnaire, actor: ACTORS.apidojo, garder: (x) => Boolean(x.id),
+          entree: { startUrls: lot.map((g) => g.representante.lien), maxItems: lot.length },
+          maxItems: lot.length, plafondUsd: Math.max(0.01, lot.length * prix.apidojo.parVideo * 2),
+        }).catch(() => ({ items: [] }));
+        budget.ajouter("apify", run.items.length * prix.apidojo.parVideo);
+        for (const it of run.items) parId.set(String(it.id), it.video?.url);
+      }
       for (const g of videos) g.representante.videoUrl = parId.get(g.representante.id) ?? null;
     }
     const manquantes = videos.filter((g) => !g.representante.videoUrl);
     const coutSecours = prix.clockworks.parRun + manquantes.length * (prix.clockworks.parVideo + prix.telechargement);
     if (!manquantes.length || !budget.peut(coutSecours)) return;
     const run = await lancerRun({
-      token: cles.apify, actor: ACTORS.clockworks, garder: estUneVideo,
+      token, gestionnaire, actor: ACTORS.clockworks, garder: estUneVideo,
       entree: { postURLs: manquantes.map((g) => g.representante.lien), shouldDownloadVideos: true },
       maxItems: manquantes.length, plafondUsd: Math.max(PLAFOND_MIN_CLOCKWORKS, coutSecours),
     }).catch(() => ({ items: [] }));
