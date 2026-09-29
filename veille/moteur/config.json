@@ -82,6 +82,7 @@
     "medianeGlissanteN": 10,
     "flopAgeMinJours": 7,
     "contrastesPct": 0.15,
-    "plafondApifyFiltreUsd": 2
+    "plafondApifyFiltreUsd": 2,
+    "grille": { "modele": "anthropic/claude-sonnet-5.5" }
   }
 }

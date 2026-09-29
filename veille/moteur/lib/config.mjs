@@ -96,6 +96,8 @@ const Config = z.object({
     flopAgeMinJours: z.number().int().min(0),
     contrastesPct: z.number().positive().max(0.5),
     plafondApifyFiltreUsd: z.number().positive(),
+    // Grille passe 1 : modèle épinglé (fiche §6, Sonnet 5.5) via OpenRouter.
+    grille: z.object({ modele: z.string().min(1) }),
   }),
 });
 

@@ -25,6 +25,7 @@ import { emettreTache, transcrire, framesT3 } from "./lib/runner.mjs";
 import { creerCache } from "./lib/cache.mjs";
 import { scoreOr, coutParColonne, genererJugement, rendreT1, rendreT3 } from "./lib/arretb.mjs";
 import { ecrireRapportArretA, estimerReste } from "./lib/arret-a.mjs";
+import { executerGrillePasse1, formaterGrille, digestPourGrille } from "./lib/grille.mjs";
 
 const racine = dirname(fileURLToPath(import.meta.url));
 const veilleRacine = join(racine, "..");
@@ -309,6 +310,23 @@ async function niveau4({ config, cles, dryRun }) {
   console.log(`${totalComs} commentaires collectés. Statuts T4 :`, compteStatuts(journal));
   journaliserCouts(dataDir, { date, lignes: budget.lignes });
   console.log(`Coût : Apify ${usd(budget.lignes.apify)}, modèles ${usd(budget.lignes.modeles)}. Journalisé.`);
+}
+
+/** Grille passe 1 (fiche §6, Arrêt B) : construit la grille (Sonnet 5.5) → docs/grille-v1.md. */
+async function grille({ config, cles, dryRun }) {
+  const date = aujourdhui();
+  const budget = creerBudget(config.plafonds, lireCumuls(dataDir, date));
+  const { nContenus } = digestPourGrille(dataDir, config);
+  console.log(`Grille passe 1 (${config.pilote.grille.modele}) — ${nContenus} contenus dans la niche. Reste ${usd(budget.reste())}.`);
+  if (dryRun) { console.log("Dry-run : ~0,50 à 1,50 $ (un appel Sonnet 5.5). --emettre pour lancer."); return; }
+  if (!cles.openrouter) { console.error("MOTEUR_OPENROUTER_API_KEY absente. Arrêt."); process.exitCode = 1; return; }
+  const res = await executerGrillePasse1({ dataDir, config, cle: cles.openrouter, budget });
+  const md = formaterGrille(res, config);
+  const chemin = join(veilleRacine, "docs", "grille-v1.md");
+  writeFileSync(chemin, md);
+  for (const axe of ["hook", "sujet", "structure", "format"]) console.log(`  ${axe} : ${res.grille[axe]?.length ?? 0} catégories`);
+  journaliserCouts(dataDir, { date, lignes: budget.lignes });
+  console.log(`\nGrille écrite : ${chemin}. Coût ${usd(res.coutUsd)}. Journalisé.`);
 }
 
 function arretA({ config }) {
@@ -633,6 +651,7 @@ async function main() {
   else if (commande === "niveau2") await niveau2({ config, cles, dryRun });
   else if (commande === "niveau3") await niveau3({ config, cles, dryRun });
   else if (commande === "niveau4") await niveau4({ config, cles, dryRun });
+  else if (commande === "grille") await grille({ config, cles, dryRun });
   else if (commande === "arret-a") arretA({ config });
   else if (commande === "jeu") jeu({ config });
   else if (commande === "medias") await medias({ config, cles, dryRun });
