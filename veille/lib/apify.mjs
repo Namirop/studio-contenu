@@ -8,6 +8,8 @@
 // pubs (un vide sur une recherche jamais fructueuse est normal : Readwise ne diffuse pas en France). Les deux rendent la même donnée Meta, l'économique en snake_case : on
 // la ramène au format de l'officiel.
 
+import { estQuotaEpuise } from "./apify-cles.mjs";
+
 const API = "https://api.apify.com/v2";
 export const ACTORS = {
   officiel: "apify~facebook-ads-scraper",
@@ -191,27 +193,39 @@ const estUnePubMeta = (i) => i.adArchiveID ?? i.ad_archive_id;
  * sont pas des résultats (l'actor Meta officiel rend une ligne « totalCount » pour une recherche
  * vide, par exemple).
  */
-export async function lancerRun({ token, actor, entree, maxItems, plafondUsd, delaiMaxMs = 20 * 60_000, garder = estUnePubMeta }) {
-  const entetes = { Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
+export async function lancerRun({ token, gestionnaire, actor, entree, maxItems, plafondUsd, delaiMaxMs = 20 * 60_000, garder = estUnePubMeta }) {
   const parametres = new URLSearchParams({
     maxItems: String(maxItems),
     maxTotalChargeUsd: plafondUsd.toFixed(4),
   });
-  const reponse = await avecReprise(() =>
-    fetch(`${API}/acts/${actor}/runs?${parametres}`, {
-      method: "POST",
-      headers: entetes,
-      body: JSON.stringify(entree),
-    }),
-  );
-  const corps = await reponse.json().catch(() => ({}));
-  if (!reponse.ok || !corps.data?.id) {
+  const corpsBody = JSON.stringify(entree);
+  // Clé courante (multi-comptes) ou clé unique. Bascule sur la suivante si le compte est à sec (402).
+  let cle = gestionnaire ? gestionnaire.courante() : { nom: null, token };
+  let run;
+  while (true) {
+    if (!cle?.token) throw new ErreurDefinitive("aucune clé Apify disponible (quota épuisé sur toutes les clés)");
+    const reponse = await avecReprise(() =>
+      fetch(`${API}/acts/${actor}/runs?${parametres}`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${cle.token}`, "Content-Type": "application/json" },
+        body: corpsBody,
+      }),
+    );
+    const corps = await reponse.json().catch(() => ({}));
+    if (reponse.ok && corps.data?.id) {
+      run = corps.data;
+      break;
+    }
+    if (gestionnaire && estQuotaEpuise(reponse.status, corps)) {
+      cle = gestionnaire.basculer(); // compte à sec → clé suivante
+      continue;
+    }
     throw new ErreurDefinitive(
       `Apify refuse le lancement de ${actor} (HTTP ${reponse.status}) : ${JSON.stringify(corps).slice(0, 300)}`,
     );
   }
 
-  let run = corps.data;
+  const entetes = { Authorization: `Bearer ${cle.token}` };
   const debut = Date.now();
   while (!ETATS_FINAUX.has(run.status)) {
     if (Date.now() - debut > delaiMaxMs) {
@@ -232,7 +246,7 @@ export async function lancerRun({ token, actor, entree, maxItems, plafondUsd, de
   );
   if (!dataset.ok) throw new Error(`dataset du run ${run.id} illisible (HTTP ${dataset.status})`);
   const items = await dataset.json();
-  return { statut: run.status, runId: run.id, items: items.filter(garder) };
+  return { statut: run.status, runId: run.id, items: items.filter(garder), cle: cle.nom };
 }
 
 /**

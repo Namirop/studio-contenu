@@ -12,6 +12,8 @@ import { chargerEnv } from "../../lib/config.mjs";
 const compte = z.string().regex(/^[^@\s]+$/, "compte sans @ ni espace");
 
 const Config = z.object({
+  // Ordre de priorité des clés Apify (multi-comptes) : noms de variables d'environnement.
+  apify: z.object({ ordreCles: z.array(z.string().min(1)).min(1) }),
   niche: z.object({
     nom: z.string().min(1),
     langue: z.string().regex(/^[a-z]{2}$/),

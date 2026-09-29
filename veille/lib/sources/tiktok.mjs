@@ -409,10 +409,12 @@ export const tiktok = {
    * commun, plus les items bruts (pour l'audit champ×remplissage du §5.1) et le coût réel. Les
    * épinglées sont gardées par défaut (le banc doit pouvoir les repérer) ; la date n'est pas filtrée.
    */
-  async collecterProfil({ compte, pays, nombre, cles, plafondUsd, aujourdhui, avecEpinglees = true }) {
-    if (!cles.apify) throw new Error("APIFY_TOKEN absent : collecte impossible");
+  async collecterProfil({ compte, pays, nombre, cles, gestionnaire, plafondUsd, aujourdhui, avecEpinglees = true }) {
+    const token = gestionnaire ? gestionnaire.courante()?.token : cles?.apify;
+    if (!token) throw new Error("aucune clé Apify disponible : collecte impossible");
     const run = await lancerRun({
-      token: cles.apify,
+      token,
+      gestionnaire,
       actor: ACTORS.clockworks,
       garder: estUneVideo,
       delaiMaxMs: 15 * 60_000,
@@ -426,12 +428,15 @@ export const tiktok = {
       maxItems: nombre,
       plafondUsd,
     });
+    // Coût lu avec la clé qui a réellement servi le run (après une éventuelle bascule).
+    const tokenServi = gestionnaire ? gestionnaire.cles.find((c) => c.nom === run.cle)?.token ?? token : token;
     return {
       contenus: run.items.map((i) => depuisTiktok(i, pays, aujourdhui)),
       bruts: run.items,
-      coutReel: await coutRun(cles.apify, run.runId),
+      coutReel: await coutRun(tokenServi, run.runId),
       runId: run.runId,
       statut: run.statut,
+      cle: run.cle,
     };
   },
 
