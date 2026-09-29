@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { ratioLift, liftsCreateurChamp, hookParSujet, declinabilite } from "./calcul.mjs";
+import { ratioLift, liftsCreateurChamp, hookParSujet, declinabilite, hookDominant, liftsTraitStratifie } from "./calcul.mjs";
 
 const c = (id, lift, hook, sujet, adresse_tu) => ({ id, lift, hook, sujet, traits: { adresse_tu } });
 
@@ -34,6 +34,20 @@ test("hookParSujet : effectif et lift médian par couple", () => {
   const mm = t.find((x) => x.hook === "illegal" && x.sujet === "maths");
   assert.equal(mm.n, 2);
   assert.equal(mm.liftMedian, 4);
+});
+
+test("hook dominant + traits stratifiés dans le hook dominant", () => {
+  const ct = (id, lift, hook, adresse_tu) => ({ id, lift, hook, sujet: "s", traits: { adresse_tu } });
+  const contenus = [
+    ct("1", 6, "illegal", true), ct("2", 4, "illegal", true), ct("3", 1, "illegal", false), ct("4", 1, "illegal", false),
+    ct("5", 9, "liste", true), // hors hook dominant → ignoré par la strate
+  ];
+  assert.equal(hookDominant(contenus), "illegal");
+  const s = liftsTraitStratifie(contenus);
+  assert.equal(s.hookDominant, "illegal");
+  assert.equal(s.nSousEnsemble, 4); // les 4 « illegal », pas le « liste »
+  const vrai = s.traits.adresse_tu.find((x) => x.valeur === true);
+  assert.equal(vrai.ratio, 5); // médiane(6,4)=5 / médiane(1,1)=1, DANS le hook dominant
 });
 
 test("déclinabilité : un hook sur plusieurs sujets", () => {

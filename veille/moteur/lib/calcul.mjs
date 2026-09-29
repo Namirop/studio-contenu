@@ -67,6 +67,28 @@ export function declinabilite(contenus) {
     .sort((a, b) => b.nSujets - a.nSujets);
 }
 
+const TRAITS = ["public", "promesse", "ouverture", "chiffre_hook", "mot_transgressif", "adresse_tu"];
+
+/** Catégorie de hook dominante d'un créateur (la plus fréquente). */
+export function hookDominant(contenus) {
+  const n = new Map();
+  for (const c of contenus) n.set(c.hook, (n.get(c.hook) ?? 0) + 1);
+  return [...n.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+}
+
+/**
+ * Lifts des traits STRATIFIÉS (fiche §7 corrigée) : parmi les seuls contenus du hook dominant du
+ * créateur (ex. les « Techniques illégales » de robin), pour séparer l'effet du trait de la signature
+ * (tous ces contenus partagent le même hook). Rend { hookDominant, nSousEnsemble, traits: {trait: [...]} }.
+ */
+export function liftsTraitStratifie(contenus) {
+  const hook = hookDominant(contenus);
+  const sous = contenus.filter((c) => c.hook === hook);
+  const traits = {};
+  for (const t of TRAITS) traits[t] = liftsCreateurChamp(sous, t);
+  return { hookDominant: hook, nSousEnsemble: sous.length, traits };
+}
+
 /** Lifts par créateur et par axe/trait, à partir des contenus classés + enrichis (lift). */
 export function calculerParCreateur(contenusParCreateur) {
   const champs = [...AXES, "public", "promesse", "ouverture", "chiffre_hook", "mot_transgressif", "adresse_tu"];

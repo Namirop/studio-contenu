@@ -357,12 +357,29 @@ function arretC({ config }) {
   const cj = existsSync(join(dataDir, "couts.json")) ? JSON.parse(readFileSync(join(dataDir, "couts.json"), "utf8")) : [];
   const couts = cj.reduce((s, e) => ({ apify: s.apify + (e.apify || 0), groq: s.groq + (e.groq || 0), modeles: s.modeles + (e.modeles || 0) }), { apify: 0, groq: 0, modeles: 0 });
   couts.total = couts.apify + couts.groq + couts.modeles;
-  // Projection grosse passe, sur les mesures du pilote (modèles ~/contenu), avec le correctif apidojo.
-  const projection =
-    "**Projection grosse passe (20 créateurs, mesures du pilote)** : modèles ~4–5 $ à 50 contenus/créateur " +
-    "(×1000), ~3 $ à 30 ; **−50 % avec OpenRouter `:batch`**. Apify ~4 $ (filtre ~20 comptes 3,8 $ + médias 0,30 $ " +
-    "AVEC le correctif apidojo, contre ~4 $ sans). Groq gratuit (quota) mais **~1,5 j** de transcription (2 modèles //). " +
-    "Total ~**8–10 $ à 50**, ~**6–8 $ à 30** hors durée ; ~5–7 $ avec Batch. Durée dominée par la transcription (§7 Arrêt B).";
+  // Projection COMPLÈTE de la grosse passe (20 créateurs × 50), par service, sur les mesures du pilote.
+  const projection = [
+    "**Projection complète de la grosse passe (20 créateurs × 50 = 1000 contenus, ~300 contrastés), par service** (mesures du pilote) :",
+    "",
+    "| Service | Poste | Estimation |",
+    "|---|---|---|",
+    "| **Apify** | Filtre ~30 comptes candidats (métadonnées 50) | ~5,7 $ |",
+    "| Apify | Collecte médias 1000 vidéos (AVEC correctif apidojo) | ~0,3 $ |",
+    "| Apify | Commentaires ~300 contrastés (scrapeforge) | ~1,5 $ |",
+    "| Apify | Recollecte J+7 « en attente » (métadonnées 20 comptes) | ~3,8 $ |",
+    "| **Apify total** | | **~11 $** |",
+    "| **OpenRouter** | Niveaux 1-2 (1000) | ~1,4 $ |",
+    "| OpenRouter | Niveaux 3-4 (~300 contrastés) | ~2,3 $ |",
+    "| OpenRouter | Grille passe 1 + passe 2 (1000) | ~4,3 $ |",
+    "| OpenRouter | Synthèse Sonnet 5.5 | ~0,7 $ |",
+    "| OpenRouter | Classement du filtre (~30 comptes) | ~0,1 $ |",
+    "| OpenRouter | STT whisper (85 600 s) si voie OpenRouter | ~0,7 $ |",
+    "| **OpenRouter total** | | **~9,5 $** (−50 % sur le batchable avec `:batch` → ~6–7 $) |",
+    "| **Groq** | Transcription (85 600 s d'audio) | **0 $** (quota gratuit), ~1,5 j à 2 modèles // |",
+    "",
+    "**Total ~18–20 $** (dominé par Apify : filtre + recollecte), **~15–16 $ avec `:batch`**. Durée dominée par la transcription. " +
+      "Cohérent avec l'estimation ~15–18 $ de la fiche §9.",
+  ].join("\n");
   const docsDir = join(veilleRacine, "docs");
   const { chemin, data } = ecrireRapportC({ dataDir, config, docsDir, extra: { couts, projection } });
   console.log(`Arrêt C — rapport : ${chemin}`);
