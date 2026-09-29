@@ -23,7 +23,7 @@ import { schemaT2, promptT2 } from "./lib/taches.mjs";
 import { emettreTache, transcrire, framesT3 } from "./lib/runner.mjs";
 import { creerCache } from "./lib/cache.mjs";
 import { scoreOr, coutParColonne, genererJugement, rendreT1, rendreT3 } from "./lib/arretb.mjs";
-import { ecrireRapportArretA } from "./lib/arret-a.mjs";
+import { ecrireRapportArretA, estimerReste } from "./lib/arret-a.mjs";
 
 const racine = dirname(fileURLToPath(import.meta.url));
 const veilleRacine = join(racine, "..");
@@ -258,7 +258,8 @@ async function niveau1({ config, cles, dryRun }) {
  */
 function arretA({ config }) {
   const docsDir = join(veilleRacine, "docs");
-  const { chemin, data } = ecrireRapportArretA({ dataDir, config, docsDir });
+  const cumuls = lireCumuls(dataDir, aujourdhui());
+  const { chemin, data } = ecrireRapportArretA({ dataDir, config, docsDir, budget: { cumuls, plafondBanc: config.plafonds.plafondBancUsd } });
   console.log(`Arrêt A — rapport : ${chemin}\n`);
   for (const c of data.createurs) {
     if (c.absent) { console.log(`  - ${c.compte} : collecte absente`); continue; }
@@ -266,19 +267,10 @@ function arretA({ config }) {
     console.log(`  - ${c.compte} : ${c.nContenus} contenus | niche N1 oui ${c.nicheN1.oui}/partiel ${c.nicheN1.partiel}/non ${c.nicheN1.non} | contrastés ${c.contrastes.hauts.length}×${c.contrastes.bas.length} | écart ${c.ecart.ecart ? "×" + c.ecart.ecart.toFixed(1) : "—"} | désaccord pré-filtre/N1 ${g}`);
   }
 
-  // Dry-run chiffré du reste (indicatif, fiche §9), à partir des effectifs réels.
-  const inNiche = data.createurs.reduce((s, c) => s + (c.absent ? 0 : c.nicheN1.oui + c.nicheN1.partiel), 0);
-  const contrastes = data.createurs.reduce((s, c) => s + (c.absent ? 0 : c.contrastes.hauts.length + c.contrastes.bas.length), 0);
-  const e = { n2: inNiche * 0.001, n34: contrastes * 0.012, coms: contrastes * 30 * 0.0005, grille1: 1.0, passe2: 0.3, recollecte: 0.4 };
-  const reste = Object.values(e).reduce((s, x) => s + x, 0);
-  console.log("\nDry-run du reste (indicatif) :");
-  console.log(`  Niveau 2 (qwen-vl, ${inNiche} dans la niche) ~${usd(e.n2)}`);
-  console.log(`  Niveaux 3-4 (${contrastes} contrastés) ~${usd(e.n34)} + commentaires scrapeforge ~${usd(e.coms)}`);
-  console.log(`  Grille passe 1 (Sonnet 5.5) ~${usd(e.grille1)}, passe 2 ~${usd(e.passe2)}, recollecte J+7 ~${usd(e.recollecte)}`);
-  console.log(`  Total reste estimé ~${usd(reste)}`);
-
-  const cumuls = lireCumuls(dataDir, aujourdhui());
-  console.log(`\nBudget : phase ${usd(cumuls.banc)} / ${usd(config.plafonds.plafondBancUsd)} dépensés. Quota Apify gratuit partagé (veille TikTok en pause), renouvellement 03/10.`);
+  const est = estimerReste(data);
+  console.log(`\nDry-run du reste (indicatif) : Niveau 2 ~${usd(est.postes.niveau2)}, niveaux 3-4 ~${usd(est.postes.niveaux34)}, commentaires ~${usd(est.postes.commentaires)}, grille ~${usd(est.postes.grille1 + est.postes.passe2)}, recollecte ~${usd(est.postes.recollecte)} → total ~${usd(est.total)}.`);
+  const resteCap = config.plafonds.plafondBancUsd - cumuls.banc;
+  console.log(`Budget : phase ${usd(cumuls.banc)} / ${usd(config.plafonds.plafondBancUsd)} (reste ${usd(resteCap)}).${est.total > resteCap ? " ⚠️ Le reste (~" + usd(est.total) + ") dépasse le plafond restant — plafond partagé avec la Phase 0 : à relever avant les niveaux 2-4." : ""}`);
   console.log("\n**STOP.** Romain valide avant les niveaux 2-4 et la grille.");
 }
 

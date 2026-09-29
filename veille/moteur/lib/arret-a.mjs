@@ -144,8 +144,23 @@ export function rassemblerArretA({ dataDir, config }) {
 const pct = (x) => `${(x * 100).toFixed(0)} %`;
 const usd = (x) => `${x.toFixed(2)} $`;
 
-/** Formate le rapport Arrêt A en Markdown (fiche §10). */
-export function formaterRapport(data, config, cout) {
+/** Estimation indicative du reste du pilote (fiche §9), à partir des effectifs réels. */
+export function estimerReste(data) {
+  const inNiche = data.createurs.reduce((s, c) => s + (c.absent ? 0 : c.nicheN1.oui + c.nicheN1.partiel), 0);
+  const contrastes = data.createurs.reduce((s, c) => s + (c.absent ? 0 : c.contrastes.hauts.length + c.contrastes.bas.length), 0);
+  const postes = {
+    niveau2: inNiche * 0.001,
+    niveaux34: contrastes * 0.012,
+    commentaires: contrastes * 30 * 0.0005,
+    grille1: 1.0,
+    passe2: 0.3,
+    recollecte: 0.4,
+  };
+  return { inNiche, contrastes, postes, total: Object.values(postes).reduce((s, x) => s + x, 0) };
+}
+
+/** Formate le rapport Arrêt A en Markdown (fiche §10). `budget` = { cumuls, plafondBanc }. */
+export function formaterRapport(data, config, budget) {
   const L = [];
   L.push("# Arrêt A — pilote du moteur de hooks", "");
   L.push(`Rendu de l'Arrêt A (fiche \`docs/phase-1-pilote.md\` §10). **STOP** : rien n'est émis au-delà du Niveau 1 avant ton go.`, "");
@@ -175,7 +190,12 @@ export function formaterRapport(data, config, cout) {
     const bloquants = c.fill.filter((f) => f.bloquant).map((f) => `${f.champ} ${pct(f.taux)}`);
     L.push(`- **${c.compte}** : ${bloquants.length ? `⚠️ sous 90 % — ${bloquants.join(", ")}` : "tous les champs clés ≥ 90 %"}.`);
   }
-  L.push("");
+  L.push(
+    "",
+    "> Le champ `hashtags` dédié de l'API est incomplet par nature (fiche §5) ; les hashtags sont " +
+      "extraits de la **légende** au niveau 0. Un taux bas sur ce champ n'est donc pas un manque bloquant.",
+    "",
+  );
 
   L.push("## 3. Répartition dans la niche / hors niche (après Niveau 1)", "");
   L.push("| Créateur | oui | partiel | non | non jugé |", "|---|---|---|---|---|");
@@ -209,14 +229,59 @@ export function formaterRapport(data, config, cout) {
   }
   const tauxGlobal = totC ? totD / totC : 0;
   L.push("", `**Désaccord global : ${pct(tauxGlobal)}** (seuil de vigilance fiche §4.2 : > 20 % ⇒ corriger le pré-filtre avant la grosse passe). ${tauxGlobal > 0.2 ? "⚠️ au-dessus du seuil." : "✅ sous le seuil."}`, "");
+  const forts = data.createurs.filter((c) => !c.absent && c.gap && c.gap.tauxDesaccord > 0.2).map((c) => `${c.compte} ${pct(c.gap.tauxDesaccord)}`);
+  if (forts.length) {
+    L.push(
+      `À surveiller malgré tout : ${forts.join(", ")} dépassent 20 % **individuellement**. Le pré-filtre ` +
+        `(légende seule) sous-classe les comptes à légendes vagues (indéterminés que la transcription remet dans la niche). ` +
+        `Piste grosse passe : abaisser le seuil de déclenchement du 2ᵉ regard, ou classer une part sur la couverture d'office.`,
+      "",
+    );
+  }
+
+  // §6 — dry-run du reste
+  const est = estimerReste(data);
+  L.push("## 6. Dry-run chiffré du reste (indicatif, §9)", "");
+  L.push("| Poste | Effectif | Estimation |", "|---|---|---|");
+  L.push(`| Niveau 2 (qwen-vl, dans la niche) | ${est.inNiche} | ${usd(est.postes.niveau2)} |`);
+  L.push(`| Niveaux 3-4 (contrastés) | ${est.contrastes} | ${usd(est.postes.niveaux34)} |`);
+  L.push(`| Commentaires (scrapeforge, 30/contenu) | ${est.contrastes} | ${usd(est.postes.commentaires)} |`);
+  L.push(`| Grille passe 1 (Sonnet 5.5) | — | ${usd(est.postes.grille1)} |`);
+  L.push(`| Passe 2 (2 candidats + arbitrage) | — | ${usd(est.postes.passe2)} |`);
+  L.push(`| Recollecte J+7 (métadonnées) | — | ${usd(est.postes.recollecte)} |`);
+  L.push(`| **Total reste** | | **${usd(est.total)}** |`, "");
+
+  // §7 — budget
+  if (budget) {
+    const { cumuls, plafondBanc } = budget;
+    const resteCap = plafondBanc - cumuls.banc;
+    L.push("## 7. Budget", "");
+    L.push(
+      `Dépensé sur le plafond de phase : **${usd(cumuls.banc)} / ${usd(plafondBanc)}** → reste **${usd(resteCap)}** sous le plafond.`,
+      "",
+      `⚠️ **Le plafond de phase (8 $) est partagé avec la Phase 0** (banc, ~3,96 $ déjà comptés dans le même ` +
+        `\`couts.json\`). Le reste du pilote est estimé à **${usd(est.total)}**, au-dessus des ${usd(resteCap)} restants. ` +
+        `Avant les niveaux 2-4 : soit relever le plafond (le 8 $ de la fiche visait la Phase 1 seule, hors Phase 0), ` +
+        `soit archiver les coûts de la Phase 0. Côté quota Apify : la veille TikTok est en pause, le reste du pilote ` +
+        `est surtout modèles/Groq (peu d'Apify) ; le crédit gratuit se renouvelle le 03/10.`,
+      "",
+    );
+  }
+
+  L.push("## Suite", "");
+  L.push(
+    "**STOP.** Après ton go : niveaux 2 (qwen-vl, dans la niche), 3 (qwen-omni, contrastés) et 4 " +
+      "(gemini-flash, commentaires), puis grille passe 1 (Arrêt B). La réplication robin / mrmal / tresor " +
+      "sera affichée par pattern, toujours marquée non concluante (2-3 créateurs).",
+  );
 
   return L.join("\n");
 }
 
 /** Écrit le rapport Arrêt A sur disque et rend son chemin + les données. */
-export function ecrireRapportArretA({ dataDir, config, docsDir, cout }) {
+export function ecrireRapportArretA({ dataDir, config, docsDir, budget }) {
   const data = rassemblerArretA({ dataDir, config });
-  const md = formaterRapport(data, config, cout);
+  const md = formaterRapport(data, config, budget);
   mkdirSync(docsDir, { recursive: true });
   const chemin = join(docsDir, "arret-a-pilote.md");
   writeFileSync(chemin, md);
