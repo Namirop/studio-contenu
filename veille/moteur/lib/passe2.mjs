@@ -24,7 +24,11 @@ export function chargerGrille(dataDir) {
   return JSON.parse(readFileSync(join(dataDir, "grille-validee.json"), "utf8"));
 }
 
-/** Schéma d'un classement (un contenu) : une catégorie par axe + traits. */
+/**
+ * Schéma d'un classement (un contenu) : une catégorie par axe + traits, À PLAT. Les traits sont mis
+ * au niveau racine (pas dans un sous-objet) : un objet imbriqué en mode strict fait échouer certains
+ * fournisseurs (Luna renvoie HTTP 400 « Invalid body »). Les traits sont regroupés en aval.
+ */
 function classement(grille) {
   const enumAxe = (axe) => z.enum(grille.axes[axe].map((c) => c.nom));
   const t = grille.traits;
@@ -33,14 +37,12 @@ function classement(grille) {
     sujet: enumAxe("sujet"),
     structure: enumAxe("structure"),
     format: enumAxe("format"),
-    traits: z.object({
-      public: z.enum(t.public.valeurs),
-      promesse: z.enum(t.promesse.valeurs),
-      ouverture: z.enum(t.ouverture.valeurs),
-      chiffre_hook: z.boolean(),
-      mot_transgressif: z.boolean(),
-      adresse_tu: z.boolean(),
-    }),
+    public: z.enum(t.public.valeurs),
+    promesse: z.enum(t.promesse.valeurs),
+    ouverture: z.enum(t.ouverture.valeurs),
+    chiffre_hook: z.boolean(),
+    mot_transgressif: z.boolean(),
+    adresse_tu: z.boolean(),
   });
 }
 
@@ -131,11 +133,9 @@ async function classerTout({ cle, modele, reasoning, digests, grille, niche, bud
   return res;
 }
 
-/** Valeur d'un axe/trait pour un classement (aplati). */
+/** Valeur d'un champ (axe ou trait) pour un classement à plat rendu par le modèle. */
 function valeur(cl, champ) {
-  if (!cl) return null;
-  if (AXES.includes(champ)) return cl[champ];
-  return cl.traits?.[champ];
+  return cl ? cl[champ] : null;
 }
 
 export const CHAMPS = [...AXES, ...TRAITS_ENUM, ...TRAITS_BOOL];

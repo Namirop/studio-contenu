@@ -23,11 +23,11 @@ test("schéma passe 2 : une catégorie par axe + traits, batché, convertible JS
   const s = schemaPasse2(GRILLE);
   const cl = {
     index: 0, hook: "Techniques illégales", sujet: "Révision", structure: "Liste", format: "Carrousel",
-    traits: { public: "large", promesse: "facilite", ouverture: "question", chiffre_hook: true, mot_transgressif: false, adresse_tu: true },
+    public: "large", promesse: "facilite", ouverture: "question", chiffre_hook: true, mot_transgressif: false, adresse_tu: true,
   };
   assert.ok(s.safeParse({ classements: [cl] }).success);
   assert.ok(!s.safeParse({ classements: [{ ...cl, hook: "Inconnu" }] }).success); // hors grille
-  assert.ok(!s.safeParse({ classements: [{ ...cl, traits: { ...cl.traits, public: "moyen" } }] }).success);
+  assert.ok(!s.safeParse({ classements: [{ ...cl, public: "moyen" }] }).success); // trait hors valeurs
   assert.doesNotThrow(() => z.toJSONSchema(s));
 });
 
