@@ -345,10 +345,12 @@ export async function executerNiveau3({ dataDir, config, cles, budget, disjoncte
   const sortie = join(dataDir, "sorties", "niveau3");
   mkdirSync(sortie, { recursive: true });
   let reinjectes = 0;
+  const fichiersT3 = existsSync(dir3) ? readdirSync(dir3) : [];
   for (const c of contenus) {
-    const f = join(dir3, `${c.id}__qwen-omni.json`);
-    if (!existsSync(f)) continue;
-    const o = JSON.parse(readFileSync(f, "utf8"));
+    // Le nom de colonne T3 inclut l'entrée (qwen-omni:video → « qwen-omni_video »).
+    const nom = fichiersT3.find((n) => n.startsWith(`${c.id}__qwen-omni`));
+    if (!nom) continue;
+    const o = JSON.parse(readFileSync(join(dir3, nom), "utf8"));
     const chrono = reinjecterVerbatim(o.valeur?.chronologie ?? [], analyses[c.id]?.transcription ?? []);
     writeFileSync(join(sortie, `${c.id}.json`), JSON.stringify({ id: c.id, chronologie: chrono, gabarit: o.valeur?.gabarit, hypothese: o.valeur?.hypothese }, null, 1));
     reinjectes++;
