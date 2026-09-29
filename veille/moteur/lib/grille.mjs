@@ -75,9 +75,11 @@ export function digestPourGrille(dataDir, config) {
       `structure: ${(t1.structure ?? []).join(" > ")}`,
       t2 ? `format: ${t2.cadrage ?? ""} ; hook_visuel: ${t2.hook_visuel ?? ""}` : "",
       t3?.gabarit ? `gabarit: ${t3.gabarit.map((g) => g.role).join(" > ")}` : "",
-      t3?.hypothese ? `hyp: ${t3.hypothese}` : "",
+      t3?.hypothese ? `hyp: ${t3.hypothese.slice(0, 140)}` : "",
     ].filter(Boolean);
-    return parts.join(" | ");
+    // Cap par contenu : la grille se construit sur des signaux courts, pas sur des descriptions
+    // entières (l'entrée totale reste sous ~15k tokens, le reasoning de Sonnet 5.5 tient le budget).
+    return parts.join(" | ").slice(0, 360);
   });
   return { texte: lignes.join("\n"), lienParId, nContenus: contenus.length };
 }
@@ -97,7 +99,8 @@ export async function executerGrillePasse1({ dataDir, config, cle, budget }) {
     // Sonnet 5.5 sur OpenRouter EXIGE le reasoning (comme Gemini 3) : on l'active et on élargit le
     // budget de sortie pour couvrir les tokens de raisonnement + la grille JSON.
     reasoning: true,
-    maxSortie: 9000,
+    maxSortie: 16000, // reasoning + grille JSON ; une sortie vide = budget épuisé par le raisonnement
+    essaisMax: 2, // évite de rebrûler du reasoning 4 fois si la sortie revient vide
     retryFormat: 2,
   });
   budget.ajouter("modeles", r.coutUsd ?? 0);
