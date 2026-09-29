@@ -26,6 +26,7 @@ import { creerCache } from "./lib/cache.mjs";
 import { scoreOr, coutParColonne, genererJugement, rendreT1, rendreT3 } from "./lib/arretb.mjs";
 import { ecrireRapportArretA, estimerReste } from "./lib/arret-a.mjs";
 import { executerGrillePasse1, formaterGrille, digestPourGrille } from "./lib/grille.mjs";
+import { executerPasse2, digestPasse2 } from "./lib/passe2.mjs";
 
 const racine = dirname(fileURLToPath(import.meta.url));
 const veilleRacine = join(racine, "..");
@@ -328,6 +329,26 @@ async function grille({ config, cles, dryRun }) {
   for (const axe of ["hook", "sujet", "structure", "format"]) console.log(`  ${axe} : ${res.grille[axe]?.length ?? 0} catégories`);
   journaliserCouts(dataDir, { date, lignes: budget.lignes });
   console.log(`\nGrille écrite : ${chemin}. Coût ${usd(res.coutUsd)}. Journalisé.`);
+}
+
+/** Passe 2 (fiche §6) : classement des contenus dans la grille v2 (Luna + gemini-flash + arbitrage Sonnet). */
+async function passe2({ config, cles, dryRun }) {
+  const date = aujourdhui();
+  const budget = creerBudget(config.plafonds, lireCumuls(dataDir, date));
+  const n = digestPasse2(dataDir, config).length;
+  console.log(`Passe 2 (Luna + gemini-flash, arbitrage Sonnet 5.5) — ${n} contenus. Reste ${usd(budget.reste())}.`);
+  if (dryRun) { console.log(`Dry-run : ~${usd(n * 2 * 0.0015 + n * 0.3 * 0.01)} (2 candidats + arbitrage des désaccords). --emettre.`); return; }
+  if (!cles.openrouter) { console.error("MOTEUR_OPENROUTER_API_KEY absente. Arrêt."); process.exitCode = 1; return; }
+  const { accord, nContenus, desaccords } = await executerPasse2({ dataDir, config, cles, budget });
+  console.log(`Classé ${nContenus} contenus ; ${desaccords} avec au moins un désaccord (arbitrés Sonnet).`);
+  console.log("Accord Luna / gemini-flash par axe :");
+  for (const ch of ["hook", "sujet", "structure", "format", "public", "promesse", "ouverture", "chiffre_hook", "mot_transgressif", "adresse_tu"]) {
+    const a = accord[ch];
+    const ref = a.desaccords ? ` | sur désaccords : Luna ${a.lunaVsSonnet}/${a.desaccords}, gemini ${a.geminiVsSonnet}/${a.desaccords}` : "";
+    console.log(`  ${ch.padEnd(16)} : ${(a.accordLunaGemini * 100).toFixed(0)} %${ref}`);
+  }
+  journaliserCouts(dataDir, { date, lignes: budget.lignes });
+  console.log(`\nCoût modèles : ${usd(budget.lignes.modeles)}. Sorties dans sorties/passe2.json. Journalisé.`);
 }
 
 function arretA({ config }) {
@@ -643,7 +664,7 @@ function arretB() {
 
 // Étapes du pilote dont on mesure la durée réelle (temps machine + attente quota) pour projeter la
 // grosse passe sur des mesures, pas des estimations (fiche pilote, remarque durées).
-const ETAPES_MESUREES = new Set(["filtre", "collecte-pilote", "niveau1", "niveau2", "niveau3", "niveau4", "grille"]);
+const ETAPES_MESUREES = new Set(["filtre", "collecte-pilote", "niveau1", "niveau2", "niveau3", "niveau4", "grille", "passe2"]);
 function journaliserDuree(commande, dureeMs) {
   const chemin = join(dataDir, "durees.json");
   const j = existsSync(chemin) ? JSON.parse(readFileSync(chemin, "utf8")) : [];
@@ -664,6 +685,7 @@ async function main() {
   else if (commande === "niveau3") await niveau3({ config, cles, dryRun });
   else if (commande === "niveau4") await niveau4({ config, cles, dryRun });
   else if (commande === "grille") await grille({ config, cles, dryRun });
+  else if (commande === "passe2") await passe2({ config, cles, dryRun });
   else if (commande === "arret-a") arretA({ config });
   else if (commande === "jeu") jeu({ config });
   else if (commande === "medias") await medias({ config, cles, dryRun });
