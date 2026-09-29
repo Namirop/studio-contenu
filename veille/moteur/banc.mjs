@@ -202,6 +202,7 @@ async function collectePilote({ config, cles, dryRun }) {
   console.log(`Collecte pilote — créateurs retenus : ${config.pilote.createurs.join(", ")}`);
   const resume = await assemblerDataset({ dataDir, config, cles, aujourdhui: new Date() });
   for (const r of resume) {
+    if (r.absent) { console.log(`  - ${r.compte} : ABSENT (ni comptes/ ni candidats-collecte/)`); continue; }
     console.log(`  - ${r.compte} : ${r.contenus} contenus (${r.videos} vidéos, ${r.carrousels} carrousels, ${r.epingles} épinglés)`);
   }
   const nVideos = resume.reduce((s, r) => s + r.videos, 0);

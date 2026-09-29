@@ -43,8 +43,25 @@ export async function assemblerDataset({ dataDir, config, cles, aujourdhui }) {
   mkdirSync(dossier, { recursive: true });
   const resume = [];
   for (const compte of config.pilote.createurs) {
-    const prof = JSON.parse(readFileSync(join(dataDir, "comptes", `${compte}.json`), "utf8"));
-    const bruts = (await lireDatasetParRun(cles.apify, prof.runId)).filter(estContenu);
+    // Deux sources de bruts DÉJÀ payés : le filtre pilote (comptes/<compte>.json → relecture du run)
+    // ou la découverte de la grosse passe (candidats-collecte/<compte>.json, bruts déjà stockés :
+    // aucune relecture Apify, aucun risque d'expiration du dataset).
+    const cheminCompte = join(dataDir, "comptes", `${compte}.json`);
+    const cheminCand = join(dataDir, "candidats-collecte", `${compte}.json`);
+    let runId;
+    let bruts;
+    if (existsSync(cheminCompte)) {
+      const prof = JSON.parse(readFileSync(cheminCompte, "utf8"));
+      runId = prof.runId;
+      bruts = (await lireDatasetParRun(cles.apify, runId)).filter(estContenu);
+    } else if (existsSync(cheminCand)) {
+      const cand = JSON.parse(readFileSync(cheminCand, "utf8"));
+      runId = cand.runId;
+      bruts = (cand.bruts ?? []).filter(estContenu);
+    } else {
+      resume.push({ compte, absent: true });
+      continue;
+    }
     const contenus = bruts.map((i) => {
       const c = depuisTiktok(i, config.niche.pays, aujourdhui);
       c.dateMs = Date.parse(i.createTimeISO ?? "") || (i.createTime ?? 0) * 1000;
@@ -53,7 +70,7 @@ export async function assemblerDataset({ dataDir, config, cles, aujourdhui }) {
     });
     writeFileSync(
       join(dossier, `${compte}.json`),
-      JSON.stringify({ compte, collecteLe: aujourdhui.toISOString(), runId: prof.runId, contenus, bruts }, null, 1),
+      JSON.stringify({ compte, collecteLe: aujourdhui.toISOString(), runId, contenus, bruts }, null, 1),
     );
     resume.push({
       compte,

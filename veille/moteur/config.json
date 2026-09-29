@@ -33,9 +33,9 @@
     }
   },
   "plafonds": {
-    "plafondBancUsd": 8,
-    "usdParExecution": 5,
-    "usdParJour": 5
+    "plafondBancUsd": 16,
+    "usdParExecution": 8,
+    "usdParJour": 13
   },
   "disjoncteur": {
     "seuilDepassement": 0.5,
@@ -74,7 +74,7 @@
   "pilote": {
     "createur1": "robin.stud",
     "candidatsCreateur2": ["mrmalalenglish", "tresor.english", "hola_en_francais", "betheone00", "erina..smr"],
-    "createurs": ["robin.stud", "mrmalalenglish", "tresor.english"],
+    "createurs": ["robin.stud", "mrmalalenglish", "tresor.english", "lucasmaths4", "docteuremiazk", "learnwithlanto", "tattis.study", "mister_dura", "tulaura.b", "divinenks", "coachenrusse", "zebroloss_yt", "florian_richrd", "sekoum33", "misspolitiste", "dimitrindjonyang", "elecpro92"],
     "contenusParCreateur": 50,
     "metadataParCompte": 50,
     "filtre": {
