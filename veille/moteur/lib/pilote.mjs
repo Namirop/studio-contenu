@@ -19,6 +19,7 @@ import { construireMessages } from "./entrees.mjs";
 import { creerCache } from "./cache.mjs";
 import { enrichir, contrastesInNiche, enNicheN1 } from "./arret-a.mjs";
 import { reinjecterVerbatim } from "./reinjection.mjs";
+import { partFrancais } from "./langue.mjs";
 
 const CAP_MIN_CLOCKWORKS = 0.5; // clockworks refuse un cap de run < 0,50 $ (borne, pas coût réel)
 const estContenu = (i) => Boolean(i.id && i.authorMeta);
@@ -421,6 +422,35 @@ export async function executerCollecteCandidats({ dataDir, config, prixTiktok, g
     }
   }
   return journal;
+}
+
+/**
+ * Agrège des créateurs candidats depuis des contenus de recherche : compte ≥ 20 contenus, actif
+ * ≤ 90 j, francophone (part FR ≥ seuil), hors comptes déjà connus. Pur. Rend la liste triée.
+ */
+export function extraireCandidats(contenus, { existants, sousNicheParTerme, seuilFr = 0.5 }) {
+  const parCompte = new Map();
+  for (const c of contenus) {
+    const compte = (c.annonceur ?? "").replace(/^@/, "");
+    if (!compte || existants.has(compte)) continue;
+    if (!parCompte.has(compte)) parCompte.set(compte, { compte, ids: new Set(), videosCompte: 0, abonnes: 0, minJours: Infinity, termes: new Map(), textes: [] });
+    const e = parCompte.get(compte);
+    e.ids.add(c.id);
+    e.videosCompte = Math.max(e.videosCompte, c.metriques?.videosCreateur ?? 0);
+    e.abonnes = Math.max(e.abonnes, c.metriques?.abonnes ?? 0);
+    e.minJours = Math.min(e.minJours, c.jours ?? Infinity);
+    e.termes.set(c._terme, (e.termes.get(c._terme) ?? 0) + 1);
+    if (c.texte) e.textes.push(c.texte);
+  }
+  const out = [];
+  for (const e of parCompte.values()) {
+    if (e.videosCompte < 20 || e.minJours > 90) continue;
+    const fr = partFrancais(e.textes);
+    if (fr.part != null && fr.part < seuilFr) continue; // légendes clairement non francophones
+    const termeDom = [...e.termes.entries()].sort((a, b) => b[1] - a[1])[0][0];
+    out.push({ compte: e.compte, sousNiche: sousNicheParTerme[termeDom] ?? "autre_niche", apparitions: e.ids.size, videosCompte: e.videosCompte, abonnes: e.abonnes, recence: e.minJours, scoreFr: fr.part == null ? null : Number(fr.part.toFixed(2)) });
+  }
+  return out.sort((a, b) => b.apparitions - a.apparitions || a.recence - b.recence);
 }
 
 const exemplesLegendes = (contenus, n = 3) =>

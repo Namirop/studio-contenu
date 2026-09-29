@@ -447,6 +447,39 @@ export const tiktok = {
     };
   },
 
+  /**
+   * Recherches ciblées (hashtags / mots-clés) pour découvrir des créateurs, au format commun.
+   * `termes` : [{ type: "hashtag"|"motcle", valeur }]. Multi-clés via `gestionnaire`. Rend
+   * { contenus, journal } — les contenus portent `_terme` (la recherche d'origine).
+   */
+  async rechercher({ termes, pays, nombre, cles, gestionnaire, aujourdhui, fenetreJours = 90 }) {
+    const token = gestionnaire ? gestionnaire.courante()?.token : cles?.apify;
+    if (!token) throw new Error("aucune clé Apify disponible : recherche impossible");
+    const contenus = [];
+    const journal = [];
+    for (const t of termes) {
+      const entree =
+        t.type === "hashtag"
+          ? { hashtags: [t.valeur], resultsPerPage: nombre, oldestPostDateUnified: `${fenetreJours} days` }
+          : { searchQueries: [t.valeur], searchSection: "/video", resultsPerPage: nombre };
+      try {
+        const run = await lancerRun({
+          token, gestionnaire, actor: ACTORS.clockworks, garder: estUneVideo,
+          entree, maxItems: nombre, delaiMaxMs: 10 * 60_000,
+          plafondUsd: Math.max(PLAFOND_MIN_CLOCKWORKS, nombre * 0.0037 + 0.001),
+        });
+        const gardes = run.items
+          .map((i) => ({ ...depuisTiktok(i, pays, aujourdhui), _terme: t.valeur }))
+          .filter((c) => !c.publicite);
+        contenus.push(...gardes);
+        journal.push({ terme: t.valeur, contenus: gardes.length, cle: run.cle });
+      } catch (e) {
+        journal.push({ terme: t.valeur, erreur: (e.message ?? "").slice(0, 100) });
+      }
+    }
+    return { contenus, journal };
+  },
+
   /** Contenus précis par URL de post (vidéos fournies à la main), au format commun. */
   async collecterPosts({ urls, pays, cles, plafondUsd, aujourdhui }) {
     if (!cles.apify) throw new Error("APIFY_TOKEN absent : collecte impossible");

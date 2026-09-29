@@ -28,7 +28,7 @@ import { ecrireRapportArretA, estimerReste } from "./lib/arret-a.mjs";
 import { executerGrillePasse1, formaterGrille, digestPourGrille } from "./lib/grille.mjs";
 import { executerPasse2, digestPasse2 } from "./lib/passe2.mjs";
 import { ecrireRapportC } from "./lib/rapport-c.mjs";
-import { executerCollecteCandidats } from "./lib/pilote.mjs";
+import { executerCollecteCandidats, extraireCandidats } from "./lib/pilote.mjs";
 import { clesApify, creditApify, creerGestionnaireCles } from "../lib/apify-cles.mjs";
 
 const racine = dirname(fileURLToPath(import.meta.url));
@@ -360,6 +360,52 @@ async function passe2({ config, cles, dryRun }) {
  * en multi-clés (ordre config.apify.ordreCles), avec bascule sur quota épuisé. Crédit de chaque clé
  * affiché au dry-run. Coût journalisé par clé dans couts.json.
  */
+/**
+ * Recherches ciblées TikTok FR (sous-niches peu couvertes : autoformation, culture générale, +
+ * renfort langues) pour découvrir des créateurs candidats. Multi-clés. Les nouveaux candidats
+ * francophones (≥ 20 contenus, ≤ 90 j) sont ajoutés à candidats.json (collecte ensuite via collecte-candidats).
+ */
+async function chercherCandidats({ config, dryRun }) {
+  const veille = lireConfigVeille(veilleRacine);
+  const prix = veille.couts.apifyTiktok.clockworks;
+  const cles = clesApify(process.env, config.apify.ordreCles);
+  const HASH = { culturegenerale: "culture_g", lesaviezvous: "culture_g", apprendresurtiktok: "autoformation", autodidacte: "autoformation", vocabulaireanglais: "langues", apprendrelanglais: "langues" };
+  const MOTS = { "apprendre seul": "autoformation", "culture générale": "culture_g", "apprendre l'anglais": "langues", "apprendre une langue": "langues" };
+  const termes = [...Object.keys(HASH).map((v) => ({ type: "hashtag", valeur: v })), ...Object.keys(MOTS).map((v) => ({ type: "motcle", valeur: v }))];
+  const sousNicheParTerme = { ...HASH, ...MOTS };
+  const nombre = 30;
+
+  console.log(`Recherches ciblées — ${termes.length} recherches × ${nombre} contenus (~${usd(termes.length * (nombre * prix.parVideo + prix.parRun))}).`);
+  for (const k of cles) { const cr = await creditApify(k.token); console.log(`  ${k.nom} : reste ${cr?.reste != null ? usd(cr.reste) : "?"}`); }
+  if (dryRun) { console.log("\nDry-run : rien collecté. --emettre pour lancer."); return; }
+  if (!cles.length) { console.error("Aucune clé Apify. Arrêt."); process.exitCode = 1; return; }
+
+  const gestionnaire = creerGestionnaireCles(cles);
+  const { contenus, journal } = await tiktok.rechercher({ termes, pays: config.niche.pays, nombre, gestionnaire, aujourdhui: new Date() });
+  console.log("\nRecherches :");
+  for (const j of journal) {
+    if (j.erreur) { console.log(`  - ${j.terme} : ERREUR ${j.erreur}`); continue; }
+    const cout = j.contenus * prix.parVideo + prix.parRun;
+    if (j.cle) gestionnaire.ajouterDepense(j.cle, cout);
+    console.log(`  - ${j.terme} : ${j.contenus} contenus [${j.cle}]`);
+  }
+
+  const chemin = join(dataDir, "candidats.json");
+  const actuel = existsSync(chemin) ? JSON.parse(readFileSync(chemin, "utf8")) : { candidats: [] };
+  const existants = new Set([...config.pilote.createurs, config.pilote.createur1, ...config.pilote.candidatsCreateur2, ...actuel.candidats.map((c) => c.compte)]);
+  const nouveaux = extraireCandidats(contenus, { existants, sousNicheParTerme });
+  console.log(`\nNouveaux candidats francophones (≥ 20 contenus, ≤ 90 j) : ${nouveaux.length}`);
+  for (const c of nouveaux) console.log(`  ${c.compte.padEnd(24)} | ${c.sousNiche.padEnd(13)} | ${c.videosCompte} contenus, ${c.recence}j, FR ${c.scoreFr ?? "?"}, ${c.apparitions} appar`);
+  actuel.candidats.push(...nouveaux);
+  writeFileSync(chemin, JSON.stringify(actuel, null, 1));
+
+  const parCle = gestionnaire.depenseParCle();
+  const total = Object.values(parCle).reduce((s, v) => s + v, 0);
+  journaliserCouts(dataDir, { date: aujourdhui(), lignes: { apify: total, groq: 0, modeles: 0 }, extra: { apifyParCle: parCle } });
+  console.log(`\n+${nouveaux.length} candidats → candidats.json (total ${actuel.candidats.length}). Coût Apify ${usd(total)} — par clé ${JSON.stringify(Object.fromEntries(Object.entries(parCle).map(([k, v]) => [k, Number(v.toFixed(3))])))}. Journalisé.`);
+  console.log("Lance ensuite : node moteur/banc.mjs collecte-candidats --emettre (collecte les nouveaux, idempotent).");
+}
+
 async function collecteCandidats({ config, dryRun }) {
   const veille = lireConfigVeille(veilleRacine);
   const cles = clesApify(process.env, config.apify.ordreCles);
@@ -769,6 +815,7 @@ async function main() {
   else if (commande === "passe2") await passe2({ config, cles, dryRun });
   else if (commande === "arret-a") arretA({ config });
   else if (commande === "arret-c") arretC({ config });
+  else if (commande === "chercher-candidats") await chercherCandidats({ config, cles, dryRun });
   else if (commande === "collecte-candidats") await collecteCandidats({ config, cles, dryRun });
   else if (commande === "jeu") jeu({ config });
   else if (commande === "medias") await medias({ config, cles, dryRun });

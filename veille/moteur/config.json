@@ -11,12 +11,12 @@
       "memoire": { "type": "coeur", "desc": "mémorisation et méthodes pour retenir : répétition espacée, techniques de mémoire, « j'oublie tout », « apprendre plus vite »" },
       "revision": { "type": "niche", "desc": "élèves et étudiants, méthodes de travail, examens, révisions" },
       "langues": { "type": "niche", "desc": "vocabulaire, apprentissage d'une langue" },
-      "lecture": { "type": "niche", "desc": "retenir ce qu'on lit (livres, articles)" },
+      "lecture": { "type": "niche", "desc": "retenir, comprendre ou MIEUX LIRE : méthodes de lecture, prise de notes, fiches pour apprendre à partir d'un livre ou d'un article. PAS les recommandations de livres, avis, hauls ni bilans de lecture (BookTok) — ceux-là sont hors_niche" },
       "autoformation": { "type": "niche", "desc": "apprendre seul, pour le travail ou par intérêt (tech, IA, docs, cours en ligne, montée en compétence pro)" },
       "culture_g": { "type": "niche", "desc": "culture générale, « le saviez-vous », anecdotes, faits (un public qui aime apprendre et oublie)" },
       "autre_niche": { "type": "niche", "desc": "dans la niche apprendre/retenir, mais aucune des catégories précédentes" },
       "adjacent_productivite": { "type": "adjacent", "desc": "productivité, prise de notes, « second cerveau » : proche mais ne compte pas dans la part dans la niche ; un compte dominé par cette catégorie passe en « à regarder »" },
-      "hors_niche": { "type": "hors", "desc": "vlog, humour sans lien, vie perso, promo sans rapport, etc." },
+      "hors_niche": { "type": "hors", "desc": "vlog, humour sans lien, vie perso, promo sans rapport ; recommandations de livres, avis, hauls et bilans de lecture (BookTok qui ne fait pas apprendre), etc." },
       "indetermine": { "type": "indetermine", "desc": "la légende ne permet pas de trancher (vide, « part 2 », emojis seuls, hashtags génériques comme #fyp)" }
     }
   },
