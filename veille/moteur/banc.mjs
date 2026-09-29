@@ -640,10 +640,21 @@ function arretB() {
   console.log(`\nJugement aveuglé écrit : jugement-t1.md (${nT1} contenus, A–C), jugement-t3.md (${nT3} contenus, A–E). Correspondance dans correspondance.json (ne pas ouvrir avant le verdict).`);
 }
 
+// Étapes du pilote dont on mesure la durée réelle (temps machine + attente quota) pour projeter la
+// grosse passe sur des mesures, pas des estimations (fiche pilote, remarque durées).
+const ETAPES_MESUREES = new Set(["filtre", "collecte-pilote", "niveau1", "niveau2", "niveau3", "niveau4", "grille"]);
+function journaliserDuree(commande, dureeMs) {
+  const chemin = join(dataDir, "durees.json");
+  const j = existsSync(chemin) ? JSON.parse(readFileSync(chemin, "utf8")) : [];
+  j.push({ commande, dureeMs, dureeS: Math.round(dureeMs / 1000), fin: new Date().toISOString() });
+  writeFileSync(chemin, JSON.stringify(j, null, 1));
+}
+
 async function main() {
   const { commande, dryRun } = analyserArgs(process.argv.slice(2));
   const config = lireConfig(racine);
   const cles = chargerCles(racine);
+  const t0 = Date.now();
   if (commande === "collecte") await collecte({ config, cles, dryRun });
   else if (commande === "filtre") await filtre({ config, cles, dryRun });
   else if (commande === "collecte-pilote") await collectePilote({ config, cles, dryRun });
@@ -662,6 +673,7 @@ async function main() {
   else if (commande === "test-api") await testApi({ cles });
   else if (commande === "arret-b") arretB();
   else etat({ config, cles, dryRun });
+  if (!dryRun && ETAPES_MESUREES.has(commande)) journaliserDuree(commande, Date.now() - t0);
 }
 
 await main();
