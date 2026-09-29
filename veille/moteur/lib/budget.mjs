@@ -14,8 +14,8 @@ const POSTES = ["apify", "groq", "modeles"];
 const totalEntree = (e) => POSTES.reduce((s, p) => s + (e[p] ?? 0), 0);
 
 /** Cumuls déjà dépensés (jour et phase entière) lus dans le journal, avant l'exécution courante. */
-export function lireCumuls(dataDir, date) {
-  const chemin = join(dataDir, "couts.json");
+export function lireCumuls(dataDir, date, fichier = "couts.json") {
+  const chemin = join(dataDir, fichier);
   const journal = existsSync(chemin) ? JSON.parse(readFileSync(chemin, "utf8")) : [];
   const duJour = journal.filter((e) => e.date === date);
   return {
@@ -57,8 +57,8 @@ export function creerBudget(plafonds, cumuls = { jour: 0, banc: 0 }) {
  * Journalise l'exécution (coût réel par poste) et rend les cumuls mis à jour. `extra` (optionnel)
  * ajoute des champs à l'entrée — p. ex. `apifyParCle` pour savoir ce que chaque compte Apify a consommé.
  */
-export function journaliserCouts(dataDir, { date, lignes, extra = {} }) {
-  const chemin = join(dataDir, "couts.json");
+export function journaliserCouts(dataDir, { date, lignes, extra = {}, fichier = "couts.json" }) {
+  const chemin = join(dataDir, fichier);
   mkdirSync(dirname(chemin), { recursive: true });
   const journal = existsSync(chemin) ? JSON.parse(readFileSync(chemin, "utf8")) : [];
   journal.push({
