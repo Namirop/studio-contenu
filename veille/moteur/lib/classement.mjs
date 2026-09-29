@@ -54,6 +54,41 @@ export function promptDeuxiemeRegard(niche) {
   );
 }
 
+/**
+ * Schéma Niveau 1 (fiche §5) : sortie T1 (hook/sujet/structure) + jugement de niche dans la
+ * taxonomie complète (§4.1), avec `dans_niche` et un indice de confiance. `sous_niche` est l'enum
+ * des catégories de la config (indéterminé compris), au lieu de l'énumération figée du banc.
+ */
+export function schemaNiveau1(categories) {
+  return z.object({
+    premiers_mots: z.string(),
+    promesse: z.string(),
+    hook: z.string(),
+    sujet: z.string(),
+    structure: z.array(z.string()),
+    dans_niche: z.enum(["oui", "non", "partiel"]),
+    sous_niche: z.enum(Object.keys(categories)),
+    confiance: z.number().min(0).max(1),
+  });
+}
+
+/** Prompt Niveau 1 : T1 (hook/sujet/structure séparés) + niche jugée sur la transcription. */
+export function promptNiveau1(niche) {
+  return (
+    `Tu analyses un contenu court (TikTok) de la niche : « ${niche.description} »\n\n` +
+    `À partir de la transcription horodatée, de la légende et de l'image de couverture (ou, pour un ` +
+    `carrousel, du texte des slides + légende), renseigne :\n` +
+    `- premiers_mots : les tout premiers mots prononcés (verbatim), "" si aucun ;\n` +
+    `- promesse : la promesse en une phrase (ce que le spectateur va gagner) ;\n` +
+    `- hook : l'accroche décrite en une phrase (sa FORME, indépendante du sujet) ;\n` +
+    `- sujet : le sujet en quelques mots, SÉPARÉ du hook (« N techniques illégales pour X » a un hook ET un sujet X) ;\n` +
+    `- structure : la structure du script en étapes (liste courte) ;\n` +
+    `- dans_niche : "oui" / "non" / "partiel" ;\n` +
+    `- sous_niche : une catégorie parmi :\n${listerCategories(niche.categories)}\n` +
+    `- confiance : 0 à 1 sur ton jugement de niche (bas si le contenu est ambigu).\n${RENDU}`
+  );
+}
+
 /** Contenus numérotés (légende + hashtags) pour le message texte du pré-filtre. */
 export function texteContenus(contenus) {
   return contenus

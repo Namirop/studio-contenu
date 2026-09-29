@@ -11,7 +11,7 @@ import { lireConfig as lireConfigVeille } from "../lib/config.mjs";
 import { creerBudget, lireCumuls, journaliserCouts, usd } from "./lib/budget.mjs";
 import { creerDisjoncteur, ErreurDisjoncteur } from "./lib/disjoncteur.mjs";
 import { planifierCollecte, estimerTotal, executerCollecte } from "./lib/collecte.mjs";
-import { planifierFiltre, estimerFiltreApify, executerFiltre, proposerCreateur2, assemblerDataset, collecterMediasPilote } from "./lib/pilote.mjs";
+import { planifierFiltre, estimerFiltreApify, executerFiltre, proposerCreateur2, assemblerDataset, collecterMediasPilote, chargerPiloteCompte, executerNiveau1 } from "./lib/pilote.mjs";
 import { composerJeu, chargerCollectes } from "./lib/jeu.mjs";
 import { telechargerMedias, chargerContenusParId } from "./lib/media.mjs";
 import { analyser } from "./lib/extraction.mjs";
@@ -23,6 +23,7 @@ import { schemaT2, promptT2 } from "./lib/taches.mjs";
 import { emettreTache, transcrire, framesT3 } from "./lib/runner.mjs";
 import { creerCache } from "./lib/cache.mjs";
 import { scoreOr, coutParColonne, genererJugement, rendreT1, rendreT3 } from "./lib/arretb.mjs";
+import { ecrireRapportArretA } from "./lib/arret-a.mjs";
 
 const racine = dirname(fileURLToPath(import.meta.url));
 const veilleRacine = join(racine, "..");
@@ -212,6 +213,73 @@ async function collectePilote({ config, cles, dryRun }) {
   }
   journaliserCouts(dataDir, { date, lignes: budget.lignes });
   console.log(`\nCoût Apify médias : ${usd(budget.lignes.apify)}. Journalisé.`);
+}
+
+/**
+ * Niveau 1 (fiche §5) : T1 (Luna) sur tous les contenus des créateurs retenus. Transcrit d'abord
+ * chaque vidéo (Groq, en cache), puis juge hook/sujet/structure + dans_niche/sous_niche.
+ */
+async function niveau1({ config, cles, dryRun }) {
+  const date = aujourdhui();
+  const budget = creerBudget(config.plafonds, lireCumuls(dataDir, date));
+  let total = 0;
+  for (const compte of config.pilote.createurs) {
+    try {
+      total += chargerPiloteCompte(dataDir, compte).contenus.length;
+    } catch {
+      console.log(`  (dataset absent pour ${compte} — lance d'abord collecte-pilote)`);
+    }
+  }
+  console.log(`Niveau 1 (Luna) — ${total} contenus sur ${config.pilote.createurs.length} créateurs. Reste ${usd(budget.reste())}.`);
+  if (dryRun) {
+    console.log(`Dry-run : estimé ~${usd(total * 0.0015)} (Luna) + transcription Groq ~${usd(0.1)}. --emettre pour lancer.`);
+    return;
+  }
+  if (!cles.openrouter) {
+    console.error("MOTEUR_OPENROUTER_API_KEY absente : Niveau 1 impossible. Arrêt.");
+    process.exitCode = 1;
+    return;
+  }
+  const { journal } = await executerNiveau1({ dataDir, config, cles, budget, racineVideo: veilleRacine });
+  const parStatut = {};
+  for (const e of journal) parStatut[e.statut ?? (e.absent ? "absent" : "?")] = (parStatut[e.statut ?? "absent"] ?? 0) + 1;
+  console.log("Statuts :", JSON.stringify(parStatut));
+  const dansNiche = { oui: 0, non: 0, partiel: 0 };
+  for (const e of journal) if (e.dans_niche) dansNiche[e.dans_niche]++;
+  console.log(`dans_niche : oui ${dansNiche.oui}, partiel ${dansNiche.partiel}, non ${dansNiche.non}.`);
+  journaliserCouts(dataDir, { date, lignes: budget.lignes });
+  console.log(`\nCoût réel : modèles ${usd(budget.lignes.modeles)}, Groq ${usd(budget.lignes.groq)}. Sorties dans donnees/moteur/sorties/niveau1/. Journalisé.`);
+}
+
+/**
+ * Arrêt A (fiche §10) : écrit docs/arret-a-pilote.md (profils, collecte, niche/hors niche après
+ * Niveau 1, contrastés, écart pré-filtre/Niveau 1) et affiche le dry-run chiffré du reste + le point
+ * budget Apify. Gratuit : ne fait que lire les données déjà produites.
+ */
+function arretA({ config }) {
+  const docsDir = join(veilleRacine, "docs");
+  const { chemin, data } = ecrireRapportArretA({ dataDir, config, docsDir });
+  console.log(`Arrêt A — rapport : ${chemin}\n`);
+  for (const c of data.createurs) {
+    if (c.absent) { console.log(`  - ${c.compte} : collecte absente`); continue; }
+    const g = c.gap ? `${(c.gap.tauxDesaccord * 100).toFixed(0)} %` : "—";
+    console.log(`  - ${c.compte} : ${c.nContenus} contenus | niche N1 oui ${c.nicheN1.oui}/partiel ${c.nicheN1.partiel}/non ${c.nicheN1.non} | contrastés ${c.contrastes.hauts.length}×${c.contrastes.bas.length} | écart ${c.ecart.ecart ? "×" + c.ecart.ecart.toFixed(1) : "—"} | désaccord pré-filtre/N1 ${g}`);
+  }
+
+  // Dry-run chiffré du reste (indicatif, fiche §9), à partir des effectifs réels.
+  const inNiche = data.createurs.reduce((s, c) => s + (c.absent ? 0 : c.nicheN1.oui + c.nicheN1.partiel), 0);
+  const contrastes = data.createurs.reduce((s, c) => s + (c.absent ? 0 : c.contrastes.hauts.length + c.contrastes.bas.length), 0);
+  const e = { n2: inNiche * 0.001, n34: contrastes * 0.012, coms: contrastes * 30 * 0.0005, grille1: 1.0, passe2: 0.3, recollecte: 0.4 };
+  const reste = Object.values(e).reduce((s, x) => s + x, 0);
+  console.log("\nDry-run du reste (indicatif) :");
+  console.log(`  Niveau 2 (qwen-vl, ${inNiche} dans la niche) ~${usd(e.n2)}`);
+  console.log(`  Niveaux 3-4 (${contrastes} contrastés) ~${usd(e.n34)} + commentaires scrapeforge ~${usd(e.coms)}`);
+  console.log(`  Grille passe 1 (Sonnet 5.5) ~${usd(e.grille1)}, passe 2 ~${usd(e.passe2)}, recollecte J+7 ~${usd(e.recollecte)}`);
+  console.log(`  Total reste estimé ~${usd(reste)}`);
+
+  const cumuls = lireCumuls(dataDir, aujourdhui());
+  console.log(`\nBudget : phase ${usd(cumuls.banc)} / ${usd(config.plafonds.plafondBancUsd)} dépensés. Quota Apify gratuit partagé (veille TikTok en pause), renouvellement 03/10.`);
+  console.log("\n**STOP.** Romain valide avant les niveaux 2-4 et la grille.");
 }
 
 function jeu({ config }) {
@@ -514,6 +582,8 @@ async function main() {
   if (commande === "collecte") await collecte({ config, cles, dryRun });
   else if (commande === "filtre") await filtre({ config, cles, dryRun });
   else if (commande === "collecte-pilote") await collectePilote({ config, cles, dryRun });
+  else if (commande === "niveau1") await niveau1({ config, cles, dryRun });
+  else if (commande === "arret-a") arretA({ config });
   else if (commande === "jeu") jeu({ config });
   else if (commande === "medias") await medias({ config, cles, dryRun });
   else if (commande === "extraire") await extraire();

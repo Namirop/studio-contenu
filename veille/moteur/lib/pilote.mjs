@@ -5,15 +5,18 @@
 // les couvertures si trop d'indéterminés, puis sauvegarde de donnees/moteur/comptes/<compte>.json.
 // Tout appel payant est borné par le budget et le disjoncteur ; en dry-run, rien n'est appelé.
 
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { tiktok, depuisTiktok } from "../../lib/sources/tiktok.mjs";
 import { appelerModele } from "./openrouter.mjs";
 import { MODELES } from "./taches.mjs";
-import { schemaClassement, promptClassement, promptDeuxiemeRegard, texteContenus } from "./classement.mjs";
+import { schemaClassement, promptClassement, promptDeuxiemeRegard, texteContenus, schemaNiveau1, promptNiveau1 } from "./classement.mjs";
 import { profilCompte } from "./filtre.mjs";
 import { telechargerMedias } from "./media.mjs";
+import { transcrire } from "./runner.mjs";
+import { construireMessages } from "./entrees.mjs";
+import { creerCache } from "./cache.mjs";
 
 const CAP_MIN_CLOCKWORKS = 0.5; // clockworks refuse un cap de run < 0,50 $ (borne, pas coût réel)
 const estContenu = (i) => Boolean(i.id && i.authorMeta);
@@ -172,6 +175,93 @@ async function deuxiemeRegard({ cle, niche, contenus, classifications }) {
   } catch (e) {
     return { classifications, coutUsd: e.coutUsd ?? 0, relus: 0, erreur: e.message };
   }
+}
+
+// --- Niveau 1 (fiche §5) : T1 (Luna) sur TOUS les contenus des créateurs retenus ----------------
+
+const jpgs = (dossier) =>
+  existsSync(dossier) ? readdirSync(dossier).filter((f) => f.endsWith(".jpg")).sort().map((f) => join(dossier, f)) : [];
+const transcriptionTexte = (segs) => (segs ?? []).map((s) => `[${s.start ?? 0}s] ${s.text}`).join("\n") || "(aucune)";
+
+/** Entrée T1 d'un contenu : légende + transcription + couverture (frame du hook, ou slides du carrousel). */
+function inputNiveau1(dataDir, contenu, analyse) {
+  const carr = contenu.format === "carrousel";
+  const legende = contenu.texte || "(aucune)";
+  const texte = `Légende : ${legende}\nTranscription horodatée :\n${carr ? "(carrousel : pas de parole)" : transcriptionTexte(analyse?.transcription)}`;
+  const medias = carr
+    ? jpgs(join(dataDir, "images", contenu.id)).map((c) => ({ type: "image", chemin: c }))
+    : [{ type: "image", chemin: join(dataDir, "extraction", contenu.id, "hook", "frame_0001.jpg") }];
+  return { texte, medias: medias.filter((m) => existsSync(m.chemin)) };
+}
+
+/**
+ * Niveau 1 (fiche §5) : transcrit chaque vidéo (Groq, en cache) puis appelle Luna (T1) sur TOUS les
+ * contenus des créateurs retenus, pour hook/sujet/structure + dans_niche/sous_niche (taxonomie §4.1).
+ * Cache idempotent : une reprise ne repaie rien. Sauve sorties/niveau1/<id>.json. Rend { resultats, journal }.
+ */
+export async function executerNiveau1({ dataDir, config, cles, budget, racineVideo }) {
+  const cache = creerCache(dataDir);
+  const schema = schemaNiveau1(config.niche.categories);
+  const prompt = promptNiveau1(config.niche);
+  const sortieDir = join(dataDir, "sorties", "niveau1");
+  mkdirSync(sortieDir, { recursive: true });
+  const resultats = {};
+  const journal = [];
+
+  for (const compte of config.pilote.createurs) {
+    let contenus;
+    try {
+      contenus = chargerPiloteCompte(dataDir, compte).contenus;
+    } catch {
+      journal.push({ compte, absent: true });
+      continue;
+    }
+    for (const contenu of contenus) {
+      const cleCache = { contenu: contenu.id, modele: "luna", mode: "niveau1", versionPrompt: "1" };
+      const deja = cache.lire(cleCache);
+      if (deja) {
+        resultats[contenu.id] = deja;
+        journal.push({ compte, id: contenu.id, statut: "cache" });
+        continue;
+      }
+      let analyse = null;
+      if (contenu.format === "video") {
+        const dejaTranscrit = existsSync(join(dataDir, "analyse", `${contenu.id}.json`));
+        try {
+          analyse = await transcrire(dataDir, contenu, racineVideo);
+          // Groq facturé à la durée (large-v3, ~0,111 $/h) ; seulement pour une transcription fraîche.
+          if (!dejaTranscrit && analyse?.duree_s) budget.ajouter("groq", (analyse.duree_s / 3600) * 0.111);
+        } catch (e) {
+          journal.push({ compte, id: contenu.id, statut: "transcription-echec", detail: e.message.slice(0, 120) });
+        }
+      }
+      if (!budget.peut(0.0001)) {
+        journal.push({ compte, id: contenu.id, statut: "budget-epuise" });
+        return { resultats, journal };
+      }
+      const { texte, medias } = inputNiveau1(dataDir, contenu, analyse);
+      try {
+        const r = await appelerModele({
+          cle: cles.openrouter,
+          modele: MODELES.LUNA.modele,
+          messages: construireMessages(prompt, texte, medias),
+          schema,
+          schemaNom: "niveau1",
+          maxSortie: 700,
+          retryFormat: 2,
+        });
+        budget.ajouter("modeles", r.coutUsd ?? 0);
+        cache.ecrire(cleCache, r.valeur, r.coutUsd ?? 0);
+        writeFileSync(join(sortieDir, `${contenu.id}.json`), JSON.stringify({ id: contenu.id, compte, valeur: r.valeur, coutUsd: r.coutUsd }, null, 1));
+        resultats[contenu.id] = r.valeur;
+        journal.push({ compte, id: contenu.id, statut: "ok", dans_niche: r.valeur.dans_niche, sous_niche: r.valeur.sous_niche });
+      } catch (e) {
+        budget.ajouter("modeles", e.coutUsd ?? 0);
+        journal.push({ compte, id: contenu.id, statut: "echec", detail: (e.message ?? "").slice(0, 120) });
+      }
+    }
+  }
+  return { resultats, journal };
 }
 
 const exemplesLegendes = (contenus, n = 3) =>
