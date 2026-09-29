@@ -77,6 +77,7 @@
     "createurs": ["robin.stud", "mrmalalenglish", "tresor.english", "lucasmaths4", "docteuremiazk", "learnwithlanto", "tattis.study", "mister_dura", "tulaura.b", "divinenks", "coachenrusse", "zebroloss_yt", "florian_richrd", "sekoum33", "misspolitiste", "dimitrindjonyang", "elecpro92"],
     "contenusParCreateur": 50,
     "metadataParCompte": 50,
+    "niveau1Concurrence": 5,
     "filtre": {
       "seuilRetenu": 0.6,
       "seuilAregarder": 0.3,

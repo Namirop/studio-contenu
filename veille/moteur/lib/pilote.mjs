@@ -235,63 +235,81 @@ export async function executerNiveau1({ dataDir, config, cles, budget, racineVid
   const resultats = {};
   const journal = [];
 
+  // Liste de travail à plat (compte × contenu) traitée par un pool de N en parallèle : l'extraction
+  // locale, le STT et le T1 (OpenRouter) se recouvrent. Le 429 est géré par retry côté STT
+  // (analyser_video.py) et appelerModele. Cache par contenu → la reprise ignore le déjà-fait, même
+  // interrompue en plein vol (aucun état partagé n'est écrit avant la fin d'un contenu).
+  const taches = [];
   for (const compte of config.pilote.createurs) {
-    let contenus;
     try {
-      contenus = chargerPiloteCompte(dataDir, compte).contenus;
+      for (const contenu of chargerPiloteCompte(dataDir, compte).contenus) taches.push({ compte, contenu });
     } catch {
       journal.push({ compte, absent: true });
-      continue;
-    }
-    for (const contenu of contenus) {
-      const cleCache = { contenu: contenu.id, modele: "luna", mode: "niveau1", versionPrompt: "1" };
-      const deja = cache.lire(cleCache);
-      if (deja) {
-        resultats[contenu.id] = deja;
-        journal.push({ compte, id: contenu.id, statut: "cache" });
-        continue;
-      }
-      let analyse = null;
-      if (contenu.format === "video") {
-        const dejaTranscrit = existsSync(join(dataDir, "analyse", `${contenu.id}.json`));
-        try {
-          analyse = await transcrire(dataDir, contenu, racineVideo);
-          // Transcription facturée à la durée, seulement si fraîche. OpenRouter (whisper-large-v3)
-          // ~0,0000075 $/s ; Groq (secours) ~0,111 $/h. Poste budget « groq » = transcription.
-          if (!dejaTranscrit && analyse?.duree_s) {
-            const parSeconde = analyse.backend === "openrouter" ? 0.0000075 : 0.111 / 3600;
-            budget.ajouter("groq", analyse.duree_s * parSeconde);
-          }
-        } catch (e) {
-          journal.push({ compte, id: contenu.id, statut: "transcription-echec", detail: e.message.slice(0, 120) });
-        }
-      }
-      if (!budget.peut(0.0001)) {
-        journal.push({ compte, id: contenu.id, statut: "budget-epuise" });
-        return { resultats, journal };
-      }
-      const { texte, medias } = inputNiveau1(dataDir, contenu, analyse);
-      try {
-        const r = await appelerModele({
-          cle: cles.openrouter,
-          modele: MODELES.LUNA.modele,
-          messages: construireMessages(prompt, texte, medias),
-          schema,
-          schemaNom: "niveau1",
-          maxSortie: 700,
-          retryFormat: 2,
-        });
-        budget.ajouter("modeles", r.coutUsd ?? 0);
-        cache.ecrire(cleCache, r.valeur, r.coutUsd ?? 0);
-        writeFileSync(join(sortieDir, `${contenu.id}.json`), JSON.stringify({ id: contenu.id, compte, valeur: r.valeur, coutUsd: r.coutUsd }, null, 1));
-        resultats[contenu.id] = r.valeur;
-        journal.push({ compte, id: contenu.id, statut: "ok", dans_niche: r.valeur.dans_niche, sous_niche: r.valeur.sous_niche });
-      } catch (e) {
-        budget.ajouter("modeles", e.coutUsd ?? 0);
-        journal.push({ compte, id: contenu.id, statut: "echec", detail: (e.message ?? "").slice(0, 120) });
-      }
     }
   }
+  const concurrence = Math.max(1, config.pilote.niveau1Concurrence ?? 5);
+  let budgetEpuise = false;
+
+  const traiter = async ({ compte, contenu }) => {
+    if (budgetEpuise) return;
+    const cleCache = { contenu: contenu.id, modele: "luna", mode: "niveau1", versionPrompt: "1" };
+    const deja = cache.lire(cleCache);
+    if (deja) { resultats[contenu.id] = deja; journal.push({ compte, id: contenu.id, statut: "cache" }); return; }
+    let analyse = null;
+    if (contenu.format === "video") {
+      const dejaTranscrit = existsSync(join(dataDir, "analyse", `${contenu.id}.json`));
+      // Fichier vidéo absent ET pas de transcription en cache : on NE cache PAS un T1 dégradé (sans
+      // parole) — sinon la reprise le sauterait. On note « video-manquante », à refaire une fois le
+      // fichier restauré (incident du 30/09 : le dossier videos/ a disparu en plein niveau 1).
+      if (!dejaTranscrit && !existsSync(join(dataDir, "videos", `${contenu.id}.mp4`))) {
+        journal.push({ compte, id: contenu.id, statut: "video-manquante" });
+        return;
+      }
+      try {
+        analyse = await transcrire(dataDir, contenu, racineVideo);
+        // Transcription facturée à la durée, seulement si fraîche. OpenRouter (whisper-large-v3)
+        // ~0,0000075 $/s ; Groq (secours) ~0,111 $/h. Poste budget « groq » = transcription.
+        if (!dejaTranscrit && analyse?.duree_s) {
+          const parSeconde = analyse.backend === "openrouter" ? 0.0000075 : 0.111 / 3600;
+          budget.ajouter("groq", analyse.duree_s * parSeconde);
+        }
+      } catch (e) {
+        // Transcription en échec (fichier corrompu/absent, réseau) → ne pas cacher un T1 sans parole ;
+        // à refaire à la reprise.
+        journal.push({ compte, id: contenu.id, statut: "transcription-echec", detail: e.message.slice(0, 120) });
+        return;
+      }
+    }
+    if (!budget.peut(0.0001)) { budgetEpuise = true; journal.push({ compte, id: contenu.id, statut: "budget-epuise" }); return; }
+    const { texte, medias } = inputNiveau1(dataDir, contenu, analyse);
+    try {
+      const r = await appelerModele({
+        cle: cles.openrouter,
+        modele: MODELES.LUNA.modele,
+        messages: construireMessages(prompt, texte, medias),
+        schema,
+        schemaNom: "niveau1",
+        maxSortie: 700,
+        retryFormat: 2,
+      });
+      budget.ajouter("modeles", r.coutUsd ?? 0);
+      cache.ecrire(cleCache, r.valeur, r.coutUsd ?? 0);
+      writeFileSync(join(sortieDir, `${contenu.id}.json`), JSON.stringify({ id: contenu.id, compte, valeur: r.valeur, coutUsd: r.coutUsd }, null, 1));
+      resultats[contenu.id] = r.valeur;
+      journal.push({ compte, id: contenu.id, statut: "ok", dans_niche: r.valeur.dans_niche, sous_niche: r.valeur.sous_niche });
+    } catch (e) {
+      budget.ajouter("modeles", e.coutUsd ?? 0);
+      journal.push({ compte, id: contenu.id, statut: "echec", detail: (e.message ?? "").slice(0, 120) });
+    }
+  };
+
+  // Pool : N workers tirent dans la liste jusqu'à épuisement (ou budget épuisé).
+  let i = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(concurrence, taches.length) }, async () => {
+      while (i < taches.length && !budgetEpuise) await traiter(taches[i++]);
+    }),
+  );
   return { resultats, journal };
 }
 
