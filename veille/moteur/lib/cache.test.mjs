@@ -47,6 +47,41 @@ test("une clé différente relance l'appel", async () => {
   }
 });
 
+test("reprise après interruption : ni perte ni double paiement", async () => {
+  // Simule une passe interrompue (PC éteint) puis reprise par un NOUVEAU process (nouveau cache
+  // sur le MÊME dossier : le cache vit sur disque). Preuve de la propriété demandée à la grosse passe.
+  const dir = mkdtempSync(join(tmpdir(), "moteur-cache-"));
+  try {
+    const contenus = ["a", "b", "c"];
+    let appelsPayes = 0;
+    const traiter = async (cache, sArreteApres) => {
+      const faits = [];
+      for (const [i, id] of contenus.entries()) {
+        if (i >= sArreteApres) throw new Error("interruption (PC éteint)");
+        const c = { contenu: id, modele: "m", mode: "t", versionPrompt: "1" };
+        const r = await cache.obtenir(c, async () => {
+          appelsPayes += 1;
+          return { valeur: id.toUpperCase(), coutUsd: 0.01 };
+        });
+        faits.push({ id, cache: r.cache });
+      }
+      return faits;
+    };
+
+    // 1er passage : interrompu après 2 contenus (le 3e n'est jamais traité).
+    await assert.rejects(() => traiter(creerCache(dir), 2), /interruption/);
+    assert.equal(appelsPayes, 2); // a et b payés une fois
+
+    // Reprise par un nouveau cache sur le même dossier : traite tout.
+    const faits = await traiter(creerCache(dir), 3);
+    assert.deepEqual(faits.map((f) => f.id), ["a", "b", "c"]); // aucune perte
+    assert.deepEqual(faits.map((f) => f.cache), [true, true, false]); // a,b relus ; c neuf
+    assert.equal(appelsPayes, 3); // seul c payé en plus : aucun double paiement
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("lire rend null en absence, la valeur après écriture", () => {
   const dir = mkdtempSync(join(tmpdir(), "moteur-cache-"));
   try {
