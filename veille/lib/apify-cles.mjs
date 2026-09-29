@@ -32,11 +32,13 @@ export function clesApify(env, ordre) {
   return cles;
 }
 
-/** Un run Apify a-t-il été refusé pour quota épuisé ? (402 ou type d'erreur d'usage). */
+/** Un run Apify a-t-il été refusé pour quota épuisé ? (402, ou type d'erreur d'usage / plan gratuit). */
 export function estQuotaEpuise(status, corps) {
   if (status === 402) return true;
   const t = corps?.error?.type ?? "";
-  return /not-enough-usage|usage-limit|monthly-usage|limit-exceeded/i.test(t);
+  // Plan gratuit à sec : au-delà du quota mensuel Apify désactive les runs d'actor et renvoie
+  // 403 « platform-feature-disabled » (et non 402) — même signal de bascule qu'un 402.
+  return /not-enough-usage|usage-limit|monthly-usage|limit-exceeded|platform-feature-disabled/i.test(t);
 }
 
 /**
