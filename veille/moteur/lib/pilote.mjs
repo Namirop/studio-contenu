@@ -391,6 +391,38 @@ export async function executerNiveau4({ dataDir, config, veilleConfig, cles, bud
   return { journal, nContrastes: contenus.length, totalComs };
 }
 
+/**
+ * Collecte des métadonnées (50 derniers contenus) d'une liste de comptes candidats, pour le filtre
+ * §4.2 fait plus tard (sans repayer). Multi-clés : bascule sur la clé suivante quand un compte est à
+ * sec. Idempotent : un candidat déjà collecté est sauté (reprise sans perte ni double paiement).
+ * Sauve donnees/moteur/candidats-collecte/<compte>.json + attribue le coût à la clé qui a servi.
+ */
+export async function executerCollecteCandidats({ dataDir, config, prixTiktok, gestionnaire, aujourdhui }) {
+  const liste = JSON.parse(readFileSync(join(dataDir, "candidats.json"), "utf8")).candidats;
+  const dossier = join(dataDir, "candidats-collecte");
+  mkdirSync(dossier, { recursive: true });
+  const n = config.pilote.metadataParCompte;
+  const journal = [];
+  for (const c of liste) {
+    const chemin = join(dossier, `${c.compte}.json`);
+    if (existsSync(chemin)) { journal.push({ compte: c.compte, saute: "déjà collecté" }); continue; }
+    if (gestionnaire.epuise()) { journal.push({ compte: c.compte, saute: "toutes les clés épuisées" }); continue; }
+    try {
+      const res = await tiktok.collecterProfil({
+        compte: c.compte, pays: config.niche.pays, nombre: n, gestionnaire,
+        plafondUsd: Math.max(0.5, prixTiktok.clockworks.parRun + n * prixTiktok.clockworks.parVideo), aujourdhui, avecEpinglees: true,
+      });
+      const cout = res.coutReel && res.coutReel > 0 ? res.coutReel : prixTiktok.clockworks.parRun + res.contenus.length * prixTiktok.clockworks.parVideo;
+      gestionnaire.ajouterDepense(res.cle, cout);
+      writeFileSync(chemin, JSON.stringify({ compte: c.compte, sousNiche: c.sousNiche, collecteLe: aujourdhui.toISOString(), cle: res.cle, runId: res.runId, contenus: res.contenus, bruts: res.bruts }, null, 1));
+      journal.push({ compte: c.compte, contenus: res.contenus.length, cle: res.cle, cout: Number(cout.toFixed(4)) });
+    } catch (e) {
+      journal.push({ compte: c.compte, erreur: e.message.slice(0, 120) });
+    }
+  }
+  return journal;
+}
+
 const exemplesLegendes = (contenus, n = 3) =>
   contenus
     .map((c) => (c.texte || "").replace(/\s+/g, " ").trim())

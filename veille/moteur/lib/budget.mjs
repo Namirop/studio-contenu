@@ -53,8 +53,11 @@ export function creerBudget(plafonds, cumuls = { jour: 0, banc: 0 }) {
   };
 }
 
-/** Journalise l'exécution (coût réel par poste) et rend les cumuls mis à jour. */
-export function journaliserCouts(dataDir, { date, lignes }) {
+/**
+ * Journalise l'exécution (coût réel par poste) et rend les cumuls mis à jour. `extra` (optionnel)
+ * ajoute des champs à l'entrée — p. ex. `apifyParCle` pour savoir ce que chaque compte Apify a consommé.
+ */
+export function journaliserCouts(dataDir, { date, lignes, extra = {} }) {
   const chemin = join(dataDir, "couts.json");
   mkdirSync(dirname(chemin), { recursive: true });
   const journal = existsSync(chemin) ? JSON.parse(readFileSync(chemin, "utf8")) : [];
@@ -63,6 +66,7 @@ export function journaliserCouts(dataDir, { date, lignes }) {
     apify: lignes.apify ?? 0,
     groq: lignes.groq ?? 0,
     modeles: lignes.modeles ?? 0,
+    ...extra,
   });
   writeFileSync(chemin, JSON.stringify(journal, null, 1));
   return lireCumuls(dataDir, date);

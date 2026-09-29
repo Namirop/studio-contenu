@@ -28,6 +28,8 @@ import { ecrireRapportArretA, estimerReste } from "./lib/arret-a.mjs";
 import { executerGrillePasse1, formaterGrille, digestPourGrille } from "./lib/grille.mjs";
 import { executerPasse2, digestPasse2 } from "./lib/passe2.mjs";
 import { ecrireRapportC } from "./lib/rapport-c.mjs";
+import { executerCollecteCandidats } from "./lib/pilote.mjs";
+import { clesApify, creditApify, creerGestionnaireCles } from "../lib/apify-cles.mjs";
 
 const racine = dirname(fileURLToPath(import.meta.url));
 const veilleRacine = join(racine, "..");
@@ -353,6 +355,48 @@ async function passe2({ config, cles, dryRun }) {
 }
 
 /** Arrêt C (fiche §10) : écrit docs/rapport-pilote.md (classement, lifts, 30 vs 50, coût, projection). */
+/**
+ * Collecte des métadonnées des comptes candidats (donnees/moteur/candidats.json) pour le filtre §4.2,
+ * en multi-clés (ordre config.apify.ordreCles), avec bascule sur quota épuisé. Crédit de chaque clé
+ * affiché au dry-run. Coût journalisé par clé dans couts.json.
+ */
+async function collecteCandidats({ config, dryRun }) {
+  const veille = lireConfigVeille(veilleRacine);
+  const cles = clesApify(process.env, config.apify.ordreCles);
+  const chemin = join(dataDir, "candidats.json");
+  if (!existsSync(chemin)) { console.error("donnees/moteur/candidats.json absent."); process.exitCode = 1; return; }
+  const liste = JSON.parse(readFileSync(chemin, "utf8")).candidats;
+  const n = config.pilote.metadataParCompte;
+  const estim = n * veille.couts.apifyTiktok.clockworks.parVideo + veille.couts.apifyTiktok.clockworks.parRun;
+
+  console.log(`Collecte candidats — ${liste.length} comptes × ${n} métadonnées (~${usd(estim)}/compte, total ~${usd(liste.length * estim)}).`);
+  console.log("Crédit des clés (ordre de priorité) :");
+  let total = 0;
+  for (const k of cles) {
+    const cr = await creditApify(k.token);
+    if (cr?.reste != null) total += cr.reste;
+    console.log(`  ${k.nom} (${cr?.compte ?? "?"}) : reste ${cr?.reste != null ? usd(cr.reste) : "?"}`);
+  }
+  console.log(`  Crédit cumulé disponible : ~${usd(total)}`);
+  if (dryRun) { console.log("\nDry-run : rien collecté. --emettre pour lancer (clés 1→2→3)."); return; }
+  if (!cles.length) { console.error("Aucune clé Apify. Arrêt."); process.exitCode = 1; return; }
+
+  const gestionnaire = creerGestionnaireCles(cles);
+  const journal = await executerCollecteCandidats({ dataDir, config, prixTiktok: veille.couts.apifyTiktok, gestionnaire, aujourdhui: new Date() });
+  console.log("\nRésultat :");
+  let apify = 0;
+  for (const e of journal) {
+    if (e.saute) console.log(`  - ${e.compte} : sauté (${e.saute})`);
+    else if (e.erreur) console.log(`  - ${e.compte} : ERREUR ${e.erreur}`);
+    else { apify += e.cout; console.log(`  - ${e.compte} : ${e.contenus} contenus, ${usd(e.cout)} [${e.cle}]`); }
+  }
+  const parCle = gestionnaire.depenseParCle();
+  const date = aujourdhui();
+  journaliserCouts(dataDir, { date, lignes: { apify, groq: 0, modeles: 0 }, extra: { apifyParCle: parCle } });
+  console.log(`\nCoût Apify : ${usd(apify)} — par clé : ${JSON.stringify(Object.fromEntries(Object.entries(parCle).map(([k, v]) => [k, Number(v.toFixed(3))])))}. Journalisé.`);
+  console.log("Métadonnées dans donnees/moteur/candidats-collecte/ (le filtre §4.2 se refera dessus sans repayer).");
+}
+
 function arretC({ config }) {
   const cj = existsSync(join(dataDir, "couts.json")) ? JSON.parse(readFileSync(join(dataDir, "couts.json"), "utf8")) : [];
   const couts = cj.reduce((s, e) => ({ apify: s.apify + (e.apify || 0), groq: s.groq + (e.groq || 0), modeles: s.modeles + (e.modeles || 0) }), { apify: 0, groq: 0, modeles: 0 });
@@ -725,6 +769,7 @@ async function main() {
   else if (commande === "passe2") await passe2({ config, cles, dryRun });
   else if (commande === "arret-a") arretA({ config });
   else if (commande === "arret-c") arretC({ config });
+  else if (commande === "collecte-candidats") await collecteCandidats({ config, cles, dryRun });
   else if (commande === "jeu") jeu({ config });
   else if (commande === "medias") await medias({ config, cles, dryRun });
   else if (commande === "extraire") await extraire();
