@@ -11,6 +11,7 @@ import { lireConfig as lireConfigVeille } from "../lib/config.mjs";
 import { creerBudget, lireCumuls, journaliserCouts, usd } from "./lib/budget.mjs";
 import { creerDisjoncteur, ErreurDisjoncteur } from "./lib/disjoncteur.mjs";
 import { planifierCollecte, estimerTotal, executerCollecte } from "./lib/collecte.mjs";
+import { planifierFiltre, estimerFiltreApify, executerFiltre, proposerCreateur2 } from "./lib/pilote.mjs";
 import { composerJeu, chargerCollectes } from "./lib/jeu.mjs";
 import { telechargerMedias, chargerContenusParId } from "./lib/media.mjs";
 import { analyser } from "./lib/extraction.mjs";
@@ -118,6 +119,63 @@ async function collecte({ config, cles, dryRun }) {
     console.error("DÉPASSEMENT du plafond de collecte : à signaler à Romain.");
     process.exitCode = 1;
   }
+}
+
+/**
+ * Filtre de pertinence des comptes (fiche §4.2, Phase 1) : créateur 1 + candidats créateur 2.
+ * Collecte des métadonnées, classement Luna, profil, deuxième regard si besoin, sauvegarde des
+ * profils, puis proposition du créateur 2. Cap Apify propre au filtre (pilote.plafondApifyFiltreUsd).
+ */
+async function filtre({ config, cles, dryRun }) {
+  const veille = lireConfigVeille(veilleRacine);
+  const prixTiktok = veille.couts.apifyTiktok;
+  const date = aujourdhui();
+  const cumuls = lireCumuls(dataDir, date);
+  const budget = creerBudget(
+    {
+      plafondBancUsd: config.plafonds.plafondBancUsd,
+      usdParExecution: config.pilote.plafondApifyFiltreUsd,
+      usdParJour: config.plafonds.usdParJour,
+    },
+    cumuls,
+  );
+  const disjoncteur = creerDisjoncteur(config.disjoncteur);
+  const plan = planifierFiltre(config, prixTiktok);
+
+  console.log(`Filtre de pertinence (§4.2) — cap Apify ${usd(config.pilote.plafondApifyFiltreUsd)}, reste ${usd(budget.reste())}.`);
+  console.log(`Comptes à filtrer (${plan.length}) : créateur 1 = ${config.pilote.createur1}, candidats créateur 2 = ${config.pilote.candidatsCreateur2.join(", ")}`);
+  for (const a of plan) console.log(`  - ${a.compte} : ~${usd(a.estimationApify)} (${a.n} métadonnées)${a.estCreateur1 ? " [créateur 1]" : ""}`);
+  console.log(`  Total Apify estimé : ~${usd(estimerFiltreApify(plan))} (+ Luna ~${usd(plan.length * 0.002)}, deuxième regard qwen-vl seulement si > 30 % d'indéterminés)\n`);
+
+  if (dryRun) {
+    console.log("Dry-run : rien n'est appelé ni dépensé. Ajoute --emettre pour lancer le filtre.");
+    return;
+  }
+  if (!cles.apify) {
+    console.error("APIFY_TOKEN absent : filtre impossible. Arrêt.");
+    process.exitCode = 1;
+    return;
+  }
+  if (!cles.openrouter) {
+    console.error("MOTEUR_OPENROUTER_API_KEY absente : classement impossible. Arrêt.");
+    process.exitCode = 1;
+    return;
+  }
+
+  const { profils, journal } = await executerFiltre({
+    dataDir, config, prixTiktok, cles, budget, disjoncteur, aujourdhui: new Date(), dryRun: false,
+  });
+  console.log("Résultat par compte :");
+  for (const e of journal) {
+    if (e.saute) { console.log(`  - ${e.compte} : SAUTÉ (${e.raison})`); continue; }
+    const dr = e.deuxiemeRegard ? `, 2e regard : ${e.deuxiemeRegard}` : "";
+    console.log(`  - ${e.compte} : ${e.nContenus} contenus, dans la niche ${(e.partDansNiche * 100).toFixed(0)} % → ${e.decision.toUpperCase()} (Apify ${usd(e.coutApify)}, modèles ${usd(e.coutModeles)}${dr})`);
+  }
+  const prop = proposerCreateur2(profils, config.pilote.createur1);
+  console.log(`\nCréateur 2 proposé : ${prop.propose ?? "AUCUN"} — ${prop.raison}`);
+
+  journaliserCouts(dataDir, { date, lignes: budget.lignes });
+  console.log(`\nCoût réel : Apify ${usd(budget.lignes.apify)}, modèles ${usd(budget.lignes.modeles)}. Profils dans donnees/moteur/comptes/. Journalisé.`);
 }
 
 function jeu({ config }) {
@@ -418,6 +476,7 @@ async function main() {
   const config = lireConfig(racine);
   const cles = chargerCles(racine);
   if (commande === "collecte") await collecte({ config, cles, dryRun });
+  else if (commande === "filtre") await filtre({ config, cles, dryRun });
   else if (commande === "jeu") jeu({ config });
   else if (commande === "medias") await medias({ config, cles, dryRun });
   else if (commande === "extraire") await extraire();

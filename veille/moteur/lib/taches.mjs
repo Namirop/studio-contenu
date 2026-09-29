@@ -95,6 +95,10 @@ const GEMINI_PRO = { id: "gemini-pro", modele: "google/gemini-3.1-pro-preview", 
 const QWEN_VL = { id: "qwen-vl", modele: "qwen/qwen3-vl-32b-instruct", flex: false, reasoning: false };
 const QWEN_OMNI = { id: "qwen-omni", modele: "qwen/qwen3.8-omni-flash", flex: false, reasoning: false };
 
+// Roster exporté : le pilote réutilise ces mêmes modèles hors des tâches T1–T4 (pré-filtre Luna,
+// deuxième regard qwen-vl) sans redéfinir les identifiants.
+export const MODELES = { HAIKU, SONNET, LUNA, GEMINI_FLASH, GEMINI_PRO, QWEN_VL, QWEN_OMNI };
+
 export const taches = {
   t1: {
     id: "t1",

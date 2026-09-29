@@ -1,0 +1,221 @@
+// moteur/lib/pilote.mjs
+// Orchestration du pilote (Phase 1). Ici : le filtre de pertinence des comptes (fiche §4.2).
+// Collecte des métadonnées seules (50 derniers contenus via lib/sources), classement des légendes
+// par Luna en un appel par compte, profil de compte (lib/filtre.mjs), deuxième regard qwen-vl sur
+// les couvertures si trop d'indéterminés, puis sauvegarde de donnees/moteur/comptes/<compte>.json.
+// Tout appel payant est borné par le budget et le disjoncteur ; en dry-run, rien n'est appelé.
+
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+import { tiktok } from "../../lib/sources/tiktok.mjs";
+import { appelerModele } from "./openrouter.mjs";
+import { MODELES } from "./taches.mjs";
+import { schemaClassement, promptClassement, promptDeuxiemeRegard, texteContenus } from "./classement.mjs";
+import { profilCompte } from "./filtre.mjs";
+
+const CAP_MIN_CLOCKWORKS = 0.5; // clockworks refuse un cap de run < 0,50 $ (borne, pas coût réel)
+
+/** Plan du filtre : créateur 1 + candidats créateur 2, chacun avec son estimation Apify. Pur. */
+export function planifierFiltre(config, prixTiktok) {
+  const p = prixTiktok.clockworks;
+  const n = config.pilote.metadataParCompte;
+  const comptes = [config.pilote.createur1, ...config.pilote.candidatsCreateur2];
+  // Dédoublonne en gardant l'ordre (createur1 peut aussi figurer dans les candidats).
+  const uniques = [...new Set(comptes)];
+  return uniques.map((compte) => ({
+    id: `filtre:${compte}`,
+    compte,
+    n,
+    estimationApify: p.parRun + n * p.parVideo,
+    estCreateur1: compte === config.pilote.createur1,
+  }));
+}
+
+export const estimerFiltreApify = (plan) => plan.reduce((s, a) => s + a.estimationApify, 0);
+
+/** Classifications (ordre des contenus) → [{ categorie, confiance }], manquants = indéterminés. */
+function mapperClassements(contenus, classements) {
+  const parIndex = new Map(classements.map((c) => [c.index, c]));
+  return contenus.map((_, i) => {
+    const c = parIndex.get(i);
+    return c ? { categorie: c.categorie, confiance: c.confiance } : { categorie: "indetermine", confiance: 0 };
+  });
+}
+
+/** Un appel Luna : classe toutes les légendes d'un compte. Rend { classifications, coutUsd }. */
+async function classerLegendes({ cle, niche, contenus }) {
+  const res = await appelerModele({
+    cle,
+    modele: MODELES.LUNA.modele,
+    messages: [
+      { role: "system", content: promptClassement(niche) },
+      { role: "user", content: texteContenus(contenus) },
+    ],
+    schema: schemaClassement(niche.categories),
+    schemaNom: "classement",
+    maxSortie: 300 + contenus.length * 25,
+    retryFormat: 1,
+  });
+  return { classifications: mapperClassements(contenus, res.valeur.classements), coutUsd: res.coutUsd ?? 0 };
+}
+
+/**
+ * Deuxième regard : qwen-vl lit le texte des couvertures des contenus indéterminés et les reclasse.
+ * Rend { classifications (mises à jour), coutUsd }. En cas d'échec (couverture absente/URL expirée),
+ * on garde les indéterminés tels quels — le filtre les traitera par la règle des 30 %.
+ */
+async function deuxiemeRegard({ cle, niche, contenus, classifications }) {
+  const indices = classifications.flatMap((c, i) => (c.categorie === "indetermine" && contenus[i].imageUrl ? [i] : []));
+  if (!indices.length) return { classifications, coutUsd: 0, relus: 0 };
+  const contenu = [
+    { type: "text", text: indices.map((i, k) => `Image ${k} (index ${i})`).join("\n") },
+    ...indices.map((i) => ({ type: "image_url", image_url: { url: contenus[i].imageUrl } })),
+  ];
+  try {
+    const res = await appelerModele({
+      cle,
+      modele: MODELES.QWEN_VL.modele,
+      messages: [
+        { role: "system", content: promptDeuxiemeRegard(niche) },
+        { role: "user", content: contenu },
+      ],
+      schema: schemaClassement(niche.categories),
+      schemaNom: "classement",
+      maxSortie: 200 + indices.length * 25,
+      retryFormat: 1,
+    });
+    const parPos = new Map(res.valeur.classements.map((c) => [c.index, c]));
+    const maj = classifications.map((c) => ({ ...c }));
+    let relus = 0;
+    indices.forEach((idxContenu, k) => {
+      // qwen-vl répond par la position dans la liste d'images (0..n-1) ; on remappe vers le contenu.
+      const r = parPos.get(k) ?? parPos.get(idxContenu);
+      if (r) {
+        maj[idxContenu] = { categorie: r.categorie, confiance: r.confiance };
+        relus++;
+      }
+    });
+    return { classifications: maj, coutUsd: res.coutUsd ?? 0, relus };
+  } catch (e) {
+    return { classifications, coutUsd: e.coutUsd ?? 0, relus: 0, erreur: e.message };
+  }
+}
+
+const exemplesLegendes = (contenus, n = 3) =>
+  contenus
+    .map((c) => (c.texte || "").replace(/\s+/g, " ").trim())
+    .filter(Boolean)
+    .slice(0, n);
+
+/**
+ * Exécute le filtre sur tous les comptes du plan. Sauve un profil par compte. Rend { profils,
+ * journal }. En dry-run : n'appelle rien, rend le plan estimé.
+ */
+export async function executerFiltre({ dataDir, config, prixTiktok, cles, budget, disjoncteur, aujourdhui, dryRun }) {
+  const plan = planifierFiltre(config, prixTiktok);
+  const dossier = join(dataDir, "comptes");
+  const journal = [];
+  const profils = [];
+  const seuils = config.pilote.filtre;
+  const categories = config.niche.categories;
+
+  for (const appel of plan) {
+    if (dryRun) {
+      journal.push({ id: appel.id, compte: appel.compte, estimationApify: Number(appel.estimationApify.toFixed(4)), dryRun: true });
+      continue;
+    }
+    if (!budget.peut(appel.estimationApify)) {
+      journal.push({ id: appel.id, compte: appel.compte, saute: true, raison: `budget insuffisant (reste ${budget.reste().toFixed(3)} $)` });
+      continue;
+    }
+
+    // 1) Métadonnées seules des 50 derniers contenus.
+    const plafondRun = Math.max(CAP_MIN_CLOCKWORKS, budget.reste());
+    const res = await tiktok.collecterProfil({
+      compte: appel.compte,
+      pays: config.niche.pays,
+      nombre: appel.n,
+      cles,
+      plafondUsd: plafondRun,
+      aujourdhui,
+      avecEpinglees: true,
+    });
+    const estimeItems = prixTiktok.clockworks.parRun + res.contenus.length * prixTiktok.clockworks.parVideo;
+    const coutApify = res.coutReel && res.coutReel > 0 ? res.coutReel : estimeItems;
+    disjoncteur.verifierCout(appel.id, appel.estimationApify, coutApify);
+    budget.ajouter("apify", coutApify);
+
+    // 2) Classement des légendes (Luna, un appel).
+    let classifications = [];
+    let coutModeles = 0;
+    let noteDeuxiemeRegard = null;
+    if (res.contenus.length && cles.openrouter) {
+      const c1 = await classerLegendes({ cle: cles.openrouter, niche: config.niche, contenus: res.contenus });
+      classifications = c1.classifications;
+      coutModeles += c1.coutUsd;
+      // 3) Profil provisoire ; deuxième regard si trop d'indéterminés.
+      let profilProv = profilCompte(classifications, categories, seuils);
+      if (profilProv.deuxiemeRegardRequis) {
+        const c2 = await deuxiemeRegard({ cle: cles.openrouter, niche: config.niche, contenus: res.contenus, classifications });
+        classifications = c2.classifications;
+        coutModeles += c2.coutUsd;
+        noteDeuxiemeRegard = c2.erreur ? `échec (${c2.erreur})` : `${c2.relus} couvertures relues`;
+      }
+    }
+    if (coutModeles > 0) budget.ajouter("modeles", coutModeles);
+
+    const profil = profilCompte(classifications, categories, seuils);
+    const enregistrement = {
+      compte: appel.compte,
+      estCreateur1: appel.estCreateur1,
+      collecteLe: aujourdhui.toISOString(),
+      nContenus: res.contenus.length,
+      profil,
+      exemplesLegendes: exemplesLegendes(res.contenus),
+      deuxiemeRegard: noteDeuxiemeRegard,
+      classifications: res.contenus.map((c, i) => ({
+        id: c.id,
+        categorie: classifications[i]?.categorie ?? "indetermine",
+        confiance: classifications[i]?.confiance ?? 0,
+        legende: (c.texte || "").replace(/\s+/g, " ").trim().slice(0, 140),
+      })),
+      cout: { apify: Number(coutApify.toFixed(4)), modeles: Number(coutModeles.toFixed(4)) },
+      runId: res.runId,
+    };
+    mkdirSync(dossier, { recursive: true });
+    writeFileSync(join(dossier, `${appel.compte}.json`), JSON.stringify(enregistrement, null, 1));
+    profils.push(enregistrement);
+    journal.push({
+      id: appel.id,
+      compte: appel.compte,
+      nContenus: res.contenus.length,
+      partDansNiche: Number(profil.partDansNiche.toFixed(3)),
+      decision: profil.decision,
+      coutApify: Number(coutApify.toFixed(4)),
+      coutModeles: Number(coutModeles.toFixed(4)),
+      deuxiemeRegard: noteDeuxiemeRegard,
+    });
+  }
+
+  return { plan, profils, journal };
+}
+
+/**
+ * Propose le créateur 2 (fiche §4.3) : parmi les candidats retenus, celui qui a le meilleur écart
+ * réussites/flops. À l'Arrêt A on n'a pas encore les lifts ; on approxime l'écart par la part dans
+ * la niche (plus le compte est niché, plus le contraste réussite/flop est lisible), en écartant les
+ * comptes non « retenu ». Rend { propose, raison, classement } ; propose = null si aucun retenu.
+ */
+export function proposerCreateur2(profils, createur1) {
+  const candidats = profils
+    .filter((p) => p.compte !== createur1 && p.decision === "retenu")
+    .sort((a, b) => b.profil.partDansNiche - a.profil.partDansNiche);
+  if (!candidats.length) return { propose: null, raison: "aucun candidat retenu (≥ 60 % dans la niche)", classement: profils.map((p) => ({ compte: p.compte, decision: p.decision })) };
+  const propose = candidats[0];
+  return {
+    propose: propose.compte,
+    raison: `retenu, part dans la niche la plus forte (${(propose.profil.partDansNiche * 100).toFixed(0)} %), sous-niche dominante « ${propose.profil.sousNicheDominante} »`,
+    classement: candidats.map((p) => ({ compte: p.compte, partDansNiche: Number(p.profil.partDansNiche.toFixed(3)), sousNiche: p.profil.sousNicheDominante })),
+  };
+}
