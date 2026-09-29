@@ -11,7 +11,8 @@ import { lireConfig as lireConfigVeille } from "../lib/config.mjs";
 import { creerBudget, lireCumuls, journaliserCouts, usd } from "./lib/budget.mjs";
 import { creerDisjoncteur, ErreurDisjoncteur } from "./lib/disjoncteur.mjs";
 import { planifierCollecte, estimerTotal, executerCollecte } from "./lib/collecte.mjs";
-import { planifierFiltre, estimerFiltreApify, executerFiltre, proposerCreateur2, assemblerDataset, collecterMediasPilote, chargerPiloteCompte, executerNiveau1 } from "./lib/pilote.mjs";
+import { planifierFiltre, estimerFiltreApify, executerFiltre, proposerCreateur2, assemblerDataset, collecterMediasPilote, chargerPiloteCompte, executerNiveau1, chargerNiveau1, tousLesContenus, idsContrastes, executerNiveau2, executerNiveau3, executerNiveau4 } from "./lib/pilote.mjs";
+import { enNicheN1 } from "./lib/arret-a.mjs";
 import { composerJeu, chargerCollectes } from "./lib/jeu.mjs";
 import { telechargerMedias, chargerContenusParId } from "./lib/media.mjs";
 import { analyser } from "./lib/extraction.mjs";
@@ -256,6 +257,60 @@ async function niveau1({ config, cles, dryRun }) {
  * Niveau 1, contrastés, écart pré-filtre/Niveau 1) et affiche le dry-run chiffré du reste + le point
  * budget Apify. Gratuit : ne fait que lire les données déjà produites.
  */
+const compteStatuts = (journal) => {
+  const s = {};
+  for (const e of journal) s[e.statut] = (s[e.statut] ?? 0) + 1;
+  return JSON.stringify(s);
+};
+
+/** Niveau 2 (fiche §5) : qwen-vl (images séparées) sur les contenus dans la niche. */
+async function niveau2({ config, cles, dryRun }) {
+  const date = aujourdhui();
+  const budget = creerBudget(config.plafonds, lireCumuls(dataDir, date));
+  const niveau1 = chargerNiveau1(dataDir);
+  const inNiche = tousLesContenus(dataDir, config).filter((c) => enNicheN1(niveau1[c.id])).length;
+  console.log(`Niveau 2 (qwen-vl) — ${inNiche} contenus dans la niche. Reste ${usd(budget.reste())}.`);
+  if (dryRun) { console.log(`Dry-run : ~${usd(inNiche * 0.001)}. --emettre pour lancer.`); return; }
+  if (!cles.openrouter) { console.error("MOTEUR_OPENROUTER_API_KEY absente. Arrêt."); process.exitCode = 1; return; }
+  const disjoncteur = creerDisjoncteur(config.disjoncteur);
+  const { journal } = await executerNiveau2({ dataDir, config, cles, budget, disjoncteur, racineVideo: veilleRacine });
+  console.log("Statuts :", compteStatuts(journal));
+  journaliserCouts(dataDir, { date, lignes: budget.lignes });
+  console.log(`Coût modèles : ${usd(budget.lignes.modeles)}. Journalisé.`);
+}
+
+/** Niveau 3 (fiche §5) : qwen-omni (vidéo native) sur les contrastés + réinjection verbatim Groq. */
+async function niveau3({ config, cles, dryRun }) {
+  const date = aujourdhui();
+  const budget = creerBudget(config.plafonds, lireCumuls(dataDir, date));
+  const contrastes = idsContrastes(dataDir, config, chargerNiveau1(dataDir));
+  console.log(`Niveau 3 (qwen-omni) — ${contrastes.size} contrastés. Reste ${usd(budget.reste())}.`);
+  if (dryRun) { console.log(`Dry-run : ~${usd(contrastes.size * 0.01)}. --emettre pour lancer.`); return; }
+  if (!cles.openrouter) { console.error("MOTEUR_OPENROUTER_API_KEY absente. Arrêt."); process.exitCode = 1; return; }
+  const disjoncteur = creerDisjoncteur(config.disjoncteur);
+  const { journal, reinjectes } = await executerNiveau3({ dataDir, config, cles, budget, disjoncteur, racineVideo: veilleRacine });
+  console.log("Statuts :", compteStatuts(journal), `| ${reinjectes} chronologies enrichies du verbatim Groq`);
+  journaliserCouts(dataDir, { date, lignes: budget.lignes });
+  console.log(`Coût modèles : ${usd(budget.lignes.modeles)}. Journalisé.`);
+}
+
+/** Niveau 4 (fiche §5) : commentaires (scrapeforge) puis gemini-flash, sur les contrastés. */
+async function niveau4({ config, cles, dryRun }) {
+  const veille = lireConfigVeille(veilleRacine);
+  const date = aujourdhui();
+  const budget = creerBudget(config.plafonds, lireCumuls(dataDir, date));
+  const contrastes = idsContrastes(dataDir, config, chargerNiveau1(dataDir));
+  const nComs = contrastes.size * veille.tiktok.commentairesParVideo;
+  console.log(`Niveau 4 (gemini-flash) — ${contrastes.size} contrastés, ~${nComs} commentaires. Reste ${usd(budget.reste())}.`);
+  if (dryRun) { console.log(`Dry-run : commentaires ~${usd(nComs * veille.couts.apifyTiktok.commentaire)} + modèles ~${usd(contrastes.size * 0.002)}. --emettre.`); return; }
+  if (!cles.openrouter || !cles.apify) { console.error("Clé OpenRouter ou Apify absente. Arrêt."); process.exitCode = 1; return; }
+  const disjoncteur = creerDisjoncteur(config.disjoncteur);
+  const { journal, totalComs } = await executerNiveau4({ dataDir, config, veilleConfig: veille, cles, budget, disjoncteur, racineVideo: veilleRacine });
+  console.log(`${totalComs} commentaires collectés. Statuts T4 :`, compteStatuts(journal));
+  journaliserCouts(dataDir, { date, lignes: budget.lignes });
+  console.log(`Coût : Apify ${usd(budget.lignes.apify)}, modèles ${usd(budget.lignes.modeles)}. Journalisé.`);
+}
+
 function arretA({ config }) {
   const docsDir = join(veilleRacine, "docs");
   const cumuls = lireCumuls(dataDir, aujourdhui());
@@ -575,6 +630,9 @@ async function main() {
   else if (commande === "filtre") await filtre({ config, cles, dryRun });
   else if (commande === "collecte-pilote") await collectePilote({ config, cles, dryRun });
   else if (commande === "niveau1") await niveau1({ config, cles, dryRun });
+  else if (commande === "niveau2") await niveau2({ config, cles, dryRun });
+  else if (commande === "niveau3") await niveau3({ config, cles, dryRun });
+  else if (commande === "niveau4") await niveau4({ config, cles, dryRun });
   else if (commande === "arret-a") arretA({ config });
   else if (commande === "jeu") jeu({ config });
   else if (commande === "medias") await medias({ config, cles, dryRun });

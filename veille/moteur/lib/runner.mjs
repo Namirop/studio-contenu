@@ -122,12 +122,15 @@ function entree(tache, mode, contenu, ctx) {
  * Émet une tâche : pour chaque contenu × candidat (× mode/entrée), appelle le modèle, valide,
  * met en cache, journalise le coût réel. Rend le journal (statuts, coûts, disqualifications).
  */
-export async function emettreTache({ tache, contenus, ctx, cle, budget, disjoncteur, cache, sortieDir, estimations = {} }) {
+export async function emettreTache({ tache, contenus, ctx, cle, budget, disjoncteur, cache, sortieDir, estimations = {}, filtreCandidats = null, filtreModes = null }) {
   const t = taches[tache];
   const journal = [];
   for (const c of t.candidats) {
+    // Pilote : un seul modèle retenu par niveau (et un seul mode pour T2). Le banc les laisse tous.
+    if (filtreCandidats && !filtreCandidats.includes(c.id)) continue;
     const variantes = tache === "t2" ? c.modes : [c.entree ?? null];
     for (const mode of variantes) {
+      if (filtreModes && mode && !filtreModes.includes(mode)) continue;
       const colonne = `${c.id}${mode ? `:${mode}` : ""}`;
       let disqualifie = false;
       let cumulCol = 0; // coût réel cumulé de la colonne (échecs compris) — surveillé par le disjoncteur

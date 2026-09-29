@@ -14,9 +14,11 @@ import { MODELES } from "./taches.mjs";
 import { schemaClassement, promptClassement, promptDeuxiemeRegard, texteContenus, schemaNiveau1, promptNiveau1 } from "./classement.mjs";
 import { profilCompte } from "./filtre.mjs";
 import { telechargerMedias } from "./media.mjs";
-import { transcrire } from "./runner.mjs";
+import { transcrire, emettreTache } from "./runner.mjs";
 import { construireMessages } from "./entrees.mjs";
 import { creerCache } from "./cache.mjs";
+import { enrichir, contrastesInNiche, enNicheN1 } from "./arret-a.mjs";
+import { reinjecterVerbatim } from "./reinjection.mjs";
 
 const CAP_MIN_CLOCKWORKS = 0.5; // clockworks refuse un cap de run < 0,50 $ (borne, pas coût réel)
 const estContenu = (i) => Boolean(i.id && i.authorMeta);
@@ -262,6 +264,117 @@ export async function executerNiveau1({ dataDir, config, cles, budget, racineVid
     }
   }
   return { resultats, journal };
+}
+
+// --- Niveaux 2 à 4 (fiche §5) : un seul modèle retenu par niveau, sur le bon sous-ensemble --------
+
+/** Sorties Niveau 1 (map id → valeur T1). */
+export function chargerNiveau1(dataDir) {
+  const dir = join(dataDir, "sorties", "niveau1");
+  const m = {};
+  if (existsSync(dir)) for (const f of readdirSync(dir).filter((x) => x.endsWith(".json"))) {
+    const o = JSON.parse(readFileSync(join(dir, f), "utf8"));
+    m[o.id] = o.valeur;
+  }
+  return m;
+}
+
+/** Transcriptions (map id → analyse). */
+function chargerAnalyses(dataDir) {
+  const dir = join(dataDir, "analyse");
+  const m = {};
+  if (existsSync(dir)) for (const f of readdirSync(dir).filter((x) => x.endsWith(".json"))) {
+    const o = JSON.parse(readFileSync(join(dir, f), "utf8"));
+    m[o.id] = o;
+  }
+  return m;
+}
+
+/** Tous les contenus des créateurs retenus, à plat. */
+export function tousLesContenus(dataDir, config) {
+  const all = [];
+  for (const compte of config.pilote.createurs) {
+    try { all.push(...chargerPiloteCompte(dataDir, compte).contenus); } catch { /* dataset absent */ }
+  }
+  return all;
+}
+
+/** Ids des contrastés (top/bas 15 % dans la niche) sur l'ensemble des créateurs retenus. */
+export function idsContrastes(dataDir, config, niveau1) {
+  const params = { n: config.pilote.medianeGlissanteN, ageMin: config.pilote.flopAgeMinJours };
+  const ids = new Set();
+  for (const compte of config.pilote.createurs) {
+    let jeu;
+    try { jeu = chargerPiloteCompte(dataDir, compte); } catch { continue; }
+    const enrichis = enrichir(jeu.contenus, niveau1, params);
+    const c = contrastesInNiche(enrichis, config.pilote.contrastesPct);
+    for (const id of [...c.hauts, ...c.bas]) ids.add(id);
+  }
+  return ids;
+}
+
+const ctxBase = (dataDir, racineVideo) => ({ dataDir, analyses: chargerAnalyses(dataDir), racineVideo, python: "python" });
+
+/** Niveau 2 (qwen-vl, mode « images séparées ») sur les contenus dans la niche (Niveau 1). */
+export async function executerNiveau2({ dataDir, config, cles, budget, disjoncteur, racineVideo }) {
+  const niveau1 = chargerNiveau1(dataDir);
+  const contenus = tousLesContenus(dataDir, config).filter((c) => enNicheN1(niveau1[c.id]));
+  const cache = creerCache(dataDir);
+  const journal = await emettreTache({
+    tache: "t2", contenus, ctx: ctxBase(dataDir, racineVideo), cle: cles.openrouter,
+    budget, disjoncteur, cache, sortieDir: join(dataDir, "sorties"),
+    filtreCandidats: ["qwen-vl"], filtreModes: ["a"],
+  });
+  return { journal, nContenus: contenus.length };
+}
+
+/** Niveau 3 (qwen-omni, vidéo native) sur les contrastés, puis réinjection du verbatim Groq. */
+export async function executerNiveau3({ dataDir, config, cles, budget, disjoncteur, racineVideo }) {
+  const niveau1 = chargerNiveau1(dataDir);
+  const contrastes = idsContrastes(dataDir, config, niveau1);
+  const analyses = chargerAnalyses(dataDir);
+  const contenus = tousLesContenus(dataDir, config).filter((c) => contrastes.has(c.id));
+  const cache = creerCache(dataDir);
+  const journal = await emettreTache({
+    tache: "t3", contenus, ctx: { ...ctxBase(dataDir, racineVideo), analyses }, cle: cles.openrouter,
+    budget, disjoncteur, cache, sortieDir: join(dataDir, "sorties"),
+    filtreCandidats: ["qwen-omni"],
+  });
+  // Réinjection du texte parlé (Groq) dans la chronologie (§5), champ verbatim à côté de « entend ».
+  const dir3 = join(dataDir, "sorties", "t3");
+  const sortie = join(dataDir, "sorties", "niveau3");
+  mkdirSync(sortie, { recursive: true });
+  let reinjectes = 0;
+  for (const c of contenus) {
+    const f = join(dir3, `${c.id}__qwen-omni.json`);
+    if (!existsSync(f)) continue;
+    const o = JSON.parse(readFileSync(f, "utf8"));
+    const chrono = reinjecterVerbatim(o.valeur?.chronologie ?? [], analyses[c.id]?.transcription ?? []);
+    writeFileSync(join(sortie, `${c.id}.json`), JSON.stringify({ id: c.id, chronologie: chrono, gabarit: o.valeur?.gabarit, hypothese: o.valeur?.hypothese }, null, 1));
+    reinjectes++;
+  }
+  return { journal, nContrastes: contenus.length, reinjectes };
+}
+
+/** Niveau 4 (gemini-flash) : commentaires (scrapeforge) puis classement, sur les contrastés. */
+export async function executerNiveau4({ dataDir, config, veilleConfig, cles, budget, disjoncteur, racineVideo }) {
+  const niveau1 = chargerNiveau1(dataDir);
+  const contrastes = idsContrastes(dataDir, config, niveau1);
+  const contenus = tousLesContenus(dataDir, config).filter((c) => contrastes.has(c.id));
+  // Commentaires des contrastés (source partagée : scrapeforge primaire, clockworks secours).
+  const parPost = await tiktok.commentaires({ gagnants: contenus.map((c) => ({ representante: c })), config: veilleConfig, cles, budget });
+  const commentaires = {};
+  for (const c of contenus) commentaires[c.id] = { commentaires: (parPost.get(c.id) ?? []).map((x) => ({ texte: x.text, likes: x.diggCount ?? 0 })) };
+  mkdirSync(join(dataDir, "sorties"), { recursive: true });
+  writeFileSync(join(dataDir, "commentaires-pilote.json"), JSON.stringify(commentaires, null, 1));
+  const cache = creerCache(dataDir);
+  const journal = await emettreTache({
+    tache: "t4", contenus, ctx: { ...ctxBase(dataDir, racineVideo), commentaires }, cle: cles.openrouter,
+    budget, disjoncteur, cache, sortieDir: join(dataDir, "sorties"),
+    filtreCandidats: ["gemini-flash"],
+  });
+  const totalComs = Object.values(commentaires).reduce((s, v) => s + v.commentaires.length, 0);
+  return { journal, nContrastes: contenus.length, totalComs };
 }
 
 const exemplesLegendes = (contenus, n = 3) =>
