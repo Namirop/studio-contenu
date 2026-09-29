@@ -76,6 +76,9 @@ tri, la liste fermée d'angles et le rapport, pour être comparées.
 ## Fréquences
 
 - `sources.tiktok_organique.frequenceJours = 7`, `sources.meta_ads.frequenceJours = 14`.
+- **TikTok en pause** (`sources.tiktok_organique.active = false`, décision 29/09) le temps du pilote
+  du moteur, pour réserver le quota Apify gratuit au pilote ; la source resservira à la découverte
+  de comptes. **Meta reste active.** Réactiver = repasser `active: true`.
 - Tâche planifiée hebdomadaire (1 j de tolérance) : TikTok à chaque passage, Meta un sur deux.
 - `--sources …` force des sources précises ; `--forcer` les force toutes.
 

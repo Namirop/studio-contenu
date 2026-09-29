@@ -12,7 +12,7 @@
   ],
   "sources": {
     "meta_ads": { "active": true, "frequenceJours": 14 },
-    "tiktok_organique": { "active": true, "frequenceJours": 7 }
+    "tiktok_organique": { "active": false, "frequenceJours": 7 }
   },
   "motsCles": {
     "FR": [
