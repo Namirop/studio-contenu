@@ -352,6 +352,25 @@ async function passe2({ config, cles, dryRun }) {
   console.log(`\nCoût modèles : ${usd(budget.lignes.modeles)}. Sorties dans sorties/passe2.json. Journalisé.`);
 }
 
+/** Arrêt C (fiche §10) : écrit docs/rapport-pilote.md (classement, lifts, 30 vs 50, coût, projection). */
+function arretC({ config }) {
+  const cj = existsSync(join(dataDir, "couts.json")) ? JSON.parse(readFileSync(join(dataDir, "couts.json"), "utf8")) : [];
+  const couts = cj.reduce((s, e) => ({ apify: s.apify + (e.apify || 0), groq: s.groq + (e.groq || 0), modeles: s.modeles + (e.modeles || 0) }), { apify: 0, groq: 0, modeles: 0 });
+  couts.total = couts.apify + couts.groq + couts.modeles;
+  // Projection grosse passe, sur les mesures du pilote (modèles ~/contenu), avec le correctif apidojo.
+  const projection =
+    "**Projection grosse passe (20 créateurs, mesures du pilote)** : modèles ~4–5 $ à 50 contenus/créateur " +
+    "(×1000), ~3 $ à 30 ; **−50 % avec OpenRouter `:batch`**. Apify ~4 $ (filtre ~20 comptes 3,8 $ + médias 0,30 $ " +
+    "AVEC le correctif apidojo, contre ~4 $ sans). Groq gratuit (quota) mais **~1,5 j** de transcription (2 modèles //). " +
+    "Total ~**8–10 $ à 50**, ~**6–8 $ à 30** hors durée ; ~5–7 $ avec Batch. Durée dominée par la transcription (§7 Arrêt B).";
+  const docsDir = join(veilleRacine, "docs");
+  const { chemin, data } = ecrireRapportC({ dataDir, config, docsDir, extra: { couts, projection } });
+  console.log(`Arrêt C — rapport : ${chemin}`);
+  console.log(`Créateurs : ${Object.keys(data.parCreateur).map((c) => `${c} (${data.parCreateur[c].length})`).join(", ")} | désaccords passe 2 : ${data.desaccords}/${data.nContenus}`);
+  console.log(`Coût Phase 1 : ${usd(couts.total)} (Apify ${usd(couts.apify)}, Groq ${usd(couts.groq)}, modèles ${usd(couts.modeles)}).`);
+  console.log("\n**STOP.** Rapport pilote rendu — décisions (30/50, patterns) à toi.");
+}
+
 function arretA({ config }) {
   const docsDir = join(veilleRacine, "docs");
   const cumuls = lireCumuls(dataDir, aujourdhui());
@@ -688,6 +707,7 @@ async function main() {
   else if (commande === "grille") await grille({ config, cles, dryRun });
   else if (commande === "passe2") await passe2({ config, cles, dryRun });
   else if (commande === "arret-a") arretA({ config });
+  else if (commande === "arret-c") arretC({ config });
   else if (commande === "jeu") jeu({ config });
   else if (commande === "medias") await medias({ config, cles, dryRun });
   else if (commande === "extraire") await extraire();
