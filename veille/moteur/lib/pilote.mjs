@@ -453,6 +453,76 @@ export function extraireCandidats(contenus, { existants, sousNicheParTerme, seui
   return out.sort((a, b) => b.apparitions - a.apparitions || a.recence - b.recence);
 }
 
+/**
+ * Filtre §4.2 sur les candidats DÉJÀ collectés (candidats-collecte/), sans repayer la collecte.
+ * Deux garde-fous avant le classement payant : la langue (≥ 70 % de légendes FR, sinon écarté sans
+ * appel modèle) puis la part dans la niche (règle 60/30). Sauve un profil par compte. Rend les profils.
+ */
+export async function filtrerCandidatsCollectes({ dataDir, config, cles, budget, seuilFr = 0.7 }) {
+  const dossier = join(dataDir, "candidats-collecte");
+  if (!existsSync(dossier)) return [];
+  const categories = config.niche.categories;
+  const seuils = config.pilote.filtre;
+  const sortie = join(dataDir, "candidats-profils");
+  mkdirSync(sortie, { recursive: true });
+  const profils = [];
+  for (const f of readdirSync(dossier).filter((x) => x.endsWith(".json"))) {
+    const o = JSON.parse(readFileSync(join(dossier, f), "utf8"));
+    const textes = o.contenus.map((c) => c.texte);
+    const fr = partFrancais(textes);
+    const base = { compte: o.compte, sousNicheSupposee: o.sousNiche, nContenus: o.contenus.length, partFrancais: fr.part == null ? null : Number(fr.part.toFixed(2)) };
+    // 1) Langue : écarté sans classer si clairement pas assez francophone.
+    if (fr.part != null && fr.part < seuilFr) {
+      const p = { ...base, decision: "ecarte_langue", profil: null };
+      profils.push(p);
+      writeFileSync(join(sortie, `${o.compte}.json`), JSON.stringify(p, null, 1));
+      continue;
+    }
+    if (!cles.openrouter) { profils.push({ ...base, decision: "non_classe" }); continue; }
+    // 2) Classement de la niche (Luna), + deuxième regard si trop d'indéterminés.
+    let { classifications, coutUsd } = await classerLegendes({ cle: cles.openrouter, niche: config.niche, contenus: o.contenus });
+    let coutModeles = coutUsd;
+    if (profilCompte(classifications, categories, seuils).deuxiemeRegardRequis) {
+      const c2 = await deuxiemeRegard({ cle: cles.openrouter, niche: config.niche, contenus: o.contenus, classifications });
+      classifications = c2.classifications;
+      coutModeles += c2.coutUsd;
+    }
+    budget.ajouter("modeles", coutModeles);
+    const profil = profilCompte(classifications, categories, seuils);
+    const p = {
+      ...base, decision: profil.decision, partDansNiche: Number(profil.partDansNiche.toFixed(3)),
+      sousNicheDominante: profil.sousNicheDominante, profil, exemplesLegendes: exemplesLegendes(o.contenus),
+    };
+    profils.push(p);
+    writeFileSync(join(sortie, `${o.compte}.json`), JSON.stringify(p, null, 1));
+  }
+  return profils;
+}
+
+/**
+ * Sélection ÉQUILIBRÉE de `cible` comptes parmi les retenus, répartis entre sous-niches : on prend en
+ * tourniquet la meilleure part-dans-niche de chaque sous-niche jusqu'à `cible`. Pur.
+ */
+export function selectionnerEquilibre(profils, cible = 20) {
+  const retenus = profils.filter((p) => p.decision === "retenu");
+  const parSousNiche = new Map();
+  for (const p of retenus) {
+    const sn = p.sousNicheDominante ?? p.sousNicheSupposee ?? "autre_niche";
+    if (!parSousNiche.has(sn)) parSousNiche.set(sn, []);
+    parSousNiche.get(sn).push(p);
+  }
+  for (const l of parSousNiche.values()) l.sort((a, b) => (b.partDansNiche ?? 0) - (a.partDansNiche ?? 0));
+  const choisis = [];
+  let reste = true;
+  while (choisis.length < cible && reste) {
+    reste = false;
+    for (const l of parSousNiche.values()) {
+      if (l.length) { choisis.push(l.shift()); reste = true; if (choisis.length >= cible) break; }
+    }
+  }
+  return choisis;
+}
+
 const exemplesLegendes = (contenus, n = 3) =>
   contenus
     .map((c) => (c.texte || "").replace(/\s+/g, " ").trim())

@@ -28,7 +28,7 @@ import { ecrireRapportArretA, estimerReste } from "./lib/arret-a.mjs";
 import { executerGrillePasse1, formaterGrille, digestPourGrille } from "./lib/grille.mjs";
 import { executerPasse2, digestPasse2 } from "./lib/passe2.mjs";
 import { ecrireRapportC } from "./lib/rapport-c.mjs";
-import { executerCollecteCandidats, extraireCandidats } from "./lib/pilote.mjs";
+import { executerCollecteCandidats, extraireCandidats, filtrerCandidatsCollectes, selectionnerEquilibre } from "./lib/pilote.mjs";
 import { clesApify, creditApify, creerGestionnaireCles } from "../lib/apify-cles.mjs";
 
 const racine = dirname(fileURLToPath(import.meta.url));
@@ -404,6 +404,37 @@ async function chercherCandidats({ config, dryRun }) {
   journaliserCouts(dataDir, { date: aujourdhui(), lignes: { apify: total, groq: 0, modeles: 0 }, extra: { apifyParCle: parCle } });
   console.log(`\n+${nouveaux.length} candidats → candidats.json (total ${actuel.candidats.length}). Coût Apify ${usd(total)} — par clé ${JSON.stringify(Object.fromEntries(Object.entries(parCle).map(([k, v]) => [k, Number(v.toFixed(3))])))}. Journalisé.`);
   console.log("Lance ensuite : node moteur/banc.mjs collecte-candidats --emettre (collecte les nouveaux, idempotent).");
+}
+
+/**
+ * Filtre §4.2 des candidats déjà collectés (langue ≥ 70 % FR + part dans la niche 60/30), puis
+ * sélection équilibrée de ~20 comptes retenus entre sous-niches. N'utilise que des modèles (Luna),
+ * pas d'Apify (métadonnées déjà en cache). Écrit donnees/moteur/roster-grosse-passe.json.
+ */
+async function filtreCandidats({ config, cles, dryRun }) {
+  const dossier = join(dataDir, "candidats-collecte");
+  const nb = existsSync(dossier) ? readdirSync(dossier).filter((x) => x.endsWith(".json")).length : 0;
+  const date = aujourdhui();
+  const budget = creerBudget(config.plafonds, lireCumuls(dataDir, date));
+  console.log(`Filtre candidats — ${nb} comptes collectés. Reste ${usd(budget.reste())}.`);
+  if (dryRun) { console.log(`Dry-run : ~${usd(nb * 0.002)} (Luna, langue d'abord — gratuit — puis classement). --emettre.`); return; }
+  if (!cles.openrouter) { console.error("MOTEUR_OPENROUTER_API_KEY absente. Arrêt."); process.exitCode = 1; return; }
+
+  const profils = await filtrerCandidatsCollectes({ dataDir, config, cles, budget });
+  const stat = {};
+  for (const p of profils) stat[p.decision] = (stat[p.decision] ?? 0) + 1;
+  console.log("Décisions :", JSON.stringify(stat));
+  console.log("\nRetenus (≥ 60 % niche, ≥ 70 % FR) par sous-niche :");
+  for (const p of profils.filter((x) => x.decision === "retenu").sort((a, b) => (b.partDansNiche ?? 0) - (a.partDansNiche ?? 0))) {
+    console.log(`  ${p.compte.padEnd(22)} | ${(p.sousNicheDominante ?? "?").padEnd(13)} | niche ${((p.partDansNiche ?? 0) * 100).toFixed(0)}% | FR ${p.partFrancais ?? "?"}`);
+  }
+  const roster = selectionnerEquilibre(profils, 20);
+  const parSn = {};
+  for (const p of roster) parSn[p.sousNicheDominante ?? "?"] = (parSn[p.sousNicheDominante ?? "?"] ?? 0) + 1;
+  writeFileSync(join(dataDir, "roster-grosse-passe.json"), JSON.stringify({ date, cible: 20, pilote: config.pilote.createurs, retenus: roster.map((p) => ({ compte: p.compte, sousNiche: p.sousNicheDominante, partDansNiche: p.partDansNiche, partFrancais: p.partFrancais })) }, null, 1));
+  console.log(`\nRoster grosse passe : ${roster.length} candidats retenus (équilibrés : ${JSON.stringify(parSn)}) + 3 pilote (déjà en cache) → roster-grosse-passe.json.`);
+  journaliserCouts(dataDir, { date, lignes: budget.lignes });
+  console.log(`Coût modèles : ${usd(budget.lignes.modeles)}. Journalisé.`);
 }
 
 async function collecteCandidats({ config, dryRun }) {
@@ -817,6 +848,7 @@ async function main() {
   else if (commande === "arret-c") arretC({ config });
   else if (commande === "chercher-candidats") await chercherCandidats({ config, cles, dryRun });
   else if (commande === "collecte-candidats") await collecteCandidats({ config, cles, dryRun });
+  else if (commande === "filtre-candidats") await filtreCandidats({ config, cles, dryRun });
   else if (commande === "jeu") jeu({ config });
   else if (commande === "medias") await medias({ config, cles, dryRun });
   else if (commande === "extraire") await extraire();

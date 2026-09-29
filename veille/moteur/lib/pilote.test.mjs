@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { planifierFiltre, estimerFiltreApify, proposerCreateur2 } from "./pilote.mjs";
+import { planifierFiltre, estimerFiltreApify, proposerCreateur2, selectionnerEquilibre } from "./pilote.mjs";
 
 const PRIX = { clockworks: { parRun: 0.001, parVideo: 0.0037 } };
 const config = {
@@ -39,4 +39,18 @@ test("proposerCreateur2 : aucun candidat retenu → propose null", () => {
   const profils = [profil("robin.stud", 0.9, "retenu"), profil("a", 0.5, "a_regarder"), profil("b", 0.2, "ecarte")];
   const r = proposerCreateur2(profils, "robin.stud");
   assert.equal(r.propose, null);
+});
+
+test("selectionnerEquilibre : tourniquet entre sous-niches, meilleurs d'abord, écarte les non-retenus", () => {
+  const p = (compte, sn, part, decision = "retenu") => ({ compte, sousNicheDominante: sn, partDansNiche: part, decision });
+  const profils = [
+    p("l1", "langues", 0.9), p("l2", "langues", 0.8), p("l3", "langues", 0.7),
+    p("r1", "revision", 0.95), p("r2", "revision", 0.6),
+    p("x", "lecture", 0.5, "a_regarder"), // non retenu, exclu
+  ];
+  const r = selectionnerEquilibre(profils, 4);
+  assert.equal(r.length, 4);
+  assert.ok(!r.some((c) => c.compte === "x")); // les non-retenus exclus
+  // tourniquet : 1 langues (meilleur), 1 revision, puis 2e langues, 2e revision.
+  assert.deepEqual(r.map((c) => c.compte), ["l1", "r1", "l2", "r2"]);
 });
