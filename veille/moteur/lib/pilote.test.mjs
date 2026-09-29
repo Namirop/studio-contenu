@@ -17,10 +17,10 @@ test("planifierFiltre : dédoublonne createur1, garde l'ordre, estime l'Apify pa
   assert.ok(Math.abs(estimerFiltreApify(plan) - 3 * (0.001 + 50 * 0.0037)) < 1e-9);
 });
 
+// Même forme que l'enregistrement réel : la décision est SOUS profil (pas au niveau racine).
 const profil = (compte, part, decision, sous = "langues") => ({
   compte,
-  decision,
-  profil: { partDansNiche: part, sousNicheDominante: sous },
+  profil: { partDansNiche: part, sousNicheDominante: sous, decision },
 });
 
 test("proposerCreateur2 : meilleur retenu par part dans la niche, createur1 exclu", () => {

@@ -209,9 +209,9 @@ export async function executerFiltre({ dataDir, config, prixTiktok, cles, budget
  */
 export function proposerCreateur2(profils, createur1) {
   const candidats = profils
-    .filter((p) => p.compte !== createur1 && p.decision === "retenu")
+    .filter((p) => p.compte !== createur1 && p.profil.decision === "retenu")
     .sort((a, b) => b.profil.partDansNiche - a.profil.partDansNiche);
-  if (!candidats.length) return { propose: null, raison: "aucun candidat retenu (≥ 60 % dans la niche)", classement: profils.map((p) => ({ compte: p.compte, decision: p.decision })) };
+  if (!candidats.length) return { propose: null, raison: "aucun candidat retenu (≥ 60 % dans la niche)", classement: profils.map((p) => ({ compte: p.compte, decision: p.profil.decision })) };
   const propose = candidats[0];
   return {
     propose: propose.compte,
