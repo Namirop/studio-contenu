@@ -423,12 +423,13 @@ export async function executerNiveau3({ dataDir, config, cles, budget, disjoncte
 }
 
 /** Niveau 4 (gemini-flash) : commentaires (scrapeforge) puis classement, sur les contrastés. */
-export async function executerNiveau4({ dataDir, config, veilleConfig, cles, budget, disjoncteur, racineVideo }) {
+export async function executerNiveau4({ dataDir, config, veilleConfig, cles, budget, disjoncteur, racineVideo, gestionnaire }) {
   const niveau1 = chargerNiveau1(dataDir);
   const contrastes = idsContrastes(dataDir, config, niveau1);
   const contenus = tousLesContenus(dataDir, config).filter((c) => contrastes.has(c.id));
   // Commentaires des contrastés (source partagée : scrapeforge primaire, clockworks secours).
-  const parPost = await tiktok.commentaires({ gagnants: contenus.map((c) => ({ representante: c })), config: veilleConfig, cles, budget });
+  // Multi-clés (clé 5 en tête) pour ne pas buter sur une clé Apify de base déjà à sec.
+  const parPost = await tiktok.commentaires({ gagnants: contenus.map((c) => ({ representante: c })), config: veilleConfig, cles, budget, gestionnaire });
   const commentaires = {};
   for (const c of contenus) commentaires[c.id] = { commentaires: (parPost.get(c.id) ?? []).map((x) => ({ texte: x.text, likes: x.diggCount ?? 0 })) };
   mkdirSync(join(dataDir, "sorties"), { recursive: true });

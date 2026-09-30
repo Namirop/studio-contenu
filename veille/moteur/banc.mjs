@@ -330,7 +330,10 @@ async function niveau4({ config, cles, dryRun }) {
   if (dryRun) { console.log(`Dry-run : commentaires ~${usd(nComs * veille.couts.apifyTiktok.commentaire)} + modèles ~${usd(contrastes.size * 0.002)}. --emettre.`); return; }
   if (!cles.openrouter || !cles.apify) { console.error("Clé OpenRouter ou Apify absente. Arrêt."); process.exitCode = 1; return; }
   const disjoncteur = creerDisjoncteur(config.disjoncteur);
-  const { journal, totalComs } = await executerNiveau4({ dataDir, config, veilleConfig: veille, cles, budget, disjoncteur, racineVideo: veilleRacine });
+  // Commentaires Apify via le gestionnaire multi-clés (ordreCles, clé 5 en tête) : même logique que
+  // les vidéos, pour ne pas dépendre de la seule APIFY_TOKEN de base souvent déjà à sec.
+  const gestionnaire = creerGestionnaireCles(clesApify(process.env, config.apify.ordreCles));
+  const { journal, totalComs } = await executerNiveau4({ dataDir, config, veilleConfig: veille, cles, budget, disjoncteur, racineVideo: veilleRacine, gestionnaire });
   console.log(`${totalComs} commentaires collectés. Statuts T4 :`, compteStatuts(journal));
   journaliserCouts(dataDir, { date, lignes: budget.lignes });
   console.log(`Coût : Apify ${usd(budget.lignes.apify)}, modèles ${usd(budget.lignes.modeles)}. Journalisé.`);

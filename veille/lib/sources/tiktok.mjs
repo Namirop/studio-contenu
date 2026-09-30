@@ -383,9 +383,12 @@ export const tiktok = {
    * commentaire). Les deux partagent le même schéma d'entrée ; la sortie est ramenée à la forme
    * commune par `depuisCommentaire`.
    */
-  async commentaires({ gagnants, config, cles, budget }) {
+  async commentaires({ gagnants, config, cles, budget, gestionnaire }) {
     const n = config.tiktok.commentairesParVideo;
-    if (!gagnants.length || !cles.apify) return new Map();
+    // Multi-clés (comme les vidéos) : clé courante de l'ordre (clé 5 en tête) + bascule auto sur quota
+    // épuisé (402), sinon la seule cles.apify. Évite de buter sur une clé de base déjà à sec.
+    const token = gestionnaire ? gestionnaire.courante()?.token : cles?.apify;
+    if (!gagnants.length || !token) return new Map();
     const prix = config.couts.apifyTiktok;
     const entree = { postURLs: gagnants.map((g) => g.representante.lien), commentsPerPost: n, maxRepliesPerComment: 0 };
     const garder = (i) => Boolean((i.commentId ?? i.cid) && i.text);
@@ -396,7 +399,7 @@ export const tiktok = {
     if (budget.peut(coutPrimaire)) {
       try {
         const run = await lancerRun({
-          token: cles.apify, actor: ACTORS.commentaires, garder, entree,
+          token, gestionnaire, actor: ACTORS.commentaires, garder, entree,
           // scrapeforge n'impose pas de plancher de plafond ; on borne la dérive éventuelle.
           maxItems, plafondUsd: Math.max(0.05, coutPrimaire * 1.5),
         });
@@ -409,7 +412,7 @@ export const tiktok = {
     const coutSecours = maxItems * prix.commentaireSecours;
     if (!items.length && budget.peut(coutSecours)) {
       const run = await lancerRun({
-        token: cles.apify, actor: ACTORS.commentairesSecours, garder, entree,
+        token, gestionnaire, actor: ACTORS.commentairesSecours, garder, entree,
         maxItems, plafondUsd: Math.max(PLAFOND_MIN_CLOCKWORKS, coutSecours),
       });
       items = run.items;
