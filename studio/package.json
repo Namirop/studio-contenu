@@ -1,0 +1,27 @@
+{
+  "name": "kairn-studio",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "description": "Générateur local de carrousels TikTok et Instagram pour Kairn : rédaction (Claude), recherche et classement d'images (Unsplash/Pexels + vision), rendu HTML/CSS vers PNG (Playwright).",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "carrousel": "carrousel.mjs"
+  },
+  "scripts": {
+    "carrousel": "node carrousel.mjs",
+    "test": "node --test \"lib/*.test.mjs\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.128.0",
+    "playwright": "^1.48.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "pixelmatch": "^6.0.0",
+    "pngjs": "^7.0.0"
+  }
+}

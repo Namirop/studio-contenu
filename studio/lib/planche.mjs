@@ -1,0 +1,80 @@
+// lib/planche.mjs
+// planche.html : les six slides rendues côte à côte, et sous chacune ses autres candidates.
+// Page de revue interne (sobre) — sert à valider les photos et à repérer un remplacement.
+
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const ech = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+function colonneSlide(slide, i) {
+  const img = slide.image || {};
+  const candidates = img.candidates || [];
+  const choisie = img.choisie;
+  const autres = candidates.filter((c) => c.id !== choisie).slice(0, 3);
+  const rendu = `tiktok/${String(i + 1).padStart(2, "0")}.png`;
+
+  const vignette = (c, k) => `
+    <figure class="cand">
+      <img src="${ech(c.apercu)}" alt="">
+      <figcaption>
+        <span class="k">candidate ${k + 1}</span>
+        <span class="src">${ech(c.source)} · ${ech(c.auteur)}</span>
+        ${c.note != null ? `<span class="note">note ${ech(c.note)}/10</span>` : ""}
+        <code>--slide ${i + 1} --candidate ${k + 1}</code>
+      </figcaption>
+    </figure>`;
+
+  return `
+  <section class="col">
+    <h2>${i + 1}. ${ech(slide.type)}</h2>
+    <img class="slide" src="${ech(rendu)}" alt="slide ${i + 1}">
+    ${img.consigne ? `<p class="consigne">${ech(img.consigne)}</p>` : ""}
+    <div class="autres">
+      <p class="autres-titre">Autres candidates</p>
+      ${autres.length ? autres.map(vignette).join("") : '<p class="vide">aucune</p>'}
+    </div>
+  </section>`;
+}
+
+export function ecrirePlanche(dossier, carrousel) {
+  const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planche — ${ech(carrousel.sujet)}</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #14110d; color: #e9e6df;
+    font: 15px/1.5 -apple-system, Segoe UI, Roboto, sans-serif; padding: 28px; }
+  h1 { font-size: 20px; font-weight: 700; margin: 0 0 4px; }
+  .sujet { color: #c6de85; }
+  .aide { color: #9a958b; margin: 0 0 24px; font-size: 13px; }
+  .grille { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+  @media (max-width: 1200px) { .grille { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 640px) { .grille { grid-template-columns: repeat(2, 1fr); } }
+  .col h2 { font-size: 13px; font-weight: 600; color: #9a958b; text-transform: uppercase;
+    letter-spacing: .08em; margin: 0 0 8px; }
+  img.slide { width: 100%; border-radius: 8px; display: block; }
+  .consigne { font-size: 12px; color: #b8b3a8; margin: 8px 0 0; }
+  .autres-titre { font-size: 11px; color: #79746b; text-transform: uppercase; letter-spacing: .1em;
+    margin: 16px 0 8px; }
+  .cand { margin: 0 0 12px; }
+  .cand img { width: 100%; border-radius: 6px; display: block; }
+  figcaption { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; font-size: 11px; }
+  figcaption .k { color: #c6de85; }
+  figcaption .src { color: #b8b3a8; }
+  figcaption .note { color: #9a958b; }
+  figcaption code { color: #79746b; font-size: 10px; }
+  .vide { color: #79746b; font-size: 12px; }
+</style></head>
+<body>
+  <h1>Planche — <span class="sujet">${ech(carrousel.sujet)}</span></h1>
+  <p class="aide">Six slides (format TikTok). Sous chacune, les autres candidates. Pour remplacer :
+    <code>node carrousel.mjs remplacer &lt;dossier&gt; --slide N --candidate K</code>.</p>
+  <div class="grille">
+    ${carrousel.slides.map(colonneSlide).join("")}
+  </div>
+</body></html>`;
+  const chemin = join(dossier, "planche.html");
+  writeFileSync(chemin, html);
+  return chemin;
+}

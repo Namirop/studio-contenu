@@ -13,6 +13,29 @@ studio/**/*.mp4
 studio/**/*.mov
 studio/**/*.webm
 
+# studio : polices téléchargées (script scripts/telecharger-polices.mjs), carrousels générés,
+# historique et fonds téléchargés — régénérables, hors dépôt.
+studio/polices/
+studio/sorties/
+studio/donnees/
+
+# studio : photos perso (images de Romain) — hors dépôt ; le mode d'emploi et l'exemple d'index
+# restent versionnés.
+studio/photos-perso/*
+!studio/photos-perso/README.md
+!studio/photos-perso/index.exemple.json
+
+# Archives de sauvegarde locales (ex. veille.rar) — jamais versionnées.
+*.rar
+*.zip
+*.7z
+
 # Config d'assistant IA propre à la machine (le CLAUDE.md de reprise reste, lui, versionné).
 .mcp.json
 .claude/
+
+# commun/assets : banque d'assets générée depuis kairn/code (scripts/assets/).
+# Les PNG et MP4 se régénèrent — hors dépôt. Seul le manifeste est versionné.
+commun/assets/**/*.png
+commun/assets/**/*.mp4
+!commun/assets/manifest.json

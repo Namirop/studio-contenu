@@ -1,0 +1,76 @@
+{
+  "sujet": "lecture",
+  "slides": [
+    {
+      "type": "couverture",
+      "nombre": "4",
+      "titre": [
+        "façons de retenir",
+        "ce que tu lis"
+      ],
+      "sous_titre": "quand tu oublies tout au bout de trois jours"
+    },
+    {
+      "type": "technique",
+      "numero": 1,
+      "instruction": [
+        "Ferme le livre",
+        "à la fin du chapitre."
+      ],
+      "reflexe": [
+        "Écris trois lignes de mémoire",
+        "avant de reprendre."
+      ],
+      "corps": "Tu vois tout de suite ce que tu n’as pas retenu. C’est inconfortable, c’est exactement le but."
+    },
+    {
+      "type": "technique",
+      "numero": 2,
+      "instruction": [
+        "Arrête de surligner."
+      ],
+      "reflexe": [
+        "Note la question à laquelle",
+        "le passage répond."
+      ],
+      "corps": "Un surlignage se relit. Une question se répond. Seule la deuxième te teste."
+    },
+    {
+      "type": "technique",
+      "numero": 3,
+      "instruction": [
+        "Un passage qui te marque,",
+        "tu le prends en photo."
+      ],
+      "reflexe": [
+        "Sur le moment,",
+        "jamais « plus tard »."
+      ],
+      "corps": "Ce que tu remets à plus tard ne revient jamais. Cinq secondes, et tu continues ta lecture."
+    },
+    {
+      "type": "technique",
+      "numero": 4,
+      "instruction": [
+        "Reviens dessus",
+        "trois jours après."
+      ],
+      "reflexe": [
+        "Pas le lendemain,",
+        "pas dans un mois."
+      ],
+      "corps": "L’oubli commence dès 48 h. Revenir juste avant qu’il s’installe, c’est ce qui fixe."
+    },
+    {
+      "type": "fin",
+      "titre": [
+        "Lire plus ne sert à rien",
+        "si tu ne reviens",
+        "jamais dessus."
+      ],
+      "ligne": "Commence par le #1, sur ton prochain chapitre.",
+      "paragraphe": "Kairn fait le #3 et le #4 à ta place : tu colles un passage, il te repose les questions dessus les jours suivants.",
+      "lien": "kairn.me"
+    }
+  ]
+}

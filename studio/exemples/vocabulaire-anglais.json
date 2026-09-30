@@ -1,0 +1,76 @@
+{
+  "sujet": "vocabulaire anglais",
+  "slides": [
+    {
+      "type": "couverture",
+      "nombre": "4",
+      "titre": [
+        "façons de ne plus",
+        "oublier tes mots d’anglais"
+      ],
+      "sous_titre": "appris hier, oublié ce matin"
+    },
+    {
+      "type": "technique",
+      "numero": 1,
+      "instruction": [
+        "Note chaque mot avec",
+        "la phrase où tu l’as trouvé."
+      ],
+      "reflexe": [
+        "Jamais un mot seul",
+        "sur une liste."
+      ],
+      "corps": "Un mot isolé ne s’accroche à rien. La réplique de la série, l’article, le moment où tu l’as entendu : c’est ça qui le fait revenir."
+    },
+    {
+      "type": "technique",
+      "numero": 2,
+      "instruction": [
+        "Teste-toi dans",
+        "les deux sens."
+      ],
+      "reflexe": [
+        "Du français vers l’anglais,",
+        "pas seulement l’inverse."
+      ],
+      "corps": "Reconnaître un mot quand tu le lis, c’est facile. Le sortir au moment où tu en as besoin, c’est ça, parler."
+    },
+    {
+      "type": "technique",
+      "numero": 3,
+      "instruction": [
+        "Dix nouveaux mots",
+        "par jour, pas plus."
+      ],
+      "reflexe": [
+        "Moins, mais tous les jours."
+      ],
+      "corps": "Cinquante mots d’un coup le dimanche, tu les as presque tous perdus mercredi. Dix par jour, ils ont le temps de s’installer."
+    },
+    {
+      "type": "technique",
+      "numero": 4,
+      "instruction": [
+        "Revois-les juste",
+        "avant de les oublier."
+      ],
+      "reflexe": [
+        "Un jour, trois jours,",
+        "une semaine, un mois."
+      ],
+      "corps": "Chaque rappel au bon moment repousse l’oubli un peu plus loin. C’est la répétition espacée."
+    },
+    {
+      "type": "fin",
+      "titre": [
+        "Un mot que tu ne",
+        "revois jamais, tu ne",
+        "l’as jamais appris."
+      ],
+      "ligne": "Commence par le #1 avec le prochain mot que tu croises.",
+      "paragraphe": "Kairn fait le #2 et le #4 à ta place : tu colles tes mots, ou la phrase où tu les as trouvés, il te les redemande aux bons moments.",
+      "lien": "kairn.me"
+    }
+  ]
+}

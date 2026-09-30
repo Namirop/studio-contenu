@@ -1,0 +1,27 @@
+{
+  "formats": ["tiktok", "instagram"],
+  "images": {
+    "candidatesParSlide": 9,
+    "candidatesMin": 6,
+    "sources": ["unsplash", "pexels"],
+    "resultatsParSourceParRequete": 6,
+    "orientation": "portrait"
+  },
+  "modeles": {
+    "redaction": "claude-sonnet-5",
+    "classement": "claude-haiku-4-5"
+  },
+  "redaction": { "effort": "medium", "maxTokens": 4000 },
+  "classement": { "maxTokens": 1600 },
+  "couts": {
+    "plafondUsdParCarrousel": 0.75,
+    "claude": {
+      "claude-sonnet-5": { "entreeUsdParMTok": 2, "sortieUsdParMTok": 10 },
+      "claude-haiku-4-5": { "entreeUsdParMTok": 1, "sortieUsdParMTok": 5 }
+    },
+    "estimationsUsd": {
+      "redaction": 0.06,
+      "classementParSlide": 0.02
+    }
+  }
+}

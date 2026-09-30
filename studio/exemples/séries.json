@@ -1,0 +1,46 @@
+{
+  "sujet": "séries",
+  "slides": [
+    {
+      "type": "couverture",
+      "nombre": "4",
+      "titre": ["techniques illégales", "pour apprendre l’anglais", "avec tes séries"],
+      "sous_titre": "tellement simples que ça ressemble à de la triche"
+    },
+    {
+      "type": "technique",
+      "numero": 1,
+      "instruction": ["Sous-titres en anglais,", "jamais en français."],
+      "reflexe": ["Même quand tu ne", "comprends pas tout."],
+      "corps": "Avec les sous-titres français, tu lis et tu n’écoutes plus. En anglais, tu relies enfin le son au mot."
+    },
+    {
+      "type": "technique",
+      "numero": 2,
+      "instruction": ["Mets pause et répète", "une réplique à voix haute."],
+      "reflexe": ["Une seule par épisode,", "avec l’intonation."],
+      "corps": "Comprendre une phrase et savoir la dire, ce n’est pas le même exercice. C’est le deuxième qui te fait parler."
+    },
+    {
+      "type": "technique",
+      "numero": 3,
+      "instruction": ["Regarde le même", "épisode deux fois."],
+      "reflexe": ["La deuxième fois,", "sans sous-titres."],
+      "corps": "Tu sais déjà ce qui se passe, alors ton cerveau n’a plus qu’à écouter. C’est là que tu entends vraiment la langue."
+    },
+    {
+      "type": "technique",
+      "numero": 4,
+      "instruction": ["Garde trois répliques", "par épisode."],
+      "reflexe": ["Fais-les-toi redemander", "le lendemain, dans trois jours,", "puis la semaine suivante."],
+      "corps": "Sans ça, tu finis la saison avec une poignée d’expressions. Avec ça, chaque épisode t’en laisse trois pour de bon."
+    },
+    {
+      "type": "fin",
+      "titre": ["Regarder en anglais,", "c’est bien. Retenir ce", "que tu as entendu,", "c’est ce qui compte."],
+      "ligne": "Commence par le #1 dès ce soir.",
+      "paragraphe": "Kairn fait le #4 à ta place : tu colles les répliques que tu veux garder, il te les redemande aux bons moments.",
+      "lien": "kairn.me"
+    }
+  ]
+}
