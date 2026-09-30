@@ -87,6 +87,9 @@ const Config = z.object({
     // Créateurs retenus pour la suite (collecte, niveaux, calcul), dans l'ordre de priorité de
     // collecte (les derniers sont reportés si le quota Apify manque avant le renouvellement).
     createurs: z.array(compte).min(1),
+    // Comptes collectés mais RETIRÉS du calcul/grille/rapport (ex. pré-filtre légendes trop
+    // optimiste : part dans la niche au niveau 1 trop faible). Les données restent, ils ne comptent pas.
+    comptesExclus: z.array(compte).default([]),
     contenusParCreateur: z.number().int().positive(),
     metadataParCompte: z.number().int().positive(),
     filtre: z.object({
@@ -101,7 +104,14 @@ const Config = z.object({
     contrastesPct: z.number().positive().max(0.5),
     plafondApifyFiltreUsd: z.number().positive(),
     // Grille passe 1 : modèle épinglé (fiche §6, Sonnet 5.5) via OpenRouter.
-    grille: z.object({ modele: z.string().min(1) }),
+    grille: z.object({
+      modele: z.string().min(1),
+      // Version de la grille produite (fichiers grille-<version>.json/.md). v1 = pilote 3 créateurs.
+      version: z.string().default("v1"),
+      // Passe 1 sur un ÉCHANTILLON ÉQUILIBRÉ : au plus N contenus dans la niche par créateur retenu
+      // (toutes sous-niches couvertes, entrée bornée pour Sonnet). 0 = pas d'échantillonnage (tout).
+      parCreateurMax: z.number().int().min(0).default(0),
+    }),
   }),
 });
 

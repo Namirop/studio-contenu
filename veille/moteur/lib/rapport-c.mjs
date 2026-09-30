@@ -7,7 +7,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { enrichir } from "./arret-a.mjs";
-import { chargerNiveau1, chargerPiloteCompte } from "./pilote.mjs";
+import { chargerNiveau1, chargerPiloteCompte, createursRetenus } from "./pilote.mjs";
 import { calculerParCreateur, hookParSujet, declinabilite, liftsCreateurChamp, liftsTraitStratifie, AXES } from "./calcul.mjs";
 
 const MIN_EFFECTIF = 5; // en dessous, on n'affiche pas de lift (« trop peu »)
@@ -18,7 +18,7 @@ export function rassembler(dataDir, config) {
   const niveau1 = chargerNiveau1(dataDir);
   const params = { n: config.pilote.medianeGlissanteN, ageMin: config.pilote.flopAgeMinJours };
   const parCreateur = {};
-  for (const compte of config.pilote.createurs) {
+  for (const compte of createursRetenus(config)) {
     let jeu;
     try { jeu = chargerPiloteCompte(dataDir, compte); } catch { continue; }
     const enrichis = enrichir(jeu.contenus, niveau1, params);

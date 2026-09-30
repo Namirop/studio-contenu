@@ -76,6 +76,7 @@
     "createur1": "robin.stud",
     "candidatsCreateur2": ["mrmalalenglish", "tresor.english", "hola_en_francais", "betheone00", "erina..smr"],
     "createurs": ["robin.stud", "mrmalalenglish", "tresor.english", "lucasmaths4", "docteuremiazk", "learnwithlanto", "tattis.study", "mister_dura", "tulaura.b", "divinenks", "coachenrusse", "zebroloss_yt", "florian_richrd", "sekoum33", "misspolitiste", "dimitrindjonyang", "elecpro92"],
+    "comptesExclus": ["elecpro92", "dimitrindjonyang", "misspolitiste"],
     "contenusParCreateur": 50,
     "metadataParCompte": 50,
     "niveau1Concurrence": 5,
@@ -88,6 +89,6 @@
     "flopAgeMinJours": 7,
     "contrastesPct": 0.15,
     "plafondApifyFiltreUsd": 2,
-    "grille": { "modele": "anthropic/claude-sonnet-5.5" }
+    "grille": { "modele": "anthropic/claude-sonnet-5.5", "version": "v3", "parCreateurMax": 12 }
   }
 }

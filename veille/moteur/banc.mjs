@@ -349,7 +349,8 @@ async function grille({ config, cles, dryRun }) {
   if (!cles.openrouter) { console.error("MOTEUR_OPENROUTER_API_KEY absente. Arrêt."); process.exitCode = 1; return; }
   const res = await executerGrillePasse1({ dataDir, config, cle: cles.openrouter, budget });
   const md = formaterGrille(res, config);
-  const chemin = join(veilleRacine, "docs", "grille-v1.md");
+  const version = config.pilote.grille?.version ?? "v1";
+  const chemin = join(veilleRacine, "docs", `grille-${version}.md`);
   writeFileSync(chemin, md);
   for (const axe of ["hook", "sujet", "structure", "format"]) console.log(`  ${axe} : ${res.grille[axe]?.length ?? 0} catégories`);
   journaliserCouts(dataDir, { date, lignes: budget.lignes });

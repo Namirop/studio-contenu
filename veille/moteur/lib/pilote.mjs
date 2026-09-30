@@ -352,10 +352,14 @@ export function tousLesContenus(dataDir, config) {
 }
 
 /** Ids des contrastés (top/bas 15 % dans la niche) sur l'ensemble des créateurs retenus. */
+/** Créateurs retenus pour le calcul/grille/rapport : `createurs` moins `comptesExclus`. */
+export const createursRetenus = (config) =>
+  config.pilote.createurs.filter((c) => !(config.pilote.comptesExclus ?? []).includes(c));
+
 export function idsContrastes(dataDir, config, niveau1) {
   const params = { n: config.pilote.medianeGlissanteN, ageMin: config.pilote.flopAgeMinJours };
   const ids = new Set();
-  for (const compte of config.pilote.createurs) {
+  for (const compte of createursRetenus(config)) {
     let jeu;
     try { jeu = chargerPiloteCompte(dataDir, compte); } catch { continue; }
     const enrichis = enrichir(jeu.contenus, niveau1, params);
