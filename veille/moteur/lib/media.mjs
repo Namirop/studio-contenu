@@ -25,7 +25,7 @@ async function telechargerFichier(url, chemin, entetes = {}) {
   await pipeline(Readable.fromWeb(r.body), createWriteStream(chemin));
 }
 
-export async function telechargerMedias({ contenus, cles, veilleConfig, budget, dataDir, gestionnaire }) {
+export async function telechargerMedias({ contenus, cles, veilleConfig, budget, dataDir, gestionnaire, forcerSecours = false }) {
   const videos = contenus.filter((c) => c.format === "video");
   const carrousels = contenus.filter((c) => c.format === "carrousel");
   const journal = { videosOk: 0, videosEchec: 0, apidojo: 0, secours: 0, carrouselsOk: 0, carrouselsEchec: 0, images: 0 };
@@ -35,7 +35,7 @@ export async function telechargerMedias({ contenus, cles, veilleConfig, budget, 
 
   if (videos.length) {
     // Résout videoUrl (apidojo puis secours clockworks) — l'appel Apify reste dans la source.
-    await tiktok.completer({ gagnants: videos.map((c) => ({ representante: c })), config: veilleConfig, cles, budget, gestionnaire });
+    await tiktok.completer({ gagnants: videos.map((c) => ({ representante: c })), config: veilleConfig, cles, budget, gestionnaire, forcerSecours });
     const dv = join(dataDir, "videos");
     mkdirSync(dv, { recursive: true });
     for (const c of videos) {

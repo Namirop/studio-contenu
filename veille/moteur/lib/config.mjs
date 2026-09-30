@@ -13,7 +13,9 @@ const compte = z.string().regex(/^[^@\s]+$/, "compte sans @ ni espace");
 
 const Config = z.object({
   // Ordre de priorité des clés Apify (multi-comptes) : noms de variables d'environnement.
-  apify: z.object({ ordreCles: z.array(z.string().min(1)).min(1) }),
+  // `apidojoActif: false` force le secours clockworks direct pour les vidéos (apidojo gratuit ne
+  // résout plus l'URL au-delà de quelques vidéos par compte — mesuré le 30/09). Absent = actif.
+  apify: z.object({ ordreCles: z.array(z.string().min(1)).min(1), apidojoActif: z.boolean().optional() }),
   niche: z.object({
     nom: z.string().min(1),
     langue: z.string().regex(/^[a-z]{2}$/),

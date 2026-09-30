@@ -94,20 +94,25 @@ export function chargerPiloteCompte(dataDir, compte) {
  * estimation prudente de ses médias (report de tresor.english avant le renouvellement, fiche §9).
  */
 export async function collecterMediasPilote({ dataDir, config, veilleConfig, cles, budget, disjoncteur, gestionnaire, telecharger = telechargerMedias, charger = chargerPiloteCompte }) {
-  const prixVideo = veilleConfig.couts.apifyTiktok.apidojo.parVideo;
+  const t = veilleConfig.couts.apifyTiktok;
+  // Prix par vidéo du chemin réellement pris : apidojo (0,0003 $) tant qu'il est actif, sinon
+  // clockworks (0,0037 $ + téléchargement 0,0013 $, ~17×). L'estimation doit suivre le vrai chemin,
+  // sinon le disjoncteur (réel vs estimé) couperait à tort quand on force le secours (apidojoActif=false).
+  const apidojoInactif = config.apify?.apidojoActif === false;
+  const prixVideo = apidojoInactif ? t.clockworks.parVideo + t.telechargement : t.apidojo.parVideo;
   const journal = [];
   const apifyDebut = budget.lignes.apify; // isole le coût réel de CETTE étape (primaire + secours)
   let estimeCumul = 0;
   for (const compte of config.pilote.createurs) {
     const { contenus } = charger(dataDir, compte);
     const nVideos = contenus.filter((c) => c.format === "video").length;
-    // Estimation prudente du dry-run : vidéos via apidojo + petite marge images.
+    // Estimation prudente : vidéos via le chemin actif + petite marge images (et run clockworks).
     const estimation = nVideos * prixVideo + 0.05;
     if (!budget.peut(estimation)) {
       journal.push({ compte, reporte: true, raison: `budget insuffisant (reste ${budget.reste().toFixed(3)} $, estimé ${estimation.toFixed(3)} $)` });
       continue;
     }
-    const media = await telecharger({ contenus, cles, veilleConfig, budget, dataDir, gestionnaire });
+    const media = await telecharger({ contenus, cles, veilleConfig, budget, dataDir, gestionnaire, forcerSecours: config.apify?.apidojoActif === false });
     journal.push({ compte, ...media });
     // Disjoncteur : coût réel TOTAL de l'étape médias (apidojo + secours clockworks) comparé à
     // l'estimation cumulée du dry-run. Coupe si le secours fait déraper — sinon un apidojo à 0

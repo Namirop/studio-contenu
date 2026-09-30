@@ -1,6 +1,7 @@
 {
   "apify": {
-    "ordreCles": ["APIFY_TOKEN_5", "APIFY_TOKEN_4", "APIFY_TOKEN_3"]
+    "ordreCles": ["APIFY_TOKEN_5", "APIFY_TOKEN_4", "APIFY_TOKEN_3"],
+    "apidojoActif": false
   },
   "niche": {
     "nom": "apprentissage-memorisation",

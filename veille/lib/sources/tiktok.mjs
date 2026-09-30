@@ -317,13 +317,17 @@ export const tiktok = {
   },
 
   /** Fichier vidéo des gagnantes à analyser : apidojo (par lots de 10), puis clockworks en secours. */
-  async completer({ gagnants, config, cles, budget, gestionnaire }) {
+  async completer({ gagnants, config, cles, budget, gestionnaire, forcerSecours = false }) {
     const videos = gagnants.filter((g) => g.representante.format === "video" && !g.representante.videoUrl);
     const token = gestionnaire ? gestionnaire.courante()?.token : cles?.apify;
     if (!videos.length || !token) return;
     const prix = config.couts.apifyTiktok;
     const coutApidojo = videos.length * prix.apidojo.parVideo;
-    if (budget.peut(coutApidojo)) {
+    // `forcerSecours` : apidojo gratuit ne rend l'URL vidéo que sur les tout premiers runs d'un
+    // compte, puis renvoie `noResults` (cap d'essai / throttling TikTok, mesuré le 30/09 : la même
+    // vidéo passe de « URL OK » à « noResults » sur la même clé en quelques minutes). Sur du volume
+    // il ne résout rien et fait perdre ~30 s par lot. On le saute alors pour aller droit à clockworks.
+    if (!forcerSecours && budget.peut(coutApidojo)) {
       // apidojo/tiktok-scraper plafonne à ~10 vidéos résolues par run : on découpe en lots de 10
       // (frais de run apidojo = 0 $), sinon le reste tombe sur le secours clockworks, ~17× plus cher.
       const parId = new Map();

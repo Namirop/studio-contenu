@@ -206,10 +206,14 @@ async function collectePilote({ config, cles, dryRun }) {
     console.log(`  - ${r.compte} : ${r.contenus} contenus (${r.videos} vidéos, ${r.carrousels} carrousels, ${r.epingles} épinglés)`);
   }
   const nVideos = resume.reduce((s, r) => s + r.videos, 0);
-  const estMedias = nVideos * veille.couts.apifyTiktok.apidojo.parVideo + resume.length * 0.05;
+  const tPrix = veille.couts.apifyTiktok;
+  const apidojoInactif = config.apify?.apidojoActif === false;
+  const prixVideoEst = apidojoInactif ? tPrix.clockworks.parVideo + tPrix.telechargement : tPrix.apidojo.parVideo;
+  const estMedias = nVideos * prixVideoEst + resume.length * 0.05;
+  const cheminVideo = apidojoInactif ? "clockworks (apidojo inactif)" : "apidojo puis clockworks en secours";
 
   if (dryRun) {
-    console.log(`\nDry-run : dataset assemblé (relecture gratuite des runs du filtre). Médias estimés ~${usd(estMedias)}. --emettre pour télécharger.`);
+    console.log(`\nDry-run : dataset assemblé (relecture gratuite des runs du filtre). Médias estimés ~${usd(estMedias)} via ${cheminVideo}. --emettre pour télécharger.`);
     return;
   }
   console.log(`\nTéléchargement des médias (reste ${usd(budget.reste())})…`);
