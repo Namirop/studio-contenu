@@ -34,7 +34,7 @@
     }
   },
   "plafonds": {
-    "plafondBancUsd": 18,
+    "plafondBancUsd": 25,
     "usdParExecution": 8,
     "usdParJour": 15
   },

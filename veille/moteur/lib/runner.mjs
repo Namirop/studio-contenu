@@ -172,6 +172,14 @@ export async function emettreTache({ tache, contenus, ctx, cle, budget, disjonct
         }
         const ctxContenu = { ...ctx, entreeT3: c.entree, analyse: ctx.analyses?.[contenu.id] };
         const { texte, medias } = entree(tache, mode, contenu, ctxContenu);
+        // Garde-fou : un média attendu mais absent (carrousel sans images téléchargées, frame vidéo
+        // manquante) donnerait un chemin undefined → crash dans partImage/partVideo. On saute le
+        // contenu et on le journalise (à retraiter une fois le média récupéré) au lieu d'interrompre
+        // toute la passe. Incident du 30/09 : niveau 2 planté sur un carrousel in-niche sans images.
+        if ((medias ?? []).some((m) => !m?.chemin || !existsSync(m.chemin))) {
+          journal.push({ tache, colonne, id: contenu.id, statut: "media-manquant" });
+          continue;
+        }
         const prompt = typeof t.prompt === "function" ? t.prompt(ctx.niche) : t.prompt;
         const messages = construireMessages(prompt, texte, medias);
         const maxSortie = t.maxSortie + (c.reasoning ? REASONING_HEADROOM : 0);
