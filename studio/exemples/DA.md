@@ -23,7 +23,7 @@ seuls la hauteur du canevas et l'ancrage bas du bloc bougent. Sur TikTok, le six
 - **Marge** gauche/droite du bloc : 94 px.
 - Le bloc est **ancré en bas** et grandit vers le haut (le bas reste fixe, quel que soit le nombre
   de lignes). Aucun texte tout en haut de l'image.
-- Largeur max du corps et des paragraphes : 560 px (le titre, lui, prend toute la largeur utile).
+- Largeur max du corps et des paragraphes : 610 px (le titre, lui, prend toute la largeur utile).
 
 ## Couleurs
 
@@ -53,21 +53,24 @@ Mesures relevées sur les six slides : accent ≈ 198,222,133 ; blanc ≈ 242,24
 
 Toutes les polices sont chargées **en local** depuis `polices/` (voir `scripts/telecharger-polices.mjs`).
 
-Tailles (px à 1080 de large), graisses (poids) et interlignages :
+Tailles (px à 1080 de large), graisses (poids) et interlignages. Les tailles ont été **remontées
+d'environ +9-10 % le 30/09** (demande de Romain, lisibilité) par rapport aux valeurs mesurées sur
+les originaux (colonne « orig. »). Le bloc étant ancré en bas, il grandit vers le haut : les zones
+UI (1/6 bas TikTok, boutons latéraux) restent libres.
 
-| Élément | Taille | Graisse | Interligne |
-|---|---|---|---|
-| Couverture — titre | 68 | 800 | 1.04 |
-| Couverture — sous-titre | 31 | 700 | 1.28 |
-| Technique — « #N » | 82 | 800 | 1.0 |
-| Technique — instruction | 53 | 700 | 1.12 |
-| Technique — réflexe | 51 | 700 | 1.14 |
-| Corps | 29 | 400 | 1.45 |
-| Fin — titre | 66 | 800 | 1.1 |
-| Fin — ligne | 32 | 700 | 1.3 |
-| Fin — paragraphe | 28 | 400 | 1.45 |
-| Fin — lien | 44 | 800 | 1.0 |
-| Étiquettes (mono) | 20 | 500 | — |
+| Élément | Taille | orig. | Graisse | Interligne |
+|---|---|---|---|---|
+| Couverture — titre | 74 | 68 | 800 | 1.04 |
+| Couverture — sous-titre | 34 | 31 | 700 | 1.28 |
+| Technique — « #N » | 90 | 82 | 800 | 1.0 |
+| Technique — instruction | 58 | 53 | 700 | 1.12 |
+| Technique — réflexe | 56 | 51 | 700 | 1.14 |
+| Corps | 32 | 29 | 400 | 1.45 |
+| Fin — titre | 72 | 66 | 800 | 1.1 |
+| Fin — ligne | 35 | 32 | 700 | 1.3 |
+| Fin — paragraphe | 31 | 28 | 400 | 1.45 |
+| Fin — lien | 48 | 44 | 800 | 1.0 |
+| Étiquettes (mono) | 22 | 20 | 500 | — |
 
 - Étiquettes : capitales, interlettrage 0.2 em (« LA TECHNIQUE » en gris, « LE RÉFLEXE » en accent).
 - Titres : interlettrage légèrement resserré (-0.011 em).
@@ -80,8 +83,9 @@ accent → (12 px) → réflexe → (22 px) → corps. Sur la couverture, 18 px 
 ## Méthode de calage
 
 Le carrousel « séries » a été **refait à partir de son JSON** et comparé slide à slide aux PNG
-d'origine (planches côte à côte, `scripts/calibrer-series.mjs`). Les tailles et positions ci-dessus
-sont le résultat de ce calage : le rendu et l'original sont quasi identiques (typographie, couleurs,
-coupes de lignes, position du bloc). Les originaux portant déjà photo + traitement + texte, le
+d'origine (planches côte à côte, `scripts/calibrer-series.mjs`). Les positions, couleurs et coupes
+de lignes ci-dessus sont le résultat de ce calage (rendu quasi identique aux originaux). **Seules
+les tailles de texte ont été volontairement remontées de ~9-10 % le 30/09** (lisibilité) : c'est le
+seul écart assumé avec les originaux mesurés. Les originaux portant déjà photo + traitement + texte, le
 calage se fait sur fond plat (texte seul) pour comparer proprement la typographie ; le traitement
 photo (voile + dégradé) est, lui, calé sur les couleurs mesurées et vérifié sur photos neuves.
