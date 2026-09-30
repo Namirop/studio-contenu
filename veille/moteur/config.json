@@ -89,6 +89,7 @@
     "flopAgeMinJours": 7,
     "contrastesPct": 0.15,
     "plafondApifyFiltreUsd": 2,
-    "grille": { "modele": "anthropic/claude-sonnet-5.5", "version": "v3", "parCreateurMax": 12 }
+    "grille": { "modele": "anthropic/claude-sonnet-5.5", "version": "v3", "parCreateurMax": 12 },
+    "passe2": { "monoModele": true, "limiteMinutes": 45 }
   }
 }

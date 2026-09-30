@@ -11,8 +11,9 @@ import { z } from "zod";
 
 import { appelerModele } from "./openrouter.mjs";
 import { MODELES } from "./taches.mjs";
-import { chargerNiveau1, tousLesContenus } from "./pilote.mjs";
+import { chargerNiveau1, chargerPiloteCompte, createursRetenus } from "./pilote.mjs";
 import { enNicheN1 } from "./arret-a.mjs";
+import { creerCache } from "./cache.mjs";
 
 const RENDU = "Réponds UNIQUEMENT par un objet JSON conforme au schéma, sans texte autour ni Markdown.";
 const AXES = ["hook", "sujet", "structure", "format"];
@@ -93,7 +94,11 @@ function mapDossierT2(dataDir) {
 export function digestPasse2(dataDir, config) {
   const niveau1 = chargerNiveau1(dataDir);
   const n2 = mapDossierT2(dataDir);
-  const contenus = tousLesContenus(dataDir, config).filter((c) => enNicheN1(niveau1[c.id]));
+  const bruts = [];
+  for (const compte of createursRetenus(config)) {
+    try { bruts.push(...chargerPiloteCompte(dataDir, compte).contenus); } catch { /* dataset absent */ }
+  }
+  const contenus = bruts.filter((c) => enNicheN1(niveau1[c.id]));
   return contenus.map((c) => {
     const t1 = niveau1[c.id] ?? {};
     const t2 = n2[c.id]?.valeur;
@@ -147,14 +152,54 @@ export const CHAMPS = [...AXES, ...TRAITS_ENUM, ...TRAITS_BOOL];
 export const valeurFinale = (vl, vg, vs) => (vl === vg ? vl : vs ?? vl);
 
 /**
+ * Passe 2 MONO-MODÈLE : gemini-flash seul (déjà retenu deux fois vs Luna/Sonnet) — pas de duel ni
+ * d'arbitrage. Cache par contenu (reprise sans repayer), limite de temps optionnelle (arrêt propre en
+ * fin de lot). FORMAT : un carrousel est classé « Carrousel » d'après les MÉTADONNÉES, pas le modèle.
+ */
+async function passe2Mono({ dataDir, cle, grille, niche, digests, budget, limiteMs }) {
+  const cache = creerCache(dataDir);
+  const version = grille.version ?? "v3";
+  const cleCache = (id) => ({ contenu: id, modele: "gemini-flash", mode: "passe2", versionPrompt: version });
+  const gflash = {};
+  for (const d of digests) { const c = cache.lire(cleCache(d.id)); if (c) gflash[d.id] = c; }
+  const restants = digests.filter((d) => !gflash[d.id]);
+  const t0 = Date.now();
+  let stoppe = false, faits = 0;
+  const taille = 12;
+  for (let i = 0; i < restants.length; i += taille) {
+    if (limiteMs && Date.now() - t0 > limiteMs) { stoppe = true; break; }
+    if (!budget.peut(0.001)) { stoppe = true; break; }
+    const lot = restants.slice(i, i + taille);
+    const res = await classerLot({ cle, modele: MODELES.GEMINI_FLASH.modele, reasoning: true, digests: lot, grille, niche, budget });
+    for (const [id, cl] of Object.entries(res)) { gflash[id] = cl; cache.ecrire(cleCache(id), cl, 0); faits++; }
+  }
+  const final = {};
+  for (const d of digests) {
+    const cl = gflash[d.id];
+    if (!cl) continue;
+    // Override format : la source de vérité du carrousel = les métadonnées ; le modèle ne décide pas.
+    const format = d.format === "carrousel" ? "Carrousel" : cl.format === "Carrousel" ? "autre" : cl.format;
+    const traits = {};
+    for (const ch of [...TRAITS_ENUM, ...TRAITS_BOOL]) traits[ch] = cl[ch];
+    final[d.id] = { compte: d.compte, hook: cl.hook, sujet: cl.sujet, structure: cl.structure, format, traits };
+  }
+  mkdirSync(join(dataDir, "sorties"), { recursive: true });
+  writeFileSync(join(dataDir, "sorties", "passe2.json"), JSON.stringify({ final, accord: {}, gflash, monoModele: true, nContenus: digests.length, classes: Object.keys(final).length, stoppe }, null, 1));
+  return { final, accord: {}, nContenus: digests.length, classes: Object.keys(final).length, stoppe, restants: restants.length - faits };
+}
+
+/**
  * Passe 2 complète : Luna + gemini-flash sur tous les contenus, accord par axe, arbitrage Sonnet
  * sur les désaccords, classement final (agréé, sinon arbitrage). Sauve sorties/passe2.json.
+ * `monoModele` (défaut false) bascule sur gemini-flash seul (passe2Mono).
  */
-export async function executerPasse2({ dataDir, config, cles, budget }) {
+export async function executerPasse2({ dataDir, config, cles, budget, monoModele = false, limiteMs = 0 }) {
   const grille = chargerGrille(dataDir);
   const niche = config.niche;
   const digests = digestPasse2(dataDir, config);
   const cle = cles.openrouter;
+
+  if (monoModele) return passe2Mono({ dataDir, cle, grille, niche, digests, budget, limiteMs });
 
   const luna = await classerTout({ cle, modele: MODELES.LUNA.modele, reasoning: false, digests, grille, niche, budget });
   const gflash = await classerTout({ cle, modele: MODELES.GEMINI_FLASH.modele, reasoning: true, digests, grille, niche, budget });

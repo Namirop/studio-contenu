@@ -112,6 +112,9 @@ const Config = z.object({
       // (toutes sous-niches couvertes, entrée bornée pour Sonnet). 0 = pas d'échantillonnage (tout).
       parCreateurMax: z.number().int().min(0).default(0),
     }),
+    // Passe 2 : monoModele = gemini-flash seul (déjà retenu, pas de duel Luna ni d'arbitrage Sonnet) ;
+    // limiteMinutes = arrêt propre en fin de lot au-delà (reprise via le cache). 0 = pas de limite.
+    passe2: z.object({ monoModele: z.boolean().default(false), limiteMinutes: z.number().min(0).default(0) }).default({}),
   }),
 });
 

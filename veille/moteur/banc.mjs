@@ -362,18 +362,28 @@ async function passe2({ config, cles, dryRun }) {
   const date = aujourdhui();
   const budget = creerBudget(config.plafonds, lireCumuls(dataDir, date));
   const n = digestPasse2(dataDir, config).length;
-  console.log(`Passe 2 (Luna + gemini-flash, arbitrage Sonnet 5.5) — ${n} contenus. Reste ${usd(budget.reste())}.`);
-  if (dryRun) { console.log(`Dry-run : ~${usd(n * 2 * 0.0015 + n * 0.3 * 0.01)} (2 candidats + arbitrage des désaccords). --emettre.`); return; }
-  if (!cles.openrouter) { console.error("MOTEUR_OPENROUTER_API_KEY absente. Arrêt."); process.exitCode = 1; return; }
-  const { accord, nContenus, desaccords } = await executerPasse2({ dataDir, config, cles, budget });
-  console.log(`Classé ${nContenus} contenus ; ${desaccords} avec au moins un désaccord (arbitrés Sonnet).`);
-  console.log("Accord Luna / gemini-flash par axe :");
-  for (const ch of ["hook", "sujet", "structure", "format", "public", "promesse", "ouverture", "chiffre_hook", "mot_transgressif", "adresse_tu"]) {
-    const a = accord[ch];
-    const ref = a.desaccords ? ` | sur désaccords : Luna ${a.lunaVsSonnet}/${a.desaccords}, gemini ${a.geminiVsSonnet}/${a.desaccords}` : "";
-    console.log(`  ${ch.padEnd(16)} : ${(a.accordLunaGemini * 100).toFixed(0)} %${ref}`);
+  const mono = config.pilote.passe2?.monoModele ?? false;
+  const limiteMs = (config.pilote.passe2?.limiteMinutes ?? 0) * 60_000;
+  const libelle = mono ? "gemini-flash seul" : "Luna + gemini-flash, arbitrage Sonnet 5.5";
+  console.log(`Passe 2 (${libelle}) — ${n} contenus dans la niche (14 créateurs). Reste ${usd(budget.reste())}.`);
+  if (dryRun) {
+    const est = mono ? n * 0.0015 : n * 2 * 0.0015 + n * 0.3 * 0.01;
+    console.log(`Dry-run : ~${usd(est)}${limiteMs ? ` (limite ${config.pilote.passe2.limiteMinutes} min, reprise via cache)` : ""}. --emettre.`);
+    return;
   }
+  if (!cles.openrouter) { console.error("MOTEUR_OPENROUTER_API_KEY absente. Arrêt."); process.exitCode = 1; return; }
+  const res = await executerPasse2({ dataDir, config, cles, budget, monoModele: mono, limiteMs });
   journaliserCouts(dataDir, { date, lignes: budget.lignes });
+  if (mono) {
+    console.log(`Classé ${res.classes}/${res.nContenus} contenus (gemini-flash).${res.stoppe ? ` ARRÊT PROPRE (limite ou budget) — ${res.restants} restants, repris via le cache.` : " Terminé."}`);
+  } else {
+    console.log(`Classé ${res.nContenus} contenus ; ${res.desaccords} désaccords (arbitrés Sonnet).`);
+    for (const ch of ["hook", "sujet", "structure", "format", "public", "promesse", "ouverture", "chiffre_hook", "mot_transgressif", "adresse_tu"]) {
+      const a = res.accord[ch];
+      const ref = a.desaccords ? ` | sur désaccords : Luna ${a.lunaVsSonnet}/${a.desaccords}, gemini ${a.geminiVsSonnet}/${a.desaccords}` : "";
+      console.log(`  ${ch.padEnd(16)} : ${(a.accordLunaGemini * 100).toFixed(0)} %${ref}`);
+    }
+  }
   console.log(`\nCoût modèles : ${usd(budget.lignes.modeles)}. Sorties dans sorties/passe2.json. Journalisé.`);
 }
 
