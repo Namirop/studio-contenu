@@ -383,47 +383,63 @@ export const tiktok = {
    * commentaire). Les deux partagent le même schéma d'entrée ; la sortie est ramenée à la forme
    * commune par `depuisCommentaire`.
    */
-  async commentaires({ gagnants, config, cles, budget, gestionnaire }) {
+  async commentaires({ gagnants, config, cles, budget, gestionnaire, tailleLot = 15 }) {
     const n = config.tiktok.commentairesParVideo;
     // Multi-clés (comme les vidéos) : clé courante de l'ordre (clé 5 en tête) + bascule auto sur quota
     // épuisé (402), sinon la seule cles.apify. Évite de buter sur une clé de base déjà à sec.
     const token = gestionnaire ? gestionnaire.courante()?.token : cles?.apify;
     if (!gagnants.length || !token) return new Map();
     const prix = config.couts.apifyTiktok;
-    const entree = { postURLs: gagnants.map((g) => g.representante.lien), commentsPerPost: n, maxRepliesPerComment: 0 };
     const garder = (i) => Boolean((i.commentId ?? i.cid) && i.text);
-    const maxItems = gagnants.length * n;
+    // Lots : scrapeforge plafonne le nb de posts traités par run (mesuré le 30/09 : ~26 posts sur 190
+    // en un seul run, le reste rendu vide). On découpe en lots, échec de lot VISIBLE, puis secours
+    // clockworks sur les posts encore sans commentaire (comme la résolution vidéo).
+    const enLots = (arr) => { const o = []; for (let i = 0; i < arr.length; i += tailleLot) o.push(arr.slice(i, i + tailleLot)); return o; };
+    const items = [];
 
-    let items = [];
-    const coutPrimaire = maxItems * prix.commentaire;
-    if (budget.peut(coutPrimaire)) {
+    for (const [i, groupe] of enLots(gagnants).entries()) {
+      const coutLot = groupe.length * n * prix.commentaire;
+      if (!budget.peut(coutLot)) { console.error(`[commentaires] budget insuffisant, arrêt au lot ${i + 1}.`); break; }
       try {
         const run = await lancerRun({
-          token, gestionnaire, actor: ACTORS.commentaires, garder, entree,
-          // scrapeforge n'impose pas de plancher de plafond ; on borne la dérive éventuelle.
-          maxItems, plafondUsd: Math.max(0.05, coutPrimaire * 1.5),
+          token, gestionnaire, actor: ACTORS.commentaires, garder,
+          entree: { postURLs: groupe.map((g) => g.representante.lien), commentsPerPost: n, maxRepliesPerComment: 0 },
+          maxItems: groupe.length * n, plafondUsd: Math.max(0.05, coutLot * 1.5),
         });
-        items = run.items;
+        items.push(...run.items);
         budget.ajouter("apify", run.items.length * prix.commentaire);
-      } catch {
-        // Le secours prend le relais ci-dessous.
+      } catch (e) {
+        console.error(`[commentaires] lot ${i + 1} en échec : ${(e.message ?? "").slice(0, 200)}`);
       }
     }
-    const coutSecours = maxItems * prix.commentaireSecours;
-    if (!items.length && budget.peut(coutSecours)) {
-      const run = await lancerRun({
-        token, gestionnaire, actor: ACTORS.commentairesSecours, garder, entree,
-        maxItems, plafondUsd: Math.max(PLAFOND_MIN_CLOCKWORKS, coutSecours),
-      });
-      items = run.items;
-      budget.ajouter("apify", run.items.length * prix.commentaireSecours);
+
+    // Secours clockworks pour les posts qui n'ont toujours aucun commentaire (par lots aussi).
+    const vus = new Set(items.map((it) => String(depuisCommentaire(it).videoId)));
+    const manquants = gagnants.filter((g) => !vus.has(String(g.representante.id)));
+    if (manquants.length) {
+      console.error(`[commentaires] ${manquants.length}/${gagnants.length} posts sans commentaire après scrapeforge → secours clockworks.`);
+      for (const [i, groupe] of enLots(manquants).entries()) {
+        const coutLot = groupe.length * n * prix.commentaireSecours;
+        if (!budget.peut(coutLot)) break;
+        try {
+          const run = await lancerRun({
+            token, gestionnaire, actor: ACTORS.commentairesSecours, garder,
+            entree: { postURLs: groupe.map((g) => g.representante.lien), commentsPerPost: n, maxRepliesPerComment: 0 },
+            maxItems: groupe.length * n, plafondUsd: Math.max(PLAFOND_MIN_CLOCKWORKS, coutLot),
+          });
+          items.push(...run.items);
+          budget.ajouter("apify", run.items.length * prix.commentaireSecours);
+        } catch (e) {
+          console.error(`[commentaires secours] lot ${i + 1} en échec : ${(e.message ?? "").slice(0, 150)}`);
+        }
+      }
     }
 
     const normalises = items.map(depuisCommentaire);
     const parPost = new Map();
     for (const g of gagnants) {
       const id = g.representante.id;
-      const siens = normalises.filter((c) => c.videoId === id);
+      const siens = normalises.filter((c) => String(c.videoId) === String(id));
       parPost.set(id, siens.sort((a, b) => b.diggCount - a.diggCount).slice(0, n));
     }
     return parPost;
