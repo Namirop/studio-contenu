@@ -5,6 +5,32 @@ CLAUDE.md de `kairn/contenu/veille`.
 
 ---
 
+## 0. Où on en est (mis à jour le 29/09/2026)
+
+**Phase 0 (benchmark) : close.** Rapport : `docs/rapport-benchmark.md`. Banc réel : 3,95 $.
+
+Modèles retenus (secours entre parenthèses) :
+- niveau 1, hook/structure/niche : **Luna** (OpenAI) ;
+- niveau 2, 3 premières secondes : **qwen3-vl-32b** en images séparées (gemini-flash) ;
+- niveau 3, décomposition : **qwen3.8-omni-flash** en vidéo native (Sonnet), avec le texte parlé exact réinjecté depuis Groq par timecodes ;
+- niveau 4, commentaires : **gemini-3.7-flash** en Flex (Luna) ;
+- grille (passe 1) et synthèse : **Sonnet 5.5**.
+
+Éliminés : Haiku (visages inventés, faux « question sur l'app »), Gemini Pro et Flash en T3 (timecodes inventés, ×1,4 à ×1,6). Projection de la grosse passe : **~15 à 18 $** (contre 30 à 50 $ estimés au départ). Le coût se déplace vers Apify (collecte, commentaires).
+
+Leçons du banc : garder les timecodes vérifiés en code, compter les appels échoués dans le budget, se méfier des modèles servis par un seul fournisseur (les Qwen), et ne pas comparer au mot près avec Groq, qui déforme les noms propres (« Jan.ai » pour Diane AI).
+
+**Phase en cours : 1, le pilote** (`docs/phase-1-pilote.md`). 2 créateurs × 50 contenus pour valider toute la chaîne : grille de classement validée par Romain, classement, lift, 30 ou 50 contenus, seuil d'âge. Aucune conclusion sur les patterns à ce stade.
+
+**Où chercher si quelque chose casse** :
+- collecte (données manquantes, Apify) : `lib/sources/tiktok.mjs` ;
+- images, plans, transcription : `video/analyser_video.py`, `video/planche.py`, `moteur/lib/runner.mjs` ;
+- appels aux modèles et secours : `moteur/lib/openrouter.mjs` ;
+- dépenses, plafonds, cache : `moteur/lib/` et `donnees/moteur/couts.json` ;
+- réglages de la niche (comptes, plafonds, modèles) : `moteur/config.json`.
+
+---
+
 ## 1. Contexte
 
 **Kairn** (kairn.me) : app web française de répétition espacée. On colle un
@@ -116,6 +142,20 @@ même créateur.
 Pour chaque pattern : performance des vidéos qui l'utilisent, rapportée à la
 médiane du créateur, comparée aux vidéos du même créateur qui ne l'utilisent
 pas. Puis agrégation sur les créateurs.
+Précautions (décidées le 28/09) :
+- **Âge** : pas d'âge minimum pour être une réussite (ses vues ne peuvent que
+  monter) ; il faut au moins 7 jours pour être classée flop et pour entrer
+  dans la médiane du créateur. Entre les deux, la vidéo reste en attente et
+  est réévaluée au passage suivant. Seuil de 7 j à mesurer au pilote
+  (recollecte à une semaine d'écart), ce qui mesure aussi la vitesse de
+  décollage.
+- **Comptes en croissance** : comparer à une médiane glissante (les vidéos
+  voisines dans le temps), pas à la médiane globale des 50.
+- **Hook et sujet séparés** : deux axes distincts dans la grille, sinon le
+  lift du hook absorbe celui du sujet.
+- **Puissance** : s'attendre à 5-10 patterns solides, pas 40. Une régression
+  avec effet créateur est à envisager au pilote plutôt que des médianes de
+  lift agrégées.
 
 **4.4 Exiger la réplication.**
 Un pattern n'est retenu que s'il tient chez plusieurs créateurs. Et, pour se
@@ -159,6 +199,15 @@ classées dans ces catégories, et seulement celles-là (Haiku, avec une case
 **4.9 Tout format.**
 Vidéos et carrousels. Les carrousels alimentent directement le studio.
 
+**4.10 Vidéos hors niche : étiquetées, pas supprimées.**
+Un compte suivi publie aussi hors de la niche (vlog, sujet perso). Chaque
+contenu reçoit au niveau 1 un champ `dans_niche` (oui / non / partiel) et une
+`sous_niche`. On les garde dans la médiane du créateur (sinon elle est
+faussée). Les niveaux 2-3 (les plus chers) ne tournent que sur les contenus
+dans la niche. Au calcul, on regarde si un pattern marche dans et hors niche
+ou seulement dans la niche. Un créateur avec moins de 20 contenus dans la
+niche est écarté ou pondéré.
+
 ---
 
 ## 5. Données : tout exploiter, sans surcoût quand c'est possible
@@ -185,8 +234,13 @@ incrusté, cadrage, hook visuel. C'est là que se voient les hooks que les
 commentaires et la transcription ne capturent pas. Méthode : ffmpeg extrait
 2 à 3 images par seconde sur les 3 premières secondes, les images sont
 envoyées au modèle avec la transcription de ce passage, il décrit ce qui se
-passe et classe le hook visuel. Alternative à tester au benchmark : un modèle
-qui accepte la vidéo directement, son compris (Gemini), sans extraction.
+passe et classe le hook visuel. Alternatives testées au benchmark : les mêmes
+images en une seule mosaïque 3×3 (moins chère), et un modèle qui accepte la
+vidéo directement, son compris (Gemini), sans extraction.
+
+**Calculé en code, jamais demandé au modèle** : nombre de plans et coupes par
+minute (détection de plans de `video/analyser_video.py`), débit de parole,
+durée, nombre d'images.
 
 **Non disponible pour les autres** : la rétention et le temps de visionnage.
 Disponible pour les vidéos de Romain, via TikTok Studio.
@@ -198,9 +252,9 @@ Disponible pour les vidéos de Romain, via TikTok Studio.
 | Niveau | Quoi | Sur quelles vidéos | Modèle |
 |---|---|---|---|
 | 0 | Métadonnées et ratios | toutes | aucun |
-| 1 | Transcription + légende + couverture → hook, structure de script | toutes | Groq + Haiku |
-| 2 | 3 premières secondes en images → hook visuel, cadrage, texte | toutes | Haiku (vision) |
-| 3 | Décomposition complète : chronologie, montage, rétention, gabarit | les vidéos contrastées (voir ci-dessous) | Sonnet |
+| 1 | Transcription + légende + couverture → hook, sujet, structure de script, dans la niche ou non | toutes | Groq + Haiku |
+| 2 | 3 premières secondes en images → hook visuel, cadrage, texte | celles dans la niche | Haiku (vision) |
+| 3 | Décomposition complète : chronologie, montage, rétention, gabarit | les vidéos contrastées dans la niche (voir ci-dessous) | Sonnet |
 | 4 | Commentaires → intention, paroles de spectateurs | les mêmes vidéos contrastées | Haiku |
 | 5 | Synthèse : bibliothèque de patterns | une passe | Sonnet |
 
@@ -253,13 +307,15 @@ dépasse, on décide ensemble, poste par poste, en connaissant ce que chaque
 économie ferait perdre.
 
 **Sécurités de coût (obligatoires)** :
-- côté fournisseurs : limite de dépense mensuelle réglée sur chaque compte et
-  chaque clé (console Anthropic, clé OpenRouter dédiée avec plafond, limite
-  mensuelle Apify, Groq) ; une clé dédiée au moteur, séparée de celle de
-  l'app Kairn ;
+- côté fournisseurs : une seule clé modèle dédiée au moteur,
+  `MOTEUR_OPENROUTER_API_KEY`, avec limite de crédit (tous les modèles, Claude
+  compris, passent par OpenRouter), séparée de celle de l'app Kairn ; clé
+  Gemini directe seulement si OpenRouter ne sert pas la vidéo native ; limite
+  mensuelle Apify et Groq ;
 - côté code : estimation obligatoire avant exécution (dry-run), plafond par
   exécution, plafond par jour, compteur de dépense réelle mis à jour après
-  chaque appel, arrêt propre et reprise possible si un plafond est atteint ;
+  chaque appel (coût renvoyé par le fournisseur), arrêt propre et reprise
+  possible si un plafond est atteint ;
 - disjoncteur : arrêt immédiat si le coût réel dépasse de plus de 50 % le coût
   estimé pour une étape, ou si une même requête échoue plus de 3 fois (boucle).
 
@@ -280,7 +336,25 @@ dépasse, on décide ensemble, poste par poste, en connaissant ce que chaque
 - 2 ou 3 sous-niches : langues, méthodes de révision, et une troisième à
   choisir.
 - Critères : francophone, actif sur les 90 derniers jours, au moins 20
-  contenus, tailles de compte variées.
+  contenus dans la niche (voir 4.10), tailles de compte variées.
+- **Filtre de pertinence avant toute analyse payante** (décidé le 29/09) :
+  sur les légendes et hashtags des 50 derniers contenus (métadonnées seules,
+  environ 0,20 $ par compte), un modèle bon marché classe chaque contenu. Le
+  compte est retenu si au moins 60 % de son contenu est dans la niche, remonté
+  à Romain entre 30 et 60 %, écarté en dessous. Objectif : ne jamais analyser
+  un compte parce qu'une seule de ses vidéos a percé dans la niche. Le profil
+  du compte (part dans la niche, sous-niches) accompagne toutes les sorties.
+- **La niche de Kairn est large** (validée par Romain le 29/09) : retenir ce
+  qu'on apprend, comme PRODUCT.md, qui segmente par le geste et non par
+  domaine. Cœur : mémorisation et méthodes pour retenir. Sous-niches :
+  révision (élèves et étudiants), langues, lecture, autoformation (tech, IA,
+  pro, cours en ligne), culture générale. Adjacent, collecté seulement sur
+  validation : productivité et prise de notes. Un compte peut couvrir
+  plusieurs sous-niches ; le classement admet « indéterminé ».
+- **Témoin externe** : une vidéo de la niche qui perce sur un compte hors
+  niche n'entre pas dans le calcul du lift (la médiane de son créateur
+  reflète une autre audience), mais elle est analysée à part pour vérifier
+  si elle utilise les mêmes codes que les gagnantes de la niche.
 - Découverte automatique ensuite : tout créateur qui produit une gagnante dans
   la veille devient candidat.
 
@@ -289,13 +363,24 @@ dépasse, on décide ensemble, poste par poste, en connaissant ce que chaque
 ## 9. Ce que le moteur produit
 
 1. **Bibliothèque de patterns** : pour chacun, description, lift, confiance,
-   fraîcheur, qualité d'audience, exemples (liens), formats où il marche.
+   fraîcheur, qualité d'audience, exemples (liens), formats où il marche,
+   comptes et sous-niches où il a été vu, et **déclinabilité** : sur combien
+   de sujets différents il a déjà été utilisé avec succès (ex. « N techniques
+   illégales pour X », décliné par un même créateur sur les maths, l'anglais,
+   la PACES…). Un pattern déclinable est une source de scripts en série.
 2. **Gabarits** : structures abstraites réutilisables, seconde par seconde.
-3. **Scripts prêts à tourner** pour Kairn, avec :
-   - les patterns utilisés en étiquettes ;
-   - le texte à dire, découpé par plan ;
-   - le texte à l'écran ;
-   - des consignes de tournage : ton, énergie, cadrage, durée par plan.
+3. **Scripts prêts à tourner** pour Kairn, par lots de 5 (souhait de Romain,
+   29/09) :
+   - essentiel : le **hook** et le **script** complets, à lire tels quels ;
+   - léger et facultatif : texte à l'écran, une ou deux indications de
+     tournage ; rien qui enferme ;
+   - chaque script indique d'où il vient : le pattern utilisé, les comptes
+     où il a été observé (avec leur sous-niche), son lift et sa confiance ;
+   - **régénération à la demande** à partir de la bibliothèque déjà
+     construite : quelques centimes par lot, sans recollecte ni nouvelle
+     analyse. La collecte et l'analyse lourdes se font une fois, puis une
+     mise à jour incrémentale (seulement les nouveaux contenus) de temps en
+     temps.
 4. **Carrousels** : même logique, transmise au studio.
 5. **Comparatif des sous-niches** : laquelle concentre le plus de
    surperformances, avec quelle qualité d'audience, et laquelle écrase les
@@ -316,26 +401,32 @@ Chaque semaine : comparaison des patterns sur ses propres posts. Un pattern
 qui marche chez les autres et pas chez lui est déclassé pour lui, pas
 supprimé de la bibliothèque.
 
+Réalisme : sur un compte neuf, la variance est énorme. Valider un pattern
+prend plusieurs semaines à 3-5 posts par semaine. Ne faire varier qu'un
+pattern à la fois.
+
 ---
 
 ## 11. Ordre de construction
 
-0. **Benchmark coût/qualité**, avant tout code du moteur, sur un petit jeu de
-   vidéos fixe (~20) :
-   - collecte : Apify (plusieurs actors) contre les alternatives (autres
-     API TikTok payantes, bibliothèques open source type yt-dlp, dépôts
-     GitHub qui couvrent déjà une partie de la chaîne) ;
-   - transcription : Groq contre les autres ;
-   - modèles, tâche par tâche (tri, classement du hook, lecture des images,
-     décomposition complète, commentaires, synthèse) : Anthropic contre les
-     modèles disponibles sur OpenRouter, y compris ceux qui lisent la vidéo
-     directement ;
-   - critère : le modèle le moins cher dont la qualité est jugée suffisante
-     sur le jeu de test, avec des sorties comparées côte à côte.
+0. **Benchmark coût/qualité** (en cours, voir section 0 et
+   `docs/phase-0-benchmark.md`), sur 20 contenus figés :
+   - modèles, tâche par tâche : hook verbal et structure (T1), 3 premières
+     secondes (T2, dont mosaïque et vidéo native), décomposition complète
+     (T3), commentaires (T4). Anthropic contre les modèles d'OpenRouter ;
+   - transcription : Groq seulement, `whisper-large-v3` contre `-turbo` ;
+   - collecte : pas de comparaison d'outils (gain maximal ~4-5 $ sur la
+     grosse passe, pour beaucoup de fragilité) ; on vérifie seulement que
+     la collecte donne les champs utiles. On cherchera une alternative
+     seulement s'il manque un champ important ;
+   - classement dans la grille et synthèse : non testables sans grille ni
+     données, reportés au pilote ;
+   - critère : le modèle le moins cher dont la qualité est jugée suffisante,
+     avec grille or remplie par Romain et jugement à l'aveugle.
    Rapport chiffré, décision de Romain avant la suite.
 1. **Pilote** sur 2 créateurs, 50 contenus chacun :
    valider la grille de classement, les coûts réels, la qualité des
-   extractions. Ajuster.
+   extractions, le seuil d'âge de 7 jours. Ajuster.
    **Et trancher 30 ou 50 contenus par créateur** : on refait l'analyse du
    pilote sur les 30 plus récents seulement, et on compare. Si les
    conclusions sont les mêmes, la grosse passe se fait à 30 (environ 40 %
@@ -360,6 +451,9 @@ la boucle a besoin de données de ses propres posts dès le début.
   devient un jour un service.
 - **Instagram** : les Reels reprennent largement les codes TikTok ; à ajouter
   une fois le moteur calibré.
+- **Changer d'outil de collecte** (yt-dlp, autre actor) : possible sans rien
+  casser, tant que la nouvelle source sort le format commun de
+  `lib/sources/`.
 
 ---
 
@@ -380,3 +474,7 @@ la boucle a besoin de données de ses propres posts dès le début.
   Code reçoit ses consignes phase par phase (benchmark, pilote, grosse
   passe…), jamais ce document comme liste de tâches.
 - Un seul compte par service. Pas de rotation de comptes gratuits.
+- Le moteur lit les contenus uniquement via le format commun de
+  `lib/sources/` : aucun appel Apify direct ailleurs.
+- Le moteur réutilise l'outillage vidéo Python existant (`video/`) au lieu de
+  le réécrire.
