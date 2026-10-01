@@ -80,28 +80,41 @@ export function utilisable(p) {
 const EXCLUS_BASE = new Set(["Recommandation ou offre"]); // ne pas recommander d'œuvres (§4c)
 const BASES_VECU = new Set(["Récit personnel", "Témoignage ou expérience personnelle"]); // vécu : seulement avec config/vecu.md
 const INGREDIENTS_OBLIGATOIRES = ["format:Face caméra gros plan", "promesse:facilite"]; // dans TOUS les scripts (§1)
-const CIBLE_CATEGORIE = { tendance: 3, signature: 2 }; // composition par défaut (§1), par niveau de BASE
-const rangNiveau = { replique: 3, tendance: 2, signature: 1, non_concluant: 0, a_eviter: -1 };
+// Ingrédients tendance pour « remonter » une base non_concluant à bonne audience (§2 bis). On évite
+// « promesse:eviter_erreur » qui entre en conflit avec la promesse:facilite obligatoire.
+const INGREDIENTS_TENDANCE = ["chiffre_hook:true", "ouverture:question", "public:tres_etroit", "promesse:eviter_erreur"];
+const COMS_NICHE_MIN_BASE = 0.45; // une base non_concluant n'est admise qu'au-dessus de ce taux
+const CIBLE_CATEGORIE = { tendance: 3, signature: 2 }; // composition par défaut
+
+/** Niveau « de quota » : signature à part, tout le reste (replique/tendance/non_concluant admis) = tendance. */
+const niveauQuota = (base) => (base.niveau === "signature" ? "signature" : "tendance");
+/** Catégorie AFFICHÉE d'un script : une base non_concluant devient « tendance (par ingrédients) ». */
+const categorieAffichee = (base) => (base.niveau === "non_concluant" ? "tendance (par ingrédients)" : base.niveau);
+const rangNiveau = { replique: 4, tendance: 3, signature: 2, non_concluant: 1, a_eviter: -1 };
 
 /**
- * Compose un lot de `taille` scripts (défaut 5). CATÉGORIE = niveau de la BASE (hook/structure), pas
- * des ingrédients. Face caméra + promesse:facilite sont OBLIGATOIRES dans chaque script. Cible par
- * défaut : 3 tendance + 2 signature. Exclut : a_eviter, déclinant/saturé (sauf signature),
- * divertissement, « Recommandation ou offre », le vécu (Récit personnel / Témoignage) sans
- * config/vecu.md, et les sujets déjà au registre. Une formule de hook (= base) par lot. Signale tout
- * écart dans `notes` ; rend la COMPOSITION RÉELLE.
+ * Compose un lot de `taille` scripts. CATÉGORIE affichée = niveau de la BASE (hook/structure), sauf
+ * une base `non_concluant` à forte audience (coms niche ≥ 45 %, hors a_eviter) qui est admise et
+ * devient « tendance (par ingrédients) » : elle reçoit alors ≥ 2 ingrédients tendance. Face caméra +
+ * promesse:facilite sont OBLIGATOIRES partout. Exclut : a_eviter, déclinant/saturé (sauf signature),
+ * divertissement (coms niche < 15 %), « Recommandation ou offre », le vécu sans config/vecu.md, les
+ * bases de `basesExclues`, et les SUJETS déjà au registre (la réutilisation d'un pattern sur un sujet
+ * neuf est autorisée). Une formule de hook par lot. Cible `cibleCategorie` ; rend la compo RÉELLE.
  */
-export function composerLot({ patterns, registre = [], sousNiches = SOUS_NICHES_DEFAUT, forcePattern = null, taille = 5, avecVecu = false }) {
+export function composerLot({ patterns, registre = [], sousNiches = SOUS_NICHES_DEFAUT, forcePattern = null, taille = 5, avecVecu = false, cibleCategorie = CIBLE_CATEGORIE, basesExclues = new Set() }) {
   const cle = (p) => `${p.axe}:${p.valeur}`;
+  const exclSet = basesExclues instanceof Set ? basesExclues : new Set(basesExclues);
   const pp = parClePatterns(patterns);
   const sujetsPris = new Set(registre.map((r) => (r.sujet ?? "").toLowerCase().trim()).filter(Boolean));
   const notes = [];
-  const exclue = (p) => EXCLUS_BASE.has(p.valeur) || (BASES_VECU.has(p.valeur) && !avecVecu);
-  const bases = patterns.filter((p) => ["hook", "structure"].includes(p.axe) && FORTS.has(p.niveau) && utilisable(p) && p.pertinence_kairn.public !== "divertissement" && !exclue(p));
+  const exclue = (p) => EXCLUS_BASE.has(p.valeur) || (BASES_VECU.has(p.valeur) && !avecVecu) || exclSet.has(cle(p));
+  const eligibleBase = (p) => FORTS.has(p.niveau) || (p.niveau === "non_concluant" && (p.qualite?.coms_niche ?? 0) >= COMS_NICHE_MIN_BASE);
+  const bases = patterns.filter((p) => ["hook", "structure"].includes(p.axe) && eligibleBase(p) && utilisable(p) && p.pertinence_kairn.public !== "divertissement" && !exclue(p));
 
   const obligatoires = INGREDIENTS_OBLIGATOIRES.map((k) => pp[k]).filter(Boolean);
   const manquants = INGREDIENTS_OBLIGATOIRES.filter((k) => !pp[k]);
   if (manquants.length) notes.push(`ingrédient obligatoire absent de la bibliothèque : ${manquants.join(", ")}.`);
+  const ingTendanceDispo = INGREDIENTS_TENDANCE.map((k) => pp[k]).filter((p) => p && !INGREDIENTS_OBLIGATOIRES.includes(cle(p)));
 
   // Par base : un sujet (déclinaison) disponible par sous-niche, hors sujets déjà pris.
   const infos = bases.map((base) => {
@@ -111,27 +124,27 @@ export function composerLot({ patterns, registre = [], sousNiches = SOUS_NICHES_
       if (!sujet || sujetsPris.has(sujet.toLowerCase().trim())) continue;
       if (!parSn[sousNiche]) parSn[sousNiche] = sujet;
     }
-    return { base, parSn, niveau: base.niveau };
+    return { base, parSn, quota: niveauQuota(base) };
   }).filter((bi) => Object.keys(bi.parSn).length);
   const force = (bi) => cle(bi.base) === forcePattern || bi.base.valeur === forcePattern;
-  infos.sort((a, b) => (Number(force(b)) - Number(force(a))) || (rangNiveau[b.niveau] - rangNiveau[a.niveau]) || ((b.base.lift_median ?? 0) - (a.base.lift_median ?? 0)) || cle(a.base).localeCompare(cle(b.base)));
+  infos.sort((a, b) => (Number(force(b)) - Number(force(a))) || (rangNiveau[b.base.niveau] - rangNiveau[a.base.niveau]) || ((b.base.lift_median ?? 0) - (a.base.lift_median ?? 0)) || cle(a.base).localeCompare(cle(b.base)));
 
   const quotaSn = {}; for (const sn of sousNiches) quotaSn[sn] = (quotaSn[sn] ?? 0) + 1;
-  const quotaCat = { ...CIBLE_CATEGORIE };
+  const quotaCat = { ...cibleCategorie };
   const utilisees = new Set();
   const choisis = [];
-  const prendre = (bi, sn) => { choisis.push({ base: bi.base, sousNiche: sn, sujet: bi.parSn[sn], niveau: bi.niveau }); utilisees.add(cle(bi.base)); quotaSn[sn] -= 1; if (quotaCat[bi.niveau] != null) quotaCat[bi.niveau] -= 1; };
+  const prendre = (bi, sn) => { choisis.push({ base: bi.base, sousNiche: sn, sujet: bi.parSn[sn] }); utilisees.add(cle(bi.base)); quotaSn[sn] -= 1; if (quotaCat[bi.quota] != null) quotaCat[bi.quota] -= 1; };
   const libre = (bi) => !utilisees.has(cle(bi.base));
-  // 1) honorer la cible de catégorie (3 tendance, 2 signature) en visant les sous-niches encore dues.
-  for (const niveauVoulu of Object.keys(quotaCat)) {
-    while (quotaCat[niveauVoulu] > 0 && choisis.length < taille) {
-      const sn = Object.keys(quotaSn).find((s) => quotaSn[s] > 0 && infos.some((b) => libre(b) && b.niveau === niveauVoulu && b.parSn[s]));
-      const bi = infos.find((b) => libre(b) && b.niveau === niveauVoulu && (sn ? b.parSn[sn] : Object.keys(b.parSn).length));
+  // 1) honorer la cible de catégorie en visant les sous-niches encore dues.
+  for (const catVoulue of Object.keys(quotaCat)) {
+    while (quotaCat[catVoulue] > 0 && choisis.length < taille) {
+      const sn = Object.keys(quotaSn).find((s) => quotaSn[s] > 0 && infos.some((b) => libre(b) && b.quota === catVoulue && b.parSn[s]));
+      const bi = infos.find((b) => libre(b) && b.quota === catVoulue && (sn ? b.parSn[sn] : Object.keys(b.parSn).length));
       if (!bi) break;
       prendre(bi, sn ?? Object.keys(bi.parSn)[0]);
     }
   }
-  // 2) repli : compléter jusqu'à `taille` avec n'importe quelle base restante (sous-niche encore due d'abord).
+  // 2) repli : compléter jusqu'à `taille` avec n'importe quelle base restante (sous-niche due d'abord).
   while (choisis.length < taille) {
     const sn = Object.keys(quotaSn).find((s) => quotaSn[s] > 0 && infos.some((b) => libre(b) && b.parSn[s]));
     const bi = infos.find((b) => libre(b) && (sn ? b.parSn[sn] : Object.keys(b.parSn).length));
@@ -139,12 +152,21 @@ export function composerLot({ patterns, registre = [], sousNiches = SOUS_NICHES_
     prendre(bi, sn ?? Object.keys(bi.parSn)[0]);
   }
 
-  // Catégorie = niveau de la base ; ingrédients obligatoires sur TOUS les scripts.
-  const scripts = choisis.map((c) => ({ base: c.base, sousNiche: c.sousNiche, sujet: c.sujet, categorie: c.niveau, ingredients: obligatoires, patterns: [cle(c.base), ...obligatoires.map(cle)] }));
+  // Ingrédients : obligatoires partout ; +2 ingrédients tendance pour une base non_concluant.
+  const scripts = choisis.map((c) => {
+    let ing = obligatoires;
+    if (c.base.niveau === "non_concluant") {
+      const tend = ingTendanceDispo.slice(0, 2);
+      if (tend.length < 2) notes.push(`base non_concluant « ${c.base.valeur} » : moins de 2 ingrédients tendance disponibles.`);
+      ing = [...obligatoires, ...tend];
+    }
+    return { base: c.base, sousNiche: c.sousNiche, sujet: c.sujet, categorie: categorieAffichee(c.base), ingredients: ing, patterns: [cle(c.base), ...ing.map(cle)] };
+  });
 
   const parCategorie = scripts.reduce((a, s) => ((a[s.categorie] = (a[s.categorie] ?? 0) + 1), a), {});
-  if (scripts.length < taille) notes.push(`seulement ${scripts.length}/${taille} scripts composables (bases éligibles ou sujets épuisés) — vivier insuffisant.`);
-  for (const niv of Object.keys(CIBLE_CATEGORIE)) if ((parCategorie[niv] ?? 0) !== CIBLE_CATEGORIE[niv]) notes.push(`catégorie « ${niv} » : ${parCategorie[niv] ?? 0} au lieu de ${CIBLE_CATEGORIE[niv]} visé (vivier de bases ${niv} mince).`);
+  if (scripts.length < taille) notes.push(`seulement ${scripts.length}/${taille} scripts composables (bases éligibles ou sujets épuisés).`);
+  const parQuota = choisis.reduce((a, c) => ((a[niveauQuota(c.base)] = (a[niveauQuota(c.base)] ?? 0) + 1), a), {});
+  for (const q of Object.keys(cibleCategorie)) if ((parQuota[q] ?? 0) !== cibleCategorie[q]) notes.push(`catégorie « ${q} » : ${parQuota[q] ?? 0} au lieu de ${cibleCategorie[q]} visé.`);
   const nParSn = {}; for (const s of scripts) nParSn[s.sousNiche] = (nParSn[s.sousNiche] ?? 0) + 1;
   return { scripts, notes, repartition: { parSousNiche: nParSn, parCategorie } };
 }
@@ -377,17 +399,21 @@ export function marquerScript(dataDir, id, statut, url) {
  * Génère un lot (ou régénère un script). Dry-run : compose seulement, estime le coût, n'écrit rien.
  * `regenerer` = id d'un script existant à remplacer (garde les autres).
  */
-export async function executerGenerateur({ dataDir, racineVeille, config, cles, budget, dryRun, sousNiche, forcePattern, regenerer }) {
+export async function executerGenerateur({ dataDir, racineVeille, config, cles, budget, dryRun, sousNiche, forcePattern, taille = 5, cibleCategorie, basesExclues, sousNichesVoulues, ajustements = {} }) {
   const { patterns } = chargerBibliotheque(dataDir);
   const kairn = chargerKairn(racineVeille);
   const registre = chargerRegistre(dataDir);
-  const racineScripts = join(racineVeille, "..", "scripts");
 
   const avecVecu = existsSync(join(racineVeille, "config", "vecu.md"));
-  const sousNiches = sousNiche ? Array(5).fill(sousNiche) : SOUS_NICHES_DEFAUT;
+  const sousNiches = sousNichesVoulues ?? (sousNiche ? Array(taille).fill(sousNiche) : SOUS_NICHES_DEFAUT);
   const motsParSeconde = config.pilote?.generateur?.motsParSeconde ?? 2.6;
   const dejaToures = new Set(registre.filter((r) => r.statut !== "a_tourner").flatMap((r) => r.patterns ?? []));
-  const lot = composerLot({ patterns, registre, sousNiches, forcePattern, avecVecu });
+  const lot = composerLot({ patterns, registre, sousNiches, forcePattern, avecVecu, taille, cibleCategorie, basesExclues });
+  // Ajustements ciblés (sous-niche/sujet imposés par base) : compo précise demandée par Romain.
+  for (const s of lot.scripts) {
+    const a = ajustements[`${s.base.axe}:${s.base.valeur}`];
+    if (a) { if (a.sousNiche) s.sousNiche = a.sousNiche; if (a.sujet) s.sujet = a.sujet; }
+  }
   // pour chaque script, durée/mots cible (débit = constante de config, recalibrée plus tard)
   for (const s of lot.scripts) Object.assign(s, dureeEtMots(dataDir, s.base, motsParSeconde));
   // « un seul pattern nouveau vs déjà tournés » : note indicative (registre vide au 1er lot)
@@ -432,9 +458,15 @@ export async function executerGenerateur({ dataDir, racineVeille, config, cles, 
     });
   }
   ecrireRegistre(dataDir, registre);
+  // Rendu du lot COMPLET (scripts gardés + nouveaux) depuis le registre, avec les notes de composition.
+  const pp = parClePatterns(patterns);
+  const tousDuLot = registre.filter((r) => r.lot === date).map((r) => scriptDepuisEntree(r, pp));
+  const parCategorie = tousDuLot.reduce((a, s) => ((a[s.categorie] = (a[s.categorie] ?? 0) + 1), a), {});
+  const parSousNiche = tousDuLot.reduce((a, s) => ((a[s.sousNiche] = (a[s.sousNiche] ?? 0) + 1), a), {});
+  const racineScripts = join(racineVeille, "..", "scripts");
   mkdirSync(racineScripts, { recursive: true });
   const cheminMd = join(racineScripts, `lot-${date}.md`);
-  writeFileSync(cheminMd, rendreLotMd(lot, date));
+  writeFileSync(cheminMd, rendreLotMd({ scripts: tousDuLot, notes: lot.notes, repartition: { parCategorie, parSousNiche } }, date));
   return { lot, cheminMd, aVerifier: lot.scripts.filter((s) => s.redaction?.statut === "a_verifier").length };
 }
 
