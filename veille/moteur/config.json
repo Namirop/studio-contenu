@@ -90,6 +90,7 @@
     "contrastesPct": 0.15,
     "plafondApifyFiltreUsd": 2,
     "grille": { "modele": "anthropic/claude-sonnet-5.5", "version": "v3", "parCreateurMax": 12 },
-    "passe2": { "monoModele": true, "limiteMinutes": 45 }
+    "passe2": { "monoModele": true, "limiteMinutes": 45 },
+    "generateur": { "motsParSeconde": 2.6, "plafondUsdParLot": 0.5, "estimationUsdParScript": 0.09 }
   }
 }

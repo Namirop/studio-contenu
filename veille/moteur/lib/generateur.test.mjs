@@ -33,23 +33,30 @@ test("utilisable : face caméra, pas à éviter, pas déclinant/saturé sauf sig
   assert.equal(utilisable(base("hook", "E", "signature", { fraicheur: "saturé" })), true); // signature exempté
 });
 
-test("composerLot : exclut divertissement/a_eviter/non-tournable, formules distinctes, 1 signature pur", () => {
+test("composerLot : catégorie = niveau de la base, exclusions, formules distinctes, ingrédients obligatoires", () => {
   const patterns = [
     base("structure", "S1", "tendance", { decl: ["réviser le bac (révision)", "vocabulaire anglais (langues)", "mémoriser un cours (mémoire)"] }),
     base("hook", "H1", "signature", { decl: ["fiches de révision", "liste de verbes anglais", "retenir des dates"] }),
     base("hook", "Hdiv", "tendance", { public: "divertissement", decl: ["un fait sur l'espace"] }),
     base("hook", "Hbad", "tendance", { tournable: "non", decl: ["x"] }),
     base("hook", "Hev", "a_eviter", { decl: ["y"] }),
+    base("hook", "Recommandation ou offre", "signature", { decl: ["un film à voir"] }), // exclu (§4c)
+    base("structure", "Récit personnel", "signature", { decl: ["mon parcours de révision"] }), // exclu sans vecu.md
+    ing("format", "Face caméra gros plan", "replique"),
     ing("promesse", "facilite", "replique"),
-    ing("chiffre_hook", "true", "tendance"),
   ];
   const { scripts } = composerLot({ patterns, taille: 5 });
   const bases = scripts.map((s) => s.base.valeur);
   assert.equal(new Set(bases).size, bases.length); // formules de hook distinctes
-  for (const x of ["Hdiv", "Hbad", "Hev"]) assert.ok(!bases.includes(x)); // exclusions
+  for (const x of ["Hdiv", "Hbad", "Hev", "Recommandation ou offre", "Récit personnel"]) assert.ok(!bases.includes(x));
   assert.deepEqual([...bases].sort(), ["H1", "S1"]); // seules 2 bases éligibles
-  const sig = scripts.find((s) => s.categorie === "signature");
-  assert.ok(sig && sig.ingredients.length === 0); // signature pur = pattern seul
+  for (const s of scripts) { // catégorie = niveau de la base, ingrédients obligatoires présents
+    assert.equal(s.categorie, s.base.niveau);
+    assert.ok(s.ingredients.some((i) => i.axe === "format") && s.ingredients.some((i) => i.axe === "promesse"));
+  }
+  // Récit personnel réactivé si vecu.md fourni
+  const avecVecu = composerLot({ patterns, taille: 5, avecVecu: true }).scripts.map((s) => s.base.valeur);
+  assert.ok(avecVecu.includes("Récit personnel"));
 });
 
 test("composerLot : un sujet déjà au registre est exclu", () => {

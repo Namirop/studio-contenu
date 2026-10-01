@@ -77,30 +77,33 @@ export function utilisable(p) {
   return true;
 }
 
-/** Catégorie d'une combinaison = niveau le plus fort entre la base et ses ingrédients. */
-function categorie(base, ingredients) {
-  const niveaux = [base.niveau, ...ingredients.map((i) => i.niveau)];
-  if (niveaux.includes("replique")) return "replique";
-  if (niveaux.includes("tendance")) return "tendance";
-  return "signature";
-}
+const EXCLUS_BASE = new Set(["Recommandation ou offre"]); // ne pas recommander d'œuvres (§4c)
+const BASES_VECU = new Set(["Récit personnel", "Témoignage ou expérience personnelle"]); // vécu : seulement avec config/vecu.md
+const INGREDIENTS_OBLIGATOIRES = ["format:Face caméra gros plan", "promesse:facilite"]; // dans TOUS les scripts (§1)
+const CIBLE_CATEGORIE = { tendance: 3, signature: 2 }; // composition par défaut (§1), par niveau de BASE
+const rangNiveau = { replique: 3, tendance: 2, signature: 1, non_concluant: 0, a_eviter: -1 };
 
 /**
- * Compose un lot de `taille` scripts (défaut 5). Déterministe. Rend { scripts, notes } où chaque
- * script = { base, ingredients, sousNiche, sujet, categorie, patterns:[clés] }. Respecte autant que
- * possible la répartition (3 replique/tendance, 1 signature, 1 libre) et les sous-niches ; signale
- * tout assouplissement dans `notes` plutôt que d'échouer.
+ * Compose un lot de `taille` scripts (défaut 5). CATÉGORIE = niveau de la BASE (hook/structure), pas
+ * des ingrédients. Face caméra + promesse:facilite sont OBLIGATOIRES dans chaque script. Cible par
+ * défaut : 3 tendance + 2 signature. Exclut : a_eviter, déclinant/saturé (sauf signature),
+ * divertissement, « Recommandation ou offre », le vécu (Récit personnel / Témoignage) sans
+ * config/vecu.md, et les sujets déjà au registre. Une formule de hook (= base) par lot. Signale tout
+ * écart dans `notes` ; rend la COMPOSITION RÉELLE.
  */
-export function composerLot({ patterns, registre = [], sousNiches = SOUS_NICHES_DEFAUT, forcePattern = null, taille = 5 }) {
+export function composerLot({ patterns, registre = [], sousNiches = SOUS_NICHES_DEFAUT, forcePattern = null, taille = 5, avecVecu = false }) {
   const cle = (p) => `${p.axe}:${p.valeur}`;
+  const pp = parClePatterns(patterns);
   const sujetsPris = new Set(registre.map((r) => (r.sujet ?? "").toLowerCase().trim()).filter(Boolean));
   const notes = [];
-  const bases = patterns.filter((p) => ["hook", "structure"].includes(p.axe) && FORTS.has(p.niveau) && utilisable(p) && p.pertinence_kairn.public !== "divertissement");
-  const ingredientsDispo = patterns.filter((p) => INGREDIENTS_AXES.has(p.axe) && ["replique", "tendance"].includes(p.niveau) && p.pertinence_kairn.tournable === "oui");
+  const exclue = (p) => EXCLUS_BASE.has(p.valeur) || (BASES_VECU.has(p.valeur) && !avecVecu);
+  const bases = patterns.filter((p) => ["hook", "structure"].includes(p.axe) && FORTS.has(p.niveau) && utilisable(p) && p.pertinence_kairn.public !== "divertissement" && !exclue(p));
 
-  // Par base : un sujet (déclinaison) disponible par sous-niche, hors sujets déjà pris. Une base peut
-  // donc servir plusieurs sous-niches, mais ne sera utilisée qu'une fois (formule de hook unique).
-  const rangBase = { replique: 3, tendance: 2, signature: 1 };
+  const obligatoires = INGREDIENTS_OBLIGATOIRES.map((k) => pp[k]).filter(Boolean);
+  const manquants = INGREDIENTS_OBLIGATOIRES.filter((k) => !pp[k]);
+  if (manquants.length) notes.push(`ingrédient obligatoire absent de la bibliothèque : ${manquants.join(", ")}.`);
+
+  // Par base : un sujet (déclinaison) disponible par sous-niche, hors sujets déjà pris.
   const infos = bases.map((base) => {
     const parSn = {};
     for (const decl of base.redaction?.declinaisons_kairn ?? []) {
@@ -108,49 +111,42 @@ export function composerLot({ patterns, registre = [], sousNiches = SOUS_NICHES_
       if (!sujet || sujetsPris.has(sujet.toLowerCase().trim())) continue;
       if (!parSn[sousNiche]) parSn[sousNiche] = sujet;
     }
-    return { base, parSn, cat: categorie(base, []) };
+    return { base, parSn, niveau: base.niveau };
   }).filter((bi) => Object.keys(bi.parSn).length);
-  // Forcer d'abord (si --pattern), puis combos forts, puis signature, puis le reste.
-  infos.sort((a, b) => (Number(cle(b.base) === forcePattern || b.base.valeur === forcePattern) - Number(cle(a.base) === forcePattern || a.base.valeur === forcePattern))
-    || (rangBase[b.cat] - rangBase[a.cat]) || ((b.base.lift_median ?? 0) - (a.base.lift_median ?? 0)) || cle(a.base).localeCompare(cle(b.base)));
+  const force = (bi) => cle(bi.base) === forcePattern || bi.base.valeur === forcePattern;
+  infos.sort((a, b) => (Number(force(b)) - Number(force(a))) || (rangNiveau[b.niveau] - rangNiveau[a.niveau]) || ((b.base.lift_median ?? 0) - (a.base.lift_median ?? 0)) || cle(a.base).localeCompare(cle(b.base)));
 
-  const quota = {}; for (const sn of sousNiches) quota[sn] = (quota[sn] ?? 0) + 1;
+  const quotaSn = {}; for (const sn of sousNiches) quotaSn[sn] = (quotaSn[sn] ?? 0) + 1;
+  const quotaCat = { ...CIBLE_CATEGORIE };
   const utilisees = new Set();
   const choisis = [];
-  const prendreBase = (bi, sn) => { choisis.push({ base: bi.base, sousNiche: sn, sujet: bi.parSn[sn], cat: bi.cat }); utilisees.add(cle(bi.base)); quota[sn] = (quota[sn] ?? 0) - 1; };
-  // 1) remplir le quota par correspondance exacte sous-niche.
-  for (const sn of Object.keys(quota)) {
-    while (quota[sn] > 0 && choisis.length < taille) {
-      const bi = infos.find((b) => !utilisees.has(cle(b.base)) && b.parSn[sn]);
+  const prendre = (bi, sn) => { choisis.push({ base: bi.base, sousNiche: sn, sujet: bi.parSn[sn], niveau: bi.niveau }); utilisees.add(cle(bi.base)); quotaSn[sn] -= 1; if (quotaCat[bi.niveau] != null) quotaCat[bi.niveau] -= 1; };
+  const libre = (bi) => !utilisees.has(cle(bi.base));
+  // 1) honorer la cible de catégorie (3 tendance, 2 signature) en visant les sous-niches encore dues.
+  for (const niveauVoulu of Object.keys(quotaCat)) {
+    while (quotaCat[niveauVoulu] > 0 && choisis.length < taille) {
+      const sn = Object.keys(quotaSn).find((s) => quotaSn[s] > 0 && infos.some((b) => libre(b) && b.niveau === niveauVoulu && b.parSn[s]));
+      const bi = infos.find((b) => libre(b) && b.niveau === niveauVoulu && (sn ? b.parSn[sn] : Object.keys(b.parSn).length));
       if (!bi) break;
-      prendreBase(bi, sn);
+      prendre(bi, sn ?? Object.keys(bi.parSn)[0]);
     }
   }
-  // 2) repli : compléter jusqu'à `taille` avec n'importe quelle base/sous-niche restante.
+  // 2) repli : compléter jusqu'à `taille` avec n'importe quelle base restante (sous-niche encore due d'abord).
   while (choisis.length < taille) {
-    const bi = infos.find((b) => !utilisees.has(cle(b.base)));
+    const sn = Object.keys(quotaSn).find((s) => quotaSn[s] > 0 && infos.some((b) => libre(b) && b.parSn[s]));
+    const bi = infos.find((b) => libre(b) && (sn ? b.parSn[sn] : Object.keys(b.parSn).length));
     if (!bi) break;
-    prendreBase(bi, Object.keys(bi.parSn)[0]);
+    prendre(bi, sn ?? Object.keys(bi.parSn)[0]);
   }
 
-  // Catégories : UN script signature pur (base signature, sans ingrédient fort) pour tester le
-  // pattern seul ; les autres reçoivent 1-2 ingrédients forts (variés) → replique/tendance.
-  const pool = ingredientsDispo.filter((i) => i.pertinence_kairn.public !== "divertissement");
-  const idxSig = choisis.findIndex((c) => c.base.niveau === "signature");
-  const scripts = choisis.map((c, i) => {
-    if (i === idxSig) return { ...c, ingredients: [], categorie: "signature", patterns: [cle(c.base)] };
-    const ing = pool.length ? [pool[i % pool.length], pool[(i + 1) % pool.length]].filter((v, j, a) => a.indexOf(v) === j) : [];
-    return { ...c, ingredients: ing, categorie: categorie(c.base, ing), patterns: [cle(c.base), ...ing.map(cle)] };
-  });
+  // Catégorie = niveau de la base ; ingrédients obligatoires sur TOUS les scripts.
+  const scripts = choisis.map((c) => ({ base: c.base, sousNiche: c.sousNiche, sujet: c.sujet, categorie: c.niveau, ingredients: obligatoires, patterns: [cle(c.base), ...obligatoires.map(cle)] }));
 
-  const nForts = scripts.filter((s) => ["replique", "tendance"].includes(s.categorie)).length;
-  if (nForts < 3) notes.push(`seulement ${nForts} combo(s) replique/tendance (vivier mince).`);
-  if (idxSig < 0) notes.push("aucune base signature distincte pour le script de test (remplacé par un combo fort).");
-  if (scripts.length < taille) notes.push(`seulement ${scripts.length}/${taille} scripts composables (bases ou sujets épuisés) — vivier insuffisant.`);
+  const parCategorie = scripts.reduce((a, s) => ((a[s.categorie] = (a[s.categorie] ?? 0) + 1), a), {});
+  if (scripts.length < taille) notes.push(`seulement ${scripts.length}/${taille} scripts composables (bases éligibles ou sujets épuisés) — vivier insuffisant.`);
+  for (const niv of Object.keys(CIBLE_CATEGORIE)) if ((parCategorie[niv] ?? 0) !== CIBLE_CATEGORIE[niv]) notes.push(`catégorie « ${niv} » : ${parCategorie[niv] ?? 0} au lieu de ${CIBLE_CATEGORIE[niv]} visé (vivier de bases ${niv} mince).`);
   const nParSn = {}; for (const s of scripts) nParSn[s.sousNiche] = (nParSn[s.sousNiche] ?? 0) + 1;
-  if (JSON.stringify(nParSn) !== JSON.stringify(Object.fromEntries(Object.entries({ revision: sousNiches.filter((x) => x === "revision").length, langues: sousNiches.filter((x) => x === "langues").length, memoire: sousNiches.filter((x) => x === "memoire").length }).filter(([, v]) => v))))
-    notes.push(`répartition sous-niches ${JSON.stringify(nParSn)} au lieu de la cible (vivier mince).`);
-  return { scripts, notes, repartition: { parSousNiche: nParSn, parCategorie: scripts.reduce((a, s) => ((a[s.categorie] = (a[s.categorie] ?? 0) + 1), a), {}) } };
+  return { scripts, notes, repartition: { parSousNiche: nParSn, parCategorie } };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -159,13 +155,16 @@ export function composerLot({ patterns, registre = [], sousNiches = SOUS_NICHES_
 
 const lireAnalyse = (dataDir, id) => { const f = join(dataDir, "analyse", `${id}.json`); return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : null; };
 
-/** Durée visée (médiane des réussites, bornée 25-60 s) et nombre de mots cible (durée × débit médian). */
-export function dureeEtMots(dataDir, base) {
+/**
+ * Durée visée (médiane des réussites du pattern, bornée 30-60 s) et nombre de mots cible = durée ×
+ * `motsParSeconde` (CONSTANTE de config, 2,6 par défaut, à recalibrer plus tard sur les posts de
+ * Romain). Plafond ~155 mots (60 s). Le garde-fou ±15 % s'applique à cette cible.
+ */
+export function dureeEtMots(dataDir, base, motsParSeconde = 2.6) {
   const ids = (base.exemples_reussis ?? []).map((e) => e.id);
   const an = ids.map((id) => lireAnalyse(dataDir, id)).filter(Boolean);
-  const duree = Math.max(25, Math.min(60, mediane(an.map((a) => a.duree_s).filter((x) => x > 0)) ?? 40));
-  const mps = mediane(an.map((a) => a.debit?.motsParSeconde).filter((x) => x > 0)) ?? 2.8;
-  return { dureeS: Math.round(duree), motsCible: Math.round(duree * mps), motsParSeconde: Number(mps.toFixed(2)) };
+  const duree = Math.max(30, Math.min(60, mediane(an.map((a) => a.duree_s).filter((x) => x > 0)) ?? 45));
+  return { dureeS: Math.round(duree), motsCible: Math.round(duree * motsParSeconde), motsParSeconde };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -208,14 +207,20 @@ export function verifierScript(sortie, { indexPlagiat, kairn, motsCible }) {
   return { ok: true, mots: n };
 }
 
-const schemaLuna = z.object({ hors_liste: z.boolean(), detail: z.string() });
-/** Contrôle Luna oui/non : le script attribue-t-il à Kairn une promesse hors de la liste autorisée ? */
-export async function controleProduitLuna({ sortie, kairn, cle, appeler }) {
-  const prompt = `Voici un script vidéo. La SEULE chose qu'on a le droit d'affirmer au sujet de l'app « Kairn » est :\n« ${kairn.fait} »\n` +
-    `Kairn n'est PAS : ${kairn.nest_pas.join(" ; ")}. Interdits : ${kairn.interdits.join(" ; ")}.\n\n` +
-    `Script :\n${texteParle(sortie)}\n\nLe script attribue-t-il à Kairn une promesse ou une caractéristique HORS de cette liste ? Réponds en JSON {hors_liste, detail}.`;
-  const r = await appeler({ cle, modele: LUNA, schema: schemaLuna, schemaNom: "controle_kairn", maxSortie: 300, temperature: 0, messages: [{ role: "user", content: prompt }] });
-  return { horsListe: r.valeur.hors_liste === true, detail: r.valeur.detail, coutUsd: r.coutUsd ?? 0 };
+const schemaLuna = z.object({ hors_liste: z.boolean(), sous_niche: z.enum(["revision", "langues", "memoire", "autre"]), detail: z.string() });
+/**
+ * Contrôle Luna (un appel) : (1) le script attribue-t-il à Kairn une promesse HORS de la liste
+ * autorisée ? (2) à quelle sous-niche le SUJET appartient-il vraiment (§3) ? Rend { horsListe,
+ * sousNiche, detail, coutUsd }.
+ */
+export async function controleProduitLuna({ sortie, sousNicheVisee, kairn, cle, appeler }) {
+  const prompt = `Voici un script vidéo court pour apprendre.\n` +
+    `La SEULE chose qu'on a le droit d'affirmer sur l'app « Kairn » : « ${kairn.fait} ». Kairn n'est PAS : ${kairn.nest_pas.join(" ; ")}. Interdits : ${kairn.interdits.join(" ; ")}.\n\n` +
+    `Script :\n${texteParle(sortie)}\n\n` +
+    `Réponds en JSON : hors_liste = true si le script attribue à Kairn une promesse/caractéristique hors de la liste ; ` +
+    `sous_niche = la sous-niche RÉELLE du sujet parmi revision (méthodes d'étude, examens), langues (apprendre une langue), memoire (mémorisation, répétition espacée), autre ; detail = une courte justification. (Sous-niche visée annoncée : ${sousNicheVisee}.)`;
+  const r = await appeler({ cle, modele: LUNA, schema: schemaLuna, schemaNom: "controle_kairn", maxSortie: 400, temperature: 0, messages: [{ role: "user", content: prompt }] });
+  return { horsListe: r.valeur.hors_liste === true, sousNiche: r.valeur.sous_niche, detail: r.valeur.detail, coutUsd: r.coutUsd ?? 0 };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -253,6 +258,8 @@ export function promptScript({ combinaison, kairn, dureeS, motsCible }) {
     `- tous les éléments annoncés sont donnés, chacun avec un exemple concret ;`,
     `- kairn apparaît comme l'OUTIL de la méthode, brièvement, dans le corps ou juste avant la fin, jamais comme une vente ;`,
     `- la fin est une action liée au contenu (question à laquelle répondre en commentaire, mini-quiz, « enregistre et reviens-y dans trois jours »), jamais « abonne-toi » ni un entonnoir ;`,
+    `- tournable avec RIEN d'autre que : le visage face caméra, du texte à l'écran, et une capture d'écran de Kairn. N'exige aucun extrait de série, de film, ni aucune image externe ;`,
+    `- une SEULE langue étrangère dans le script (ne mélange pas, par exemple, anglais et espagnol) ;`,
     `- AUCUNE statistique ni pourcentage ; les seuls nombres admis sont le nombre d'éléments annoncés et les intervalles de révision (demain, dans trois jours, une semaine). Écris les nombres en toutes lettres.`,
     ``,
     `Rends un JSON STRICT : hook (0-3 s), texte_ecran (titre affiché au début), script (texte complet à lire, paragraphes courts), fin (dernière phrase, séparée), indication_tournage (une ligne, ou vide).`,
@@ -269,10 +276,10 @@ async function produireScript({ combinaison, kairn, dureeS, motsCible, indexPlag
     derniere = r.valeur;
     const v = verifierScript(r.valeur, { indexPlagiat, kairn, motsCible });
     if (!v.ok) { raison = v.raison; continue; }
-    const luna = await controleProduitLuna({ sortie: r.valeur, kairn, cle, appeler });
+    const luna = await controleProduitLuna({ sortie: r.valeur, sousNicheVisee: combinaison.sousNiche, kairn, cle, appeler });
     cout += luna.coutUsd;
     if (luna.horsListe) { raison = `promesse hors liste (Luna) : ${luna.detail}`; continue; }
-    return { valeur: { ...r.valeur, statut: "ok", mots: v.mots }, coutUsd: cout };
+    return { valeur: { ...r.valeur, statut: "ok", mots: v.mots, sousNicheReelle: luna.sousNiche }, coutUsd: cout };
   }
   return { valeur: { ...derniere, statut: "a_verifier", raison }, coutUsd: cout };
 }
@@ -320,6 +327,41 @@ export function rendreLotMd(lot, dateStr) {
 
 const dateDuJour = () => new Date().toISOString().slice(0, 10);
 
+/** Importe docs/scripts-lot-1.md dans le registre (statut a_tourner). Idempotent (saute les ids déjà là). */
+export function importerLot1(dataDir, racineVeille) {
+  const chemin = join(racineVeille, "docs", "scripts-lot-1.md");
+  if (!existsSync(chemin)) return { importes: [], raison: "docs/scripts-lot-1.md absent" };
+  const md = readFileSync(chemin, "utf8");
+  const entrees = [];
+  for (const b of md.split(/^## Script\s+/m).slice(1)) {
+    const ligne1 = b.split("\n")[0];
+    const num = (ligne1.match(/^(\d+)/) ?? [])[1];
+    if (!num) continue;
+    const titre = ligne1.replace(/^\d+\s*[—-]\s*/, "").trim();
+    const ecran = (b.match(/Texte à l'écran[^\n]*?:\s*\*{0,2}\s*(.+)/) ?? [])[1]?.replace(/\*+$/, "").trim() ?? null;
+    const aDire = (b.split(/\*\*À dire\*\*\s*:?/)[1] ?? "");
+    const texte = aDire.split("\n").filter((l) => l.trim().startsWith(">")).map((l) => l.replace(/^>\s?/, "").trim()).filter(Boolean).join("\n\n");
+    entrees.push({ id: `L1-S${num}`, lot: "lot-1", sujet: titre, texte_ecran: ecran, patterns: [], statut: "a_tourner", redaction: texte ? { statut: "importe", script: texte, texte_ecran: ecran } : null, url: null, publieLe: null, j2: {}, j7: {} });
+  }
+  const registre = chargerRegistre(dataDir);
+  const existants = new Set(registre.map((r) => r.id));
+  const importes = entrees.filter((e) => !existants.has(e.id));
+  ecrireRegistre(dataDir, [...registre, ...importes]);
+  return { importes };
+}
+
+/** Réécrit le markdown d'un lot depuis le registre, sans aucun appel modèle (après édition/suppression). */
+export function reRendreLot(dataDir, racineVeille, date) {
+  const { patterns } = chargerBibliotheque(dataDir);
+  const pp = parClePatterns(patterns);
+  const duLot = chargerRegistre(dataDir).filter((r) => r.lot === date).map((r) => scriptDepuisEntree(r, pp));
+  const dir = join(racineVeille, "..", "scripts");
+  mkdirSync(dir, { recursive: true });
+  const chemin = join(dir, `lot-${date}.md`);
+  writeFileSync(chemin, rendreLotMd({ scripts: duLot, notes: [], repartition: { parSousNiche: {}, parCategorie: {} } }, date));
+  return chemin;
+}
+
 /** Marque un script du registre (statut + url). Rend le registre mis à jour ou lève si introuvable. */
 export function marquerScript(dataDir, id, statut, url) {
   const registre = chargerRegistre(dataDir);
@@ -341,11 +383,13 @@ export async function executerGenerateur({ dataDir, racineVeille, config, cles, 
   const registre = chargerRegistre(dataDir);
   const racineScripts = join(racineVeille, "..", "scripts");
 
+  const avecVecu = existsSync(join(racineVeille, "config", "vecu.md"));
   const sousNiches = sousNiche ? Array(5).fill(sousNiche) : SOUS_NICHES_DEFAUT;
+  const motsParSeconde = config.pilote?.generateur?.motsParSeconde ?? 2.6;
   const dejaToures = new Set(registre.filter((r) => r.statut !== "a_tourner").flatMap((r) => r.patterns ?? []));
-  const lot = composerLot({ patterns, registre, sousNiches, forcePattern });
-  // pour chaque script, durée/mots cible
-  for (const s of lot.scripts) Object.assign(s, dureeEtMots(dataDir, s.base));
+  const lot = composerLot({ patterns, registre, sousNiches, forcePattern, avecVecu });
+  // pour chaque script, durée/mots cible (débit = constante de config, recalibrée plus tard)
+  for (const s of lot.scripts) Object.assign(s, dureeEtMots(dataDir, s.base, motsParSeconde));
   // « un seul pattern nouveau vs déjà tournés » : note indicative (registre vide au 1er lot)
   for (const s of lot.scripts) s.nouveaux = s.patterns.filter((p) => !dejaToures.has(p)).length;
 
@@ -367,6 +411,14 @@ export async function executerGenerateur({ dataDir, racineVeille, config, cles, 
     const res = await produireScript({ combinaison: s, kairn, dureeS: s.dureeS, motsCible: s.motsCible, indexPlagiat, cle: cles.openrouter, appeler });
     budget.ajouter("modeles", res.coutUsd ?? 0);
     s.redaction = res.valeur;
+    // Sous-niche vérifiée par Luna (§3) : on relabellise si le sujet appartient en réalité à une autre.
+    const reelle = res.valeur.sousNicheReelle;
+    if (reelle && ["revision", "langues", "memoire"].includes(reelle) && reelle !== s.sousNiche) {
+      lot.notes.push(`${s.id} : sous-niche corrigée ${s.sousNiche} → ${reelle} (contrôle Luna).`);
+      s.sousNiche = reelle;
+    } else if (reelle === "autre") {
+      lot.notes.push(`${s.id} : Luna juge le sujet hors des trois sous-niches (à vérifier).`);
+    }
     console.log(`[scripts] ${s.id} (${s.sousNiche}, ${s.categorie}) → ${s.redaction.statut} ${usd(budget.lignes.modeles - avant)}`);
   }
 
