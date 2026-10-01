@@ -90,7 +90,7 @@ export function replication(parCreateur, champ, { minEffectif = 5 } = {}) {
     else if (nCreateurs >= 4 && totalSup / nCreateurs >= 0.6) niveau = "tendance"; // majorité ↑, assez de comptes
     else if (nCreateurs === 1 && (ratioMedian ?? 0) >= 2) niveau = "signature"; // un seul créateur, fort
     else niveau = "non concluant";
-    out.push({ valeur, nCreateurs, ratioMedian, totalSup, totalInf, moitieA: a, moitieB: b, replique, niveau });
+    out.push({ valeur, nCreateurs, ratioMedian, totalSup, totalInf, moitieA: a, moitieB: b, replique, niveau, observations: obs });
   }
   return out.sort((x, y) => RANG[y.niveau] - RANG[x.niveau] || (y.ratioMedian ?? 0) - (x.ratioMedian ?? 0));
 }

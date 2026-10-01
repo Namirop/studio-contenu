@@ -71,12 +71,17 @@ export function partAutre(parCreateur) {
 }
 
 /** enregistrements / vues médian d'un lot de contenus (signal d'utilité, §4.7). null si indéterminé. */
-function enregParVue(contenus) {
+export function enregParVue(contenus) {
   return mediane(contenus.filter((c) => c.vues > 0).map((c) => c.enregistrements / c.vues));
 }
 
+/** partages / vues médian d'un lot de contenus (§4.7). null si indéterminé. */
+export function partageParVue(contenus) {
+  return mediane(contenus.filter((c) => c.vues > 0).map((c) => c.partages / c.vues));
+}
+
 /** Part de commentaires « liés à la niche » (question_app + intention_niche) sur les commentaires classés. */
-function partCommentairesNiche(contenus) {
+export function partCommentairesNiche(contenus) {
   let niche = 0, total = 0;
   for (const c of contenus) {
     if (!c.commentairesCats) continue;

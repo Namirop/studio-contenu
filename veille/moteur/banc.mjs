@@ -28,6 +28,7 @@ import { ecrireRapportArretA, estimerReste } from "./lib/arret-a.mjs";
 import { executerGrillePasse1, formaterGrille, digestPourGrille } from "./lib/grille.mjs";
 import { executerPasse2, digestPasse2 } from "./lib/passe2.mjs";
 import { ecrireRapportC } from "./lib/rapport-c.mjs";
+import { executerSynthese } from "./lib/synthese.mjs";
 import { executerCollecteCandidats, extraireCandidats, filtrerCandidatsCollectes, selectionnerEquilibre } from "./lib/pilote.mjs";
 import { clesApify, creditApify, creerGestionnaireCles } from "../lib/apify-cles.mjs";
 
@@ -535,6 +536,31 @@ function arretC({ config }) {
   console.log("\n**STOP.** Rapport grosse passe rendu — décisions (patterns qui répliquent, sous-niche) à toi.");
 }
 
+/** Phase 3 (docs/phase-3-synthese.md) : bibliothèque de patterns. Calcul gratuit + rédaction Sonnet 5.5. */
+async function synthese({ config, cles, dryRun }) {
+  const date = aujourdhui();
+  const plafondSynthese = config.pilote.synthese?.plafondUsd ?? 6; // plafond dur §6
+  const budget = creerBudget({ ...config.plafonds, usdParExecution: plafondSynthese }, lireCumuls(dataDir, date));
+  const docsDir = join(veilleRacine, "docs");
+  if (dryRun) {
+    const r = await executerSynthese({ dataDir, config, cles, budget, disjoncteur: null, docsDir, dryRun: true });
+    console.log(`Synthèse — ${r.patterns.length} patterns calculés, ${r.nEligibles} à rédiger (Sonnet 5.5). Reste ${usd(budget.reste())}.`);
+    console.log(`Dry-run : ~${usd(r.estimationUsd)} (${usd(r.estimationParAppel)}/pattern, plafond dur ${usd(plafondSynthese)}). Aucun fichier écrit. --emettre pour lancer.`);
+    return;
+  }
+  if (!cles.openrouter) { console.error("MOTEUR_OPENROUTER_API_KEY absente. Arrêt."); process.exitCode = 1; return; }
+  const disjoncteur = creerDisjoncteur(config.disjoncteur);
+  const r = await executerSynthese({ dataDir, config, cles, budget, disjoncteur, docsDir, dryRun: false });
+  journaliserCouts(dataDir, { date, lignes: budget.lignes });
+  const parNiveau = {};
+  for (const p of r.patterns) parNiveau[p.niveau] = (parNiveau[p.niveau] ?? 0) + 1;
+  console.log(`Synthèse écrite : ${r.cheminMd} + donnees/moteur/bibliotheque/{patterns,gabarits}.json`);
+  console.log("Patterns par niveau :", parNiveau, `| rédigés ${r.rédigés}, à vérifier ${r.aVerifier}`);
+  console.log("Par où commencer :", r.parDepart.map((p) => `${p.axe}:${p.valeur} (${p.niveau})`).join(" | "));
+  console.log(`Coût modèles : ${usd(budget.lignes.modeles)}. Journalisé.`);
+  console.log("\n**STOP.** Synthèse rendue.");
+}
+
 function arretA({ config }) {
   const docsDir = join(veilleRacine, "docs");
   const cumuls = lireCumuls(dataDir, aujourdhui());
@@ -872,6 +898,7 @@ async function main() {
   else if (commande === "passe2") await passe2({ config, cles, dryRun });
   else if (commande === "arret-a") arretA({ config });
   else if (commande === "arret-c") arretC({ config });
+  else if (commande === "synthese") await synthese({ config, cles, dryRun });
   else if (commande === "chercher-candidats") await chercherCandidats({ config, cles, dryRun });
   else if (commande === "collecte-candidats") await collecteCandidats({ config, cles, dryRun });
   else if (commande === "filtre-candidats") await filtreCandidats({ config, cles, dryRun });
