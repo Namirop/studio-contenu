@@ -325,16 +325,24 @@ async function niveau4({ config, cles, dryRun }) {
   const date = aujourdhui();
   const budget = creerBudget(config.plafonds, lireCumuls(dataDir, date));
   const contrastes = idsContrastes(dataDir, config, chargerNiveau1(dataDir));
-  const nComs = contrastes.size * veille.tiktok.commentairesParVideo;
-  console.log(`Niveau 4 (gemini-flash) — ${contrastes.size} contrastés, ~${nComs} commentaires. Reste ${usd(budget.reste())}.`);
-  if (dryRun) { console.log(`Dry-run : commentaires ~${usd(nComs * veille.couts.apifyTiktok.commentaire)} + modèles ~${usd(contrastes.size * 0.002)}. --emettre.`); return; }
+  // Reprenable par post : ne resteront à payer que les contrastés sans fichier de cache ET absents
+  // (ou vides) de l'ancien commentaires-pilote.json, qui réamorce le cache au run réel (26 déjà payés).
+  const ancienChemin = join(dataDir, "commentaires-pilote.json");
+  const ancien = existsSync(ancienChemin) ? JSON.parse(readFileSync(ancienChemin, "utf8")) : {};
+  const acquis = (id) => existsSync(join(dataDir, "commentaires", `${id}.json`)) || (ancien[id]?.commentaires?.length ?? 0) > 0;
+  const dejaCache = [...contrastes].filter(acquis).length;
+  const aCollecter = contrastes.size - dejaCache;
+  const nComs = aCollecter * veille.tiktok.commentairesParVideo;
+  const taille = config.pilote.commentaires?.tailleTranche ?? 15;
+  console.log(`Niveau 4 (gemini-flash) — ${contrastes.size} contrastés, ${dejaCache} déjà en cache, ${aCollecter} à collecter (~${nComs} commentaires, tranches de ${taille}). Reste ${usd(budget.reste())}.`);
+  if (dryRun) { console.log(`Dry-run : commentaires ~${usd(nComs * veille.couts.apifyTiktok.commentaire)} + modèles ~${usd(aCollecter * 0.002)}. --emettre.`); return; }
   if (!cles.openrouter || !cles.apify) { console.error("Clé OpenRouter ou Apify absente. Arrêt."); process.exitCode = 1; return; }
   const disjoncteur = creerDisjoncteur(config.disjoncteur);
   // Commentaires Apify via le gestionnaire multi-clés (ordreCles, clé 5 en tête) : même logique que
   // les vidéos, pour ne pas dépendre de la seule APIFY_TOKEN de base souvent déjà à sec.
   const gestionnaire = creerGestionnaireCles(clesApify(process.env, config.apify.ordreCles));
-  const { journal, totalComs } = await executerNiveau4({ dataDir, config, veilleConfig: veille, cles, budget, disjoncteur, racineVideo: veilleRacine, gestionnaire });
-  console.log(`${totalComs} commentaires collectés. Statuts T4 :`, compteStatuts(journal));
+  const { journal, totalComs, nAvecComs, nContrastes } = await executerNiveau4({ dataDir, config, veilleConfig: veille, cles, budget, disjoncteur, racineVideo: veilleRacine, gestionnaire });
+  console.log(`${totalComs} commentaires sur ${nAvecComs}/${nContrastes} posts. Statuts T4 (classement gemini-flash) :`, compteStatuts(journal));
   journaliserCouts(dataDir, { date, lignes: budget.lignes });
   console.log(`Coût : Apify ${usd(budget.lignes.apify)}, modèles ${usd(budget.lignes.modeles)}. Journalisé.`);
 }
@@ -518,35 +526,13 @@ function arretC({ config }) {
   const cj = existsSync(join(dataDir, "couts.json")) ? JSON.parse(readFileSync(join(dataDir, "couts.json"), "utf8")) : [];
   const couts = cj.reduce((s, e) => ({ apify: s.apify + (e.apify || 0), groq: s.groq + (e.groq || 0), modeles: s.modeles + (e.modeles || 0) }), { apify: 0, groq: 0, modeles: 0 });
   couts.total = couts.apify + couts.groq + couts.modeles;
-  // Projection COMPLÈTE de la grosse passe (20 créateurs × 50), par service, sur les mesures du pilote.
-  const projection = [
-    "**Projection complète de la grosse passe (20 créateurs × 50 = 1000 contenus, ~300 contrastés), par service** (mesures du pilote) :",
-    "",
-    "| Service | Poste | Estimation |",
-    "|---|---|---|",
-    "| **Apify** | Filtre ~30 comptes candidats (métadonnées 50) | ~5,7 $ |",
-    "| Apify | Collecte médias 1000 vidéos (AVEC correctif apidojo) | ~0,3 $ |",
-    "| Apify | Commentaires ~300 contrastés (scrapeforge) | ~1,5 $ |",
-    "| Apify | Recollecte J+7 « en attente » (métadonnées 20 comptes) | ~3,8 $ |",
-    "| **Apify total** | | **~11 $** |",
-    "| **OpenRouter** | Niveaux 1-2 (1000) | ~1,4 $ |",
-    "| OpenRouter | Niveaux 3-4 (~300 contrastés) | ~2,3 $ |",
-    "| OpenRouter | Grille passe 1 + passe 2 (1000) | ~4,3 $ |",
-    "| OpenRouter | Synthèse Sonnet 5.5 | ~0,7 $ |",
-    "| OpenRouter | Classement du filtre (~30 comptes) | ~0,1 $ |",
-    "| OpenRouter | STT whisper (85 600 s) si voie OpenRouter | ~0,7 $ |",
-    "| **OpenRouter total** | | **~9,5 $** (−50 % sur le batchable avec `:batch` → ~6–7 $) |",
-    "| **Groq** | Transcription (85 600 s d'audio) | **0 $** (quota gratuit), ~1,5 j à 2 modèles // |",
-    "",
-    "**Total ~18–20 $** (dominé par Apify : filtre + recollecte), **~15–16 $ avec `:batch`**. Durée dominée par la transcription. " +
-      "Cohérent avec l'estimation ~15–18 $ de la fiche §9.",
-  ].join("\n");
   const docsDir = join(veilleRacine, "docs");
-  const { chemin, data } = ecrireRapportC({ dataDir, config, docsDir, extra: { couts, projection } });
-  console.log(`Arrêt C — rapport : ${chemin}`);
-  console.log(`Créateurs : ${Object.keys(data.parCreateur).map((c) => `${c} (${data.parCreateur[c].length})`).join(", ")} | désaccords passe 2 : ${data.desaccords}/${data.nContenus}`);
-  console.log(`Coût Phase 1 : ${usd(couts.total)} (Apify ${usd(couts.apify)}, Groq ${usd(couts.groq)}, modèles ${usd(couts.modeles)}).`);
-  console.log("\n**STOP.** Rapport pilote rendu — décisions (30/50, patterns) à toi.");
+  const grilleVersion = config.pilote.grille?.version ?? "v3";
+  const { chemin, data } = ecrireRapportC({ dataDir, config, docsDir, extra: { couts, grilleVersion } });
+  console.log(`Arrêt C — rapport grosse passe : ${chemin}`);
+  console.log(`Créateurs retenus : ${Object.keys(data.parCreateur).map((c) => `${c} (${data.parCreateur[c].length})`).join(", ")} | ${data.nContenus} contenus classés.`);
+  console.log(`Coût réel : ${usd(couts.total)} (Apify ${usd(couts.apify)}, Groq ${usd(couts.groq)}, modèles ${usd(couts.modeles)}).`);
+  console.log("\n**STOP.** Rapport grosse passe rendu — décisions (patterns qui répliquent, sous-niche) à toi.");
 }
 
 function arretA({ config }) {

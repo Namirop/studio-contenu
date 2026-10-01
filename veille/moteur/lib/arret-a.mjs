@@ -24,6 +24,8 @@ export function enrichir(contenus, niveau1, { n, ageMin }) {
     id: c.id,
     dateMs: c.dateMs,
     vues: c.metriques?.vues ?? 0,
+    enregistrements: c.metriques?.enregistrements ?? 0,
+    partages: c.metriques?.partages ?? 0,
     isPinned: c.isPinned,
     jours: c.jours,
     format: c.format,

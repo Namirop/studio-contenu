@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { planifierFiltre, estimerFiltreApify, proposerCreateur2, selectionnerEquilibre, collecterMediasPilote } from "./pilote.mjs";
+import { mkdtempSync, rmSync, writeFileSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+import { planifierFiltre, estimerFiltreApify, proposerCreateur2, selectionnerEquilibre, collecterMediasPilote, collecterCommentairesReprenable } from "./pilote.mjs";
 import { creerBudget } from "./budget.mjs";
 import { creerDisjoncteur, ErreurDisjoncteur } from "./disjoncteur.mjs";
 
@@ -84,4 +88,49 @@ test("collecterMediasPilote : pas de coupure quand le coût réel suit l'estimat
   const telecharger = async ({ budget }) => { budget.ajouter("apify", 0.015); return { videosOk: 50, apidojo: 50, secours: 0, videosEchec: 0, carrouselsOk: 0, images: 0 }; };
   const journal = await collecterMediasPilote({ dataDir: ".", config, veilleConfig: veilleConfigMedias, cles: {}, budget, disjoncteur, telecharger, charger: cinquanteVideos });
   assert.equal(journal.length, 2);
+});
+
+const veilleComs = { tiktok: { commentairesParVideo: 3 }, couts: { apifyTiktok: { commentaire: 0.001 } } };
+const plafonds = { usdParExecution: 10, usdParJour: 10, plafondBancUsd: 100 };
+
+test("collecterCommentairesReprenable : reprise par post, tranches, échec visible, zéro double paiement", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "coms-"));
+  try {
+    const contenus = ["1", "2", "3", "4", "5"].map((id) => ({ id, lien: `l${id}` }));
+    // Post 1 déjà payé dans l'ancien fichier agrégé → doit être réamorcé et jamais recollecté.
+    writeFileSync(join(dir, "commentaires-pilote.json"), JSON.stringify({ "1": { commentaires: [{ texte: "a", likes: 1 }] } }));
+
+    // Collecteur factice, tranche de 2 : (2,3) rendent des commentaires ; (4,5) reviennent vides.
+    const appels = [];
+    const commenter = async ({ gagnants, budget }) => {
+      appels.push(gagnants.map((g) => g.representante.id));
+      const m = new Map();
+      for (const g of gagnants) {
+        const coms = ["4", "5"].includes(g.representante.id) ? [] : [{ text: `c${g.representante.id}`, diggCount: 2 }];
+        m.set(g.representante.id, coms);
+        budget.ajouter("apify", coms.length * 0.001);
+      }
+      return m;
+    };
+    const res = await collecterCommentairesReprenable({ dataDir: dir, contenus, veilleConfig: veilleComs, cles: {}, budget: creerBudget(plafonds), tailleTranche: 2, commenter });
+
+    assert.deepEqual(appels, [["2", "3"], ["4", "5"]]); // post 1 sauté (réamorcé)
+    assert.equal(existsSync(join(dir, "commentaires", "2.json")), true); // tranche réussie cachée
+    assert.equal(existsSync(join(dir, "commentaires", "4.json")), false); // tranche vide = échec, non cachée
+    assert.equal(res["1"].commentaires.length, 1); // réamorcé conservé
+    assert.equal(res["4"].commentaires.length, 0); // agrégé mais vide
+
+    // 2e passage : seuls les échecs (4,5) sont réessayés ; 1,2,3 ne repaient pas.
+    appels.length = 0;
+    const commenter2 = async ({ gagnants, budget }) => {
+      appels.push(gagnants.map((g) => g.representante.id));
+      const m = new Map();
+      for (const g of gagnants) { m.set(g.representante.id, [{ text: "x", diggCount: 1 }]); budget.ajouter("apify", 0.001); }
+      return m;
+    };
+    await collecterCommentairesReprenable({ dataDir: dir, contenus, veilleConfig: veilleComs, cles: {}, budget: creerBudget(plafonds), tailleTranche: 2, commenter: commenter2 });
+    assert.deepEqual(appels, [["4", "5"]]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

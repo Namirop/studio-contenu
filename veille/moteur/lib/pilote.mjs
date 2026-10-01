@@ -17,6 +17,7 @@ import { telechargerMedias } from "./media.mjs";
 import { transcrire, emettreTache } from "./runner.mjs";
 import { construireMessages } from "./entrees.mjs";
 import { creerCache } from "./cache.mjs";
+import { usd } from "./budget.mjs";
 import { enrichir, contrastesInNiche, enNicheN1 } from "./arret-a.mjs";
 import { reinjecterVerbatim } from "./reinjection.mjs";
 import { partFrancais } from "./langue.mjs";
@@ -427,25 +428,87 @@ export async function executerNiveau3({ dataDir, config, cles, budget, disjoncte
 }
 
 /** Niveau 4 (gemini-flash) : commentaires (scrapeforge) puis classement, sur les contrastés. */
-export async function executerNiveau4({ dataDir, config, veilleConfig, cles, budget, disjoncteur, racineVideo, gestionnaire }) {
+export async function executerNiveau4({ dataDir, config, veilleConfig, cles, budget, disjoncteur, racineVideo, gestionnaire, tailleTranche }) {
   const niveau1 = chargerNiveau1(dataDir);
   const contrastes = idsContrastes(dataDir, config, niveau1);
   const contenus = tousLesContenus(dataDir, config).filter((c) => contrastes.has(c.id));
-  // Commentaires des contrastés (source partagée : scrapeforge primaire, clockworks secours).
-  // Multi-clés (clé 5 en tête) pour ne pas buter sur une clé Apify de base déjà à sec.
-  const parPost = await tiktok.commentaires({ gagnants: contenus.map((c) => ({ representante: c })), config: veilleConfig, cles, budget, gestionnaire });
-  const commentaires = {};
-  for (const c of contenus) commentaires[c.id] = { commentaires: (parPost.get(c.id) ?? []).map((x) => ({ texte: x.text, likes: x.diggCount ?? 0 })) };
-  mkdirSync(join(dataDir, "sorties"), { recursive: true });
-  writeFileSync(join(dataDir, "commentaires-pilote.json"), JSON.stringify(commentaires, null, 1));
+  const taille = tailleTranche ?? config.pilote.commentaires?.tailleTranche ?? 15;
+  // Collecte reprenable PAR POST, par tranches, coût réel et échec visibles (Tâche 3, fiche §5).
+  const commentaires = await collecterCommentairesReprenable({ dataDir, contenus, veilleConfig, cles, budget, gestionnaire, tailleTranche: taille });
+  // Classement des commentaires (gemini-flash) sur les seuls posts qui en ont (cache idempotent).
+  const avecComs = contenus.filter((c) => (commentaires[c.id]?.commentaires?.length ?? 0) > 0);
   const cache = creerCache(dataDir);
   const journal = await emettreTache({
-    tache: "t4", contenus, ctx: { ...ctxBase(dataDir, racineVideo), commentaires }, cle: cles.openrouter,
+    tache: "t4", contenus: avecComs, ctx: { ...ctxBase(dataDir, racineVideo), commentaires }, cle: cles.openrouter,
     budget, disjoncteur, cache, sortieDir: join(dataDir, "sorties"),
     filtreCandidats: ["gemini-flash"], disqualifierSurFormat: false,
   });
-  const totalComs = Object.values(commentaires).reduce((s, v) => s + v.commentaires.length, 0);
-  return { journal, nContrastes: contenus.length, totalComs };
+  const totalComs = Object.values(commentaires).reduce((s, v) => s + (v.commentaires?.length ?? 0), 0);
+  return { journal, nContrastes: contenus.length, nAvecComs: avecComs.length, totalComs };
+}
+
+/**
+ * Collecte des commentaires des contrastés, REPRENABLE PAR POST (Tâche 3, fiche §5) : un fichier par
+ * post dans donnees/moteur/commentaires/<id>.json. Traite les posts manquants PAR TRANCHES, avec le
+ * coût réel et l'échec VISIBLES à chaque tranche. Une reprise saute les posts déjà en cache (aucun
+ * double paiement) ; le cache est réamorcé depuis l'ancien commentaires-pilote.json (posts déjà
+ * payés). Une tranche entièrement vide (0/n même après le secours clockworks) est traitée comme un
+ * échec : NON mise en cache, donc réessayée au passage suivant. Rend la map id → { commentaires }.
+ */
+export async function collecterCommentairesReprenable({ dataDir, contenus, veilleConfig, cles, budget, gestionnaire, tailleTranche = 15, commenter = (a) => tiktok.commentaires(a) }) {
+  const cacheDir = join(dataDir, "commentaires");
+  mkdirSync(cacheDir, { recursive: true });
+  mkdirSync(join(dataDir, "sorties"), { recursive: true });
+  const cheminPost = (id) => join(cacheDir, `${id}.json`);
+  const n = veilleConfig.tiktok.commentairesParVideo;
+  const prixCom = veilleConfig.couts.apifyTiktok.commentaire;
+
+  // Réamorçage : les posts déjà obtenus (ancien fichier agrégé, payés) peuplent le cache par post.
+  const ancienChemin = join(dataDir, "commentaires-pilote.json");
+  if (existsSync(ancienChemin)) {
+    const ancien = JSON.parse(readFileSync(ancienChemin, "utf8"));
+    for (const [id, v] of Object.entries(ancien)) {
+      if ((v?.commentaires?.length ?? 0) > 0 && !existsSync(cheminPost(id))) writeFileSync(cheminPost(id), JSON.stringify(v, null, 1));
+    }
+  }
+
+  const commentaires = {};
+  const aFaire = [];
+  for (const c of contenus) {
+    if (existsSync(cheminPost(c.id))) commentaires[c.id] = JSON.parse(readFileSync(cheminPost(c.id), "utf8"));
+    else aFaire.push(c);
+  }
+  console.log(`[commentaires] ${contenus.length} contrastés — ${contenus.length - aFaire.length} déjà en cache, ${aFaire.length} à collecter (tranches de ${tailleTranche}).`);
+
+  const tranches = [];
+  for (let i = 0; i < aFaire.length; i += tailleTranche) tranches.push(aFaire.slice(i, i + tailleTranche));
+  for (const [i, tranche] of tranches.entries()) {
+    if (!budget.peut(tranche.length * n * prixCom)) {
+      console.error(`[commentaires] budget insuffisant avant la tranche ${i + 1}/${tranches.length} — arrêt, reprise au prochain passage.`);
+      break;
+    }
+    const avant = budget.lignes.apify;
+    const parPost = await commenter({ gagnants: tranche.map((c) => ({ representante: c })), config: veilleConfig, cles, budget, gestionnaire });
+    const coutTranche = budget.lignes.apify - avant;
+    const cle = gestionnaire?.courante()?.nom ?? "APIFY_TOKEN";
+    const avecComs = tranche.filter((c) => (parPost.get(c.id) ?? []).length > 0);
+    if (!avecComs.length) {
+      console.error(`[commentaires] tranche ${i + 1}/${tranches.length} ÉCHEC : 0/${tranche.length} post avec commentaire — NON mise en cache (reprise au prochain passage). Coût réel ${usd(coutTranche)} (clé ${cle}).`);
+      continue;
+    }
+    for (const c of tranche) {
+      const entree = { commentaires: (parPost.get(c.id) ?? []).map((x) => ({ texte: x.text, likes: x.diggCount ?? 0 })) };
+      commentaires[c.id] = entree;
+      writeFileSync(cheminPost(c.id), JSON.stringify(entree, null, 1));
+    }
+    console.log(`[commentaires] tranche ${i + 1}/${tranches.length} : ${avecComs.length}/${tranche.length} posts avec commentaire, coût réel ${usd(coutTranche)} (clé ${cle}). Cumul Apify ${usd(budget.lignes.apify)}.`);
+  }
+
+  // Fichier agrégé (tous les posts connus) reconstruit depuis le cache, pour l'aval (t4, rapport).
+  const agrege = {};
+  for (const c of contenus) agrege[c.id] = commentaires[c.id] ?? { commentaires: [] };
+  writeFileSync(ancienChemin, JSON.stringify(agrege, null, 1));
+  return agrege;
 }
 
 /**

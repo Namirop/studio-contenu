@@ -28,9 +28,51 @@ export function liftsCreateurChamp(contenus, champ) {
     .map((val) => {
       const dans = avecLift.filter((c) => valeurDe(c, champ) === val);
       const hors = avecLift.filter((c) => valeurDe(c, champ) !== val);
-      return { valeur: val, n: dans.length, liftDans: mediane(dans.map((c) => c.lift)), ratio: ratioLift(dans, hors) };
+      // `n` = effectif de la catégorie ; `nHors` = effectif du complément (pour exiger un minimum des DEUX côtés).
+      return { valeur: val, n: dans.length, nHors: hors.length, liftDans: mediane(dans.map((c) => c.lift)), ratio: ratioLift(dans, hors) };
     })
     .sort((a, b) => (b.ratio ?? 0) - (a.ratio ?? 0));
+}
+
+/** Deux moitiés déterministes des créateurs (tri par nom, index pair / impair) — pour la réplication §4.4. */
+export function deuxMoities(createurs) {
+  const tri = [...createurs].sort();
+  return [tri.filter((_, i) => i % 2 === 0), tri.filter((_, i) => i % 2 === 1)];
+}
+
+/**
+ * Réplication (fiche §4.4) : un pattern n'est retenu que s'il tient chez PLUSIEURS créateurs, et,
+ * contre le hasard, dans les DEUX moitiés des créateurs. Pour chaque valeur d'un axe, on calcule le
+ * lift intra-créateur (catégorie vs reste), en n'acceptant un créateur que si les DEUX côtés ont au
+ * moins `minEffectif` contenus. Un pattern « réplique » si, dans chaque moitié, ≥ 2 créateurs le
+ * portent ET leur lift médian y est > 1. `parCreateur` : map compte → contenus classés + enrichis.
+ */
+export function replication(parCreateur, champ, { minEffectif = 5 } = {}) {
+  const createurs = Object.keys(parCreateur);
+  const [moitieA, moitieB] = deuxMoities(createurs);
+  const moitieDe = (c) => (moitieA.includes(c) ? "A" : "B");
+  // Ratio intra-créateur par (créateur, valeur), seulement si les deux côtés ont ≥ minEffectif.
+  const parValeur = new Map();
+  for (const c of createurs) {
+    for (const l of liftsCreateurChamp(parCreateur[c], champ)) {
+      if (l.ratio == null || l.n < minEffectif || l.nHors < minEffectif) continue;
+      if (!parValeur.has(l.valeur)) parValeur.set(l.valeur, []);
+      parValeur.get(l.valeur).push({ createur: c, moitie: moitieDe(c), ratio: l.ratio, n: l.n });
+    }
+  }
+  const out = [];
+  for (const [valeur, obs] of parValeur) {
+    const a = obs.filter((o) => o.moitie === "A");
+    const b = obs.filter((o) => o.moitie === "B");
+    const medA = mediane(a.map((o) => o.ratio));
+    const medB = mediane(b.map((o) => o.ratio));
+    const replique = a.length >= 2 && b.length >= 2 && medA > 1 && medB > 1;
+    out.push({
+      valeur, nCreateurs: obs.length, ratioMedian: mediane(obs.map((o) => o.ratio)),
+      moitieA: { n: a.length, median: medA }, moitieB: { n: b.length, median: medB }, replique,
+    });
+  }
+  return out.sort((x, y) => Number(y.replique) - Number(x.replique) || (y.ratioMedian ?? 0) - (x.ratioMedian ?? 0));
 }
 
 /** Croisé hook × sujet : effectif et lift médian par couple, pour repérer un hook qui marche sur des sujets variés. */
@@ -68,6 +110,33 @@ export function declinabilite(contenus) {
 }
 
 const TRAITS = ["public", "promesse", "ouverture", "chiffre_hook", "mot_transgressif", "adresse_tu"];
+
+const JOUR = 86_400_000;
+/** Lift médian et effectif par fenêtre d'âge (fiche §4.6) : 0–30 j, 30–90 j, 90–365 j, > 365 j. */
+export function liftParFenetre(contenus, aujourdhuiMs) {
+  const bornes = [[0, 30], [30, 90], [90, 365], [365, Infinity]];
+  return bornes.map(([min, max]) => {
+    const arr = contenus.filter((c) => c.lift != null && c.dateMs != null).filter((c) => {
+      const j = (aujourdhuiMs - c.dateMs) / JOUR;
+      return j >= min && j < max;
+    });
+    return { min, max, n: arr.length, lift: mediane(arr.map((c) => c.lift)) };
+  });
+}
+
+/**
+ * Étiquette de fraîcheur d'un pattern (fiche §4.6) à partir de ses fenêtres d'âge et de sa fréquence
+ * récente (part des contenus < 90 j). montant : récent et efficace, encore peu répandu ; saturé : très
+ * répandu récemment mais lift en baisse ; déclinant : efficace avant, moins maintenant ; stable : sinon.
+ */
+export function etiquetteFraicheur(fenetres, partRecente) {
+  const recent = mediane([fenetres[0], fenetres[1]].flatMap((f) => (f.lift != null ? [f.lift] : [])));
+  const ancien = mediane([fenetres[2], fenetres[3]].flatMap((f) => (f.lift != null ? [f.lift] : [])));
+  if (recent == null || ancien == null) return "—";
+  if (recent >= ancien * 1.15) return partRecente < 0.4 ? "montant" : "stable";
+  if (recent <= ancien * 0.85) return partRecente >= 0.4 ? "saturé" : "déclinant";
+  return "stable";
+}
 
 /** Catégorie de hook dominante d'un créateur (la plus fréquente). */
 export function hookDominant(contenus) {

@@ -1,212 +1,244 @@
-# Rapport grosse passe — moteur de hooks (Arrêt C, 17 créateurs)
+# Rapport grosse passe — moteur de hooks (Arrêt C, 14 créateurs retenus)
 
-Chaîne complète exécutée sur 17 créateurs (robin.stud, mrmalalenglish, tresor.english, lucasmaths4, docteuremiazk, learnwithlanto, tattis.study, mister_dura, tulaura.b, divinenks, coachenrusse, zebroloss_yt, florian_richrd, sekoum33, misspolitiste, dimitrindjonyang, elecpro92), 607 contenus dans la niche classés. Avec 17 créateurs répartis en sous-niches, la **réplication inter-créateurs devient analysable** (brief §4.4). **Deux réserves majeures sur la fiabilité :** (1) le taux de « autre » de la grille dépasse le seuil de 10 % sur **hook (37 %), sujet (31 %) et structure (45 %)** — la grille bâtie sur 3 créateurs ne couvre pas la diversité des 17 et **doit être révisée** avant de conclure sur ces trois axes ; (2) plusieurs cellules restent sous l'effectif minimal (5), et 3 comptes ont peu de contenus dans la niche (misspolitiste 3, dimitrindjonyang 4, elecpro92 18). Les axes format, public, promesse, ouverture, chiffre_hook et adresse_tu (« autre » ≤ 5 % ou sans « autre ») sont, eux, directement exploitables. L'axe commentaires (niveau 4) est **maigre** : scrapeforge n'a rendu des commentaires que pour 26/190 contrastés (bug de collecte à corriger, cf. §7).
+Chaîne complète sur **14 créateurs retenus** (robin.stud, mrmalalenglish, tresor.english, lucasmaths4, docteuremiazk, learnwithlanto, tattis.study, mister_dura, tulaura.b, divinenks, coachenrusse, zebroloss_yt, florian_richrd, sekoum33), **582 contenus** classés dans la niche (grille v3). Comptes **exclus du calcul** (< 20 contenus dans la niche, fiche §4.10) : elecpro92, dimitrindjonyang, misspolitiste. Classement par **gemini-flash seul**. Avec 14 créateurs, la **réplication inter-créateurs est testée** : chaque pattern doit tenir dans les **deux moitiés** (fiche §4.4), effectif minimal 5 des **deux côtés** (catégorie et complément).
 
-## 1. Passe 2 : modèle retenu et accord
+## 1. Classement (passe 2) et part de « autre »
 
-Deux candidats sur 607 contenus, arbitrage Sonnet 5.5 sur 515 désaccords. **Candidat retenu : gemini-flash** (accord avec Sonnet sur désaccords : Luna 395, gemini-flash 745).
+582 contenus rangés dans la grille v3. La case « autre » est surveillée (si > 10 %, la grille est à réviser).
 
-| Axe / trait | Accord Luna↔gemini | Désaccords | Luna vs Sonnet | gemini vs Sonnet | « autre » |
+| Axe | « autre » |
+|---|---|
+| hook | 1 % |
+| sujet | 1 % |
+| structure | 4 % |
+| format | 1 % |
+
+## 2. Réplication inter-créateurs — deux moitiés (fiche §4.4)
+
+Les créateurs sont coupés en deux moitiés déterministes (tri par nom, un sur deux). **Moitié A** : coachenrusse, docteuremiazk, learnwithlanto, mister_dura, robin.stud, tattis.study, tulaura.b. **Moitié B** : divinenks, florian_richrd, lucasmaths4, mrmalalenglish, sekoum33, tresor.english, zebroloss_yt. Un pattern **réplique** s'il porte, dans **chacune** des deux moitiés, au moins 2 créateurs avec un lift médian > 1 (effectif ≥ 5 des deux côtés chez chaque créateur compté).
+
+**hook**
+
+| Catégorie | créateurs | lift médian | moitié A (n, méd.) | moitié B (n, méd.) | réplique |
 |---|---|---|---|---|---|
-| hook | 66 % | 204 | 54 | 105 |  37 % ⚠️ |
-| sujet | 85 % | 90 | 26 | 53 |  31 % ⚠️ |
-| structure | 70 % | 181 | 56 | 93 |  45 % ⚠️ |
-| format | 79 % | 127 | 44 | 64 |  5 % |
-| public | 74 % | 156 | 65 | 82 | — |
-| promesse | 72 % | 168 | 50 | 108 | — |
-| ouverture | 82 % | 107 | 33 | 71 | — |
-| chiffre_hook | 86 % | 85 | 36 | 49 | — |
-| mot_transgressif | 98 % | 10 | 5 | 5 | — |
-| adresse_tu | 77 % | 141 | 26 | 115 | — |
+| Recommandation ou offre | 1 | ×5.4 | 1, ×5.4 | 0, — | ❌ |
+| Promesse, secret ou résultat rapide | 2 | ×4.9 | 2, ×4.9 | 0, — | ❌ |
+| Expression répétée puis question de sens | 1 | ×4.8 | 0, — | 1, ×4.8 | ❌ |
+| Techniques illégales | 1 | ×3.5 | 1, ×3.5 | 0, — | ❌ |
+| Témoignage ou expérience personnelle | 3 | ×2.2 | 2, ×2.8 | 1, ×0.4 | ❌ |
+| Correction d'erreur ou idée reçue | 2 | ×1.3 | 1, ×1.3 | 1, ×1.4 | ❌ |
+| Question intrigante de curiosité | 4 | ×1.3 | 1, ×1.6 | 3, ×1.0 | ❌ |
+| Question directe problème ou bénéfice | 3 | ×0.9 | 2, ×0.9 | 1, ×3.5 | ❌ |
+| Liste numérotée annoncée | 2 | ×0.8 | 1, ×0.9 | 1, ×0.7 | ❌ |
+| Affirmation choc ou fait surprenant | 6 | ×0.8 | 2, ×3.1 | 4, ×0.6 | ❌ |
+| Quiz ou défi interactif | 3 | ×0.8 | 1, ×0.8 | 2, ×2.4 | ❌ |
+| Titre ou fiche pédagogique | 6 | ×0.7 | 3, ×0.8 | 3, ×0.4 | ❌ |
+| Interpellation d'un public ciblé et urgence | 3 | ×0.5 | 2, ×0.5 | 1, ×3.6 | ❌ |
+| Mise en scène humoristique | 2 | ×0.5 | 2, ×0.5 | 0, — | ❌ |
 
-## 2. Lifts par créateur et par axe
+**sujet**
 
-Catégorie au lift le plus fort / le plus faible par axe (lift = médiane du lift des contenus de la catégorie ÷ celle des autres contenus du créateur). **Effectif minimal 5** ; en dessous : « trop peu ».
+| Catégorie | créateurs | lift médian | moitié A (n, méd.) | moitié B (n, méd.) | réplique |
+|---|---|---|---|---|---|
+| Anglais : expressions et phrases utiles | 4 | ×1.3 | 2, ×1.3 | 2, ×2.7 | ✅ |
+| Quiz de culture générale | 1 | ×4.5 | 0, — | 1, ×4.5 | ❌ |
+| Outils IA et applications de révision | 2 | ×2.0 | 2, ×2.0 | 0, — | ❌ |
+| Organisation, motivation et vie étudiante | 4 | ×1.8 | 4, ×1.8 | 0, — | ❌ |
+| Animaux et nature | 1 | ×1.8 | 0, — | 1, ×1.8 | ❌ |
+| Anglais : grammaire, prononciation, vocabulaire | 2 | ×1.7 | 1, ×1.5 | 1, ×1.9 | ❌ |
+| Maths et préparation aux examens | 1 | ×1.3 | 0, — | 1, ×1.3 | ❌ |
+| Français pour non-francophones (FLE) | 1 | ×1.2 | 1, ×1.2 | 0, — | ❌ |
+| Méthodes pour apprendre une langue et oser la parler | 4 | ×0.8 | 3, ×0.5 | 1, ×1.1 | ❌ |
+| Méthodes de révision et de mémorisation | 3 | ×0.8 | 3, ×0.8 | 0, — | ❌ |
+| Langue russe | 1 | ×0.7 | 1, ×0.7 | 0, — | ❌ |
+| Recommandations de films, séries et lecture | 1 | ×0.7 | 1, ×0.7 | 0, — | ❌ |
+| Histoire, société et cultures | 3 | ×0.5 | 1, ×1.5 | 2, ×0.5 | ❌ |
+| Astronomie et sciences | 1 | ×0.4 | 0, — | 1, ×0.4 | ❌ |
+
+**structure**
+
+| Catégorie | créateurs | lift médian | moitié A (n, méd.) | moitié B (n, méd.) | réplique |
+|---|---|---|---|---|---|
+| Liste numérotée de techniques ou conseils | 7 | ×1.2 | 5, ×1.2 | 2, ×1.8 | ✅ |
+| Quiz ou jeu à indices | 2 | ×3.0 | 1, ×1.4 | 1, ×4.5 | ❌ |
+| Récit personnel | 1 | ×2.3 | 1, ×2.3 | 0, — | ❌ |
+| Paires de vocabulaire rapides | 4 | ×1.3 | 2, ×2.5 | 2, ×0.8 | ❌ |
+| Question puis explication vulgarisée | 5 | ×1.2 | 1, ×1.2 | 4, ×1.2 | ❌ |
+| Promotion ou offre | 2 | ×1.2 | 0, — | 2, ×1.2 | ❌ |
+| Explication vulgarisée d'un fait | 3 | ×0.9 | 0, — | 3, ×0.9 | ❌ |
+| Correction d'erreur puis règle | 3 | ×0.8 | 1, ×0.8 | 2, ×1.0 | ❌ |
+| Problème puis solution avec outil | 3 | ×0.7 | 3, ×0.7 | 0, — | ❌ |
+| autre | 1 | ×0.7 | 1, ×0.7 | 0, — | ❌ |
+| Fiche expression : traduction puis exemple | 4 | ×0.5 | 2, ×0.4 | 2, ×2.2 | ❌ |
+| Sketch humoristique court | 1 | ×0.3 | 1, ×0.3 | 0, — | ❌ |
+
+**format**
+
+| Catégorie | créateurs | lift médian | moitié A (n, méd.) | moitié B (n, méd.) | réplique |
+|---|---|---|---|---|---|
+| Face caméra gros plan | 6 | ×1.4 | 3, ×1.5 | 3, ×1.2 | ✅ |
+| Texte à l'écran avec voix off | 2 | ×1.6 | 1, ×0.4 | 1, ×2.7 | ❌ |
+| Screen-recording | 1 | ×1.2 | 0, — | 1, ×1.2 | ❌ |
+| Voix off sur images ou vidéos | 1 | ×0.9 | 0, — | 1, ×0.9 | ❌ |
+| Carrousel | 1 | ×0.4 | 0, — | 1, ×0.4 | ❌ |
+| Split-screen | 1 | ×0.4 | 0, — | 1, ×0.4 | ❌ |
+| Mise en scène ou sketch | 1 | ×0.3 | 1, ×0.3 | 0, — | ❌ |
+
+## 3. Lifts par créateur et par axe
+
+Catégorie au lift le plus fort / le plus faible par axe (lift = médiane du lift de la catégorie ÷ celle des autres contenus du créateur). **Effectif minimal 5 des deux côtés** ; en dessous : « trop peu ».
 
 **hook**
 
 | Créateur | catégorie + forte | catégorie + faible |
 |---|---|---|
-| robin.stud | Techniques illégales ×3.5 (n=34) | Promesse forte (secret, garantie) ×0.2 (n=5) |
-| mrmalalenglish | Confusion + règle simple ×5.2 (n=5) | Titre explicite du thème ×0.4 (n=9) |
-| tresor.english | Expression répétée + question de sens ×4.7 (n=28) | Défi de traduction avec temps de réflexion ×0.3 (n=5) |
-| lucasmaths4 | Frustration partagée / urgence ×0.9 (n=7) | Autre ×0.5 (n=19) |
-| docteuremiazk | Promesse forte (secret, garantie) ×1.3 (n=8) | Titre explicite du thème ×0.7 (n=8) |
-| learnwithlanto | Frustration partagée / urgence ×1.1 (n=11) | Autre ×0.4 (n=7) |
-| tattis.study | Promesse forte (secret, garantie) ×0.9 (n=6) | Frustration partagée / urgence ×0.6 (n=13) |
-| mister_dura | Autre ×1.0 (n=9) | Titre explicite du thème ×0.6 (n=17) |
-| tulaura.b | Autre ×1.5 (n=16) | Frustration partagée / urgence ×0.5 (n=5) |
-| divinenks | Titre explicite du thème ×2.6 (n=8) | Autre ×0.5 (n=6) |
-| coachenrusse | Confusion + règle simple ×2.9 (n=5) | Autre ×0.7 (n=21) |
-| zebroloss_yt | Injonction ou mise en garde ×1.6 (n=6) | Autre ×0.7 (n=19) |
-| florian_richrd | Autre ×0.1 (n=43) | — |
-| sekoum33 | Autre ×0.6 (n=35) | — |
-| misspolitiste | trop peu | — |
-| dimitrindjonyang | trop peu | — |
-| elecpro92 | Titre explicite du thème ×1.9 (n=8) | Autre ×0.5 (n=8) |
+| robin.stud | Techniques illégales ×3.5 (n=34) | Question directe problème ou bénéfice ×0.9 (n=5) |
+| mrmalalenglish | Question directe problème ou bénéfice ×3.5 (n=25) | Titre ou fiche pédagogique ×0.4 (n=9) |
+| tresor.english | Expression répétée puis question de sens ×4.8 (n=26) | Titre ou fiche pédagogique ×0.2 (n=10) |
+| lucasmaths4 | Interpellation d'un public ciblé et urgence ×3.6 (n=14) | Témoignage ou expérience personnelle ×0.4 (n=5) |
+| docteuremiazk | Témoignage ou expérience personnelle ×2.2 (n=10) | Titre ou fiche pédagogique ×0.7 (n=5) |
+| learnwithlanto | Promesse, secret ou résultat rapide ×8.3 (n=8) | Mise en scène humoristique ×0.3 (n=9) |
+| tattis.study | Témoignage ou expérience personnelle ×3.3 (n=9) | Interpellation d'un public ciblé et urgence ×0.5 (n=6) |
+| mister_dura | Correction d'erreur ou idée reçue ×1.3 (n=7) | Titre ou fiche pédagogique ×0.8 (n=21) |
+| tulaura.b | Recommandation ou offre ×5.4 (n=6) | Mise en scène humoristique ×0.7 (n=10) |
+| divinenks | Titre ou fiche pédagogique ×1.7 (n=9) | — |
+| coachenrusse | Question intrigante de curiosité ×1.6 (n=15) | Quiz ou défi interactif ×0.8 (n=5) |
+| zebroloss_yt | Question intrigante de curiosité ×1.6 (n=10) | Affirmation choc ou fait surprenant ×0.5 (n=11) |
+| florian_richrd | Quiz ou défi interactif ×4.5 (n=18) | Affirmation choc ou fait surprenant ×0.2 (n=15) |
+| sekoum33 | Question intrigante de curiosité ×1.0 (n=8) | Affirmation choc ou fait surprenant ×0.6 (n=25) |
 
 **sujet**
 
 | Créateur | catégorie + forte | catégorie + faible |
 |---|---|---|
-| robin.stud | Organisation et rentrée ×2.0 (n=6) | Mémorisation et révision générales ×0.5 (n=14) |
-| mrmalalenglish | Vocabulaire thématique ×1.6 (n=7) | Business English ×0.5 (n=6) |
-| tresor.english | Expressions idiomatiques anglaises ×5.0 (n=30) | Traduction français vers anglais ×0.3 (n=5) |
-| lucasmaths4 | Méthodes par matière ou examen ×3.1 (n=30) | Autre ×0.4 (n=5) |
-| docteuremiazk | Autre ×1.7 (n=7) | Méthodes d'apprentissage des langues ×0.7 (n=27) |
-| learnwithlanto | Méthodes par matière ou examen ×1.6 (n=7) | Mémorisation et révision générales ×1.0 (n=20) |
-| tattis.study | Mémorisation et révision générales ×1.0 (n=13) | Organisation et rentrée ×0.6 (n=10) |
-| mister_dura | Vocabulaire thématique ×4.6 (n=7) | Méthodes d'apprentissage des langues ×0.5 (n=9) |
-| tulaura.b | Traduction français vers anglais ×1.6 (n=11) | Méthodes d'apprentissage des langues ×0.6 (n=15) |
-| divinenks | Méthodes d'apprentissage des langues ×1.5 (n=13) | Autre ×1.0 (n=6) |
-| coachenrusse | Autre ×1.5 (n=23) | Vocabulaire thématique ×0.7 (n=5) |
+| robin.stud | Organisation, motivation et vie étudiante ×1.8 (n=10) | Méthodes de révision et de mémorisation ×0.8 (n=28) |
+| mrmalalenglish | Anglais : grammaire, prononciation, vocabulaire ×1.9 (n=20) | Anglais : expressions et phrases utiles ×0.6 (n=25) |
+| tresor.english | Anglais : expressions et phrases utiles ×4.8 (n=43) | — |
+| lucasmaths4 | Maths et préparation aux examens ×1.3 (n=31) | — |
+| docteuremiazk | Organisation, motivation et vie étudiante ×1.9 (n=13) | Français pour non-francophones (FLE) ×1.2 (n=32) |
+| learnwithlanto | Méthodes de révision et de mémorisation ×4.6 (n=7) | Organisation, motivation et vie étudiante ×0.4 (n=5) |
+| tattis.study | Outils IA et applications de révision ×3.0 (n=10) | Méthodes de révision et de mémorisation ×0.3 (n=6) |
+| mister_dura | Anglais : grammaire, prononciation, vocabulaire ×1.5 (n=20) | Méthodes pour apprendre une langue et oser la parler ×0.5 (n=8) |
+| tulaura.b | Anglais : expressions et phrases utiles ×1.7 (n=20) | Méthodes pour apprendre une langue et oser la parler ×0.5 (n=7) |
+| divinenks | Méthodes pour apprendre une langue et oser la parler ×1.1 (n=14) | — |
+| coachenrusse | Histoire, société et cultures ×1.5 (n=13) | Langue russe ×0.7 (n=20) |
 | zebroloss_yt | trop peu | — |
-| florian_richrd | trop peu | — |
-| sekoum33 | trop peu | — |
-| misspolitiste | trop peu | — |
-| dimitrindjonyang | trop peu | — |
-| elecpro92 | trop peu | — |
+| florian_richrd | Quiz de culture générale ×4.5 (n=18) | Astronomie et sciences ×0.4 (n=8) |
+| sekoum33 | Animaux et nature ×1.8 (n=29) | Histoire, société et cultures ×0.5 (n=12) |
 
 **structure**
 
 | Créateur | catégorie + forte | catégorie + faible |
 |---|---|---|
-| robin.stud | Annonce de N techniques puis développement ×2.6 (n=38) | Problème, recadrage, méthode en étapes ×0.4 (n=10) |
-| mrmalalenglish | Question, annonce de liste, énumération ×2.9 (n=27) | Fiche expression : définition, contexte, exemple ×0.6 (n=5) |
-| tresor.english | Répétition, question, traduction, exemple ×4.2 (n=26) | Question, temps de réflexion, révélation ×0.3 (n=5) |
-| lucasmaths4 | Autre ×2.1 (n=33) | — |
-| docteuremiazk | Annonce de N techniques puis développement ×2.0 (n=8) | Autre ×0.7 (n=15) |
-| learnwithlanto | Annonce de N techniques puis développement ×31.6 (n=5) | Autre ×0.5 (n=27) |
-| tattis.study | Autre ×3.3 (n=7) | Annonce de N techniques puis développement ×0.4 (n=9) |
-| mister_dura | Phrase française puis équivalent anglais ×2.9 (n=13) | Fiche expression : définition, contexte, exemple ×0.4 (n=6) |
-| tulaura.b | Phrase française puis équivalent anglais ×1.5 (n=14) | Problème, recadrage, méthode en étapes ×0.5 (n=10) |
-| divinenks | Autre ×2.0 (n=13) | — |
-| coachenrusse | Explication de règle avec exemples ×2.5 (n=5) | Fiche expression : définition, contexte, exemple ×0.4 (n=5) |
-| zebroloss_yt | trop peu | — |
-| florian_richrd | trop peu | — |
-| sekoum33 | trop peu | — |
-| misspolitiste | trop peu | — |
-| dimitrindjonyang | trop peu | — |
-| elecpro92 | Autre ×1.8 (n=15) | — |
+| robin.stud | Liste numérotée de techniques ou conseils ×5.0 (n=38) | Problème puis solution avec outil ×0.5 (n=7) |
+| mrmalalenglish | Liste numérotée de techniques ou conseils ×2.6 (n=12) | Fiche expression : traduction puis exemple ×0.6 (n=7) |
+| tresor.english | Fiche expression : traduction puis exemple ×3.8 (n=34) | Paires de vocabulaire rapides ×0.3 (n=5) |
+| lucasmaths4 | Question puis explication vulgarisée ×5.1 (n=5) | Promotion ou offre ×0.6 (n=21) |
+| docteuremiazk | Récit personnel ×2.3 (n=14) | autre ×0.7 (n=12) |
+| learnwithlanto | Liste numérotée de techniques ou conseils ×37.0 (n=9) | Sketch humoristique court ×0.3 (n=7) |
+| tattis.study | Problème puis solution avec outil ×0.7 (n=16) | Liste numérotée de techniques ou conseils ×0.7 (n=9) |
+| mister_dura | Paires de vocabulaire rapides ×3.6 (n=17) | Fiche expression : traduction puis exemple ×0.3 (n=12) |
+| tulaura.b | Paires de vocabulaire rapides ×1.4 (n=11) | Liste numérotée de techniques ou conseils ×0.5 (n=6) |
+| divinenks | Promotion ou offre ×1.8 (n=6) | Liste numérotée de techniques ou conseils ×1.0 (n=5) |
+| coachenrusse | Quiz ou jeu à indices ×1.4 (n=7) | Fiche expression : traduction puis exemple ×0.5 (n=6) |
+| zebroloss_yt | Question puis explication vulgarisée ×1.6 (n=10) | Explication vulgarisée d'un fait ×0.9 (n=14) |
+| florian_richrd | Quiz ou jeu à indices ×4.5 (n=18) | Explication vulgarisée d'un fait ×0.3 (n=14) |
+| sekoum33 | Explication vulgarisée d'un fait ×1.0 (n=30) | Question puis explication vulgarisée ×0.9 (n=7) |
 
 **format**
 
 | Créateur | catégorie + forte | catégorie + faible |
 |---|---|---|
 | robin.stud | trop peu | — |
-| mrmalalenglish | Screen-recording ou diaporama ×2.2 (n=28) | Carrousel ×0.4 (n=10) |
-| tresor.english | Expression affichée et répétée ×3.3 (n=23) | Quiz ou test interactif ×0.3 (n=5) |
-| lucasmaths4 | Screen-recording ou diaporama ×2.2 (n=23) | Face caméra ×0.8 (n=15) |
-| docteuremiazk | Face caméra ×0.6 (n=48) | — |
-| learnwithlanto | Face caméra ×1.3 (n=46) | — |
+| mrmalalenglish | Texte à l'écran avec voix off ×2.7 (n=34) | Carrousel ×0.4 (n=10) |
+| tresor.english | Face caméra gros plan ×1.2 (n=42) | Voix off sur images ou vidéos ×0.9 (n=6) |
+| lucasmaths4 | Screen-recording ×1.2 (n=23) | Face caméra gros plan ×0.4 (n=11) |
+| docteuremiazk | trop peu | — |
+| learnwithlanto | Face caméra gros plan ×7.2 (n=34) | Mise en scène ou sketch ×0.3 (n=9) |
 | tattis.study | trop peu | — |
-| mister_dura | Face caméra ×1.3 (n=42) | — |
-| tulaura.b | Face caméra ×0.7 (n=32) | — |
+| mister_dura | Face caméra gros plan ×0.9 (n=44) | — |
+| tulaura.b | Face caméra gros plan ×1.5 (n=30) | — |
 | divinenks | trop peu | — |
-| coachenrusse | Face caméra ×0.0 (n=34) | — |
-| zebroloss_yt | Face caméra ×1.8 (n=28) | — |
-| florian_richrd | Quiz ou test interactif ×4.5 (n=18) | Face caméra ×0.2 (n=26) |
-| sekoum33 | Extrait de série ou de film ×1.7 (n=5) | Screen-recording ou diaporama ×0.7 (n=5) |
-| misspolitiste | trop peu | — |
-| dimitrindjonyang | trop peu | — |
-| elecpro92 | Screen-recording ou diaporama ×5.2 (n=6) | Autre ×0.4 (n=8) |
+| coachenrusse | trop peu | — |
+| zebroloss_yt | trop peu | — |
+| florian_richrd | Face caméra gros plan ×3.2 (n=25) | Split-screen ×0.4 (n=18) |
+| sekoum33 | trop peu | — |
 
-## 3. Traits — analyse STRATIFIÉE (dans le hook dominant de chaque créateur)
+## 4. Traits — analyse stratifiée (dans le hook dominant de chaque créateur)
 
-Le lift de chaque trait est calculé **parmi les seuls contenus du hook dominant du créateur** — pour séparer l'effet du trait de la signature (tous ces contenus partagent le même hook). Effectif minimal 5 dans le sous-ensemble.
+Lift de chaque trait **parmi les seuls contenus du hook dominant du créateur** (pour séparer l'effet du trait de la signature). Effectif minimal 5 des deux côtés.
 
 | Créateur | hook dominant (n) | public | promesse | ouverture | chiffre_hook | mot_transgressif | adresse_tu |
 |---|---|---|---|---|---|---|---|
-| robin.stud | Techniques illégales (34) | cible ×2.7 | rapidite ×3.1 | trop peu | trop peu | trop peu | true ×1.1 |
-| mrmalalenglish | Question directe + liste chiffrée (24) | cible ×1.3 | facilite ×1.3 | trop peu | true ×2.0 | trop peu | true ×1.4 |
-| tresor.english | Expression répétée + question de sens (28) | trop peu | trop peu | question ×2.1 | trop peu | trop peu | false ×1.4 |
-| lucasmaths4 | Autre (19) | tres_etroit ×2.4 | aucune ×0.3 | affirmation ×0.2 | true ×2.2 | trop peu | false ×3.1 |
-| docteuremiazk | Autre (24) | cible ×2.1 | aucune ×1.1 | affirmation ×2.1 | false ×1.1 | trop peu | false ×2.1 |
-| learnwithlanto | Promesse forte (secret, garantie) (12) | cible ×0.2 | facilite ×0.2 | trop peu | true ×3.3 | false ×3.3 | false ×4.2 |
-| tattis.study | Frustration partagée / urgence (13) | tres_etroit ×1.1 | facilite ×0.4 | affirmation ×3.0 | false ×0.1 | trop peu | false ×0.4 |
-| mister_dura | Titre explicite du thème (17) | trop peu | aucune ×0.4 | trop peu | trop peu | trop peu | trop peu |
-| tulaura.b | Autre (16) | large ×0.8 | aucune ×0.9 | affirmation ×1.0 | trop peu | trop peu | true ×1.3 |
-| divinenks | Titre explicite du thème (8) | large ×2.1 | aucune ×0.5 | trop peu | false ×0.3 | trop peu | trop peu |
-| coachenrusse | Autre (21) | large ×1.4 | trop peu | question ×2.1 | false ×0.2 | trop peu | false ×0.0 |
-| zebroloss_yt | Autre (19) | trop peu | trop peu | question ×1.9 | false ×2.1 | trop peu | false ×0.9 |
-| florian_richrd | Autre (43) | large ×0.7 | aucune ×0.8 | affirmation ×2.0 | false ×1.2 | trop peu | true ×1.4 |
-| sekoum33 | Autre (35) | trop peu | trop peu | affirmation ×1.0 | true ×1.0 | trop peu | false ×1.0 |
-| misspolitiste | Autre (2) | trop peu | trop peu | trop peu | trop peu | trop peu | trop peu |
-| dimitrindjonyang | Autre (3) | trop peu | trop peu | trop peu | trop peu | trop peu | trop peu |
-| elecpro92 | Autre (8) | trop peu | aucune ×0.2 | affirmation ×0.1 | false ×0.6 | trop peu | trop peu |
+| robin.stud | Techniques illégales (34) | cible ×1.9 | rapidite ×3.1 | trop peu | trop peu | trop peu | trop peu |
+| mrmalalenglish | Question directe problème ou bénéfice (25) | trop peu | trop peu | trop peu | false ×3.2 | trop peu | false ×1.1 |
+| tresor.english | Expression répétée puis question de sens (26) | trop peu | aucune ×2.5 | question ×1.5 | trop peu | trop peu | true ×1.9 |
+| lucasmaths4 | Interpellation d'un public ciblé et urgence (14) | tres_etroit ×5.7 | facilite ×1.0 | injonction ×1.0 | true ×5.9 | trop peu | trop peu |
+| docteuremiazk | Promesse, secret ou résultat rapide (16) | cible ×0.2 | rapidite ×0.3 | trop peu | false ×1.3 | trop peu | trop peu |
+| learnwithlanto | Interpellation d'un public ciblé et urgence (14) | tres_etroit ×164.8 | trop peu | affirmation ×115.2 | true ×54.5 | trop peu | false ×44.3 |
+| tattis.study | Témoignage ou expérience personnelle (9) | trop peu | trop peu | trop peu | trop peu | trop peu | trop peu |
+| mister_dura | Titre ou fiche pédagogique (21) | trop peu | facilite ×2.8 | trop peu | trop peu | trop peu | trop peu |
+| tulaura.b | Mise en scène humoristique (10) | trop peu | trop peu | trop peu | trop peu | trop peu | trop peu |
+| divinenks | Titre ou fiche pédagogique (9) | trop peu | trop peu | trop peu | trop peu | trop peu | trop peu |
+| coachenrusse | Question intrigante de curiosité (15) | trop peu | trop peu | trop peu | trop peu | trop peu | trop peu |
+| zebroloss_yt | Affirmation choc ou fait surprenant (11) | trop peu | trop peu | trop peu | trop peu | trop peu | trop peu |
+| florian_richrd | Quiz ou défi interactif (18) | trop peu | trop peu | trop peu | false ×9.3 | trop peu | trop peu |
+| sekoum33 | Affirmation choc ou fait surprenant (25) | trop peu | trop peu | trop peu | true ×1.0 | trop peu | trop peu |
 
-*Sous-ensembles restreints → beaucoup de « trop peu ». À la grosse passe (50/créateur × 20), les strates seront exploitables.*
+## 5. Déclinabilité des hooks (hook × sujet)
 
-## 4. Hook × sujet et déclinabilité
-
-Un hook **déclinable** = utilisé sur plusieurs sujets avec un lift qui tient. Tous créateurs confondus (17 comptes ; prudence sur les cellules à faible effectif).
+Un hook **déclinable** = employé sur plusieurs sujets avec un lift qui tient — source de scripts en série (fiche §9).
 
 | Type de hook | contenus | sujets différents | lift médian |
 |---|---|---|---|
-| Autre | 223 | 13 | ×0.8 |
-| Titre explicite du thème | 66 | 11 | ×0.9 |
-| Liste chiffrée en titre | 31 | 10 | ×1.3 |
-| Injonction ou mise en garde | 48 | 10 | ×0.7 |
-| Frustration partagée / urgence | 53 | 8 | ×1.0 |
-| Promesse forte (secret, garantie) | 43 | 7 | ×1.2 |
-| Question directe + liste chiffrée | 27 | 7 | ×1.1 |
-| Personnalité ou extrait comme support | 14 | 6 | ×0.8 |
+| Affirmation choc ou fait surprenant | 88 | 12 | ×0.7 |
+| Correction d'erreur ou idée reçue | 30 | 10 | ×0.9 |
+| Titre ou fiche pédagogique | 74 | 10 | ×0.7 |
+| Promesse, secret ou résultat rapide | 44 | 9 | ×1.2 |
+| Interpellation d'un public ciblé et urgence | 42 | 9 | ×0.8 |
+| Témoignage ou expérience personnelle | 33 | 9 | ×1.8 |
+| Liste numérotée annoncée | 27 | 8 | ×1.2 |
+| Question directe problème ou bénéfice | 53 | 8 | ×1.2 |
+| Techniques illégales | 36 | 7 | ×1.2 |
+| Quiz ou défi interactif | 39 | 7 | ×1.4 |
 
-*Dans la niche / hors niche : non calculable ici (les 607 contenus sont tous « dans la niche » au Niveau 1 ; aucun hors-niche à comparer).*
+## 6. Qualité d'audience et fraîcheur par pattern (§4.6-4.7)
 
-## 5. 30 contenus contre 50 (§8)
+Par type de hook : utilité (**enreg./vues**), intention de niche dans les commentaires (**question_app + intention_niche**, sur les contrastés classés), et **fraîcheur** par fenêtre d'âge (lift médian 0–30 / 30–90 / 90–365 j).
 
-Tête et queue du classement hook, recalculées sur les 30 contenus les plus récents de chaque créateur (sans nouvel appel modèle).
+| Type de hook | n | créat. | lift méd. | enreg./vues | coms niche | 0–30 j | 30–90 j | 90–365 j | fraîcheur |
+|---|---|---|---|---|---|---|---|---|---|
+| Affirmation choc ou fait surprenant | 88 | 14 | ×0.7 | 1.2 % | 20 % | ×0.7 | ×0.7 | ×0.5 | saturé |
+| Titre ou fiche pédagogique | 74 | 12 | ×0.7 | 2.5 % | 38 % | ×0.5 | ×0.8 | ×1.0 | saturé |
+| Question directe problème ou bénéfice | 53 | 12 | ×1.2 | 2.9 % | 54 % | ×1.3 | ×1.2 | ×1.1 | stable |
+| Promesse, secret ou résultat rapide | 44 | 12 | ×1.2 | 2.6 % | 40 % | ×2.1 | ×1.0 | ×1.1 | saturé |
+| Question intrigante de curiosité | 43 | 7 | ×0.9 | 1.2 % | 4 % | ×1.4 | ×0.8 | ×1.7 | saturé |
+| Interpellation d'un public ciblé et urgence | 42 | 9 | ×0.8 | 2.4 % | 47 % | ×1.0 | ×0.5 | ×1.2 | saturé |
+| Quiz ou défi interactif | 39 | 7 | ×1.4 | 0.6 % | 24 % | ×1.2 | ×4.3 | ×1.5 | stable |
+| Techniques illégales | 36 | 2 | ×1.2 | 5.7 % | 52 % | ×0.9 | ×1.2 | ×1.6 | saturé |
+| Témoignage ou expérience personnelle | 33 | 8 | ×1.8 | 1.3 % | 33 % | ×2.3 | ×1.2 | ×3.4 | saturé |
+| Correction d'erreur ou idée reçue | 30 | 11 | ×0.9 | 1.4 % | 38 % | ×1.1 | ×1.8 | ×0.5 | stable |
+| Liste numérotée annoncée | 27 | 12 | ×1.2 | 2.6 % | 71 % | ×1.3 | ×1.3 | ×0.9 | stable |
+| Mise en scène humoristique | 27 | 7 | ×0.6 | 1.7 % | 13 % | ×0.4 | ×0.9 | ×1.3 | saturé |
+| Expression répétée puis question de sens | 26 | 1 | ×1.9 | 1.7 % | 52 % | ×2.9 | ×2.9 | ×1.7 | stable |
+| Recommandation ou offre | 13 | 5 | ×1.6 | 1.8 % | 43 % | ×0.6 | ×1.4 | ×6.8 | saturé |
+| autre | 7 | 4 | ×0.4 | 1.0 % | 42 % | ×0.4 | ×1.4 | ×2.4 | saturé |
 
-| Créateur | tête @50 | tête @30 | même ? | queue @50 | queue @30 | même ? |
+## 7. Comparatif des sous-niches (niveau vidéo, §9.5)
+
+Quelle sous-niche concentre les surperformances, avec quelle qualité d'audience. Réserve (fiche §9) : c'est ce qui marche **chez les autres** ; seuls les posts de Kairn confirmeront la sous-niche qui marche **pour Kairn**.
+
+| Sous-niche | contenus | créat. | part de réussites | enreg./vues méd. | coms niche | (réussite/flop) |
 |---|---|---|---|---|---|---|
-| robin.stud | Techniques illégales | Promesse forte (secret, garantie) | ❌ | Promesse forte (secret, garantie) | Techniques illégales | ❌ |
-| mrmalalenglish | Confusion + règle simple | Confusion + règle simple | ✅ | Injonction ou mise en garde | Injonction ou mise en garde | ✅ |
-| tresor.english | Expression répétée + question de sens | Expression répétée + question de sens | ✅ | Titre explicite du thème | Titre explicite du thème | ✅ |
-| lucasmaths4 | Titre explicite du thème | Titre explicite du thème | ✅ | Autre | Autre | ✅ |
-| docteuremiazk | Frustration partagée / urgence | Liste chiffrée en titre | ❌ | Titre explicite du thème | Titre explicite du thème | ✅ |
-| learnwithlanto | Titre explicite du thème | Techniques illégales | ❌ | Autre | Promesse forte (secret, garantie) | ❌ |
-| tattis.study | Autre | Autre | ✅ | Injonction ou mise en garde | Injonction ou mise en garde | ✅ |
-| mister_dura | Défi de traduction avec temps de réflexion | Titre explicite du thème | ❌ | Promesse forte (secret, garantie) | Promesse forte (secret, garantie) | ✅ |
-| tulaura.b | Promesse forte (secret, garantie) | Promesse forte (secret, garantie) | ✅ | Titre explicite du thème | Titre explicite du thème | ✅ |
-| divinenks | Frustration partagée / urgence | Frustration partagée / urgence | ✅ | Autre | Autre | ✅ |
-| coachenrusse | Promesse forte (secret, garantie) | Confusion + règle simple | ❌ | Injonction ou mise en garde | Injonction ou mise en garde | ✅ |
-| zebroloss_yt | Injonction ou mise en garde | Injonction ou mise en garde | ✅ | Autre | Autre | ✅ |
-| florian_richrd | Injonction ou mise en garde | Injonction ou mise en garde | ✅ | Autre | Autre | ✅ |
-| sekoum33 | Liste chiffrée en titre | Titre explicite du thème | ❌ | Autre | Autre | ✅ |
-| misspolitiste | Autre | Autre | ✅ | Autre | Autre | ✅ |
-| dimitrindjonyang | Autre | Autre | ✅ | Autre | Autre | ✅ |
-| elecpro92 | Titre explicite du thème | Titre explicite du thème | ✅ | Autre | Autre | ✅ |
+| lecture | 1 | 1 | 100 % | 1.7 % | — | (1/0) |
+| revision | 162 | 7 | 57 % | 2.6 % | 49 % | (86/65) |
+| langues | 273 | 9 | 54 % | 2.2 % | 45 % | (137/119) |
+| culture_g | 128 | 6 | 51 % | 1.0 % | 6 % | (62/60) |
+| adjacent_productivite | 4 | 3 | 50 % | 1.7 % | 13 % | (2/2) |
+| autoformation | 2 | 2 | 50 % | 2.3 % | 6 % | (1/1) |
+| autre_niche | 3 | 3 | 33 % | 1.2 % | 0 % | (1/2) |
+| memoire | 9 | 4 | 22 % | 5.4 % | 25 % | (2/7) |
 
-**Proposition : grosse passe à **50** contenus/créateur** (11/17 créateurs ont même tête ET même queue à 30 et 50). Décision à toi.
+## 8. Coût réel de la grosse passe
 
-## 6. Coût, durée et projection de la grosse passe
-
-Coût réel Phase 1 : **16.53 $** (Apify 9.93 $, Groq 0.72 $, modèles 5.87 $) pour 607 contenus, soit ~0.03 $/contenu.
-
-**Projection complète de la grosse passe (20 créateurs × 50 = 1000 contenus, ~300 contrastés), par service** (mesures du pilote) :
-
-| Service | Poste | Estimation |
-|---|---|---|
-| **Apify** | Filtre ~30 comptes candidats (métadonnées 50) | ~5,7 $ |
-| Apify | Collecte médias 1000 vidéos (AVEC correctif apidojo) | ~0,3 $ |
-| Apify | Commentaires ~300 contrastés (scrapeforge) | ~1,5 $ |
-| Apify | Recollecte J+7 « en attente » (métadonnées 20 comptes) | ~3,8 $ |
-| **Apify total** | | **~11 $** |
-| **OpenRouter** | Niveaux 1-2 (1000) | ~1,4 $ |
-| OpenRouter | Niveaux 3-4 (~300 contrastés) | ~2,3 $ |
-| OpenRouter | Grille passe 1 + passe 2 (1000) | ~4,3 $ |
-| OpenRouter | Synthèse Sonnet 5.5 | ~0,7 $ |
-| OpenRouter | Classement du filtre (~30 comptes) | ~0,1 $ |
-| OpenRouter | STT whisper (85 600 s) si voie OpenRouter | ~0,7 $ |
-| **OpenRouter total** | | **~9,5 $** (−50 % sur le batchable avec `:batch` → ~6–7 $) |
-| **Groq** | Transcription (85 600 s d'audio) | **0 $** (quota gratuit), ~1,5 j à 2 modèles // |
-
-**Total ~18–20 $** (dominé par Apify : filtre + recollecte), **~15–16 $ avec `:batch`**. Durée dominée par la transcription. Cohérent avec l'estimation ~15–18 $ de la fiche §9.
-
-## 7. À faire avant la grosse passe (rappel Arrêt B)
-
-- Correctif **apidojo** (cap ~10/run → lots de ≤ 10 URL, ~3,75 $ économisés sur 1000 vidéos).
-- **2 modèles Groq en parallèle** (large-v3 + turbo) + pause/reprise → transcription ~1,5 j au lieu de ~3 j.
-- **Durcir le 2ᵉ regard** du filtre (mrmalalenglish 26 % de désaccord pré-filtre/Niveau 1).
-- **Décalé** : recollecte J+7 (seuil d'âge, §8) + re-mesure des 6 flops jeunes de mrmalalenglish.
+**19.28 $** (Apify 11.27 $, Groq 0.72 $, modèles 7.29 $) pour 582 contenus, soit ~0.03 $/contenu.
