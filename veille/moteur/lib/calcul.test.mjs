@@ -5,9 +5,12 @@ import { ratioLift, liftsCreateurChamp, hookParSujet, declinabilite, hookDominan
 
 const c = (id, lift, hook, sujet, adresse_tu) => ({ id, lift, hook, sujet, traits: { adresse_tu } });
 
-test("ratioLift : médiane dans / médiane hors, null si vide", () => {
+test("ratioLift : médiane dans / hors, winsorisé à [0,1 ; 10], complément dégénéré ignoré", () => {
   assert.equal(ratioLift([{ lift: 4 }, { lift: 6 }], [{ lift: 1 }, { lift: 1 }]), 5);
   assert.equal(ratioLift([{ lift: 4 }], []), null);
+  assert.equal(ratioLift([{ lift: 100 }], [{ lift: 1 }]), 10); // borné à ×10
+  assert.equal(ratioLift([{ lift: 0.001 }], [{ lift: 1 }]), 0.1); // borné à ×0,1
+  assert.equal(ratioLift([{ lift: 5 }], [{ lift: 0.01 }]), null); // complément à médiane ~nulle → ignoré
 });
 
 test("liftsCreateurChamp : lift d'une catégorie vs le reste du créateur (axe)", () => {
@@ -75,8 +78,10 @@ test("replication : un pattern tenu dans les deux moitiés réplique ; son inver
   const X = rep.find((r) => r.valeur === "X");
   assert.equal(X.nCreateurs, 4);
   assert.deepEqual([X.moitieA.n, X.moitieB.n], [2, 2]); // A = {a,c}, B = {b,d}
+  assert.deepEqual([X.moitieA.nSup, X.moitieA.nInf], [2, 0]); // 2 créateurs > 1, 0 < 1
   assert.equal(X.replique, true);
   const Y = rep.find((r) => r.valeur === "Y"); // ratio 0.25 partout
+  assert.deepEqual([Y.moitieA.nSup, Y.moitieA.nInf], [0, 2]); // tous < 1
   assert.equal(Y.replique, false);
   assert.equal(rep[0].valeur, "X"); // les répliquants d'abord
 });
@@ -99,20 +104,34 @@ test("replication : exige l'effectif minimal des DEUX côtés", () => {
   assert.equal(X.nCreateurs, 2); // e écarté
 });
 
-test("liftParFenetre + etiquetteFraicheur", () => {
+test("liftParFenetre : trois fenêtres (0–30 / 30–90 / 90–365 j)", () => {
   const J = 86_400_000;
   const now = 1_000 * J;
   const contenus = [
-    { lift: 3, dateMs: now - 10 * J }, // 0–30 j
-    { lift: 3, dateMs: now - 20 * J },
-    { lift: 1, dateMs: now - 200 * J }, // 90–365 j
-    { lift: 1, dateMs: now - 300 * J },
+    { lift: 3, dateMs: now - 10 * J }, { lift: 3, dateMs: now - 20 * J }, // 0–30 j
+    { lift: 1, dateMs: now - 200 * J }, { lift: 1, dateMs: now - 300 * J }, // 90–365 j
   ];
   const f = liftParFenetre(contenus, now);
-  assert.equal(f[0].n, 2);
-  assert.equal(f[0].lift, 3);
-  assert.equal(f[2].n, 2);
-  assert.equal(f[2].lift, 1);
-  assert.equal(etiquetteFraicheur(f, 0.5), "stable"); // récent>ancien mais part récente ≥ 0.4
-  assert.equal(etiquetteFraicheur(f, 0.1), "montant"); // récent fort, encore peu répandu
+  assert.equal(f.length, 3);
+  assert.deepEqual([f[0].n, f[0].lift], [2, 3]);
+  assert.deepEqual([f[2].n, f[2].lift], [2, 1]);
+});
+
+// Fenêtres { récent 0–30, milieu 30–90, ancien 90–365 } pour tester l'étiquette directement.
+const fen = (recent, milieu, ancien) => [
+  { min: 0, max: 30, n: 1, lift: recent },
+  { min: 30, max: 90, n: 1, lift: milieu },
+  { min: 90, max: 365, n: 1, lift: ancien },
+];
+test("etiquetteFraicheur : montant / stable / déclinant / saturé (brief §4.6)", () => {
+  // montant : récent nettement > ancien et encore peu répandu
+  assert.equal(etiquetteFraicheur(fen(2.1, 1.0, 1.1), { repanduRecent: false }), "montant");
+  // même profil mais très répandu récemment → ni montant ni saturé → stable (Promesse)
+  assert.equal(etiquetteFraicheur(fen(2.1, 1.0, 1.1), { repanduRecent: true }), "stable");
+  // récent encore fort (2,3) bien que < ancien (3,4) → efficace partout = stable, PAS saturé (Témoignage)
+  assert.equal(etiquetteFraicheur(fen(2.3, 1.2, 3.4), { repanduRecent: true }), "stable");
+  // récent retombé sous la médiane ET très répandu récemment → saturé
+  assert.equal(etiquetteFraicheur(fen(0.7, 0.7, 0.5), { repanduRecent: true }), "saturé");
+  // récent retombé sous la médiane, peu répandu → déclinant
+  assert.equal(etiquetteFraicheur(fen(0.6, 0.9, 1.2), { repanduRecent: false }), "déclinant");
 });

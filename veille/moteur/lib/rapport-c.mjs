@@ -106,19 +106,25 @@ export function comparatifSousNiches(parCreateur) {
 export function qualiteFraicheurParHook(parCreateur, aujourdhuiMs) {
   const tous = Object.values(parCreateur).flat().filter((c) => c.lift != null);
   const hooks = [...new Set(tous.map((c) => c.hook))];
-  return hooks.map((hook) => {
+  const base = hooks.map((hook) => {
     const arr = tous.filter((c) => c.hook === hook);
-    const fen = liftParFenetre(arr, aujourdhuiMs);
-    const nDate = arr.filter((c) => c.dateMs != null).length;
-    const partRecente = nDate ? (fen[0].n + fen[1].n) / nDate : 0;
+    const fenetres = liftParFenetre(arr, aujourdhuiMs);
     const com = partCommentairesNiche(arr);
     return {
-      hook, n: arr.length, nCreateurs: new Set(arr.map((c) => c.createur)).size,
+      hook, fenetres, recentCount: fenetres[0].n + fenetres[1].n,
+      n: arr.length, nCreateurs: new Set(arr.map((c) => c.createur)).size,
       liftMedian: mediane(arr.map((c) => c.lift)), enregParVue: enregParVue(arr),
-      partComsNiche: com.part, nComs: com.nComs, fenetres: fen, partRecente,
-      fraicheur: etiquetteFraicheur(fen, partRecente),
+      partComsNiche: com.part, nComs: com.nComs,
     };
-  }).sort((a, b) => b.n - a.n);
+  });
+  // « très répandu récemment » (fiche §4.6) = volume récent (0–90 j) au-dessus de la médiane des patterns.
+  const medRecent = mediane(base.map((b) => b.recentCount)) ?? 0;
+  return base
+    .map(({ recentCount, ...b }) => {
+      const repanduRecent = recentCount > medRecent;
+      return { ...b, repanduRecent, fraicheur: etiquetteFraicheur(b.fenetres, { repanduRecent }) };
+    })
+    .sort((a, b) => b.n - a.n);
 }
 
 const usd = (x) => `${x.toFixed(2)} $`;
@@ -155,16 +161,25 @@ export function formaterRapportC(data, config, extra = {}) {
   L.push("");
 
   // 2. RÉPLICATION (le résultat de tête)
+  const repParAxe = {};
+  const repliquants = [];
+  for (const axe of AXES) {
+    repParAxe[axe] = replication(parCreateur, axe, { minEffectif: MIN_EFFECTIF });
+    for (const r of repParAxe[axe]) if (r.replique) repliquants.push(`${axe} « ${r.valeur} »`);
+  }
   L.push("## 2. Réplication inter-créateurs — deux moitiés (fiche §4.4)", "");
   L.push(`Les créateurs sont coupés en deux moitiés déterministes (tri par nom, un sur deux). ` +
     `**Moitié A** : ${moitieA.join(", ")}. **Moitié B** : ${moitieB.join(", ")}. ` +
-    `Un pattern **réplique** s'il porte, dans **chacune** des deux moitiés, au moins 2 créateurs avec un lift médian > 1 (effectif ≥ ${MIN_EFFECTIF} des deux côtés chez chaque créateur compté).`, "");
+    `Un pattern **réplique** s'il porte, dans **chacune** des deux moitiés, au moins 2 créateurs avec un lift médian > 1 (effectif ≥ ${MIN_EFFECTIF} des deux côtés chez chaque créateur compté). ` +
+    `Par moitié : **↑** = créateurs où il surperforme (lift > 1), **↓** = où il sousperforme (< 1), puis le lift médian de la moitié.`, "");
+  L.push(`**Patterns qui répliquent (${repliquants.length})** : ${repliquants.length ? repliquants.join(" ; ") : "aucun"}.`, "");
+  const cellMoitie = (m) => `${m.nSup}↑ ${m.nInf}↓, ${x1(m.median)}`;
   for (const axe of AXES) {
-    const rep = replication(parCreateur, axe, { minEffectif: MIN_EFFECTIF });
-    L.push(`**${axe}**`, "", "| Catégorie | créateurs | lift médian | moitié A (n, méd.) | moitié B (n, méd.) | réplique |", "|---|---|---|---|---|---|");
+    const rep = repParAxe[axe];
+    L.push(`**${axe}**`, "", "| Catégorie | créateurs | lift médian | moitié A (↑/↓, méd.) | moitié B (↑/↓, méd.) | réplique |", "|---|---|---|---|---|---|");
     if (!rep.length) { L.push("| _aucune catégorie avec l'effectif requis des deux côtés_ | — | — | — | — | — |", ""); continue; }
     for (const r of rep) {
-      L.push(`| ${r.valeur} | ${r.nCreateurs} | ${x1(r.ratioMedian)} | ${r.moitieA.n}, ${x1(r.moitieA.median)} | ${r.moitieB.n}, ${x1(r.moitieB.median)} | ${r.replique ? "✅" : "❌"} |`);
+      L.push(`| ${r.valeur} | ${r.nCreateurs} | ${x1(r.ratioMedian)} | ${cellMoitie(r.moitieA)} | ${cellMoitie(r.moitieB)} | ${r.replique ? "✅" : "❌"} |`);
     }
     L.push("");
   }

@@ -10,11 +10,18 @@ import { mediane } from "./performance.mjs";
 export const AXES = ["hook", "sujet", "structure", "format"];
 const valeurDe = (c, champ) => (AXES.includes(champ) ? c[champ] : c.traits?.[champ]);
 
-/** Ratio de lifts médians entre deux groupes ; null si l'un est vide. */
+// Bornes de winsorisation du ratio de lifts : un complément qui performe près de zéro fait exploser
+// le ratio (×164 observés) sans que ce soit interprétable. On borne à ×10 / ×0,1 et on IGNORE
+// (null) un complément dont la médiane de lift est quasi nulle — denominateur dégénéré.
+export const RATIO_BORNES = { bas: 0.1, haut: 10 };
+export const LIFT_COMPLEMENT_MIN = 0.05;
+
+/** Ratio de lifts médians entre deux groupes, winsorisé à [0,1 ; 10] ; null si un groupe est vide ou dégénéré. */
 export function ratioLift(dans, hors) {
   const md = mediane(dans.map((c) => c.lift).filter((x) => x != null));
   const mh = mediane(hors.map((c) => c.lift).filter((x) => x != null));
-  return md != null && mh ? md / mh : null;
+  if (md == null || mh == null || mh < LIFT_COMPLEMENT_MIN) return null;
+  return Math.min(RATIO_BORNES.haut, Math.max(RATIO_BORNES.bas, md / mh));
 }
 
 /**
@@ -60,17 +67,18 @@ export function replication(parCreateur, champ, { minEffectif = 5 } = {}) {
       parValeur.get(l.valeur).push({ createur: c, moitie: moitieDe(c), ratio: l.ratio, n: l.n });
     }
   }
+  const resume = (arr) => ({
+    n: arr.length,
+    nSup: arr.filter((o) => o.ratio > 1).length, // créateurs où le pattern SURperforme (lift > 1)
+    nInf: arr.filter((o) => o.ratio < 1).length, // créateurs où il SOUSperforme (lift < 1)
+    median: mediane(arr.map((o) => o.ratio)),
+  });
   const out = [];
   for (const [valeur, obs] of parValeur) {
-    const a = obs.filter((o) => o.moitie === "A");
-    const b = obs.filter((o) => o.moitie === "B");
-    const medA = mediane(a.map((o) => o.ratio));
-    const medB = mediane(b.map((o) => o.ratio));
-    const replique = a.length >= 2 && b.length >= 2 && medA > 1 && medB > 1;
-    out.push({
-      valeur, nCreateurs: obs.length, ratioMedian: mediane(obs.map((o) => o.ratio)),
-      moitieA: { n: a.length, median: medA }, moitieB: { n: b.length, median: medB }, replique,
-    });
+    const a = resume(obs.filter((o) => o.moitie === "A"));
+    const b = resume(obs.filter((o) => o.moitie === "B"));
+    const replique = a.n >= 2 && b.n >= 2 && a.median > 1 && b.median > 1;
+    out.push({ valeur, nCreateurs: obs.length, ratioMedian: mediane(obs.map((o) => o.ratio)), moitieA: a, moitieB: b, replique });
   }
   return out.sort((x, y) => Number(y.replique) - Number(x.replique) || (y.ratioMedian ?? 0) - (x.ratioMedian ?? 0));
 }
@@ -112,9 +120,9 @@ export function declinabilite(contenus) {
 const TRAITS = ["public", "promesse", "ouverture", "chiffre_hook", "mot_transgressif", "adresse_tu"];
 
 const JOUR = 86_400_000;
-/** Lift médian et effectif par fenêtre d'âge (fiche §4.6) : 0–30 j, 30–90 j, 90–365 j, > 365 j. */
+/** Lift médian et effectif par fenêtre d'âge (fiche §4.6) : 0–30 j, 30–90 j, 90–365 j. */
 export function liftParFenetre(contenus, aujourdhuiMs) {
-  const bornes = [[0, 30], [30, 90], [90, 365], [365, Infinity]];
+  const bornes = [[0, 30], [30, 90], [90, 365]];
   return bornes.map(([min, max]) => {
     const arr = contenus.filter((c) => c.lift != null && c.dateMs != null).filter((c) => {
       const j = (aujourdhuiMs - c.dateMs) / JOUR;
@@ -124,17 +132,25 @@ export function liftParFenetre(contenus, aujourdhuiMs) {
   });
 }
 
+const SEUIL_EFFICACE = 1; // lift ≥ 1 = au-dessus de la médiane glissante du créateur (pattern efficace)
+const HAUSSE_NETTE = 1.3; // « nettement supérieur » : lift récent ≥ 1,3× le lift ancien
+
 /**
- * Étiquette de fraîcheur d'un pattern (fiche §4.6) à partir de ses fenêtres d'âge et de sa fréquence
- * récente (part des contenus < 90 j). montant : récent et efficace, encore peu répandu ; saturé : très
- * répandu récemment mais lift en baisse ; déclinant : efficace avant, moins maintenant ; stable : sinon.
+ * Étiquette de fraîcheur d'un pattern (fiche §4.6), sur ses fenêtres d'âge (récent = 0–30 j, ancien =
+ * 90–365 j) et `repanduRecent` (le pattern est-il très répandu récemment, jugé par l'appelant sur le
+ * volume). Un pattern dont le lift récent est encore efficace et n'a pas flambé isolément est
+ * « efficace partout » = stable, même s'il était plus fort autrefois (≠ saturé).
+ *   - saturé    : lift récent retombé sous la médiane (plus efficace) ET très répandu récemment ;
+ *   - déclinant : lift récent retombé sous la médiane, sans être répandu ;
+ *   - montant   : lift récent nettement supérieur au lift ancien ET encore peu répandu ;
+ *   - stable    : récent encore efficace, sans flambée récente isolée.
  */
-export function etiquetteFraicheur(fenetres, partRecente) {
-  const recent = mediane([fenetres[0], fenetres[1]].flatMap((f) => (f.lift != null ? [f.lift] : [])));
-  const ancien = mediane([fenetres[2], fenetres[3]].flatMap((f) => (f.lift != null ? [f.lift] : [])));
+export function etiquetteFraicheur(fenetres, { repanduRecent = false } = {}) {
+  const recent = fenetres[0].lift ?? fenetres[1].lift;
+  const ancien = fenetres[2].lift ?? fenetres[1].lift;
   if (recent == null || ancien == null) return "—";
-  if (recent >= ancien * 1.15) return partRecente < 0.4 ? "montant" : "stable";
-  if (recent <= ancien * 0.85) return partRecente >= 0.4 ? "saturé" : "déclinant";
+  if (recent < SEUIL_EFFICACE) return repanduRecent ? "saturé" : "déclinant"; // lift en baisse
+  if (recent >= ancien * HAUSSE_NETTE && !repanduRecent) return "montant";
   return "stable";
 }
 
