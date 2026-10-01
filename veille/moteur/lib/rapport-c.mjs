@@ -176,8 +176,9 @@ export function formaterRapportC(data, config, extra = {}) {
   L.push(`Les créateurs sont coupés en deux moitiés déterministes (tri par nom, un sur deux). ` +
     `**Moitié A** : ${moitieA.join(", ")}. **Moitié B** : ${moitieB.join(", ")}. ` +
     `Par moitié : **↑** = créateurs où le pattern surperforme (lift > 1), **↓** = où il sousperforme (< 1), puis le lift médian de la moitié (effectif ≥ ${MIN_EFFECTIF} des deux côtés chez chaque créateur compté).`, "");
-  L.push(`Niveau par pattern : **réplique** = au moins **2 créateurs ↑ dans chacune** des deux moitiés (règle stricte §4.4) ; ` +
-    `**tendance** = ≥ 60 % des créateurs ↑ et ≥ 4 créateurs, sans tenir dans les deux moitiés ; ` +
+  L.push(`Niveau par pattern : **réplique** = dans **chacune** des deux moitiés, ≥ 2 créateurs ↑ ET plus de ↑ que de ↓, avec un lift médian global > 1 ; ` +
+    `**tendance** = ≥ 4 créateurs, ≥ 60 % de ↑ et lift > 1 ; ` +
+    `**à éviter** = ≥ 4 créateurs dont ≥ 60 % de ↓ ; ` +
     `**signature** = un seul créateur mais lift ≥ ×2 ; **non concluant** sinon.`, "");
   L.push(`**Patterns qui répliquent (${repliquants.length})** : ${repliquants.length ? repliquants.join(" ; ") : "aucun"}.`, "");
   const cellMoitie = (m) => `${m.nSup}↑ ${m.nInf}↓, ${x1(m.median)}`;

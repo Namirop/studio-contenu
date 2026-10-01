@@ -87,11 +87,35 @@ test("replication : un pattern tenu dans les deux moitiés réplique ; son inver
   assert.equal(X.totalSup, 4);
   assert.equal(X.replique, true);
   assert.equal(X.niveau, "réplique");
-  const Y = rep.find((r) => r.valeur === "Y"); // ratio 0.25 partout
+  const Y = rep.find((r) => r.valeur === "Y"); // ratio 0.25 partout (4 créateurs, 100 % ↓)
   assert.deepEqual([Y.moitieA.nSup, Y.moitieA.nInf], [0, 2]); // tous < 1
   assert.equal(Y.replique, false);
-  assert.equal(Y.niveau, "non concluant");
+  assert.equal(Y.niveau, "a_eviter"); // ≥ 4 créateurs, ≥ 60 % ↓
   assert.equal(rep[0].valeur, "X"); // les répliquants d'abord
+});
+
+// Un créateur dont la catégorie X a le ratio voulu (lift X / lift Y), n=6 et nHors=6.
+const mk = (spec) => Object.fromEntries(Object.entries(spec).map(([nom, r]) => [nom, blocR(r, 1)]));
+
+test("niveau (règle corrigée) : réplique exige ≥2 ↑ ET ↑>↓ dans CHAQUE moitié + lift global > 1", () => {
+  // adresse_tu-like : 4 ↑ / 7 ↓, lift global ≤ 1 → PAS réplique ; majorité ↓ → a_eviter.
+  const aEviter = replication(mk({ a: 2, b: 0.5, c: 2, d: 0.5, e: 2, f: 0.5, g: 2, h: 0.5, i: 0.5, j: 0.5, k: 0.5 }), "hook", { minEffectif: 5 }).find((r) => r.valeur === "X");
+  assert.deepEqual([aEviter.totalSup, aEviter.totalInf], [4, 7]);
+  assert.equal(aEviter.replique, false);
+  assert.equal(aEviter.niveau, "a_eviter");
+
+  // 7 ↑ / 7 ↓, une moitié avec ↑ ≤ ↓ → PAS réplique ; 50 % ↑ → ni tendance ni a_eviter → non concluant.
+  const nc = replication(mk({ a: 2, c: 2, e: 2, g: 2, i: 0.5, k: 0.5, m: 0.5, b: 2, d: 2, f: 2, h: 0.5, j: 0.5, l: 0.5, n: 0.5 }), "hook", { minEffectif: 5 }).find((r) => r.valeur === "X");
+  assert.deepEqual([nc.totalSup, nc.totalInf], [7, 7]);
+  assert.equal(nc.replique, false);
+  assert.equal(nc.niveau, "non concluant");
+
+  // A = 5 ↑ / 1 ↓ (ok), B = 2 ↑ / 3 ↓ (↑ ≤ ↓) → pas réplique ; 7/11 = 64 % ↑, lift > 1 → tendance.
+  const tend = replication(mk({ a: 2, b: 2, c: 2, d: 2, e: 2, f: 0.5, g: 2, h: 0.5, i: 2, j: 0.5, k: 0.5 }), "hook", { minEffectif: 5 }).find((r) => r.valeur === "X");
+  assert.deepEqual([tend.moitieA.nSup, tend.moitieA.nInf], [5, 1]);
+  assert.deepEqual([tend.moitieB.nSup, tend.moitieB.nInf], [2, 3]);
+  assert.equal(tend.replique, false);
+  assert.equal(tend.niveau, "tendance");
 });
 
 test("replication : règle STRICTE — 1↑/1↓ par moitié (médiane > 1) ne réplique PAS", () => {

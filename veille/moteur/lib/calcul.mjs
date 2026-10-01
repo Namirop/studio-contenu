@@ -73,7 +73,7 @@ export function replication(parCreateur, champ, { minEffectif = 5 } = {}) {
     nInf: arr.filter((o) => o.ratio < 1).length, // créateurs où il SOUSperforme (lift < 1)
     median: mediane(arr.map((o) => o.ratio)),
   });
-  const RANG = { réplique: 3, tendance: 2, signature: 1, "non concluant": 0 };
+  const RANG = { réplique: 4, tendance: 3, signature: 2, "non concluant": 1, a_eviter: 0 };
   const out = [];
   for (const [valeur, obs] of parValeur) {
     const a = resume(obs.filter((o) => o.moitie === "A"));
@@ -82,12 +82,14 @@ export function replication(parCreateur, champ, { minEffectif = 5 } = {}) {
     const totalSup = a.nSup + b.nSup;
     const totalInf = a.nInf + b.nInf;
     const ratioMedian = mediane(obs.map((o) => o.ratio));
-    // Strict (fiche §4.4 / rapport §2) : ≥ 2 créateurs à lift > 1 dans CHAQUE moitié (pas une médiane
-    // de moitié > 1, qu'un seul ↑ peut atteindre).
-    const replique = a.nSup >= 2 && b.nSup >= 2;
+    const liftOk = (ratioMedian ?? 0) > 1;
+    // réplique (fiche §4.4) : dans CHAQUE moitié, ≥ 2 créateurs ↑ ET plus de ↑ que de ↓, et lift
+    // médian global > 1 (un pattern à lift global ≤ 1 ne « réplique » pas, même avec 2 ↑ par moitié).
+    const replique = a.nSup >= 2 && a.nSup > a.nInf && b.nSup >= 2 && b.nSup > b.nInf && liftOk;
     let niveau;
     if (replique) niveau = "réplique";
-    else if (nCreateurs >= 4 && totalSup / nCreateurs >= 0.6) niveau = "tendance"; // majorité ↑, assez de comptes
+    else if (nCreateurs >= 4 && totalSup / nCreateurs >= 0.6 && liftOk) niveau = "tendance";
+    else if (nCreateurs >= 4 && totalInf / nCreateurs >= 0.6) niveau = "a_eviter"; // majorité ↓
     else if (nCreateurs === 1 && (ratioMedian ?? 0) >= 2) niveau = "signature"; // un seul créateur, fort
     else niveau = "non concluant";
     out.push({ valeur, nCreateurs, ratioMedian, totalSup, totalInf, moitieA: a, moitieB: b, replique, niveau, observations: obs });

@@ -17,7 +17,7 @@ Chaîne complète sur **14 créateurs retenus** (robin.stud, mrmalalenglish, tre
 
 Les créateurs sont coupés en deux moitiés déterministes (tri par nom, un sur deux). **Moitié A** : coachenrusse, docteuremiazk, learnwithlanto, mister_dura, robin.stud, tattis.study, tulaura.b. **Moitié B** : divinenks, florian_richrd, lucasmaths4, mrmalalenglish, sekoum33, tresor.english, zebroloss_yt. Par moitié : **↑** = créateurs où le pattern surperforme (lift > 1), **↓** = où il sousperforme (< 1), puis le lift médian de la moitié (effectif ≥ 5 des deux côtés chez chaque créateur compté).
 
-Niveau par pattern : **réplique** = au moins **2 créateurs ↑ dans chacune** des deux moitiés (règle stricte §4.4) ; **tendance** = ≥ 60 % des créateurs ↑ et ≥ 4 créateurs, sans tenir dans les deux moitiés ; **signature** = un seul créateur mais lift ≥ ×2 ; **non concluant** sinon.
+Niveau par pattern : **réplique** = dans **chacune** des deux moitiés, ≥ 2 créateurs ↑ ET plus de ↑ que de ↓, avec un lift médian global > 1 ; **tendance** = ≥ 4 créateurs, ≥ 60 % de ↑ et lift > 1 ; **à éviter** = ≥ 4 créateurs dont ≥ 60 % de ↓ ; **signature** = un seul créateur mais lift ≥ ×2 ; **non concluant** sinon.
 
 **Patterns qui répliquent (1)** : format « Face caméra gros plan ».
 
@@ -34,11 +34,11 @@ Niveau par pattern : **réplique** = au moins **2 créateurs ↑ dans chacune** 
 | Correction d'erreur ou idée reçue | 2 | ×1.3 | 2/2 | 1↑ 0↓, ×1.3 | 1↑ 0↓, ×1.4 | non concluant |
 | Question directe problème ou bénéfice | 3 | ×0.9 | 1/3 | 0↑ 2↓, ×0.9 | 1↑ 0↓, ×3.5 | non concluant |
 | Liste numérotée annoncée | 2 | ×0.8 | 0/2 | 0↑ 1↓, ×0.9 | 0↑ 1↓, ×0.7 | non concluant |
-| Affirmation choc ou fait surprenant | 6 | ×0.8 | 2/6 | 2↑ 0↓, ×3.1 | 0↑ 4↓, ×0.6 | non concluant |
 | Quiz ou défi interactif | 3 | ×0.8 | 1/3 | 0↑ 1↓, ×0.8 | 1↑ 1↓, ×2.4 | non concluant |
-| Titre ou fiche pédagogique | 6 | ×0.7 | 2/6 | 1↑ 2↓, ×0.8 | 1↑ 2↓, ×0.4 | non concluant |
 | Interpellation d'un public ciblé et urgence | 3 | ×0.5 | 1/3 | 0↑ 2↓, ×0.5 | 1↑ 0↓, ×3.6 | non concluant |
 | Mise en scène humoristique | 2 | ×0.5 | 0/2 | 0↑ 2↓, ×0.5 | 0↑ 0↓, — | non concluant |
+| Affirmation choc ou fait surprenant | 6 | ×0.8 | 2/6 | 2↑ 0↓, ×3.1 | 0↑ 4↓, ×0.6 | a_eviter |
+| Titre ou fiche pédagogique | 6 | ×0.7 | 2/6 | 1↑ 2↓, ×0.8 | 1↑ 2↓, ×0.4 | a_eviter |
 
 **sujet**
 
@@ -73,8 +73,8 @@ Niveau par pattern : **réplique** = au moins **2 créateurs ↑ dans chacune** 
 | Correction d'erreur puis règle | 3 | ×0.8 | 1/3 | 0↑ 1↓, ×0.8 | 1↑ 1↓, ×1.0 | non concluant |
 | Problème puis solution avec outil | 3 | ×0.7 | 1/3 | 1↑ 2↓, ×0.7 | 0↑ 0↓, — | non concluant |
 | autre | 1 | ×0.7 | 0/1 | 0↑ 1↓, ×0.7 | 0↑ 0↓, — | non concluant |
-| Fiche expression : traduction puis exemple | 4 | ×0.5 | 1/4 | 0↑ 2↓, ×0.4 | 1↑ 1↓, ×2.2 | non concluant |
 | Sketch humoristique court | 1 | ×0.3 | 0/1 | 0↑ 1↓, ×0.3 | 0↑ 0↓, — | non concluant |
+| Fiche expression : traduction puis exemple | 4 | ×0.5 | 1/4 | 0↑ 2↓, ×0.4 | 1↑ 1↓, ×2.2 | a_eviter |
 
 **format**
 
@@ -215,7 +215,7 @@ Par type de hook : utilité (**enreg./vues**), intention de niche dans les comme
 | Affirmation choc ou fait surprenant | 88 | 14 | ×0.7 | 1.2 % | 20 % | ×0.7 | ×0.7 | ×0.5 | saturé |
 | Titre ou fiche pédagogique | 74 | 12 | ×0.7 | 2.5 % | 38 % | ×0.5 | ×0.8 | ×1.0 | saturé |
 | Question directe problème ou bénéfice | 53 | 12 | ×1.2 | 2.9 % | 54 % | ×1.3 | ×1.2 | ×1.1 | stable |
-| Promesse, secret ou résultat rapide | 44 | 12 | ×1.2 | 2.6 % | 40 % | ×2.1 | ×1.0 | ×1.1 | montant |
+| Promesse, secret ou résultat rapide | 44 | 12 | ×1.2 | 2.6 % | 40 % | ×2.2 | ×0.7 | ×1.1 | montant |
 | Question intrigante de curiosité | 43 | 7 | ×0.9 | 1.2 % | 4 % | ×1.4 | ×0.8 | ×1.7 | stable |
 | Interpellation d'un public ciblé et urgence | 42 | 9 | ×0.8 | 2.4 % | 47 % | ×1.0 | ×0.5 | ×1.2 | stable |
 | Quiz ou défi interactif | 39 | 7 | ×1.4 | 0.6 % | 24 % | ×1.2 | ×4.3 | ×1.5 | stable |
@@ -225,8 +225,8 @@ Par type de hook : utilité (**enreg./vues**), intention de niche dans les comme
 | Liste numérotée annoncée | 27 | 12 | ×1.2 | 2.6 % | 71 % | ×1.3 | ×1.3 | ×0.9 | montant |
 | Mise en scène humoristique | 27 | 7 | ×0.6 | 1.7 % | 13 % | ×0.4 | ×0.9 | ×1.3 | déclinant |
 | Expression répétée puis question de sens | 26 | 1 | ×1.9 | 1.7 % | 52 % | ×2.9 | ×2.9 | ×1.7 | montant |
-| Recommandation ou offre | 13 | 5 | ×1.6 | 1.8 % | 43 % | ×0.6 | ×1.4 | ×6.8 | déclinant |
-| autre | 7 | 4 | ×0.4 | 1.0 % | 42 % | ×0.4 | ×1.4 | ×2.4 | déclinant |
+| Recommandation ou offre | 13 | 5 | ×1.6 | 1.8 % | 43 % | ×0.6 | ×1.9 | ×3.7 | déclinant |
+| autre | 7 | 4 | ×0.4 | 1.0 % | 42 % | ×0.4 | — | ×1.9 | déclinant |
 
 ## 7. Comparatif des sous-niches (niveau vidéo, §9.5)
 
@@ -245,4 +245,4 @@ Quelle sous-niche concentre les surperformances, avec quelle qualité d'audience
 
 ## 8. Coût réel de la grosse passe
 
-**19.28 $** (Apify 11.27 $, Groq 0.72 $, modèles 7.29 $) pour 582 contenus, soit ~0.03 $/contenu.
+**22.43 $** (Apify 11.27 $, Groq 0.72 $, modèles 10.44 $) pour 582 contenus, soit ~0.04 $/contenu.

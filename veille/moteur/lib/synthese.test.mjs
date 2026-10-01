@@ -22,11 +22,12 @@ const ficheValide = (id = ID) => ({
   declinaisons_kairn: ["réviser le bac", "mémoriser du vocabulaire anglais", "fiches de mémorisation"],
 });
 
-test("niveauNormalise : normalisation + a_eviter (≥4 créateurs, ≥60 % ↓)", () => {
-  assert.equal(niveauNormalise({ niveau: "réplique", nCreateurs: 4, totalInf: 0 }), "replique");
-  assert.equal(niveauNormalise({ niveau: "non concluant", nCreateurs: 5, totalInf: 4 }), "a_eviter"); // 80 %
-  assert.equal(niveauNormalise({ niveau: "non concluant", nCreateurs: 3, totalInf: 3 }), "non_concluant"); // <4 créateurs
-  assert.equal(niveauNormalise({ niveau: "non concluant", nCreateurs: 5, totalInf: 2 }), "non_concluant"); // 40 % < 60 %
+test("niveauNormalise : forme fichier (sans accent ni espace ; la RÈGLE vit dans replication)", () => {
+  assert.equal(niveauNormalise("réplique"), "replique");
+  assert.equal(niveauNormalise("non concluant"), "non_concluant");
+  assert.equal(niveauNormalise("tendance"), "tendance");
+  assert.equal(niveauNormalise("signature"), "signature");
+  assert.equal(niveauNormalise("a_eviter"), "a_eviter");
 });
 
 test("choisirExemples : au plus 2 par créateur, triés par lift", () => {

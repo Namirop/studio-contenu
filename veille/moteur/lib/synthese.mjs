@@ -25,6 +25,9 @@ import { ErreurDisjoncteur } from "./disjoncteur.mjs";
 
 const TRAITS = ["public", "promesse", "ouverture", "chiffre_hook", "mot_transgressif", "adresse_tu"];
 const CHAMPS = [...AXES, ...TRAITS];
+// Traits BINAIRES : une seule fiche, la valeur `true` (son lift est déjà true-vs-false chez le même
+// créateur) ; la fiche « false » n'apporte rien et est supprimée (symétrique de true).
+const TRAITS_BINAIRES = new Set(["chiffre_hook", "adresse_tu", "mot_transgressif"]);
 const AXE_SET = new Set(AXES);
 const valeurDe = (c, champ) => (AXE_SET.has(champ) ? c[champ] : c.traits?.[champ]);
 const SOUS_NICHES_KAIRN = new Set(["revision", "langues", "memoire"]);
@@ -49,11 +52,9 @@ export function ecartInterquartile(xs) {
   return q(0.75) - q(0.25);
 }
 
-/** Niveau normalisé (underscore) + « a_eviter » (≥ 4 créateurs dont ≥ 60 % en sous-performance). */
-export function niveauNormalise(rep) {
-  const n = { "réplique": "replique", tendance: "tendance", signature: "signature", "non concluant": "non_concluant" }[rep.niveau] ?? "non_concluant";
-  if (n === "non_concluant" && rep.nCreateurs >= 4 && rep.totalInf / rep.nCreateurs >= 0.6) return "a_eviter";
-  return n;
+/** Niveau en forme « fichier » (sans accent ni espace). La RÈGLE de niveau vit dans replication(). */
+export function niveauNormalise(niveau) {
+  return { "réplique": "replique", "non concluant": "non_concluant" }[niveau] ?? niveau;
 }
 
 /** Hook verbatim (0-3 s) d'un contenu depuis sa décomposition niveau 3 : paroles + texte à l'écran. */
@@ -134,7 +135,8 @@ export function construireFiches(dataDir, config) {
   );
   const patterns = [];
   for (const champ of CHAMPS) {
-    const reps = replication(parCreateur, champ, { minEffectif: MIN_EFFECTIF });
+    let reps = replication(parCreateur, champ, { minEffectif: MIN_EFFECTIF });
+    if (TRAITS_BINAIRES.has(champ)) reps = reps.filter((r) => r.valeur === true); // garde la seule fiche « true »
     // « très répandu récemment » relatif aux catégories du même champ (comme le rapport §6).
     const recentParVal = {};
     for (const rep of reps) {
@@ -169,7 +171,7 @@ export function construireFiches(dataDir, config) {
       })).sort((a, b) => (b.lift ?? 0) - (a.lift ?? 0));
 
       const pattern = {
-        axe: champ, valeur: String(rep.valeur), niveau: niveauNormalise(rep),
+        axe: champ, valeur: String(rep.valeur), niveau: niveauNormalise(rep.niveau),
         lift_median: arr2(rep.ratioMedian), dispersion: arr2(ecartInterquartile(rep.observations.map((o) => o.ratio))),
         n_contenus: cont.length, n_createurs: rep.nCreateurs,
         haut_bas: { total_haut: rep.totalSup, total_bas: rep.totalInf, moitieA: { haut: rep.moitieA.nSup, bas: rep.moitieA.nInf }, moitieB: { haut: rep.moitieB.nSup, bas: rep.moitieB.nInf } },
