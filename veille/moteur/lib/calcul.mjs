@@ -73,14 +73,26 @@ export function replication(parCreateur, champ, { minEffectif = 5 } = {}) {
     nInf: arr.filter((o) => o.ratio < 1).length, // créateurs où il SOUSperforme (lift < 1)
     median: mediane(arr.map((o) => o.ratio)),
   });
+  const RANG = { réplique: 3, tendance: 2, signature: 1, "non concluant": 0 };
   const out = [];
   for (const [valeur, obs] of parValeur) {
     const a = resume(obs.filter((o) => o.moitie === "A"));
     const b = resume(obs.filter((o) => o.moitie === "B"));
-    const replique = a.n >= 2 && b.n >= 2 && a.median > 1 && b.median > 1;
-    out.push({ valeur, nCreateurs: obs.length, ratioMedian: mediane(obs.map((o) => o.ratio)), moitieA: a, moitieB: b, replique });
+    const nCreateurs = obs.length;
+    const totalSup = a.nSup + b.nSup;
+    const totalInf = a.nInf + b.nInf;
+    const ratioMedian = mediane(obs.map((o) => o.ratio));
+    // Strict (fiche §4.4 / rapport §2) : ≥ 2 créateurs à lift > 1 dans CHAQUE moitié (pas une médiane
+    // de moitié > 1, qu'un seul ↑ peut atteindre).
+    const replique = a.nSup >= 2 && b.nSup >= 2;
+    let niveau;
+    if (replique) niveau = "réplique";
+    else if (nCreateurs >= 4 && totalSup / nCreateurs >= 0.6) niveau = "tendance"; // majorité ↑, assez de comptes
+    else if (nCreateurs === 1 && (ratioMedian ?? 0) >= 2) niveau = "signature"; // un seul créateur, fort
+    else niveau = "non concluant";
+    out.push({ valeur, nCreateurs, ratioMedian, totalSup, totalInf, moitieA: a, moitieB: b, replique, niveau });
   }
-  return out.sort((x, y) => Number(y.replique) - Number(x.replique) || (y.ratioMedian ?? 0) - (x.ratioMedian ?? 0));
+  return out.sort((x, y) => RANG[y.niveau] - RANG[x.niveau] || (y.ratioMedian ?? 0) - (x.ratioMedian ?? 0));
 }
 
 /** Croisé hook × sujet : effectif et lift médian par couple, pour repérer un hook qui marche sur des sujets variés. */

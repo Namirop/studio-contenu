@@ -170,16 +170,18 @@ export function formaterRapportC(data, config, extra = {}) {
   L.push("## 2. Réplication inter-créateurs — deux moitiés (fiche §4.4)", "");
   L.push(`Les créateurs sont coupés en deux moitiés déterministes (tri par nom, un sur deux). ` +
     `**Moitié A** : ${moitieA.join(", ")}. **Moitié B** : ${moitieB.join(", ")}. ` +
-    `Un pattern **réplique** s'il porte, dans **chacune** des deux moitiés, au moins 2 créateurs avec un lift médian > 1 (effectif ≥ ${MIN_EFFECTIF} des deux côtés chez chaque créateur compté). ` +
-    `Par moitié : **↑** = créateurs où il surperforme (lift > 1), **↓** = où il sousperforme (< 1), puis le lift médian de la moitié.`, "");
+    `Par moitié : **↑** = créateurs où le pattern surperforme (lift > 1), **↓** = où il sousperforme (< 1), puis le lift médian de la moitié (effectif ≥ ${MIN_EFFECTIF} des deux côtés chez chaque créateur compté).`, "");
+  L.push(`Niveau par pattern : **réplique** = au moins **2 créateurs ↑ dans chacune** des deux moitiés (règle stricte §4.4) ; ` +
+    `**tendance** = ≥ 60 % des créateurs ↑ et ≥ 4 créateurs, sans tenir dans les deux moitiés ; ` +
+    `**signature** = un seul créateur mais lift ≥ ×2 ; **non concluant** sinon.`, "");
   L.push(`**Patterns qui répliquent (${repliquants.length})** : ${repliquants.length ? repliquants.join(" ; ") : "aucun"}.`, "");
   const cellMoitie = (m) => `${m.nSup}↑ ${m.nInf}↓, ${x1(m.median)}`;
   for (const axe of AXES) {
     const rep = repParAxe[axe];
-    L.push(`**${axe}**`, "", "| Catégorie | créateurs | lift médian | moitié A (↑/↓, méd.) | moitié B (↑/↓, méd.) | réplique |", "|---|---|---|---|---|---|");
-    if (!rep.length) { L.push("| _aucune catégorie avec l'effectif requis des deux côtés_ | — | — | — | — | — |", ""); continue; }
+    L.push(`**${axe}**`, "", "| Catégorie | créateurs | lift médian | total ↑/créat. | moitié A (↑/↓, méd.) | moitié B (↑/↓, méd.) | niveau |", "|---|---|---|---|---|---|---|");
+    if (!rep.length) { L.push("| _aucune catégorie avec l'effectif requis des deux côtés_ | — | — | — | — | — | — |", ""); continue; }
     for (const r of rep) {
-      L.push(`| ${r.valeur} | ${r.nCreateurs} | ${x1(r.ratioMedian)} | ${cellMoitie(r.moitieA)} | ${cellMoitie(r.moitieB)} | ${r.replique ? "✅" : "❌"} |`);
+      L.push(`| ${r.valeur} | ${r.nCreateurs} | ${x1(r.ratioMedian)} | ${r.totalSup}/${r.nCreateurs} | ${cellMoitie(r.moitieA)} | ${cellMoitie(r.moitieB)} | ${r.niveau} |`);
     }
     L.push("");
   }

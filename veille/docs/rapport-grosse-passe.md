@@ -15,76 +15,78 @@ Chaîne complète sur **14 créateurs retenus** (robin.stud, mrmalalenglish, tre
 
 ## 2. Réplication inter-créateurs — deux moitiés (fiche §4.4)
 
-Les créateurs sont coupés en deux moitiés déterministes (tri par nom, un sur deux). **Moitié A** : coachenrusse, docteuremiazk, learnwithlanto, mister_dura, robin.stud, tattis.study, tulaura.b. **Moitié B** : divinenks, florian_richrd, lucasmaths4, mrmalalenglish, sekoum33, tresor.english, zebroloss_yt. Un pattern **réplique** s'il porte, dans **chacune** des deux moitiés, au moins 2 créateurs avec un lift médian > 1 (effectif ≥ 5 des deux côtés chez chaque créateur compté). Par moitié : **↑** = créateurs où il surperforme (lift > 1), **↓** = où il sousperforme (< 1), puis le lift médian de la moitié.
+Les créateurs sont coupés en deux moitiés déterministes (tri par nom, un sur deux). **Moitié A** : coachenrusse, docteuremiazk, learnwithlanto, mister_dura, robin.stud, tattis.study, tulaura.b. **Moitié B** : divinenks, florian_richrd, lucasmaths4, mrmalalenglish, sekoum33, tresor.english, zebroloss_yt. Par moitié : **↑** = créateurs où le pattern surperforme (lift > 1), **↓** = où il sousperforme (< 1), puis le lift médian de la moitié (effectif ≥ 5 des deux côtés chez chaque créateur compté).
 
-**Patterns qui répliquent (3)** : sujet « Anglais : expressions et phrases utiles » ; structure « Liste numérotée de techniques ou conseils » ; format « Face caméra gros plan ».
+Niveau par pattern : **réplique** = au moins **2 créateurs ↑ dans chacune** des deux moitiés (règle stricte §4.4) ; **tendance** = ≥ 60 % des créateurs ↑ et ≥ 4 créateurs, sans tenir dans les deux moitiés ; **signature** = un seul créateur mais lift ≥ ×2 ; **non concluant** sinon.
+
+**Patterns qui répliquent (1)** : format « Face caméra gros plan ».
 
 **hook**
 
-| Catégorie | créateurs | lift médian | moitié A (↑/↓, méd.) | moitié B (↑/↓, méd.) | réplique |
-|---|---|---|---|---|---|
-| Recommandation ou offre | 1 | ×5.4 | 1↑ 0↓, ×5.4 | 0↑ 0↓, — | ❌ |
-| Promesse, secret ou résultat rapide | 2 | ×4.9 | 2↑ 0↓, ×4.9 | 0↑ 0↓, — | ❌ |
-| Expression répétée puis question de sens | 1 | ×4.8 | 0↑ 0↓, — | 1↑ 0↓, ×4.8 | ❌ |
-| Techniques illégales | 1 | ×3.5 | 1↑ 0↓, ×3.5 | 0↑ 0↓, — | ❌ |
-| Témoignage ou expérience personnelle | 3 | ×2.2 | 2↑ 0↓, ×2.8 | 0↑ 1↓, ×0.4 | ❌ |
-| Correction d'erreur ou idée reçue | 2 | ×1.3 | 1↑ 0↓, ×1.3 | 1↑ 0↓, ×1.4 | ❌ |
-| Question intrigante de curiosité | 4 | ×1.3 | 1↑ 0↓, ×1.6 | 2↑ 1↓, ×1.0 | ❌ |
-| Question directe problème ou bénéfice | 3 | ×0.9 | 0↑ 2↓, ×0.9 | 1↑ 0↓, ×3.5 | ❌ |
-| Liste numérotée annoncée | 2 | ×0.8 | 0↑ 1↓, ×0.9 | 0↑ 1↓, ×0.7 | ❌ |
-| Affirmation choc ou fait surprenant | 6 | ×0.8 | 2↑ 0↓, ×3.1 | 0↑ 4↓, ×0.6 | ❌ |
-| Quiz ou défi interactif | 3 | ×0.8 | 0↑ 1↓, ×0.8 | 1↑ 1↓, ×2.4 | ❌ |
-| Titre ou fiche pédagogique | 6 | ×0.7 | 1↑ 2↓, ×0.8 | 1↑ 2↓, ×0.4 | ❌ |
-| Interpellation d'un public ciblé et urgence | 3 | ×0.5 | 0↑ 2↓, ×0.5 | 1↑ 0↓, ×3.6 | ❌ |
-| Mise en scène humoristique | 2 | ×0.5 | 0↑ 2↓, ×0.5 | 0↑ 0↓, — | ❌ |
+| Catégorie | créateurs | lift médian | total ↑/créat. | moitié A (↑/↓, méd.) | moitié B (↑/↓, méd.) | niveau |
+|---|---|---|---|---|---|---|
+| Question intrigante de curiosité | 4 | ×1.3 | 3/4 | 1↑ 0↓, ×1.6 | 2↑ 1↓, ×1.0 | tendance |
+| Recommandation ou offre | 1 | ×5.4 | 1/1 | 1↑ 0↓, ×5.4 | 0↑ 0↓, — | signature |
+| Expression répétée puis question de sens | 1 | ×4.8 | 1/1 | 0↑ 0↓, — | 1↑ 0↓, ×4.8 | signature |
+| Techniques illégales | 1 | ×3.5 | 1/1 | 1↑ 0↓, ×3.5 | 0↑ 0↓, — | signature |
+| Promesse, secret ou résultat rapide | 2 | ×4.9 | 2/2 | 2↑ 0↓, ×4.9 | 0↑ 0↓, — | non concluant |
+| Témoignage ou expérience personnelle | 3 | ×2.2 | 2/3 | 2↑ 0↓, ×2.8 | 0↑ 1↓, ×0.4 | non concluant |
+| Correction d'erreur ou idée reçue | 2 | ×1.3 | 2/2 | 1↑ 0↓, ×1.3 | 1↑ 0↓, ×1.4 | non concluant |
+| Question directe problème ou bénéfice | 3 | ×0.9 | 1/3 | 0↑ 2↓, ×0.9 | 1↑ 0↓, ×3.5 | non concluant |
+| Liste numérotée annoncée | 2 | ×0.8 | 0/2 | 0↑ 1↓, ×0.9 | 0↑ 1↓, ×0.7 | non concluant |
+| Affirmation choc ou fait surprenant | 6 | ×0.8 | 2/6 | 2↑ 0↓, ×3.1 | 0↑ 4↓, ×0.6 | non concluant |
+| Quiz ou défi interactif | 3 | ×0.8 | 1/3 | 0↑ 1↓, ×0.8 | 1↑ 1↓, ×2.4 | non concluant |
+| Titre ou fiche pédagogique | 6 | ×0.7 | 2/6 | 1↑ 2↓, ×0.8 | 1↑ 2↓, ×0.4 | non concluant |
+| Interpellation d'un public ciblé et urgence | 3 | ×0.5 | 1/3 | 0↑ 2↓, ×0.5 | 1↑ 0↓, ×3.6 | non concluant |
+| Mise en scène humoristique | 2 | ×0.5 | 0/2 | 0↑ 2↓, ×0.5 | 0↑ 0↓, — | non concluant |
 
 **sujet**
 
-| Catégorie | créateurs | lift médian | moitié A (↑/↓, méd.) | moitié B (↑/↓, méd.) | réplique |
-|---|---|---|---|---|---|
-| Anglais : expressions et phrases utiles | 4 | ×1.3 | 1↑ 1↓, ×1.3 | 1↑ 1↓, ×2.7 | ✅ |
-| Quiz de culture générale | 1 | ×4.5 | 0↑ 0↓, — | 1↑ 0↓, ×4.5 | ❌ |
-| Outils IA et applications de révision | 2 | ×2.0 | 1↑ 1↓, ×2.0 | 0↑ 0↓, — | ❌ |
-| Organisation, motivation et vie étudiante | 4 | ×1.8 | 3↑ 1↓, ×1.8 | 0↑ 0↓, — | ❌ |
-| Animaux et nature | 1 | ×1.8 | 0↑ 0↓, — | 1↑ 0↓, ×1.8 | ❌ |
-| Anglais : grammaire, prononciation, vocabulaire | 2 | ×1.7 | 1↑ 0↓, ×1.5 | 1↑ 0↓, ×1.9 | ❌ |
-| Maths et préparation aux examens | 1 | ×1.3 | 0↑ 0↓, — | 1↑ 0↓, ×1.3 | ❌ |
-| Français pour non-francophones (FLE) | 1 | ×1.2 | 1↑ 0↓, ×1.2 | 0↑ 0↓, — | ❌ |
-| Méthodes pour apprendre une langue et oser la parler | 4 | ×0.8 | 1↑ 2↓, ×0.5 | 1↑ 0↓, ×1.1 | ❌ |
-| Méthodes de révision et de mémorisation | 3 | ×0.8 | 1↑ 2↓, ×0.8 | 0↑ 0↓, — | ❌ |
-| Langue russe | 1 | ×0.7 | 0↑ 1↓, ×0.7 | 0↑ 0↓, — | ❌ |
-| Recommandations de films, séries et lecture | 1 | ×0.7 | 0↑ 1↓, ×0.7 | 0↑ 0↓, — | ❌ |
-| Histoire, société et cultures | 3 | ×0.5 | 1↑ 0↓, ×1.5 | 0↑ 2↓, ×0.5 | ❌ |
-| Astronomie et sciences | 1 | ×0.4 | 0↑ 0↓, — | 0↑ 1↓, ×0.4 | ❌ |
+| Catégorie | créateurs | lift médian | total ↑/créat. | moitié A (↑/↓, méd.) | moitié B (↑/↓, méd.) | niveau |
+|---|---|---|---|---|---|---|
+| Organisation, motivation et vie étudiante | 4 | ×1.8 | 3/4 | 3↑ 1↓, ×1.8 | 0↑ 0↓, — | tendance |
+| Quiz de culture générale | 1 | ×4.5 | 1/1 | 0↑ 0↓, — | 1↑ 0↓, ×4.5 | signature |
+| Outils IA et applications de révision | 2 | ×2.0 | 1/2 | 1↑ 1↓, ×2.0 | 0↑ 0↓, — | non concluant |
+| Animaux et nature | 1 | ×1.8 | 1/1 | 0↑ 0↓, — | 1↑ 0↓, ×1.8 | non concluant |
+| Anglais : grammaire, prononciation, vocabulaire | 2 | ×1.7 | 2/2 | 1↑ 0↓, ×1.5 | 1↑ 0↓, ×1.9 | non concluant |
+| Anglais : expressions et phrases utiles | 4 | ×1.3 | 2/4 | 1↑ 1↓, ×1.3 | 1↑ 1↓, ×2.7 | non concluant |
+| Maths et préparation aux examens | 1 | ×1.3 | 1/1 | 0↑ 0↓, — | 1↑ 0↓, ×1.3 | non concluant |
+| Français pour non-francophones (FLE) | 1 | ×1.2 | 1/1 | 1↑ 0↓, ×1.2 | 0↑ 0↓, — | non concluant |
+| Méthodes pour apprendre une langue et oser la parler | 4 | ×0.8 | 2/4 | 1↑ 2↓, ×0.5 | 1↑ 0↓, ×1.1 | non concluant |
+| Méthodes de révision et de mémorisation | 3 | ×0.8 | 1/3 | 1↑ 2↓, ×0.8 | 0↑ 0↓, — | non concluant |
+| Langue russe | 1 | ×0.7 | 0/1 | 0↑ 1↓, ×0.7 | 0↑ 0↓, — | non concluant |
+| Recommandations de films, séries et lecture | 1 | ×0.7 | 0/1 | 0↑ 1↓, ×0.7 | 0↑ 0↓, — | non concluant |
+| Histoire, société et cultures | 3 | ×0.5 | 1/3 | 1↑ 0↓, ×1.5 | 0↑ 2↓, ×0.5 | non concluant |
+| Astronomie et sciences | 1 | ×0.4 | 0/1 | 0↑ 0↓, — | 0↑ 1↓, ×0.4 | non concluant |
 
 **structure**
 
-| Catégorie | créateurs | lift médian | moitié A (↑/↓, méd.) | moitié B (↑/↓, méd.) | réplique |
-|---|---|---|---|---|---|
-| Liste numérotée de techniques ou conseils | 7 | ×1.2 | 3↑ 2↓, ×1.2 | 1↑ 1↓, ×1.8 | ✅ |
-| Quiz ou jeu à indices | 2 | ×3.0 | 1↑ 0↓, ×1.4 | 1↑ 0↓, ×4.5 | ❌ |
-| Récit personnel | 1 | ×2.3 | 1↑ 0↓, ×2.3 | 0↑ 0↓, — | ❌ |
-| Paires de vocabulaire rapides | 4 | ×1.3 | 2↑ 0↓, ×2.5 | 1↑ 1↓, ×0.8 | ❌ |
-| Question puis explication vulgarisée | 5 | ×1.2 | 1↑ 0↓, ×1.2 | 2↑ 2↓, ×1.2 | ❌ |
-| Promotion ou offre | 2 | ×1.2 | 0↑ 0↓, — | 1↑ 1↓, ×1.2 | ❌ |
-| Explication vulgarisée d'un fait | 3 | ×0.9 | 0↑ 0↓, — | 0↑ 3↓, ×0.9 | ❌ |
-| Correction d'erreur puis règle | 3 | ×0.8 | 0↑ 1↓, ×0.8 | 1↑ 1↓, ×1.0 | ❌ |
-| Problème puis solution avec outil | 3 | ×0.7 | 1↑ 2↓, ×0.7 | 0↑ 0↓, — | ❌ |
-| autre | 1 | ×0.7 | 0↑ 1↓, ×0.7 | 0↑ 0↓, — | ❌ |
-| Fiche expression : traduction puis exemple | 4 | ×0.5 | 0↑ 2↓, ×0.4 | 1↑ 1↓, ×2.2 | ❌ |
-| Sketch humoristique court | 1 | ×0.3 | 0↑ 1↓, ×0.3 | 0↑ 0↓, — | ❌ |
+| Catégorie | créateurs | lift médian | total ↑/créat. | moitié A (↑/↓, méd.) | moitié B (↑/↓, méd.) | niveau |
+|---|---|---|---|---|---|---|
+| Paires de vocabulaire rapides | 4 | ×1.3 | 3/4 | 2↑ 0↓, ×2.5 | 1↑ 1↓, ×0.8 | tendance |
+| Question puis explication vulgarisée | 5 | ×1.2 | 3/5 | 1↑ 0↓, ×1.2 | 2↑ 2↓, ×1.2 | tendance |
+| Récit personnel | 1 | ×2.3 | 1/1 | 1↑ 0↓, ×2.3 | 0↑ 0↓, — | signature |
+| Quiz ou jeu à indices | 2 | ×3.0 | 2/2 | 1↑ 0↓, ×1.4 | 1↑ 0↓, ×4.5 | non concluant |
+| Promotion ou offre | 2 | ×1.2 | 1/2 | 0↑ 0↓, — | 1↑ 1↓, ×1.2 | non concluant |
+| Liste numérotée de techniques ou conseils | 7 | ×1.2 | 4/7 | 3↑ 2↓, ×1.2 | 1↑ 1↓, ×1.8 | non concluant |
+| Explication vulgarisée d'un fait | 3 | ×0.9 | 0/3 | 0↑ 0↓, — | 0↑ 3↓, ×0.9 | non concluant |
+| Correction d'erreur puis règle | 3 | ×0.8 | 1/3 | 0↑ 1↓, ×0.8 | 1↑ 1↓, ×1.0 | non concluant |
+| Problème puis solution avec outil | 3 | ×0.7 | 1/3 | 1↑ 2↓, ×0.7 | 0↑ 0↓, — | non concluant |
+| autre | 1 | ×0.7 | 0/1 | 0↑ 1↓, ×0.7 | 0↑ 0↓, — | non concluant |
+| Fiche expression : traduction puis exemple | 4 | ×0.5 | 1/4 | 0↑ 2↓, ×0.4 | 1↑ 1↓, ×2.2 | non concluant |
+| Sketch humoristique court | 1 | ×0.3 | 0/1 | 0↑ 1↓, ×0.3 | 0↑ 0↓, — | non concluant |
 
 **format**
 
-| Catégorie | créateurs | lift médian | moitié A (↑/↓, méd.) | moitié B (↑/↓, méd.) | réplique |
-|---|---|---|---|---|---|
-| Face caméra gros plan | 6 | ×1.4 | 2↑ 1↓, ×1.5 | 2↑ 1↓, ×1.2 | ✅ |
-| Texte à l'écran avec voix off | 2 | ×1.6 | 0↑ 1↓, ×0.4 | 1↑ 0↓, ×2.7 | ❌ |
-| Screen-recording | 1 | ×1.2 | 0↑ 0↓, — | 1↑ 0↓, ×1.2 | ❌ |
-| Voix off sur images ou vidéos | 1 | ×0.9 | 0↑ 0↓, — | 0↑ 1↓, ×0.9 | ❌ |
-| Carrousel | 1 | ×0.4 | 0↑ 0↓, — | 0↑ 1↓, ×0.4 | ❌ |
-| Split-screen | 1 | ×0.4 | 0↑ 0↓, — | 0↑ 1↓, ×0.4 | ❌ |
-| Mise en scène ou sketch | 1 | ×0.3 | 0↑ 1↓, ×0.3 | 0↑ 0↓, — | ❌ |
+| Catégorie | créateurs | lift médian | total ↑/créat. | moitié A (↑/↓, méd.) | moitié B (↑/↓, méd.) | niveau |
+|---|---|---|---|---|---|---|
+| Face caméra gros plan | 6 | ×1.4 | 4/6 | 2↑ 1↓, ×1.5 | 2↑ 1↓, ×1.2 | réplique |
+| Texte à l'écran avec voix off | 2 | ×1.6 | 1/2 | 0↑ 1↓, ×0.4 | 1↑ 0↓, ×2.7 | non concluant |
+| Screen-recording | 1 | ×1.2 | 1/1 | 0↑ 0↓, — | 1↑ 0↓, ×1.2 | non concluant |
+| Voix off sur images ou vidéos | 1 | ×0.9 | 0/1 | 0↑ 0↓, — | 0↑ 1↓, ×0.9 | non concluant |
+| Carrousel | 1 | ×0.4 | 0/1 | 0↑ 0↓, — | 0↑ 1↓, ×0.4 | non concluant |
+| Split-screen | 1 | ×0.4 | 0/1 | 0↑ 0↓, — | 0↑ 1↓, ×0.4 | non concluant |
+| Mise en scène ou sketch | 1 | ×0.3 | 0/1 | 0↑ 1↓, ×0.3 | 0↑ 0↓, — | non concluant |
 
 ## 3. Lifts par créateur et par axe
 

@@ -72,6 +72,11 @@ const bloc = (hook) => [
   ...Array.from({ length: 6 }, (_, i) => ({ id: `y${i}`, lift: 1, hook: "Y", sujet: "s", traits: {} })),
 ];
 const sansX = () => Array.from({ length: 12 }, (_, i) => ({ id: `y${i}`, lift: 1, hook: "Y", sujet: "s", traits: {} }));
+// Créateur dont la catégorie X a un ratio ciblé = lift(X) / lift(Y), avec n=6, nHors=6.
+const blocR = (lx, ly) => [
+  ...Array.from({ length: 6 }, (_, i) => ({ id: `x${lx}_${i}`, lift: lx, hook: "X", sujet: "s", traits: {} })),
+  ...Array.from({ length: 6 }, (_, i) => ({ id: `y${ly}_${i}`, lift: ly, hook: "Y", sujet: "s", traits: {} })),
+];
 
 test("replication : un pattern tenu dans les deux moitiés réplique ; son inverse non", () => {
   const rep = replication({ a: bloc("X"), b: bloc("X"), c: bloc("X"), d: bloc("X") }, "hook", { minEffectif: 5 });
@@ -79,11 +84,37 @@ test("replication : un pattern tenu dans les deux moitiés réplique ; son inver
   assert.equal(X.nCreateurs, 4);
   assert.deepEqual([X.moitieA.n, X.moitieB.n], [2, 2]); // A = {a,c}, B = {b,d}
   assert.deepEqual([X.moitieA.nSup, X.moitieA.nInf], [2, 0]); // 2 créateurs > 1, 0 < 1
+  assert.equal(X.totalSup, 4);
   assert.equal(X.replique, true);
+  assert.equal(X.niveau, "réplique");
   const Y = rep.find((r) => r.valeur === "Y"); // ratio 0.25 partout
   assert.deepEqual([Y.moitieA.nSup, Y.moitieA.nInf], [0, 2]); // tous < 1
   assert.equal(Y.replique, false);
+  assert.equal(Y.niveau, "non concluant");
   assert.equal(rep[0].valeur, "X"); // les répliquants d'abord
+});
+
+test("replication : règle STRICTE — 1↑/1↓ par moitié (médiane > 1) ne réplique PAS", () => {
+  // A = {a,c}, B = {b,d}. Chaque moitié : un créateur ↑ (ratio 3) et un ↓ (ratio 0.5), médiane 1.75 > 1.
+  const rep = replication({ a: blocR(3, 1), c: blocR(0.5, 1), b: blocR(3, 1), d: blocR(0.5, 1) }, "hook", { minEffectif: 5 });
+  const X = rep.find((r) => r.valeur === "X");
+  assert.deepEqual([X.moitieA.nSup, X.moitieA.nInf], [1, 1]);
+  assert.deepEqual([X.moitieB.nSup, X.moitieB.nInf], [1, 1]);
+  assert.ok(X.moitieA.median > 1 && X.moitieB.median > 1); // l'ancienne règle aurait dit "réplique"
+  assert.equal(X.replique, false); // la stricte exige ≥ 2 ↑ par moitié
+  assert.equal(X.niveau, "non concluant"); // 2 ↑ / 4 = 50 % < 60 %
+});
+
+test("replication : niveaux tendance et signature", () => {
+  // tendance : 4 créateurs, 3 ↑ (≥ 60 %), mais pas 2 ↑ dans CHAQUE moitié → pas réplique.
+  const tend = replication({ a: blocR(3, 1), c: blocR(3, 1), b: blocR(3, 1), d: blocR(0.5, 1) }, "hook", { minEffectif: 5 }).find((r) => r.valeur === "X");
+  assert.equal(tend.totalSup, 3);
+  assert.equal(tend.replique, false); // A = {a,c} 2↑, B = {b,d} 1↑1↓ → B n'a pas 2 ↑
+  assert.equal(tend.niveau, "tendance");
+  // signature : un seul créateur, lift ≥ ×2.
+  const sig = replication({ seul: blocR(4, 1) }, "hook", { minEffectif: 5 }).find((r) => r.valeur === "X");
+  assert.equal(sig.nCreateurs, 1);
+  assert.equal(sig.niveau, "signature");
 });
 
 test("replication : pattern cantonné à une moitié ne réplique pas (B < 2 créateurs)", () => {
