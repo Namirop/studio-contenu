@@ -25,8 +25,8 @@ Le code du banc n'est pas jetable : collecte, extraction d'images, appels modèl
 ## 3. Emplacement et configuration
 
 - Code : `veille/moteur/` (point d'entrée `moteur/banc.mjs`).
-- Config propre à la niche : `veille/moteur/config.json` (niche, comptes, sous-niches, plafonds). Rien de propre à Kairn en dur dans le code (brief §12).
-- Données brutes : `veille/donnees/moteur/` — métadonnées, transcriptions horodatées, images extraites, sorties brutes des modèles, coûts. Tout est conservé (on doit pouvoir relancer un modèle sans repayer la collecte).
+- Config propre à la niche : `veille/projets/kairn/config.json` (niche, comptes, sous-niches, plafonds). Rien de propre à Kairn en dur dans le code (brief §12).
+- Données brutes : `veille/projets/kairn/donnees/` — métadonnées, transcriptions horodatées, images extraites, sorties brutes des modèles, coûts. Tout est conservé (on doit pouvoir relancer un modèle sans repayer la collecte).
 - Fichiers vidéo : conservés pour les 20 contenus du jeu jusqu'à la fin de la phase, supprimés ensuite. Le pilote les supprimera après extraction.
 - Réutiliser `lib/config.mjs` (`chargerEnv`) et les chemins relatifs à la racine du script, comme le reste de la veille.
 
@@ -37,8 +37,8 @@ Le code du banc n'est pas jetable : collecte, extraction d'images, appels modèl
 **Côté code** :
 
 - `--dry-run` par défaut : volumes, tokens estimés et coût par colonne, sans aucun appel payant. `--emettre` explicite pour dépenser.
-- Plafond dur du banc : **5 $** tout compris (Apify + Groq + modèles). Plafond par exécution et par jour dans `moteur/config.json`.
-- Compteur `donnees/moteur/couts.json`, séparé de celui de la veille, mis à jour **après chaque appel** avec le coût réel, pas l'estimation : usage accounting d'OpenRouter par appel (coût renvoyé dans la réponse), Groq à la durée, Apify au coût du run. Reprendre la **structure** de `lib/budget.mjs` mais **pas** `coutClaude` (ses multiplicateurs de cache sont propres à Anthropic, faux ailleurs).
+- Plafond dur du banc : **5 $** tout compris (Apify + Groq + modèles). Plafond par exécution et par jour dans `projets/kairn/config.json`.
+- Compteur `projets/kairn/donnees/couts.json`, séparé de celui de la veille, mis à jour **après chaque appel** avec le coût réel, pas l'estimation : usage accounting d'OpenRouter par appel (coût renvoyé dans la réponse), Groq à la durée, Apify au coût du run. Reprendre la **structure** de `lib/budget.mjs` mais **pas** `coutClaude` (ses multiplicateurs de cache sont propres à Anthropic, faux ailleurs).
 - Disjoncteur : arrêt immédiat si le coût réel d'une étape dépasse de plus de 50 % son estimation, ou si une même requête échoue plus de 3 fois.
 - Cache idempotent : clé = contenu + modèle + mode d'entrée + version du prompt. Un appel réussi n'est **jamais** repayé ; une reprise après arrêt repart où elle s'est arrêtée.
 - Verdicts, sorties et coûts persistés au fil de l'eau (leçon Kairn : deux crashs ont coûté 0,74 $ faute de persistance).
@@ -64,7 +64,7 @@ Tout champ manquant ou vide à plus de 10 % est **bloquant** et remonte à l'arr
 - 2 créateurs principaux (CC propose, parmi les comptes suivis, les deux qui ont le plus de contenus et le plus d'écart entre réussites et flops) : 8 contenus chacun, 4 nettement au-dessus de leur médiane, 4 nettement en dessous. Plus 4 contenus d'autres créateurs.
 - Couverture obligatoire : au moins 4 carrousels, 3 vidéos sans visage, 3 avec texte incrusté dès la première seconde, 2 sans parole (musique seule), 2 avec au moins 3 plans dans les 3 premières secondes, 3 vidéos enregistrées par Romain (il fournit les URL).
 - Âge de chaque contenu : **les flops doivent avoir au moins 7 jours ; pas d'âge minimum pour les réussites** (vues stabilisées).
-- Figé dans `donnees/moteur/jeu-banc.json`, avec pour chaque contenu la raison de son inclusion. Le jeu ne change plus après l'arrêt A.
+- Figé dans `projets/kairn/donnees/jeu-banc.json`, avec pour chaque contenu la raison de son inclusion. Le jeu ne change plus après l'arrêt A.
 
 ## 6. Tâches et candidats
 
@@ -84,7 +84,7 @@ Les candidats ci-dessous sont un point de départ. CC peut en ajouter **un** par
 
 Entrée : transcription horodatée + légende (+ image de couverture). Pour un carrousel : texte des slides (lu sur les images par le même modèle si nécessaire) + légende.
 
-Sortie JSON : premiers mots prononcés, promesse en une phrase, hook décrit librement en une phrase, **sujet** en quelques mots (séparé du hook : « N techniques illégales pour X » a un hook et un sujet), structure du script en étapes, seconde où la promesse est tenue, **`dans_niche`** (oui / non / partiel) et **`sous_niche`** (langues / révision / autre) jugés depuis la transcription + la légende par rapport à `niche.description` de `moteur/config.json`. Ce champ est étiqueté aussi dans la grille or ; au pilote, il servira à ne lancer les niveaux 2–3 que sur les contenus dans la niche.
+Sortie JSON : premiers mots prononcés, promesse en une phrase, hook décrit librement en une phrase, **sujet** en quelques mots (séparé du hook : « N techniques illégales pour X » a un hook et un sujet), structure du script en étapes, seconde où la promesse est tenue, **`dans_niche`** (oui / non / partiel) et **`sous_niche`** (langues / révision / autre) jugés depuis la transcription + la légende par rapport à `niche.description` de `projets/kairn/config.json`. Ce champ est étiqueté aussi dans la grille or ; au pilote, il servira à ne lancer les niveaux 2–3 que sur les contenus dans la niche.
 
 Candidats : `anthropic/claude-haiku-4.5` (référence), `openai/gpt-5.6-luna`, `google/gemini-3.7-flash`.
 
@@ -116,7 +116,7 @@ Candidats :
 - Luna : images à **1 image / 2 s, 60 max** (même cadence que Sonnet) + transcription.
 - Ajout (arrêt A) : `qwen/qwen3.8-omni-flash` en vidéo native, son compris (le non-Gemini le moins cher qui lit vidéo + audio).
 
-Cadence et plafond d'images **identiques pour Sonnet et Luna** (`analyse.t3` dans `moteur/config.json`).
+Cadence et plafond d'images **identiques pour Sonnet et Luna** (`analyse.t3` dans `projets/kairn/config.json`).
 
 Vérifier aussi comment le coût d'une vidéo native est compté (tokens par seconde, résolution choisie) et le rapporter.
 
@@ -130,7 +130,7 @@ Candidats : Haiku 4.5 (réf.), Luna, Gemini 3.7 Flash.
 
 ## 7. Vérité terrain et jugement
 
-**Grille or, remplie par Romain avant de voir la moindre sortie.** CC la prépare à l'arrêt A dans `donnees/moteur/or-a-remplir.md` : les contenus du jeu, avec lien, et pour chacun les champs vérifiables : premiers mots, texte incrusté sur 0–3 s (verbatim), visage sur la première image, nombre de plans sur 0–3 s, promesse en une phrase, `dans_niche` et `sous_niche`.
+**Grille or, remplie par Romain avant de voir la moindre sortie.** CC la prépare à l'arrêt A dans `projets/kairn/donnees/or-a-remplir.md` : les contenus du jeu, avec lien, et pour chacun les champs vérifiables : premiers mots, texte incrusté sur 0–3 s (verbatim), visage sur la première image, nombre de plans sur 0–3 s, promesse en une phrase, `dans_niche` et `sous_niche`.
 
 **T4 (commentaires) — vérification post-émission** (décidé à l'arrêt A, faute de temps pour pré-étiqueter) : au lieu d'un gold de 60 commentaires étiquetés à l'avance, Romain vérifie **après l'émission** les catégories rendues par les candidats. CC présente chaque commentaire avec les étiquettes des 3 candidats ; accords confirmés en bloc, désaccords arbitrés par Romain. Nuance assumée : léger biais de confirmation vs un gold aveugle, limité en se concentrant sur les désaccords.
 
@@ -140,8 +140,8 @@ Pour le **texte incrusté**, le score porte sur le texte **principal** (hook/tit
 
 **Jugement aveuglé** pour les champs libres de T1 (hook, structure) et pour T3 :
 
-- fichier `donnees/moteur/jugement-aveugle.md`, colonnes A/B/C/D mélangées **par contenu** ;
-- correspondance dans `donnees/moteur/correspondance.json`, jamais affichée ni résumée par CC avant le verdict de Romain ;
+- fichier `projets/kairn/donnees/jugement-aveugle.md`, colonnes A/B/C/D mélangées **par contenu** ;
+- correspondance dans `projets/kairn/donnees/correspondance.json`, jamais affichée ni résumée par CC avant le verdict de Romain ;
 - pour chaque sortie, trois cases : exact (oui/non), utile pour écrire un script (oui/non), contient une invention (oui/non) ; puis un classement des colonnes par contenu.
 
 ## 8. Règle de décision (écrite avant les chiffres)
@@ -181,4 +181,4 @@ Après le jugement : ouvrir la correspondance, appliquer la règle du §8, rendr
 
 ## 11. Commits
 
-Petits commits séparés : garde-fous et compteur → collecte et jeu → extraction d'images → tâches T1 à T4 → rapport. Aucun secret ni fichier vidéo dans le dépôt : vérifier `.gitignore` pour `donnees/moteur/` (garder les JSON du jeu et du rapport, ignorer vidéos et images).
+Petits commits séparés : garde-fous et compteur → collecte et jeu → extraction d'images → tâches T1 à T4 → rapport. Aucun secret ni fichier vidéo dans le dépôt : vérifier `.gitignore` pour `projets/kairn/donnees/` (garder les JSON du jeu et du rapport, ignorer vidéos et images).

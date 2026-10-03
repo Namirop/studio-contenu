@@ -6,7 +6,7 @@
 
 Produire, à la demande et pour quelques centimes, des lots de 5 scripts que Romain lit face caméra. Chaque script est étiqueté et traçable, pour que la boucle (phase 5) puisse relier une performance à des patterns. Brief §9.3 et §10.
 
-Entrées : `bibliotheque/patterns.json`, `bibliotheque/gabarits.json`, et un fichier `config/kairn.json` (voir §4). Aucun appel à Apify ni aux modèles d'analyse.
+Entrées : `bibliotheque/patterns.json`, `bibliotheque/gabarits.json`, et un fichier `projets/kairn/kairn.json` (voir §4). Aucun appel à Apify ni aux modèles d'analyse.
 
 ## 2. Commande
 
@@ -32,9 +32,9 @@ node veille.mjs scripts --regenerer <id-script>      # remplace un seul script d
 
 ## 4. Rédaction (Sonnet 5.5, un appel par script)
 
-Le modèle reçoit : les fiches des patterns choisis (description, formule, gabarit, réussi vs raté, déclinaisons), 3 hooks verbatim d'exemples, la sous-niche, et `config/kairn.json`.
+Le modèle reçoit : les fiches des patterns choisis (description, formule, gabarit, réussi vs raté, déclinaisons), 3 hooks verbatim d'exemples, la sous-niche, et `projets/kairn/kairn.json`.
 
-`config/kairn.json` contient, issus de PRODUCT.md :
+`projets/kairn/kairn.json` contient, issus de PRODUCT.md :
 
 - **ce que fait Kairn**, seules affirmations autorisées : « tu colles un texte, un cours ou une capture d'écran ; kairn en tire les concepts, te pose des questions dessus, et te les repose au bon moment (répétition espacée) ; quelques minutes par jour » ;
 - **mentions d'accès** (`acces`) : « essai sans compte sur kairn.me » dans **un script sur deux** (numéros impairs du lot), « lien dans la bio » dans les autres ;
@@ -63,17 +63,17 @@ Longueur : `motsCible` = durée visée × `pilote.generateur.motsParSeconde` (co
 
 - **Pas de plagiat** : rejet si le script partage une suite de 8 mots ou plus avec la transcription d'un contenu de la veille.
 - **Pas de chiffre inventé** : seuls sont permis le nombre d'éléments annoncés et les intervalles de révision (« demain », « dans 3 jours », « une semaine »). Toute statistique (« 80 % des gens oublient… ») fait rejeter le script.
-- **Pas de promesse produit hors liste** : rejet si le script attribue à kairn autre chose que ce que dit `config/kairn.json` (vérification par liste de mots interdits plus un contrôle par Luna, oui ou non).
+- **Pas de promesse produit hors liste** : rejet si le script attribue à kairn autre chose que ce que dit `projets/kairn/kairn.json` (vérification par liste de mots interdits plus un contrôle par Luna, oui ou non). Les mots interdits ne sont cherchés **que dans la phrase kairn** (du premier énoncé qui nomme kairn à la fin de son paragraphe) : un script langues peut dire « comment on dit ça en anglais ».
 - **Hook conforme à la base** (contrôle Luna, même appel) : le hook rédigé relève-t-il de la catégorie de hook de la base (ou le script suit-il sa structure) ?
 - **Mention d'accès** : « kairn.me » présent si le script porte l'essai ; sinon « bio » présent et ni « kairn.me » ni « sans compte ».
-- **Phrase kairn variée** : rejet si elle partage une suite de 8 mots avec la phrase kairn d'un autre script du lot.
+- **Phrase kairn variée** : rejet si elle partage une suite de 10 mots avec la phrase kairn d'un autre script du lot, mentions d'accès retirées (seuil calibré sur les reformulations du lot 2).
 - **Longueur dans ±15 %** de la cible.
 - En cas de rejet : une relance, puis le script est marqué `a_verifier` (jamais livré en silence).
 
 ## 6. Sorties et registre
 
 - `contenu/scripts/lot-AAAA-MM-JJ.md` : le lot lisible. Pour chaque script, d'abord le texte à lire, puis un bloc **Traçabilité** en petit : patterns utilisés avec niveau, lift, ↑/↓ et fraîcheur, comptes où ils ont été vus (avec leur sous-niche) et 2 liens d'exemples. Les chiffres sont injectés par le code.
-- `donnees/moteur/scripts/registre.json`, un enregistrement par script :
+- `projets/kairn/donnees/scripts/registre.json`, un enregistrement par script :
   - `id` (`S-AAAAMMJJ-n`), lot, patterns et ingrédients, sous-niche, durée visée ;
   - statut : `a_tourner` → `tourne` → `poste` ;
   - date de publication et lien du post ;

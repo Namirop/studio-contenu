@@ -3,7 +3,7 @@
 // (hook, sujet, structure, gabarit, hypothèse) des contenus dans la niche, un seul appel Sonnet 5.5
 // propose une LISTE FERMÉE sur quatre axes séparés (type de hook, sujet, structure, format), 6 à 15
 // catégories par axe plus « autre ». Sortie versionnée (sorties/grille-v1.json) + rendu Markdown
-// lisible (docs/grille-v1.md) pour l'Arrêt B.
+// lisible (projets/<nom>/rapports/grille-<version>.md) pour l'Arrêt B.
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -150,7 +150,7 @@ export async function executerGrillePasse1({ dataDir, config, cle, budget }) {
 
 const AXES = { hook: "Type de hook", sujet: "Sujet", structure: "Structure de script", format: "Format" };
 
-/** Rendu Markdown lisible de la grille (docs/grille-v1.md) + part de « autre » par axe. */
+/** Rendu Markdown lisible de la grille (projets/<nom>/rapports/grille-<version>.md) + part de « autre » par axe. */
 export function formaterGrille({ grille, lienParId, nContenus, parSousNiche, parCreateur }, config) {
   const version = config.pilote.grille?.version ?? "v1";
   const L = [`# Grille de classement — ${version}`, ""];

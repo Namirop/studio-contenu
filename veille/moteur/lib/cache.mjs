@@ -1,7 +1,7 @@
 // moteur/lib/cache.mjs
 // Cache idempotent des appels payants. Clé = contenu + modèle + mode d'entrée + version du prompt.
 // Un appel réussi est écrit sur disque et n'est jamais repayé ; une reprise après arrêt retrouve
-// tout ce qui a déjà abouti et repart où elle s'est arrêtée. Rangé sous donnees/moteur/cache/,
+// tout ce qui a déjà abouti et repart où elle s'est arrêtée. Rangé sous projets/<nom>/donnees/cache/,
 // hors dépôt.
 
 import { createHash } from "node:crypto";

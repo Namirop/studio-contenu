@@ -279,6 +279,28 @@ coût estimé (`couts.estimationsUsd`, moyennes mesurées) est comparé à ce qu
 plafond atteint, l'exécution s'arrête proprement : le rapport est écrit et les gagnants restants
 passeront à la prochaine exécution.
 
+## Moteur de hooks (multi-projets)
+
+`moteur/banc.mjs` (collecte, niveaux d'analyse, grille, classement, synthèse) travaille sur un
+**projet** : un dossier `projets/<nom>/` qui porte tout ce qui est propre à une niche.
+
+```
+projets/<nom>/config.json   niche (nom, langue, pays, catégories), comptes suivis, pilote, plafonds
+projets/<nom>/donnees/      grille validée, roster, cache, collecte, analyses, bibliothèque, couts.json
+projets/<nom>/rapports/     rapports écrits par le code (grille-vN.md, arret-a-pilote.md, …)
+```
+
+```bash
+node moteur/banc.mjs etat                       # projet « kairn » par défaut
+node moteur/banc.mjs grille --projet <nom>      # dry-run ; --emettre pour dépenser
+node veille.mjs scripts --dry-run               # générateur de scripts (projet kairn uniquement)
+```
+
+Les clés API restent partagées (`../commun/.env`). Le générateur de scripts
+(`moteur/lib/generateur.mjs`, voix dans `projets/kairn/kairn.json`) est propre au projet kairn.
+La veille concurrentielle (`node veille.mjs`, `config.json` et `donnees/` à la racine) n'existe
+que pour kairn : `--projet` y est accepté mais seul `kairn` est valide.
+
 ## Structure
 
 ```
@@ -299,6 +321,8 @@ lib/budget.mjs               plafond, estimation, journal des coûts
 lib/historique.mjs           mémoire entre exécutions
 lib/rapport.mjs              Markdown et CSV
 lib/config.mjs               validation (Zod) de config.json, lecture du .env
+moteur/banc.mjs              moteur de hooks, par projet (projets/<nom>/)
+moteur/lib/projet.mjs        résolution de --projet (config, données, rapports)
 video/analyser_video.py      mesures vidéo sans LLM
 video/planche.py             planche contact d'une vidéo ou d'un carrousel
 video/vendor/claude-video/   frames.py, whisper.py, transcribe.py

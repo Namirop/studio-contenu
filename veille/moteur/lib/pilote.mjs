@@ -2,7 +2,7 @@
 // Orchestration du pilote (Phase 1). Ici : le filtre de pertinence des comptes (fiche §4.2).
 // Collecte des métadonnées seules (50 derniers contenus via lib/sources), classement des légendes
 // par Luna en un appel par compte, profil de compte (lib/filtre.mjs), deuxième regard qwen-vl sur
-// les couvertures si trop d'indéterminés, puis sauvegarde de donnees/moteur/comptes/<compte>.json.
+// les couvertures si trop d'indéterminés, puis sauvegarde de projets/<nom>/donnees/comptes/<compte>.json.
 // Tout appel payant est borné par le budget et le disjoncteur ; en dry-run, rien n'est appelé.
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -37,7 +37,7 @@ export async function lireDatasetParRun(token, runId) {
 /**
  * Assemble le jeu du pilote à partir des runs DÉJÀ payés par le filtre (relecture gratuite des
  * datasets). Chaque contenu est mis au format commun (depuisTiktok), enrichi de `dateMs` (timestamp
- * complet, l'ISO `debut` ne garde que la date) et `isPinned`. Sauve donnees/moteur/pilote/<compte>.json.
+ * complet, l'ISO `debut` ne garde que la date) et `isPinned`. Sauve projets/<nom>/donnees/pilote/<compte>.json.
  */
 export async function assemblerDataset({ dataDir, config, cles, aujourdhui }) {
   const dossier = join(dataDir, "pilote");
@@ -449,7 +449,7 @@ export async function executerNiveau4({ dataDir, config, veilleConfig, cles, bud
 
 /**
  * Collecte des commentaires des contrastés, REPRENABLE PAR POST (Tâche 3, fiche §5) : un fichier par
- * post dans donnees/moteur/commentaires/<id>.json. Traite les posts manquants PAR TRANCHES, avec le
+ * post dans projets/<nom>/donnees/commentaires/<id>.json. Traite les posts manquants PAR TRANCHES, avec le
  * coût réel et l'échec VISIBLES à chaque tranche. Une reprise saute les posts déjà en cache (aucun
  * double paiement) ; le cache est réamorcé depuis l'ancien commentaires-pilote.json (posts déjà
  * payés). Une tranche entièrement vide (0/n même après le secours clockworks) est traitée comme un
@@ -515,7 +515,7 @@ export async function collecterCommentairesReprenable({ dataDir, contenus, veill
  * Collecte des métadonnées (50 derniers contenus) d'une liste de comptes candidats, pour le filtre
  * §4.2 fait plus tard (sans repayer). Multi-clés : bascule sur la clé suivante quand un compte est à
  * sec. Idempotent : un candidat déjà collecté est sauté (reprise sans perte ni double paiement).
- * Sauve donnees/moteur/candidats-collecte/<compte>.json + attribue le coût à la clé qui a servi.
+ * Sauve projets/<nom>/donnees/candidats-collecte/<compte>.json + attribue le coût à la clé qui a servi.
  */
 export async function executerCollecteCandidats({ dataDir, config, prixTiktok, gestionnaire, aujourdhui }) {
   const liste = JSON.parse(readFileSync(join(dataDir, "candidats.json"), "utf8")).candidats;

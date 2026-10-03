@@ -9,6 +9,8 @@
 //   node veille.mjs --sans-analyse   rapport sur la collecte seule, sans appel à Claude
 //   options : --sources meta_ads,tiktok_organique (force ces sources)  --forcer (toutes)
 //             --pays FR,US (Meta)  --recollecter  --sans-video
+//             --projet <nom> (« kairn » par défaut ; la veille concurrentielle n'existe que pour kairn)
+//   node veille.mjs scripts …        générateur de scripts (moteur, projet kairn uniquement)
 
 import { mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -45,12 +47,17 @@ if (process.argv[2] === "scripts") {
 
 async function lancerScripts(racineVeille, args) {
   const { lireConfig, chargerCles } = await import("./moteur/lib/config.mjs");
+  const { nomProjet, resoudreProjet } = await import("./moteur/lib/projet.mjs");
   const { creerBudget, lireCumuls, journaliserCouts, usd } = await import("./moteur/lib/budget.mjs");
   const { executerGenerateur, marquerScript, regenererUnScript } = await import("./moteur/lib/generateur.mjs");
   const racineMoteur = join(racineVeille, "moteur");
-  const config = lireConfig(racineMoteur);
+  const projet = resoudreProjet(racineVeille, nomProjet(args));
+  // Le générateur (voix, affirmations autorisées, registre) est propre à kairn.
+  if (projet.nom !== "kairn") throw new Error(`le générateur de scripts est propre au projet kairn (demandé : « ${projet.nom} »).`);
+  const config = lireConfig(projet.dir);
   const cles = chargerCles(racineMoteur);
-  const dataDir = join(racineVeille, "donnees", "moteur");
+  const dataDir = projet.dataDir;
+  const projetDir = projet.dir;
   const opt = (nom) => { const i = args.indexOf(nom); return i >= 0 ? args[i + 1] : null; };
   const date = new Date().toISOString().slice(0, 10);
   const plafond = config.pilote?.generateur?.plafondUsdParLot ?? 0.5;
@@ -64,14 +71,14 @@ async function lancerScripts(racineVeille, args) {
   }
   if (opt("--regenerer")) {
     if (!cles.openrouter) { console.error("MOTEUR_OPENROUTER_API_KEY absente."); process.exitCode = 1; return; }
-    const res = await (await regenererUnScript({ dataDir, racineVeille, config, cles, budget }))(opt("--regenerer"));
+    const res = await (await regenererUnScript({ dataDir, racineVeille, projetDir, config, cles, budget }))(opt("--regenerer"));
     journaliserCouts(dataDir, { date, lignes: budget.lignes });
     console.log(`Script ${res.id} régénéré → ${res.statut}. Lot réécrit : ${res.chemin}. Coût ${usd(budget.lignes.modeles)}.`);
     return;
   }
 
   const dryRun = args.includes("--dry-run");
-  const r = await executerGenerateur({ dataDir, racineVeille, config, cles, budget, dryRun, sousNiche: opt("--sous-niche"), forcePattern: opt("--pattern") });
+  const r = await executerGenerateur({ dataDir, racineVeille, projetDir, config, cles, budget, dryRun, sousNiche: opt("--sous-niche"), forcePattern: opt("--pattern") });
   if (dryRun) {
     console.log(`Scripts (dry-run) — lot de ${r.lot.scripts.length} : catégories ${JSON.stringify(r.lot.repartition.parCategorie)}, sous-niches ${JSON.stringify(r.lot.repartition.parSousNiche)}.`);
     for (const s of r.lot.scripts) console.log(`  ${s.sousNiche} · ${s.categorie} · « ${s.base.valeur} » → « ${s.sujet} » (${s.dureeS} s / ~${s.motsCible} mots, ${s.nouveaux} pattern(s) nouveau(x))`);
@@ -82,7 +89,7 @@ async function lancerScripts(racineVeille, args) {
   }
   if (!cles.openrouter) { console.error("MOTEUR_OPENROUTER_API_KEY absente. Arrêt."); process.exitCode = 1; return; }
   journaliserCouts(dataDir, { date, lignes: budget.lignes });
-  console.log(`Lot écrit : ${r.cheminMd} (+ registre donnees/moteur/scripts/registre.json). À vérifier : ${r.aVerifier}.`);
+  console.log(`Lot écrit : ${r.cheminMd} (+ registre projets/kairn/donnees/scripts/registre.json). À vérifier : ${r.aVerifier}.`);
   console.log(`Coût réel : ${usd(budget.lignes.modeles)}. Journalisé.`);
   console.log("\n**STOP.** Lot rendu — relis-le avant qu'il tourne.");
 }
@@ -97,8 +104,14 @@ const { values: options } = parseArgs({
     forcer: { type: "boolean", default: false },
     sources: { type: "string" },
     pays: { type: "string" },
+    projet: { type: "string", default: "kairn" },
   },
 });
+// La veille concurrentielle (Meta / TikTok, config.json + donnees/ à la racine) n'existe que pour kairn.
+if (options.projet !== "kairn") {
+  console.error(`La veille concurrentielle n'existe que pour le projet kairn (demandé : « ${options.projet} »). Le moteur, lui, est multi-projets : node moteur/banc.mjs --projet <nom>.`);
+  process.exit(1);
+}
 const dryRun = options["dry-run"];
 const sansAnalyse = options["sans-analyse"];
 const sansTri = dryRun || sansAnalyse || options["collecte-seule"];

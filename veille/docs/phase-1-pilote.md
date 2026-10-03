@@ -46,7 +46,7 @@ Le basculement vers un secours est automatique en cas d'indisponibilité, journa
 
 ### 4.1 La niche, dans la config (validée par Romain le 29/09)
 
-La niche de Kairn est large : **retenir ce qu'on apprend** (PRODUCT.md : Kairn segmente par le geste, recevoir une info et vouloir la garder, pas par domaine). `moteur/config.json` la décrit ainsi, et le moteur doit reconnaître seul ces catégories :
+La niche de Kairn est large : **retenir ce qu'on apprend** (PRODUCT.md : Kairn segmente par le geste, recevoir une info et vouloir la garder, pas par domaine). `projets/kairn/config.json` la décrit ainsi, et le moteur doit reconnaître seul ces catégories :
 
 - **cœur** `memoire` : mémorisation et méthodes pour retenir (répétition espacée, techniques de mémoire, « j'oublie tout », « apprendre plus vite ») ;
 - `revision` : élèves et étudiants, méthodes de travail, examens ;
@@ -72,7 +72,7 @@ Un compte n'entre dans le moteur que si **l'essentiel de son contenu** est dans 
    - **retenu** si au moins 60 % des contenus sont dans la niche ;
    - **à regarder** entre 30 et 60 % : remonté à Romain avec des exemples de légendes ;
    - **écarté** sous 30 %.
-5. Sauvegarder le profil dans `donnees/moteur/comptes/<compte>.json`. Il accompagne toutes les sorties suivantes.
+5. Sauvegarder le profil dans `projets/kairn/donnees/comptes/<compte>.json`. Il accompagne toutes les sorties suivantes.
 
 La légende ne suffit pas toujours à juger (une légende vide, « part 2 », des emojis seuls, des hashtags génériques comme #fyp). Les contenus `indetermine` sont comptés à part et ne pèsent pas dans le pourcentage. **Deuxième regard** : si un compte a plus de 30 % d'indéterminés, le texte de l'image de couverture de ces contenus est lu par qwen-vl (quelques centimes), puis le contenu est reclassé. Si le compte reste au-dessus de 30 % d'indéterminés, il passe en « à regarder ». Au niveau 1, le moteur rejuge chaque contenu retenu à partir de la transcription, et **l'écart entre le pré-filtre et le niveau 1** est mesuré au pilote. Si le pré-filtre se trompe trop (plus de 20 % d'écart), on le corrige avant la grosse passe.
 
@@ -83,7 +83,7 @@ Ce filtre sert aussi à la découverte automatique de comptes, plus tard : un cr
 ### 4.3 Créateurs du pilote
 
 - **Créateur 1 : @robin.stud** (48 contenus déjà collectés ; compléter jusqu'à 50 si possible). Il passe quand même le filtre du §4.2, pour étalonner le filtre.
-- **Créateur 2 : sous-niche langues**, avec au moins 50 contenus et un écart net entre réussites et flops. Candidats dans `moteur/config.json` : mrmalalenglish, tresor.english, hola_en_francais, betheone00, erina..smr. @appinglish est exclu (10 contenus). Tous les candidats passent le filtre du §4.2, et CC propose à l'arrêt A celui qui est retenu avec le meilleur écart.
+- **Créateur 2 : sous-niche langues**, avec au moins 50 contenus et un écart net entre réussites et flops. Candidats dans `projets/kairn/config.json` : mrmalalenglish, tresor.english, hola_en_francais, betheone00, erina..smr. @appinglish est exclu (10 contenus). Tous les candidats passent le filtre du §4.2, et CC propose à l'arrêt A celui qui est retenu avec le meilleur écart.
 - Collecte complète des 2 profils retenus : vidéos, images des carrousels, et commentaires **seulement pour les contenus contrastés** (§5).
 - Contenus épinglés : identifiés (`isPinned`) et exclus des calculs de médiane et de lift.
 
@@ -102,7 +102,7 @@ Ce filtre sert aussi à la découverte automatique de comptes, plus tard : un cr
 
 **Niveau 3 (qwen-omni, contrastés seulement)** : sortie du banc (T3), puis **réinjection du texte parlé** : pour chaque segment de la chronologie, le code insère les phrases Groq dont l'horaire tombe dans le segment (une phrase à cheval va dans le segment qui en contient la plus grande part). Le texte du modèle est conservé à côté, dans un champ distinct. Test unitaire obligatoire.
 
-**Niveau 4 (gemini-flash, contrastés seulement)** : 30 commentaires par contenu, conventions de `donnees/moteur/arbitrage-t4.md` intégrées au prompt (une réponse au quiz vaut `niche` ; une question de méthode vaut `niche`, pas `app`).
+**Niveau 4 (gemini-flash, contrastés seulement)** : 30 commentaires par contenu, conventions de `projets/kairn/donnees/arbitrage-t4.md` intégrées au prompt (une réponse au quiz vaut `niche` ; une question de méthode vaut `niche`, pas `app`).
 
 **Contrôle automatique à chaque sortie** : timecodes au-delà de la durée réelle = échec (brief, rapport §3), relance puis secours.
 
@@ -169,7 +169,7 @@ Estimation indicative, que CC chiffre en dry-run à l'arrêt A :
 > Au dry-run de l'arrêt A, chiffrer la part Apify du pilote **et** ce que la veille consomme sur le
 > même cycle, pour confirmer qu'on tient sous les 5 $ (sinon décaler la grosse dépense après le 3).
 
-**Plafond dur de la phase : 8 $.** Plafond par jour et par exécution dans `moteur/config.json`. Si le coût réel dépasse de plus de 50 % l'estimation d'une étape, le disjoncteur coupe. La clé OpenRouter dédiée est à remonter à 8 $ par Romain avant l'arrêt A.
+**Plafond dur de la phase : 8 $.** Plafond par jour et par exécution dans `projets/kairn/config.json`. Si le coût réel dépasse de plus de 50 % l'estimation d'une étape, le disjoncteur coupe. La clé OpenRouter dédiée est à remonter à 8 $ par Romain avant l'arrêt A.
 
 ## 10. Arrêts
 
@@ -177,7 +177,7 @@ Estimation indicative, que CC chiffre en dry-run à l'arrêt A :
 Rendre : le profil de chaque compte passé au filtre (§4.2 : part dans la niche, sous-niches, décision, 3 exemples de légendes par compte), le créateur 2 proposé avec sa raison, la collecte des 2 profils (taux de remplissage des champs, épinglés, contenus « en attente » selon la règle d'âge), la répartition dans la niche / hors niche une fois le niveau 1 passé, la liste des contrastés, et le dry-run chiffré du reste. **STOP.**
 
 **Arrêt B : grille (après les niveaux 1 à 4 et la passe 1).**
-Rendre : `docs/grille-v1.md`, lisible par un humain : pour chaque axe, les catégories avec définition, 2 exemples cliquables et effectif. Rendre aussi le coût réel à ce stade et les incidents (secours déclenchés, échecs). **STOP.** Romain valide, renomme, fusionne ou scinde des catégories.
+Rendre : `projets/kairn/rapports/grille-v1.md`, lisible par un humain : pour chaque axe, les catégories avec définition, 2 exemples cliquables et effectif. Rendre aussi le coût réel à ce stade et les incidents (secours déclenchés, échecs). **STOP.** Romain valide, renomme, fusionne ou scinde des catégories.
 
 **Arrêt C : rapport du pilote.**
 Rendre `docs/rapport-pilote.md` :

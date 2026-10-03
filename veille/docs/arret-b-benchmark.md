@@ -8,7 +8,7 @@ que j'ouvre la correspondance et applique la règle de décision (Arrêt C).
 - **318 appels modèles émis**, T1/T2/T4 sans accroc ; T3 a demandé un correctif de budget de sortie (ci-dessous).
 - **Coût réel modèles : 3,28 $** (usage de la clé OpenRouter), total banc **≈ 3,95 $** (Apify 0,64 + Groq 0,03 + modèles 3,28), **sous le plafond 5 $**.
 - Aucune **disqualification** finale : les 2 échecs de schéma initiaux (Sonnet, qwen-omni en T3) étaient des **troncatures** (budget de sortie trop court), pas une incapacité — corrigés.
-- Fichiers à juger : `donnees/moteur/jugement-t1.md` (colonnes A–C) et `donnees/moteur/jugement-t3.md` (A–E). Correspondance scellée dans `correspondance.json` (je ne l'ouvre pas avant ton verdict).
+- Fichiers à juger : `projets/kairn/donnees/jugement-t1.md` (colonnes A–C) et `projets/kairn/donnees/jugement-t3.md` (A–E). Correspondance scellée dans `correspondance.json` (je ne l'ouvre pas avant ton verdict).
 
 ## 1. Score automatique sur la grille or (champs factuels)
 
@@ -67,8 +67,8 @@ Dry-run estimait **1,94 $** ; réel **3,28 $** (×1,7). Deux causes : tokens ima
 
 Sans ouvrir `correspondance.json` :
 
-- **`donnees/moteur/jugement-t1.md`** — 20 contenus, colonnes **A–C** (hook, promesse, sujet, structure).
-- **`donnees/moteur/jugement-t3.md`** — 10 contenus, colonnes **A–E** (chronologie, gabarit, hypothèse).
+- **`projets/kairn/donnees/jugement-t1.md`** — 20 contenus, colonnes **A–C** (hook, promesse, sujet, structure).
+- **`projets/kairn/donnees/jugement-t3.md`** — 10 contenus, colonnes **A–E** (chronologie, gabarit, hypothèse).
 
 Pour chaque colonne : **exact** (oui/non), **utile** pour écrire un script (oui/non), **invention** (oui/non), puis **classe** les colonnes par contenu. Puis, pour **T4**, je te présenterai les catégories des 3 candidats à confirmer (vérification post-émission décidée à l'Arrêt A).
 

@@ -1,6 +1,6 @@
 # Arrêt B — pilote du moteur de hooks
 
-Rendu de l'Arrêt B (fiche `docs/phase-1-pilote.md` §10) : la grille est dans **`docs/grille-v1.md`** ;
+Rendu de l'Arrêt B (fiche `docs/phase-1-pilote.md` §10) : la grille est dans **`projets/kairn/rapports/grille-v1.md`** ;
 ici, la couverture, le coût réel, les incidents, les durées mesurées + la projection de la grosse
 passe, et les trois points demandés (apidojo, 2ᵉ regard, flops jeunes de mrmalalenglish). **STOP** :
 rien n'est classé (passe 2) avant ta validation de la grille.
@@ -8,7 +8,7 @@ rien n'est classé (passe 2) avant ta validation de la grille.
 Créateurs : **robin.stud** (révision), **mrmalalenglish** (langues, varié), **tresor.english** (langues,
 mono-format). Les deux « langues » servent de premier test de réplication, **non concluant** (2 comptes).
 
-## 1. La grille (`docs/grille-v1.md`)
+## 1. La grille (`projets/kairn/rapports/grille-v1.md`)
 
 Passe 1 (Sonnet 5.5, un appel, 0,12 $) sur 148 contenus dans la niche, 4 axes séparés :
 
@@ -51,7 +51,7 @@ Réinjection du verbatim Groq : **43 chronologies** enrichies (champ `verbatim` 
 | Niveau 4 (comm. + 44) | 0,19 | — | 0,06 |
 | Grille passe 1 | — | — | 0,12 |
 
-Coûts Phase 0 archivés dans `donnees/moteur/couts-phase0.json` : le plafond de phase 8 $ s'applique à la
+Coûts Phase 0 archivés dans `projets/kairn/donnees/couts-phase0.json` : le plafond de phase 8 $ s'applique à la
 Phase 1 seule (reste ~5,20 $). Quota Apify gratuit (5 $/mois, renouv. **03/10**) : veille TikTok en pause.
 
 ## 4. Incidents (et correctifs déjà en place)
@@ -70,7 +70,7 @@ Phase 1 seule (reste ~5,20 $). Quota Apify gratuit (5 $/mois, renouv. **03/10**)
 
 ## 5. Durées mesurées et projection de la grosse passe
 
-Instrumentation ajoutée en cours de pilote (`donnees/moteur/durees.json`) : mesures fiables pour
+Instrumentation ajoutée en cours de pilote (`projets/kairn/donnees/durees.json`) : mesures fiables pour
 **Niveau 4 (1330 s)** et **grille (48 s)** ; étapes antérieures reconstituées depuis les horodatages de
 session (transcription + Niveau 1 ~20 min, médias ~12 min, Niveau 2 ~15 min, Niveau 3 ~15 min). Peu ou pas
 d'attente quota au pilote (Groq large-v3 : 12 154 s d'audio, bien sous le quota de 28 800 s/j).
@@ -138,7 +138,7 @@ sur leurs quotas séparés.
 **Prouvé par test** (`moteur/lib/cache.test.mjs`, « reprise après interruption ») : une passe interrompue
 après 2 contenus, reprise par un **nouveau process** sur le cache disque, ne repaie aucun contenu déjà fait
 et n'en perd aucun. Vérifié aussi en réel : Niveau 2 relancé = 56 cache-hits (0 $ dessus) ; Niveau 3 relancé
-= 42 cache-hits. Le cache (`donnees/moteur/cache/`, clé = contenu+modèle+mode+version) rend chaque étape
+= 42 cache-hits. Le cache (`projets/kairn/donnees/cache/`, clé = contenu+modèle+mode+version) rend chaque étape
 idempotente : PC éteint puis rallumé, on reprend où on s'était arrêté.
 
 ## Suite (après ton go)

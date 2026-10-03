@@ -107,6 +107,11 @@ commentaires/vidéo 0,004 $.
 
 ## Chemins, environnement, tâche planifiée
 
+- **Multi-projets (moteur)** : tout ce qui est propre à une niche vit sous `projets/<nom>/` (`config.json`
+  = ex-`moteur/config.json`, `donnees/` = ex-`donnees/moteur/`, `rapports/` = grilles, arrêt A, grosse
+  passe, bibliothèque). `--projet <nom>` sur `moteur/banc.mjs` et `veille.mjs scripts`, « kairn » par
+  défaut (`moteur/lib/projet.mjs`). Générateur de scripts propre à kairn (`projets/kairn/kairn.json`).
+  La veille concurrentielle (Meta/TikTok : `config.json`, `donnees/`) reste mono-projet (kairn seul).
 - **Racine** = dossier du script (`import.meta.dirname` / `dirname(fileURLToPath(...))`) : tout
   est résolu relativement, le projet est déplaçable.
 - **Clés** : partagées dans **`../commun/.env`** (ANTHROPIC_API_KEY, APIFY_TOKEN, GROQ_API_KEY,
@@ -133,13 +138,13 @@ commentaires/vidéo 0,004 $.
 - **Phase 1 pilote — Arrêt C ATTEINT / chaîne complète validée** (`docs/rapport-pilote.md`, STOP ; décisions
   30/50 et patterns à Romain). Créateurs : **robin.stud + mrmalalenglish + tresor.english** (2 langues = 1er
   test de réplication, **non concluant**). Faits : filtre §4.2, collecte (148 contenus), niveaux 1-4, grille
-  **v2 validée** (`docs/grille-v2.md` : hook 12 / sujet 14 / structure 11 / format 9 + **5e axe traits**
+  **v2 validée** (`projets/kairn/rapports/grille-v2.md` : hook 12 / sujet 14 / structure 11 / format 9 + **5e axe traits**
   multi-étiquettes), passe 2 (classement 5 axes, **gemini-flash retenu** vs Luna 124/79 face à Sonnet),
   calcul des lifts par créateur/axe/**trait intra-créateur**, hook×sujet, déclinabilité, 30 vs 50 (→ 50).
   **Coût Phase 1 : 3,95 $** (Apify 1,83 / Groq 0,34 / modèles 1,78), ~0,03 $/contenu. Code pilote dans
   `moteur/lib/` (`filtre`, `performance`, `niveau0`, `classement`, `reinjection`, `grille`, `passe2`,
   `calcul`, `rapport-c`, `arret-a`, `pilote`) + commandes banc `filtre`/`collecte-pilote`/`niveau1..4`/
-  `grille`/`passe2`/`arret-a`/`arret-c`. Grille validée locale : `donnees/moteur/grille-validee.json`.
+  `grille`/`passe2`/`arret-a`/`arret-c`. Grille validée locale : `projets/kairn/donnees/grille-validee.json`.
   Correctifs en route : disqualification format (banc→pilote), reinjection T3 (`_video`), Sonnet 5.5 reasoning
   + digest trimé, **emoji coupé** (demi-surrogate → JSON rejeté par le fournisseur) au digest passe 2.
 - **À implémenter avant la grosse passe** (dans `docs/arret-b-pilote.md`) : (1) correctif **apidojo** (cap

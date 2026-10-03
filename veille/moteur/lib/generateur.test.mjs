@@ -82,7 +82,7 @@ test("verifierScript : statistique inventée (% ou nombre à 2 chiffres)", () =>
 });
 
 test("verifierScript : promesse hors liste (mot interdit)", () => {
-  const s = { ...scriptBase, script: "Colle ton cours dans le chatbot et pose des questions ensuite" };
+  const s = { ...scriptBase, script: "Colle ton cours dans kairn, ton chatbot de révision, et c'est tout" };
   const r = verifierScript(s, { indexPlagiat: new Set(), kairn, motsCible: 12 });
   assert.equal(r.ok, false);
   assert.match(r.raison, /hors liste/);
@@ -156,4 +156,26 @@ test("promptScript : mention d'accès et phrases kairn déjà utilisées transmi
   assert.match(p, /ne parle PAS de kairn\.me/);
   assert.match(p, /"phrase A"/);
   assert.match(p, /~156 mots/);
+});
+
+test("verifierScript : mots interdits cherchés seulement dans la phrase kairn (script langues)", () => {
+  const k = { ...kairn, mots_interdits: ["en anglais", "utilisateurs", "prise de notes"] };
+  const corps = "Comment on dit ça en anglais ? On dit it rings a bell.";
+  const ok = { hook: "Comment on dit ça en anglais ?", texte_ecran: "t", script: `${corps}\n\nTu le dis en anglais sans réfléchir. Mets l'expression dans kairn, il te la redemande au bon moment. Lien dans la bio.`, fin: "" };
+  const n = compterMots(texteParle(ok));
+  assert.equal(verifierScript(ok, { indexPlagiat: new Set(), kairn: k, motsCible: n }).ok, true);
+  const ko = { ...ok, script: `${corps}\n\nMets l'expression dans kairn, il te répond en anglais. Lien dans la bio.` };
+  const r = verifierScript(ko, { indexPlagiat: new Set(), kairn: k, motsCible: compterMots(texteParle(ko)) });
+  assert.equal(r.ok, false);
+  assert.match(r.raison, /« en anglais »/);
+});
+
+test("verifierScript : variété kairn — mention d'accès ignorée, reformulations de Romain acceptées", () => {
+  const s1 = avecKairn("Tu colles ton cours dans kairn, il te pose des questions dessus et te les repose au bon moment. Essai sans compte sur kairn.me.");
+  const s3 = avecKairn("Pour te tester sans rien préparer, colle ton cours ou une capture dans kairn : il repère les notions clés, t'interroge dessus et te les repose au bon moment. Essai sans compte sur kairn.me.");
+  const s5 = avecKairn("Je colle ce genre de liste dans kairn, il m'interroge dessus et me les fait revoir au bon moment. Essai sans compte sur kairn.me.");
+  const opts = (x, autres) => ({ indexPlagiat: new Set(), kairn: kairnAcces, motsCible: compterMots(texteParle(x)), acces: "essai", phrasesKairnAvant: autres.map(phraseKairn) });
+  assert.equal(verifierScript(s3, opts(s3, [s1, s5])).ok, true);
+  assert.equal(verifierScript(s5, opts(s5, [s1, s3])).ok, true);
+  assert.match(verifierScript(s1, opts(s1, [s1])).raison, /reprise/); // copie conforme : rejetée
 });

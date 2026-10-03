@@ -1,5 +1,5 @@
 // moteur/lib/config.mjs
-// Config du banc (moteur/config.json) et clés dédiées. Réutilise chargerEnv de la veille (mêmes
+// Config du moteur, propre à chaque projet (projets/<nom>/config.json), et clés dédiées (partagées). Réutilise chargerEnv de la veille (mêmes
 // fichiers .env, même précédence), mais lit sa propre clé modèle : MOTEUR_OPENROUTER_API_KEY.
 // Tous les modèles du banc passent par OpenRouter ; jamais de repli sur une clé de l'app.
 
@@ -121,12 +121,14 @@ const Config = z.object({
   }),
 });
 
-export function lireConfig(racine) {
-  const brut = JSON.parse(readFileSync(join(racine, "config.json"), "utf8"));
+/** Lit et valide `<dossier>/config.json` (dossier du projet : projets/<nom>/). */
+export function lireConfig(dossier) {
+  const chemin = join(dossier, "config.json");
+  const brut = JSON.parse(readFileSync(chemin, "utf8"));
   const resultat = Config.safeParse(brut);
   if (!resultat.success) {
     const details = resultat.error.issues.map((i) => `  - ${i.path.join(".")} : ${i.message}`).join("\n");
-    throw new Error(`moteur/config.json invalide :\n${details}`);
+    throw new Error(`${chemin} invalide :\n${details}`);
   }
   return resultat.data;
 }

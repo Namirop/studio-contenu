@@ -10,10 +10,10 @@ les modèles avant ton go. Dépense engagée à ce stade : **collecte seulement,
 
 - Socle (garde-fous, compteur, cache, disjoncteur) en place, 22 tests moteur verts, `npm test` global vert.
 - Collecte du jeu faite via `lib/sources/` uniquement (aucun appel Apify ailleurs). **0,398 $** réels.
-- Jeu de **20 contenus figé** (`donnees/moteur/jeu-banc.json`) : 8 carrousels + 12 vidéos.
+- Jeu de **20 contenus figé** (`projets/kairn/donnees/jeu-banc.json`) : 8 carrousels + 12 vidéos.
 - Catalogue OpenRouter vérifié : **une seule clé suffit** (pas de clé Gemini séparée).
 - Plan à sec : émission **~2,0 $**, banc total **~2,4 $** (avec Gemini Flash au palier Flex), sous le plafond 5 $.
-- Grille or à remplir par toi : `donnees/moteur/or-a-remplir.md` (12 contenus + 60 commentaires, ~30 min).
+- Grille or à remplir par toi : `projets/kairn/donnees/or-a-remplir.md` (12 contenus + 60 commentaires, ~30 min).
 - **Décisions d'Arrêt A appliquées** (voir §9) : @appinglish gardé, T3 = gemini-3.1-pro-preview + 1 img/2 s (60 max), détecteur réparé, champ dans_niche/sous_niche ajouté, prix Gemini Flash corrigé.
 
 ---
@@ -45,7 +45,7 @@ Profils collectés via `clockworks` (format commun `depuisTiktok`) : @robin.stud
 
 ## 2. Le jeu (20 contenus figés)
 
-`donnees/moteur/jeu-banc.json`. Sélection **data-driven** : par créateur principal, la médiane de vues
+`projets/kairn/donnees/jeu-banc.json`. Sélection **data-driven** : par créateur principal, la médiane de vues
 sépare 4 réussites (au-dessus) et 4 flops (en dessous, ≥ 7 j).
 
 | Rôle | Créateur | Contenus | Détail |
@@ -90,7 +90,7 @@ Tous les slugs existent, épinglables, **prix Anthropic identiques à la référ
 
 Notes : Luna ne prend **ni vidéo ni audio** → il ne peut pas porter les modes vidéo de T2/T3 (cohérent avec
 la fiche, qui les réserve à Gemini). Vidéo facturée en tokens d'entrée (~100–300 tok/s selon résolution).
-Détail dans `donnees/moteur/catalogue-openrouter.json`.
+Détail dans `projets/kairn/donnees/catalogue-openrouter.json`.
 
 **Prix Gemini 3.7 Flash (vérifié)** : OpenRouter expose **3 paliers de service** (pas un palier au volume) :
 Flex **0,375 / 1,875** (ton chiffre d'août), Standard **0,75 / 3,75** (l'endpoint par défaut, lu par le
@@ -115,7 +115,7 @@ disqualifie pas — on réessaie. Si le palier Flex est indisponible de façon r
 Balayage : beaucoup de modèles chinois lisent l'image, ~46 lisent la vidéo, mais seuls Qwen omni-flash, Xiaomi
 MiMo et Perceptron lisent aussi l'**audio** (DeepSeek = image seule ; Kimi k3 / MiniMax m3 = vidéo sans son).
 Mêmes règles que les autres candidats (même budget de sortie ; un seul échec de schéma = éliminé). Détail dans
-`donnees/moteur/catalogue-openrouter.json`.
+`projets/kairn/donnees/catalogue-openrouter.json`.
 
 ## 5. Plan à sec chiffré (coût du banc émis)
 
@@ -141,7 +141,7 @@ l'Arrêt C si la qualité tient). **Émission ~2,05 $**, total banc (collecte 0,
 
 ## 6. Grille or
 
-`donnees/moteur/or-a-remplir.md` — **Section A remplie par Romain** : **14 contenus** (8 réussites/flops
+`projets/kairn/donnees/or-a-remplir.md` — **Section A remplie par Romain** : **14 contenus** (8 réussites/flops
 robin.stud + 2 contrôles + 2 carrousels @appinglish + 2 vidéos bonus), champs premiers mots, texte incrusté
 0–3 s, visage 1re image, nb plans 0–3 s (N/A carrousels), promesse, **dans_niche + sous_niche**. ✅
 
@@ -170,7 +170,7 @@ fiable. Pour T2, la mosaïque (b) l'emporte sur les images séparées (a) à mod
 
 - **@appinglish gardé** comme 2ᵉ principal (pas de re-collecte).
 - **T3** : Gemini haut de gamme = `google/gemini-3.1-pro-preview` ; Sonnet et Luna à **1 image / 2 s, 60 max**
-  (identique). Figé dans `analyse.t3` de `moteur/config.json`.
+  (identique). Figé dans `analyse.t3` de `projets/kairn/config.json`.
 - **Grille or** : 2 carrousels @appinglish ajoutés (1 réussite, 1 flop), **12 contenus** ; nb_plans en N/A pour eux.
 - **Détecteur de plans réparé** (bug du seek), seuil paramétrable, à caler sur la grille or.
 - **Prix Gemini Flash corrigé** : 3 paliers (Flex 0,375/1,875 retenu, Standard 0,75/3,75, Priority 1,35/6,75).

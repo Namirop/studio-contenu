@@ -2,11 +2,13 @@
 // Banc coût/qualité (Phase 0). Point d'entrée. Par défaut --dry-run (aucun appel payant) ;
 // --emettre pour dépenser. Commandes : « etat » (défaut), « collecte ». Les tâches modèles
 // T1–T4 arrivent aux commits suivants. Voir docs/phase-0-benchmark.md.
+// --projet <nom> (« kairn » par défaut) : config, données et rapports de projets/<nom>/ (moteur/lib/projet.mjs).
 
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { lireConfig, chargerCles } from "./lib/config.mjs";
+import { nomProjet, resoudreProjet, sansOptionProjet } from "./lib/projet.mjs";
 import { lireConfig as lireConfigVeille } from "../lib/config.mjs";
 import { creerBudget, lireCumuls, journaliserCouts, usd } from "./lib/budget.mjs";
 import { creerDisjoncteur, ErreurDisjoncteur } from "./lib/disjoncteur.mjs";
@@ -34,7 +36,10 @@ import { clesApify, creditApify, creerGestionnaireCles } from "../lib/apify-cles
 
 const racine = dirname(fileURLToPath(import.meta.url));
 const veilleRacine = join(racine, "..");
-const dataDir = join(racine, "..", "donnees", "moteur");
+// Projet visé : tout ce qui est propre à la niche vit sous projets/<nom>/ ; les clés restent partagées.
+const projet = resoudreProjet(veilleRacine, nomProjet(process.argv.slice(2)));
+const dataDir = projet.dataDir;
+const DONNEES = relative(veilleRacine, dataDir).replace(/\\/g, "/"); // pour les messages
 
 const aujourdhui = () => new Date().toISOString().slice(0, 10);
 
@@ -59,7 +64,7 @@ function etat({ config, cles, dryRun }) {
   const budget = creerBudget(config.plafonds, cumuls);
   console.log(
     [
-      `Banc — niche « ${config.niche.nom} » (${config.niche.pays}/${config.niche.langue})`,
+      `Banc — projet « ${projet.nom} », niche « ${config.niche.nom} » (${config.niche.pays}/${config.niche.langue})`,
       `Mode : ${dryRun ? "dry-run (aucun appel payant)" : "émission (appels payants autorisés)"}`,
       `Plafonds : ${usd(config.plafonds.usdParExecution)}/exécution, ` +
         `${usd(config.plafonds.usdParJour)}/jour, ${usd(config.plafonds.plafondBancUsd)} pour la phase.`,
@@ -183,7 +188,7 @@ async function filtre({ config, cles, dryRun }) {
   console.log(`\nCréateur 2 proposé : ${prop.propose ?? "AUCUN"} — ${prop.raison}`);
 
   journaliserCouts(dataDir, { date, lignes: budget.lignes });
-  console.log(`\nCoût réel : Apify ${usd(budget.lignes.apify)}, modèles ${usd(budget.lignes.modeles)}. Profils dans donnees/moteur/comptes/. Journalisé.`);
+  console.log(`\nCoût réel : Apify ${usd(budget.lignes.apify)}, modèles ${usd(budget.lignes.modeles)}. Profils dans ${DONNEES}/comptes/. Journalisé.`);
 }
 
 /**
@@ -274,11 +279,11 @@ async function niveau1({ config, cles, dryRun }) {
   for (const e of journal) if (e.dans_niche) dansNiche[e.dans_niche]++;
   console.log(`dans_niche : oui ${dansNiche.oui}, partiel ${dansNiche.partiel}, non ${dansNiche.non}.`);
   journaliserCouts(dataDir, { date, lignes: budget.lignes });
-  console.log(`\nCoût réel : modèles ${usd(budget.lignes.modeles)}, Groq ${usd(budget.lignes.groq)}. Sorties dans donnees/moteur/sorties/niveau1/. Journalisé.`);
+  console.log(`\nCoût réel : modèles ${usd(budget.lignes.modeles)}, Groq ${usd(budget.lignes.groq)}. Sorties dans ${DONNEES}/sorties/niveau1/. Journalisé.`);
 }
 
 /**
- * Arrêt A (fiche §10) : écrit docs/arret-a-pilote.md (profils, collecte, niche/hors niche après
+ * Arrêt A (fiche §10) : écrit projets/<nom>/rapports/arret-a-pilote.md (profils, collecte, niche/hors niche après
  * Niveau 1, contrastés, écart pré-filtre/Niveau 1) et affiche le dry-run chiffré du reste + le point
  * budget Apify. Gratuit : ne fait que lire les données déjà produites.
  */
@@ -348,7 +353,7 @@ async function niveau4({ config, cles, dryRun }) {
   console.log(`Coût : Apify ${usd(budget.lignes.apify)}, modèles ${usd(budget.lignes.modeles)}. Journalisé.`);
 }
 
-/** Grille passe 1 (fiche §6, Arrêt B) : construit la grille (Sonnet 5.5) → docs/grille-v1.md. */
+/** Grille passe 1 (fiche §6, Arrêt B) : construit la grille (Sonnet 5.5) → projets/<nom>/rapports/grille-<version>.md. */
 async function grille({ config, cles, dryRun }) {
   const date = aujourdhui();
   const budget = creerBudget(config.plafonds, lireCumuls(dataDir, date));
@@ -359,7 +364,8 @@ async function grille({ config, cles, dryRun }) {
   const res = await executerGrillePasse1({ dataDir, config, cle: cles.openrouter, budget });
   const md = formaterGrille(res, config);
   const version = config.pilote.grille?.version ?? "v1";
-  const chemin = join(veilleRacine, "docs", `grille-${version}.md`);
+  mkdirSync(projet.rapportsDir, { recursive: true });
+  const chemin = join(projet.rapportsDir, `grille-${version}.md`);
   writeFileSync(chemin, md);
   for (const axe of ["hook", "sujet", "structure", "format"]) console.log(`  ${axe} : ${res.grille[axe]?.length ?? 0} catégories`);
   journaliserCouts(dataDir, { date, lignes: budget.lignes });
@@ -396,9 +402,9 @@ async function passe2({ config, cles, dryRun }) {
   console.log(`\nCoût modèles : ${usd(budget.lignes.modeles)}. Sorties dans sorties/passe2.json. Journalisé.`);
 }
 
-/** Arrêt C (fiche §10) : écrit docs/rapport-pilote.md (classement, lifts, 30 vs 50, coût, projection). */
+/** Arrêt C (fiche §10) : écrit projets/<nom>/rapports/rapport-grosse-passe.md (classement, lifts, 30 vs 50, coût, projection). */
 /**
- * Collecte des métadonnées des comptes candidats (donnees/moteur/candidats.json) pour le filtre §4.2,
+ * Collecte des métadonnées des comptes candidats (projets/<nom>/donnees/candidats.json) pour le filtre §4.2,
  * en multi-clés (ordre config.apify.ordreCles), avec bascule sur quota épuisé. Crédit de chaque clé
  * affiché au dry-run. Coût journalisé par clé dans couts.json.
  */
@@ -453,7 +459,7 @@ async function chercherCandidats({ config, dryRun }) {
 /**
  * Filtre §4.2 des candidats déjà collectés (langue ≥ 70 % FR + part dans la niche 60/30), puis
  * sélection équilibrée de ~20 comptes retenus entre sous-niches. N'utilise que des modèles (Luna),
- * pas d'Apify (métadonnées déjà en cache). Écrit donnees/moteur/roster-grosse-passe.json.
+ * pas d'Apify (métadonnées déjà en cache). Écrit projets/<nom>/donnees/roster-grosse-passe.json.
  */
 async function filtreCandidats({ config, cles, dryRun }) {
   const dossier = join(dataDir, "candidats-collecte");
@@ -486,7 +492,7 @@ async function collecteCandidats({ config, dryRun }) {
   const veille = lireConfigVeille(veilleRacine);
   const cles = clesApify(process.env, config.apify.ordreCles);
   const chemin = join(dataDir, "candidats.json");
-  if (!existsSync(chemin)) { console.error("donnees/moteur/candidats.json absent."); process.exitCode = 1; return; }
+  if (!existsSync(chemin)) { console.error(`${DONNEES}/candidats.json absent.`); process.exitCode = 1; return; }
   const liste = JSON.parse(readFileSync(chemin, "utf8")).candidats;
   const dejaColl = existsSync(join(dataDir, "candidats-collecte")) ? new Set(readdirSync(join(dataDir, "candidats-collecte")).filter((x) => x.endsWith(".json")).map((x) => x.replace(".json", ""))) : new Set();
   const aCollecter = liste.filter((c) => !dejaColl.has(c.compte));
@@ -520,14 +526,14 @@ async function collecteCandidats({ config, dryRun }) {
   const date = aujourdhui();
   journaliserCouts(dataDir, { date, lignes: { apify, groq: 0, modeles: 0 }, extra: { apifyParCle: parCle }, fichier: "couts-candidats.json" });
   console.log(`\nCoût Apify : ${usd(apify)} — par clé : ${JSON.stringify(Object.fromEntries(Object.entries(parCle).map(([k, v]) => [k, Number(v.toFixed(3))])))}. Journalisé.`);
-  console.log("Métadonnées dans donnees/moteur/candidats-collecte/ (le filtre §4.2 se refera dessus sans repayer).");
+  console.log(`Métadonnées dans ${DONNEES}/candidats-collecte/ (le filtre §4.2 se refera dessus sans repayer).`);
 }
 
 function arretC({ config }) {
   const cj = existsSync(join(dataDir, "couts.json")) ? JSON.parse(readFileSync(join(dataDir, "couts.json"), "utf8")) : [];
   const couts = cj.reduce((s, e) => ({ apify: s.apify + (e.apify || 0), groq: s.groq + (e.groq || 0), modeles: s.modeles + (e.modeles || 0) }), { apify: 0, groq: 0, modeles: 0 });
   couts.total = couts.apify + couts.groq + couts.modeles;
-  const docsDir = join(veilleRacine, "docs");
+  const docsDir = projet.rapportsDir;
   const grilleVersion = config.pilote.grille?.version ?? "v3";
   const { chemin, data } = ecrireRapportC({ dataDir, config, docsDir, extra: { couts, grilleVersion } });
   console.log(`Arrêt C — rapport grosse passe : ${chemin}`);
@@ -541,7 +547,7 @@ async function synthese({ config, cles, dryRun }) {
   const date = aujourdhui();
   const plafondSynthese = config.pilote.synthese?.plafondUsd ?? 6; // plafond dur §6
   const budget = creerBudget({ ...config.plafonds, usdParExecution: plafondSynthese }, lireCumuls(dataDir, date));
-  const docsDir = join(veilleRacine, "docs");
+  const docsDir = projet.rapportsDir;
   if (dryRun) {
     const r = await executerSynthese({ dataDir, config, cles, budget, disjoncteur: null, docsDir, dryRun: true });
     console.log(`Synthèse — ${r.patterns.length} patterns calculés, ${r.nEligibles} à rédiger (Sonnet 5.5). Reste ${usd(budget.reste())}.`);
@@ -554,7 +560,7 @@ async function synthese({ config, cles, dryRun }) {
   journaliserCouts(dataDir, { date, lignes: budget.lignes });
   const parNiveau = {};
   for (const p of r.patterns) parNiveau[p.niveau] = (parNiveau[p.niveau] ?? 0) + 1;
-  console.log(`Synthèse écrite : ${r.cheminMd} + donnees/moteur/bibliotheque/{patterns,gabarits}.json`);
+  console.log(`Synthèse écrite : ${r.cheminMd} + ${DONNEES}/bibliotheque/{patterns,gabarits}.json`);
   console.log("Patterns par niveau :", parNiveau, `| rédigés ${r.rédigés}, à vérifier ${r.aVerifier}`);
   console.log("Par où commencer :", r.parDepart.map((p) => `${p.axe}:${p.valeur} (${p.niveau})`).join(" | "));
   console.log(`Coût modèles : ${usd(budget.lignes.modeles)}. Journalisé.`);
@@ -562,7 +568,7 @@ async function synthese({ config, cles, dryRun }) {
 }
 
 function arretA({ config }) {
-  const docsDir = join(veilleRacine, "docs");
+  const docsDir = projet.rapportsDir;
   const cumuls = lireCumuls(dataDir, aujourdhui());
   const { chemin, data } = ecrireRapportArretA({ dataDir, config, docsDir, budget: { cumuls, plafondBanc: config.plafonds.plafondBancUsd } });
   console.log(`Arrêt A — rapport : ${chemin}\n`);
@@ -883,8 +889,8 @@ function journaliserDuree(commande, dureeMs) {
 }
 
 async function main() {
-  const { commande, dryRun } = analyserArgs(process.argv.slice(2));
-  const config = lireConfig(racine);
+  const { commande, dryRun } = analyserArgs(sansOptionProjet(process.argv.slice(2)));
+  const config = lireConfig(projet.dir);
   const cles = chargerCles(racine);
   const t0 = Date.now();
   if (commande === "collecte") await collecte({ config, cles, dryRun });

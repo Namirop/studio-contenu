@@ -5,7 +5,7 @@
 //    jamais un chiffre. Garde-fous en code : chaque id cité existe parmi les exemples fournis, et
 //    aucun chiffre (hors ids cités) dans la prose, sinon la fiche est relancée une fois puis marquée
 //    « à vérifier ». Cache par empreinte des entrées : relancer sans changement ne coûte rien.
-// Sorties : donnees/moteur/bibliotheque/{patterns,gabarits}.json + docs/bibliotheque-patterns.md
+// Sorties : projets/<nom>/donnees/bibliotheque/{patterns,gabarits}.json + projets/<nom>/rapports/bibliotheque-patterns.md
 // (ce dernier RÉGÉNÉRÉ depuis le JSON, jamais écrit à la main).
 
 import { createHash } from "node:crypto";
@@ -358,7 +358,7 @@ const ancre = (p) => `${p.axe}-${p.valeur}`.toLowerCase().replace(/[^a-z0-9]+/g,
 const ligneChiffres = (p) =>
   `${p.niveau} · lift ${x1(p.lift_median)} · ↑${p.haut_bas.total_haut}/↓${p.haut_bas.total_bas} (${p.n_createurs} créat.) · ${p.fraicheur.etiquette} · coms niche ${pc(p.qualite.coms_niche)} · enreg/vues ${pc1(p.qualite.enreg_vues)} · ${p.pertinence_kairn.public} · tournable ${p.pertinence_kairn.tournable}`;
 
-/** Rend docs/bibliotheque-patterns.md depuis le JSON (patterns + sous-niches + carrousels). */
+/** Rend projets/<nom>/rapports/bibliotheque-patterns.md depuis le JSON (patterns + sous-niches + carrousels). */
 export function rendreMarkdown({ patterns, sousNiches, carrousels, nContenus }, config) {
   const L = [];
   const rédigés = patterns.filter((p) => p.redaction);
@@ -366,7 +366,7 @@ export function rendreMarkdown({ patterns, sousNiches, carrousels, nContenus }, 
   const aVerifier = patterns.filter((p) => p.redaction?.statut === "a_verifier");
 
   L.push("# Bibliothèque de patterns — moteur de hooks (grosse passe)", "");
-  L.push(`Généré depuis \`donnees/moteur/bibliotheque/patterns.json\` (tous les chiffres viennent du code ; la prose vient de Sonnet 5.5, sans chiffre). ` +
+  L.push(`Généré depuis \`donnees/bibliotheque/patterns.json\` du projet (tous les chiffres viennent du code ; la prose vient de Sonnet 5.5, sans chiffre). ` +
     `${patterns.length} patterns calculés sur ${nContenus} contenus, ${rédigés.length} rédigés${aVerifier.length ? `, ${aVerifier.length} à vérifier` : ""}.`, "");
 
   // Par où commencer

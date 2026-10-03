@@ -5,7 +5,7 @@
 // code après la réponse : plagiat (8 mots), statistique inventée, promesse hors liste (mots interdits
 // + contrôle Luna oui/non), hook conforme à la catégorie de base (Luna), mention d'accès alternée
 // (essai / bio), phrase kairn variée d'un script à l'autre, longueur ±15 %. Sorties : contenu/scripts/lot-AAAA-MM-JJ.md (lisible,
-// traçable) + donnees/moteur/scripts/registre.json (base de la phase 5). Aucun Apify, aucun modèle d'analyse.
+// traçable) + projets/kairn/donnees/scripts/registre.json (base de la phase 5). Aucun Apify, aucun modèle d'analyse.
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -32,7 +32,8 @@ const parClePatterns = (patterns) => Object.fromEntries(patterns.map((p) => [cle
 /** Tout ce qu'on peut affirmer sur kairn : le mécanisme (`fait`) + les mentions d'accès (essai, bio). */
 const faitsAutorises = (kairn) => [kairn.fait, ...Object.values(kairn.acces ?? {})].join(" ; ");
 
-export const chargerKairn = (racineVeille) => JSON.parse(readFileSync(join(racineVeille, "config", "kairn.json"), "utf8"));
+/** Voix et affirmations autorisées : projets/kairn/kairn.json (le générateur est propre à kairn). */
+export const chargerKairn = (projetDir) => JSON.parse(readFileSync(join(projetDir, "kairn.json"), "utf8"));
 
 export function chargerBibliotheque(dataDir) {
   const dir = join(dataDir, "bibliotheque");
@@ -82,7 +83,7 @@ export function utilisable(p) {
 }
 
 const EXCLUS_BASE = new Set(["Recommandation ou offre"]); // ne pas recommander d'œuvres (§4c)
-const BASES_VECU = new Set(["Récit personnel", "Témoignage ou expérience personnelle"]); // vécu : seulement avec config/vecu.md
+const BASES_VECU = new Set(["Récit personnel", "Témoignage ou expérience personnelle"]); // vécu : seulement avec projets/kairn/vecu.md
 const INGREDIENTS_OBLIGATOIRES = ["format:Face caméra gros plan", "promesse:facilite"]; // dans TOUS les scripts (§1)
 // Ingrédients tendance pour « remonter » une base non_concluant à bonne audience (§2 bis). On évite
 // « promesse:eviter_erreur » qui entre en conflit avec la promesse:facilite obligatoire.
@@ -224,8 +225,18 @@ export function texteParle(s) {
   return [dedans(s.hook) ? null : s.hook, script, dedans(s.fin) ? null : s.fin].filter(Boolean).join("\n");
 }
 
-/** Paragraphes du texte lu qui parlent de kairn (pour varier la phrase d'un script à l'autre). */
-export const phraseKairn = (s) => texteParle(s).split(/\n+/).filter((p) => /kairn/i.test(p)).join(" ").trim();
+/**
+ * La « phrase kairn » du texte lu : dans chaque paragraphe qui nomme kairn, de la première phrase qui
+ * le nomme jusqu'à la fin du paragraphe (« Il te les repose… », « Lien dans la bio. » en font partie ;
+ * ce qui précède, sur le sujet, n'en fait pas partie). Sert aux mots interdits et à la variété.
+ */
+export const phraseKairn = (s) => texteParle(s).split(/\n+/).map((p) => {
+  const phrases = p.split(/(?<=[.?!…])\s+/);
+  const i = phrases.findIndex((x) => /kairn/i.test(x));
+  return i < 0 ? "" : phrases.slice(i).join(" ");
+}).filter(Boolean).join(" ").trim();
+
+const NGRAMME_VARIETE = 10; // mots communs à partir desquels deux phrases kairn sont « la même »
 
 /** Mention d'accès du script n° `numero` dans son lot : l'essai sans compte un script sur deux, sinon la bio. */
 export const accesPour = (numero) => (numero % 2 === 1 ? "essai" : "bio");
@@ -242,16 +253,20 @@ export function verifierScript(sortie, { indexPlagiat, kairn, motsCible, acces =
   for (const g of ngrammes(parle, 8)) if (indexPlagiat.has(g)) return { ok: false, raison: `plagiat (8 mots) : « ${g} »`, mots: n };
   // statistique inventée : % ou nombre à 2+ chiffres (les comptes et intervalles sont à 1 chiffre)
   if (/%/.test(tout) || /\d{2,}/.test(tout)) return { ok: false, raison: "statistique/chiffre à 2 chiffres (interdit)", mots: n };
-  // promesse hors liste : mots interdits (sous-chaînes)
-  const bas = tout.toLowerCase();
+  // promesse hors liste : mots interdits (sous-chaînes), cherchés SEULEMENT dans la phrase kairn (un
+  // script langues dit légitimement « comment on dit ça en anglais »)
+  const bas = phraseKairn(sortie).toLowerCase();
   const interdit = (kairn.mots_interdits ?? []).find((m) => bas.includes(m.toLowerCase()));
   if (interdit) return { ok: false, raison: `promesse hors liste : « ${interdit} »`, mots: n };
   // mention d'accès : l'essai sans compte un script sur deux, sinon « lien dans la bio »
   if (acces === "essai" && !/kairn\.me/i.test(parle)) return { ok: false, raison: "mention « essai sans compte sur kairn.me » attendue", mots: n };
   if (acces === "bio" && (/kairn\.me|sans compte/i.test(tout) || !/\bbio\b/i.test(parle))) return { ok: false, raison: "« lien dans la bio » attendu, sans l'essai sans compte (réservé à un script sur deux)", mots: n };
-  // phrase kairn : formulation différente des autres scripts du lot (aucune suite de 8 mots commune)
-  const avant = new Set(phrasesKairnAvant.flatMap((p) => ngrammes(p, 8)));
-  const reprise = ngrammes(phraseKairn(sortie), 8).find((g) => avant.has(g));
+  // phrase kairn : formulation différente des autres scripts du lot. Les mentions d'accès (formules
+  // fixes) sont retirées avant comparaison ; seuil de 10 mots communs, calibré sur les corrections de
+  // Romain au lot 2 (« …dessus et te les repose au bon moment » commun à deux phrases jugées variées).
+  const sansAcces = (t) => Object.values(kairn.acces ?? {}).reduce((x, m) => x.replace(new RegExp(m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), " "), t);
+  const avant = new Set(phrasesKairnAvant.flatMap((p) => ngrammes(sansAcces(p), NGRAMME_VARIETE)));
+  const reprise = ngrammes(sansAcces(phraseKairn(sortie)), NGRAMME_VARIETE).find((g) => avant.has(g));
   if (reprise) return { ok: false, raison: `phrase kairn reprise d'un autre script du lot : « ${reprise} »`, mots: n };
   // longueur ±15 %
   if (n < motsCible * 0.85 || n > motsCible * 1.15) return { ok: false, raison: `longueur ${n} mots hors ±15 % de ${motsCible}`, mots: n };
@@ -345,7 +360,7 @@ async function produireScript({ combinaison, kairn, dureeS, motsCible, motsPromp
     const luna = await controleProduitLuna({ sortie: r.valeur, sousNicheVisee: combinaison.sousNiche, base: combinaison.base, kairn, cle, appeler });
     cout += luna.coutUsd;
     if (luna.horsListe) { raison = `promesse hors liste (Luna) : ${luna.detail}`; continue; }
-    if (!luna.baseConforme) { raison = `hook hors catégorie « ${combinaison.base.valeur} » (Luna) : ${luna.detail}`; continue; }
+    if (!luna.baseConforme) { raison = `${combinaison.base.axe === "hook" ? "hook" : "structure"} hors catégorie « ${combinaison.base.valeur} » (Luna) : ${luna.detail}`; continue; }
     return { valeur: { ...r.valeur, statut: "ok", mots: v.mots, acces, sousNicheReelle: luna.sousNiche }, coutUsd: cout };
   }
   return { valeur: { ...derniere, statut: "a_verifier", raison, mots, acces }, coutUsd: cout };
@@ -449,12 +464,12 @@ export function marquerScript(dataDir, id, statut, url) {
  * Génère un lot (ou régénère un script). Dry-run : compose seulement, estime le coût, n'écrit rien.
  * `regenerer` = id d'un script existant à remplacer (garde les autres).
  */
-export async function executerGenerateur({ dataDir, racineVeille, config, cles, budget, dryRun, sousNiche, forcePattern, taille = 5, cibleCategorie, basesExclues, sousNichesVoulues, ajustements = {} }) {
+export async function executerGenerateur({ dataDir, racineVeille, projetDir, config, cles, budget, dryRun, sousNiche, forcePattern, taille = 5, cibleCategorie, basesExclues, sousNichesVoulues, ajustements = {} }) {
   const { patterns } = chargerBibliotheque(dataDir);
-  const kairn = chargerKairn(racineVeille);
+  const kairn = chargerKairn(projetDir);
   const registre = chargerRegistre(dataDir);
 
-  const avecVecu = existsSync(join(racineVeille, "config", "vecu.md"));
+  const avecVecu = existsSync(join(projetDir, "vecu.md"));
   const sousNiches = sousNichesVoulues ?? (sousNiche ? Array(taille).fill(sousNiche) : SOUS_NICHES_DEFAUT);
   const motsParSeconde = config.pilote?.generateur?.motsParSeconde ?? 2.6;
   // Facteur sur la longueur DEMANDÉE au modèle (le garde-fou reste sur la vraie cible). 1 par défaut.
@@ -536,11 +551,11 @@ function scriptDepuisEntree(entry, pp) {
  * Régénère UN seul script (par id) : garde sa combinaison et son sujet, relance la rédaction, met à
  * jour le registre et réécrit le lot markdown entier depuis le registre (les autres scripts intacts).
  */
-export async function regenererUnScript({ dataDir, racineVeille, config = {}, cles, budget }) {
+export async function regenererUnScript({ dataDir, racineVeille, projetDir, config = {}, cles, budget }) {
   return async (id) => {
     const { patterns } = chargerBibliotheque(dataDir);
     const pp = parClePatterns(patterns);
-    const kairn = chargerKairn(racineVeille);
+    const kairn = chargerKairn(projetDir);
     const registre = chargerRegistre(dataDir);
     const entry = registre.find((r) => r.id === id);
     if (!entry) throw new Error(`script ${id} introuvable`);

@@ -56,7 +56,7 @@ timecodes faux sur toute la vidéo — au plus 1, sinon éliminé ; invention **
 ## 4. T4 — commentaires → **gemini-flash** (Flex)
 
 Vérification post-émission (méthode Arrêt A) : 237 commentaires, 59 % d'accord des 3 candidats, **98 désaccords
-arbitrés** (`donnees/moteur/arbitrage-t4.md`). Exactitude : **gemini-flash 93 %, 0 faux « question_app »** ;
+arbitrés** (`projets/kairn/donnees/arbitrage-t4.md`). Exactitude : **gemini-flash 93 %, 0 faux « question_app »** ;
 luna 90 % ; **haiku (réf.) 65 % avec 24 faux « question_app »** (il pollue le signal de niche le plus précieux
 — qui cherche l'app). Coût réel : gemini-flash 0,04 $, luna ~0,00 $, haiku 0,03 $. Écart de coût sur la grosse
 passe < 2 $ → règle §8 **le plus fiable** → **gemini-flash**. Secours : luna (robuste).

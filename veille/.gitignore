@@ -1,18 +1,17 @@
 node_modules/
 .env
-# Toutes les données sont locales, SAUF les livrables du banc (moteur) : jeu figé, grille or,
-# catalogue et commentaires du jeu restent versionnés (fiche moteur §11) ; vidéos, images, frames,
-# collecte brute et compteur restent hors dépôt.
+# Toutes les données sont locales (veille : donnees/ ; moteur : projets/<nom>/donnees/), SAUF les
+# livrables du banc : jeu figé, grille or, catalogue et commentaires du jeu restent versionnés (fiche
+# moteur §11) ; vidéos, images, frames, collecte brute et compteur restent hors dépôt.
 donnees/*
-!donnees/moteur/
-donnees/moteur/*
-!donnees/moteur/jeu-banc.json
-!donnees/moteur/or-a-remplir.md
-!donnees/moteur/catalogue-openrouter.json
-!donnees/moteur/commentaires.json
-!donnees/moteur/verif-inventions-t3.md
-!donnees/moteur/verif-t4.md
-!donnees/moteur/arbitrage-t4.md
+projets/*/donnees/*
+!projets/*/donnees/jeu-banc.json
+!projets/*/donnees/or-a-remplir.md
+!projets/*/donnees/catalogue-openrouter.json
+!projets/*/donnees/commentaires.json
+!projets/*/donnees/verif-inventions-t3.md
+!projets/*/donnees/verif-t4.md
+!projets/*/donnees/arbitrage-t4.md
 tmp/
 __pycache__/
 # Contenus de tiers conservés pour référence personnelle : jamais publiés.

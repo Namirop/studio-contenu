@@ -12,9 +12,9 @@ Aucune nouvelle collecte et aucune nouvelle analyse vidéo : on travaille unique
 
 | Fichier | Rôle |
 |---|---|
-| `donnees/moteur/bibliotheque/patterns.json` | Source de vérité, lue par le générateur. Une entrée par pattern. |
-| `donnees/moteur/bibliotheque/gabarits.json` | Structures réutilisables seconde par seconde. |
-| `docs/bibliotheque-patterns.md` | Version lisible pour Romain, générée **depuis le JSON** (jamais écrite à la main). |
+| `projets/kairn/donnees/bibliotheque/patterns.json` | Source de vérité, lue par le générateur. Une entrée par pattern. |
+| `projets/kairn/donnees/bibliotheque/gabarits.json` | Structures réutilisables seconde par seconde. |
+| `projets/kairn/rapports/bibliotheque-patterns.md` | Version lisible pour Romain, générée **depuis le JSON** (jamais écrite à la main). |
 
 ## 3. Deux parties strictement séparées
 
@@ -73,7 +73,7 @@ Trop peu de carrousels classés pour conclure (11). Une section « Carrousels : 
 - `public` : `cible` si ≥ 50 % des contenus du pattern sont en révision, langues ou mémoire et que la part de commentaires de niche est ≥ 35 % ; `divertissement` si la part de commentaires de niche est < 15 % (cas de la culture G) ; sinon `mixte` ;
 - `tournable` : `oui` si le pattern marche en face caméra ou s'il ne dépend pas du format, `non` s'il exige un format que Romain ne fait pas (sketch, split-screen…).
 
-En tête de `docs/bibliotheque-patterns.md`, une section **« Par où commencer »** : les 6 à 8 patterns classés dans cet ordre :
+En tête de `projets/kairn/rapports/bibliotheque-patterns.md`, une section **« Par où commencer »** : les 6 à 8 patterns classés dans cet ordre :
 
 1. niveau (`replique` > `tendance` > `signature`) ;
 2. puis `public` (`cible` > `mixte` > `divertissement`) ;

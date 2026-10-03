@@ -1,6 +1,6 @@
 # Bibliothèque de patterns — moteur de hooks (grosse passe)
 
-Généré depuis `donnees/moteur/bibliotheque/patterns.json` (tous les chiffres viennent du code ; la prose vient de Sonnet 5.5, sans chiffre). 60 patterns calculés sur 582 contenus, 19 rédigés.
+Généré depuis `donnees/bibliotheque/patterns.json` du projet (tous les chiffres viennent du code ; la prose vient de Sonnet 5.5, sans chiffre). 60 patterns calculés sur 582 contenus, 19 rédigés.
 
 ## Par où commencer
 

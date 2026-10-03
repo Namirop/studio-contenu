@@ -26,8 +26,8 @@ Leçons du banc : garder les timecodes vérifiés en code, compter les appels é
 - collecte (données manquantes, Apify) : `lib/sources/tiktok.mjs` ;
 - images, plans, transcription : `video/analyser_video.py`, `video/planche.py`, `moteur/lib/runner.mjs` ;
 - appels aux modèles et secours : `moteur/lib/openrouter.mjs` ;
-- dépenses, plafonds, cache : `moteur/lib/` et `donnees/moteur/couts.json` ;
-- réglages de la niche (comptes, plafonds, modèles) : `moteur/config.json`.
+- dépenses, plafonds, cache : `moteur/lib/` et `projets/kairn/donnees/couts.json` ;
+- réglages de la niche (comptes, plafonds, modèles) : `projets/kairn/config.json`.
 
 ---
 
