@@ -1,0 +1,53 @@
+{
+  "note": "Corrections de Romain sur la grille v1 (Arrêt 1), avant la passe 2. Appliquées par corrigerGrille (moteur/lib/format.mjs) → donnees/grille-validee.json.",
+  "corrections": [
+    {
+      "type": "fusion", "axe": "hook_visuel",
+      "de": ["Animal en costume", "Robot en costume", "Personnage bleu en situation sociale gênante"],
+      "vers": "Mascotte récurrente dans la scène du problème",
+      "definition": "Le personnage récurrent du compte (sa mascotte) apparaît dès la première image, dans la situation du problème ; le type de mascotte relève de la fiche d'identité, pas de la grille."
+    },
+    {
+      "type": "fusion", "axe": "hook_visuel",
+      "de": ["Personnalité politique stylisée", "Personnage cartoon avec objet-clé"],
+      "vers": "Objet ou figure-clé du sujet",
+      "definition": "La première image montre l'objet ou la figure qui résume le sujet (document, calendrier, personnalité, symbole)."
+    },
+    {
+      "type": "renommer", "axe": "structure",
+      "de": "Situation gênante → erreurs → astuce psychologique",
+      "vers": "Situation gênante → erreurs → astuce psychologique",
+      "definition": "Un moment social embarrassant est présenté, suivi des réactions à éviter, puis d'une astuce psychologique pour reprendre la main."
+    },
+    {
+      "type": "renommer", "axe": "structure",
+      "de": "Série technique : présentation → fonctionnement → limites",
+      "vers": "Élément de série : présentation → fonctionnement → limites",
+      "definition": "Un élément d'une série thématique (tout thème) est présenté, son fonctionnement détaillé, puis ses limites ou la transition vers l'élément suivant."
+    },
+    {
+      "type": "renommer", "axe": "structure",
+      "de": "Fiche santé ou corps",
+      "vers": "Fiche : présentation → causes → effets → conseil",
+      "definition": "Un phénomène, un signe ou une notion (tout thème) est présenté, avec ses causes, ses effets, puis un conseil."
+    },
+    {
+      "type": "renommer", "axe": "structure",
+      "de": "Programme politique thème par thème",
+      "vers": "Énumération par thèmes",
+      "definition": "Un sujet est présenté puis décliné thème par thème, avant une question au public."
+    },
+    {
+      "type": "fusion", "axe": "hook_verbal",
+      "de": ["Scénario « arrive au pouvoir demain »", "Teaser ou annonce vague"],
+      "vers": "Hypothèse ou teaser",
+      "definition": "Ouvre par une hypothèse (« et si… demain ») ou une annonce intrigante, sans révéler la réponse."
+    },
+    {
+      "type": "renommer", "axe": "sujet",
+      "de": "Histoire et morts de présidents",
+      "vers": "Histoire et destins insolites",
+      "definition": "Mort, parcours ou destin insolite d'un personnage historique."
+    }
+  ]
+}

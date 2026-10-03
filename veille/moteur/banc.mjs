@@ -888,11 +888,116 @@ function journaliserDuree(commande, dureeMs) {
   writeFileSync(chemin, JSON.stringify(j, null, 1));
 }
 
+/**
+ * Projet « format » (ex. images-ia, moteur/lib/format.mjs) : dry-run avec estimation par poste, puis
+ * (--emettre) sonde → collecte → premières vidéos → niveau 1 → règles → grille → rapport Arrêt 1.
+ * `--jusqua <etape>` arrête plus tôt (sonde, collecte, premieres, niveau1, regles, grille).
+ */
+async function lancerFormat({ config, cles, dryRun }) {
+  const F = await import("./lib/format.mjs");
+  const { creerBudgetPostes, lireCumulsPostes } = await import("./lib/budget-postes.mjs");
+  const prix = lireConfigVeille(veilleRacine).couts.apifyTiktok;
+  const cumuls = lireCumulsPostes(dataDir);
+  const budget = creerBudgetPostes({ apify: config.plafonds.apifyUsd, openrouter: config.plafonds.openrouterUsd }, cumuls);
+  const sondes = F.chargerSondes(dataDir, config);
+  const tous = (dossier) => config.comptes.every((c) => existsSync(join(dataDir, dossier, `${c}.json`)));
+  const faits = { sonde: tous("comptes"), collecte: tous("pilote"), regles: tous("etat"), grille: existsSync(join(dataDir, "sorties", `grille-${config.grille.version}.json`)) };
+  const est = F.estimer({ config, prix, sondes, faits });
+  const ligne = (p) => `  ${p.etape.padEnd(26)} ${p.famille.padEnd(10)} ${usd(p.usd).padStart(8)}${p.detail ? `   ${p.detail}` : ""}`;
+  console.log(`Projet « ${projet.nom} » (format) — ${config.comptes.length} comptes, ~${est.nContenus} contenus (${est.nComplets} historiques complets, ${est.nLongs} longs${est.inconnus ? `, ${est.inconnus} non sondés : hypothèse ${config.collecte.contenusParCompte}` : ""}).`);
+  console.log("Jusqu'à l'Arrêt 1 :");
+  for (const p of est.postes) console.log(ligne(p));
+  console.log(`  ${"→ Arrêt 1".padEnd(37)} ${usd(est.arret1.total).padStart(8)}   (Apify ${usd(est.arret1.apify)}, OpenRouter ${usd(est.arret1.openrouter)})`);
+  console.log("Après l'Arrêt 1 (projection indicative) :");
+  for (const p of est.projection) console.log(ligne(p));
+  console.log(`  ${"→ projet entier".padEnd(37)} ${usd(est.projet.total).padStart(8)}   (Apify ${usd(est.projet.apify)} / plafond ${usd(config.plafonds.apifyUsd)}, OpenRouter ${usd(est.projet.openrouter)} / plafond ${usd(config.plafonds.openrouterUsd)})`);
+  console.log(`Déjà dépensé sur le projet : Apify ${usd(cumuls.apify)}, OpenRouter ${usd(cumuls.openrouter)}.`);
+  let gestionnaire = null;
+  try { gestionnaire = F.gestionnaireProjet(config); } catch (e) { console.log(`Clé Apify : ${e.message}`); }
+  if (gestionnaire) {
+    const credit = await creditApify(gestionnaire.courante().token);
+    console.log(`Clé Apify ${gestionnaire.courante().nom} : ${credit?.reste != null ? `${usd(credit.reste)} de crédit (compte ${credit.compte})` : "crédit illisible"}.`);
+  }
+  console.log(`Clé OpenRouter : ${cles.openrouter ? "présente" : "ABSENTE"}.`);
+  if (dryRun) { console.log("\nDry-run : rien n'est appelé ni dépensé. --emettre pour lancer jusqu'à l'Arrêt 1."); return; }
+  if (!gestionnaire || !cles.openrouter) { console.error("Clé manquante : arrêt avant toute dépense."); process.exitCode = 1; return; }
+
+  const jusqua = (() => { const a = process.argv.slice(2); const i = a.indexOf("--jusqua"); return i >= 0 ? a[i + 1] : "arret1"; })();
+  const ETAPES = ["sonde", "collecte", "premieres", "niveau1", "regles", "grille", "arret1"];
+  const faire = (e) => ETAPES.indexOf(e) <= ETAPES.indexOf(jusqua);
+  const disjoncteur = creerDisjoncteur(config.disjoncteur);
+  const aujourdhui = new Date();
+  const date = aujourdhui.toISOString().slice(0, 10);
+  const incidents = [];
+  const resumer = (nom, journal) => {
+    const parStatut = journal.reduce((a, j) => ((a[j.statut] = (a[j.statut] ?? 0) + 1), a), {});
+    console.log(`[${nom}] ${JSON.stringify(parStatut)} — Apify ${usd(budget.lignes.apify)}, OpenRouter ${usd(budget.lignes.modeles + budget.lignes.groq)} (cette exécution)`);
+    for (const j of journal.filter((x) => !["ok", "deja", "carrousel"].includes(x.statut))) incidents.push(`${nom} ${j.compte ?? ""} ${j.id ?? ""} : ${j.statut}${j.detail ? ` (${j.detail})` : ""}`.replace(/\s+/g, " "));
+    return journal;
+  };
+  const ctx = { dataDir, config, gestionnaire, budget, disjoncteur, prix, aujourdhui, cles, racineVideo: veilleRacine };
+  // Journal des coûts APRÈS CHAQUE ÉTAPE (delta depuis la dernière écriture) : un arrêt en cours de
+  // route ne fait perdre au plus que la dépense de l'étape en cours.
+  const dejaJournalise = { apify: 0, groq: 0, modeles: 0 };
+  const journaliserDelta = (etape) => {
+    const delta = Object.fromEntries(Object.keys(dejaJournalise).map((k) => [k, budget.lignes[k] - dejaJournalise[k]]));
+    if (Object.values(delta).every((v) => v <= 0)) return;
+    journaliserCouts(dataDir, { date, lignes: delta, extra: { etape } });
+    Object.assign(dejaJournalise, budget.lignes);
+  };
+  const etape = async (nom, f) => { try { return await f(); } finally { journaliserDelta(nom); } };
+  if (faire("sonde")) await etape("sonde", async () => resumer("sonde", await F.sonder(ctx)));
+  if (faire("collecte")) await etape("collecte", async () => { for (const j of resumer("collecte", await F.collecter(ctx))) if (j.statut === "ok") console.log(`  ${j.compte} : ${j.contenus} contenus (${j.videos} vidéos${j.historiqueComplet ? ", historique complet" : ""}), médias ${JSON.stringify(j.medias)}, ${usd(j.cout ?? 0)}`); });
+  if (faire("premieres")) await etape("premieres", async () => resumer("premieres", await F.premieres(ctx)));
+  if (faire("niveau1")) await etape("niveau1", async () => resumer("niveau1", await F.niveau1(ctx)));
+  if (faire("regles")) await etape("regles", async () => { for (const j of resumer("regles", await F.regles(ctx))) if (j.statut === "ok") console.log(`  ${j.compte} : ${j.auFormat} au format${j.tropPeu ? ", TROP_PEU" : ""}${j.changementFormat ? ", changement de format" : ""}${j.versionsDa > 1 ? `, ${j.versionsDa} versions de DA` : ""}`); });
+  if (faire("grille")) await etape("grille", async () => {
+    const g = await F.grille(ctx);
+    mkdirSync(projet.rapportsDir, { recursive: true });
+    writeFileSync(join(projet.rapportsDir, `grille-${config.grille.version}.md`), F.rendreGrilleMd(g, config));
+    console.log(`[grille] ${g.deja ? "déjà faite" : "écrite"} : ${g.nContenus} vidéos, coût ${usd(g.coutUsd ?? 0)}.`);
+    // Grille validée (gratuit) : corrections de Romain (projets/<nom>/corrections-grille-<version>.json)
+    // appliquées à la passe 1 → donnees/grille-validee.json, base de la passe 2.
+    const fc = join(projet.dir, `corrections-grille-${config.grille.version}.json`);
+    if (existsSync(fc)) {
+      const { corrections } = JSON.parse(readFileSync(fc, "utf8"));
+      const validee = { ...g, deja: undefined, grille: F.corrigerGrille(g.grille, corrections), depuis: `grille-${config.grille.version}`, corrections: fc.split(/[\\/]/).pop(), valideeLe: new Date().toISOString() };
+      writeFileSync(join(dataDir, "grille-validee.json"), JSON.stringify(validee, null, 1));
+      writeFileSync(join(projet.rapportsDir, "grille-validee.md"), F.rendreGrilleMd(validee, config, { titre: `${config.grille.version} validée`, statut: `**Validée** : ${corrections.length} corrections de Romain appliquées (\`${validee.corrections}\`). Base de la passe 2.` }));
+      console.log(`[grille] validée : ${corrections.length} corrections → grille-validee.json + rapports/grille-validee.md.`);
+    }
+  });
+  if (faire("arret1")) {
+    const etats = Object.fromEntries(config.comptes.filter((c) => existsSync(join(dataDir, "etat", `${c}.json`))).map((c) => [c, JSON.parse(readFileSync(join(dataDir, "etat", `${c}.json`), "utf8"))]));
+    const grilleRes = JSON.parse(readFileSync(join(dataDir, "sorties", `grille-${config.grille.version}.json`), "utf8"));
+    const c = lireCumulsPostes(dataDir);
+    const cj = JSON.parse(readFileSync(join(dataDir, "couts.json"), "utf8"));
+    const couts = { apify: c.apify, openrouter: c.openrouter, modeles: cj.reduce((s, e) => s + (e.modeles ?? 0), 0), groq: cj.reduce((s, e) => s + (e.groq ?? 0), 0) };
+    const chemin = join(projet.rapportsDir, "arret-1.md");
+    // Premières vidéos (métadonnées) et points à noter rédigés (projets/<nom>/notes-arret1.json, versionné).
+    const dirPrem = join(dataDir, "premieres");
+    const premieresParCompte = existsSync(dirPrem) ? Object.fromEntries(readdirSync(dirPrem).filter((f) => f.endsWith(".json")).map((f) => { const o = JSON.parse(readFileSync(join(dirPrem, f), "utf8")); return [o.compte, o]; })) : {};
+    const fNotes = join(projet.dir, "notes-arret1.json");
+    const notes = existsSync(fNotes) ? JSON.parse(readFileSync(fNotes, "utf8")).notes : [];
+    const fVal = join(dataDir, "grille-validee.json");
+    const grilleValidee = existsSync(fVal) ? JSON.parse(readFileSync(fVal, "utf8")) : null;
+    writeFileSync(chemin, F.rendreArret1Md({ config, etats, grilleRes, couts, journaux: incidents, premieresParCompte, notes, grilleValidee }));
+    console.log(`\nArrêt 1 : ${chemin}. Coût cumulé : Apify ${usd(couts.apify)}, OpenRouter ${usd(couts.openrouter)}.`);
+    console.log(grilleValidee ? "**STOP.** Grille validée : passe 2 à lancer." : "**STOP.** Validation de la grille avant la passe 2.");
+  }
+}
+
 async function main() {
   const { commande, dryRun } = analyserArgs(sansOptionProjet(process.argv.slice(2)));
   const config = lireConfig(projet.dir);
   const cles = chargerCles(racine);
   const t0 = Date.now();
+  if (config.type === "format") {
+    // Projet « format » : seules ses commandes s'appliquent (pas de banc Phase 0 ni de pilote Kairn).
+    if (commande === "format" || commande === "etat") await lancerFormat({ config, cles, dryRun: commande === "etat" || dryRun });
+    else { console.error(`Commande « ${commande} » non applicable au projet « ${projet.nom} » (type format) : utilise « format » (dry-run) ou « format --emettre ».`); process.exitCode = 1; }
+    return;
+  }
   if (commande === "collecte") await collecte({ config, cles, dryRun });
   else if (commande === "filtre") await filtre({ config, cles, dryRun });
   else if (commande === "collecte-pilote") await collectePilote({ config, cles, dryRun });

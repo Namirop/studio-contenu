@@ -174,6 +174,15 @@ commentaires/vidéo 0,004 $.
   `kairn/contenu` est **privé**. S'il devait devenir public/portfolio, sortir ce fichier du dépôt
   (gitignore) et repasser le repo au skill `cleanrepo`.
 
+## Projet images-ia (format « images IA + voix off »)
+
+- Fiche : `projets/images-ia/fiche.md`. Pipeline `node moteur/banc.mjs format --projet images-ia`.
+- **Arrêt 1 passé et grille validée le 04/10/2026** (`projets/images-ia/rapports/arret-1.md`,
+  `grille-validee.md`) ; **passe 2 pas encore lancée**. Coût cumulé ~3,3 $ (Apify 2,04 / OpenRouter ~1,3),
+  plafonds 8 $ / 9 $. Clé Apify dédiée `APIFY_TOKEN_IMAGES_IA` (pas de repli sur celle de la veille).
+- À trancher : rythme des images **non étalonné** (`rapports/etalonnage-rythme.md`), règle de
+  « démarrage rapide » trop permissive (11/12).
+
 ## Commandes
 
 ```bash

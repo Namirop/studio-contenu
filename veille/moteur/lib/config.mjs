@@ -122,9 +122,63 @@ const Config = z.object({
 });
 
 /** Lit et valide `<dossier>/config.json` (dossier du projet : projets/<nom>/). */
+// Projet « format » (ex. projets/images-ia) : un FORMAT définit le périmètre, pas une niche (pas de
+// filtre de niche ni de banc Phase 0). Pipeline : moteur/lib/format.mjs. `pilote` réutilise les
+// fonctions de Kairn (chargerPiloteCompte, enrichir…) : `pilote.createurs` = `comptes` (injecté).
+const ConfigFormat = z.object({
+  type: z.literal("format"),
+  // Clés Apify DU PROJET, sans repli sur APIFY_TOKEN (la clé de la veille Kairn).
+  apify: z.object({ ordreCles: z.array(z.string().min(1)).min(1) }),
+  niche: z.object({ nom: z.string().min(1), langue: z.string().regex(/^[a-z]{2}$/), pays: z.string().regex(/^[A-Z]{2}$/), description: z.string().min(1) }),
+  comptes: z.array(compte).min(1),
+  // Plafonds durs sur TOUT le projet, par famille : Apify, et OpenRouter (modèles + transcription).
+  plafonds: z.object({ apifyUsd: z.number().positive(), openrouterUsd: z.number().positive() }),
+  disjoncteur: z.object({ seuilDepassement: z.number().positive(), echecsMax: z.number().int().positive() }),
+  collecte: z.object({
+    contenusParCompte: z.number().int().positive(),
+    seuilHistoriqueComplet: z.number().int().positive(),
+    // Métadonnées seules des N premières vidéos des comptes à historique long (0 = non collecté).
+    premieresVideos: z.number().int().min(0),
+  }),
+  pilote: z.object({
+    comptesExclus: z.array(compte).default([]),
+    medianeGlissanteN: z.number().int().positive(),
+    flopAgeMinJours: z.number().int().min(0),
+    contrastesPct: z.number().positive().max(0.5),
+    niveau1Concurrence: z.number().int().positive().default(5),
+  }),
+  format: z.object({
+    seuilTropPeu: z.number().int().positive(),
+    blocMin: z.number().int().positive(),
+    daPersistanceMin: z.number().int().positive(),
+    imagesNiveau1: z.number().int().positive(),
+    variantesMin: z.number().int().positive(),
+    // Modèle des versions de DA (planche contact → points de rupture), voir moteur/lib/format.mjs.
+    daModele: z.string().min(1).default("anthropic/claude-sonnet-5.5"),
+    // Trajectoires (§7.4) : décollage = vues ≥ ratio × médiane des voisines ; démarrage rapide = parmi les N premières.
+    decollageRatio: z.number().positive().default(3),
+    decollageVoisins: z.number().int().positive().default(3),
+    demarrageRapideRang: z.number().int().positive().default(5),
+  }),
+  grille: z.object({ modele: z.string().min(1), version: z.string().min(1), cible: z.number().int().positive() }),
+  // Coûts unitaires moyens pour le dry-run (mesurés sur Kairn), en USD.
+  estimations: z.object({
+    niveau1ParContenu: z.number().positive(),
+    daParCompte: z.number().positive(),
+    grille: z.number().positive(),
+    transcriptionParSeconde: z.number().positive(),
+    dureeMoyenneS: z.number().positive(),
+  }),
+});
+
 export function lireConfig(dossier) {
   const chemin = join(dossier, "config.json");
   const brut = JSON.parse(readFileSync(chemin, "utf8"));
+  if (brut.type === "format") {
+    const r = ConfigFormat.safeParse(brut);
+    if (!r.success) throw new Error(`${chemin} invalide :\n${r.error.issues.map((i) => `  - ${i.path.join(".")} : ${i.message}`).join("\n")}`);
+    return { ...r.data, pilote: { ...r.data.pilote, createurs: r.data.comptes } };
+  }
   const resultat = Config.safeParse(brut);
   if (!resultat.success) {
     const details = resultat.error.issues.map((i) => `  - ${i.path.join(".")} : ${i.message}`).join("\n");

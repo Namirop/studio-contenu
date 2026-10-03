@@ -64,6 +64,12 @@ export async function transcrire(dataDir, contenu, racineVideo) {
     transcription: segs,
     texte_complet: segs.map((s) => s.text).join(" ").trim(),
     segments_0_3,
+    // Mesures sans LLM (détection de plans ffmpeg) : rythme des images, gratuit (projets « format » §6).
+    mesures: {
+      nb_plans: mesures.nb_plans ?? null, coupes: mesures.coupes ?? null, coupes_par_s: mesures.coupes_par_s ?? null,
+      coupes_par_min: mesures.coupes_par_min ?? null, coupes_hook: mesures.coupes_hook ?? null,
+      largeur: mesures.largeur ?? null, hauteur: mesures.hauteur ?? null, a_audio: mesures.a_audio ?? null,
+    },
   };
   mkdirSync(join(dataDir, "analyse"), { recursive: true });
   writeFileSync(chemin, JSON.stringify(analyse, null, 1));

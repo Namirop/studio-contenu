@@ -1,0 +1,17 @@
+{
+  "note": "Points à noter du rapport d'Arrêt 1 (rédigés, relus par Romain le 04/10). Relus par l'étape arret1 de moteur/banc.mjs.",
+  "notes": [
+    "Compte `loeil.deu.hibou4` de la fiche introuvable : le bon nom est `loeil.du.hibou4` (config et fiche corrigées). Re-sonde inutile : 0,005 $.",
+    "Aucune vidéo hors format sur les 12 comptes (10 variantes, le reste conforme) : aucun changement de format, aucune période coupée. Le périmètre est homogène.",
+    "`poorclean` : historique complet de 13 vidéos → **trop_peu** (< 15) : **exclu du calcul de lift**, **gardé dans les trajectoires** (§7.4). Il décolle à sa 5e vidéo (26/09, 6 269 vues, ×6,9 sur ses voisines) → **signalé « démarrage rapide »**, à petite échelle (12 900 abonnés).",
+    "Trajectoires : la règle (décollage ≥ ×3 sur les voisines, parmi les 5 premières vidéos) signale 11 comptes sur 12. Pour les comptes longs, on ne voit que leurs 10 premières vidéos, et la toute première vidéo d'un compte est souvent poussée. Règle à durcir au besoin (seuil de vues absolu, ou rapport plus haut) avant le rapport final.",
+    "Grille : « autre 19 % » sur l'axe fin était un faux chiffre — le rendu prenait « Appel à s'abonner pour d'**autres** astuces » (16) pour la catégorie « autre ». Le vrai « Autre » de l'axe fin : 1 sur 84 (1 %). Corrigé (nom exact « autre »).",
+    "Grille validée : 8 corrections de Romain appliquées (`corrections-grille-v1.json`) → `rapports/grille-validee.md`, base de la passe 2.",
+    "**version_da refaite sur images** : une planche contact par compte (une image par vidéo, ordre chronologique), Sonnet 5.5 rend les points de rupture. qwen-vl image par image (incohérent) et gemini-flash (instable) écartés après vérification à la main sur 5 comptes de référence. 4 comptes changent de DA : `1min2droit` (noir et blanc → couleur, vidéo 13), `monsieur_pourquoi` (mascotte jaune à la vidéo 8, puis disparition à la 22), `poorclean` (BD détaillée → dessin plat minimaliste, vidéo 8), `user857623571` (fond blanc abandonné, vidéo 9).",
+    "**Rythme des images non étalonné** : sur 5 vidéos comptées à la main (20 s, 4 images/s), aucun réglage ne passe sous 20 % d'écart (meilleur 33 %) → **réglage non appliqué**, détection actuelle conservée. Elle rate les fondus enchaînés (`poorclean` : 1 sur 16) et les fonds fixes (`tincelle.mentale` : 1 sur 6). Détail et pistes : `rapports/etalonnage-rythme.md`.",
+    "Durées : médiane ~65 s partout, sauf `cacestle` (179 s, format long).",
+    "Grille : six axes en un appel dépassaient la sortie de Sonnet (réponse coupée, échec payé 0,21 $, compté). Passe 1 faite en deux appels de trois axes.",
+    "Bug corrigé : la clé de cache des versions de DA et de la grille ignorait l'identifiant (tous les comptes relisaient le même résultat). Corrigé et testé.",
+    "Les 330 vidéos sont conservées (niveau 3 sur les contrastés après la passe 2) ; elles seront supprimées après analyse (§3)."
+  ]
+}

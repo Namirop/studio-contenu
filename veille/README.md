@@ -294,7 +294,15 @@ projets/<nom>/rapports/     rapports écrits par le code (grille-vN.md, arret-a-
 node moteur/banc.mjs etat                       # projet « kairn » par défaut
 node moteur/banc.mjs grille --projet <nom>      # dry-run ; --emettre pour dépenser
 node veille.mjs scripts --dry-run               # générateur de scripts (projet kairn uniquement)
+node moteur/banc.mjs format --projet <nom>      # projet de type « format » : dry-run, estimation par poste
+node moteur/banc.mjs format --projet <nom> --emettre [--jusqua <étape>]
 ```
+
+Un projet de type « format » (`"type": "format"` dans sa config, ex. `projets/images-ia/`) étudie un
+format plutôt qu'une niche : pipeline `moteur/lib/format.mjs` (sonde, collecte, premières vidéos, niveau 1
+de conformité, règles par compte, grille), règles pures `moteur/lib/format-regles.mjs`, plafonds par
+famille (Apify / OpenRouter) dans `moteur/lib/budget-postes.mjs`, et ses propres clés Apify (sans repli
+sur `APIFY_TOKEN`).
 
 Les clés API restent partagées (`../commun/.env`). Le générateur de scripts
 (`moteur/lib/generateur.mjs`, voix dans `projets/kairn/kairn.json`) est propre au projet kairn.

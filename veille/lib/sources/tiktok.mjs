@@ -455,8 +455,11 @@ export const tiktok = {
    * Profil complet d'un créateur : les `nombre` derniers contenus (vidéos ET carrousels) au format
    * commun, plus les items bruts (pour l'audit champ×remplissage du §5.1) et le coût réel. Les
    * épinglées sont gardées par défaut (le banc doit pouvoir les repérer) ; la date n'est pas filtrée.
+   * `tri` : « latest » (défaut) ou « oldest » (premières vidéos du compte). `telecharger` : les
+   * fichiers vidéo sont rangés dans le stockage du run (`mediaUrls`, lecture avec le jeton), ce qui
+   * évite de repayer la résolution des URL ensuite. Inactifs par défaut (Kairn inchangé).
    */
-  async collecterProfil({ compte, pays, nombre, cles, gestionnaire, plafondUsd, aujourdhui, avecEpinglees = true }) {
+  async collecterProfil({ compte, pays, nombre, cles, gestionnaire, plafondUsd, aujourdhui, avecEpinglees = true, tri = "latest", telecharger = false }) {
     const token = gestionnaire ? gestionnaire.courante()?.token : cles?.apify;
     if (!token) throw new Error("aucune clé Apify disponible : collecte impossible");
     const run = await lancerRun({
@@ -468,9 +471,10 @@ export const tiktok = {
       entree: {
         profiles: [compte],
         resultsPerPage: nombre,
-        profileSorting: "latest",
+        profileSorting: tri,
         excludePinnedPosts: !avecEpinglees,
         shouldDownloadSlideshowImages: true,
+        ...(telecharger ? { shouldDownloadVideos: true } : {}),
       },
       maxItems: nombre,
       plafondUsd,
