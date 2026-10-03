@@ -3,8 +3,9 @@
 // (quels patterns, quelle sous-niche, quelle catégorie) est déterministe et faite en code AVANT tout
 // appel modèle. La RÉDACTION (Sonnet 5.5, un appel par script) ne fait que le texte. Garde-fous en
 // code après la réponse : plagiat (8 mots), statistique inventée, promesse hors liste (mots interdits
-// + contrôle Luna oui/non), longueur ±15 %. Sorties : contenu/scripts/lot-AAAA-MM-JJ.md (lisible,
-// traçable) + donnees/scripts/registre.json (base de la phase 5). Aucun Apify, aucun modèle d'analyse.
+// + contrôle Luna oui/non), hook conforme à la catégorie de base (Luna), mention d'accès alternée
+// (essai / bio), phrase kairn variée d'un script à l'autre, longueur ±15 %. Sorties : contenu/scripts/lot-AAAA-MM-JJ.md (lisible,
+// traçable) + donnees/moteur/scripts/registre.json (base de la phase 5). Aucun Apify, aucun modèle d'analyse.
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -27,6 +28,9 @@ const parClePatterns = (patterns) => Object.fromEntries(patterns.map((p) => [cle
 // ---------------------------------------------------------------------------------------------
 // Chargement
 // ---------------------------------------------------------------------------------------------
+
+/** Tout ce qu'on peut affirmer sur kairn : le mécanisme (`fait`) + les mentions d'accès (essai, bio). */
+const faitsAutorises = (kairn) => [kairn.fait, ...Object.values(kairn.acces ?? {})].join(" ; ");
 
 export const chargerKairn = (racineVeille) => JSON.parse(readFileSync(join(racineVeille, "config", "kairn.json"), "utf8"));
 
@@ -209,40 +213,76 @@ export function construireIndexPlagiat(dataDir) {
   return set;
 }
 
-const texteParle = (s) => [s.hook, s.script, s.fin].filter(Boolean).join(" ");
+/**
+ * Texte réellement lu. Le modèle met d'ordinaire le hook et la fin DANS `script` (« texte complet ») :
+ * on ne les ajoute que s'ils n'y sont pas, sinon ~30 mots comptés deux fois (lot 2 : +20 % affiché pour
+ * +0 à +7 % réel).
+ */
+export function texteParle(s) {
+  const script = s.script ?? "";
+  const dedans = (x) => x && normaliser(script).includes(normaliser(x));
+  return [dedans(s.hook) ? null : s.hook, script, dedans(s.fin) ? null : s.fin].filter(Boolean).join("\n");
+}
 
-/** Garde-fous §5 hors Luna (purs). Rend { ok, raison, mots }. */
-export function verifierScript(sortie, { indexPlagiat, kairn, motsCible }) {
+/** Paragraphes du texte lu qui parlent de kairn (pour varier la phrase d'un script à l'autre). */
+export const phraseKairn = (s) => texteParle(s).split(/\n+/).filter((p) => /kairn/i.test(p)).join(" ").trim();
+
+/** Mention d'accès du script n° `numero` dans son lot : l'essai sans compte un script sur deux, sinon la bio. */
+export const accesPour = (numero) => (numero % 2 === 1 ? "essai" : "bio");
+
+/**
+ * Garde-fous §5 hors Luna (purs). Rend { ok, raison, mots }. `acces` (« essai » | « bio ») et
+ * `phrasesKairnAvant` (phrases kairn des autres scripts du lot) sont facultatifs.
+ */
+export function verifierScript(sortie, { indexPlagiat, kairn, motsCible, acces = null, phrasesKairnAvant = [] }) {
   const parle = texteParle(sortie);
   const tout = [parle, sortie.texte_ecran].filter(Boolean).join(" ");
+  const n = compterMots(parle);
   // plagiat : 8 mots consécutifs communs avec une transcription de la veille
-  for (const g of ngrammes(parle, 8)) if (indexPlagiat.has(g)) return { ok: false, raison: `plagiat (8 mots) : « ${g} »` };
+  for (const g of ngrammes(parle, 8)) if (indexPlagiat.has(g)) return { ok: false, raison: `plagiat (8 mots) : « ${g} »`, mots: n };
   // statistique inventée : % ou nombre à 2+ chiffres (les comptes et intervalles sont à 1 chiffre)
-  if (/%/.test(tout) || /\d{2,}/.test(tout)) return { ok: false, raison: "statistique/chiffre à 2 chiffres (interdit)" };
+  if (/%/.test(tout) || /\d{2,}/.test(tout)) return { ok: false, raison: "statistique/chiffre à 2 chiffres (interdit)", mots: n };
   // promesse hors liste : mots interdits (sous-chaînes)
   const bas = tout.toLowerCase();
   const interdit = (kairn.mots_interdits ?? []).find((m) => bas.includes(m.toLowerCase()));
-  if (interdit) return { ok: false, raison: `promesse hors liste : « ${interdit} »` };
+  if (interdit) return { ok: false, raison: `promesse hors liste : « ${interdit} »`, mots: n };
+  // mention d'accès : l'essai sans compte un script sur deux, sinon « lien dans la bio »
+  if (acces === "essai" && !/kairn\.me/i.test(parle)) return { ok: false, raison: "mention « essai sans compte sur kairn.me » attendue", mots: n };
+  if (acces === "bio" && (/kairn\.me|sans compte/i.test(tout) || !/\bbio\b/i.test(parle))) return { ok: false, raison: "« lien dans la bio » attendu, sans l'essai sans compte (réservé à un script sur deux)", mots: n };
+  // phrase kairn : formulation différente des autres scripts du lot (aucune suite de 8 mots commune)
+  const avant = new Set(phrasesKairnAvant.flatMap((p) => ngrammes(p, 8)));
+  const reprise = ngrammes(phraseKairn(sortie), 8).find((g) => avant.has(g));
+  if (reprise) return { ok: false, raison: `phrase kairn reprise d'un autre script du lot : « ${reprise} »`, mots: n };
   // longueur ±15 %
-  const n = compterMots(parle);
   if (n < motsCible * 0.85 || n > motsCible * 1.15) return { ok: false, raison: `longueur ${n} mots hors ±15 % de ${motsCible}`, mots: n };
   return { ok: true, mots: n };
 }
 
-const schemaLuna = z.object({ hors_liste: z.boolean(), sous_niche: z.enum(["revision", "langues", "memoire", "autre"]), detail: z.string() });
+const schemaLuna = z.object({ hors_liste: z.boolean(), base_conforme: z.boolean(), sous_niche: z.enum(["revision", "langues", "memoire", "autre"]), detail: z.string() });
+
+/** Consigne Luna sur la base : le HOOK rédigé relève-t-il de la catégorie de hook (ou le script suit-il la structure) ? */
+export function consigneBase(base) {
+  if (!base) return "base_conforme = true";
+  const fiche = [base.redaction?.description, base.redaction?.formule_hook?.forme && `formule : ${base.redaction.formule_hook.forme}`].filter(Boolean).join(" ; ");
+  return base.axe === "hook"
+    ? `base_conforme = true si le HOOK (première phrase) relève bien de la catégorie de hook « ${base.valeur} »${fiche ? ` (${fiche})` : ""}, false s'il relève d'une autre catégorie`
+    : `base_conforme = true si le script suit bien la structure « ${base.valeur} »${fiche ? ` (${fiche})` : ""}, false sinon`;
+}
 /**
  * Contrôle Luna (un appel) : (1) le script attribue-t-il à Kairn une promesse HORS de la liste
- * autorisée ? (2) à quelle sous-niche le SUJET appartient-il vraiment (§3) ? Rend { horsListe,
- * sousNiche, detail, coutUsd }.
+ * autorisée ? (2) le hook rédigé relève-t-il de la catégorie de la BASE (ou le script de sa
+ * structure) ? (3) à quelle sous-niche le SUJET appartient-il vraiment (§3) ? Rend { horsListe,
+ * baseConforme, sousNiche, detail, coutUsd }.
  */
-export async function controleProduitLuna({ sortie, sousNicheVisee, kairn, cle, appeler }) {
+export async function controleProduitLuna({ sortie, sousNicheVisee, base = null, kairn, cle, appeler }) {
   const prompt = `Voici un script vidéo court pour apprendre.\n` +
-    `La SEULE chose qu'on a le droit d'affirmer sur l'app « Kairn » : « ${kairn.fait} ». Kairn n'est PAS : ${kairn.nest_pas.join(" ; ")}. Interdits : ${kairn.interdits.join(" ; ")}.\n\n` +
+    `La SEULE chose qu'on a le droit d'affirmer sur l'app « Kairn » : « ${faitsAutorises(kairn)} ». Kairn n'est PAS : ${kairn.nest_pas.join(" ; ")}. Interdits : ${kairn.interdits.join(" ; ")}.\n\n` +
     `Script :\n${texteParle(sortie)}\n\n` +
     `Réponds en JSON : hors_liste = true si le script attribue à Kairn une promesse/caractéristique hors de la liste ; ` +
+    `${consigneBase(base)} ; ` +
     `sous_niche = la sous-niche RÉELLE du sujet parmi revision (méthodes d'étude, examens), langues (apprendre une langue), memoire (mémorisation, répétition espacée), autre ; detail = une courte justification. (Sous-niche visée annoncée : ${sousNicheVisee}.)`;
   const r = await appeler({ cle, modele: LUNA, schema: schemaLuna, schemaNom: "controle_kairn", maxSortie: 400, temperature: 0, messages: [{ role: "user", content: prompt }] });
-  return { horsListe: r.valeur.hors_liste === true, sousNiche: r.valeur.sous_niche, detail: r.valeur.detail, coutUsd: r.coutUsd ?? 0 };
+  return { horsListe: r.valeur.hors_liste === true, baseConforme: r.valeur.base_conforme !== false, sousNiche: r.valeur.sous_niche, detail: r.valeur.detail, coutUsd: r.coutUsd ?? 0 };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -257,7 +297,8 @@ export const schemaScript = z.object({
   indication_tournage: z.string(),
 });
 
-export function promptScript({ combinaison, kairn, dureeS, motsCible }) {
+export function promptScript({ combinaison, kairn, dureeS, motsCible, acces = null, phrasesKairnAvant = [] }) {
+  const mention = acces ? kairn.acces?.[acces] : null;
   const fiches = [combinaison.base, ...combinaison.ingredients].map((p) => ({
     axe: p.axe, valeur: p.valeur, niveau: p.niveau,
     description: p.redaction?.description, formule: p.redaction?.formule_hook, gabarit: p.redaction?.gabarit,
@@ -272,13 +313,15 @@ export function promptScript({ combinaison, kairn, dureeS, motsCible }) {
     JSON.stringify(fiches),
     `Hooks verbatim d'exemples (ton, pas à copier) : ${JSON.stringify(hooks)}`,
     ``,
-    `Kairn — SEULES affirmations autorisées : « ${kairn.fait} ». Kairn n'est PAS : ${kairn.nest_pas.join(" ; ")}. Interdits : ${kairn.interdits.join(" ; ")}.`,
+    `Kairn — SEULES affirmations autorisées : « ${faitsAutorises(kairn)} ». Kairn n'est PAS : ${kairn.nest_pas.join(" ; ")}. Interdits : ${kairn.interdits.join(" ; ")}.`,
     `Voix : tutoiement, phrases simples, pas d'emoji, pas de point d'exclamation dans le texte à l'écran.`,
     ``,
     `Règles d'écriture :`,
     `- la valeur arrive avant 10 s, aucun préambule sur la douleur de l'étudiant ;`,
     `- tous les éléments annoncés sont donnés, chacun avec un exemple concret ;`,
     `- kairn apparaît comme l'OUTIL de la méthode, brièvement, dans le corps ou juste avant la fin, jamais comme une vente ;`,
+    `- la phrase sur kairn décrit EXACTEMENT ce mécanisme (rien de plus, rien de moins), mais avec TES mots, adaptés au sujet : ne recopie pas la formulation de la liste${phrasesKairnAvant.length ? `, et formule-la autrement que dans les autres scripts du lot : ${JSON.stringify(phrasesKairnAvant)}` : ""} ;`,
+    ...(mention ? [`- la phrase sur kairn se termine par la mention « ${mention} »${acces === "bio" ? " (ne parle PAS de kairn.me ni d'essai sans compte dans ce script)" : ""} ;`] : []),
     `- la fin est une action liée au contenu (question à laquelle répondre en commentaire, mini-quiz, « enregistre et reviens-y dans trois jours »), jamais « abonne-toi » ni un entonnoir ;`,
     `- tournable avec RIEN d'autre que : le visage face caméra, du texte à l'écran, et une capture d'écran de Kairn. N'exige aucun extrait de série, de film, ni aucune image externe ;`,
     `- une SEULE langue étrangère dans le script (ne mélange pas, par exemple, anglais et espagnol) ;`,
@@ -289,22 +332,29 @@ export function promptScript({ combinaison, kairn, dureeS, motsCible }) {
 }
 
 /** Rédige un script (jusqu'à 2 essais), garde-fous + Luna, rend { valeur:{...script, statut, mots}, coutUsd }. */
-async function produireScript({ combinaison, kairn, dureeS, motsCible, indexPlagiat, cle, appeler }) {
-  let cout = 0, derniere = null, raison = "";
+async function produireScript({ combinaison, kairn, dureeS, motsCible, motsPrompt = motsCible, acces = null, phrasesKairnAvant = [], indexPlagiat, cle, appeler }) {
+  let cout = 0, derniere = null, raison = "", mots;
   for (let essai = 0; essai < 2; essai++) {
-    const rappel = essai === 0 ? "" : `\nESSAI PRÉCÉDENT REJETÉ (${raison}). Corrige : pas de chiffre à deux chiffres ni de %, longueur ~${motsCible} mots, et rien sur Kairn hors de la liste autorisée.`;
-    const r = await appeler({ cle, modele: SONNET, schema: schemaScript, schemaNom: "script_kairn", reasoning: true, maxSortie: 6000, essaisMax: 2, temperature: 0.3, messages: [{ role: "user", content: promptScript({ combinaison, kairn, dureeS, motsCible }) + rappel }] });
+    const rappel = essai === 0 ? "" : `\nESSAI PRÉCÉDENT REJETÉ (${raison}). Corrige ce point en gardant les autres règles : pas de chiffre à deux chiffres ni de %, ~${motsPrompt} mots lus, hook de la catégorie « ${combinaison.base.valeur} », rien sur Kairn hors de la liste autorisée.`;
+    const r = await appeler({ cle, modele: SONNET, schema: schemaScript, schemaNom: "script_kairn", reasoning: true, maxSortie: 6000, essaisMax: 2, temperature: 0.3, messages: [{ role: "user", content: promptScript({ combinaison, kairn, dureeS, motsCible: motsPrompt, acces, phrasesKairnAvant }) + rappel }] });
     cout += r.coutUsd ?? 0;
     derniere = r.valeur;
-    const v = verifierScript(r.valeur, { indexPlagiat, kairn, motsCible });
+    const v = verifierScript(r.valeur, { indexPlagiat, kairn, motsCible, acces, phrasesKairnAvant });
+    mots = v.mots;
     if (!v.ok) { raison = v.raison; continue; }
-    const luna = await controleProduitLuna({ sortie: r.valeur, sousNicheVisee: combinaison.sousNiche, kairn, cle, appeler });
+    const luna = await controleProduitLuna({ sortie: r.valeur, sousNicheVisee: combinaison.sousNiche, base: combinaison.base, kairn, cle, appeler });
     cout += luna.coutUsd;
     if (luna.horsListe) { raison = `promesse hors liste (Luna) : ${luna.detail}`; continue; }
-    return { valeur: { ...r.valeur, statut: "ok", mots: v.mots, sousNicheReelle: luna.sousNiche }, coutUsd: cout };
+    if (!luna.baseConforme) { raison = `hook hors catégorie « ${combinaison.base.valeur} » (Luna) : ${luna.detail}`; continue; }
+    return { valeur: { ...r.valeur, statut: "ok", mots: v.mots, acces, sousNicheReelle: luna.sousNiche }, coutUsd: cout };
   }
-  return { valeur: { ...derniere, statut: "a_verifier", raison }, coutUsd: cout };
+  return { valeur: { ...derniere, statut: "a_verifier", raison, mots, acces }, coutUsd: cout };
 }
+
+/** Numéro du script dans son lot (suffixe de l'id S-AAAAMMJJ-n). */
+const numeroDansLot = (id) => Number(String(id).match(/-(\d+)$/)?.[1] ?? 1);
+/** Phrases kairn des AUTRES scripts du lot (registre), pour en varier la formulation. */
+const phrasesKairnDuLot = (registre, lot, saufId) => registre.filter((r) => r.lot === lot && r.id !== saufId && r.redaction?.script).map((r) => phraseKairn(r.redaction)).filter(Boolean);
 
 // ---------------------------------------------------------------------------------------------
 // Sorties : lot markdown + registre
@@ -407,6 +457,8 @@ export async function executerGenerateur({ dataDir, racineVeille, config, cles, 
   const avecVecu = existsSync(join(racineVeille, "config", "vecu.md"));
   const sousNiches = sousNichesVoulues ?? (sousNiche ? Array(taille).fill(sousNiche) : SOUS_NICHES_DEFAUT);
   const motsParSeconde = config.pilote?.generateur?.motsParSeconde ?? 2.6;
+  // Facteur sur la longueur DEMANDÉE au modèle (le garde-fou reste sur la vraie cible). 1 par défaut.
+  const facteurMotsPrompt = config.pilote?.generateur?.facteurMotsPrompt ?? 1;
   const dejaToures = new Set(registre.filter((r) => r.statut !== "a_tourner").flatMap((r) => r.patterns ?? []));
   const lot = composerLot({ patterns, registre, sousNiches, forcePattern, avecVecu, taille, cibleCategorie, basesExclues });
   // Ajustements ciblés (sous-niche/sujet imposés par base) : compo précise demandée par Romain.
@@ -434,7 +486,8 @@ export async function executerGenerateur({ dataDir, racineVeille, config, cles, 
     s.id = `S-${date.replace(/-/g, "")}-${n0 + i + 1}`;
     if (!budget.peut(estParScript)) { s.redaction = { statut: "a_verifier", raison: "budget du lot épuisé" }; continue; }
     const avant = budget.lignes.modeles;
-    const res = await produireScript({ combinaison: s, kairn, dureeS: s.dureeS, motsCible: s.motsCible, indexPlagiat, cle: cles.openrouter, appeler });
+    const phrasesKairnAvant = [...phrasesKairnDuLot(registre, date), ...lot.scripts.slice(0, i).map((x) => x.redaction?.script && phraseKairn(x.redaction)).filter(Boolean)];
+    const res = await produireScript({ combinaison: s, kairn, dureeS: s.dureeS, motsCible: s.motsCible, motsPrompt: Math.round(s.motsCible * facteurMotsPrompt), acces: accesPour(n0 + i + 1), phrasesKairnAvant, indexPlagiat, cle: cles.openrouter, appeler });
     budget.ajouter("modeles", res.coutUsd ?? 0);
     s.redaction = res.valeur;
     // Sous-niche vérifiée par Luna (§3) : on relabellise si le sujet appartient en réalité à une autre.
@@ -483,7 +536,7 @@ function scriptDepuisEntree(entry, pp) {
  * Régénère UN seul script (par id) : garde sa combinaison et son sujet, relance la rédaction, met à
  * jour le registre et réécrit le lot markdown entier depuis le registre (les autres scripts intacts).
  */
-export async function regenererUnScript({ dataDir, racineVeille, cles, budget }) {
+export async function regenererUnScript({ dataDir, racineVeille, config = {}, cles, budget }) {
   return async (id) => {
     const { patterns } = chargerBibliotheque(dataDir);
     const pp = parClePatterns(patterns);
@@ -493,7 +546,8 @@ export async function regenererUnScript({ dataDir, racineVeille, cles, budget })
     if (!entry) throw new Error(`script ${id} introuvable`);
     const s = scriptDepuisEntree(entry, pp);
     const indexPlagiat = construireIndexPlagiat(dataDir);
-    const res = await produireScript({ combinaison: s, kairn, dureeS: s.dureeS, motsCible: s.motsCible, indexPlagiat, cle: cles.openrouter, appeler: (a) => appelerModele(a) });
+    const facteur = config.pilote?.generateur?.facteurMotsPrompt ?? 1;
+    const res = await produireScript({ combinaison: s, kairn, dureeS: s.dureeS, motsCible: s.motsCible, motsPrompt: Math.round(s.motsCible * facteur), acces: accesPour(numeroDansLot(id)), phrasesKairnAvant: phrasesKairnDuLot(registre, entry.lot, id), indexPlagiat, cle: cles.openrouter, appeler: (a) => appelerModele(a) });
     budget.ajouter("modeles", res.coutUsd ?? 0);
     entry.redaction = res.valeur;
     ecrireRegistre(dataDir, registre);

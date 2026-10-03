@@ -6,7 +6,7 @@ import { join } from "node:path";
 
 import {
   composerLot, inferSousNiche, verifierScript, utilisable, compterMots,
-  chargerRegistre, ecrireRegistre, marquerScript,
+  chargerRegistre, ecrireRegistre, marquerScript, texteParle, phraseKairn, accesPour, consigneBase, promptScript,
 } from "./generateur.mjs";
 
 const base = (axe, valeur, niveau, o = {}) => ({
@@ -110,4 +110,50 @@ test("marquerScript : met à jour statut et url dans le registre", () => {
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("texteParle : hook et fin déjà dans le script ne sont pas comptés deux fois", () => {
+  const s = { hook: "Trois mots que tu dis mal.", script: "Trois mots que tu dis mal.\n\nUn : comfortable.\n\nDis-moi lequel.", fin: "Dis-moi lequel." };
+  assert.equal(compterMots(texteParle(s)), 11);
+  const separe = { hook: "Salut toi.", script: "Le corps.", fin: "Au revoir." }; // hors du script : ajoutés
+  assert.equal(compterMots(texteParle(separe)), 6);
+});
+
+test("accesPour : essai sans compte un script sur deux, sinon la bio", () => {
+  assert.deepEqual([1, 2, 3, 4, 5].map(accesPour), ["essai", "bio", "essai", "bio", "essai"]);
+});
+
+const avecKairn = (p) => ({ hook: "un deux", texte_ecran: "t", script: `un deux\n${p}`, fin: "" });
+const kairnAcces = { ...kairn, acces: { essai: "essai sans compte sur kairn.me", bio: "lien dans la bio" } };
+
+test("verifierScript : mention d'accès alternée (essai / bio)", () => {
+  const essai = avecKairn("Colle ta liste dans kairn, essai sans compte sur kairn.me.");
+  const bio = avecKairn("Colle ta liste dans kairn, lien dans la bio.");
+  const opts = (acces) => ({ indexPlagiat: new Set(), kairn: kairnAcces, motsCible: compterMots(texteParle(essai)), acces });
+  assert.equal(verifierScript(essai, opts("essai")).ok, true);
+  assert.match(verifierScript(essai, opts("bio")).raison, /bio/);
+  assert.equal(verifierScript(bio, { ...opts("bio"), motsCible: compterMots(texteParle(bio)) }).ok, true);
+  assert.match(verifierScript(bio, { ...opts("essai"), motsCible: compterMots(texteParle(bio)) }).raison, /kairn\.me/);
+});
+
+test("verifierScript : phrase kairn reprise d'un autre script du lot rejetée", () => {
+  const s = avecKairn("Tu colles ton cours dans kairn, il en tire les concepts et te pose des questions dessus, lien dans la bio.");
+  const opts = { indexPlagiat: new Set(), kairn: kairnAcces, motsCible: compterMots(texteParle(s)), acces: "bio" };
+  assert.match(verifierScript(s, { ...opts, phrasesKairnAvant: ["Mets ta fiche dans kairn : il en tire les concepts et te pose des questions dessus."] }).raison, /reprise/);
+  assert.equal(verifierScript(s, { ...opts, phrasesKairnAvant: ["Kairn te repose chaque notion au bon moment, quelques minutes par jour."] }).ok, true);
+  assert.match(phraseKairn(s), /^Tu colles ton cours dans kairn/);
+});
+
+test("consigneBase : Luna juge le hook pour une base hook, la structure pour une base structure", () => {
+  assert.match(consigneBase({ axe: "hook", valeur: "Techniques illégales", redaction: {} }), /HOOK.*« Techniques illégales »/);
+  assert.match(consigneBase({ axe: "structure", valeur: "Paires", redaction: {} }), /structure « Paires »/);
+});
+
+test("promptScript : mention d'accès et phrases kairn déjà utilisées transmises au modèle", () => {
+  const combinaison = { base: { axe: "hook", valeur: "H", redaction: {}, exemples_reussis: [] }, ingredients: [], sousNiche: "langues", sujet: "x" };
+  const p = promptScript({ combinaison, kairn: { ...kairnAcces, nest_pas: [], interdits: [] }, dureeS: 60, motsCible: 156, acces: "bio", phrasesKairnAvant: ["phrase A"] });
+  assert.match(p, /« lien dans la bio »/);
+  assert.match(p, /ne parle PAS de kairn\.me/);
+  assert.match(p, /"phrase A"/);
+  assert.match(p, /~156 mots/);
 });

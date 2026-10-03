@@ -64,7 +64,7 @@ async function lancerScripts(racineVeille, args) {
   }
   if (opt("--regenerer")) {
     if (!cles.openrouter) { console.error("MOTEUR_OPENROUTER_API_KEY absente."); process.exitCode = 1; return; }
-    const res = await (await regenererUnScript({ dataDir, racineVeille, cles, budget }))(opt("--regenerer"));
+    const res = await (await regenererUnScript({ dataDir, racineVeille, config, cles, budget }))(opt("--regenerer"));
     journaliserCouts(dataDir, { date, lignes: budget.lignes });
     console.log(`Script ${res.id} régénéré → ${res.statut}. Lot réécrit : ${res.chemin}. Coût ${usd(budget.lignes.modeles)}.`);
     return;

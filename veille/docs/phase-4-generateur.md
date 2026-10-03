@@ -36,7 +36,8 @@ Le modèle reçoit : les fiches des patterns choisis (description, formule, gaba
 
 `config/kairn.json` contient, issus de PRODUCT.md :
 
-- **ce que fait Kairn**, seules affirmations autorisées : « tu colles un texte, un cours ou une capture d'écran ; kairn en tire les concepts, te pose des questions dessus, et te les repose au bon moment (répétition espacée) ; quelques minutes par jour ; essai sans compte sur kairn.me » ;
+- **ce que fait Kairn**, seules affirmations autorisées : « tu colles un texte, un cours ou une capture d'écran ; kairn en tire les concepts, te pose des questions dessus, et te les repose au bon moment (répétition espacée) ; quelques minutes par jour » ;
+- **mentions d'accès** (`acces`) : « essai sans compte sur kairn.me » dans **un script sur deux** (numéros impairs du lot), « lien dans la bio » dans les autres ;
 - **ce que Kairn n'est pas**, à ne jamais dire : une app où l'on crée ses cartes, un outil de notes, un chatbot. Pas d'app native, pas de version anglaise, aucun chiffre d'utilisateurs, aucun témoignage ;
 - **voix** : tutoiement, phrases simples, pas d'emoji, pas de point d'exclamation dans le texte à l'écran.
 
@@ -53,22 +54,26 @@ Règles d'écriture, issues de la partie « réussi vs raté » de la bibliothè
 - la valeur arrive avant 10 s : pas de préambule sur la douleur de l'étudiant ;
 - les éléments annoncés sont tous donnés, chacun avec un exemple concret ;
 - **kairn apparaît comme l'outil de la méthode, brièvement, dans le corps ou juste avant la fin, jamais comme une vente** ;
+- la phrase sur kairn décrit exactement le mécanisme, mais **formulée autrement d'un script à l'autre** : le modèle reçoit les phrases kairn des autres scripts du lot ;
 - la fin est une action liée au contenu (question à laquelle répondre en commentaire, mini quiz, « enregistre et reviens-y dans 3 jours »), pas « abonne-toi » ni un entonnoir.
 
-Longueur : durée visée × débit médian des réussites du pattern (champ `debit` des analyses), arrondi au mot. Durée visée : celle des exemples réussis, bornée à 25-60 s.
+Longueur : `motsCible` = durée visée × `pilote.generateur.motsParSeconde` (constante, 2,6 par défaut), arrondi au mot. Durée visée : médiane des exemples réussis, bornée à 30-60 s. La longueur demandée au modèle vaut `motsCible × facteurMotsPrompt` (1 par défaut) ; le garde-fou reste sur `motsCible`. Le texte compté est le texte lu : `script`, plus le hook et la fin seulement s'ils n'y figurent pas déjà.
 
 ## 5. Garde-fous (code, après la réponse)
 
 - **Pas de plagiat** : rejet si le script partage une suite de 8 mots ou plus avec la transcription d'un contenu de la veille.
 - **Pas de chiffre inventé** : seuls sont permis le nombre d'éléments annoncés et les intervalles de révision (« demain », « dans 3 jours », « une semaine »). Toute statistique (« 80 % des gens oublient… ») fait rejeter le script.
 - **Pas de promesse produit hors liste** : rejet si le script attribue à kairn autre chose que ce que dit `config/kairn.json` (vérification par liste de mots interdits plus un contrôle par Luna, oui ou non).
+- **Hook conforme à la base** (contrôle Luna, même appel) : le hook rédigé relève-t-il de la catégorie de hook de la base (ou le script suit-il sa structure) ?
+- **Mention d'accès** : « kairn.me » présent si le script porte l'essai ; sinon « bio » présent et ni « kairn.me » ni « sans compte ».
+- **Phrase kairn variée** : rejet si elle partage une suite de 8 mots avec la phrase kairn d'un autre script du lot.
 - **Longueur dans ±15 %** de la cible.
 - En cas de rejet : une relance, puis le script est marqué `a_verifier` (jamais livré en silence).
 
 ## 6. Sorties et registre
 
 - `contenu/scripts/lot-AAAA-MM-JJ.md` : le lot lisible. Pour chaque script, d'abord le texte à lire, puis un bloc **Traçabilité** en petit : patterns utilisés avec niveau, lift, ↑/↓ et fraîcheur, comptes où ils ont été vus (avec leur sous-niche) et 2 liens d'exemples. Les chiffres sont injectés par le code.
-- `donnees/scripts/registre.json`, un enregistrement par script :
+- `donnees/moteur/scripts/registre.json`, un enregistrement par script :
   - `id` (`S-AAAAMMJJ-n`), lot, patterns et ingrédients, sous-niche, durée visée ;
   - statut : `a_tourner` → `tourne` → `poste` ;
   - date de publication et lien du post ;

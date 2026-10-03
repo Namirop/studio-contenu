@@ -1,6 +1,10 @@
 {
   "domaine": "kairn.me",
-  "fait": "tu colles un texte, un cours ou une capture d'écran ; kairn en tire les concepts, te pose des questions dessus, et te les repose au bon moment (répétition espacée) ; quelques minutes par jour ; essai sans compte sur kairn.me",
+  "fait": "tu colles un texte, un cours ou une capture d'écran ; kairn en tire les concepts, te pose des questions dessus, et te les repose au bon moment (répétition espacée) ; quelques minutes par jour",
+  "acces": {
+    "essai": "essai sans compte sur kairn.me",
+    "bio": "lien dans la bio"
+  },
   "nest_pas": [
     "une app où l'on crée ses propres cartes",
     "un outil de prise de notes",
