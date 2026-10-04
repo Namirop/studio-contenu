@@ -302,7 +302,13 @@ Un projet de type « format » (`"type": "format"` dans sa config, ex. `projets/
 format plutôt qu'une niche : pipeline `moteur/lib/format.mjs` (sonde, collecte, premières vidéos, niveau 1
 de conformité, règles par compte, grille), règles pures `moteur/lib/format-regles.mjs`, plafonds par
 famille (Apify / OpenRouter) dans `moteur/lib/budget-postes.mjs`, et ses propres clés Apify (sans repli
-sur `APIFY_TOKEN`).
+sur `APIFY_TOKEN`). Une fois la grille validée (`donnees/grille-validee.json`), la même commande va
+jusqu'au rapport final : `moteur/lib/format-suite.mjs` (niveau 2 sous-titres/logos, passe 2, niveau 3
+des contrastés, commentaires et sujets demandés, fiches d'identité, monétisation, sujets communs,
+rythme), `moteur/lib/rythme.mjs` (changements d'image : hash perceptuel, ou planches numérotées jugées
+par un modèle vision) et `moteur/lib/format-rapport.mjs` (rapport `rapports/rapport.md`, sans appel
+payant). Étapes de `--jusqua` : `niveau2`, `passe2`, `niveau3`, `commentaires`, `fiches`,
+`monetisation`, `communs`, `decollage`, `rythme`, `rapport`.
 
 Les clés API restent partagées (`../commun/.env`). Le générateur de scripts
 (`moteur/lib/generateur.mjs`, voix dans `projets/kairn/kairn.json`) est propre au projet kairn.

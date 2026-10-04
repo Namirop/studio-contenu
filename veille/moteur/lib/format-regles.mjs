@@ -111,3 +111,159 @@ export function premierDecollage(vues, { ratio = 3, voisins = 3, rangRapide = 5 
   }
   return null;
 }
+
+/**
+ * Démarrage rapide (§7.4, règle durcie par Romain le 04/10) : un compte n'est signalé que si UNE de ses
+ * `n` premières vidéos (ordre de publication) a fait AU MOINS autant de vues que la médiane ACTUELLE du
+ * compte (vues de ses 30 dernières vidéos). Rend { signale, mediane, rang, vues, id } — rang (1 = la
+ * toute première) et vues de la PREMIÈRE vidéo qui atteint la médiane, ou null si aucune. Pur.
+ * `premieres` : [{ id, vues }] dans l'ordre de publication ; `recentes` : vues des dernières vidéos.
+ */
+export function demarrageRapide(premieres, recentes, { n = 10 } = {}) {
+  const med = mediane(recentes);
+  const k = med == null ? -1 : premieres.slice(0, n).findIndex((v) => (v.vues ?? 0) >= med);
+  return k < 0
+    ? { signale: false, mediane: med, rang: null, vues: null, id: null }
+    : { signale: true, mediane: med, rang: k + 1, vues: premieres[k].vues, id: premieres[k].id };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Monétisation (§7.6) : premier tri PAR RÈGLES, gratuit, sur métadonnées + légende + transcription.
+// Les vidéos avec un indice passent ensuite à un modèle (marque, secteur) ; sans indice → « aucune ».
+// ---------------------------------------------------------------------------------------------
+
+const normaliser = (s) => (s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+const REGLES_MONETISATION = [
+  // [type, motif sur le texte normalisé (légende ou transcription), libellé de l'indice]
+  ["partenariat_declare", /#(sponso\w*|partenariat\w*|ad|pub|collab\w*|publicite|paidpartnership|sponsored)\b/, "hashtag de partenariat"],
+  ["partenariat_declare", /\b(en partenariat avec|sponsorise par|partenariat remunere|cette video est sponsorisee|collaboration commerciale)\b/, "mention de partenariat"],
+  ["affiliation_code_promo", /\bcode( promo)?\s*:?\s*[«"']?\s*[a-z]*\d+[a-z0-9]*\b/, "code promo"],
+  ["affiliation_code_promo", /\bcode promo\b/, "code promo"],
+  ["affiliation_code_promo", /\bavec (le code )?[a-z]+\d{2,}\b/, "code promo"],
+  ["affiliation_code_promo", /(-\s?\d{1,2}\s?%|\d{1,2}\s?% de (reduction|remise)|(reduction|remise) de \d{1,2}\s?%)/, "pourcentage de réduction"],
+  ["auto_promo", /\b(mon|ma|mes|notre) (guide|livre|ebook|e-book|formation|boutique|programme|newsletter|cours)\b/, "produit du créateur"],
+  ["auto_promo", /\b(guide|livre|ebook|formation) (du|de la|de l'|de) ?[a-z]+ (est )?(dispo|disponible)/, "produit du créateur"],
+];
+// Indices FAIBLES : à eux seuls, ils ne classent pas (une marque citée sans appel n'est pas un
+// partenariat) ; ils font seulement passer la vidéo au modèle pour vérification.
+const INDICES_FAIBLES = [
+  [/\blien en bio\b|\blien dans (ma|la) bio\b/, "lien en bio"],
+  [/\bgrace a (l'application|l'appli|l'app|[a-z0-9]+\.(com|fr|io|app))\b/, "« grâce à » + app/site"],
+  [/\b(telecharge|telechargez|installe l'app|installez|inscris-toi|inscrivez-vous)\b/, "appel à télécharger ou s'inscrire"],
+];
+
+/**
+ * Tri de monétisation d'une vidéo. `meta` = { isAd, isSponsored, hasTikTokShopProduct }. Rend
+ * { type, indices: [libellés], faibles: [libellés], aVerifier } — `type` parmi aucune |
+ * partenariat_declare | affiliation_code_promo | auto_promo (le modèle peut ensuite affiner en
+ * partenariat_probable). Priorité : déclaré > code promo > auto-promo. Pur.
+ */
+export function detecterMonetisation({ texte = "", transcription = "", meta = {} } = {}) {
+  const sources = [["légende", normaliser(texte)], ["transcription", normaliser(transcription)]];
+  const indices = [];
+  const types = new Set();
+  if (meta.isAd || meta.isSponsored) { types.add("partenariat_declare"); indices.push("label de contenu commercial (métadonnées)"); }
+  if (meta.hasTikTokShopProduct) { types.add("affiliation_code_promo"); indices.push("produit TikTok Shop (métadonnées)"); }
+  for (const [type, motif, libelle] of REGLES_MONETISATION) {
+    for (const [src, s] of sources) if (motif.test(s)) { types.add(type); indices.push(`${libelle} (${src})`); }
+  }
+  const faibles = INDICES_FAIBLES.flatMap(([motif, libelle]) => sources.filter(([, s]) => motif.test(s)).map(([src]) => `${libelle} (${src})`));
+  const type = ["partenariat_declare", "affiliation_code_promo", "auto_promo"].find((x) => types.has(x)) ?? "aucune";
+  return { type, indices: [...new Set(indices)], faibles: [...new Set(faibles)], aVerifier: type !== "aucune" || faibles.length > 0 };
+}
+
+/** Nature d'un lien de bio : agrégateur (linktree, beacons…), boutique, réseau social, site. Pur. */
+export function typeLienBio(url) {
+  const u = normaliser(url);
+  if (!u) return null;
+  if (/linktr\.ee|beacons\.ai|bio\.link|lnk\.bio|campsite\.bio|taplink|linkin\.bio|allmylinks|carrd\.co/.test(u)) return /shop\.beacons|\/shop|store/.test(u) ? "boutique (agrégateur)" : "agrégateur de liens";
+  if (/shop|store|boutique|gumroad|stan\.store|payhip|systeme\.io|podia|etsy|amazon|amzn/.test(u)) return "boutique";
+  if (/instagram|youtube|youtu\.be|tiktok|facebook|x\.com|twitter|snapchat|threads/.test(u)) return "réseau social";
+  return "site";
+}
+
+/** Contacts « pro » d'une bio : e-mail, mention collab/partenariat. Pur. */
+export function contactsBio(bio) {
+  const b = normaliser(bio);
+  return {
+    email: /[a-z0-9._-]+@[a-z0-9.-]+\.[a-z]{2,}/.test(b) || /\b(e-?mail|mail|contact)\s*:/.test(b),
+    collab: /\b(collab\w*|partenariat\w*|business|sponsor\w*)\b/.test(b),
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Sujets demandés en commentaires (§7.3) : dédoublonnage
+// ---------------------------------------------------------------------------------------------
+
+const MOTS_VIDES = new Set("le la les l un une des de du d et ou a au aux en sur pour par avec sans que qui quoi est c ce cet cette ces fais faire fait faites video videos stp svp sil plait merci peux tu vous on nous moi mon ma mes ton ta tes son sa ses leur leurs".split(" "));
+
+/** Clé de dédoublonnage d'un sujet : minuscules, sans accents ni ponctuation, sans mots vides, mots triés. Pur. */
+export function cleSujet(s) {
+  const mots = normaliser(s).replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((m) => m && !MOTS_VIDES.has(m)).map((m) => (m.length > 3 ? m.replace(/[sx]$/, "") : m));
+  return [...new Set(mots)].sort().join(" ");
+}
+
+/**
+ * Dédoublonne les sujets demandés : [{ sujet, compte, id }] → [{ sujet, n, comptes, ids }], triés par
+ * nombre de demandes décroissant. Deux formulations de même clé (cleSujet) fusionnent ; le libellé gardé
+ * est la formulation la plus fréquente (à égalité, la plus courte). Pur.
+ */
+export function dedoublonnerSujets(demandes) {
+  const groupes = new Map();
+  for (const d of demandes) {
+    const k = cleSujet(d.sujet);
+    if (!k) continue;
+    if (!groupes.has(k)) groupes.set(k, []);
+    groupes.get(k).push(d);
+  }
+  return [...groupes.values()].map((g) => {
+    const freq = new Map();
+    for (const d of g) freq.set(d.sujet.trim(), (freq.get(d.sujet.trim()) ?? 0) + 1);
+    const sujet = [...freq.entries()].sort((a, b) => b[1] - a[1] || a[0].length - b[0].length)[0][0];
+    return { sujet, n: g.length, comptes: [...new Set(g.map((d) => d.compte))], ids: [...new Set(g.map((d) => d.id))] };
+  }).sort((a, b) => b.n - a.n || a.sujet.localeCompare(b.sujet));
+}
+
+// ---------------------------------------------------------------------------------------------
+// Compléments (§7.7)
+// ---------------------------------------------------------------------------------------------
+
+/** Numéro de partie d'une vidéo de série (« partie 2 », « part 3 », « épisode 4 », « la suite »). null sinon. Pur. */
+export function partieSerie(texte) {
+  const t = normaliser(texte);
+  const m = t.match(/\b(?:partie|part|pt|episode|ep|chapitre)\.?\s*(\d{1,2})\b/);
+  if (m) return Number(m[1]);
+  if (/\b(la suite|suite de|suite et fin)\b/.test(t)) return 2;
+  return null;
+}
+
+/**
+ * Cadence de publication : `dates` = instants (ms). Rend { n, parSemaine, intervalleMedianJ, regularite
+ * (coefficient de variation des intervalles : 0 = parfaitement régulier), jours, heures } — jours et
+ * heures en heure de Paris. Pur.
+ */
+export function cadence(dates, { fuseau = "Europe/Paris" } = {}) {
+  const t = [...dates].filter(Number.isFinite).sort((a, b) => a - b);
+  if (t.length < 2) return { n: t.length, parSemaine: null, intervalleMedianJ: null, regularite: null, jours: {}, heures: {} };
+  const ecarts = t.slice(1).map((x, i) => (x - t[i]) / 86_400_000);
+  const moy = ecarts.reduce((s, x) => s + x, 0) / ecarts.length;
+  const et = Math.sqrt(ecarts.reduce((s, x) => s + (x - moy) ** 2, 0) / ecarts.length);
+  const spanJ = (t.at(-1) - t[0]) / 86_400_000;
+  const fmtJ = new Intl.DateTimeFormat("fr-FR", { weekday: "short", timeZone: fuseau });
+  const fmtH = new Intl.DateTimeFormat("fr-FR", { hour: "numeric", hour12: false, timeZone: fuseau });
+  const jours = {}, heures = {};
+  for (const x of t) {
+    const j = fmtJ.format(x).replace(".", "");
+    jours[j] = (jours[j] ?? 0) + 1;
+    const h = Number.parseInt(fmtH.format(x), 10) % 24;
+    heures[h] = (heures[h] ?? 0) + 1;
+  }
+  return { n: t.length, parSemaine: spanJ > 0 ? ((t.length - 1) / spanJ) * 7 : null, intervalleMedianJ: mediane(ecarts), regularite: moy > 0 ? et / moy : null, jours, heures };
+}
+
+/** Hashtags d'une légende (minuscules, sans #). Pur. */
+export const hashtags = (texte) => [...(texte ?? "").matchAll(/#([\p{L}\p{N}_]+)/gu)].map((m) => m[1].toLowerCase());
+
+/** Légende formulée comme une recherche (« comment… », « pourquoi… », « que faire si… »…). Pur. */
+export const legendeCherchable = (texte) => /^(comment|pourquoi|que faire|quoi faire|quel(le)?s? |est-ce que|combien|peut-on|a-t-on le droit|ai-je le droit|c'est quoi)/.test(normaliser(texte).replace(/#\S+/g, "").replace(/^[^a-z0-9]+/, "").trim());

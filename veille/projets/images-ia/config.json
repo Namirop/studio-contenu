@@ -15,7 +15,7 @@
   "disjoncteur": { "seuilDepassement": 0.5, "echecsMax": 3 },
   "collecte": { "contenusParCompte": 30, "seuilHistoriqueComplet": 40, "premieresVideos": 10 },
   "pilote": { "comptesExclus": [], "medianeGlissanteN": 10, "flopAgeMinJours": 7, "contrastesPct": 0.2, "niveau1Concurrence": 5 },
-  "format": { "seuilTropPeu": 15, "blocMin": 3, "daPersistanceMin": 3, "imagesNiveau1": 4, "variantesMin": 5, "daModele": "anthropic/claude-sonnet-5.5", "decollageRatio": 3, "decollageVoisins": 3, "demarrageRapideRang": 5 },
+  "format": { "seuilTropPeu": 15, "blocMin": 3, "daPersistanceMin": 3, "imagesNiveau1": 4, "variantesMin": 5, "daModele": "anthropic/claude-sonnet-5.5", "decollageRatio": 3, "decollageVoisins": 3, "demarrageRapideRang": 5, "demarrageRapidePremieres": 10 },
   "grille": { "modele": "anthropic/claude-sonnet-5.5", "version": "v1", "cible": 80 },
   "estimations": {
     "niveau1ParContenu": 0.0012,

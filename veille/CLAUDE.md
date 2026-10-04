@@ -180,8 +180,15 @@ commentaires/vidéo 0,004 $.
 - **Arrêt 1 passé et grille validée le 04/10/2026** (`projets/images-ia/rapports/arret-1.md`,
   `grille-validee.md`) ; **passe 2 pas encore lancée**. Coût cumulé ~3,3 $ (Apify 2,04 / OpenRouter ~1,3),
   plafonds 8 $ / 9 $. Clé Apify dédiée `APIFY_TOKEN_IMAGES_IA` (pas de repli sur celle de la veille).
-- À trancher : rythme des images **non étalonné** (`rapports/etalonnage-rythme.md`), règle de
-  « démarrage rapide » trop permissive (11/12).
+- **Décisions du 04/10 (après Arrêt 1)** : (1) rythme — un essai pHash (recadrage central, 4 img/s,
+  plateaux) puis méthode hybride (planches numérotées de 24 images + modèle vision, du moins cher au plus
+  cher) : **rien ne passe < 20 % sur les 5 vidéos manuelles** (pHash −53 % sur monsieur_pourquoi, Luna
+  meilleur modèle à +26 %) → comptages manuels = référence, pHash publié « non fiable » (coût 0,13 $,
+  `rapports/etalonnage-rythme.md`, `etalonnage-rythme-vision.mjs`) ; (2) démarrage rapide durci (une des
+  10 premières vidéos ≥ médiane des 30 dernières) → **toujours 12/12** : ces comptes ont démarré au
+  niveau de leur médiane actuelle ou au-dessus (plusieurs ont décliné depuis).
+- Suite jusqu'à l'Arrêt 2 : `moteur/lib/format-suite.mjs` + `format-rapport.mjs` (rapport
+  `rapports/rapport.md`, lignes rédigées dans `notes-arret2.json`).
 
 ## Commandes
 

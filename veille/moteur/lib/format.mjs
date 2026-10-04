@@ -26,7 +26,7 @@ import { creerCache } from "./cache.mjs";
 import { transcrire } from "./runner.mjs";
 import { enrichir } from "./arret-a.mjs";
 import { usd } from "./budget.mjs";
-import { planCompte, periodeFormat, versionsDa, premierDecollage } from "./format-regles.mjs";
+import { planCompte, periodeFormat, versionsDa, premierDecollage, demarrageRapide } from "./format-regles.mjs";
 
 const RENDU = "Réponds UNIQUEMENT par un objet JSON conforme au schéma, sans texte autour ni Markdown.";
 const CAP_MIN_CLOCKWORKS = 0.5; // clockworks refuse un plafond de run < 0,50 $ (borne, pas coût réel)
@@ -454,7 +454,8 @@ export function imageDa(dataDir, id) {
 
 /**
  * Trajectoire (§7.4) : historique complet → toutes ses vidéos ; sinon les premières vidéos collectées
- * (métadonnées seules, si le tri « oldest » a été respecté). Première vidéo qui décolle et démarrage rapide.
+ * (métadonnées seules, si le tri « oldest » a été respecté). Première vidéo qui décolle (×3 sur ses voisines) et
+ * démarrage rapide (une des 10 premières vidéos a fait au moins la médiane actuelle du compte).
  */
 function trajectoireCompte(C, compte, d, config) {
   const p = existsSync(C.premieres(compte)) ? lireJson(C.premieres(compte)) : null;
@@ -464,11 +465,16 @@ function trajectoireCompte(C, compte, d, config) {
   const f = config.format;
   const dec = premierDecollage(suite.map((c) => c.metriques?.vues ?? 0), { ratio: f.decollageRatio, voisins: f.decollageVoisins, rangRapide: f.demarrageRapideRang });
   const c = dec ? suite[dec.index] : null;
+  // Démarrage rapide (règle durcie, 04/10) : une des 10 premières vidéos ≥ médiane actuelle (30 dernières).
+  const recentes = [...d.contenus].sort((a, b) => b.dateMs - a.dateMs).slice(0, config.collecte.contenusParCompte).map((x) => x.metriques?.vues ?? 0);
+  const dr = demarrageRapide(suite.map((x) => ({ id: x.id, vues: x.metriques?.vues ?? 0 })), recentes, { n: f.demarrageRapidePremieres ?? 10 });
+  const cr = dr.signale ? suite.find((x) => x.id === dr.id) : null;
   return {
     source, n: suite.length,
     vues: suite.map((x) => ({ id: x.id, date: x.debut, vues: x.metriques?.vues ?? 0 })),
     decollage: dec ? { rang: dec.index + 1, id: c.id, date: c.debut, vues: c.metriques?.vues ?? 0, rapport: Number(dec.rapport.toFixed(1)), lien: c.lien } : null,
-    demarrageRapide: Boolean(dec?.demarrageRapide),
+    demarrageRapide: dr.signale,
+    demarrage: { ...dr, date: cr?.debut ?? null, lien: cr?.lien ?? null },
   };
 }
 

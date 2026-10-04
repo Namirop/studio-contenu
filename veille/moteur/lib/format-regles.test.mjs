@@ -83,3 +83,15 @@ test("premierDecollage : première vidéo à ≥ ×3 de ses voisines ; démarrag
   assert.equal(premierDecollage([100, 150, 120, 200]), null); // rien ne décolle
   assert.equal(premierDecollage([5000]), null); // pas assez de voisines
 });
+
+test("demarrageRapide : signalé seulement si une des 10 premières atteint la médiane actuelle (rang et vues)", async () => {
+  const { demarrageRapide } = await import("./format-regles.mjs");
+  const recentes = [100, 200, 300, 400, 500]; // médiane 300
+  const p = (vues) => vues.map((v, i) => ({ id: `p${i}`, vues: v }));
+  assert.deepEqual(demarrageRapide(p([10, 20, 299, 50]), recentes), { signale: false, mediane: 300, rang: null, vues: null, id: null });
+  assert.deepEqual(demarrageRapide(p([10, 300, 5000]), recentes), { signale: true, mediane: 300, rang: 2, vues: 300, id: "p1" });
+  // La 11e vidéo ne compte pas, même très vue.
+  assert.equal(demarrageRapide(p([...Array(10).fill(1), 9999]), recentes).signale, false);
+  // Sans médiane (aucune vidéo récente) : jamais signalé.
+  assert.equal(demarrageRapide(p([9999]), []).signale, false);
+});

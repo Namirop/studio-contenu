@@ -895,6 +895,7 @@ function journaliserDuree(commande, dureeMs) {
  */
 async function lancerFormat({ config, cles, dryRun }) {
   const F = await import("./lib/format.mjs");
+  const S = await import("./lib/format-suite.mjs");
   const { creerBudgetPostes, lireCumulsPostes } = await import("./lib/budget-postes.mjs");
   const prix = lireConfigVeille(veilleRacine).couts.apifyTiktok;
   const cumuls = lireCumulsPostes(dataDir);
@@ -912,6 +913,13 @@ async function lancerFormat({ config, cles, dryRun }) {
   for (const p of est.projection) console.log(ligne(p));
   console.log(`  ${"→ projet entier".padEnd(37)} ${usd(est.projet.total).padStart(8)}   (Apify ${usd(est.projet.apify)} / plafond ${usd(config.plafonds.apifyUsd)}, OpenRouter ${usd(est.projet.openrouter)} / plafond ${usd(config.plafonds.openrouterUsd)})`);
   console.log(`Déjà dépensé sur le projet : Apify ${usd(cumuls.apify)}, OpenRouter ${usd(cumuls.openrouter)}.`);
+  const grilleValideeFaite = existsSync(join(dataDir, "grille-validee.json"));
+  if (grilleValideeFaite) {
+    const suite = S.estimerSuite({ dataDir, config, prix, veilleConfig: lireConfigVeille(veilleRacine) });
+    console.log("Grille validée → Arrêt 2 (reste à faire, sur les volumes réels) :");
+    for (const p of suite.postes) console.log(ligne(p));
+    console.log(`  ${"→ reste jusqu'à l'Arrêt 2".padEnd(37)} ${usd(suite.total).padStart(8)}   (Apify ${usd(suite.apify)}, OpenRouter ${usd(suite.openrouter)}) ; après : Apify ${usd(cumuls.apify + suite.apify)} / ${usd(config.plafonds.apifyUsd)}, OpenRouter ${usd(cumuls.openrouter + suite.openrouter)} / ${usd(config.plafonds.openrouterUsd)}`);
+  }
   let gestionnaire = null;
   try { gestionnaire = F.gestionnaireProjet(config); } catch (e) { console.log(`Clé Apify : ${e.message}`); }
   if (gestionnaire) {
@@ -919,12 +927,15 @@ async function lancerFormat({ config, cles, dryRun }) {
     console.log(`Clé Apify ${gestionnaire.courante().nom} : ${credit?.reste != null ? `${usd(credit.reste)} de crédit (compte ${credit.compte})` : "crédit illisible"}.`);
   }
   console.log(`Clé OpenRouter : ${cles.openrouter ? "présente" : "ABSENTE"}.`);
-  if (dryRun) { console.log("\nDry-run : rien n'est appelé ni dépensé. --emettre pour lancer jusqu'à l'Arrêt 1."); return; }
+  if (dryRun) { console.log(`\nDry-run : rien n'est appelé ni dépensé. --emettre pour lancer jusqu'à l'${grilleValideeFaite ? "Arrêt 2" : "Arrêt 1"}.`); return; }
   if (!gestionnaire || !cles.openrouter) { console.error("Clé manquante : arrêt avant toute dépense."); process.exitCode = 1; return; }
 
-  const jusqua = (() => { const a = process.argv.slice(2); const i = a.indexOf("--jusqua"); return i >= 0 ? a[i + 1] : "arret1"; })();
-  const ETAPES = ["sonde", "collecte", "premieres", "niveau1", "regles", "grille", "arret1"];
-  const faire = (e) => ETAPES.indexOf(e) <= ETAPES.indexOf(jusqua);
+  // Grille validée : la chaîne va jusqu'à l'Arrêt 2 (rapport final). Les étapes déjà faites sont relues
+  // (idempotentes, rien n'est repayé) ; le rapport d'Arrêt 1 n'est réécrit que si on s'y arrête.
+  const jusqua = (() => { const a = process.argv.slice(2); const i = a.indexOf("--jusqua"); return i >= 0 ? a[i + 1] : grilleValideeFaite ? "rapport" : "arret1"; })();
+  const ETAPES = ["sonde", "collecte", "premieres", "niveau1", "regles", "grille", "arret1", "niveau2", "passe2", "niveau3", "commentaires", "fiches", "monetisation", "communs", "decollage", "rythme", "rapport"];
+  if (!ETAPES.includes(jusqua)) { console.error(`--jusqua ${jusqua} inconnu (${ETAPES.join(", ")}).`); process.exitCode = 1; return; }
+  const faire = (e) => ETAPES.indexOf(e) <= ETAPES.indexOf(jusqua) && (e !== "arret1" || jusqua === "arret1");
   const disjoncteur = creerDisjoncteur(config.disjoncteur);
   const aujourdhui = new Date();
   const date = aujourdhui.toISOString().slice(0, 10);
@@ -935,7 +946,7 @@ async function lancerFormat({ config, cles, dryRun }) {
     for (const j of journal.filter((x) => !["ok", "deja", "carrousel"].includes(x.statut))) incidents.push(`${nom} ${j.compte ?? ""} ${j.id ?? ""} : ${j.statut}${j.detail ? ` (${j.detail})` : ""}`.replace(/\s+/g, " "));
     return journal;
   };
-  const ctx = { dataDir, config, gestionnaire, budget, disjoncteur, prix, aujourdhui, cles, racineVideo: veilleRacine };
+  const ctx = { dataDir, config, gestionnaire, budget, disjoncteur, prix, aujourdhui, cles, racineVideo: veilleRacine, veilleConfig: lireConfigVeille(veilleRacine) };
   // Journal des coûts APRÈS CHAQUE ÉTAPE (delta depuis la dernière écriture) : un arrêt en cours de
   // route ne fait perdre au plus que la dépense de l'étape en cours.
   const dejaJournalise = { apify: 0, groq: 0, modeles: 0 };
@@ -984,6 +995,22 @@ async function lancerFormat({ config, cles, dryRun }) {
     writeFileSync(chemin, F.rendreArret1Md({ config, etats, grilleRes, couts, journaux: incidents, premieresParCompte, notes, grilleValidee }));
     console.log(`\nArrêt 1 : ${chemin}. Coût cumulé : Apify ${usd(couts.apify)}, OpenRouter ${usd(couts.openrouter)}.`);
     console.log(grilleValidee ? "**STOP.** Grille validée : passe 2 à lancer." : "**STOP.** Validation de la grille avant la passe 2.");
+  }
+  if (faire("niveau2")) await etape("niveau2", async () => resumer("niveau2", await S.niveau2(ctx)));
+  if (faire("passe2")) await etape("passe2", async () => { const r = await S.passe2(ctx); console.log(`[passe2] ${r.classes}/${r.nContenus} vidéos classées (${r.modele}).`); });
+  if (faire("niveau3")) await etape("niveau3", async () => resumer("niveau3", await S.niveau3(ctx)));
+  if (faire("commentaires")) await etape("commentaires", async () => resumer("commentaires", await S.commentaires(ctx)));
+  if (faire("fiches")) await etape("fiches", async () => resumer("fiches", await S.fiches(ctx)));
+  if (faire("monetisation")) await etape("monetisation", async () => { const r = await S.monetisation(ctx); resumer("monetisation", r.journal); console.log(`  ${r.nAVerifier}/${r.nVideos} vidéos avec un indice, vérifiées par le modèle.`); });
+  if (faire("communs")) await etape("communs", async () => { const r = await S.communs(ctx); console.log(`[communs] ${r.groupes.length} sujets traités par plusieurs comptes${r.deja ? " (déjà fait)" : ""}.`); });
+  if (faire("decollage")) await etape("decollage", async () => { const r = await S.etiquettesDecollage(ctx); console.log(`[decollage] étiquettes : ${Object.keys(r).length} comptes.`); });
+  if (faire("rythme")) await etape("rythme", async () => { const r = S.rythme(ctx); console.log(`[rythme] pHash : ${r.faits} nouvelles vidéos mesurées (${r.total} au total).`); });
+  if (faire("rapport")) {
+    const R = await import("./lib/format-rapport.mjs");
+    const chemin = join(projet.rapportsDir, "rapport.md");
+    const { md, resume } = R.rapportFinal({ dataDir, config, projetDir: projet.dir, aujourdhui, incidents });
+    writeFileSync(chemin, md);
+    console.log(`\nArrêt 2 : ${chemin}.\n${resume}\n**STOP.**`);
   }
 }
 
