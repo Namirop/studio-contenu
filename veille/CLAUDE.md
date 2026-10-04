@@ -178,7 +178,7 @@ commentaires/vidéo 0,004 $.
 
 - Fiche : `projets/images-ia/fiche.md`. Pipeline `node moteur/banc.mjs format --projet images-ia`.
 - **Arrêt 1 passé et grille validée le 04/10/2026** (`projets/images-ia/rapports/arret-1.md`,
-  `grille-validee.md`) ; **passe 2 pas encore lancée**. Coût cumulé ~3,3 $ (Apify 2,04 / OpenRouter ~1,3),
+  `grille-validee.md`). Coût cumulé ~3,3 $ (Apify 2,04 / OpenRouter ~1,3),
   plafonds 8 $ / 9 $. Clé Apify dédiée `APIFY_TOKEN_IMAGES_IA` (pas de repli sur celle de la veille).
 - **Décisions du 04/10 (après Arrêt 1)** : (1) rythme — un essai pHash (recadrage central, 4 img/s,
   plateaux) puis méthode hybride (planches numérotées de 24 images + modèle vision, du moins cher au plus
@@ -187,8 +187,10 @@ commentaires/vidéo 0,004 $.
   `rapports/etalonnage-rythme.md`, `etalonnage-rythme-vision.mjs`) ; (2) démarrage rapide durci (une des
   10 premières vidéos ≥ médiane des 30 dernières) → **toujours 12/12** : ces comptes ont démarré au
   niveau de leur médiane actuelle ou au-dessus (plusieurs ont décliné depuis).
-- Suite jusqu'à l'Arrêt 2 : `moteur/lib/format-suite.mjs` + `format-rapport.mjs` (rapport
-  `rapports/rapport.md`, lignes rédigées dans `notes-arret2.json`).
+- **Arrêt 2 passé et rapport validé le 04/10/2026** (`rapports/rapport.md`, lignes rédigées dans
+  `notes-arret2.json` ; code `moteur/lib/format-suite.mjs` + `format-rapport.mjs`). Coût total ~6,3 $
+  (Apify 2,98 / OpenRouter 3,33). Rythme : comptages manuels = référence (pas de passe Luna). Vidéos
+  supprimées (dérivés gardés). Référence scripts : `rapports/reussites-transcriptions.md` (20 plus forts lifts).
 
 ## Commandes
 

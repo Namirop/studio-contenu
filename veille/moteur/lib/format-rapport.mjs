@@ -491,3 +491,43 @@ function complements(dataDir, config, D, notes) {
   if (notes.lectures?.complements) L.push("", ...notes.lectures.complements.map((x) => `- ${x}`));
   return L;
 }
+
+// ---------------------------------------------------------------------------------------------
+// Export des transcriptions des réussites (référence pour écrire les scripts)
+// ---------------------------------------------------------------------------------------------
+
+/**
+ * Les `n` vidéos au plus fort lift (au plus `parCompte` par compte, comptes exclus du lift mis de côté),
+ * triées par lift décroissant. Pur. `items` : map compte → items classés (rassemblerFormat).
+ */
+export function meilleuresReussites(parCreateur, { n = 20, parCompte = 3 } = {}) {
+  const tri = Object.values(parCreateur).flat().filter((c) => c.lift != null).sort((a, b) => b.lift - a.lift);
+  const pris = [], parC = {};
+  for (const c of tri) {
+    if (pris.length >= n) break;
+    if ((parC[c.compte] ?? 0) >= parCompte) continue;
+    parC[c.compte] = (parC[c.compte] ?? 0) + 1;
+    pris.push(c);
+  }
+  return pris;
+}
+
+export function exporterReussitesMd({ dataDir, config, aujourdhui = new Date() }) {
+  const D = rassemblerFormat(dataDir, config);
+  const n1 = chargerProjet(dataDir, config).n1;
+  const top = meilleuresReussites(D.parCreateur);
+  const L = [`# Projet « ${config.niche.nom} » — transcriptions des réussites`, ""];
+  L.push(`Les ${top.length} vidéos au plus fort lift (vues / médiane glissante des ${config.pilote.medianeGlissanteN} vidéos voisines du même compte), au plus 3 par compte, ${[...D.exclus].join(", ") || "aucun compte"} exclu (trop peu de vidéos pour un lift). Référence pour écrire des scripts : transcription complète (Whisper), étiquettes de la passe 2. Extrait le ${aujourdhui.toISOString().slice(0, 10)}.`, "");
+  L.push("| # | Compte | Lift | Vues | Angle | Hook verbal | Fin |", "|---|---|---|---|---|---|---|");
+  top.forEach((c, i) => L.push(`| ${i + 1} | [${c.compte}](${c.lien}) | ${fx(c.lift)} | ${ent(c.vues)} | ${esc(c.angle)} | ${esc(c.hook_verbal)} | ${esc(c.fin)} |`));
+  L.push("");
+  top.forEach((c, i) => {
+    const a = lireAnalyse(dataDir, c.id);
+    L.push(`## ${i + 1}. @${c.compte} — lift ${fx(c.lift)}`, "");
+    L.push(`- **Lien** : ${c.lien}`, `- **Vues** : ${ent(c.vues)} ; durée ${n1d(a?.duree_s, 0)} s ; publiée le ${new Date(c.dateMs).toISOString().slice(0, 10)}`);
+    L.push(`- **Angle** : ${esc(c.angle)} ; **sujet** : ${esc(c.sujet)} (${esc(n1[c.id]?.sujet ?? "")})`);
+    L.push(`- **Hook verbal** : ${esc(c.hook_verbal)} — « ${esc(n1[c.id]?.premiers_mots ?? "")} »`, `- **Fin** : ${esc(c.fin)}`, "");
+    L.push("> " + (a?.texte_complet ?? "(transcription absente)").replace(/\s+/g, " ").trim(), "");
+  });
+  return { md: L.join("\n"), n: top.length };
+}

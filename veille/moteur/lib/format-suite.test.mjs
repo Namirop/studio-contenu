@@ -97,3 +97,10 @@ test("rapport : courbe en une ligne (échelle log) et corrélation de rang", asy
   assert.equal(spearman([1, 2, 3, 4], [4, 3, 2, 1]), -1);
   assert.equal(spearman([1, 2, 3], [1, 2, 3]), null);
 });
+
+test("réussites à exporter : plus forts lifts, au plus 3 par compte, sans lift nul", async () => {
+  const { meilleuresReussites } = await import("./format-rapport.mjs");
+  const mk = (compte, lifts) => lifts.map((lift, i) => ({ id: `${compte}${i}`, compte, lift }));
+  const top = meilleuresReussites({ a: mk("a", [9, 8, 7, 6]), b: mk("b", [5, null]), c: mk("c", [1]) }, { n: 5, parCompte: 3 });
+  assert.deepEqual(top.map((x) => x.id), ["a0", "a1", "a2", "b0", "c0"]);
+});

@@ -1010,7 +1010,9 @@ async function lancerFormat({ config, cles, dryRun }) {
     const chemin = join(projet.rapportsDir, "rapport.md");
     const { md, resume } = R.rapportFinal({ dataDir, config, projetDir: projet.dir, aujourdhui, incidents });
     writeFileSync(chemin, md);
-    console.log(`\nArrêt 2 : ${chemin}.\n${resume}\n**STOP.**`);
+    const reussites = R.exporterReussitesMd({ dataDir, config, aujourdhui });
+    writeFileSync(join(projet.rapportsDir, "reussites-transcriptions.md"), reussites.md);
+    console.log(`\nArrêt 2 : ${chemin} (+ reussites-transcriptions.md, ${reussites.n} vidéos).\n${resume}\n**STOP.**`);
   }
 }
 

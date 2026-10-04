@@ -89,5 +89,4 @@ fiable ».** La méthode hybride n'est donc pas appliquée aux 36 vidéos. Le ra
 - le **pHash sur toutes les vidéos** (gratuit), colonne marquée « non fiable » : à ±20 % sur les montages à images
   franches, à fondus ou à fond fixe ; il sous-compte de moitié un montage dynamique.
 
-Coût de ce point : **0,13 $** (plafond 1 $). À trancher si besoin : accepter Luna en tenant compte de l'incertitude du
-comptage manuel de monsieur_pourquoi (0,014 $ pour 100 s de vidéo à l'étalonnage, soit environ 0,01 $ par vidéo de 65 s et 0,35 $ pour les 36 vidéos).
+Coût de ce point : **0,13 $** (plafond 1 $). Luna (+26 %, comptage manuel de monsieur_pourquoi incertain à ±2) a été écartée : **décision de Romain du 04/10, les comptages manuels restent la référence, pas de passe Luna**.

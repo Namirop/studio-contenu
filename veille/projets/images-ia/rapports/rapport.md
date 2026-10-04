@@ -8,6 +8,7 @@
 
 ## 1. Résumé
 
+- **Le réseau à mascotte en costume (hibou, furet, bons tuyaux, renard) s'essouffle : modèle en saturation.** Trois de ses quatre comptes voient leurs vues médianes baisser fortement depuis leurs débuts : bons tuyaux 115 000 → 3 900, furet 52 800 → 8 800, renard 8 100 → 2 100 (10 premières vidéos → 30 dernières). Le hibou, le plus récent (69 jours), se maintient : 15 400 → 14 250.
 - **Deux patterns seulement répliquent dans les deux moitiés de comptes, et ce sont des angles** : *Révélation* (×1,99, 4 comptes ↑ / 1 ↓) et *Explication* (×1,26, 4 ↑ / 0 ↓). Aucune famille de sujet, aucun hook verbal ni visuel ne réplique.
 - **À éviter** : un chiffre ou un prix dans le hook (×0,85, 1 ↑ / 6 ↓) et un objet du quotidien nommé dans les 3 premières secondes (×0,76, 3 ↑ / 5 ↓). Les « litiges de consommation » sortent aussi « à éviter » (×0,84), mais c'est le sujet de base de 4 comptes d'un même réseau : chez eux, les sujets hors de ce cœur font mieux.
 - **Fin** : la question au spectateur est la seule fin en *tendance* (×1,07, 3 ↑ / 1 ↓) ; le renvoi vers un guide est la plus faible (×0,62, un compte mesurable).
@@ -255,6 +256,7 @@ Ton de voix le plus fréquent : explicatif et dynamique. Types de relances : ret
 - Pour l'automatisation : environ 225 mots de script, voix de synthèse à environ 3,5 mots/s, une illustration toutes les 1,5 s (de 1 à 3,5 s selon le compte), illustration littérale de la phrase dans 3 plans sur 4, le personnage dans 2 plans sur 3, une relance (retournement, nouvelle question, chiffre choc) environ toutes les 20 s, la première vers 11–12 s.
 - Sous-titres : deux écoles. Des mots isolés au centre, en majuscules grasses avec un mot clé en couleur (jaune le plus souvent : hibou, furet, renard) ; ou du texte dessiné dans l'illustration (cacestle). monsieur_pourquoi a abandonné les sous-titres sur ses vidéos récentes.
 - Son : 4 comptes reprennent souvent des sons connus (zentech2d 97 % des vidéos, storydkr 60 %, 1min2droit 47 %, tincelle 42 %), les autres publient en son original avec une musique d'ambiance sous la voix.
+- Rythme : décision de Romain (04/10), les comptages manuels restent la référence ; pas de passe Luna.
 
 ## 7. Trajectoires et démarrages rapides
 
@@ -624,11 +626,11 @@ Le label AIGC n'apparaît dans **aucun champ** renvoyé par l'acteur de collecte
 - Vidéos hors format : 0. Variantes : 10, gardées avec leur étiquette ; aucun compte n'en a 5 (minimum pour les comparer aux conformes).
 - Niveau 3 : 2 vidéos contrastées sur 116 sans décomposition, après 4 essais : erreur du fournisseur (`finish_reason: error`) en pleine génération. Commentaires : 3 vidéos contrastées sans aucun commentaire.
 - Comptes à historique long : seules leurs 10 premières vidéos sont connues (métadonnées), pas la période intermédiaire. Les trajectoires y sont partielles.
-- Les vidéos (1,8 Go) sont encore sur disque : à supprimer après validation de ce rapport (fiche §3).
+- Vidéos téléchargées (1,8 Go) supprimées le 04/10 après validation du rapport (fiche §3). Les données dérivées sont gardées : transcriptions, analyses, images extraites, copies réduites du niveau 3, cache.
 
 Incidents de l'exécution :
-- niveau3 monsieur_pourquoi 7682871144348650784 : echec (OpenRouter refuse qwen/qwen3.8-omni-flash (HTTP 400) : {"error":{"message":"Provider returned error","code":400,"metadata":{"raw":"data: {\"error\":{\"code\":\")
-- niveau3 monsieur_pourquoi 7681735177411792161 : echec (OpenRouter refuse qwen/qwen3.8-omni-flash (HTTP 400) : {"error":{"message":"Provider returned error","code":400,"metadata":{"raw":"data: {\"error\":{\"code\":\")
+- niveau3 monsieur_pourquoi 7682871144348650784 : video-manquante
+- niveau3 monsieur_pourquoi 7681735177411792161 : video-manquante
 - commentaires loeil.du.hibou4 7689171560082541856 : sans-commentaire
 - commentaires lefutetfute 7687663681043287329 : sans-commentaire
 - commentaires user857623571 7686301042149002528 : sans-commentaire
