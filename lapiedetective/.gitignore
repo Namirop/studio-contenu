@@ -1,0 +1,21 @@
+node_modules/
+.env
+# Test des modèles d'image : références, sorties, outils et journal restent locaux.
+tests-modeles/refs/
+tests-modeles/sorties/
+tests-modeles/outils/
+tests-modeles/couts.json
+tests-modeles/resultats.json
+tests-modeles/journal.log
+# Casting voix : extraits audio générés (payants, régénérables depuis le cache de candidats.json).
+casting/extraits/
+# Montage : images, musiques, voix, caches et vidéos restent locaux (lourds, régénérables).
+*/images/
+*/musique/
+*/.cache/
+*/voix.mp3
+*/sortie/*.mp4
+sons/
+# Atelier de la pie : images des étapes (lourdes, locales) ; données de langue OCR (téléchargées par tesseract.js).
+atelier-pie/etape*/
+*.traineddata

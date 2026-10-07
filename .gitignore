@@ -1,29 +1,29 @@
-# Dépôt de contenu Kairn : veille/ + studio/ + commun/.
+# Dépôt studio-contenu : moteur/ (veille et analyse) + kairn/ (production Kairn) + lapiedetective/ (chaîne La Pie Détective) + commun/.
 # (L'app vit ailleurs, dans kairn/code, hors de ce dépôt.)
 
 # Secrets : jamais versionnés. Seuls les .env.example le sont.
 **/.env
 commun/.env
 
-# Dépendances (aussi couvert par veille/.gitignore).
+# Dépendances (aussi couvert par moteur/.gitignore).
 **/node_modules/
 
-# studio : vidéos de travail (rendus lourds, inutiles à versionner) — gardées sur le disque.
-studio/**/*.mp4
-studio/**/*.mov
-studio/**/*.webm
+# kairn (ex studio) : vidéos de travail (rendus lourds, inutiles à versionner) — gardées sur le disque.
+kairn/**/*.mp4
+kairn/**/*.mov
+kairn/**/*.webm
 
-# studio : polices téléchargées (script scripts/telecharger-polices.mjs), carrousels générés,
+# kairn (ex studio) : polices téléchargées (script scripts/telecharger-polices.mjs), carrousels générés,
 # historique et fonds téléchargés — régénérables, hors dépôt.
-studio/polices/
-studio/sorties/
-studio/donnees/
+kairn/polices/
+kairn/sorties/
+kairn/donnees/
 
-# studio : photos perso (images de Romain) — hors dépôt ; le mode d'emploi et l'exemple d'index
+# kairn (ex studio) : photos perso (images de Romain) — hors dépôt ; le mode d'emploi et l'exemple d'index
 # restent versionnés.
-studio/photos-perso/*
-!studio/photos-perso/README.md
-!studio/photos-perso/index.exemple.json
+kairn/photos-perso/*
+!kairn/photos-perso/README.md
+!kairn/photos-perso/index.exemple.json
 
 # Archives de sauvegarde locales (ex. veille.rar) — jamais versionnées.
 *.rar
@@ -39,3 +39,6 @@ studio/photos-perso/*
 commun/assets/**/*.png
 commun/assets/**/*.mp4
 !commun/assets/manifest.json
+
+# Éléments écartés lors du rangement du 07/10/2026, en attente de suppression manuelle par Romain.
+_a_supprimer/
