@@ -1,0 +1,17 @@
+{
+  "name": "lapiedetective",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "description": "Production de la chaîne La Pie Détective : génération et vérification des images, voix, montage.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"lib/*.test.mjs\""
+  },
+  "dependencies": {
+    "tesseract.js": "^5.1.1"
+  }
+}

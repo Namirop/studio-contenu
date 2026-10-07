@@ -1,14 +1,14 @@
 // Vérification automatique des images d'une vidéo de la pie par Claude (headless, abonnement) : voir
 // lib/verification.mjs pour la grille et l'appel.
 //
-//   node projets/images-ia/production/verifier-images.mjs --video <dossier> [--seulement 03,12] [--parallele 4] [--modele opus]
+//   node verifier-images.mjs --video <dossier> [--seulement 03,12] [--parallele 4] [--modele opus]
 //        → verdict de chaque image courante, rangé dans generation.json (images[n].verification), planche reconstruite
-//   node projets/images-ia/production/verifier-images.mjs --calibrer video-02-retractation,video-03-garantie [--parallele 4] [--design v1]
+//   node verifier-images.mjs --calibrer video-02-retractation,video-03-garantie [--parallele 4] [--design v1]
 //        → toutes les versions (y compris les refusées archivées) comparées aux verdicts de Romain (validation.json) ;
 //          rapport dans calibration/verif-<horodatage>.md (+ .json brut). --design v1 : images de l'ancienne pie (vidéos 1
 //          à 4), jugées avec la grille v2 sans les critères propres au nouveau design. Une vidéo sans verdict de Romain
 //          est vérifiée (images courantes) et listée à part, hors du tableau d'accord.
-//   node projets/images-ia/production/verifier-images.mjs --rejouer <video> [--attendus calibration/attendus-<video>.json]
+//   node verifier-images.mjs --rejouer <video> [--attendus calibration/attendus-<video>.json]
 //        → test de non-régression : la vérif actuelle rejouée (sans régénérer, sans rien écrire dans la vidéo) sur tous
 //          les essais générés (images courantes et refusées archivées), ancien verdict / nouveau verdict / attendu
 //          ({ "ok": ["03-v1", …], "refus": […] }) ; rapport dans calibration/rejeu-<video>-<horodatage>.md (+ .json).

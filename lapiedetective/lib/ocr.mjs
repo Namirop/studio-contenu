@@ -1,13 +1,13 @@
 // Contrôle OCR des images générées (texte parasite). Repris de tests-modeles/planche.mjs : tesseract.js eng+fra,
 // mots d'au moins 3 caractères alphanumériques consécutifs, lus avec une confiance ≥ 75 (en dessous, Tesseract
 // « lit » des motifs sur les dessins : vérifié à l'œil lors du test des modèles). Tesseract et ses données de
-// langue sont ceux déjà installés dans tests-modeles/ (aucune dépendance ajoutée à la veille).
+// langue : tesseract.js est une dépendance de lapiedetective/, les données de langue restent dans tests-modeles/.
 
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const TESTS = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "tests-modeles");
+const TESTS = join(dirname(fileURLToPath(import.meta.url)), "..", "tests-modeles");
 export const CONFIANCE_MIN = 75;
 const ALNUM3 = /[\p{L}\p{N}]{3,}/u;
 
@@ -18,7 +18,7 @@ export const texteSuspect = (mots, seuil = CONFIANCE_MIN) => [...new Set(mots.fi
 let travailleur = null;
 function worker() {
   if (!travailleur) {
-    const { createWorker } = createRequire(join(TESTS, "package.json"))("tesseract.js");
+    const { createWorker } = createRequire(import.meta.url)("tesseract.js");
     travailleur = createWorker("eng+fra", 1, { cachePath: TESTS, logger: () => {} });
   }
   return travailleur;

@@ -1,5 +1,5 @@
 // moteur/lib/format.mjs
-// Pipeline des projets « format » (fiche projets/images-ia/fiche.md), jusqu'à l'ARRÊT 1 (§5) :
+// Pipeline des projets « format » (fiche projets/lapiedetective/fiche.md), jusqu'à l'ARRÊT 1 (§5) :
 //   1. sonde      : 1 contenu par compte → nombre total de vidéos (règle des 40), bio, avatar ;
 //   2. collecte   : les 30 plus récents (ou tout l'historique), vidéos téléchargées DANS le même run ;
 //   3. premieres  : métadonnées seules des N premières vidéos des comptes à historique long ;

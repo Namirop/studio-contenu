@@ -1,7 +1,7 @@
 # Moteur de hooks et de scripts TikTok — brief de départ
 
 Document de passation. À coller en début de nouvelle conversation, avec le
-CLAUDE.md de `kairn/contenu/veille`.
+CLAUDE.md de `studio-contenu/moteur`.
 
 ---
 
@@ -43,15 +43,15 @@ LinkedIn. Pas de budget pub.
 
 **Organisation des dossiers** :
 ```
-kairn/
-├── code/                 l'app (dépôt séparé, public plus tard)
-└── contenu/              dépôt privé
-    ├── veille/           veille Meta Ad Library + TikTok organique
-    ├── studio/           génération de carrousels (Unsplash/Pexels + Claude)
-    └── commun/           .env partagé, assets, historique des images
+kairn/code/               l'app (dépôt séparé, public plus tard)
+studio-contenu/           dépôt privé
+├── moteur/               veille Meta Ad Library + TikTok organique, moteur d'analyse (projets/<nom>/)
+├── kairn/                production Kairn : carrousels (Unsplash/Pexels + Claude), lots de scripts
+├── lapiedetective/       production de la chaîne La Pie Détective
+└── commun/               .env partagé, assets, historique des images
 ```
-Règle : Claude Code se lance toujours dans un sous-dossier, jamais à la
-racine de `kairn/`.
+Règle : Claude Code se lance dans un sous-dossier pour travailler sur un outil ; la racine de
+`studio-contenu/` sert au rangement transversal.
 
 ---
 
@@ -470,7 +470,7 @@ la boucle a besoin de données de ses propres posts dès le début.
   production : carrousels, assets, découpes, et plus tard le montage
   automatisé avec sa banque d'éléments.
 - Ce document est le contexte stratégique. Il est aussi versionné dans
-  `contenu/veille/docs/` pour que Claude Code puisse le lire, mais Claude
+  `studio-contenu/moteur/docs/` pour que Claude Code puisse le lire, mais Claude
   Code reçoit ses consignes phase par phase (benchmark, pilote, grosse
   passe…), jamais ce document comme liste de tâches.
 - Un seul compte par service. Pas de rotation de comptes gratuits.

@@ -2,28 +2,28 @@
 // Porté de voix-off-bd/tools/voices (search.mjs + test.mjs + html.mjs) : recherche gratuite dans la
 // bibliothèque partagée, draft par registre, extrait payant identique pour chaque voix, page d'écoute.
 //
-//   node projets/images-ia/production/casting.mjs               → présélection (gratuite) + plan, rien de payant
-//   node projets/images-ia/production/casting.mjs --yes         → génère les extraits manquants
-//   node projets/images-ia/production/casting.mjs --rechercher  → refait la présélection
+//   node casting.mjs               → présélection (gratuite) + plan, rien de payant
+//   node casting.mjs --yes         → génère les extraits manquants
+//   node casting.mjs --rechercher  → refait la présélection
 //
 // Déjà généré (même texte, voix, modèle, réglages) = jamais regénéré.
 
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { api, chargerCle, debit, solde, synthese } from "./lib/elevenlabs.mjs";
 import { pageCasting } from "./lib/page-casting.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
-const VEILLE = resolve(ICI, "..", "..", "..");
+const RACINE = ICI; // lapiedetective/ : .env local, puis ../commun/.env
 const DOSSIER = join(ICI, "casting");
 const CANDIDATS = join(DOSSIER, "candidats.json");
 const PAGE = join(DOSSIER, "voix.html");
 
 const args = new Set(process.argv.slice(2));
 const config = JSON.parse(readFileSync(join(ICI, "config-pie.json"), "utf8")).casting;
-const cle = chargerCle(VEILLE);
+const cle = chargerCle(RACINE);
 mkdirSync(join(DOSSIER, "extraits"), { recursive: true });
 
 const lireJson = (f, defaut) => (existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : defaut);

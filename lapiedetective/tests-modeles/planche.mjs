@@ -1,7 +1,7 @@
-// projets/images-ia/tests-modeles/planche.mjs — contrôle automatique (§6) et planche comparative (§7) du test
+// tests-modeles/planche.mjs — contrôle automatique (§6) et planche comparative (§7) du test
 // des modèles d'image. Gratuit, local : OCR (tesseract.js, eng+fra) sur chaque image générée, test
 // Real-ESRGAN (§5) si refs/gemini-572.png existe, puis planche.html (aucune dépendance externe).
-// Lancer depuis la racine de la veille : node projets/images-ia/tests-modeles/planche.mjs
+// Lancer depuis lapiedetective/ : node tests-modeles/planche.mjs
 import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -86,7 +86,7 @@ function html(resultats, ocrs, esr) {
     return `<tr><th class="scene">${s.id}<br><small>${esc(s.type)}</small></th><td>${t ? `<a href="${t}" target="_blank"><img src="${t}" loading="lazy" alt="témoin ${s.id}"></a><div class="meta">Nano Banana 2 (AI Studio)</div>` : `<div class="vide">pas de témoin</div>`}</td>${MODELES.map((m) => cellule(m, s)).join("")}</tr>`;
   }).join("\n");
   const esrBloc = esr.absent
-    ? `<p class="vide">Entrée <code>refs/gemini-572.png</code> absente : test non lancé. Outil installé et vérifié : ${esr.outil ? "oui (realesrgan-ncnn-vulkan, GPU Vulkan)" : "non"}. Déposer le fichier puis relancer <code>node projets/images-ia/tests-modeles/planche.mjs</code> (gratuit, local).</p>`
+    ? `<p class="vide">Entrée <code>refs/gemini-572.png</code> absente : test non lancé. Outil installé et vérifié : ${esr.outil ? "oui (realesrgan-ncnn-vulkan, GPU Vulkan)" : "non"}. Déposer le fichier puis relancer <code>node tests-modeles/planche.mjs</code> (gratuit, local).</p>`
     : `<div class="esr">${[["Original 572", esr.entree, null], ["Lanczos (sans IA)", "sorties/real-esrgan/lanczos.png", esr.temps.lanczos], ["realesr-animevideov3 ×2", "sorties/real-esrgan/anime-x2.png", esr.temps["anime-x2"]], ["realesrgan-x4plus-anime ×4", "sorties/real-esrgan/anime-x4.png", esr.temps["anime-x4"]]].map(([t, f, s]) => `<figure><img src="${f}" alt="${esc(t)}"><figcaption>${esc(t)}${s != null ? ` · ${s.toFixed(1)} s` : ""}</figcaption><div class="zoom" style="background-image:url('${f}')"></div></figure>`).join("")}</div><p class="note">Zoom à 100 % : zone haute et centrale (visage de la pie, à ajuster si besoin).</p>`;
   const coutsLignes = MODELES.map((m) => {
     const c = couts[m.id];

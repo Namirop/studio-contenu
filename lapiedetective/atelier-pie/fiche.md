@@ -1,6 +1,6 @@
 # Atelier pie — définir la pie une fois pour toutes, puis calibrer prompts et vérif
 
-À placer dans `projets/images-ia/production/atelier-pie/fiche.md`. On utilise les images gratuites (4.5 surtout, un peu de 4.0) et quelques images Flash payantes (moins de 0,50 $) pour vérifier que tout se transpose au modèle payant.
+À placer dans `lapiedetective/atelier-pie/fiche.md`. On utilise les images gratuites (4.5 surtout, un peu de 4.0) et quelques images Flash payantes (moins de 0,50 $) pour vérifier que tout se transpose au modèle payant.
 
 ## 0. Le diagnostic
 

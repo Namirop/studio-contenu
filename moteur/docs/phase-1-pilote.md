@@ -1,6 +1,6 @@
 # Moteur de hooks — Phase 1 : pilote
 
-Consigne pour Claude Code, à exécuter dans `kairn/contenu/veille`.
+Consigne pour Claude Code, à exécuter dans `studio-contenu/moteur`.
 Contexte : `docs/moteur-hooks-brief.md` (stratégie, **pas une liste de tâches**) et `docs/rapport-benchmark.md` (modèles retenus).
 Cette fiche est la seule consigne de la phase. Elle compte trois arrêts (§10), à ne pas franchir sans le go de Romain.
 

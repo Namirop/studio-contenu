@@ -1,10 +1,12 @@
-# kairn-veille — mémo de reprise
+# moteur (kairn-veille) — mémo de reprise
 
 Ce fichier suffit à reprendre le projet sans l'historique des conversations. Le détail
 technique vit dans `README.md` ; ici : le pourquoi, les seuils, le calibrage et l'état.
 
-> Emplacement : `kairn/contenu/veille`. Dépôt git unique à la racine `kairn/contenu`
-> (avec `studio/` et `commun/`). L'app Kairn est séparée dans `kairn/code` (ne pas y toucher).
+> Emplacement : `studio-contenu/moteur` (ex `kairn/contenu/veille`, rangé le 07/10/2026). Dépôt git unique à
+> la racine `studio-contenu` (avec `kairn/`, `lapiedetective/` et `commun/`). L'app Kairn est séparée dans
+> `Desktop/kairn/code` (ne pas y toucher). Le moteur est un outil général multi-projets : toujours lancé
+> avec `--projet <nom>` (`kairn` par défaut, `lapiedetective`).
 
 ## Objectif
 
@@ -112,6 +114,11 @@ commentaires/vidéo 0,004 $.
   passe, bibliothèque). `--projet <nom>` sur `moteur/banc.mjs` et `veille.mjs scripts`, « kairn » par
   défaut (`moteur/lib/projet.mjs`). Générateur de scripts propre à kairn (`projets/kairn/kairn.json`).
   La veille concurrentielle (Meta/TikTok : `config.json`, `donnees/`) reste mono-projet (kairn seul).
+  Le générateur écrit les lots lisibles dans `../kairn/lots/lot-AAAA-MM-JJ.md` (lot 1 : `../kairn/lots/lot-1.md`).
+- **Vidéos téléchargées hors du moteur depuis le rangement du 07/10/2026** : `projets/kairn/donnees/videos/`
+  (5,7 Go) est dans `../_a_supprimer/veille/projets/kairn/donnees/videos/`, en attente de suppression par Romain.
+  Une commande qui relit les vidéos du pilote (niveaux, extraction, recollecte) doit d'abord les y reprendre,
+  sinon elles seront retéléchargées (payant).
 - **Racine** = dossier du script (`import.meta.dirname` / `dirname(fileURLToPath(...))`) : tout
   est résolu relativement, le projet est déplaçable.
 - **Clés** : partagées dans **`../commun/.env`** (ANTHROPIC_API_KEY, APIFY_TOKEN, GROQ_API_KEY,
@@ -171,15 +178,19 @@ commentaires/vidéo 0,004 $.
 - **Bug historique corrigé à surveiller** : une exécution du 24/09 s'est interrompue sur un
   « emoji coupé » au tri, collecte payée pour rien.
 - **Sécurité repo** : ce `CLAUDE.md` contient des notes internes (coûts, calibrage). Le dépôt
-  `kairn/contenu` est **privé**. S'il devait devenir public/portfolio, sortir ce fichier du dépôt
+  `studio-contenu` est **privé**. S'il devait devenir public/portfolio, sortir ce fichier du dépôt
   (gitignore) et repasser le repo au skill `cleanrepo`.
 
-## Projet images-ia (format « images IA + voix off »)
+## Projet lapiedetective (analyse du format « images IA + voix off »)
 
-- Fiche : `projets/images-ia/fiche.md`. Pipeline `node moteur/banc.mjs format --projet images-ia`.
-- **Arrêt 1 passé et grille validée le 04/10/2026** (`projets/images-ia/rapports/arret-1.md`,
+Analyse des 12 comptes du format, qui a servi à lancer la chaîne La Pie Détective. La **production** de la
+chaîne (images, vérif, voix, montage) vit à part dans `../lapiedetective/` (son propre `CLAUDE.md`).
+
+- Fiche : `projets/lapiedetective/fiche.md`. Pipeline `node moteur/banc.mjs format --projet lapiedetective`.
+- **Arrêt 1 passé et grille validée le 04/10/2026** (`projets/lapiedetective/rapports/arret-1.md`,
   `grille-validee.md`). Coût cumulé ~3,3 $ (Apify 2,04 / OpenRouter ~1,3),
-  plafonds 8 $ / 9 $. Clé Apify dédiée `APIFY_TOKEN_IMAGES_IA` (pas de repli sur celle de la veille).
+  plafonds 8 $ / 9 $. Clé Apify dédiée `APIFY_TOKEN_IMAGES_IA` (pas de repli sur celle de la veille ; nom de
+  variable conservé au rangement).
 - **Décisions du 04/10 (après Arrêt 1)** : (1) rythme — un essai pHash (recadrage central, 4 img/s,
   plateaux) puis méthode hybride (planches numérotées de 24 images + modèle vision, du moins cher au plus
   cher) : **rien ne passe < 20 % sur les 5 vidéos manuelles** (pHash −53 % sur monsieur_pourquoi, Luna
@@ -191,40 +202,8 @@ commentaires/vidéo 0,004 $.
   `notes-arret2.json` ; code `moteur/lib/format-suite.mjs` + `format-rapport.mjs`). Coût total ~6,3 $
   (Apify 2,98 / OpenRouter 3,33). Rythme : comptages manuels = référence (pas de passe Luna). Vidéos
   supprimées (dérivés gardés). Référence scripts : `rapports/reussites-transcriptions.md` (20 plus forts lifts).
-- **Vérification auto des images (06/10/2026)** : `production/verifier-images.mjs` + `lib/verification.mjs`, Claude
-  headless (`claude -p`, abonnement : ANTHROPIC_API_KEY retirée de l'env de l'enfant), mode **ombre** par défaut dans
-  `generer-images.mjs` (`--verif ombre|auto|non`), escalade `--refaire` (marches 1-5, essais dans `validation.json`).
-  Calibration v2+v3 (`production/calibration/`) : 0 refus raté sur 15, mais 38 faux positifs sur 53 (20 = ailes
-  pendantes que Romain tolère, 10 = vrais défauts passés à la validation). Vidéo 4 (seedream-4.5) générée le 06/10.
-- **Atelier pie (06/10/2026, `production/atelier-pie/fiche.md` + `atelier.mjs`)** : pie redéfinie, design **V2** (bras dans
-  les manches, gants seuls, aucune aile, trench fermé, plastron blanc dans le V du col). Refs `tests-modeles/refs/`
-  `ref-34`, `ref-34-gauche`, `ref-profil` (anciennes dans `refs/archive/`). Blocs v2 dans `blocs-communs.md` (scènes
-  balisées `[DÉCOR]` / `[FOND UNI]` / `waist-up`, lues par `lib/scenes.mjs`), vérif **grille v2** (`lib/verification.mjs`,
-  `--design v1` pour recalibrer l'ancienne pie ; ailes pendantes = refus, `validation.json` v2/v3 reclassés). Arrêt 3
-  atteint, pie validée sur 4.5 / 4.0 / Flash (préférence Flash, 4.5, 4.0). Retour arrêt 3 appliqué : vérif à **deux
-  niveaux** (bloquant = escalade ; mineur = noté), cadrage large sans « ½ hauteur » ni waist-up, zoom lent vers le
-  visage sur la dernière image au montage (`zoomVisage` 1,3, visage localisé par Claude), règle « pas de gestes fins »,
-  scripts qui échouent bruyamment (vérif relancée 3× avec délai). Accord vérif/Romain 86/92 (93 %,
-  `calibration/verif-2026-10-06-20-06.md`). **Vidéo 4 refaite** (arrêt 4, 06/10) : 18 scènes régénérées (`--refonte`),
-  vérif 15 OK / 3 refus (10, 13, 22). Validation Romain : refus 01, 06, 07, 10, 13, 19, 22, 23 → règles ajoutées
-  (images 1-3 et dernière : tout défaut visible bloquant ; bloquants objet incohérent / meuble incomplet / personnage
-  en trop), scènes réécrites, `--refaire` (marche 1) : vérif 7 OK, 22 encore refusée (enseigne « SYMENS »).
-  Accord vérif/Romain : vidéo 4 24/26, vidéos 2-3 63/68. 22 : marche 3 refusée (« EXIT »), repli marche 5 = image 06.
-  **Vidéo 4 montée** (06/10, `video-04-resiliation/sortie/coupe.mp4`, 65,4 s, sans musique : aucune piste sur le disque,
-  les vidéos 1 à 3 n'en avaient pas non plus ; `musique.volumeDb` passé à −23 dB). Quota 4.5 : 87/200.
-  Sous-titres réduits (taille 86, contour 7, hauteur 0,64) le 07/10. **Vidéo 4 validée par Romain le 07/10/2026**
-  (musique ajoutée par lui dans TikTok à la publication).
-- **Vidéo 5 (retard d'avion, seedream-4.0) : premier test de la vérif en mode auto (07/10/2026)**. `--verif auto` :
-  plafond `--essais-max 3` (initiale comprise, le dernier essai change de marche), images traitées 3 en parallèle,
-  replis faits en fin d'exécution ; marche 2 sans waist-up (pie en pied, plus grande) ; règle §4 « aéroports » ajoutée.
-  Résultat : 20/25 OK du premier coup, 9 régénérations, 1 repli (03 ← 15), 34 images de quota 4.0 (124 restantes).
-  Planche avec bilan, historique des essais et champ « décision de la vérif » (exporté : `decisionVerif`, `noteVerif`).
-  Choix de Romain sur la planche : essais 03-v2, 17-v1 et 21-v1 retenus (`retenir-essai.mjs`, refus trop sévères).
-  **Vérif recalibrée le 07/10** (`lib/verification.mjs`) : image propre et lisible, **test des 1,5 s** (un défaut qu'on ne
-  remarque pas en 1,5 s est rétrogradé en mineur, y compris sur les images strictes), garde-fou des justifications,
-  code « autre » jamais bloquant. Rejeu sans régénération (`verifier-images.mjs`, attendus dans
-  `calibration/attendus-video-05-retard-avion.json`) : **34/34** d'accord avec Romain (ancienne grille 27/34).
-  **Vidéo 5 montée** le 07/10 (`video-05-retard-avion/sortie/coupe.mp4`, 68,8 s, 25 images, 0 écartée, sans musique).
+- **Renommé `images-ia` → `lapiedetective` le 07/10/2026** : les clés du cache de l'étalonnage du rythme
+  (`donnees/cache/`) contiennent encore l'ancien chemin ; relancer cette étape la repaierait (~0,13 $).
 
 ## Commandes
 

@@ -1,6 +1,6 @@
 // Montage automatique d'une vidéo de la pie (fiche-montage.md, étapes B à D + contrôles).
 //
-//   node projets/images-ia/production/monter.mjs --video video-01-ciclade [--voix <id>]
+//   node monter.mjs --video video-01-ciclade [--voix <id>]
 //        [--transition fondu|coupe] [--sfx] [--musique <fichier>] [--yes]
 //
 // Sans --transition : les transitions de config-pie.json (video.transitions, « coupe » par défaut).
@@ -21,7 +21,7 @@ import { NOMS, differencierDoublons, planifier, pointInteret, zoomVisage } from 
 import { localiserVisage } from "./lib/verification.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
-const VEILLE = resolve(ICI, "..", "..", "..");
+const RACINE = ICI; // lapiedetective/ : .env local, puis ../commun/.env
 const rel = (p) => relative(ICI, p).replaceAll("\\", "/"); // chemins de filtres ffmpeg sans « C: »
 
 // --- Arguments et configuration ---
@@ -54,7 +54,7 @@ const brut = join(CACHE, `voix-${cleVoix}.src.mp3`);
 const brutAl = join(CACHE, `voix-${cleVoix}.src.json`);
 const brutCout = join(CACHE, `voix-${cleVoix}.cout.json`);
 if (!existsSync(brut) || !existsSync(brutAl)) {
-  const cle = chargerCle(VEILLE);
+  const cle = chargerCle(RACINE);
   const caracteres = Array.from(texte).length;
   const avant = await solde(cle);
   console.log(`Voix à générer : ${voixCfg.nom} · ${voixCfg.modele} · ${JSON.stringify(voixCfg.reglages)}`);

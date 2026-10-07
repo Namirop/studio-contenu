@@ -1,6 +1,6 @@
 # Moteur de hooks — Phase 0 : benchmark coût/qualité
 
-Consigne pour Claude Code, à exécuter dans `kairn/contenu/veille`.
+Consigne pour Claude Code, à exécuter dans `studio-contenu/moteur`.
 Contexte stratégique : `docs/moteur-hooks-brief.md` (à lire, **ce n'est pas une liste de tâches**).
 Cette fiche est la seule consigne de la phase. Elle s'arrête à trois arrêts (§8) : ne pas les franchir sans le go de Romain.
 
@@ -24,9 +24,9 @@ Le code du banc n'est pas jetable : collecte, extraction d'images, appels modèl
 
 ## 3. Emplacement et configuration
 
-- Code : `veille/moteur/` (point d'entrée `moteur/banc.mjs`).
-- Config propre à la niche : `veille/projets/kairn/config.json` (niche, comptes, sous-niches, plafonds). Rien de propre à Kairn en dur dans le code (brief §12).
-- Données brutes : `veille/projets/kairn/donnees/` — métadonnées, transcriptions horodatées, images extraites, sorties brutes des modèles, coûts. Tout est conservé (on doit pouvoir relancer un modèle sans repayer la collecte).
+- Code : `moteur/moteur/` (point d'entrée `moteur/banc.mjs`).
+- Config propre à la niche : `moteur/projets/kairn/config.json` (niche, comptes, sous-niches, plafonds). Rien de propre à Kairn en dur dans le code (brief §12).
+- Données brutes : `moteur/projets/kairn/donnees/` — métadonnées, transcriptions horodatées, images extraites, sorties brutes des modèles, coûts. Tout est conservé (on doit pouvoir relancer un modèle sans repayer la collecte).
 - Fichiers vidéo : conservés pour les 20 contenus du jeu jusqu'à la fin de la phase, supprimés ensuite. Le pilote les supprimera après extraction.
 - Réutiliser `lib/config.mjs` (`chargerEnv`) et les chemins relatifs à la racine du script, comme le reste de la veille.
 

@@ -1,4 +1,4 @@
-# Projet « images-ia » — Arrêt 1 (après la passe 1 de la grille)
+# Projet « lapiedetective » — Arrêt 1 (après la passe 1 de la grille)
 
 ## Contenus par compte
 

@@ -1,11 +1,11 @@
-// projets/images-ia/etalonnage-rythme-vision.mjs — rythme des images (fiche §6), 2e étalonnage (décision
+// projets/lapiedetective/etalonnage-rythme-vision.mjs — rythme des images (fiche §6), 2e étalonnage (décision
 // Romain, 04/10) sur les 5 vidéos comptées à la main (fenêtre 0–20 s) :
 //   1. UN essai du hash perceptuel (recadrage central, 4 images/s, plateaux) — moteur/lib/rythme.mjs ;
 //   2. s'il échoue (écart ≥ 20 % sur une vidéo) : méthode hybride, planches numérotées de 24 images à
 //      4 images/s, un modèle vision marque chaque image « nouvelle » / « même ». Modèles essayés du MOINS
 //      CHER au plus cher ; le premier qui passe (< 20 % sur les 5) est retenu.
 // Écrit donnees/rythme/etalonnage.json (relu par l'étape « rythme » du pipeline) et journalise le coût.
-// Lancer depuis la racine de la veille : node projets/images-ia/etalonnage-rythme-vision.mjs
+// Lancer depuis moteur/ : node projets/lapiedetective/etalonnage-rythme-vision.mjs
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -17,7 +17,7 @@ import { creerCache } from "../../moteur/lib/cache.mjs";
 import { chargerCles } from "../../moteur/lib/config.mjs";
 import { journaliserCouts } from "../../moteur/lib/budget.mjs";
 
-const DATA = "projets/images-ia/donnees";
+const DATA = "projets/lapiedetective/donnees";
 const MANUEL = { "7688609797343612193": 12, "7687188233620426017": 13, "7669476992525339937": 6, "7691983418027937056": 16, "7685087901914238241": 19 };
 const COMPTE = { "7688609797343612193": "loeil.du.hibou4", "7687188233620426017": "cacestle", "7669476992525339937": "tincelle.mentale", "7691983418027937056": "poorclean", "7685087901914238241": "monsieur_pourquoi" };
 const FENETRE = 20;

@@ -298,7 +298,7 @@ node moteur/banc.mjs format --projet <nom>      # projet de type « format » : 
 node moteur/banc.mjs format --projet <nom> --emettre [--jusqua <étape>]
 ```
 
-Un projet de type « format » (`"type": "format"` dans sa config, ex. `projets/images-ia/`) étudie un
+Un projet de type « format » (`"type": "format"` dans sa config, ex. `projets/lapiedetective/`) étudie un
 format plutôt qu'une niche : pipeline `moteur/lib/format.mjs` (sonde, collecte, premières vidéos, niveau 1
 de conformité, règles par compte, grille), règles pures `moteur/lib/format-regles.mjs`, plafonds par
 famille (Apify / OpenRouter) dans `moteur/lib/budget-postes.mjs`, et ses propres clés Apify (sans repli

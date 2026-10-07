@@ -27,7 +27,7 @@ node veille.mjs scripts --regenerer <id-script>      # remplace un seul script d
 - Exclusions :
   - patterns `a_eviter`, et `declinant` ou `saturé` sauf en `signature` ;
   - deux scripts d'un même lot ne partagent pas la même formule de hook ;
-  - pas de sujet déjà traité dans un script du registre (§6), lot 1 compris (`docs/scripts-lot-1.md`, à importer dans le registre).
+  - pas de sujet déjà traité dans un script du registre (§6), lot 1 compris (`kairn/lots/lot-1.md`, à importer dans le registre).
 - Pour la boucle : chaque script n'ajoute qu'**un seul pattern nouveau** par rapport aux scripts déjà tournés. La combinaison est consignée dans le registre.
 
 ## 4. Rédaction (Sonnet 5.5, un appel par script)
@@ -72,7 +72,7 @@ Longueur : `motsCible` = durée visée × `pilote.generateur.motsParSeconde` (co
 
 ## 6. Sorties et registre
 
-- `contenu/scripts/lot-AAAA-MM-JJ.md` : le lot lisible. Pour chaque script, d'abord le texte à lire, puis un bloc **Traçabilité** en petit : patterns utilisés avec niveau, lift, ↑/↓ et fraîcheur, comptes où ils ont été vus (avec leur sous-niche) et 2 liens d'exemples. Les chiffres sont injectés par le code.
+- `kairn/lots/lot-AAAA-MM-JJ.md` : le lot lisible. Pour chaque script, d'abord le texte à lire, puis un bloc **Traçabilité** en petit : patterns utilisés avec niveau, lift, ↑/↓ et fraîcheur, comptes où ils ont été vus (avec leur sous-niche) et 2 liens d'exemples. Les chiffres sont injectés par le code.
 - `projets/kairn/donnees/scripts/registre.json`, un enregistrement par script :
   - `id` (`S-AAAAMMJJ-n`), lot, patterns et ingrédients, sous-niche, durée visée ;
   - statut : `a_tourner` → `tourne` → `poste` ;

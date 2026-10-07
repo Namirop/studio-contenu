@@ -1,5 +1,5 @@
 // moteur/lib/budget-postes.mjs
-// Budget à plafonds PAR FAMILLE pour un projet (fiche images-ia §9 : Apify 8 $, OpenRouter 9 $). Même
+// Budget à plafonds PAR FAMILLE pour un projet (fiche lapiedetective §9 : Apify 8 $, OpenRouter 9 $). Même
 // interface que creerBudget (lignes, total, reste, peut, ajouter) pour réutiliser le code existant,
 // plus peutPoste(poste, montant). « openrouter » couvre les modèles ET la transcription (whisper via
 // OpenRouter, poste « groq » du journal). Les cumuls viennent de couts.json : plafonds sur tout le projet.

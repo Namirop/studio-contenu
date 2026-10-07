@@ -1,4 +1,4 @@
-# Projet « images-ia » — transcriptions des réussites
+# Projet « lapiedetective » — transcriptions des réussites
 
 Les 20 vidéos au plus fort lift (vues / médiane glissante des 10 vidéos voisines du même compte), au plus 3 par compte, poorclean exclu (trop peu de vidéos pour un lift). Référence pour écrire des scripts : transcription complète (Whisper), étiquettes de la passe 2. Extrait le 2026-10-04.
 

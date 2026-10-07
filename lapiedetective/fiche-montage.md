@@ -1,12 +1,12 @@
 # Montage automatique — vidéos de la pie (vidéo 1 : Ciclade)
 
-À placer dans `projets/images-ia/production/fiche-montage.md`. Le but est un pipeline réutilisable pour chaque vidéo : script + images → voix → vidéo TikTok prête à poster.
+À placer dans `lapiedetective/fiche-montage.md`. Le but est un pipeline réutilisable pour chaque vidéo : script + images → voix → vidéo TikTok prête à poster.
 
 **Avant de coder** : si du code de montage existe déjà (premier épisode VoixOffBD monté avec Claude Code : ffmpeg, voix ElevenLabs, sous-titres), le retrouver et le réutiliser plutôt que tout réécrire. Dire ce qui a été repris.
 
 ## 0. Entrées
 
-`projets/images-ia/production/video-01-ciclade/` :
+`lapiedetective/video-01-ciclade/` :
 - `script.md` : le fichier `video-1-pie-ciclade.md` (script + les 42 prompts, numérotés, chacun avec la phrase qu'il illustre) ;
 - `images/01.png` … `images/42.png` : les images dans l'ordre des prompts (2K, 9:16) ;
 - `musique/` : une ou plusieurs pistes d'ambiance libres de droits, fournies par Romain (facultatif, voir §4).
@@ -76,10 +76,10 @@ Format : **1080×1920, 30 i/s, H.264, AAC**, le tout prêt à poster sur TikTok.
 Tout est paramétré par dossier vidéo, pour que la vidéo suivante se fasse avec la même commande :
 
 ```
-node production/monter.mjs --video video-02-xxx --voix <id> [--transition fondu|coupe] [--sfx]
+node monter.mjs --video video-02-xxx --voix <id> [--transition fondu|coupe] [--sfx]
 ```
 
-Les réglages par défaut (voix, zoom, sous-titres, volume de la musique) sont dans `production/config-pie.json`.
+Les réglages par défaut (voix, zoom, sous-titres, volume de la musique) sont dans `config-pie.json`.
 
 ## 7. Arrêts
 

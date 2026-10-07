@@ -1,10 +1,7 @@
 {
-  "name": "images-ia-tests-modeles",
+  "name": "lapiedetective-tests-modeles",
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
-  "description": "Test des modèles d'image (fiche.md) : OCR des sorties et planche comparative.",
-  "dependencies": {
-    "tesseract.js": "^5.1.1"
-  }
+  "description": "Test des modèles d'image (fiche.md) : OCR des sorties et planche comparative. tesseract.js vient de lapiedetective/package.json."
 }

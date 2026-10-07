@@ -1,6 +1,6 @@
 # Étalonnage de la détection des changements d'image (§6)
 
-04/10/2026. Script : `projets/images-ia/etalonnage-rythme.mjs` (local, gratuit, reproductible).
+04/10/2026. Script : `projets/lapiedetective/etalonnage-rythme.mjs` (local, gratuit, reproductible).
 
 **Règle** : appliquer un nouveau réglage seulement si l'écart avec le comptage manuel est **< 20 % sur les 5 vidéos**.
 **Verdict : non appliqué.** Aucun réglage testé ne passe sous 20 % partout (meilleur : 33 %). La détection
@@ -45,7 +45,7 @@ nouvelle image ; les changements de sous-titre seuls, les zooms et les animation
 
 # 2e étalonnage (04/10/2026, décision de Romain après l'Arrêt 1)
 
-Script : `projets/images-ia/etalonnage-rythme-vision.mjs` (résultat brut : `donnees/rythme/etalonnage.json`).
+Script : `projets/lapiedetective/etalonnage-rythme-vision.mjs` (résultat brut : `donnees/rythme/etalonnage.json`).
 Même règle (< 20 % d'écart sur les 5 vidéos), mêmes comptages manuels, plafond du point : 1 $.
 
 ## 1. Hash perceptuel (un seul essai, réglages fixés avant de lancer)

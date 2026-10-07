@@ -122,7 +122,7 @@ const Config = z.object({
 });
 
 /** Lit et valide `<dossier>/config.json` (dossier du projet : projets/<nom>/). */
-// Projet « format » (ex. projets/images-ia) : un FORMAT définit le périmètre, pas une niche (pas de
+// Projet « format » (ex. projets/lapiedetective) : un FORMAT définit le périmètre, pas une niche (pas de
 // filtre de niche ni de banc Phase 0). Pipeline : moteur/lib/format.mjs. `pilote` réutilise les
 // fonctions de Kairn (chargerPiloteCompte, enrichir…) : `pilote.createurs` = `comptes` (injecté).
 const ConfigFormat = z.object({

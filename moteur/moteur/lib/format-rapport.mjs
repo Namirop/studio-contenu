@@ -1,5 +1,5 @@
 // moteur/lib/format-rapport.mjs
-// Rapport final des projets « format » (fiche projets/images-ia/fiche.md §8, ARRÊT 2). Assemble les
+// Rapport final des projets « format » (fiche projets/lapiedetective/fiche.md §8, ARRÊT 2). Assemble les
 // sorties des étapes (passe 2, niveaux 2-3, commentaires, fiches, monétisation, sujets communs, rythme)
 // et les calculs PURS (lift, réplication en deux moitiés, fraîcheur, cadence…). Aucun appel payant.
 // Les lignes rédigées à la main (résumé, lectures) viennent de projets/<nom>/notes-arret2.json.
@@ -112,7 +112,7 @@ export function rapportFinal({ dataDir, config, projetDir, aujourdhui = new Date
   L.push(`**Fraîcheur non mesurable** : les ${config.collecte.contenusParCompte} dernières vidéos d'un compte couvrent ${n1d(mediane(etendues), 0)} jours en médiane (de ${n1d(Math.min(...etendues), 0)} à ${n1d(Math.max(...etendues), 0)}), alors que les fenêtres de fraîcheur de Kairn sont 0–30, 30–90 et 90–365 jours. Colonne retirée plutôt que publiée vide de sens. Le lift médian brut d'ensemble est sous ×1 (${fx(global.lift)}) : les vidéos de moins de 7 jours, encore en croissance, tirent la médiane vers le bas ; c'est pourquoi on lit le lift intra-créateur (catégorie contre reste du même compte), pas le lift brut.`, "");
 
   // 1. Résumé
-  L.push("## 1. Résumé", "", ...(notes.resume?.length ? notes.resume.map((x) => `- ${x}`) : ["*(à rédiger après lecture : projets/images-ia/notes-arret2.json)*"]), "");
+  L.push("## 1. Résumé", "", ...(notes.resume?.length ? notes.resume.map((x) => `- ${x}`) : ["*(à rédiger après lecture : projets/lapiedetective/notes-arret2.json)*"]), "");
 
   // 2. Sujets (+ angles)
   L.push("## 2. Sujets", "", ...tableAxe(lignesAxe(parCreateur, "sujet"), { titreValeur: "Famille de sujet", global }), "");

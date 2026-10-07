@@ -1,7 +1,7 @@
-// projets/images-ia/etalonnage-rythme.mjs — étalonnage de la détection des changements d'image (fiche §6)
+// projets/lapiedetective/etalonnage-rythme.mjs — étalonnage de la détection des changements d'image (fiche §6)
 // sur 5 vidéos (fenêtre 0–20 s) contre un comptage MANUEL (planches à 4 images/s, zooms et fonds fixes
 // tolérés), 04/10/2026. Règle de Romain : appliquer un réglage seulement si l'écart est < 20 % sur les 5.
-// Résultat dans rapports/etalonnage-rythme.md. Lancer depuis la racine de la veille (gratuit, local).
+// Résultat dans rapports/etalonnage-rythme.md. Lancer depuis moteur/ (gratuit, local).
 import { execFileSync, spawnSync } from "node:child_process";
 
 const MANUEL = { "7688609797343612193": 12, "7687188233620426017": 13, "7669476992525339937": 6, "7691983418027937056": 16, "7685087901914238241": 19 };
@@ -37,7 +37,7 @@ const ech = [
   "coupes": 87
  }
 ];
-const video = (id) => `projets/images-ia/donnees/videos/${id}.mp4`;
+const video = (id) => `projets/lapiedetective/donnees/videos/${id}.mp4`;
 
 /** Scores de scène ffmpeg entre images consécutives, après ré-échantillonnage à `fps`. */
 function scores(id, fps, fenetre = 20) {

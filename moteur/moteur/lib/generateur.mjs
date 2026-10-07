@@ -4,7 +4,7 @@
 // appel modèle. La RÉDACTION (Sonnet 5.5, un appel par script) ne fait que le texte. Garde-fous en
 // code après la réponse : plagiat (8 mots), statistique inventée, promesse hors liste (mots interdits
 // + contrôle Luna oui/non), hook conforme à la catégorie de base (Luna), mention d'accès alternée
-// (essai / bio), phrase kairn variée d'un script à l'autre, longueur ±15 %. Sorties : contenu/scripts/lot-AAAA-MM-JJ.md (lisible,
+// (essai / bio), phrase kairn variée d'un script à l'autre, longueur ±15 %. Sorties : kairn/lots/lot-AAAA-MM-JJ.md (lisible,
 // traçable) + projets/kairn/donnees/scripts/registre.json (base de la phase 5). Aucun Apify, aucun modèle d'analyse.
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -414,10 +414,10 @@ export function rendreLotMd(lot, dateStr) {
 
 const dateDuJour = () => new Date().toISOString().slice(0, 10);
 
-/** Importe docs/scripts-lot-1.md dans le registre (statut a_tourner). Idempotent (saute les ids déjà là). */
+/** Importe ../kairn/lots/lot-1.md dans le registre (statut a_tourner). Idempotent (saute les ids déjà là). */
 export function importerLot1(dataDir, racineVeille) {
-  const chemin = join(racineVeille, "docs", "scripts-lot-1.md");
-  if (!existsSync(chemin)) return { importes: [], raison: "docs/scripts-lot-1.md absent" };
+  const chemin = join(racineVeille, "..", "kairn", "lots", "lot-1.md");
+  if (!existsSync(chemin)) return { importes: [], raison: "kairn/lots/lot-1.md absent" };
   const md = readFileSync(chemin, "utf8");
   const entrees = [];
   for (const b of md.split(/^## Script\s+/m).slice(1)) {
@@ -442,7 +442,7 @@ export function reRendreLot(dataDir, racineVeille, date) {
   const { patterns } = chargerBibliotheque(dataDir);
   const pp = parClePatterns(patterns);
   const duLot = chargerRegistre(dataDir).filter((r) => r.lot === date).map((r) => scriptDepuisEntree(r, pp));
-  const dir = join(racineVeille, "..", "scripts");
+  const dir = join(racineVeille, "..", "kairn", "lots");
   mkdirSync(dir, { recursive: true });
   const chemin = join(dir, `lot-${date}.md`);
   writeFileSync(chemin, rendreLotMd({ scripts: duLot, notes: [], repartition: { parSousNiche: {}, parCategorie: {} } }, date));
@@ -531,7 +531,7 @@ export async function executerGenerateur({ dataDir, racineVeille, projetDir, con
   const tousDuLot = registre.filter((r) => r.lot === date).map((r) => scriptDepuisEntree(r, pp));
   const parCategorie = tousDuLot.reduce((a, s) => ((a[s.categorie] = (a[s.categorie] ?? 0) + 1), a), {});
   const parSousNiche = tousDuLot.reduce((a, s) => ((a[s.sousNiche] = (a[s.sousNiche] ?? 0) + 1), a), {});
-  const racineScripts = join(racineVeille, "..", "scripts");
+  const racineScripts = join(racineVeille, "..", "kairn", "lots");
   mkdirSync(racineScripts, { recursive: true });
   const cheminMd = join(racineScripts, `lot-${date}.md`);
   writeFileSync(cheminMd, rendreLotMd({ scripts: tousDuLot, notes: lot.notes, repartition: { parCategorie, parSousNiche } }, date));
@@ -569,7 +569,7 @@ export async function regenererUnScript({ dataDir, racineVeille, projetDir, conf
     // réécrit le lot entier depuis le registre (autres scripts inchangés)
     const duLot = registre.filter((r) => r.lot === entry.lot).map((r) => scriptDepuisEntree(r, pp));
     const faux = { scripts: duLot, notes: [], repartition: { parSousNiche: {}, parCategorie: {} } };
-    const chemin = join(racineVeille, "..", "scripts", `lot-${entry.lot}.md`);
+    const chemin = join(racineVeille, "..", "kairn", "lots", `lot-${entry.lot}.md`);
     writeFileSync(chemin, rendreLotMd(faux, entry.lot));
     return { id, statut: entry.redaction.statut, chemin };
   };

@@ -1,5 +1,5 @@
 // moteur/lib/rythme.mjs
-// Rythme des images (projets « format », fiche images-ia §6) : nombre de NOUVELLES images par seconde.
+// Rythme des images (projets « format », fiche lapiedetective §6) : nombre de NOUVELLES images par seconde.
 // Méthode « hash perceptuel » (décision Romain, 04/10) : vidéo ré-échantillonnée à 4 images/s, recadrage
 // central (hors bords et filigranes), pHash 64 bits par image, puis détection des PLATEAUX : une suite
 // d'images quasi identiques (zoom lent, sous-titre qui change) forme un plateau ; un fondu enchaîné ne

@@ -1,6 +1,6 @@
-# Projet « images-ia » — analyse du format « images IA + voix off »
+# Projet « lapiedetective » — analyse du format « images IA + voix off »
 
-À placer dans `projets/images-ia/fiche.md`. Tout se passe dans `projets/images-ia/` avec `--projet images-ia`. Ne rien modifier dans `projets/kairn/`.
+À placer dans `projets/lapiedetective/fiche.md`. Tout se passe dans `projets/lapiedetective/` avec `--projet lapiedetective`. Ne rien modifier dans `projets/kairn/`.
 
 ## 1. But
 
@@ -160,7 +160,7 @@ Champ `monetisation` :
 
 ## 8. Rapport final
 
-`projets/images-ia/rapports/rapport.md`, dans cet ordre :
+`projets/lapiedetective/rapports/rapport.md`, dans cet ordre :
 
 1. Résumé en 10 lignes ;
 2. **Sujets** : familles par niveau, avec lift, ↑/↓, enregistrements et partages, et 3 exemples liés par famille ;

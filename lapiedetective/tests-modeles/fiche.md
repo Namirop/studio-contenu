@@ -1,6 +1,6 @@
 # Test des modèles d'image (moins chers que Nano Banana 2) + test Real-ESRGAN
 
-À placer dans `projets/images-ia/tests-modeles/fiche.md`. Script Node indépendant du moteur de veille, mais avec les mêmes garde-fous (dry-run, plafond, journal des coûts). Il n'y a ni commit de clés, ni impact sur Kairn.
+À placer dans `lapiedetective/tests-modeles/fiche.md`. Script Node indépendant du moteur de veille, mais avec les mêmes garde-fous (dry-run, plafond, journal des coûts). Il n'y a ni commit de clés, ni impact sur Kairn.
 
 ## 1. But
 
@@ -8,7 +8,7 @@ Savoir si un modèle moins cher que Nano Banana 2 (NB2) tient **la pie détectiv
 
 ## 2. Entrées (fournies par Romain)
 
-Dans `projets/images-ia/tests-modeles/refs/` :
+Dans `lapiedetective/tests-modeles/refs/` :
 - `pie-ref-face.png` : la pie de face, en pied, 2K ;
 - `pie-ref-loupe.png` : la pie à la loupe penchée sur le document vierge (facultative : si absente, envoyer seulement les deux autres) ;
 - `pie-ref-livret.png` : la pie qui souffle la poussière du livret (scène 5). **Pas la scène du coffre** : c'est une des scènes testées (S2), le modèle la recopierait ;
@@ -79,7 +79,7 @@ Si l'outil ne s'installe pas sur la machine, le dire et proposer l'alternative (
 
 ## 7. Sortie
 
-`projets/images-ia/tests-modeles/planche.html` : une page locale, sans dépendance externe.
+`lapiedetective/tests-modeles/planche.html` : une page locale, sans dépendance externe.
 - **une ligne par scène** (S1 à S5), **une colonne par modèle**, avec le témoin NB2 en première colonne ;
 - sous chaque image : modèle, taille réelle, coût, temps, alerte OCR ;
 - un bloc séparé pour Real-ESRGAN : original 572, lanczos, anime ×2, anime ×4, côte à côte, avec un zoom 100 % sur le visage de la pie ;

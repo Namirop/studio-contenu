@@ -4,8 +4,8 @@ Outil local qui produit des carrousels TikTok et Instagram (texte + photo) à pa
 d'un texte fourni : rédaction par Claude Sonnet, recherche et classement de photos (Unsplash /
 Pexels + Claude Haiku vision), rendu HTML/CSS → PNG avec Playwright. Polices chargées en local.
 
-> Emplacement : `kairn/contenu/studio`. Dépôt git unique à la racine `kairn/contenu` (avec
-> `veille/` et `commun/`). Les clés sont lues dans `../commun/.env`.
+> Emplacement : `studio-contenu/kairn` (ex `studio/`). Dépôt git unique à la racine `studio-contenu`
+> (avec `moteur/`, `lapiedetective/` et `commun/`). Les clés sont lues dans `../commun/.env`.
 
 ## Prérequis
 

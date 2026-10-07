@@ -5,9 +5,9 @@ import { join } from "node:path";
 
 export const API = "https://api.elevenlabs.io";
 
-// Clé partagée dans ../commun/.env (un .env local de la veille prime, une variable déjà posée aussi)
-export function chargerCle(racineVeille) {
-  for (const f of [join(racineVeille, ".env"), join(racineVeille, "..", "commun", ".env")]) {
+// Clé partagée dans ../commun/.env (un .env local de lapiedetective/ prime, une variable déjà posée aussi)
+export function chargerCle(racine) {
+  for (const f of [join(racine, ".env"), join(racine, "..", "commun", ".env")]) {
     if (existsSync(f)) process.loadEnvFile(f);
   }
   const cle = process.env.ELEVENLABS_API_KEY?.trim();

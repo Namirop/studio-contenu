@@ -1,14 +1,14 @@
 // Appels aux modèles d'image (Seedream via BytePlus ou OpenRouter), partagés par generer-images.mjs et l'atelier
 // pie. Une image par appel, références passées en data URL. Le quota gratuit BytePlus est tenu localement à partir
-// de tous les generation.json des dossiers de production/ (l'API ne renvoie pas le solde).
+// de tous les generation.json des sous-dossiers de lapiedetective/ (l'API ne renvoie pas le solde).
 
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { extname, join, resolve } from "node:path";
 
 export const PRODUCTION = resolve(import.meta.dirname, "..");
-const VEILLE = resolve(PRODUCTION, "..", "..", "..");
-export const REFS = join(PRODUCTION, "..", "tests-modeles", "refs");
+const RACINE = PRODUCTION; // lapiedetective/ : .env local, puis ../commun/.env
+export const REFS = join(PRODUCTION, "tests-modeles", "refs");
 
 // Paramètres vérifiés dans la doc BytePlus (image generation API + model pricing, 05/10/2026) :
 // seedream-4-5-251128, 14 références max, taille en pixels dans [2560×1440, 4096×4096] → 1440×2560 en 9:16
@@ -41,16 +41,16 @@ export const MODELES = {
   },
 };
 
-/** Clé API du fournisseur du modèle (../commun/.env, .env local de la veille en priorité). */
+/** Clé API du fournisseur du modèle (../commun/.env, .env local de lapiedetective/ en priorité). */
 export function chargerCle(modele) {
-  for (const f of [join(VEILLE, ".env"), join(VEILLE, "..", "commun", ".env")]) if (existsSync(f)) process.loadEnvFile(f);
+  for (const f of [join(RACINE, ".env"), join(RACINE, "..", "commun", ".env")]) if (existsSync(f)) process.loadEnvFile(f);
   const nom = modele.fournisseur === "byteplus" ? "BYTEPLUS_ARK_API_KEY" : "MOTEUR_OPENROUTER_API_KEY";
   const cle = process.env[nom]?.trim() || (modele.fournisseur === "openrouter" ? process.env.OPENROUTER_API_KEY?.trim() : null);
   if (!cle) throw new Error(`${nom} absente de ../commun/.env`);
   return cle;
 }
 
-/** Quota gratuit d'un modèle : essais réussis (hors images réutilisées) de tous les journaux de production/. */
+/** Quota gratuit d'un modèle : essais réussis (hors images réutilisées) de tous les generation.json des sous-dossiers de lapiedetective/ (vidéos, atelier). */
 export function quota(nomModele) {
   const m = MODELES[nomModele];
   if (!m.quotaGratuit) return null;
@@ -62,7 +62,7 @@ export function quota(nomModele) {
   return { utilises, restants: m.quotaGratuit - utilises };
 }
 
-/** Dépense OpenRouter cumulée d'un modèle payant dans tous les journaux de production/. */
+/** Dépense OpenRouter cumulée d'un modèle payant dans tous les generation.json des sous-dossiers de lapiedetective/ (vidéos, atelier). */
 export function depenseUsd(nomModele) {
   let total = 0;
   for (const v of readdirSync(PRODUCTION, { withFileTypes: true }).filter((e) => e.isDirectory())) {

@@ -1,5 +1,5 @@
 // moteur/lib/format-regles.mjs
-// Règles PURES des projets « format » (fiche projets/images-ia/fiche.md §3-§4, §7.1) : quoi collecter
+// Règles PURES des projets « format » (fiche projets/lapiedetective/fiche.md §3-§4, §7.1) : quoi collecter
 // par compte, période gardée sur un changement de format, versions de DA, contrastés. Aucun appel.
 
 import { contrastes, mediane } from "./performance.mjs";

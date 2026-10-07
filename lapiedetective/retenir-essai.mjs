@@ -1,7 +1,7 @@
 // Choix de Romain sur la planche : retenir un essai antérieur d'une scène (souvent refusé par la vérif) à la place de
 // l'image courante, sans régénérer.
 //
-//   node projets/images-ia/production/retenir-essai.mjs --video <dossier> --essais 03:2,17:1,21:1
+//   node retenir-essai.mjs --video <dossier> --essais 03:2,17:1,21:1
 //        [--raison "refus vérif trop sévère"] [--decision trop_severe|juste|defaut_rate] [--valider-reste]
 //
 // Chaque essai repris devient une nouvelle version de la scène (lib/reprise.mjs : l'image courante est archivée dans

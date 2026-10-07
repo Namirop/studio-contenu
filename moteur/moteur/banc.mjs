@@ -889,7 +889,7 @@ function journaliserDuree(commande, dureeMs) {
 }
 
 /**
- * Projet « format » (ex. images-ia, moteur/lib/format.mjs) : dry-run avec estimation par poste, puis
+ * Projet « format » (ex. lapiedetective, moteur/lib/format.mjs) : dry-run avec estimation par poste, puis
  * (--emettre) sonde → collecte → premières vidéos → niveau 1 → règles → grille → rapport Arrêt 1.
  * `--jusqua <etape>` arrête plus tôt (sonde, collecte, premieres, niveau1, regles, grille).
  */

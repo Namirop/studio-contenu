@@ -1,4 +1,4 @@
-# Projet « images-ia » — rapport final (Arrêt 2)
+# Projet « lapiedetective » — rapport final (Arrêt 2)
 
 12 comptes, 330 vidéos au format (317 dans le calcul de lift : 11 comptes, poorclean exclu). Lift = vues / médiane glissante des 10 vidéos voisines du même compte ; réplication en deux moitiés de comptes (tri alphabétique), lift intra-créateur compté seulement si ≥ 5 vidéos des deux côtés. Rédigé le 2026-10-04.
 

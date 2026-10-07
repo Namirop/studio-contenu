@@ -1,9 +1,9 @@
 // Atelier pie (fiche.md) : redéfinir le design de la pie, refaire ses références, tester les blocs de prompt.
 //
-//   node projets/images-ia/production/atelier-pie/atelier.mjs design [--dry-run]   étape 1 : 3 variantes × 3 poses (seedream-4.5)
-//   node projets/images-ia/production/atelier-pie/atelier.mjs refs [--dry-run]     étape 2 : 3 références de V2 (≤ 3 essais chacune)
-//   node projets/images-ia/production/atelier-pie/atelier.mjs ref-profil           étape 2 bis : ref-profil depuis ref-34 + ref-34-gauche
-//   node projets/images-ia/production/atelier-pie/atelier.mjs test [--dry-run]     étape 4 : 8 scènes types × seedream-4.5 / 4.0 / flash
+//   node atelier-pie/atelier.mjs design [--dry-run]   étape 1 : 3 variantes × 3 poses (seedream-4.5)
+//   node atelier-pie/atelier.mjs refs [--dry-run]     étape 2 : 3 références de V2 (≤ 3 essais chacune)
+//   node atelier-pie/atelier.mjs ref-profil           étape 2 bis : ref-profil depuis ref-34 + ref-34-gauche
+//   node atelier-pie/atelier.mjs test [--dry-run]     étape 4 : 8 scènes types × seedream-4.5 / 4.0 / flash
 //
 // Journal : atelier-pie/generation.json (même format que les vidéos : compté dans le quota gratuit local).
 

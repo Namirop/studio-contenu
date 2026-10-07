@@ -245,7 +245,7 @@ export function ecrirePlanche(dossier, scenes, journal) {
     }
     const aRefaire = ETAT.images.filter((im) => choix[im.numero]?.statut === "refus").map((im) => String(im.numero).padStart(2, "0"));
     document.getElementById("compte").textContent = ok + " OK · " + refus + " à refaire · " + (ETAT.images.length - ok - refus) + " sans avis";
-    document.getElementById("cmd").textContent = aRefaire.length ? "node projets/images-ia/production/generer-images.mjs --video " + ETAT.video + " --modele " + ETAT.modele + " --refaire   (exporter validation.json d'abord ; refus : " + aRefaire.join(",") + ")" : "";
+    document.getElementById("cmd").textContent = aRefaire.length ? "node generer-images.mjs --video " + ETAT.video + " --modele " + ETAT.modele + " --refaire   (exporter validation.json d'abord ; refus : " + aRefaire.join(",") + ")" : "";
   };
   document.querySelectorAll("input[type=radio]").forEach((r) => r.addEventListener("change", () => {
     const n = Number(r.name.slice(1)); const champ = r.name[0] === "d" ? "decision" : "statut";

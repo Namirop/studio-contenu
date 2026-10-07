@@ -1,5 +1,5 @@
 // moteur/lib/format-suite.mjs
-// Pipeline des projets « format » APRÈS l'Arrêt 1 (fiche projets/images-ia/fiche.md §5-§8), jusqu'à
+// Pipeline des projets « format » APRÈS l'Arrêt 1 (fiche projets/lapiedetective/fiche.md §5-§8), jusqu'à
 // l'ARRÊT 2 (rapport final) :
 //   rythme     : mesure des changements d'image (pHash, gratuit) — la fiabilité vient de l'étalonnage ;
 //   niveau2    : sous-titres + logo/marque visible, 3 images par vidéo (qwen-vl) ;

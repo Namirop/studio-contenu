@@ -1,4 +1,4 @@
-# Grille « images-ia » — v1
+# Grille « lapiedetective » — v1
 
 Passe 1 par anthropic/claude-sonnet-5.5 sur 84 vidéos au format (reussite 49, flop 35), réparties sur 12 comptes. **Arrêt 1 : à valider, renommer, fusionner ou scinder.**
 

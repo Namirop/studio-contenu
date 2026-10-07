@@ -3,8 +3,9 @@
 Ce fichier suffit à reprendre le projet sans l'historique des conversations. Le détail d'usage vit
 dans `README.md` ; ici : le pourquoi, les décisions et l'état.
 
-> Emplacement : `kairn/contenu/studio`. Dépôt git unique à la racine `kairn/contenu` (avec `veille/`
-> et `commun/`). L'app Kairn est séparée dans `kairn/code` (ne pas y toucher). Clés dans `commun/.env`.
+> Emplacement : `studio-contenu/kairn` (ex `studio/`). Dépôt git unique à la racine `studio-contenu` (avec
+> `moteur/`, `lapiedetective/` et `commun/`). L'app Kairn est séparée dans `Desktop/kairn/code` (ne pas y
+> toucher). Clés dans `../commun/.env`. Les lots de scripts tournés (générés par le moteur) sont dans `lots/`.
 
 ## Objectif
 

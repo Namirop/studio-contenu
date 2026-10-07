@@ -1,8 +1,8 @@
-// projets/images-ia/tests-modeles/test-modeles.mjs — test des modèles d'image moins chers que Nano Banana 2
+// tests-modeles/test-modeles.mjs — test des modèles d'image moins chers que Nano Banana 2
 // (fiche.md). Script indépendant du moteur : dry-run par défaut (aucun appel), `--emettre` pour générer.
 // Garde-fous : plafond dur 3 $ (vérifié AVANT chaque appel avec le prix maximal), une seule génération par
 // scène et par modèle (aucune relance), journal des coûts réels (couts.json) et des résultats (resultats.json).
-// Lancer depuis la racine de la veille : node projets/images-ia/tests-modeles/test-modeles.mjs [--emettre]
+// Lancer depuis lapiedetective/ : node tests-modeles/test-modeles.mjs [--emettre]
 //
 // Fournisseur : OpenRouter seulement (route POST /api/v1/images). Paramètres vérifiés le 04/10/2026 via
 // GET /api/v1/images/models/<id>/endpoints : résolution, ratio, nombre de références et prix par modèle.
@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
-const VEILLE = join(ICI, "..", "..", "..");
+const RACINE = join(ICI, ".."); // lapiedetective/ : .env local, puis ../commun/.env
 const REFS = join(ICI, "refs");
 const PLAFOND_USD = 3;
 const API = "https://openrouter.ai/api/v1";
@@ -55,7 +55,7 @@ export const refsScene = (s, refsMax) => (s.pie ? REFS_PIE : ["style-ref-porte.j
 const dataUrl = (f) => `data:image/jpeg;base64,${readFileSync(join(REFS, f)).toString("base64")}`;
 const lireJson = (f, d) => (existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : d);
 const cle = () => {
-  for (const f of [join(VEILLE, ".env"), join(VEILLE, "..", "commun", ".env")]) if (existsSync(f)) process.loadEnvFile(f);
+  for (const f of [join(RACINE, ".env"), join(RACINE, "..", "commun", ".env")]) if (existsSync(f)) process.loadEnvFile(f);
   return { openrouter: process.env.OPENROUTER_API_KEY?.trim() || process.env.MOTEUR_OPENROUTER_API_KEY?.trim() || null, fal: process.env.FAL_KEY?.trim() || null };
 };
 const taille = (f) => execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", f], { encoding: "utf8" }).trim().replace(",", "×");

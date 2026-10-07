@@ -1,13 +1,13 @@
 // Génération des images d'une vidéo de la pie à partir du tableau des scènes de son script.md.
 //
-//   node projets/images-ia/production/generer-images.mjs --video <dossier> [--modele seedream-4.5|seedream-4.0|seedream-flash]
+//   node generer-images.mjs --video <dossier> [--modele seedream-4.5|seedream-4.0|seedream-flash]
 //        [--seulement 03,12,17] [--refaire] [--verif ombre|auto|non] [--essais-max 3] [--parallele 3] [--dry-run] [--remplacer-modele "<raison>"]
 //
 // Règles (fiche-montage) : un seul modèle par vidéo (jamais de complément avec un autre modèle si le quota ne
 // suffit pas : arrêt avant tout appel) ; les images déjà présentes ne sont pas regénérées, sauf avec --seulement
 // (relance simple) ou --refaire (l'ancienne image est archivée dans images/refusees/ pour garder les exemples
 // de refus). Sorties : images/01.png … ; journal : generation.json + ocr. Puis la planche (planche.html).
-// Blocs par défaut et leçons de validation (cadrage de la pie, objets vierges…) : production/blocs-communs.md.
+// Blocs par défaut et leçons de validation (cadrage de la pie, objets vierges…) : blocs-communs.md.
 //
 // Vérification (lib/verification.mjs, Claude headless sur l'abonnement) après chaque image :
 //   ombre (défaut) : rien n'est régénéré, le verdict et les défauts s'affichent sur la planche ;
@@ -75,7 +75,7 @@ const IMAGES = join(DOSSIER, "images");
 const JOURNAL = join(DOSSIER, "generation.json");
 const VALIDATION = join(DOSSIER, "validation.json");
 const md = readFileSync(join(DOSSIER, "script.md"), "utf8");
-// Blocs communs : ceux du script.md s'il en a (blocs de code « **P = » …), sinon ceux de production/blocs-communs.md
+// Blocs communs : ceux du script.md s'il en a (blocs de code « **P = » …), sinon ceux de blocs-communs.md
 const blocs = /^## Blocs communs/m.test(md) && /\*\*P = /.test(md) ? lireBlocs(md) : lireBlocs(readFileSync(join(ICI, "blocs-communs.md"), "utf8"));
 const scenes = lireScenes(md);
 const strictPour = (n) => n <= 3 || n === scenes.length; // images d'accroche et image finale : zéro défaut visible

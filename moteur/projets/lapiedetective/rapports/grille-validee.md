@@ -1,4 +1,4 @@
-# Grille « images-ia » — v1 validée
+# Grille « lapiedetective » — v1 validée
 
 Passe 1 par anthropic/claude-sonnet-5.5 sur 84 vidéos au format (reussite 49, flop 35), réparties sur 12 comptes. **Validée** : 8 corrections de Romain appliquées (`corrections-grille-v1.json`). Base de la passe 2.
 
