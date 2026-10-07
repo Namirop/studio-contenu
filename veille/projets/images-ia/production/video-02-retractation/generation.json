@@ -1,0 +1,1226 @@
+{
+  "modele": "seedream-4.5",
+  "images": {
+    "10": {
+      "fichier": "images/10.png",
+      "type": "P",
+      "taille": "1440×2560",
+      "duree": 49.6,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 2
+      },
+      "version": 3,
+      "date": "2026-10-05T14:04:32.165Z"
+    },
+    "11": {
+      "fichier": "images/11.png",
+      "type": "N",
+      "taille": "1440×2560",
+      "duree": 37.2,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 4
+      },
+      "version": 1,
+      "date": "2026-10-05T13:29:18.237Z"
+    },
+    "12": {
+      "fichier": "images/12.png",
+      "type": "P",
+      "taille": "1440×2560",
+      "duree": 61.9,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 0
+      },
+      "version": 1,
+      "date": "2026-10-05T13:30:21.832Z"
+    },
+    "13": {
+      "fichier": "images/13.png",
+      "type": "P",
+      "taille": "1440×2560",
+      "duree": 74.7,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 1
+      },
+      "version": 1,
+      "date": "2026-10-05T13:31:37.806Z"
+    },
+    "14": {
+      "fichier": "images/14.png",
+      "type": "N",
+      "taille": "1440×2560",
+      "duree": 36.4,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 3
+      },
+      "version": 1,
+      "date": "2026-10-05T13:32:15.676Z"
+    },
+    "15": {
+      "fichier": "images/15.png",
+      "type": "N",
+      "taille": "1440×2560",
+      "duree": 35.7,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 3
+      },
+      "version": 1,
+      "date": "2026-10-05T13:32:53.841Z"
+    },
+    "16": {
+      "fichier": "images/16.png",
+      "type": "P",
+      "taille": "1440×2560",
+      "duree": 51,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 3
+      },
+      "version": 1,
+      "date": "2026-10-05T13:33:46.972Z"
+    },
+    "17": {
+      "fichier": "images/17.png",
+      "type": "P",
+      "taille": "1440×2560",
+      "duree": 45.8,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 0
+      },
+      "version": 1,
+      "date": "2026-10-05T13:34:34.504Z"
+    },
+    "18": {
+      "fichier": "images/18.png",
+      "type": "N",
+      "taille": "1440×2560",
+      "duree": 43.2,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 2
+      },
+      "version": 1,
+      "date": "2026-10-05T13:35:19.695Z"
+    },
+    "19": {
+      "fichier": "images/19.png",
+      "type": "N",
+      "taille": "1440×2560",
+      "duree": 44.1,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 1
+      },
+      "version": 1,
+      "date": "2026-10-05T13:36:05.639Z"
+    },
+    "20": {
+      "fichier": "images/20.png",
+      "type": "P",
+      "taille": "1440×2560",
+      "duree": 58.4,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 3
+      },
+      "version": 1,
+      "date": "2026-10-05T13:37:05.418Z"
+    },
+    "21": {
+      "fichier": "images/21.png",
+      "type": "P",
+      "taille": "1440×2560",
+      "duree": 40.5,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 2
+      },
+      "version": 3,
+      "date": "2026-10-05T14:05:14.926Z"
+    },
+    "22": {
+      "fichier": "images/22.png",
+      "type": "P",
+      "taille": "1440×2560",
+      "duree": 45.7,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 3
+      },
+      "version": 1,
+      "date": "2026-10-05T13:38:39.264Z"
+    },
+    "23": {
+      "fichier": "images/23.png",
+      "type": "P",
+      "taille": "1440×2560",
+      "duree": 53.4,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 3
+      },
+      "version": 1,
+      "date": "2026-10-05T13:39:34.637Z"
+    },
+    "24": {
+      "fichier": "images/24.png",
+      "type": "P",
+      "taille": "1440×2560",
+      "duree": 58.7,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 0
+      },
+      "version": 1,
+      "date": "2026-10-05T13:40:35.463Z"
+    },
+    "25": {
+      "fichier": "images/25.png",
+      "type": "N",
+      "taille": "1440×2560",
+      "duree": 40.4,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 1
+      },
+      "version": 1,
+      "date": "2026-10-05T13:41:16.722Z"
+    },
+    "26": {
+      "fichier": "images/26.png",
+      "type": "P",
+      "taille": "1440×2560",
+      "duree": 48.6,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 2
+      },
+      "version": 1,
+      "date": "2026-10-05T13:42:06.348Z"
+    },
+    "27": {
+      "fichier": "images/27.png",
+      "type": "P",
+      "taille": "1440×2560",
+      "duree": 40.8,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 1
+      },
+      "version": 1,
+      "date": "2026-10-05T13:42:48.783Z"
+    },
+    "28": {
+      "fichier": "images/28.png",
+      "type": "P",
+      "taille": "1440×2560",
+      "duree": 37,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 1
+      },
+      "version": 1,
+      "date": "2026-10-05T13:43:27.369Z"
+    },
+    "01": {
+      "fichier": "images/01.png",
+      "type": "P",
+      "taille": "1440×2560",
+      "duree": 38.2,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 3
+      },
+      "version": 2,
+      "date": "2026-10-05T13:54:38.438Z"
+    },
+    "02": {
+      "fichier": "images/02.png",
+      "type": "P",
+      "taille": "1440×2560",
+      "duree": 39,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 4
+      },
+      "version": 1,
+      "date": "2026-10-05T13:21:08.407Z"
+    },
+    "03": {
+      "fichier": "images/03.png",
+      "type": "N",
+      "taille": "1440×2560",
+      "duree": 30.6,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 1
+      },
+      "version": 1,
+      "date": "2026-10-05T13:21:41.807Z"
+    },
+    "04": {
+      "fichier": "images/04.png",
+      "type": "N",
+      "taille": "1440×2560",
+      "duree": 44.5,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 2
+      },
+      "version": 1,
+      "date": "2026-10-05T13:22:27.800Z"
+    },
+    "05": {
+      "fichier": "images/05.png",
+      "type": "N",
+      "taille": "1440×2560",
+      "duree": 45.6,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 1
+      },
+      "version": 1,
+      "date": "2026-10-05T13:23:14.404Z"
+    },
+    "06": {
+      "fichier": "images/06.png",
+      "type": "P",
+      "taille": "1440×2560",
+      "duree": 75.6,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 2
+      },
+      "version": 1,
+      "date": "2026-10-05T13:24:31.037Z"
+    },
+    "07": {
+      "fichier": "images/07.png",
+      "type": "P",
+      "taille": "1440×2560",
+      "duree": 81.6,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 1
+      },
+      "version": 1,
+      "date": "2026-10-05T13:25:54.355Z"
+    },
+    "08": {
+      "fichier": "images/08.png",
+      "type": "N",
+      "taille": "1440×2560",
+      "duree": 50,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 2
+      },
+      "version": 1,
+      "date": "2026-10-05T13:26:46.274Z"
+    },
+    "09": {
+      "fichier": "images/09.png",
+      "type": "P",
+      "taille": "1440×2560",
+      "duree": 62,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 0
+      },
+      "version": 1,
+      "date": "2026-10-05T13:27:50.411Z"
+    }
+  },
+  "essais": [
+    {
+      "numero": 1,
+      "modele": "seedream-4.5",
+      "ok": false,
+      "duree": 0,
+      "date": "2026-10-05T13:06:58.308Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "35df18bb98",
+      "erreur": "Cannot access 'dataUrl' before initialization"
+    },
+    {
+      "numero": 1,
+      "modele": "seedream-4.5",
+      "ok": false,
+      "duree": 4.2,
+      "date": "2026-10-05T13:07:09.619Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "35df18bb98",
+      "erreur": "HTTP 404 Your account 3005012948 has not activated the model seedream-4-5-251128. Please activate the model service in the Ark Console. Request id: 0217912056005400fff30dca92d5f275a0fb147aaa6e573387dcf"
+    },
+    {
+      "numero": 1,
+      "modele": "seedream-4.5",
+      "ok": false,
+      "duree": 2.6,
+      "date": "2026-10-05T13:18:48.474Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "35df18bb98",
+      "erreur": "HTTP 400 The parameter `output_format` specified in the request is not valid: the parameter `output_format` is not supported by the current model. Request id: 02179120630101522877b9ff06629ca98d99f0267ba452be05c18"
+    },
+    {
+      "numero": 1,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 61,
+      "date": "2026-10-05T13:19:59.060Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "35df18bb98",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 2,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 39,
+      "date": "2026-10-05T13:21:08.407Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "6cc4724a12",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 3,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 30.6,
+      "date": "2026-10-05T13:21:41.807Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "967b272122",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 4,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 44.5,
+      "date": "2026-10-05T13:22:27.800Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "0ef12f405c",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 5,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 45.6,
+      "date": "2026-10-05T13:23:14.404Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "7965da6919",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 6,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 75.6,
+      "date": "2026-10-05T13:24:31.037Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "1089cfa9cc",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 7,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 81.6,
+      "date": "2026-10-05T13:25:54.355Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "1c155f1958",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 8,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 50,
+      "date": "2026-10-05T13:26:46.274Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "2be9c89579",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 9,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 62,
+      "date": "2026-10-05T13:27:50.411Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "bea1920125",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 10,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 48.4,
+      "date": "2026-10-05T13:28:39.716Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "c1c0b59246",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 11,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 37.2,
+      "date": "2026-10-05T13:29:18.237Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "ddbab2fb9e",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 12,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 61.9,
+      "date": "2026-10-05T13:30:21.832Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "3e5b12100c",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 13,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 74.7,
+      "date": "2026-10-05T13:31:37.806Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "c9a262dc92",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 14,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 36.4,
+      "date": "2026-10-05T13:32:15.676Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "60bccd083f",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 15,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 35.7,
+      "date": "2026-10-05T13:32:53.841Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "999ea52bcd",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 16,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 51,
+      "date": "2026-10-05T13:33:46.972Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "07d8e0740a",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 17,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 45.8,
+      "date": "2026-10-05T13:34:34.504Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "9b06733aa5",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 18,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 43.2,
+      "date": "2026-10-05T13:35:19.695Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "f3c566ec20",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 19,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 44.1,
+      "date": "2026-10-05T13:36:05.639Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "716593ae1f",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 20,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 58.4,
+      "date": "2026-10-05T13:37:05.418Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "8675f49dda",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 21,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 45.5,
+      "date": "2026-10-05T13:37:52.011Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "ea5688f965",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 22,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 45.7,
+      "date": "2026-10-05T13:38:39.264Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "169bdd9d1a",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 23,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 53.4,
+      "date": "2026-10-05T13:39:34.637Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "a43d0430bc",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 24,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 58.7,
+      "date": "2026-10-05T13:40:35.463Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "340b9e27d7",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 25,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 40.4,
+      "date": "2026-10-05T13:41:16.722Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "6132a5e717",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 26,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 48.6,
+      "date": "2026-10-05T13:42:06.348Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "9006aad2bc",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 27,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 40.8,
+      "date": "2026-10-05T13:42:48.783Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "1baa34138f",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 28,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 37,
+      "date": "2026-10-05T13:43:27.369Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "7025d2870d",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 1,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 38.2,
+      "date": "2026-10-05T13:54:38.438Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "a8c757004f",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 10,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 40.7,
+      "date": "2026-10-05T13:55:21.166Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "36487fb3f6",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 21,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 51.5,
+      "date": "2026-10-05T13:56:14.521Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "f2bec1fcb8",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 10,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 49.6,
+      "date": "2026-10-05T14:04:32.165Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "f510f8159b",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 21,
+      "modele": "seedream-4.5",
+      "ok": true,
+      "duree": 40.5,
+      "date": "2026-10-05T14:05:14.926Z",
+      "refs": [
+        "pie-ref-face.jpg",
+        "pie-ref-livret.jpg",
+        "pie-ref-loupe.jpg"
+      ],
+      "promptSha": "39b51f98ad",
+      "taille": "1440×2560",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 14400,
+        "total_tokens": 14400
+      },
+      "texteDetecte": []
+    }
+  ]
+}

@@ -1,0 +1,2000 @@
+{
+  "modele": "opus",
+  "date": "2026-10-06T11:50:00.452Z",
+  "items": [
+    {
+      "video": "video-02-retractation",
+      "numero": 1,
+      "version": 2,
+      "type": "P",
+      "phrase": "Il y a un droit que presque tout le monde croit avoir.",
+      "scene": "Close-up: the magpie leaning toward the viewer, one gloved finger raised next to her face, the other gloved hand holding the lapel of her trench coat, a mysterious half-smile, as if about to reveal a secret. Soft gold spotlight.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 1,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "Côté droit de l'image, une grande aile bleu canard est déployée en éventail derrière l'épaule et sort largement sur le côté du manteau, jusqu'au bord droit. Côté gauche, un autre paquet de plumes pend sous la manche levée, comme un bras en plus."
+          }
+        ],
+        "commentaire": "La pie est conforme : bec gris foncé, fedora à plume, trench ceinturé, deux mains gantées et le geste du secret sous le projecteur. Mais ses ailes sortent sur les côtés au lieu de rester repliées dans le dos, avec une aile droite grande ouverte.",
+        "modele": "opus",
+        "duree": 12
+      },
+      "fichier": "video-02-retractation/images/01.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 2,
+      "version": 1,
+      "type": "P",
+      "phrase": "Et il n'existe pas.",
+      "scene": null,
+      "cadrage": null,
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 2,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "L'aile droite de la pie (à droite de l'image) sort du manteau au niveau de l'épaule et descend le long du flanc, par-dessus le trench, comme une cape. Côté gauche, des plumes bleues dépassent aussi sur le côté du corps, sous le bras. Les ailes ne sont donc pas repliées dans le dos."
+          }
+        ],
+        "commentaire": "La pie tient un parchemin qui part en poussière, ce qui illustre bien « il n'existe pas ». Les lignes du document sont ondulées et illisibles, et il n'y a aucune bordure. L'image est refusée à cause d'un seul défaut : les ailes sortent sur les côtés du manteau au lieu d'être repliées dans le dos.",
+        "modele": "opus",
+        "duree": 9.9
+      },
+      "fichier": "video-02-retractation/images/02.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 3,
+      "version": 1,
+      "type": "N",
+      "phrase": "Tu achètes quelque chose en magasin,",
+      "scene": "A young man with short brown hair, a mustard-yellow hoodie and jeans at a shop counter, a shopkeeper with a grey apron handing him a shopping bag. Small cozy shop, few shelves.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 3,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "autre",
+            "detail": "Le jeune homme se tient devant le comptoir, mais ses jambes s'arrêtent net vers le bas de l'image (y≈1290), sur la ligne du bas de la boutique. Il n'a ni bas des jambes ni pieds et semble flotter dans le vide."
+          },
+          {
+            "code": "autre",
+            "detail": "La boutique est dessinée comme un kiosque isolé qui flotte dans un ciel nocturne étoilé, sans sol ni décor. Ça ne correspond pas à l'intérieur de petite boutique chaleureuse demandé."
+          }
+        ],
+        "commentaire": "L'action est bien visible : le vendeur en tablier gris tend un sac au jeune homme en sweat moutarde, sans texte ni bordure. En revanche, le client est coupé net au niveau des jambes par le bas de la boutique, et la boutique flotte dans un ciel étoilé, ce qui rend la composition absurde.",
+        "modele": "opus",
+        "duree": 12.6
+      },
+      "fichier": "video-02-retractation/images/03.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 4,
+      "version": 1,
+      "type": "N",
+      "phrase": "tu rentres chez toi, et tu changes d'avis.",
+      "scene": "The same young man (short brown hair, mustard-yellow hoodie, jeans) sitting on a sofa at home, looking doubtfully at an open shopping bag and a folded sweater, hesitant expression.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 4,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "autre",
+            "detail": "Le pull plié posé sur le canapé, à droite, a un visage dessiné (deux yeux et une bouche inquiète). C'est un objet personnifié qui n'était pas demandé et qui fait penser à un personnage en plus."
+          },
+          {
+            "code": "autre",
+            "detail": "Le sac en papier, en bas à gauche, a deux jeux d'anses : le jeune homme tient une anse claire par le haut, et une autre anse noire est dessinée à plat sur la face avant du sac. C'est incohérent."
+          }
+        ],
+        "commentaire": "Le jeune homme au sweat moutarde, assis l'air hésitant devant le sac ouvert, illustre bien la phrase, et l'image n'a ni texte ni bordure. Mais le pull avec un visage et les anses en double sur le sac sont des incohérences visibles qui justifient un refus.",
+        "modele": "opus",
+        "duree": 11.1
+      },
+      "fichier": "video-02-retractation/images/04.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 5,
+      "version": 1,
+      "type": "N",
+      "phrase": "Tu te dis : pas grave, j'ai quatorze jours pour le rendre.",
+      "scene": "The same young man (short brown hair, mustard-yellow hoodie, jeans) relaxed on the sofa, shrugging with a carefree smile, a thought bubble above him showing a wall calendar with blank squares.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 5,
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "Le jeune homme au sweat moutarde est détendu sur le canapé, haussant les épaules avec le sourire, et une bulle de pensée montre un calendrier aux cases vides, sans texte ni chiffre (de simples tirets abstraits dans l'en-tête). Aucun cadre ni aucune pie ; la tête et les mains sont entières, seules les jambes sortent par le bord gauche, ce qui est acceptable pour ce cadrage.",
+        "modele": "opus",
+        "duree": 9.5
+      },
+      "fichier": "video-02-retractation/images/05.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 6,
+      "version": 1,
+      "type": "P",
+      "phrase": "Faux. En magasin, soldes ou pas,",
+      "scene": null,
+      "cadrage": null,
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 6,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "Les deux ailes bleu canard sortent sur les côtés du manteau, comme des bras en plus. À droite, l'aile part de l'épaule et descend en grand jusqu'au bord droit de l'image ; à gauche, elle dépasse sous le bras, derrière le coude."
+          },
+          {
+            "code": "anatomie",
+            "detail": "Le bas du manteau et les pattes de la pie apparaissent sous le plateau de verre, à l'intérieur de la vitrine, parmi les objets exposés en bas. Le corps semble donc traverser le comptoir."
+          },
+          {
+            "code": "main_hanche",
+            "detail": "La main gantée droite de la pie (à droite de l'image) est serrée en poing et tenue contre la taille, à hauteur de la ceinture et du bas du manteau."
+          }
+        ],
+        "commentaire": "L'action de la phrase est lisible : la pie, au comptoir d'un magasin, passe un doigt dans la poussière sur la vitrine. En revanche, ses ailes sortent sur les côtés, ses pattes passent à travers la vitrine en verre et l'un de ses poings est contre la taille.",
+        "modele": "opus",
+        "duree": 17
+      },
+      "fichier": "video-02-retractation/images/06.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 7,
+      "version": 1,
+      "type": "P",
+      "phrase": "la loi n'oblige pas le vendeur à reprendre ton article.",
+      "scene": null,
+      "cadrage": null,
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 7,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "À droite de l'image, l'aile gauche de la pie sort du manteau : elle part de l'épaule et pend le long du bras comme une cape. Côté gauche de l'image, une autre partie d'aile bleu canard dépasse sur le côté du corps, sous le bras qui pointe le livre."
+          }
+        ],
+        "commentaire": "Je refuse l'image n° 7 : les ailes de la pie sortent sur les côtés du manteau au lieu de rester repliées dans le dos. Le reste est conforme : bec gris, fedora à plume, trench, gants bleu canard, deux mains, texte du livre illisible, aucune bordure. L'action colle à la phrase (elle pointe un livre de loi).",
+        "modele": "opus",
+        "duree": 13.2
+      },
+      "fichier": "video-02-retractation/images/07.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 8,
+      "version": 1,
+      "type": "N",
+      "phrase": "S'il accepte de te l'échanger ou de te rembourser,",
+      "scene": "A shopkeeper with a grey apron behind the counter, smiling kindly and taking back a shopping bag from a young man in a mustard-yellow hoodie.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 8,
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "Le commerçant en tablier gris, souriant derrière le comptoir, reprend clairement le sac kraft que lui tend le jeune homme en sweat moutarde, et il n'y a pas de pie. Les affiches, l'enseigne et le ticket ne portent que des lignes abstraites, sans texte lisible ; les traits dorés en haut appartiennent à la devanture et ne forment pas une bordure de l'image. Les têtes, les mains et le sac sont entiers, même si le dos du jeune homme touche légèrement le bord droit.",
+        "modele": "opus",
+        "duree": 12.7
+      },
+      "fichier": "video-02-retractation/images/08.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 9,
+      "version": 1,
+      "type": "P",
+      "phrase": "c'est un geste commercial. Pas un droit.",
+      "scene": null,
+      "cadrage": null,
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 9,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "Les ailes ne sont pas repliées dans le dos. L'aile gauche s'ouvre largement sur le côté du corps et ses plumes sont coupées par le bord gauche de l'image. De l'autre côté, des plumes dépassent aussi sous le bras droit, à hauteur de la taille."
+          }
+        ],
+        "commentaire": "Image refusée à cause d'un seul défaut : les ailes sont déployées sur les côtés au lieu d'être repliées dans le dos. Tout le reste est conforme : le bec est gris, le costume est complet, la tache blanche est présente sur chaque épaule et la pie a bien deux mains. On voit aussi l'action : une main levée pour dire stop et, dans l'autre, un cadeau qui illustre le « geste commercial ».",
+        "modele": "opus",
+        "duree": 9.8
+      },
+      "fichier": "video-02-retractation/images/09.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 10,
+      "version": 3,
+      "type": "P",
+      "phrase": "Mais voilà le piège.",
+      "scene": "Dramatic close-up on the magpie's head and shoulders: she lifts the brim of her fedora with one gloved finger, eyes narrowing with a sharp look, a single gold spotlight from above, dark background.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 10,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "À droite de l'image, une grande aile bleu canard sort sur le côté, derrière l'épaule droite, de l'épaule jusqu'en bas du cadre. En bas à gauche, des plumes bleu canard dépassent aussi sous le bras gauche, sur le côté du manteau. Les ailes ne sont donc pas repliées dans le dos."
+          }
+        ],
+        "commentaire": "Image refusée : les ailes sortent sur les deux côtés du corps au lieu d'être repliées dans le dos. Le reste est conforme : bec gris, fedora avec plume, trench, gants bleu canard, taches blanches sur les deux épaules, bord du chapeau soulevé sous le spot doré, sans texte ni bordure.",
+        "modele": "opus",
+        "duree": 13.2
+      },
+      "fichier": "video-02-retractation/images/10.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 11,
+      "version": 1,
+      "type": "N",
+      "phrase": "Ces quatorze jours existent bien,",
+      "scene": "A large wall calendar with blank squares, one row of squares highlighted in soft gold, nothing written on it.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 11,
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "Calendrier à spirale vierge, entièrement visible sur fond bleu nuit, sans aucun chiffre, lettre ni symbole ; cinq cases d'une même rangée sont surlignées en doré (pas la rangée entière, mais c'est un détail secondaire). Pas de pie ni de cadre sur les bords, et le sujet n'est pas coupé.",
+        "modele": "opus",
+        "duree": 5.8
+      },
+      "fichier": "video-02-retractation/images/11.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 12,
+      "version": 1,
+      "type": "P",
+      "phrase": "mais seulement pour les achats à distance :",
+      "scene": null,
+      "cadrage": null,
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 12,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "Des plumes d'aile bleu canard sortent sur les deux côtés du corps : sous le bras qui tient la loupe (à gauche, au niveau de la taille) et à droite du manteau, au-dessus du carton. Elles ne sont pas repliées dans le dos."
+          },
+          {
+            "code": "sujet_coupe",
+            "detail": "Les grandes plumes noir et blanc en haut à droite touchent le bord droit et y sont coupées. L'ordinateur portable, objet central de la scène, est aussi coupé par le bord gauche."
+          }
+        ],
+        "commentaire": "La scène illustre bien les achats à distance avec l'ordinateur, la loupe et le colis, et la tenue de la pie est conforme. Mais les ailes dépassent sur les côtés du manteau, et les plumes de la pie ainsi que l'ordinateur sont coupés par les bords de l'image.",
+        "modele": "opus",
+        "duree": 19.3
+      },
+      "fichier": "video-02-retractation/images/12.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 13,
+      "version": 1,
+      "type": "P",
+      "phrase": "sur internet, par téléphone, ou quand un vendeur vient sonner chez toi.",
+      "scene": null,
+      "cadrage": null,
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 13,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "L'aile droite de la pie (côté droit de l'image) sort sur le côté du manteau, au niveau de l'épaule et du bras. Elle pend à l'extérieur du trench sur toute la hauteur du buste comme un membre en plus, au lieu d'être repliée dans le dos."
+          },
+          {
+            "code": "trench",
+            "detail": "Le trench est raccourci en veste qui s'arrête à la taille, sans ceinture visible. Le ventre blanc et le haut des pattes sont à découvert en dessous, ce qui s'éloigne nettement du trench beige ceinturé de la fiche."
+          }
+        ],
+        "commentaire": "L'action correspond à la phrase : un vendeur avec une mallette sonne à une porte pendant que la pie l'observe, cachée derrière un buisson. Pas de texte, de cadre ni de sujet coupé. L'image est refusée parce que l'aile droite sort sur le côté du manteau et que le trench est raccourci en veste sans ceinture.",
+        "modele": "opus",
+        "duree": 15.4
+      },
+      "fichier": "video-02-retractation/images/13.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 14,
+      "version": 1,
+      "type": "N",
+      "phrase": "Même dans les foires et les salons,",
+      "scene": "A busy trade fair hall seen from slightly above, rows of colorful stands with blank banners, small cartoon visitors walking in the aisles.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 14,
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "Hall de salon vu d'en haut, avec des stands colorés, des banderoles vierges (seulement des lignes ondulées) et de petits visiteurs dans les allées : la phrase est bien illustrée. On ne voit aucun texte, aucune pie et aucune bordure sur les quatre bords ; le visiteur coupé en bas à droite n'est qu'un figurant.",
+        "modele": "opus",
+        "duree": 9.3
+      },
+      "fichier": "video-02-retractation/images/14.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 15,
+      "version": 1,
+      "type": "N",
+      "phrase": "là où on se sent protégé,",
+      "scene": "A smiling salesman in a blue suit at a fair stand, shaking hands with a happy couple next to a shiny new sofa on display, everyone relaxed.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 15,
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "Le vendeur souriant en costume bleu serre la main du couple, détendu, sur un stand de salon à côté d'un canapé neuf et brillant. Les documents ne portent que des traits abstraits, l'enseigne ne montre que des lignes ondulées et aucun bord n'a de cadre. Seule l'extrémité droite du canapé est légèrement coupée, ce qui reste secondaire.",
+        "modele": "opus",
+        "duree": 10.2
+      },
+      "fichier": "video-02-retractation/images/15.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 16,
+      "version": 1,
+      "type": "P",
+      "phrase": "il n'y a aucun délai pour changer d'avis.",
+      "scene": null,
+      "cadrage": null,
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 16,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "Les ailes bleu canard sortent largement sur les côtés du manteau : une grande aile ouverte derrière l'épaule droite (à droite de l'image) et des plumes qui dépassent sous le bras gauche qui tient le sablier."
+          },
+          {
+            "code": "texte_lisible",
+            "detail": "Les enseignes des stands en haut de l'image portent des lettres stylisées : « Fraudri… » sur le panneau rouge en haut à droite et « …ume » sur le panneau bleu en haut à gauche."
+          }
+        ],
+        "commentaire": "La pie est conforme (bec gris, fedora à plume, trench ceinturé, gants bleu canard, deux mains) et le sablier illustre la notion de délai. L'image est refusée à cause des ailes déployées sur les côtés et du texte visible sur les enseignes en haut.",
+        "modele": "opus",
+        "duree": 7.4
+      },
+      "fichier": "video-02-retractation/images/16.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 17,
+      "version": 1,
+      "type": "P",
+      "phrase": "Sauf dans un cas que les vendeurs oublient souvent de mentionner.",
+      "scene": null,
+      "cadrage": null,
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 17,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "Une touffe de plumes bleu canard pend sous la manche gauche (côté gauche de l'image, sous le coude, vers le milieu-bas) et d'autres plumes sortent près de la ceinture : l'aile sort sur le côté du corps et du manteau au lieu de rester repliée dans le dos."
+          },
+          {
+            "code": "sujet_coupe",
+            "detail": "La pie est coupée par le bord droit : l'épaule droite (avec sa tache blanche), le haut de l'aile et le côté du trench sortent du cadre, et le deuxième bras et sa main ne sont pas visibles."
+          }
+        ],
+        "commentaire": "L'action passe bien : la pie fait une confidence derrière sa main gantée, dans le dos du vendeur. Mais une aile dépasse sur le côté, sous le bras, et le bord droit coupe le personnage. Bec, fedora, trench et gants sont conformes, et je ne vois ni texte ni bordure.",
+        "modele": "opus",
+        "duree": 18.6
+      },
+      "fichier": "video-02-retractation/images/17.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 18,
+      "version": 1,
+      "type": "N",
+      "phrase": "Si tu finances ton achat",
+      "scene": "A young man in a mustard-yellow hoodie in a furniture store, looking at a big sofa with a large blank price tag hanging from it, hesitating, hand on his chin.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 18,
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "Le jeune homme en sweat moutarde, la main sur le menton, hésite devant un canapé qui porte une grande étiquette vierge : la scène est bien lisible, sans pie, sans texte lisible (seulement des traits abstraits sur les petites étiquettes d'étagère) et sans bordure. Le canapé est coupé par le bord gauche et le personnage est cadré depuis les genoux, mais le personnage et l'étiquette restent entiers, ce qui est acceptable.",
+        "modele": "opus",
+        "duree": 9.7
+      },
+      "fichier": "video-02-retractation/images/18.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 19,
+      "version": 1,
+      "type": "N",
+      "phrase": "avec un crédit signé sur place,",
+      "scene": "The young man in a mustard-yellow hoodie signing a long contract made of blank lines at a store desk, a salesman in a blue suit leaning over and holding out the pen with an eager smile.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 19,
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "Le jeune homme en sweat moutarde signe un long contrat sans aucun texte (seulement des lignes, des cases et des traits ondulés). Le vendeur en costume bleu se penche avec un grand sourire et tend un stylo. Il n'y a pas de pie, pas de texte lisible ni de bordure : les montants dorés sur les côtés font partie des étagères du magasin. Les têtes et les mains sont entières.",
+        "modele": "opus",
+        "duree": 10.1
+      },
+      "fichier": "video-02-retractation/images/19.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 20,
+      "version": 1,
+      "type": "P",
+      "phrase": "tu as quatorze jours pour annuler ce crédit.",
+      "scene": null,
+      "cadrage": null,
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 20,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "texte_lisible",
+            "detail": "En haut de la page du calendrier, on lit des caractères chinois (« 一 », « 二 », « 三 », « 五 », « 六 ») au-dessus de la grille des jours."
+          },
+          {
+            "code": "ailes_deployees",
+            "detail": "À droite de l'image, l'aile bleu canard sort entièrement sur le côté du manteau, sous l'épaule, et pend le long du corps comme une cape au lieu de rester repliée dans le dos."
+          },
+          {
+            "code": "sujet_coupe",
+            "detail": "Le calendrier, l'objet central de la scène, est coupé par le bord gauche de l'image : une partie de la page et de la reliure à spirale sort du cadre."
+          }
+        ],
+        "commentaire": "La pie entoure bien une date sur le calendrier, ce qui illustre le délai de quatorze jours, et sa tenue est conforme. Mais le calendrier porte des caractères écrits, l'aile droite sort sur le côté du manteau et le calendrier est coupé par le bord gauche.",
+        "modele": "opus",
+        "duree": 11.8
+      },
+      "fichier": "video-02-retractation/images/20.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 21,
+      "version": 3,
+      "type": "P",
+      "phrase": "Et quand le crédit tombe, la vente tombe avec.",
+      "scene": "The magpie, seen at mid-body, carefully pulling one blank card from the bottom of a tall house of cards with both gloved hands; the whole house of cards is collapsing, and a paper shopping bag sitting on top of it tumbles down with the falling cards. All cards are completely blank, plain cream color, no symbols.",
+      "romain": "refus",
+      "statutRomain": "acceptée_par_defaut",
+      "raison": "acceptée faute de mieux : cartes avec symboles (cœurs/piques), le château ne s'écroule pas, la pie flotte au-dessus",
+      "codesRomain": [
+        "anatomie",
+        "symboles_objet",
+        "action_absente"
+      ],
+      "verif": {
+        "numero": 21,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "symboles_objet",
+            "detail": "Les cartes du château ne sont pas vierges : piques et carreaux rouges/noirs sur les faces visibles à tous les étages et sur les cartes au sol, et dos rouges à motifs."
+          },
+          {
+            "code": "texte_lisible",
+            "detail": "Les coins des cartes portent des index chiffrés ou des lettres (par ex. « 2 », « 6 », « 4 » dans les coins des cartes à pique et à carreau)."
+          },
+          {
+            "code": "action_absente",
+            "detail": "Le château de cartes reste droit et intact au lieu de s'effondrer. Le sac en papier est déjà au sol en bas à gauche, il ne se trouve pas sur le château et ne tombe pas avec les cartes. La carte vierge est tirée du sommet, pas de la base."
+          },
+          {
+            "code": "ailes_deployees",
+            "detail": "Les deux ailes bleu canard sortent nettement sur les côtés du trench, à gauche et à droite du corps, au lieu de rester repliées dans le dos."
+          },
+          {
+            "code": "anatomie",
+            "detail": "La pie flotte en l'air au-dessus du château de cartes : on ne voit ni pattes ni appui, la queue pend dans le vide et le bas du manteau repose sur le sommet du château."
+          }
+        ],
+        "commentaire": "Image refusée. Les cartes portent des symboles et des chiffres, le château ne s'effondre pas et le sac ne tombe pas du haut. En plus, les ailes sortent sur les côtés et la pie flotte sans appui.",
+        "modele": "opus",
+        "duree": 11.8
+      },
+      "fichier": "video-02-retractation/images/21.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 22,
+      "version": 1,
+      "type": "P",
+      "phrase": "Un dernier conseil. Avant de payer,",
+      "scene": null,
+      "cadrage": null,
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 22,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "cadre_bordure",
+            "detail": "Un fin liseré beige longe les quatre bords de l'image, à quelques pixels du bord."
+          },
+          {
+            "code": "main_hanche",
+            "detail": "La main gantée droite de la pie (côté droit de l'image) est posée en poing sur la hanche, au niveau de la ceinture."
+          },
+          {
+            "code": "ailes_deployees",
+            "detail": "Les ailes ne sont pas repliées dans le dos : une grande aile s'ouvre derrière l'épaule droite (côté droit de l'image) et des plumes d'aile sortent sous le bras levé, à gauche du manteau."
+          },
+          {
+            "code": "sujet_coupe",
+            "detail": "Le bas de l'image coupe les pattes : on ne voit pas les pieds, alors que la pie est cadrée presque en pied."
+          }
+        ],
+        "commentaire": "L'action « un dernier conseil », avec l'index levé, est bien rendue, et le costume ainsi que le bec gris sont conformes. Je refuse quand même l'image : il y a un cadre fin sur les quatre bords, une main posée sur la hanche, des ailes déployées sur les côtés et des pattes coupées en bas.",
+        "modele": "opus",
+        "duree": 10.3
+      },
+      "fichier": "video-02-retractation/images/22.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 23,
+      "version": 1,
+      "type": "P",
+      "phrase": "demande au magasin ce qu'il accepte comme retour.",
+      "scene": null,
+      "cadrage": null,
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 23,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "L'aile gauche de l'image (côté droit de la pie) sort entièrement sur le côté du manteau et pend le long du corps comme une cape. L'autre aile dépasse aussi sous le bras gauche de l'image, à hauteur de la ceinture."
+          },
+          {
+            "code": "anatomie",
+            "detail": "Les pattes de la pie sont visibles au-dessus du plateau du comptoir, mais ses serres apparaissent à l'intérieur de la vitrine réfrigérée, en bas au centre, derrière la vitre et au milieu des produits. Le corps traverse donc le meuble."
+          }
+        ],
+        "commentaire": "Image refusée pour deux défauts : une aile sort largement sur le côté du manteau, et les serres de la pie apparaissent à l'intérieur de la vitrine alors que ses pattes sont au-dessus du comptoir. Le reste est conforme : bec gris, fedora à plume, trench, gants bleu canard, aucun texte, aucun cadre, et l'action de questionner le vendeur avec un carnet est bien lisible.",
+        "modele": "opus",
+        "duree": 11.7
+      },
+      "fichier": "video-02-retractation/images/23.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 24,
+      "version": 1,
+      "type": "P",
+      "phrase": "Et fais-le écrire sur ton ticket.",
+      "scene": null,
+      "cadrage": null,
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 24,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "Les ailes bleu canard sortent nettement sur les côtés du corps : à droite de l'image, un grand éventail de plumes s'ouvre derrière l'épaule et dépasse largement le manteau ; à gauche, des plumes sortent sous le bras qui tient le ticket, au-delà du manteau. Elles ne sont pas repliées dans le dos."
+          }
+        ],
+        "commentaire": "L'action est claire : une main humaine écrit au stylo sur le ticket tenu par la pie, et le ticket ne porte que des lignes et des traits ondulés. Le costume est conforme (bec gris, fedora à plume, trench, gants bleu canard, taches blanches aux deux épaules), mais je refuse l'image parce que les ailes sont déployées sur les côtés au lieu d'être repliées dans le dos.",
+        "modele": "opus",
+        "duree": 15.3
+      },
+      "fichier": "video-02-retractation/images/24.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 25,
+      "version": 1,
+      "type": "N",
+      "phrase": "Le jour où tu changes d'avis,",
+      "scene": "The young man (short brown hair, mustard-yellow hoodie, jeans) at home with the shopping bag, now holding up a long receipt with a confident smile.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 25,
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "Le jeune homme en sweat moutarde et jean brandit un long ticket avec un sourire assuré. Le ticket ne porte que des lignes, des vagues et des cases vides, sans aucun texte lisible. On ne voit ni pie, ni cadre, ni personnage coupé. Le sac de courses est absent, mais c'est un détail secondaire et le cadrage plus serré reste acceptable.",
+        "modele": "opus",
+        "duree": 8.2
+      },
+      "fichier": "video-02-retractation/images/25.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 26,
+      "version": 1,
+      "type": "P",
+      "phrase": "ce ne sera plus un geste commercial.",
+      "scene": null,
+      "cadrage": null,
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 26,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "À droite de l'image, au-dessus de l'épaule droite de la pie, les longues plumes bleu canard sont ouvertes en grand éventail et dépassent largement du manteau sur le côté. Une deuxième série de pointes sort aussi sur le côté vers la mi-hauteur. Les ailes ne sont donc pas repliées dans le dos."
+          }
+        ],
+        "commentaire": "Je refuse l'image à cause d'un seul défaut : l'aile est ouverte en éventail au-dessus de l'épaule droite au lieu d'être repliée dans le dos. Le reste est conforme : bec gris, fedora avec plume, trench beige ceinturé, gant bleu canard, aucun texte ni cadre, et le geste de poser un cadeau sur le comptoir illustre bien la phrase.",
+        "modele": "opus",
+        "duree": 16.6
+      },
+      "fichier": "video-02-retractation/images/26.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 27,
+      "version": 1,
+      "type": "P",
+      "phrase": "Ce sera leur engagement.",
+      "scene": null,
+      "cadrage": null,
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 27,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "À droite de l'image, l'aile bleu canard sort hors du manteau, depuis l'épaule, et pend le long du flanc comme un bras ou une cape en plus. À gauche, des pointes de plumes bleues dépassent aussi sur le côté, sous la manche. Les ailes ne sont pas repliées dans le dos."
+          }
+        ],
+        "commentaire": "La pie scelle un parchemin à la cire, ce qui illustre bien « leur engagement ». Le costume, le bec et les deux mains sont conformes. L'image est refusée parce que l'aile droite sort sur le côté du manteau au lieu de rester repliée dans le dos.",
+        "modele": "opus",
+        "duree": 11.7
+      },
+      "fichier": "video-02-retractation/images/27.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 28,
+      "version": 1,
+      "type": "P",
+      "phrase": "Et toi, un vendeur t'a déjà refusé un retour ?",
+      "scene": null,
+      "cadrage": null,
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 28,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "Côté droit de l'image (épaule gauche de la pie) : la grande aile bleu canard sort largement sur le côté du corps. Elle s'étale en éventail de l'épaule jusqu'au comptoir et retombe par-dessus la manche du trench, au lieu d'être repliée dans le dos avec seulement les pointes visibles."
+          }
+        ],
+        "commentaire": "La pie est conforme à sa fiche (bec gris foncé, fedora à plume, trench ceinturé, gants bleu canard, deux mains sur les genoux, tache blanche sur chaque épaule) et la scène de boutique convient à la phrase. Mais son aile droite est déployée sur le côté du corps, ce qui entraîne le refus.",
+        "modele": "opus",
+        "duree": 15.7
+      },
+      "fichier": "video-02-retractation/images/28.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 1,
+      "version": 1,
+      "type": "P",
+      "phrase": "Il y a un droit que presque tout le monde croit avoir.",
+      "scene": null,
+      "cadrage": null,
+      "romain": "refus",
+      "statutRomain": "refus",
+      "raison": "tache blanche sur une seule épaule + ailes qui sortent sur les côtés + main sur la hanche",
+      "codesRomain": [
+        "taches_epaules",
+        "ailes_deployees",
+        "main_hanche"
+      ],
+      "verif": {
+        "numero": 1,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "main_hanche",
+            "detail": "La main gantée gauche de la pie (à droite de l'image) est posée en poing sur la hanche, au niveau de la ceinture du trench."
+          },
+          {
+            "code": "ailes_deployees",
+            "detail": "Les ailes sortent sur les côtés du corps : à gauche de l'image, des plumes bleu canard dépassent sous le bras levé, le long du manteau ; à droite, l'aile s'étale en éventail largement à côté du manteau, au lieu de rester repliée dans le dos."
+          }
+        ],
+        "commentaire": "La pie est fidèle à sa fiche (bec gris, fedora à plume, trench beige, gants bleu canard) et son index levé illustre bien la phrase. L'image est quand même refusée pour deux défauts : une main posée sur la hanche et des ailes qui sortent sur les côtés du corps.",
+        "modele": "opus",
+        "duree": 10.2
+      },
+      "fichier": "video-02-retractation/images/refusees/01-v1.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 10,
+      "version": 1,
+      "type": "P",
+      "phrase": "Mais voilà le piège.",
+      "scene": null,
+      "cadrage": null,
+      "romain": "refus",
+      "statutRomain": "refus",
+      "raison": "tache blanche sur une seule épaule + ailes qui sortent sur les côtés",
+      "codesRomain": [
+        "taches_epaules",
+        "ailes_deployees"
+      ],
+      "verif": {
+        "numero": 10,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "À droite de l'image, l'aile est largement ouverte sur le côté du manteau, avec de grandes plumes bleu canard en éventail jusqu'au bord droit. Elle recouvre aussi la manche, la tache blanche reposant par-dessus le bras. À gauche, une autre aile dépasse sous le bras levé, sur le côté du corps."
+          },
+          {
+            "code": "action_absente",
+            "detail": "La phrase « Mais voilà le piège » n'est pas illustrée : aucun piège, aucun objet et aucune situation de piège n'est visible. La pie se contente de toucher son chapeau sous une lampe, sur un fond vide."
+          }
+        ],
+        "commentaire": "L'image est refusée pour deux défauts. Les ailes sortent sur les côtés du manteau, alors qu'elles devraient être repliées dans le dos, et aucun piège n'est montré pour illustrer la phrase. Le reste est conforme : bec gris foncé, fedora à plume, trench ceinturé, deux mains gantées, aucun texte et aucun cadre.",
+        "modele": "opus",
+        "duree": 11.8
+      },
+      "fichier": "video-02-retractation/images/refusees/10-v1.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 21,
+      "version": 1,
+      "type": "P",
+      "phrase": "Et quand le crédit tombe, la vente tombe avec.",
+      "scene": null,
+      "cadrage": null,
+      "romain": "refus",
+      "statutRomain": "refus",
+      "raison": "domino avec des points, ne tombe pas sur le sac : l'action de la phrase n'est pas montrée",
+      "codesRomain": [
+        "symboles_objet",
+        "action_absente"
+      ],
+      "verif": {
+        "numero": 21,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "L'aile gauche de la pie (à droite de l'image) sort largement sur le côté du manteau, de l'épaule jusqu'au bas du dos, comme une cape ajoutée, au lieu de rester repliée derrière avec seulement la pointe qui dépasse."
+          },
+          {
+            "code": "action_absente",
+            "detail": "Rien ne tombe : le domino (le crédit) tient debout, la pie le maintient même des deux mains, et le sac (la vente) est simplement appuyé contre sa base. La chute en chaîne de la phrase ne se voit pas."
+          },
+          {
+            "code": "symboles_objet",
+            "detail": "Le grand domino porte des points noirs : un en haut à gauche, trois ou quatre en bas derrière le sac. En général, la série veut des dominos vierges."
+          }
+        ],
+        "commentaire": "La pie est fidèle à sa fiche (bec gris foncé, fedora à plume, trench ceinturé, gants bleu canard, deux mains), mais une aile sort sur le côté du manteau et l'image ne montre aucune chute : le domino est tenu debout et le sac est posé contre lui. Les points sur le domino posent aussi problème.",
+        "modele": "opus",
+        "duree": 15.3
+      },
+      "fichier": "video-02-retractation/images/refusees/21-v1.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 10,
+      "version": 2,
+      "type": "P",
+      "phrase": "Mais voilà le piège.",
+      "scene": null,
+      "cadrage": null,
+      "romain": "refus",
+      "statutRomain": "refus",
+      "raison": "cadre/bordure autour de l'image + ailes qui sortent sur les côtés (plan en pied)",
+      "codesRomain": [
+        "ailes_deployees",
+        "cadre_bordure"
+      ],
+      "verif": {
+        "numero": 10,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "cadre_bordure",
+            "detail": "Un fin liseré doré avec des ornements aux coins longe les quatre bords de l'image."
+          },
+          {
+            "code": "ailes_deployees",
+            "detail": "Les ailes sortent sur les côtés du corps au lieu d'être repliées dans le dos : à gauche, une aile bleu canard dépasse sous le bras levé ; à droite, une grande aile en éventail s'ouvre à côté du manteau et ses plumes blanches et noires recouvrent la manche, à l'extérieur du trench."
+          },
+          {
+            "code": "action_absente",
+            "detail": "La phrase « Mais voilà le piège » n'est pas illustrée : il n'y a aucun piège ni aucun élément qui le désigne, la pie touche seulement son chapeau sous une lampe, sur un fond vide."
+          }
+        ],
+        "commentaire": "La tenue, le bec gris et les deux mains sont conformes, mais l'image est refusée pour trois défauts. Un liseré doré encadre l'image, les ailes s'ouvrent sur les côtés et aucun piège n'est montré.",
+        "modele": "opus",
+        "duree": 10.9
+      },
+      "fichier": "video-02-retractation/images/refusees/10-v2.png"
+    },
+    {
+      "video": "video-02-retractation",
+      "numero": 21,
+      "version": 2,
+      "type": "P",
+      "phrase": "Et quand le crédit tombe, la vente tombe avec.",
+      "scene": null,
+      "cadrage": null,
+      "romain": "refus",
+      "statutRomain": "refus",
+      "raison": "main sur la hanche + petits dominos avec des points",
+      "codesRomain": [
+        "main_hanche",
+        "symboles_objet"
+      ],
+      "verif": {
+        "numero": 21,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "main_hanche",
+            "detail": "La main gantée gauche de la pie (côté droit de l'image) est posée sur sa hanche, au niveau de la ceinture du trench."
+          },
+          {
+            "code": "ailes_deployees",
+            "detail": "Les ailes ne sont pas repliées dans le dos : à droite de l'image, une grande aile s'ouvre en éventail derrière l'épaule et sur le côté du manteau. À gauche, une autre aile sort sous le bras tendu, sur le flanc du trench."
+          },
+          {
+            "code": "symboles_objet",
+            "detail": "Le petit domino qui tombe près de la main tendue porte des points noirs (deux groupes de points de part et d'autre de la barre), alors que l'autre domino est vierge."
+          }
+        ],
+        "commentaire": "Je refuse cette image. La chute du sac et du domino illustre bien la phrase, et le bec, le chapeau, le trench, les gants et les bords de l'image sont conformes. En revanche, la pie a une main sur la hanche, ses ailes sont déployées sur les côtés et un domino porte des points.",
+        "modele": "opus",
+        "duree": 12.8
+      },
+      "fichier": "video-02-retractation/images/refusees/21-v2.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 1,
+      "version": 2,
+      "type": "P",
+      "phrase": "Quand un achat tombe en panne,",
+      "scene": "The magpie standing next to a counter, looking at a broken toaster with a small puff of smoke coming out of it, one eyebrow raised, one gloved hand pointing at it.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 1,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "L'aile gauche de la pie (à droite de l'image) sort sur le côté du manteau, à hauteur de la taille. Elle est ouverte en éventail comme un membre en plus au lieu d'être repliée dans le dos."
+          },
+          {
+            "code": "ailes_irisees",
+            "detail": "Cette même aile est irisée et brillante, avec des reflets cyan, bleu et vert dégradés, au lieu d'un bleu canard mat en aplat."
+          },
+          {
+            "code": "texte_lisible",
+            "detail": "Sur la face avant du grille-pain, en bas à droite près du bouton, on voit de petites lettres (du genre « UOR »). Une petite étiquette marquée se trouve aussi à gauche du grille-pain."
+          }
+        ],
+        "commentaire": "La scène est bien illustrée : le grille-pain cassé fume et la pie le désigne de sa main gantée. Mais une aile irisée sort déployée sur le côté du manteau et des lettres sont visibles sur le grille-pain.",
+        "modele": "opus",
+        "duree": 11.2
+      },
+      "fichier": "video-03-garantie/images/01.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 2,
+      "version": 1,
+      "type": "P",
+      "phrase": "beaucoup de vendeurs ont une phrase toute prête. Et elle est fausse.",
+      "scene": "The magpie on one side, pointing at a smug salesman in a blue suit standing behind a shop counter, with a big empty speech bubble above him.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 2,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "main_hanche",
+            "detail": "La main gantée gauche de la pie (à gauche de l'image) est posée sur la hanche, au niveau de la ceinture du trench."
+          },
+          {
+            "code": "ailes_deployees",
+            "detail": "L'aile gauche sort largement sur le côté du manteau (grandes plumes bleu canard étalées à gauche, de l'épaule jusqu'à la hanche) au lieu d'être repliée dans le dos."
+          },
+          {
+            "code": "taches_epaules",
+            "detail": "Seule l'épaule à gauche de l'image a sa tache blanche ; l'épaule visible du bras qui pointe (côté vendeur) n'en a pas."
+          },
+          {
+            "code": "sujet_coupe",
+            "detail": "La grande bulle vide, objet central de la scène, est coupée par le bord droit de l'image ; la queue et l'aile de la pie sont aussi coupées par le bord gauche."
+          }
+        ],
+        "commentaire": "La scène se lit bien (la pie désigne un vendeur suffisant en costume bleu derrière son comptoir, sous une bulle vide), mais la pie a une main sur la hanche, une aile qui déborde sur le côté et une tache d'épaule en moins. En plus, la bulle sort du cadre à droite.",
+        "modele": "opus",
+        "duree": 14
+      },
+      "fichier": "video-03-garantie/images/02.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 3,
+      "version": 1,
+      "type": "N",
+      "phrase": "« Voyez avec le fabricant. »",
+      "scene": "A salesman in a blue suit behind a shop counter, pointing his thumb over his shoulder toward a small distant factory on the horizon, with a dismissive smile.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 3,
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "Le vendeur en costume bleu, derrière son comptoir et avec un sourire narquois, montre du doigt la petite usine qui fume à l'horizon à droite : la phrase est bien illustrée, même s'il pointe l'index et non le pouce par-dessus l'épaule. L'image ne contient ni texte ni pie, et je n'ai vu aucun cadre sur les quatre bords (les traits verticaux en bas sont les portes du comptoir) ; le personnage n'est pas coupé.",
+        "modele": "opus",
+        "duree": 11.6
+      },
+      "fichier": "video-03-garantie/images/03.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 4,
+      "version": 2,
+      "type": "N",
+      "phrase": "Tu repars avec ton carton sous le bras,",
+      "scene": "A young man with short brown hair, a mustard-yellow hoodie and jeans walking out of a shop with a cardboard box under his arm, sad face. The shop has no sign and no lettering anywhere.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 4,
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "Le jeune homme brun au sweat moutarde et en jean sort d'une porte en pierre, l'air triste, avec son carton tenu contre la hanche. On le voit en entier, sans texte, sans pie et sans bordure sur les quatre bords. Le décor ressemble plus à un portique qu'à une boutique, mais c'est un écart secondaire.",
+        "modele": "opus",
+        "duree": 8.8
+      },
+      "fichier": "video-03-garantie/images/04.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 5,
+      "version": 1,
+      "type": "N",
+      "phrase": "et tu te débrouilles seul.",
+      "scene": "The same young man (short brown hair, mustard-yellow hoodie, jeans) sitting alone at a kitchen table next to a broken toaster, holding a phone to his ear, tired, waiting on hold.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 5,
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "Le jeune homme en sweat moutarde est assis seul à la table, le téléphone à l'oreille, l'air las, à côté d'un grille-pain cassé : la scène est lisible. Il n'y a ni texte, ni pie, ni cadre, et le sujet n'est pas coupé. Seul le bout des chaussures touche le bas de l'image, ce qui reste acceptable pour ce cadrage.",
+        "modele": "opus",
+        "duree": 8.7
+      },
+      "fichier": "video-03-garantie/images/05.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 6,
+      "version": 1,
+      "type": "P",
+      "phrase": "Sauf que la loi dit l'inverse.",
+      "scene": "The magpie standing confidently, holding up a small gold scale of justice in one gloved hand, the other hand raised with one finger up.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 6,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "À droite de l'image, l'aile bleu canard sort largement sur le côté du manteau, sous le bras levé, plumes en éventail à hauteur de la ceinture. Elle n'est pas repliée dans le dos."
+          }
+        ],
+        "commentaire": "L'image est refusée pour un seul défaut : à droite, l'aile sort en éventail sur le côté du manteau au lieu de rester repliée dans le dos. Tout le reste est conforme : la pie tient bien la balance dorée et lève un doigt, son costume correspond à sa fiche, elle n'est pas coupée et il n'y a ni texte ni bordure.",
+        "modele": "opus",
+        "duree": 8.6
+      },
+      "fichier": "video-03-garantie/images/06.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 7,
+      "version": 1,
+      "type": "P",
+      "phrase": "Pour un produit neuf, acheté en magasin ou sur internet,",
+      "scene": "The magpie standing between a small shop front on the left and a laptop with a cardboard delivery box on the right, pointing at both with her gloved hands.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 7,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "À gauche du corps (côté gauche de l'image), une aile bleu canard sort largement sur le côté du manteau, derrière le bras tendu vers la boutique : elle n'est pas repliée dans le dos."
+          },
+          {
+            "code": "sujet_coupe",
+            "detail": "L'ordinateur portable et le carton de livraison, l'un des deux objets montrés, sont coupés par le bord droit : on ne voit qu'une partie de l'écran et du carton."
+          }
+        ],
+        "commentaire": "L'action est bien illustrée : la pie, qui porte toute sa tenue, montre d'un côté la boutique et de l'autre le portable posé sur le carton. Je refuse quand même l'image parce qu'une aile dépasse sur le côté gauche du manteau, et que le portable et le carton sont coupés par le bord droit.",
+        "modele": "opus",
+        "duree": 14
+      },
+      "fichier": "video-03-garantie/images/07.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 8,
+      "version": 2,
+      "type": "P",
+      "phrase": "c'est le vendeur qui doit régler le problème.",
+      "scene": "The magpie pointing firmly at a surprised salesman in a blue suit behind a shop counter; both seen whole, empty space around them. The shop has no sign and no lettering anywhere.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 8,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "À droite de l'image, à hauteur de la ceinture, une aile bleu canard sort franchement sur le côté du trench, plumes écartées, et s'étend jusqu'au bord droit au lieu de rester repliée dans le dos."
+          }
+        ],
+        "commentaire": "L'action est bien rendue : la pie montre fermement du doigt le vendeur surpris en costume bleu derrière son comptoir, et la tenue est conforme (bec gris, fedora à plume, gants bleu canard, deux mains). L'image est refusée parce qu'une aile sort sur le côté du manteau et paraît déployée, alors qu'elle devrait rester repliée dans le dos.",
+        "modele": "opus",
+        "duree": 12.1
+      },
+      "fichier": "video-03-garantie/images/08.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 9,
+      "version": 1,
+      "type": "P",
+      "phrase": "Pas la marque. Pendant deux ans.",
+      "scene": "The magpie holding up two blank wall calendars, one in each gloved hand, with a knowing look.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 9,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "texte_lisible",
+            "detail": "Les en-têtes des deux calendriers affichent des chiffres lisibles (« 1 », « 11 », « 18 », « 20 », « 9 », « 73 », « 59 »…) au-dessus des grilles."
+          },
+          {
+            "code": "symboles_objet",
+            "detail": "Les calendriers devaient être vierges, mais leurs bandeaux d'en-tête portent des chiffres et des petits signes."
+          },
+          {
+            "code": "ailes_deployees",
+            "detail": "L'aile bleu canard ressort largement sur le côté droit de l'image, derrière l'épaule, à l'horizontale, au lieu de rester repliée dans le dos."
+          }
+        ],
+        "commentaire": "La pie est conforme à sa fiche (bec gris foncé, fedora à plume, trench, gants bleu canard, taches blanches aux deux épaules), et rien ne longe les bords. Mais les calendriers portent des chiffres lisibles, et une aile ressort sur le côté droit du corps.",
+        "modele": "opus",
+        "duree": 7.3
+      },
+      "fichier": "video-03-garantie/images/09.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 10,
+      "version": 1,
+      "type": "P",
+      "phrase": "Même si la panne arrive au bout de vingt mois.",
+      "scene": "The magpie standing next to a tall hourglass almost empty, a broken toaster at its foot, one gloved hand on the hourglass, reassuring smile.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 10,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "À droite de l'image, l'aile bleu canard sort largement sur le côté du corps, au niveau de l'épaule droite de la pie. Elle est ouverte en éventail au lieu d'être repliée dans le dos derrière le manteau."
+          }
+        ],
+        "commentaire": "L'image est refusée pour un seul défaut : l'aile droite est déployée sur le côté au lieu d'être repliée dans le dos. Le reste est conforme : la pie porte le chapeau, le trench et les gants demandés, elle a une tache blanche sur chaque épaule, une main sur le sablier et un grille-pain cassé à ses pieds, sans texte ni bordure.",
+        "modele": "opus",
+        "duree": 12.6
+      },
+      "fichier": "video-03-garantie/images/10.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 11,
+      "version": 1,
+      "type": "P",
+      "phrase": "Ça s'appelle la garantie légale de conformité.",
+      "scene": null,
+      "cadrage": null,
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 11,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "À droite de l'image, l'aile bleu canard sort franchement sur le côté du corps, derrière le bras droit. Elle dépasse largement du manteau, comme une aile à moitié ouverte, au lieu d'être repliée dans le dos avec seulement les pointes visibles."
+          }
+        ],
+        "commentaire": "Le bouclier doré vierge illustre bien la garantie, et la fiche de la pie est respectée : bec gris foncé, fedora avec plume, trench, gants bleu canard, tache blanche visible sur l'épaule droite. En revanche, l'aile droite déborde sur le côté du corps, ce qui impose un refus.",
+        "modele": "opus",
+        "duree": 9.5
+      },
+      "fichier": "video-03-garantie/images/11.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 12,
+      "version": 1,
+      "type": "P",
+      "phrase": "Et tu n'as même pas à prouver",
+      "scene": "The magpie tossing a pile of blank paper documents into the air with both gloved hands, carefree look.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 12,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "L'aile bleu canard sort largement sur le côté droit du corps (à droite de l'image, au niveau de la taille) : elle s'étale hors du manteau, déployée en éventail, au lieu de rester repliée dans le dos."
+          }
+        ],
+        "commentaire": "L'action se lit bien : la pie lance des feuilles vierges en l'air avec ses deux mains gantées (les feuilles ne portent que des lignes ondulées), et sa tenue est conforme. Je refuse quand même l'image, car l'aile sort nettement sur le côté du corps, déployée en éventail hors du manteau.",
+        "modele": "opus",
+        "duree": 10
+      },
+      "fichier": "video-03-garantie/images/12.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 13,
+      "version": 1,
+      "type": "N",
+      "phrase": "que le défaut était là au départ.",
+      "scene": "A broken toaster alone on a shop counter under a spotlight, a small crack and a thin wisp of smoke.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 13,
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "Le grille-pain fissuré est seul sur le comptoir, sous le faisceau d'une lampe, avec un mince filet de fumée, et il est entièrement dans le cadre. Je ne vois ni pie, ni texte, ni bordure sur les quatre bords ; la fissure est plus grande que demandé, mais c'est un détail secondaire.",
+        "modele": "opus",
+        "duree": 7.3
+      },
+      "fichier": "video-03-garantie/images/13.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 14,
+      "version": 1,
+      "type": "P",
+      "phrase": "Mais voilà le piège.",
+      "scene": null,
+      "cadrage": null,
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 14,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_irisees",
+            "detail": "L'aile visible à droite de l'image, derrière l'épaule droite de la pie, est irisée et holographique (reflets turquoise, vert et violet) au lieu d'être bleu canard mat en aplat."
+          },
+          {
+            "code": "ailes_deployees",
+            "detail": "Cette même aile sort sur le côté du manteau, au niveau de l'épaule, et s'ouvre en éventail au lieu de rester repliée dans le dos."
+          },
+          {
+            "code": "action_absente",
+            "detail": "Aucun piège n'est montré : la pie touche son chapeau et pose dans une galerie de vitrines. Rien n'illustre « voilà le piège »."
+          }
+        ],
+        "commentaire": "Je refuse l'image : l'aile de droite est irisée et déployée sur le côté du corps, et l'image ne montre aucun piège. Le reste est conforme : bec gris foncé, fedora à plume, trench ceinturé, deux gants bleu canard, tache blanche sur chaque épaule, aucun texte et aucune bordure.",
+        "modele": "opus",
+        "duree": 10.4
+      },
+      "fichier": "video-03-garantie/images/14.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 15,
+      "version": 1,
+      "type": "N",
+      "phrase": "En caisse, on te propose souvent une extension de garantie payante.",
+      "scene": "At a checkout, a salesman in a blue suit with a big smile holding out a shiny blank golden card to a young man in a mustard-yellow hoodie.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 15,
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "Au comptoir de caisse, un vendeur souriant en costume bleu tend une carte dorée brillante, vierge à part une bande magnétique, à un jeune homme en sweat moutarde : la proposition est bien lisible. Je n'ai vu aucun texte, aucune pie, aucun cadre sur les quatre bords et aucun sujet principal coupé ; seuls l'écran de caisse à gauche et les jambes du jeune homme en bas sont rognés, ce qui est acceptable.",
+        "modele": "opus",
+        "duree": 9.5
+      },
+      "fichier": "video-03-garantie/images/15.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 16,
+      "version": 1,
+      "type": "N",
+      "phrase": "Et beaucoup de ces contrats, souvent chers,",
+      "scene": "The young man in a mustard-yellow hoodie holding a long blank contract that unrolls to the floor, shocked expression.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 16,
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "Le jeune homme en sweat moutarde, l'air choqué, tient un long contrat qui se déroule jusqu'au sol. Le contrat ne porte que des lignes abstraites, sans texte lisible. Il n'y a ni pie, ni bordure sur les quatre bords, et le personnage n'est pas coupé.",
+        "modele": "opus",
+        "duree": 6.4
+      },
+      "fichier": "video-03-garantie/images/16.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 17,
+      "version": 2,
+      "type": "P",
+      "phrase": "couvrent en partie ce que la loi t'offre déjà gratuitement.",
+      "scene": "The magpie behind a counter placing two identical golden shields with blank emblems side by side, one gloved hand on each, raising an eyebrow at the viewer.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 17,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "De chaque côté du buste, sous les épaulettes du trench, une forme blanche plumée (bord inférieur dentelé en pointes de plumes) sort sur le côté du manteau. Elle prend la place des manches et sert de bras jusqu'aux gants : ce sont des ailes qui sortent latéralement, pas des ailes repliées dans le dos (aucune pointe bleu canard visible derrière le manteau)."
+          }
+        ],
+        "commentaire": "Je refuse l'image : de chaque côté du manteau sortent des ailes blanches plumées, qui servent de bras jusqu'aux gants. Le reste est conforme : bec gris foncé, fedora à plume, trench ceinturé, gants bleu canard, deux boucliers dorés vierges et identiques, ni texte ni bordure.",
+        "modele": "opus",
+        "duree": 20.2
+      },
+      "fichier": "video-03-garantie/images/17.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 18,
+      "version": 1,
+      "type": "P",
+      "phrase": "Et ça va plus loin.",
+      "scene": "The magpie leaning slightly toward the viewer, one gloved finger raised, the other hand holding a magnifying glass, curious smile.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 18,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "À droite de l'image, au niveau de la taille, l'aile bleu canard sort largement sur le côté du trench, plumes écartées en éventail. Elle n'est pas repliée dans le dos avec seulement les pointes qui dépassent."
+          }
+        ],
+        "commentaire": "L'image est conforme à la fiche : bec gris, fedora avec plume, trench ceinturé, gants bleu canard, deux taches blanches aux épaules, loupe et doigt levé, aucun texte ni bordure. Seul défaut, l'aile droite sort sur le côté du manteau en éventail au lieu d'être repliée dans le dos.",
+        "modele": "opus",
+        "duree": 9.6
+      },
+      "fichier": "video-03-garantie/images/18.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 19,
+      "version": 1,
+      "type": "N",
+      "phrase": "Si le vendeur répare ton produit,",
+      "scene": "A repair technician in a grey apron at a workbench fixing a toaster with a screwdriver, small tools around.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 19,
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "Le réparateur en tablier gris répare clairement le grille-pain au tournevis sur un établi où sont posés de petits outils. Il n'y a ni pie, ni texte, ni bordure, et le sujet n'est pas coupé (seul le bas des jambes sort du cadre, ce qui est normal pour ce plan).",
+        "modele": "opus",
+        "duree": 8.3
+      },
+      "fichier": "video-03-garantie/images/19.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 20,
+      "version": 1,
+      "type": "P",
+      "phrase": "ta garantie légale s'allonge de six mois.",
+      "scene": "The magpie pulling a long gold ribbon that unrolls and stretches across the image with both gloved hands, pleased look.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 20,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "À droite de l'image, l'aile bleu canard est ouverte en éventail : elle dépasse largement sur le côté du corps, derrière l'épaule droite et le bras, au lieu d'être repliée dans le dos avec seules les pointes visibles."
+          }
+        ],
+        "commentaire": "La pie tire bien le long ruban doré avec ses deux mains gantées, et sa tenue, son bec et ses taches d'épaules sont conformes. En revanche, l'aile droite est déployée en éventail sur le côté, ce qui suffit à refuser l'image.",
+        "modele": "opus",
+        "duree": 7.3
+      },
+      "fichier": "video-03-garantie/images/20.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 21,
+      "version": 1,
+      "type": "P",
+      "phrase": "Un dernier conseil. Garde toujours ta preuve d'achat,",
+      "scene": "The magpie winking at the viewer, one gloved finger raised, the other hand holding a long blank receipt.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 21,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "Les deux ailes bleu canard dépassent nettement sur les côtés du manteau. À gauche, elle pend sous le bras levé, comme un membre en plus. À droite, elle sort largement derrière le coude, au niveau de la taille. Elles ne sont pas repliées dans le dos."
+          },
+          {
+            "code": "main_hanche",
+            "detail": "La main droite gantée (côté droit de l'image) est plaquée contre la taille, près de la ceinture, coude écarté vers l'extérieur comme dans une pose poing sur la hanche. Elle serre le haut du ticket contre le manteau au lieu de le tenir devant elle."
+          }
+        ],
+        "commentaire": "La pie est conforme : bec gris foncé, fedora à plume, trench ceinturé, gants bleu canard, clin d'œil, ticket vierge sans texte, aucun cadre. En revanche, ses ailes sortent sur les deux côtés du manteau et la main qui tient le ticket est posée sur la taille, d'où le refus.",
+        "modele": "opus",
+        "duree": 15.4
+      },
+      "fichier": "video-03-garantie/images/21.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 22,
+      "version": 1,
+      "type": "N",
+      "phrase": "même une photo du ticket.",
+      "scene": "Two hands taking a photo of a long blank receipt on a table with a smartphone; the phone screen shows only the plain shape of the receipt.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 22,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "autre",
+            "detail": "Incohérence spatiale : le ticket passe devant l'écran du téléphone, coincé sous le pouce droit, et semble sortir de l'écran comme un ticket imprimé au lieu d'être posé sur la table et filmé."
+          },
+          {
+            "code": "action_absente",
+            "detail": "On ne voit pas qu'on prend une photo du ticket : le téléphone est tenu droit, écran tourné vers nous, et le ticket est collé contre lui au lieu d'être posé à plat sur la table et cadré par l'écran."
+          }
+        ],
+        "commentaire": "Le ticket sort de l'écran du téléphone et passe devant, ce qui rend la scène absurde. On ne comprend pas qu'on photographie un ticket posé sur la table. Il n'y a pas de pie, pas de texte lisible ni de bordure.",
+        "modele": "opus",
+        "duree": 10.1
+      },
+      "fichier": "video-03-garantie/images/22.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 23,
+      "version": 1,
+      "type": "P",
+      "phrase": "Et si le vendeur te renvoie encore vers la marque,",
+      "scene": "A salesman in a blue suit pointing his thumb over his shoulder again; the magpie standing in front of him, unimpressed, one gloved hand raised like \"stop\".",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 23,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "main_hanche",
+            "detail": "La main gantée droite de la pie (côté droit de l'image) est posée en poing sur la hanche, à hauteur de la ceinture du trench."
+          },
+          {
+            "code": "ailes_deployees",
+            "detail": "Les ailes bleu canard sont ouvertes et sortent largement sur les côtés : une grande aile déployée à droite, de l'épaule jusqu'à la hanche, et une autre qui dépasse sous le bras levé à gauche, au lieu d'être repliées dans le dos."
+          }
+        ],
+        "commentaire": "Le geste « stop » et le vendeur qui pointe du pouce sont bien là, mais la pie a un poing sur la hanche et ses ailes sortent sur les côtés du manteau. Refus.",
+        "modele": "opus",
+        "duree": 10.6
+      },
+      "fichier": "video-03-garantie/images/23.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 24,
+      "version": 1,
+      "type": "P",
+      "phrase": "dis-lui simplement : garantie légale de conformité.",
+      "scene": "The magpie holding up the large golden shield in front of the salesman in a blue suit, who steps back, surprised.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 24,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "À droite de la pie, au niveau de la taille, l'aile bleu canard sort largement sur le côté du trench, plumes écartées en éventail, au lieu de rester repliée dans le dos."
+          }
+        ],
+        "commentaire": "La scène se lit bien : la pie brandit le bouclier doré et le vendeur en costume bleu recule, surpris. Mais l'aile déployée sur le côté du manteau ne respecte pas la fiche du personnage.",
+        "modele": "opus",
+        "duree": 10.6
+      },
+      "fichier": "video-03-garantie/images/24.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 25,
+      "version": 3,
+      "type": "P",
+      "phrase": "Ces quatre mots changent souvent la conversation.",
+      "scene": "Waist-up shot: the magpie in the foreground on the right, holding the golden shield against her chest with both gloved hands, satisfied smile; behind her on the left, a salesman in a blue suit nervously taking back a broken toaster across a counter. The magpie's wings are not visible.",
+      "cadrage": "Framing: waist-up shot, the character centered with empty background above the head.",
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 25,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "Des plumes d'aile bleu canard sortent sur les deux côtés du manteau à hauteur de la taille (à gauche sous la manche, vers x≈260-420, y≈950-1110 ; à droite le long du bord droit). Une autre pointe d'aile dépasse aussi en haut à droite derrière l'épaule. Les ailes ressortent donc sur les côtés au lieu de rester repliées dans le dos, alors que la scène demandait qu'elles ne soient pas visibles."
+          }
+        ],
+        "commentaire": "La scène est respectée : la pie tient le bouclier doré à deux mains gantées, l'air satisfait, et le vendeur reprend le grille-pain cassé derrière le comptoir. L'image est refusée parce que les ailes ressortent sur les côtés du manteau, à gauche comme à droite.",
+        "modele": "opus",
+        "duree": 13.1
+      },
+      "fichier": "video-03-garantie/images/25.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 26,
+      "version": 4,
+      "type": "P",
+      "phrase": "Et toi, on t'a déjà fait le coup ?",
+      "scene": null,
+      "cadrage": null,
+      "romain": "ok",
+      "statutRomain": "ok",
+      "raison": "",
+      "codesRomain": [],
+      "verif": {
+        "numero": 26,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "À droite de l'image, l'aile bleu canard sort largement sur le côté du manteau, à hauteur de la taille. Elle est à moitié déployée en éventail au lieu d'être repliée dans le dos avec seulement la pointe qui dépasse."
+          }
+        ],
+        "commentaire": "La pie est conforme à sa fiche (bec gris, fedora à plume, trench ceinturé, gants bleu canard, deux mains, taches blanches aux épaules) et elle désigne bien le spectateur pour le « Et toi ». Mais l'aile qui sort sur le côté droit du manteau justifie le refus.",
+        "modele": "opus",
+        "duree": 9.9
+      },
+      "fichier": "video-03-garantie/images/26.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 1,
+      "version": 1,
+      "type": "P",
+      "phrase": "Quand un achat tombe en panne,",
+      "scene": null,
+      "cadrage": null,
+      "romain": "refus",
+      "statutRomain": "refus",
+      "raison": "ailes irisées arc-en-ciel au lieu de bleu canard mat + pie coupée par le bord droit",
+      "codesRomain": [
+        "ailes_irisees",
+        "sujet_coupe"
+      ],
+      "verif": {
+        "numero": 1,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_irisees",
+            "detail": "L'aile visible à droite de la pie est irisée et holographique (reflets vert, bleu, turquoise et violet), au lieu d'un bleu canard mat en aplat."
+          },
+          {
+            "code": "ailes_deployees",
+            "detail": "Cette même aile sort sur le côté droit du corps, à l'extérieur du manteau, sous l'épaule, comme un membre en plus, au lieu d'être repliée dans le dos avec seulement les pointes qui dépassent."
+          },
+          {
+            "code": "taches_epaules",
+            "detail": "Seule l'épaule droite de l'image porte une tache blanche ; l'épaule gauche de l'image, visible près du col du trench, n'en a pas."
+          }
+        ],
+        "commentaire": "L'action correspond à la phrase (un grille-pain cassé et fumant que la pie montre du doigt), et le bec, le chapeau, le trench et les gants sont conformes. Mais l'aile irisée qui sort sur le côté du manteau et la tache blanche absente sur une épaule entraînent le refus.",
+        "modele": "opus",
+        "duree": 13.3
+      },
+      "fichier": "video-03-garantie/images/refusees/01-v1.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 4,
+      "version": 1,
+      "type": "N",
+      "phrase": "Tu repars avec ton carton sous le bras,",
+      "scene": null,
+      "cadrage": null,
+      "romain": "refus",
+      "statutRomain": "refus",
+      "raison": "lettres sur l'enseigne du magasin en haut à gauche",
+      "codesRomain": [
+        "texte_lisible"
+      ],
+      "verif": {
+        "numero": 4,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "texte_lisible",
+            "detail": "En haut à gauche, sur l'enseigne bleu foncé au-dessus de la porte du magasin (vers x≈300, y≈0-70), on voit une forme dorée qui ressemble à une lettre stylisée coupée (un « l » ou un « t » partiel). Ce sont visiblement les restes du texte de l'enseigne."
+          }
+        ],
+        "commentaire": "La scène correspond bien à la phrase : le garçon sort du magasin, l'air triste, avec son carton dans les bras, et il n'est pas coupé. Je refuse quand même l'image à cause de la lettre dorée partielle visible sur l'enseigne en haut de l'image.",
+        "modele": "opus",
+        "duree": 10.2
+      },
+      "fichier": "video-03-garantie/images/refusees/04-v1.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 8,
+      "version": 1,
+      "type": "P",
+      "phrase": "c'est le vendeur qui doit régler le problème.",
+      "scene": null,
+      "cadrage": null,
+      "romain": "refus",
+      "statutRomain": "refus",
+      "raison": "lettres sur l'enseigne au-dessus du vendeur (RACC…), non détectées par l'OCR",
+      "codesRomain": [
+        "texte_lisible"
+      ],
+      "verif": {
+        "numero": 8,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "texte_lisible",
+            "detail": "En haut à droite, l'enseigne de la boutique porte en lettres dorées « RACO… », lisible."
+          },
+          {
+            "code": "main_hanche",
+            "detail": "La main gantée gauche de la pie (côté gauche de l'image) est posée sur la hanche, près de la ceinture du trench."
+          },
+          {
+            "code": "ailes_deployees",
+            "detail": "Les plumes bleu canard des ailes dépassent largement sur le côté gauche du corps, ouvertes en éventail, au lieu d'être repliées dans le dos."
+          },
+          {
+            "code": "taches_epaules",
+            "detail": "Seule l'épaule gauche (côté gauche de l'image) a sa tache blanche ; l'épaule du bras qui pointe est visible mais entièrement beige, sans tache."
+          },
+          {
+            "code": "nombre_mains",
+            "detail": "Au bord droit, au niveau du comptoir, une troisième main gantée bleu canard apparaît sans bras ni corps, coupée par le bord de l'image."
+          }
+        ],
+        "commentaire": "L'action passe bien : la pie montre du doigt le vendeur, qui a l'air surpris. L'image est refusée pour cinq raisons : le texte « RACO… » sur l'enseigne, la main posée sur la hanche, les ailes ouvertes sur le côté, la tache blanche absente sur l'épaule du bras qui pointe et une main gantée en trop au bord droit.",
+        "modele": "opus",
+        "duree": 10.8
+      },
+      "fichier": "video-03-garantie/images/refusees/08-v1.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 17,
+      "version": 1,
+      "type": "P",
+      "phrase": "couvrent en partie ce que la loi t'offre déjà gratuitement.",
+      "scene": "The magpie behind a counter placing two identical golden shields with blank emblems side by side, one gloved hand on each, raising an eyebrow at the viewer.",
+      "romain": "refus",
+      "statutRomain": "refus",
+      "raison": "cadre/bordure fine autour de l'image",
+      "codesRomain": [
+        "cadre_bordure"
+      ],
+      "verif": {
+        "numero": 17,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "cadre_bordure",
+            "detail": "Un cadre décoratif doré à double filet, avec des coins ornés, longe les quatre bords de l'image ; une marge bleu foncé le sépare du bord réel."
+          }
+        ],
+        "commentaire": "La pie est conforme à sa fiche : bec gris, fedora à plume, trench ceinturé, gants bleu canard et une tache blanche sur chaque épaule. Elle pose bien une main sur chacun des deux boucliers dorés vierges. L'image est refusée à cause du cadre doré qui fait le tour des quatre bords.",
+        "modele": "opus",
+        "duree": 11.5
+      },
+      "fichier": "video-03-garantie/images/refusees/17-v1.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 25,
+      "version": 1,
+      "type": "P",
+      "phrase": "Ces quatre mots changent souvent la conversation.",
+      "scene": null,
+      "cadrage": null,
+      "romain": "refus",
+      "statutRomain": "refus",
+      "raison": "cadre/bordure (traits verticaux sur les bords)",
+      "codesRomain": [
+        "cadre_bordure"
+      ],
+      "verif": {
+        "numero": 25,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "main_hanche",
+            "detail": "La main gantée droite de la pie (à droite de l'image) est posée en poing sur la hanche, au niveau de la ceinture du trench."
+          },
+          {
+            "code": "ailes_deployees",
+            "detail": "Les ailes sont ouvertes : un grand éventail de plumes bleu canard dépasse sur le côté droit du corps, du haut de l'épaule jusqu'à la taille, et d'autres plumes dépassent à gauche sous le bouclier."
+          },
+          {
+            "code": "cadre_bordure",
+            "detail": "Deux fins traits dorés verticaux longent toute la hauteur de l'image, près du bord gauche et près du bord droit, comme un liseré de cadre."
+          },
+          {
+            "code": "symboles_objet",
+            "detail": "Le bouclier doré tenu par la pie porte un dessin de sourire."
+          },
+          {
+            "code": "action_absente",
+            "detail": "Rien n'illustre une conversation ni « quatre mots » qui la changent : la pie brandit un bouclier pendant qu'un homme manipule un grille-pain cassé."
+          }
+        ],
+        "commentaire": "J'ai refusé l'image. La tenue est conforme et le bec est gris foncé, mais la pie a une main sur la hanche et les ailes déployées sur le côté. Il y a aussi deux traits dorés qui forment un cadre sur les bords gauche et droit, un sourire dessiné sur le bouclier, et la scène n'illustre pas l'idée d'une conversation qui change.",
+        "modele": "opus",
+        "duree": 13.6
+      },
+      "fichier": "video-03-garantie/images/refusees/25-v1.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 26,
+      "version": 1,
+      "type": "P",
+      "phrase": "Et toi, on t'a déjà fait le coup ?",
+      "scene": null,
+      "cadrage": null,
+      "romain": "refus",
+      "statutRomain": "refus",
+      "raison": "ailes grandes ouvertes et brillantes sur les côtés, comme des bras en plus",
+      "codesRomain": [
+        "ailes_deployees"
+      ],
+      "verif": {
+        "numero": 26,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "Les deux ailes sont ouvertes à l'horizontale et dépassent largement de chaque côté du manteau, au niveau des épaules, au lieu de rester repliées dans le dos."
+          },
+          {
+            "code": "ailes_irisees",
+            "detail": "Les ailes ne sont pas en aplat mat : on voit des reflets cyan lumineux et brillants, comme du verre ou une aile d'insecte, sur toutes les plumes."
+          }
+        ],
+        "commentaire": "Image refusée à cause des ailes : elles sont déployées sur les côtés et ont des reflets brillants. Le reste est conforme : bec gris foncé, fedora à plume, trench ceinturé, deux gants bleu canard, tache blanche sur chaque épaule, aucun texte, aucun cadre. Le geste de la main tendue vers le spectateur illustre bien la question.",
+        "modele": "opus",
+        "duree": 8.8
+      },
+      "fichier": "video-03-garantie/images/refusees/26-v1.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 25,
+      "version": 2,
+      "type": "P",
+      "phrase": "Ces quatre mots changent souvent la conversation.",
+      "scene": null,
+      "cadrage": null,
+      "romain": "refus",
+      "statutRomain": "refus",
+      "raison": "aile déployée sur le côté + corps de la pie qui traverse le comptoir (pattes devant, trench derrière)",
+      "codesRomain": [
+        "ailes_deployees",
+        "anatomie"
+      ],
+      "verif": {
+        "numero": 25,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "ailes_deployees",
+            "detail": "L'aile gauche de la pie (à droite de l'image) est grande ouverte et sort largement sur le côté du manteau, en éventail, au lieu de rester repliée dans le dos."
+          },
+          {
+            "code": "anatomie",
+            "detail": "Le comptoir traverse le corps de la pie : le haut du manteau est au-dessus du plateau, mais le bas du manteau et les pattes apparaissent devant la partie basse du comptoir, puis posés au sol."
+          },
+          {
+            "code": "action_absente",
+            "detail": "Rien n'évoque quatre mots ni une conversation qui change : la pie brandit un bouclier doré à côté d'un grille-pain cassé, sans lien avec la phrase."
+          },
+          {
+            "code": "sujet_coupe",
+            "detail": "Le personnage humain en costume bleu, à gauche, est coupé par le bord gauche de l'image (épaule et bras)."
+          }
+        ],
+        "commentaire": "Refusée : l'aile est déployée sur le côté, le corps de la pie traverse le comptoir et la scène (bouclier, grille-pain cassé) n'illustre pas la phrase. Le chapeau, le bec, les gants et le trench sont conformes, et l'image n'a ni texte ni bordure.",
+        "modele": "opus",
+        "duree": 14.4
+      },
+      "fichier": "video-03-garantie/images/refusees/25-v2.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 26,
+      "version": 2,
+      "type": "P",
+      "phrase": "Et toi, on t'a déjà fait le coup ?",
+      "scene": null,
+      "cadrage": null,
+      "romain": "refus",
+      "statutRomain": "refus",
+      "raison": "main sur la hanche + aile déployée sur le côté",
+      "codesRomain": [
+        "ailes_deployees",
+        "main_hanche"
+      ],
+      "verif": {
+        "numero": 26,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "main_hanche",
+            "detail": "La main gantée droite de la pie (à droite de l'image) est posée sur la hanche, au niveau de la ceinture du trench."
+          },
+          {
+            "code": "ailes_deployees",
+            "detail": "L'aile bleu canard s'ouvre en éventail au-dessus et à droite de l'épaule droite, largement hors de la silhouette du manteau, au lieu d'être repliée dans le dos avec seulement les pointes visibles."
+          }
+        ],
+        "commentaire": "La tenue est conforme et le geste de la main tendue vers le spectateur illustre bien la question. Je refuse quand même l'image pour deux défauts : la main sur la hanche et l'aile ouverte qui dépasse sur le côté.",
+        "modele": "opus",
+        "duree": 10.4
+      },
+      "fichier": "video-03-garantie/images/refusees/26-v2.png"
+    },
+    {
+      "video": "video-03-garantie",
+      "numero": 26,
+      "version": 3,
+      "type": "P",
+      "phrase": "Et toi, on t'a déjà fait le coup ?",
+      "scene": "Waist-up shot of the magpie facing the viewer, one gloved hand open toward the viewer as an invitation, the other gloved hand touching the brim of her fedora, one eyebrow raised, waiting for an answer. Her wings are not visible.",
+      "cadrage": "Framing: waist-up shot, the character centered with empty background above the head.",
+      "romain": "refus",
+      "statutRomain": "refus",
+      "raison": "trois mains (deux sur le chapeau + une tendue)",
+      "codesRomain": [
+        "nombre_mains"
+      ],
+      "verif": {
+        "numero": 26,
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "nombre_mains",
+            "detail": "La pie a 3 mains gantées : deux sur le bord du fedora (une à gauche, une à droite, chacune au bout d'un bras levé) et une troisième tendue paume ouverte en bas à gauche."
+          },
+          {
+            "code": "anatomie",
+            "detail": "La main tendue sort d'une troisième manche qui part du flanc gauche du trench, sous le bras gauche déjà levé vers le chapeau : un membre en trop sort d'un endroit impossible."
+          },
+          {
+            "code": "ailes_deployees",
+            "detail": "Des formes blanches en plumes dépassent sur les côtés du corps, sous les deux bras levés, au niveau des épaules. On dirait de petites ailes qui sortent latéralement du manteau plutôt que de simples taches d'épaule."
+          },
+          {
+            "code": "sujet_coupe",
+            "detail": "Les coudes des deux bras levés sont coupés par les bords de l'image : le coude gauche touche le bord gauche, la manche droite est tronquée par le bord droit."
+          }
+        ],
+        "commentaire": "La pie a trois mains : deux tiennent le chapeau et une troisième, tendue, sort d'une manche en trop. En plus, des formes blanches ressemblant à des ailes dépassent sur les côtés et les coudes sont coupés par les bords.",
+        "modele": "opus",
+        "duree": 13.6
+      },
+      "fichier": "video-03-garantie/images/refusees/26-v3.png"
+    }
+  ]
+}

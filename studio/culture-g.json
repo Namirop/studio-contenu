@@ -1,0 +1,72 @@
+{
+  "sujet": "retenir la culture générale",
+  "cible": "les gens qui consomment du contenu culture G (le saviez-vous, histoire, anecdotes) et n’en gardent rien",
+  "description": "c’est quoi l’anecdote que t’as apprise et racontée à tout le monde cette semaine ? moi c’est que les pieuvres ont trois cœurs\n\n#culturegenerale #lesaviezvous #apprendre",
+  "slides": [
+    {
+      "type": "couverture",
+      "nombre": "4",
+      "titre": ["techniques illégales", "pour avoir une culture G", "de ouf"],
+      "sous_titre": "tellement simples que ça ressemble à de la triche",
+      "image": {
+        "consigne": "Quelqu’un sur son canapé, téléphone en main, en train de scroller, lumière de soirée avec une lampe allumée. Zone calme en bas pour le texte. À défaut, gros plan sur un téléphone qui scrolle plutôt qu’un décor hors sujet.",
+        "requetes": ["person scrolling phone on couch evening", "relaxing on sofa with smartphone warm lamp light", "cozy evening phone in hand living room"]
+      }
+    },
+    {
+      "type": "technique",
+      "numero": 1,
+      "instruction": ["Raconte-le à quelqu’un", "le jour même."],
+      "reflexe": ["Au dîner, en message,", "peu importe."],
+      "corps": "Ce que tu expliques, tu le gardes. Ce que tu lis sans jamais le redire, tu le perds.",
+      "image": {
+        "consigne": "Deux personnes qui discutent à table ou autour d’un café, ambiance détendue et chaleureuse.",
+        "requetes": ["two friends talking over coffee warm light", "people chatting at a table cafe evening", "friends conversation over coffee cozy"]
+      }
+    },
+    {
+      "type": "technique",
+      "numero": 2,
+      "instruction": ["Accroche chaque info à", "quelque chose que tu", "connais déjà."],
+      "reflexe": ["Un film, une ville,", "une personne."],
+      "corps": "Une date seule, tu l’oublies. Une date accrochée à un souvenir, tu la retrouves.",
+      "image": {
+        "consigne": "Gros plan sur un vieux livre d’histoire, une carte ancienne, ou un objet ancien sur un bureau. Préférer l’objet à un décor joli mais hors sujet.",
+        "requetes": ["old history book close up on desk", "vintage map on wooden desk warm light", "antique object on study desk"]
+      }
+    },
+    {
+      "type": "technique",
+      "numero": 3,
+      "instruction": ["Arrête d’enregistrer", "les TikToks", "« le saviez-vous »."],
+      "reflexe": ["Note l’info en une", "phrase, avec tes mots."],
+      "corps": "Ton dossier d’enregistrements, tu ne le rouvres jamais. Une phrase écrite par toi, si.",
+      "image": {
+        "consigne": "Gros plan sur un téléphone posé sur la table, ou un carnet ouvert avec une phrase écrite à la main.",
+        "requetes": ["open notebook with handwriting on desk", "smartphone on wooden table close up", "handwritten note in notebook warm light"]
+      }
+    },
+    {
+      "type": "technique",
+      "numero": 4,
+      "instruction": ["Repose-toi la question", "le lendemain."],
+      "reflexe": ["Puis trois jours après,", "puis une semaine."],
+      "corps": "Une semaine sans y repenser, c’est déjà parti. Chaque rappel au bon moment repousse l’oubli un peu plus loin.",
+      "image": {
+        "consigne": "Un carnet ou un calendrier ouvert, une tasse, lumière du matin.",
+        "requetes": ["open planner calendar with coffee cup morning light", "notebook and mug on desk morning", "open calendar morning window light"]
+      }
+    },
+    {
+      "type": "fin",
+      "titre": ["Une info que tu ne", "revois jamais, tu ne", "l’as jamais apprise."],
+      "ligne": "Commence par le #1 avec la prochaine anecdote que tu croises.",
+      "paragraphe": "Kairn fait le #4 à ta place : tu colles l’info, il te repose la question aux bons moments.",
+      "lien": "kairn.me",
+      "image": {
+        "consigne": "Un bureau rangé en fin de journée, lampe allumée, lumière chaude de soirée.",
+        "requetes": ["tidy desk in the evening with lamp", "clean minimal workspace warm lamp light", "organized desk at night soft light"]
+      }
+    }
+  ]
+}

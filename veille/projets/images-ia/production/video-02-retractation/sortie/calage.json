@@ -1,0 +1,713 @@
+{
+  "totalFrames": 2106,
+  "fps": 30,
+  "images": [
+    {
+      "numero": 1,
+      "titre": "Il y a un droit que presque tout le monde croit avoir.",
+      "debut": 0,
+      "frames": 92,
+      "phrase": {
+        "debut": 0,
+        "fin": 2.93
+      },
+      "interet": {
+        "x": 0.5392557186823301,
+        "y": 0.5530357836248659
+      },
+      "mouvement": {
+        "type": "zoom-avant",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.5392557186823301,
+        "fx1": 0.5392557186823301,
+        "fy0": 0.5530357836248659,
+        "fy1": 0.5530357836248659
+      },
+      "fps": 30,
+      "ecran": 92
+    },
+    {
+      "numero": 2,
+      "titre": "Et il n'existe pas.",
+      "debut": 92,
+      "frames": 50,
+      "phrase": {
+        "debut": 3.07,
+        "fin": 4.43
+      },
+      "interet": {
+        "x": 0.5435210422038383,
+        "y": 0.5717790588590952
+      },
+      "mouvement": {
+        "type": "pan-gd",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0,
+        "fx1": 1,
+        "fy0": 0.5,
+        "fy1": 0.5
+      },
+      "fps": 30,
+      "ecran": 50
+    },
+    {
+      "numero": 3,
+      "titre": "Tu achètes quelque chose en magasin,",
+      "debut": 142,
+      "frames": 57,
+      "phrase": {
+        "debut": 4.73,
+        "fin": 6.25
+      },
+      "interet": {
+        "x": 0.5326350191442351,
+        "y": 0.5048337996440353
+      },
+      "mouvement": {
+        "type": "zoom-arriere",
+        "z0": 1.08,
+        "z1": 1,
+        "fx0": 0.5326350191442351,
+        "fx1": 0.5326350191442351,
+        "fy0": 0.5048337996440353,
+        "fy1": 0.5048337996440353
+      },
+      "fps": 30,
+      "ecran": 57
+    },
+    {
+      "numero": 4,
+      "titre": "tu rentres chez toi, et tu changes d'avis.",
+      "debut": 199,
+      "frames": 71,
+      "phrase": {
+        "debut": 6.62,
+        "fin": 8.67
+      },
+      "interet": {
+        "x": 0.52076941947001,
+        "y": 0.6152717465996347
+      },
+      "mouvement": {
+        "type": "pan-hb",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0.5,
+        "fx1": 0.5,
+        "fy0": 0,
+        "fy1": 1
+      },
+      "fps": 30,
+      "ecran": 71
+    },
+    {
+      "numero": 5,
+      "titre": "Tu te dis : pas grave, j'ai quatorze jours pour le rendre.",
+      "debut": 270,
+      "frames": 108,
+      "phrase": {
+        "debut": 9,
+        "fin": 12.19
+      },
+      "interet": {
+        "x": 0.5276391383883466,
+        "y": 0.48388235110283906
+      },
+      "mouvement": {
+        "type": "diagonale",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.85,
+        "fx1": 0.15000000000000002,
+        "fy0": 0.15000000000000002,
+        "fy1": 0.85
+      },
+      "fps": 30,
+      "ecran": 108
+    },
+    {
+      "numero": 6,
+      "titre": "Faux. En magasin, soldes ou pas,",
+      "debut": 378,
+      "frames": 78,
+      "phrase": {
+        "debut": 12.61,
+        "fin": 14.87
+      },
+      "interet": {
+        "x": 0.5381396217162091,
+        "y": 0.6327711217273548
+      },
+      "mouvement": {
+        "type": "zoom-avant",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.5381396217162091,
+        "fx1": 0.5381396217162091,
+        "fy0": 0.6327711217273548,
+        "fy1": 0.6327711217273548
+      },
+      "fps": 30,
+      "ecran": 78
+    },
+    {
+      "numero": 7,
+      "titre": "la loi n'oblige pas le vendeur à reprendre ton article.",
+      "debut": 456,
+      "frames": 91,
+      "phrase": {
+        "debut": 15.2,
+        "fin": 17.92
+      },
+      "interet": {
+        "x": 0.5946162716353839,
+        "y": 0.5078166743732018
+      },
+      "mouvement": {
+        "type": "pan-gd",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0,
+        "fx1": 1,
+        "fy0": 0.5,
+        "fy1": 0.5
+      },
+      "fps": 30,
+      "ecran": 91
+    },
+    {
+      "numero": 8,
+      "titre": "S'il accepte de te l'échanger ou de te rembourser,",
+      "debut": 547,
+      "frames": 85,
+      "phrase": {
+        "debut": 18.23,
+        "fin": 20.75
+      },
+      "interet": {
+        "x": 0.45844547691721677,
+        "y": 0.5417682772114214
+      },
+      "mouvement": {
+        "type": "zoom-arriere",
+        "z0": 1.08,
+        "z1": 1,
+        "fx0": 0.45844547691721677,
+        "fx1": 0.45844547691721677,
+        "fy0": 0.5417682772114214,
+        "fy1": 0.5417682772114214
+      },
+      "fps": 30,
+      "ecran": 85
+    },
+    {
+      "numero": 9,
+      "titre": "c'est un geste commercial. Pas un droit.",
+      "debut": 632,
+      "frames": 73,
+      "phrase": {
+        "debut": 21.05,
+        "fin": 23.5
+      },
+      "interet": {
+        "x": 0.4822231819811597,
+        "y": 0.6301195443136999
+      },
+      "mouvement": {
+        "type": "pan-hb",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0.5,
+        "fx1": 0.5,
+        "fy0": 0,
+        "fy1": 1
+      },
+      "fps": 30,
+      "ecran": 73
+    },
+    {
+      "numero": 10,
+      "titre": "Mais voilà le piège.",
+      "debut": 705,
+      "frames": 45,
+      "phrase": {
+        "debut": 23.81,
+        "fin": 24.69
+      },
+      "interet": {
+        "x": 0.4919558078750234,
+        "y": 0.6203877091595589
+      },
+      "mouvement": {
+        "type": "diagonale",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.15000000000000002,
+        "fx1": 0.85,
+        "fy0": 0.15000000000000002,
+        "fy1": 0.85
+      },
+      "fps": 30,
+      "ecran": 45
+    },
+    {
+      "numero": 11,
+      "titre": "Ces quatorze jours existent bien,",
+      "debut": 750,
+      "frames": 65,
+      "phrase": {
+        "debut": 24.99,
+        "fin": 26.79
+      },
+      "interet": {
+        "x": 0.4406369084868558,
+        "y": 0.48902765694399924
+      },
+      "mouvement": {
+        "type": "zoom-avant",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.4406369084868558,
+        "fx1": 0.4406369084868558,
+        "fy0": 0.48902765694399924,
+        "fy1": 0.48902765694399924
+      },
+      "fps": 30,
+      "ecran": 65
+    },
+    {
+      "numero": 12,
+      "titre": "mais seulement pour les achats à distance :",
+      "debut": 815,
+      "frames": 76,
+      "phrase": {
+        "debut": 27.17,
+        "fin": 29.29
+      },
+      "interet": {
+        "x": 0.5369193686590485,
+        "y": 0.6252605348000778
+      },
+      "mouvement": {
+        "type": "pan-dg",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 1,
+        "fx1": 0,
+        "fy0": 0.5,
+        "fy1": 0.5
+      },
+      "fps": 30,
+      "ecran": 76
+    },
+    {
+      "numero": 13,
+      "titre": "sur internet, par téléphone, ou quand un vendeur vient sonner chez toi.",
+      "debut": 891,
+      "frames": 125,
+      "phrase": {
+        "debut": 29.697,
+        "fin": 33.46999999999999
+      },
+      "interet": {
+        "x": 0.565236937181608,
+        "y": 0.5577315453484927
+      },
+      "mouvement": {
+        "type": "zoom-arriere",
+        "z0": 1.08,
+        "z1": 1,
+        "fx0": 0.565236937181608,
+        "fx1": 0.565236937181608,
+        "fy0": 0.5577315453484927,
+        "fy1": 0.5577315453484927
+      },
+      "fps": 30,
+      "ecran": 125
+    },
+    {
+      "numero": 14,
+      "titre": "Même dans les foires et les salons,",
+      "debut": 1016,
+      "frames": 55,
+      "phrase": {
+        "debut": 33.85,
+        "fin": 35.33
+      },
+      "interet": {
+        "x": 0.491262047505728,
+        "y": 0.49669063294726845
+      },
+      "mouvement": {
+        "type": "pan-bh",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0.5,
+        "fx1": 0.5,
+        "fy0": 1,
+        "fy1": 0
+      },
+      "fps": 30,
+      "ecran": 55
+    },
+    {
+      "numero": 15,
+      "titre": "là où on se sent protégé,",
+      "debut": 1071,
+      "frames": 52,
+      "phrase": {
+        "debut": 35.71,
+        "fin": 37.07
+      },
+      "interet": {
+        "x": 0.5508887579310175,
+        "y": 0.5726494574500794
+      },
+      "mouvement": {
+        "type": "diagonale",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.85,
+        "fx1": 0.15000000000000002,
+        "fy0": 0.15000000000000002,
+        "fy1": 0.85
+      },
+      "fps": 30,
+      "ecran": 52
+    },
+    {
+      "numero": 16,
+      "titre": "il n'y a aucun délai pour changer d'avis.",
+      "debut": 1123,
+      "frames": 75,
+      "phrase": {
+        "debut": 37.449999999999996,
+        "fin": 39.61
+      },
+      "interet": {
+        "x": 0.5093993055555556,
+        "y": 0.45636875
+      },
+      "mouvement": {
+        "type": "zoom-avant",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.5093993055555556,
+        "fx1": 0.5093993055555556,
+        "fy0": 0.45636875,
+        "fy1": 0.45636875
+      },
+      "fps": 30,
+      "ecran": 75
+    },
+    {
+      "numero": 17,
+      "titre": "Sauf dans un cas que les vendeurs oublient souvent de mentionner.",
+      "debut": 1198,
+      "frames": 94,
+      "phrase": {
+        "debut": 39.949999999999996,
+        "fin": 42.949999999999996
+      },
+      "interet": {
+        "x": 0.6064347564056721,
+        "y": 0.6186020527067249
+      },
+      "mouvement": {
+        "type": "pan-gd",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0,
+        "fx1": 1,
+        "fy0": 0.5,
+        "fy1": 0.5
+      },
+      "fps": 30,
+      "ecran": 94
+    },
+    {
+      "numero": 18,
+      "titre": "Si tu finances ton achat",
+      "debut": 1292,
+      "frames": 45,
+      "phrase": {
+        "debut": 43.26,
+        "fin": 44.46
+      },
+      "interet": {
+        "x": 0.5022743843833891,
+        "y": 0.6297587557584595
+      },
+      "mouvement": {
+        "type": "zoom-arriere",
+        "z0": 1.08,
+        "z1": 1,
+        "fx0": 0.5022743843833891,
+        "fx1": 0.5022743843833891,
+        "fy0": 0.6297587557584595,
+        "fy1": 0.6297587557584595
+      },
+      "fps": 30,
+      "ecran": 45
+    },
+    {
+      "numero": 19,
+      "titre": "avec un crédit signé sur place,",
+      "debut": 1337,
+      "frames": 58,
+      "phrase": {
+        "debut": 44.58,
+        "fin": 46.22
+      },
+      "interet": {
+        "x": 0.5094455816231914,
+        "y": 0.6529057923948984
+      },
+      "mouvement": {
+        "type": "pan-hb",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0.5,
+        "fx1": 0.5,
+        "fy0": 0,
+        "fy1": 1
+      },
+      "fps": 30,
+      "ecran": 58
+    },
+    {
+      "numero": 20,
+      "titre": "tu as quatorze jours pour annuler ce crédit.",
+      "debut": 1395,
+      "frames": 79,
+      "phrase": {
+        "debut": 46.49,
+        "fin": 48.81
+      },
+      "interet": {
+        "x": 0.5593482985903317,
+        "y": 0.5559849079892281
+      },
+      "mouvement": {
+        "type": "diagonale",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.15000000000000002,
+        "fx1": 0.85,
+        "fy0": 0.15000000000000002,
+        "fy1": 0.85
+      },
+      "fps": 30,
+      "ecran": 79
+    },
+    {
+      "numero": 21,
+      "titre": "Et quand le crédit tombe, la vente tombe avec.",
+      "debut": 1474,
+      "frames": 95,
+      "phrase": {
+        "debut": 49.14,
+        "fin": 52.03
+      },
+      "interet": {
+        "x": 0.5065573285663586,
+        "y": 0.545653921417211
+      },
+      "mouvement": {
+        "type": "zoom-avant",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.5065573285663586,
+        "fx1": 0.5065573285663586,
+        "fy0": 0.545653921417211,
+        "fy1": 0.545653921417211
+      },
+      "fps": 30,
+      "ecran": 95
+    },
+    {
+      "numero": 22,
+      "titre": "Un dernier conseil. Avant de payer,",
+      "debut": 1569,
+      "frames": 73,
+      "phrase": {
+        "debut": 52.29,
+        "fin": 54.25
+      },
+      "interet": {
+        "x": 0.4999469501138161,
+        "y": 0.5830550223774066
+      },
+      "mouvement": {
+        "type": "pan-dg",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 1,
+        "fx1": 0,
+        "fy0": 0.5,
+        "fy1": 0.5
+      },
+      "fps": 30,
+      "ecran": 73
+    },
+    {
+      "numero": 23,
+      "titre": "demande au magasin ce qu'il accepte comme retour.",
+      "debut": 1642,
+      "frames": 76,
+      "phrase": {
+        "debut": 54.73,
+        "fin": 57.05
+      },
+      "interet": {
+        "x": 0.5722046929702831,
+        "y": 0.5521142605942416
+      },
+      "mouvement": {
+        "type": "zoom-arriere",
+        "z0": 1.08,
+        "z1": 1,
+        "fx0": 0.5722046929702831,
+        "fx1": 0.5722046929702831,
+        "fy0": 0.5521142605942416,
+        "fy1": 0.5521142605942416
+      },
+      "fps": 30,
+      "ecran": 76
+    },
+    {
+      "numero": 24,
+      "titre": "Et fais-le écrire sur ton ticket.",
+      "debut": 1718,
+      "frames": 59,
+      "phrase": {
+        "debut": 57.25,
+        "fin": 58.93
+      },
+      "interet": {
+        "x": 0.5512619297991532,
+        "y": 0.5836092607722387
+      },
+      "mouvement": {
+        "type": "pan-hb",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0.5,
+        "fx1": 0.5,
+        "fy0": 0,
+        "fy1": 1
+      },
+      "fps": 30,
+      "ecran": 59
+    },
+    {
+      "numero": 25,
+      "titre": "Le jour où tu changes d'avis,",
+      "debut": 1777,
+      "frames": 47,
+      "phrase": {
+        "debut": 59.22,
+        "fin": 60.5
+      },
+      "interet": {
+        "x": 0.4810467026724695,
+        "y": 0.5265303831734046
+      },
+      "mouvement": {
+        "type": "diagonale",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.85,
+        "fx1": 0.15000000000000002,
+        "fy0": 0.15000000000000002,
+        "fy1": 0.85
+      },
+      "fps": 30,
+      "ecran": 47
+    },
+    {
+      "numero": 26,
+      "titre": "ce ne sera plus un geste commercial.",
+      "debut": 1824,
+      "frames": 67,
+      "phrase": {
+        "debut": 60.8,
+        "fin": 62.72
+      },
+      "interet": {
+        "x": 0.4989780584895487,
+        "y": 0.5758172682343705
+      },
+      "mouvement": {
+        "type": "zoom-avant",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.4989780584895487,
+        "fx1": 0.4989780584895487,
+        "fy0": 0.5758172682343705,
+        "fy1": 0.5758172682343705
+      },
+      "fps": 30,
+      "ecran": 67
+    },
+    {
+      "numero": 27,
+      "titre": "Ce sera leur engagement.",
+      "debut": 1891,
+      "frames": 55,
+      "phrase": {
+        "debut": 63.03,
+        "fin": 64.63
+      },
+      "interet": {
+        "x": 0.5088161983653242,
+        "y": 0.5423755856226863
+      },
+      "mouvement": {
+        "type": "pan-gd",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0,
+        "fx1": 1,
+        "fy0": 0.5,
+        "fy1": 0.5
+      },
+      "fps": 30,
+      "ecran": 55
+    },
+    {
+      "numero": 28,
+      "titre": "Et toi, un vendeur t'a déjà refusé un retour ?",
+      "debut": 1946,
+      "frames": 160,
+      "phrase": {
+        "debut": 64.87,
+        "fin": 67.58
+      },
+      "interet": {
+        "x": 0.4708506890330868,
+        "y": 0.5217856092913208
+      },
+      "mouvement": {
+        "type": "zoom-arriere",
+        "z0": 1.08,
+        "z1": 1,
+        "fx0": 0.4708506890330868,
+        "fx1": 0.4708506890330868,
+        "fy0": 0.5217856092913208,
+        "fy1": 0.5217856092913208
+      },
+      "fps": 30,
+      "ecran": 160
+    }
+  ],
+  "ecartees": [],
+  "alertes": [
+    "image 10 avancée de 0.30 s pour tenir 1.5 s",
+    "image 18 avancée de 0.20 s pour tenir 1.5 s",
+    "image 5 : 3.60 s (> 3.5 s)",
+    "image 13 : 4.17 s (> 3.5 s)"
+  ]
+}

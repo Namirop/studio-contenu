@@ -17,3 +17,23 @@ __pycache__/
 # Contenus de tiers conservés pour référence personnelle : jamais publiés.
 archives/
 fiches/
+# Test des modèles d'image (images-ia) : références, sorties, outils et journal restent locaux.
+projets/images-ia/tests-modeles/refs/
+projets/images-ia/tests-modeles/sorties/
+projets/images-ia/tests-modeles/outils/
+projets/images-ia/tests-modeles/couts.json
+projets/images-ia/tests-modeles/resultats.json
+projets/images-ia/tests-modeles/journal.log
+projets/images-ia/tests-modeles/node_modules/
+# Casting voix de la pie : extraits audio générés (payants, régénérables depuis le cache de candidats.json).
+projets/images-ia/production/casting/extraits/
+# Montage de la pie : images, musiques, voix, caches et vidéos restent locaux (lourds, régénérables).
+projets/images-ia/production/*/images/
+projets/images-ia/production/*/musique/
+projets/images-ia/production/*/.cache/
+projets/images-ia/production/*/voix.mp3
+projets/images-ia/production/*/sortie/*.mp4
+projets/images-ia/production/sons/
+# Atelier de la pie : images des étapes (lourdes, locales) ; données de langue OCR (téléchargées par tesseract.js).
+projets/images-ia/production/atelier-pie/etape*/
+*.traineddata

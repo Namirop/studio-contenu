@@ -1,0 +1,821 @@
+{
+  "totalFrames": 2168,
+  "fps": 30,
+  "images": [
+    {
+      "numero": 1,
+      "titre": "Il y a peut-être de l'argent à ton nom",
+      "debut": 0,
+      "frames": 53,
+      "phrase": {
+        "debut": 0,
+        "fin": 1.78
+      },
+      "interet": {
+        "x": 0.5096048375819717,
+        "y": 0.4748534876926597
+      },
+      "mouvement": {
+        "type": "zoom-avant",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.5096048375819717,
+        "fx1": 0.5096048375819717,
+        "fy0": 0.4748534876926597,
+        "fy1": 0.4748534876926597
+      },
+      "fps": 30,
+      "ecran": 53
+    },
+    {
+      "numero": 2,
+      "titre": "qui dort quelque part",
+      "debut": 53,
+      "frames": 45,
+      "phrase": {
+        "debut": 1.86,
+        "fin": 2.98
+      },
+      "interet": {
+        "x": 0.5017734460261828,
+        "y": 0.5242555628272252
+      },
+      "mouvement": {
+        "type": "pan-gd",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0,
+        "fx1": 1,
+        "fy0": 0.5,
+        "fy1": 0.5
+      },
+      "fps": 30,
+      "ecran": 45
+    },
+    {
+      "numero": 3,
+      "titre": "Et personne ne viendra te prévenir",
+      "debut": 98,
+      "frames": 65,
+      "phrase": {
+        "debut": 3.28,
+        "fin": 5.160000000000001
+      },
+      "interet": {
+        "x": 0.5084241573183121,
+        "y": 0.5807613307243047
+      },
+      "mouvement": {
+        "type": "zoom-arriere",
+        "z0": 1.08,
+        "z1": 1,
+        "fx0": 0.5084241573183121,
+        "fx1": 0.5084241573183121,
+        "fy0": 0.5807613307243047,
+        "fy1": 0.5807613307243047
+      },
+      "fps": 30,
+      "ecran": 65
+    },
+    {
+      "numero": 5,
+      "titre": "Un vieux livret ouvert quand tu étais petit",
+      "debut": 163,
+      "frames": 75,
+      "phrase": {
+        "debut": 5.42,
+        "fin": 7.58
+      },
+      "interet": {
+        "x": 0.5892138507391951,
+        "y": 0.5530158654464893
+      },
+      "mouvement": {
+        "type": "pan-hb",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0.5,
+        "fx1": 0.5,
+        "fy0": 0,
+        "fy1": 1
+      },
+      "fps": 30,
+      "ecran": 75
+    },
+    {
+      "numero": 7,
+      "titre": "Un compte oublié après un déménagement",
+      "debut": 238,
+      "frames": 70,
+      "phrase": {
+        "debut": 7.92,
+        "fin": 10
+      },
+      "interet": {
+        "x": 0.5178754267616159,
+        "y": 0.5850124725917805
+      },
+      "mouvement": {
+        "type": "diagonale",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.85,
+        "fx1": 0.15000000000000002,
+        "fy0": 0.15000000000000002,
+        "fy1": 0.85
+      },
+      "fps": 30,
+      "ecran": 70
+    },
+    {
+      "numero": 9,
+      "titre": "Une assurance vie qu'un grand-parent avait prise pour toi",
+      "debut": 308,
+      "frames": 79,
+      "phrase": {
+        "debut": 10.259999999999998,
+        "fin": 12.9
+      },
+      "interet": {
+        "x": 0.51905795913908,
+        "y": 0.48430970378564403
+      },
+      "mouvement": {
+        "type": "zoom-avant",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.51905795913908,
+        "fx1": 0.51905795913908,
+        "fy0": 0.48430970378564403,
+        "fy1": 0.48430970378564403
+      },
+      "fps": 30,
+      "ecran": 79
+    },
+    {
+      "numero": 10,
+      "titre": "(suite)",
+      "debut": 387,
+      "frames": 79,
+      "phrase": {
+        "debut": 10.259999999999998,
+        "fin": 12.9
+      },
+      "interet": {
+        "x": 0.5205811077647247,
+        "y": 0.47075902651734247
+      },
+      "mouvement": {
+        "type": "pan-dg",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 1,
+        "fx1": 0,
+        "fy0": 0.5,
+        "fy1": 0.5
+      },
+      "fps": 30,
+      "ecran": 79
+    },
+    {
+      "numero": 11,
+      "titre": "Quand un compte ne bouge plus pendant dix ans",
+      "debut": 466,
+      "frames": 74,
+      "phrase": {
+        "debut": 15.540000000000003,
+        "fin": 17.66
+      },
+      "interet": {
+        "x": 0.5265889927354305,
+        "y": 0.49474557084537646
+      },
+      "mouvement": {
+        "type": "zoom-arriere",
+        "z0": 1.08,
+        "z1": 1,
+        "fx0": 0.5265889927354305,
+        "fx1": 0.5265889927354305,
+        "fy0": 0.49474557084537646,
+        "fy1": 0.49474557084537646
+      },
+      "fps": 30,
+      "ecran": 74
+    },
+    {
+      "numero": 13,
+      "titre": "la banque n'a pas le droit de garder l'argent",
+      "debut": 540,
+      "frames": 68,
+      "phrase": {
+        "debut": 18,
+        "fin": 20
+      },
+      "interet": {
+        "x": 0.4488470665416096,
+        "y": 0.580949954449006
+      },
+      "mouvement": {
+        "type": "pan-hb",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0.5,
+        "fx1": 0.5,
+        "fy0": 0,
+        "fy1": 1
+      },
+      "fps": 30,
+      "ecran": 68
+    },
+    {
+      "numero": 15,
+      "titre": "Elle doit l'envoyer à la Caisse des dépôts",
+      "debut": 608,
+      "frames": 62,
+      "phrase": {
+        "debut": 20.27,
+        "fin": 22.15
+      },
+      "interet": {
+        "x": 0.4854325712181786,
+        "y": 0.5604314664525967
+      },
+      "mouvement": {
+        "type": "diagonale",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.15000000000000002,
+        "fx1": 0.85,
+        "fy0": 0.15000000000000002,
+        "fy1": 0.85
+      },
+      "fps": 30,
+      "ecran": 62
+    },
+    {
+      "numero": 17,
+      "titre": "Mais voilà le piège",
+      "debut": 670,
+      "frames": 45,
+      "phrase": {
+        "debut": 22.48,
+        "fin": 23.48
+      },
+      "interet": {
+        "x": 0.5079409715819452,
+        "y": 0.6416080813203024
+      },
+      "mouvement": {
+        "type": "zoom-avant",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.5079409715819452,
+        "fx1": 0.5079409715819452,
+        "fy0": 0.6416080813203024,
+        "fy1": 0.6416080813203024
+      },
+      "fps": 30,
+      "ecran": 45
+    },
+    {
+      "numero": 18,
+      "titre": "là-bas, l'argent attend que quelqu'un le réclame",
+      "debut": 715,
+      "frames": 84,
+      "phrase": {
+        "debut": 23.82,
+        "fin": 26.41
+      },
+      "interet": {
+        "x": 0.5096576335452213,
+        "y": 0.5792818459350954
+      },
+      "mouvement": {
+        "type": "pan-gd",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0,
+        "fx1": 1,
+        "fy0": 0.5,
+        "fy1": 0.5
+      },
+      "fps": 30,
+      "ecran": 84
+    },
+    {
+      "numero": 20,
+      "titre": "Et si personne ne le fait à temps",
+      "debut": 799,
+      "frames": 61,
+      "phrase": {
+        "debut": 26.64,
+        "fin": 28.32
+      },
+      "interet": {
+        "x": 0.4739020091178965,
+        "y": 0.5207435666149809
+      },
+      "mouvement": {
+        "type": "zoom-arriere",
+        "z0": 1.08,
+        "z1": 1,
+        "fx0": 0.4739020091178965,
+        "fx1": 0.4739020091178965,
+        "fy0": 0.5207435666149809,
+        "fy1": 0.5207435666149809
+      },
+      "fps": 30,
+      "ecran": 61
+    },
+    {
+      "numero": 21,
+      "titre": "il finit par partir à l'État",
+      "debut": 860,
+      "frames": 81,
+      "phrase": {
+        "debut": 28.65,
+        "fin": 30.17
+      },
+      "interet": {
+        "x": 0.49706646664371323,
+        "y": 0.5130171443854212
+      },
+      "mouvement": {
+        "type": "pan-bh",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0.5,
+        "fx1": 0.5,
+        "fy0": 1,
+        "fy1": 0
+      },
+      "fps": 30,
+      "ecran": 81
+    },
+    {
+      "numero": 24,
+      "titre": "Alors comment savoir si tu es concerné ?",
+      "debut": 941,
+      "frames": 78,
+      "phrase": {
+        "debut": 31.38,
+        "fin": 33.62
+      },
+      "interet": {
+        "x": 0.5130483830104832,
+        "y": 0.5134490034613094
+      },
+      "mouvement": {
+        "type": "diagonale",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.85,
+        "fx1": 0.15000000000000002,
+        "fy0": 0.15000000000000002,
+        "fy1": 0.85
+      },
+      "fps": 30,
+      "ecran": 78
+    },
+    {
+      "numero": 25,
+      "titre": "Il existe un site officiel, gratuit",
+      "debut": 1019,
+      "frames": 78,
+      "phrase": {
+        "debut": 33.96,
+        "fin": 36.28
+      },
+      "interet": {
+        "x": 0.5269281440838216,
+        "y": 0.4978367955454292
+      },
+      "mouvement": {
+        "type": "zoom-avant",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.5269281440838216,
+        "fx1": 0.5269281440838216,
+        "fy0": 0.4978367955454292,
+        "fy1": 0.4978367955454292
+      },
+      "fps": 30,
+      "ecran": 78
+    },
+    {
+      "numero": 26,
+      "titre": "qui s'appelle Ciclade",
+      "debut": 1097,
+      "frames": 50,
+      "phrase": {
+        "debut": 36.57,
+        "fin": 38.010000000000005
+      },
+      "interet": {
+        "x": 0.46062327202788794,
+        "y": 0.5330694419401371
+      },
+      "mouvement": {
+        "type": "pan-dg",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 1,
+        "fx1": 0,
+        "fy0": 0.5,
+        "fy1": 0.5
+      },
+      "fps": 30,
+      "ecran": 50
+    },
+    {
+      "numero": 27,
+      "titre": "Tu entres ton nom, ta date de naissance",
+      "debut": 1147,
+      "frames": 77,
+      "phrase": {
+        "debut": 38.24,
+        "fin": 40.5
+      },
+      "interet": {
+        "x": 0.46202181574953044,
+        "y": 0.5090204619124797
+      },
+      "mouvement": {
+        "type": "zoom-arriere",
+        "z0": 1.08,
+        "z1": 1,
+        "fx0": 0.46202181574953044,
+        "fx1": 0.46202181574953044,
+        "fy0": 0.5090204619124797,
+        "fy1": 0.5090204619124797
+      },
+      "fps": 30,
+      "ecran": 77
+    },
+    {
+      "numero": 29,
+      "titre": "et tu vois tout de suite s'il y a quelque chose pour toi",
+      "debut": 1224,
+      "frames": 121,
+      "phrase": {
+        "debut": 40.79,
+        "fin": 43.15
+      },
+      "interet": {
+        "x": 0.5377266659966862,
+        "y": 0.587633388123565
+      },
+      "mouvement": {
+        "type": "pan-hb",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0.5,
+        "fx1": 0.5,
+        "fy0": 0,
+        "fy1": 1
+      },
+      "fps": 30,
+      "ecran": 121
+    },
+    {
+      "numero": 30,
+      "titre": "(suite)",
+      "debut": 1345,
+      "frames": 120,
+      "phrase": {
+        "debut": 40.79,
+        "fin": 43.15
+      },
+      "interet": {
+        "x": 0.5162664566620839,
+        "y": 0.5684126356464982
+      },
+      "mouvement": {
+        "type": "diagonale",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.15000000000000002,
+        "fx1": 0.85,
+        "fy0": 0.15000000000000002,
+        "fy1": 0.85
+      },
+      "fps": 30,
+      "ecran": 120
+    },
+    {
+      "numero": 31,
+      "titre": "Et ça marche aussi pour un proche décédé",
+      "debut": 1465,
+      "frames": 66,
+      "phrase": {
+        "debut": 48.84,
+        "fin": 50.68
+      },
+      "interet": {
+        "x": 0.6052374506705352,
+        "y": 0.5421851927411206
+      },
+      "mouvement": {
+        "type": "zoom-avant",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.6052374506705352,
+        "fx1": 0.6052374506705352,
+        "fy0": 0.5421851927411206,
+        "fy1": 0.5421851927411206
+      },
+      "fps": 30,
+      "ecran": 66
+    },
+    {
+      "numero": 32,
+      "titre": "Si tu es héritier, tu peux chercher à sa place",
+      "debut": 1531,
+      "frames": 85,
+      "phrase": {
+        "debut": 51.02,
+        "fin": 53.6
+      },
+      "interet": {
+        "x": 0.5042713217507475,
+        "y": 0.5897517157434969
+      },
+      "mouvement": {
+        "type": "pan-gd",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0,
+        "fx1": 1,
+        "fy0": 0.5,
+        "fy1": 0.5
+      },
+      "fps": 30,
+      "ecran": 85
+    },
+    {
+      "numero": 34,
+      "titre": "Un dernier conseil : c'est entièrement gratuit",
+      "debut": 1616,
+      "frames": 94,
+      "phrase": {
+        "debut": 53.86,
+        "fin": 56.6
+      },
+      "interet": {
+        "x": 0.5045723256866952,
+        "y": 0.5413238017481052
+      },
+      "mouvement": {
+        "type": "zoom-arriere",
+        "z0": 1.08,
+        "z1": 1,
+        "fx0": 0.5045723256866952,
+        "fx1": 0.5045723256866952,
+        "fy0": 0.5413238017481052,
+        "fy1": 0.5413238017481052
+      },
+      "fps": 30,
+      "ecran": 94
+    },
+    {
+      "numero": 35,
+      "titre": "Si un site ou une personne te demande de l'argent",
+      "debut": 1710,
+      "frames": 103,
+      "phrase": {
+        "debut": 56.99,
+        "fin": 59.35
+      },
+      "interet": {
+        "x": 0.590491378727759,
+        "y": 0.517052551264228
+      },
+      "mouvement": {
+        "type": "pan-bh",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0.5,
+        "fx1": 0.5,
+        "fy0": 1,
+        "fy1": 0
+      },
+      "fps": 30,
+      "ecran": 103
+    },
+    {
+      "numero": 36,
+      "titre": "c'est une arnaque",
+      "debut": 1813,
+      "frames": 45,
+      "phrase": {
+        "debut": 60.80000000000001,
+        "fin": 61.6
+      },
+      "interet": {
+        "x": 0.5068093737268454,
+        "y": 0.4761669819178439
+      },
+      "mouvement": {
+        "type": "diagonale",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.85,
+        "fx1": 0.15000000000000002,
+        "fy0": 0.15000000000000002,
+        "fy1": 0.85
+      },
+      "fps": 30,
+      "ecran": 45
+    },
+    {
+      "numero": 38,
+      "titre": "La pie a trouvé la piste",
+      "debut": 1858,
+      "frames": 54,
+      "phrase": {
+        "debut": 61.92,
+        "fin": 63.48
+      },
+      "interet": {
+        "x": 0.5031244508507225,
+        "y": 0.5902473486516786
+      },
+      "mouvement": {
+        "type": "zoom-avant",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.5031244508507225,
+        "fx1": 0.5031244508507225,
+        "fy0": 0.5902473486516786,
+        "fy1": 0.5902473486516786
+      },
+      "fps": 30,
+      "ecran": 54
+    },
+    {
+      "numero": 39,
+      "titre": "Maintenant, c'est à toi de fouiller",
+      "debut": 1912,
+      "frames": 63,
+      "phrase": {
+        "debut": 63.73999999999999,
+        "fin": 65.57
+      },
+      "interet": {
+        "x": 0.5371512076619065,
+        "y": 0.48427630122138826
+      },
+      "mouvement": {
+        "type": "pan-dg",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 1,
+        "fx1": 0,
+        "fy0": 0.5,
+        "fy1": 0.5
+      },
+      "fps": 30,
+      "ecran": 63
+    },
+    {
+      "numero": 41,
+      "titre": "Et toi, tu as déjà retrouvé de l'argent oublié ?",
+      "debut": 1975,
+      "frames": 82,
+      "phrase": {
+        "debut": 65.84,
+        "fin": 68.11
+      },
+      "interet": {
+        "x": 0.5176501773244122,
+        "y": 0.49062448585060875
+      },
+      "mouvement": {
+        "type": "zoom-arriere",
+        "z0": 1.08,
+        "z1": 1,
+        "fx0": 0.5176501773244122,
+        "fx1": 0.5176501773244122,
+        "fy0": 0.49062448585060875,
+        "fy1": 0.49062448585060875
+      },
+      "fps": 30,
+      "ecran": 82
+    },
+    {
+      "numero": 42,
+      "titre": "Dis-le en commentaire",
+      "debut": 2057,
+      "frames": 111,
+      "phrase": {
+        "debut": 68.55000000000001,
+        "fin": 69.59
+      },
+      "interet": {
+        "x": 0.5138662236645547,
+        "y": 0.5814862946221604
+      },
+      "mouvement": {
+        "type": "pan-hb",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0.5,
+        "fx1": 0.5,
+        "fy0": 0,
+        "fy1": 1
+      },
+      "fps": 30,
+      "ecran": 111
+    }
+  ],
+  "ecartees": [
+    {
+      "numero": 4,
+      "titre": "(suite)",
+      "phrase": "Et personne ne viendra te prévenir",
+      "raison": "suite"
+    },
+    {
+      "numero": 6,
+      "titre": "(souvenir)",
+      "phrase": "Un vieux livret ouvert quand tu étais petit",
+      "raison": "suite"
+    },
+    {
+      "numero": 8,
+      "titre": "(suite)",
+      "phrase": "Un compte oublié après un déménagement",
+      "raison": "suite"
+    },
+    {
+      "numero": 12,
+      "titre": "(suite)",
+      "phrase": "Quand un compte ne bouge plus pendant dix ans",
+      "raison": "suite"
+    },
+    {
+      "numero": 14,
+      "titre": "(suite)",
+      "phrase": "la banque n'a pas le droit de garder l'argent",
+      "raison": "suite"
+    },
+    {
+      "numero": 16,
+      "titre": "(suite)",
+      "phrase": "Elle doit l'envoyer à la Caisse des dépôts",
+      "raison": "suite"
+    },
+    {
+      "numero": 19,
+      "titre": "(suite)",
+      "phrase": "là-bas, l'argent attend que quelqu'un le réclame",
+      "raison": "suite"
+    },
+    {
+      "numero": 22,
+      "titre": "Pour toujours",
+      "phrase": "Pour toujours",
+      "raison": "phrase trop courte"
+    },
+    {
+      "numero": 23,
+      "titre": "(suite)",
+      "phrase": "Pour toujours",
+      "raison": "suite"
+    },
+    {
+      "numero": 28,
+      "titre": "(suite)",
+      "phrase": "Tu entres ton nom, ta date de naissance",
+      "raison": "suite"
+    },
+    {
+      "numero": 33,
+      "titre": "(suite)",
+      "phrase": "Si tu es héritier, tu peux chercher à sa place",
+      "raison": "suite"
+    },
+    {
+      "numero": 37,
+      "titre": "(suite)",
+      "phrase": "c'est une arnaque",
+      "raison": "suite"
+    },
+    {
+      "numero": 40,
+      "titre": "(suite)",
+      "phrase": "Maintenant, c'est à toi de fouiller",
+      "raison": "suite"
+    }
+  ],
+  "alertes": [
+    "phrase sans image, couverte par l'image 10 : « Ça arrive bien plus souvent qu'on ne le croit. »",
+    "phrase sans image, couverte par l'image 30 : « Ça prend deux minutes, depuis ton téléphone. Et même un petit montant, c'est ton argent. »",
+    "phrase sans image, couverte par l'image 35 : « pour faire la recherche, »",
+    "image 36 avancée de 0.37 s pour tenir 1.5 s",
+    "image 17 avancée de 0.13 s pour tenir 1.5 s",
+    "image 2 avancée de 0.10 s pour tenir 1.5 s",
+    "image 29 : 4.03 s (> 3.5 s)",
+    "image 30 : 4.00 s (> 3.5 s)"
+  ]
+}

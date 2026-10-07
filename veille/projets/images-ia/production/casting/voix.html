@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casting de la pie</title>
+<style>
+  :root {
+    --fond: #f4f1ea; --carte: #fffdf8; --encre: #1c1a17; --doux: #6a645a; --trait: #ddd5c4;
+    --or: #b8861f; --ok: #2f7a4b; --alerte: #a8552a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --fond: #131211; --carte: #1d1b19; --encre: #ece6da; --doux: #9d968a; --trait: #36322d;
+      --or: #e8b84a; --ok: #6cc08b; --alerte: #e09a6a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--encre);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 30px; margin: 0 0 8px; letter-spacing: -.01em; }
+  .intro { color: var(--doux); margin: 0 0 20px; max-width: 72ch; }
+  blockquote { margin: 0 0 20px; padding: 12px 16px; border-left: 3px solid var(--or);
+    background: var(--carte); max-width: 72ch; font-style: italic; }
+  .bilan { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0 0 36px; font-size: 14px; color: var(--doux); }
+  .bilan b { color: var(--encre); }
+  h2 { font-size: 20px; margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--trait); }
+  h2 small { font-weight: 400; color: var(--doux); font-size: 14px; margin-left: 6px; }
+  section { margin-bottom: 40px; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .carte { background: var(--carte); border: 1px solid var(--trait); border-radius: 10px;
+    padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .carte header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  h3 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+  .registre { font-size: 12px; color: var(--or); white-space: nowrap; font-weight: 600; }
+  .tags { margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+  .tags span { font-size: 12px; border: 1px solid var(--trait); border-radius: 99px; padding: 0 8px; color: var(--doux); }
+  .desc { margin: 2px 0; font-size: 13px; color: var(--doux); }
+  .label { margin: 6px 0 0; font-size: 12px; text-transform: uppercase; letter-spacing: .05em;
+    color: var(--doux); display: flex; justify-content: space-between; gap: 8px; }
+  .mesure { text-transform: none; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+  .mesure.ok { color: var(--ok); } .mesure.lent, .mesure.vif { color: var(--alerte); }
+  .manque { margin: 0; font-size: 13px; color: var(--alerte); }
+  audio { width: 100%; height: 36px; }
+  details { font-size: 13px; color: var(--doux); }
+  summary { cursor: pointer; margin: 4px 0; }
+  footer { display: flex; gap: 8px; align-items: center; margin-top: auto; padding-top: 8px; }
+  code { font-size: 12px; background: var(--fond); padding: 2px 6px; border-radius: 6px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  button { font: inherit; font-size: 13px; border: 1px solid var(--encre); background: transparent; color: var(--encre);
+    border-radius: 6px; padding: 2px 10px; cursor: pointer; white-space: nowrap; }
+  button:hover { background: var(--or); border-color: var(--or); color: #1c1a17; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Casting : la voix de la pie</h1>
+  <p class="intro">Une détective maline, sûre d'elle, un peu complice, avec une touche de film noir,
+  mais claire et dynamique pour TikTok (débit visé : environ 3,5 mots/s).
+  Même extrait pour chaque voix, modèle <b>eleven_v4</b> (stability 0.5 · similarity_boost 0.8 · speed 1). Le débit mesuré est en vert à ±0,3 mot/s de la cible :
+  la vitesse se règle ensuite avec le paramètre <code>speed</code>, donc une voix trop lente ou trop rapide n'est pas éliminée pour ça.</p>
+  <blockquote>Il y a peut-être de l&#39;argent à ton nom qui dort quelque part. Et personne ne viendra te prévenir. Mais voilà le piège : là-bas, l&#39;argent attend que quelqu&#39;un le réclame.</blockquote>
+  <p class="bilan"><span>Casting : <b>100 caractères</b></span>
+  <span>Solde : <b>8 815 / 10 000</b></span>
+  <span>Remise à zéro : 16/10/2026</span></p>
+  <section>
+    <h2>Voix féminines <small>7</small></h2>
+    <div class="grille">
+  <article class="carte">
+    <header>
+      <h3>Isabelle - Mature Narrative Voice</h3>
+      <span class="registre">Grave et feutrée</span>
+    </header>
+    <p class="tags"><span>français</span><span>accent parisien</span><span>adulte</span><span>chill</span><span>studio (pro)</span></p>
+    <p class="desc">A mature female French voice with a warm, deep, and velvety texture. Articulate and engaging, with a natural Parisian accent. Perfect for audiobooks, storytelling, and historica…</p>
+    <p class="label">Extrait de la pie <span class="mesure lent">10,24 s · 2,93 mots/s</span></p>
+    <audio controls preload="none" src="extraits/8h85Kr2hDfqe0CKeh7Bq-9b3bd63b1d.mp3"></audio>
+    <details>
+      <summary>Aperçu de présentation (gratuit, texte de l'auteur)</summary>
+      <audio controls preload="none" src="https://api.us.elevenlabs.io/v1/voices/8h85Kr2hDfqe0CKeh7Bq/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoidXNlcl84MzAxa2dmaGFxMG1mMGQ4cGszanhrZHl5a3F4IiwiZmlsZW5hbWUiOiIxNmQxNWI5MS1iZTg1LTRkYmItODYwZC0zOWI1ODAxYTk3M2EubXAzIiwidGltZXN0YW1wIjoxNzkxMTk0NDAwMDAwMDAwfQ%3D%3D"></audio>
+    </details>
+    <footer>
+      <code>8h85Kr2hDfqe0CKeh7Bq</code>
+      <button type="button" data-copie="8h85Kr2hDfqe0CKeh7Bq">Copier l'ID</button>
+    </footer>
+  </article>
+  <article class="carte">
+    <header>
+      <h3>Manon - Serious &amp; spontaneous French voice</h3>
+      <span class="registre">Vive et espiègle</span>
+    </header>
+    <p class="tags"><span>français</span><span>accent standard</span><span>jeune</span><span>modulated</span></p>
+    <p class="desc">Perfect French female voice for your advertising content.</p>
+    <p class="label">Extrait de la pie <span class="mesure lent">10 s · 3 mots/s</span></p>
+    <audio controls preload="none" src="extraits/m5U7XCsc8v988k2RJAqN-18fe3bd504.mp3"></audio>
+    <details>
+      <summary>Aperçu de présentation (gratuit, texte de l'auteur)</summary>
+      <audio controls preload="none" src="https://storage.googleapis.com/eleven-public-prod/database/user/4vxl8n6Dr1gRyFGjLBnYPjRNClD2/voices/m5U7XCsc8v988k2RJAqN/3YcfClLsLzEUVNl2Ocbk.mp3"></audio>
+    </details>
+    <footer>
+      <code>m5U7XCsc8v988k2RJAqN</code>
+      <button type="button" data-copie="m5U7XCsc8v988k2RJAqN">Copier l'ID</button>
+    </footer>
+  </article>
+  <article class="carte">
+    <header>
+      <h3>Lilly - Mysterious &amp; Immersive Narration</h3>
+      <span class="registre">Posée et mystérieuse</span>
+    </header>
+    <p class="tags"><span>français</span><span>accent standard</span><span>jeune</span><span>calm</span><span>studio (pro)</span></p>
+    <p class="desc">A calm and immersive female voice, ideal for your narrative projects.</p>
+    <p class="label">Extrait de la pie <span class="mesure lent">11,04 s · 2,72 mots/s</span></p>
+    <audio controls preload="none" src="extraits/z1rEShu1SmowIOAmbHl1-772feb9f5f.mp3"></audio>
+    <details>
+      <summary>Aperçu de présentation (gratuit, texte de l'auteur)</summary>
+      <audio controls preload="none" src="https://storage.googleapis.com/eleven-public-prod/database/user/nmEbQf6Z3JSfpUM2yEj5RyhsLb73/voices/z1rEShu1SmowIOAmbHl1/9710c618-019d-43c1-b62e-329c5d358af0.mp3"></audio>
+    </details>
+    <footer>
+      <code>z1rEShu1SmowIOAmbHl1</code>
+      <button type="button" data-copie="z1rEShu1SmowIOAmbHl1">Copier l'ID</button>
+    </footer>
+  </article>
+  <article class="carte">
+    <header>
+      <h3>Lea - UGC creator</h3>
+      <span class="registre">Jeune et énergique</span>
+    </header>
+    <p class="tags"><span>français</span><span>accent standard</span><span>adulte</span><span>excited</span><span>studio (pro)</span></p>
+    <p class="desc">Dynamic, energetic female voice with a modern, engaging tone. Perfect for UGC content, social media ads, and high-impact digital campaigns. Captures attention instantly and deli…</p>
+    <p class="label">Extrait de la pie <span class="mesure ok">9,04 s · 3,32 mots/s</span></p>
+    <audio controls preload="none" src="extraits/KSyQzmsYhFbuOhqj1Xxv-ead7e8bc10.mp3"></audio>
+    <details>
+      <summary>Aperçu de présentation (gratuit, texte de l'auteur)</summary>
+      <audio controls preload="none" src="https://api.us.elevenlabs.io/v1/voices/KSyQzmsYhFbuOhqj1Xxv/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoicUNYaEFQMjFJNWJjTTVQM29NMGFud2Zmd0pjMiIsImZpbGVuYW1lIjoibXAycGdqNkxOdDRoNUZDaUQ4ejEubXAzIiwidGltZXN0YW1wIjoxNzkxMTk0NDAwMDAwMDAwfQ%3D%3D"></audio>
+    </details>
+    <footer>
+      <code>KSyQzmsYhFbuOhqj1Xxv</code>
+      <button type="button" data-copie="KSyQzmsYhFbuOhqj1Xxv">Copier l'ID</button>
+    </footer>
+  </article>
+  <article class="carte">
+    <header>
+      <h3>Lucie - Intimate, Narration</h3>
+      <span class="registre">Grave et feutrée</span>
+    </header>
+    <p class="tags"><span>français</span><span>accent standard</span><span>jeune</span><span>soft</span><span>studio (pro)</span></p>
+    <p class="desc">A warm, sensual vocal quality. Instantly creates an intimate atmosphere. Ideal for sensual narration, luxury advertising, ASMR, and bedtime readings.</p>
+    <p class="label">Extrait de la pie <span class="mesure lent">10,32 s · 2,91 mots/s</span></p>
+    <audio controls preload="none" src="extraits/LAUUUZAQpu1khF4zl6Vl-4f80a67989.mp3"></audio>
+    <details>
+      <summary>Aperçu de présentation (gratuit, texte de l'auteur)</summary>
+      <audio controls preload="none" src="https://api.us.elevenlabs.io/v1/voices/LAUUUZAQpu1khF4zl6Vl/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiIxNTlmZWMwYTZmYmM0OTdhYjhiNDI5ZDBjZjMyMjdmMCIsImZpbGVuYW1lIjoiY0ltYkRYbnMxQTNmdUxDaG5pUVgubXAzIiwidGltZXN0YW1wIjoxNzkxMTk0NDAwMDAwMDAwfQ%3D%3D"></audio>
+    </details>
+    <footer>
+      <code>LAUUUZAQpu1khF4zl6Vl</code>
+      <button type="button" data-copie="LAUUUZAQpu1khF4zl6Vl">Copier l'ID</button>
+    </footer>
+  </article>
+  <article class="carte">
+    <header>
+      <h3>Sarah - Expressive and Modulated</h3>
+      <span class="registre">Vive et espiègle</span>
+    </header>
+    <p class="tags"><span>français</span><span>accent standard</span><span>adulte</span><span>modulated</span><span>studio (pro)</span></p>
+    <p class="desc">Modulated French female voice, ideal for V3 and conversational !</p>
+    <p class="label">Extrait de la pie <span class="mesure lent">9,44 s · 3,18 mots/s</span></p>
+    <audio controls preload="none" src="extraits/t8BrjWUT5Z23DLLBzbuY-5ba8f12bf0.mp3"></audio>
+    <details>
+      <summary>Aperçu de présentation (gratuit, texte de l'auteur)</summary>
+      <audio controls preload="none" src="https://storage.googleapis.com/eleven-public-prod/database/user/NnZ1eXhNpTYqF1jmlswPUrr9U4v2/voices/t8BrjWUT5Z23DLLBzbuY/Li9DboPs3GZTOiCSBXL4.mp3"></audio>
+    </details>
+    <footer>
+      <code>t8BrjWUT5Z23DLLBzbuY</code>
+      <button type="button" data-copie="t8BrjWUT5Z23DLLBzbuY">Copier l'ID</button>
+    </footer>
+  </article>
+  <article class="carte">
+    <header>
+      <h3>Morgane – Gentle + intensely expressive</h3>
+      <span class="registre">Posée et mystérieuse</span>
+    </header>
+    <p class="tags"><span>français</span><span>accent standard</span><span>jeune</span><span>studio (pro)</span></p>
+    <p class="desc">Recite poems, make your characters laugh or cry, and explore raw emotion! A sensitive and expressive voice, trained to embrace the full range of emotions and bring natural and a…</p>
+    <p class="label">Extrait de la pie <span class="mesure lent">10,08 s · 2,98 mots/s</span></p>
+    <audio controls preload="none" src="extraits/ZYOBieLaunTiQrTrvNQq-a76a8fe9ae.mp3"></audio>
+    <details>
+      <summary>Aperçu de présentation (gratuit, texte de l'auteur)</summary>
+      <audio controls preload="none" src="https://api.us.elevenlabs.io/v1/voices/ZYOBieLaunTiQrTrvNQq/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoiR0FlbnM4TnhnQmVVY2pZMlhHOFFnSllDWmY3MyIsImZpbGVuYW1lIjoiVDJDdE1xdVowczI1ZmdrOTBlYmUubXAzIiwidGltZXN0YW1wIjoxNzkxMTk0NDAwMDAwMDAwfQ%3D%3D"></audio>
+    </details>
+    <footer>
+      <code>ZYOBieLaunTiQrTrvNQq</code>
+      <button type="button" data-copie="ZYOBieLaunTiQrTrvNQq">Copier l'ID</button>
+    </footer>
+  </article></div>
+  </section>
+  <section>
+    <h2>Voix masculines, pour comparer <small>5</small></h2>
+    <div class="grille">
+  <article class="carte">
+    <header>
+      <h3>Bass - Warm, Deep Storytelling</h3>
+      <span class="registre">Grave et feutré</span>
+    </header>
+    <p class="tags"><span>français</span><span>accent standard</span><span>adulte</span><span>deep</span><span>studio (pro)</span></p>
+    <p class="desc">Deep, warm, and effortlessly captivating — a rich male voice built to pull listeners in and keep them there. Ideal for cinematic storytelling, documentary narration, audiobooks,…</p>
+    <p class="label">Extrait de la pie <span class="mesure lent">9,6 s · 3,13 mots/s</span></p>
+    <audio controls preload="none" src="extraits/wQjKP9DkO6pDLKdaqFn6-7fb7e3b298.mp3"></audio>
+    <details>
+      <summary>Aperçu de présentation (gratuit, texte de l'auteur)</summary>
+      <audio controls preload="none" src="https://storage.googleapis.com/eleven-public-prod/database/workspace/2e22685afec54d7dba571d6c4431bbe3/voices/wQjKP9DkO6pDLKdaqFn6/yw4zYgqB7UaHzptDuAdD.mp3"></audio>
+    </details>
+    <footer>
+      <code>wQjKP9DkO6pDLKdaqFn6</code>
+      <button type="button" data-copie="wQjKP9DkO6pDLKdaqFn6">Copier l'ID</button>
+    </footer>
+  </article>
+  <article class="carte">
+    <header>
+      <h3>Christian Page - Storyteller</h3>
+      <span class="registre">Posé et mystérieux</span>
+    </header>
+    <p class="tags"><span>français</span><span>accent standard</span><span>adulte</span><span>calm</span></p>
+    <p class="desc">A calm, immersive French male voice, ideal for True Crime, documentary narration, and investigative podcasts. Christian Page evokes the tone of an experienced journalist — stead…</p>
+    <p class="label">Extrait de la pie <span class="mesure lent">10,4 s · 2,88 mots/s</span></p>
+    <audio controls preload="none" src="extraits/sCHnH1GukQg1oFEgRwoV-8aa46a0078.mp3"></audio>
+    <details>
+      <summary>Aperçu de présentation (gratuit, texte de l'auteur)</summary>
+      <audio controls preload="none" src="https://storage.googleapis.com/eleven-public-prod/database/user/eFmYIzNi7fVTAUiSkCFaPtNH8aQ2/voices/sCHnH1GukQg1oFEgRwoV/821t01a62JloC2QLVz3O.mp3"></audio>
+    </details>
+    <footer>
+      <code>sCHnH1GukQg1oFEgRwoV</code>
+      <button type="button" data-copie="sCHnH1GukQg1oFEgRwoV">Copier l'ID</button>
+    </footer>
+  </article>
+  <article class="carte">
+    <header>
+      <h3>Liam - Sharp, Professional and Energetic</h3>
+      <span class="registre">Jeune et énergique</span>
+    </header>
+    <p class="tags"><span>français</span><span>accent standard</span><span>jeune</span><span>pleasant</span><span>studio (pro)</span></p>
+    <p class="desc">A natural young man&#39;s voice. Perfect for audiobooks, social media, news, and more ! Cal, Sharp, and professional.</p>
+    <p class="label">Extrait de la pie <span class="mesure lent">10 s · 3 mots/s</span></p>
+    <audio controls preload="none" src="extraits/EmZGlxI7QPvCEMOkFhB9-0ea1a21281.mp3"></audio>
+    <details>
+      <summary>Aperçu de présentation (gratuit, texte de l'auteur)</summary>
+      <audio controls preload="none" src="https://storage.googleapis.com/eleven-public-prod/custom/voices/EmZGlxI7QPvCEMOkFhB9/w1QJ2IxXVUrsVryUyd8f.mp3"></audio>
+    </details>
+    <footer>
+      <code>EmZGlxI7QPvCEMOkFhB9</code>
+      <button type="button" data-copie="EmZGlxI7QPvCEMOkFhB9">Copier l'ID</button>
+    </footer>
+  </article>
+  <article class="carte">
+    <header>
+      <h3>Martin Dupont - Thriller Narrator</h3>
+      <span class="registre">Grave et feutré</span>
+    </header>
+    <p class="tags"><span>français</span><span>accent standard</span><span>adulte</span><span>deep</span></p>
+    <p class="desc">A narrative with depth and weight. With a little touch of darkness. Ideal for audiobooks.</p>
+    <p class="label">Extrait de la pie <span class="mesure lent">11,12 s · 2,7 mots/s</span></p>
+    <audio controls preload="none" src="extraits/wyZnrAs18zdIj8UgFSV8-71d9072dea.mp3"></audio>
+    <details>
+      <summary>Aperçu de présentation (gratuit, texte de l'auteur)</summary>
+      <audio controls preload="none" src="https://storage.googleapis.com/eleven-public-prod/custom/voices/wyZnrAs18zdIj8UgFSV8/DriAKIJgOzTr1mTMinLI.mp3"></audio>
+    </details>
+    <footer>
+      <code>wyZnrAs18zdIj8UgFSV8</code>
+      <button type="button" data-copie="wyZnrAs18zdIj8UgFSV8">Copier l'ID</button>
+    </footer>
+  </article>
+  <article class="carte">
+    <header>
+      <h3>Kevan - Voix Storytelling Cinématique / Documentaire</h3>
+      <span class="registre">Posé et mystérieux</span>
+    </header>
+    <p class="tags"><span>français</span><span>accent standard</span><span>adulte</span><span>deep</span><span>studio (pro)</span></p>
+    <p class="desc">Voix masculine grave, sombre et immersive pensée pour le storytelling horrifique, les documentaires troublants et les histoires qui mettent mal à l’aise. Débit lent, ton froid e…</p>
+    <p class="label">Extrait de la pie <span class="mesure lent">9,52 s · 3,15 mots/s</span></p>
+    <audio controls preload="none" src="extraits/AYfOkr1hDQYbhigmRZ16-799d8a440f.mp3"></audio>
+    <details>
+      <summary>Aperçu de présentation (gratuit, texte de l'auteur)</summary>
+      <audio controls preload="none" src="https://storage.googleapis.com/eleven-public-prod/database/workspace/20c698dbb27d4b1d93910973bf9fa3ee/voices/AYfOkr1hDQYbhigmRZ16/5516f262-56ed-4820-9fc9-c0830c151d84.mp3"></audio>
+    </details>
+    <footer>
+      <code>AYfOkr1hDQYbhigmRZ16</code>
+      <button type="button" data-copie="AYfOkr1hDQYbhigmRZ16">Copier l'ID</button>
+    </footer>
+  </article></div>
+  </section>
+</main>
+<script>
+  document.querySelectorAll("[data-copie]").forEach((b) => b.addEventListener("click", () =>
+    navigator.clipboard.writeText(b.dataset.copie).then(() => {
+      const t = b.textContent; b.textContent = "Copié"; setTimeout(() => (b.textContent = t), 1200);
+    })));
+  // Un seul lecteur à la fois
+  document.addEventListener("play", (e) => document.querySelectorAll("audio")
+    .forEach((a) => a !== e.target && a.pause()), true);
+</script>
+</body>
+</html>

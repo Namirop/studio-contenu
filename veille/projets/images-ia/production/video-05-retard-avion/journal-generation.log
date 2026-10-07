@@ -1,0 +1,100 @@
+video-05-retard-avion · seedream-4.0 (byteplus seedream-4-0-250828) · 25 scènes, 25 à générer · vérif auto · 3 essais max par image
+Quota gratuit : 158 / 200 restants (décompte local)
+Coût estimé : 0.000 $ (hors régénérations de l'escalade)
+Quota au pire (toutes les images au plafond) : 75 images
+Image too small to scale!! (2x36 vs min width of 3)
+  02 P v1 marche 0 1584×2816 36.9 s 0.000 $
+  03 P v1 marche 0 1584×2816 40.4 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+  01 P v1 marche 0 1584×2816 48.2 s 0.000 $
+  02 v1 vérif OK
+  03 v1 vérif REFUS · objet_incoherent, autre, autre, action_absente
+  01 v1 vérif OK
+  04 N v1 marche 0 1584×2816 25.8 s 0.000 $
+Image too small to scale!! (2x36 vs min width of 3)
+  05 N v1 marche 0 1584×2816 23.1 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+  04 v1 vérif REFUS · cadre_bordure
+  03 P v2 marche 1 1584×2816 44.9 s 0.000 $
+  05 v1 vérif OK · decor_flottant (mineur), autre (mineur)
+  03 v2 vérif REFUS · autre, texte_lisible, autre
+  04 N v2 marche 1 1584×2816 37.2 s 0.000 $
+  06 P v1 marche 0 1584×2816 36.1 s 0.000 $
+  04 v2 vérif REFUS · autre, autre (mineur)
+  06 v1 vérif OK
+  03 P v3 marche 2 1584×2816 43.9 s 0.000 $
+  04 N v3 marche 2 1584×2816 26.9 s 0.000 $
+  07 N v1 marche 0 1584×2816 25.9 s 0.000 $
+  03 v3 vérif REFUS · texte_lisible, autre, action_absente
+  07 v1 vérif OK · autre (mineur), autre (mineur)
+  04 v3 vérif OK · autre (mineur)
+  08 P v1 marche 0 1584×2816 46.3 s 0.000 $
+Image too small to scale!! (2x36 vs min width of 3)
+  09 P v1 marche 0 1584×2816 44.7 s 0.000 $
+  10 P v1 marche 0 1584×2816 39.9 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+  08 v1 vérif OK
+  10 v1 vérif OK · symboles_objet (mineur)
+  09 v1 vérif REFUS · autre, texte_lisible (mineur), autre (mineur), decor_flottant (mineur)
+  11 N v1 marche 0 1584×2816 24.6 s 0.000 $
+  12 N v1 marche 0 1584×2816 27 s 0.000 $
+  11 v1 vérif OK · autre (mineur)
+  12 v1 vérif OK · decor_flottant (mineur), autre (mineur), autre (mineur)
+  09 P v2 marche 1 1584×2816 42.9 s 0.000 $
+  09 v2 vérif OK · autre (mineur), texte_lisible (mineur), decor_flottant (mineur)
+  13 P v1 marche 0 1584×2816 45.3 s 0.000 $
+  14 P v1 marche 0 1584×2816 51.9 s 0.000 $
+  13 v1 vérif OK
+  15 N v1 marche 0 1584×2816 30 s 0.000 $
+  14 v1 vérif OK
+  15 v1 vérif OK · autre (mineur)
+  16 N v1 marche 0 1584×2816 23.5 s 0.000 $
+  16 v1 vérif OK · autre (mineur)
+  17 P v1 marche 0 1584×2816 47.2 s 0.000 $
+  18 P v1 marche 0 1584×2816 39.6 s 0.000 $
+  18 v1 vérif OK
+  17 v1 vérif REFUS · personnage_en_trop
+  19 P v1 marche 0 1584×2816 42.3 s 0.000 $
+  20 N v1 marche 0 1584×2816 23.6 s 0.000 $
+  19 v1 vérif OK
+  20 v1 vérif OK · autre (mineur)
+  17 P v2 marche 1 1584×2816 43 s 0.000 $
+  21 N v1 marche 0 1584×2816 28.6 s 0.000 $
+  17 v2 vérif REFUS · personnage_en_trop
+  21 v1 vérif REFUS · texte_lisible (mineur), objet_incoherent
+  22 P v1 marche 0 1584×2816 40 s 0.000 $
+  22 v1 vérif OK · texte_lisible (mineur)
+  21 N v2 marche 1 1584×2816 34.2 s 0.000 $
+  17 P v3 marche 3 1584×2816 42.3 s 0.000 $
+  21 v2 vérif REFUS · symboles_objet (mineur), objet_incoherent, decor_flottant (mineur)
+Image too small to scale!! (2x36 vs min width of 3)
+  23 N v1 marche 0 1584×2816 27.7 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+  17 v3 vérif OK · symboles_objet (mineur)
+  23 v1 vérif OK · autre (mineur)
+Image too small to scale!! (2x36 vs min width of 3)
+  21 N v3 marche 3 1584×2816 34.2 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+  24 N v1 marche 0 1584×2816 29.9 s 0.000 $
+  21 v3 vérif OK · texte_lisible (mineur), autre (mineur), autre (mineur)
+  24 v1 vérif OK · symboles_objet (mineur)
+  25 P v1 marche 0 1584×2816 46.8 s 0.000 $
+  25 v1 vérif OK
+  03 marche 5 : image 15 réutilisée (Je choisis la n° 15. La phrase parle de la compagnie qui ne propose jamais l'argent qu'elle doit. Cette image montre justement l'agente de la compagnie qui écarte les mains avec un faux sourire d'excuse, face au voyageur frustré. Elle rend bien l'idée d'une compagnie qui ne fera pas d'elle-même le premier pas pour payer.)
+Quota gratuit restant : 124 / 200 (décompte local)
+→ C:\Users\romai\Desktop\kairn\contenu\veille\projets\images-ia\production\video-05-retard-avion\planche.html
+code 0

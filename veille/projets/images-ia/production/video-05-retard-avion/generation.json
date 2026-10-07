@@ -1,0 +1,1858 @@
+{
+  "modele": "seedream-4.0",
+  "images": {
+    "10": {
+      "fichier": "images/10.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "duree": 39.9,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 1
+      },
+      "version": 1,
+      "date": "2026-10-07T14:21:36.231Z",
+      "marche": 0,
+      "verification": {
+        "numero": 10,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "symboles_objet",
+            "niveau": "mineur",
+            "detail": "Le sac, censé être uni (« plain brown money bag »), porte un grand symbole « $ » noir. En plus, c'est un dollar et non un euro.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est conforme et utilisable : la pie est entière et correctement habillée, elle a bien deux mains et elle tend clairement le sac d'argent. Seul petit défaut : le symbole « $ » sur un sac qui devait être uni.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible : les bras sortent des manches du trench. Deux mains gantées bleu canard : la droite de l'image (bras gauche de la pie) tient le sac par en dessous, à gauche ; l'autre est ouverte, paume vers le haut, à droite. Plastron blanc bien visible dans le V du col. Trench beige croisé, fermé et ceinturé avec une boucle, pattes aux poignets. Fedora noir à bande beige avec plume grise, bec gris foncé.",
+          "bords": "Rien ne touche les bords : il y a de l'espace au-dessus du chapeau, la queue et les pattes sont entières et le sac reste dans le cadre. Pas de cadre, de bordure ni de vignette.",
+          "texte": "Seule zone à risque : le sac, qui porte un grand symbole « $ » bien lisible. Ce n'est pas un mot ni un chiffre, mais le sac devait être uni (« plain »). Aucun autre texte.",
+          "decor": "Fond bleu nuit uni avec quelques petites étoiles dorées, et une ombre au sol sous les pattes. Rien ne flotte, la pie est seule.",
+          "objets": "Un seul objet : le sac d'argent marron, tenu par en dessous dans la main gantée et tendu sur le côté. Il est cohérent et pas dupliqué. Pas de meuble. Aucune autre personne.",
+          "action": "La pie tend le sac d'argent d'une main et ouvre l'autre en un geste de présentation, avec un sourire un peu malicieux. L'image correspond à l'idée de toucher une indemnisation."
+        },
+        "modele": "opus",
+        "duree": 14.3,
+        "version": 1,
+        "date": "2026-10-07T14:21:55.128Z"
+      }
+    },
+    "11": {
+      "fichier": "images/11.png",
+      "type": "N",
+      "taille": "1584×2816",
+      "duree": 24.6,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 1
+      },
+      "version": 1,
+      "date": "2026-10-07T14:22:17.867Z",
+      "marche": 0,
+      "verification": {
+        "numero": 11,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "L'avion n'est pas posé sur l'arc pointillé : il est centré en dessous, vu de face, train sorti, au-dessus de son ombre au sol. Le lien entre l'avion et le trajet est donc moins net.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre, sans texte, sans cadre et sans personnage, et on comprend l'idée d'un vol court. Seul défaut, mineur : l'avion est sous l'arc au lieu de le suivre.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "sans objet : aucune pie ni mascotte, aucun personnage.",
+          "bords": "Rien ne touche les bords : l'avion (ailes de x≈100 à x≈785) et l'arc restent dans le cadre. Fond bleu nuit uni avec une bande de sol plus claire en bas, sans cadre, bordure ni vignette.",
+          "texte": "Fuselage, ailes, dérive et réacteurs examinés : aucune inscription, aucun chiffre, aucun logo. Pas de texte.",
+          "decor": "Fond uni bleu nuit avec quelques petites étoiles dorées et une bande de sol en bas où l'on voit l'ombre de l'avion. Rien ne flotte de façon gênante.",
+          "objets": "Un avion de ligne blanc vu de face, train d'atterrissage sorti, sous un arc doré pointillé qui relie deux points dorés (à gauche vers x≈125, à droite vers x≈755). Aucun meuble, aucune personne.",
+          "action": "Un avion et un court trajet en arc pointillé entre deux points sont bien montrés, donc l'idée de vol court passe. Par contre, l'avion ne vole pas le long de l'arc : il est placé en dessous, vu de face, train sorti, au-dessus de son ombre, comme s'il atterrissait."
+        },
+        "modele": "opus",
+        "duree": 15.6,
+        "version": 1,
+        "date": "2026-10-07T14:22:35.730Z"
+      }
+    },
+    "12": {
+      "fichier": "images/12.png",
+      "type": "N",
+      "taille": "1584×2816",
+      "duree": 27,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 2
+      },
+      "version": 1,
+      "date": "2026-10-07T14:22:22.151Z",
+      "marche": 0,
+      "verification": {
+        "numero": 12,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "decor_flottant",
+            "niveau": "mineur",
+            "detail": "Ombre elliptique sombre en bas de l'image, sous un avion en vol, alors qu'il n'y a aucun sol.",
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "L'avion n'est pas sur l'arc doré en pointillés : il vole nettement en dessous, ce qui affaiblit l'idée de trajet.",
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Ailes et réacteurs un peu confus : un réacteur est collé au fuselage sur l'aile arrière, deux réacteurs sont empilés sous l'aile avant, et le train est sorti en plein vol.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre, sans texte ni cadre, et on comprend bien l'idée d'un vol long-courrier. Seuls des défauts mineurs : l'avion ne suit pas l'arc, il y a une ombre au sol sans sol, et le montant de 600 € ne peut pas se deviner sans la voix.",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "sans objet",
+          "bords": "Rien ne touche ni ne sort par les bords : l'avion est entier au centre, l'arc et ses deux points dorés restent à l'intérieur. Pas de cadre ni de bordure, fond bleu nuit uni jusqu'aux quatre bords.",
+          "texte": "Aucun texte : fuselage sans inscription ni logo, sans chiffres. Seuls les hublots en pointillés et quelques étoiles.",
+          "decor": "Fond uni bleu nuit avec quelques petites étoiles. Une ombre elliptique sombre en bas de l'image, sous un avion en vol, sans sol pour la porter.",
+          "objets": "Un seul objet : un gros avion de ligne blanc à réacteurs, vu en montée, train d'atterrissage sorti. On voit trois réacteurs : un sur l'aile arrière, collé au fuselage, et deux sous l'aile avant. L'assemblage des ailes est un peu confus, mais la silhouette reste lisible. Aucune personne.",
+          "action": "Un long-courrier vole sous un arc doré en pointillés tracé entre deux points dorés. L'avion ne suit pas l'arc : il passe en dessous, sans être posé sur la trajectoire."
+        },
+        "modele": "opus",
+        "duree": 14.3,
+        "version": 1,
+        "date": "2026-10-07T14:22:38.815Z"
+      }
+    },
+    "13": {
+      "fichier": "images/13.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "duree": 45.3,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 1
+      },
+      "version": 1,
+      "date": "2026-10-07T14:23:21.080Z",
+      "marche": 0,
+      "verification": {
+        "numero": 13,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [],
+        "commentaire": "Je n'ai trouvé aucun défaut : la pie est conforme au design v2, entière dans le cadre, avec deux mains et le plastron visible, et l'image est utilisable. Seul point faible : la carte blanche ne se reconnaît pas tout de suite comme un billet, donc sans la voix l'idée du « prix du billet » se comprend seulement à moitié.",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible : les bras sortent des manches du trench. Deux mains gantées bleu canard : la droite (à gauche de l'image) tient une carte blanche, la gauche (à droite de l'image) est levée paume ouverte. Plastron blanc bien visible dans le V du col. Trench beige croisé, fermé, ceinturé avec une boucle, pattes aux poignets. Fedora noir avec bande beige et plume grise. Bec gris foncé. Queue noir et blanc sous le manteau.",
+          "bords": "Rien ne touche les bords : le chapeau a de la marge en haut, les pattes et l'ombre sont bien au-dessus du bord du bas, la carte et la main levée restent dans le cadre. Pas de cadre ni de bordure.",
+          "texte": "La carte tenue est entièrement blanche, sans aucune inscription. Il n'y a pas d'autre texte dans l'image.",
+          "decor": "Fond uni bleu nuit avec quelques petites étoiles dorées, comme demandé pour un [FOND UNI]. Une ombre au sol sous les pattes. Rien ne flotte.",
+          "objets": "Un seul objet : une carte blanche vierge tenue de façon naturelle dans une main. Pas de meuble. Aucune autre personne.",
+          "action": "La pie tient un billet vierge d'une main et lève l'autre, paume ouverte, l'air sûr d'elle avec un sourire. Le hochement de tête (« non ») ne se voit pas sur une image fixe, et la carte blanche ressemble plus à une feuille qu'à une carte d'embarquement."
+        },
+        "modele": "opus",
+        "duree": 11.2,
+        "version": 1,
+        "date": "2026-10-07T14:23:36.115Z"
+      }
+    },
+    "14": {
+      "fichier": "images/14.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "duree": 51.9,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 0
+      },
+      "version": 1,
+      "date": "2026-10-07T14:23:30.677Z",
+      "marche": 0,
+      "verification": {
+        "numero": 14,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [],
+        "commentaire": "Je n'ai trouvé aucun défaut : la pie respecte le design v2 (deux mains gantées, plastron visible, manteau fermé, pas d'ailes) et le couloir d'aéroport nocturne correspond à la scène, sans panneau ni écran. L'image installe le suspense, mais sans la voix on ne voit pas de piège concret.",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible ; les manches sont fermées par des pattes aux poignets. Deux mains gantées bleu canard : la main droite (bras levé jusqu'à l'épaule gauche de l'image) tient le bord du fedora, la main gauche (bras plié) serre le revers du manteau sur la poitrine. Plastron blanc bien visible dans le V du col. Trench beige croisé, fermé et ceinturé (boucle dorée), jusqu'aux genoux. Fedora noir à bande beige avec plume grise, bec gris foncé. Longue queue noir et blanc sous le manteau, pattes entières.",
+          "bords": "Haut : la tige de la lampe dorée touche le bord, ce qui est normal. Gauche et droite : murs vitrés et rambardes du couloir. Bas : sol brillant. Aucun cadre ni bordure. La pie est entière, avec de l'espace au-dessus du chapeau.",
+          "texte": "Je n'ai trouvé aucune enseigne ni aucun écran. Il y a seulement une minuscule plaque floue sur le mur gauche, au loin, sans aucun texte lisible. Un avion flou à l'extérieur, sans inscription lisible.",
+          "decor": "Couloir d'aéroport vide, la nuit, avec plafond à dalles, une seule lampe dorée au-dessus de la pie, sol réfléchissant, baies vitrées donnant sur le tarmac. Le décor remplit tout le fond. Rien ne flotte et les proportions sont cohérentes.",
+          "objets": "Rien n'est tenu en main à part le bord du chapeau et le revers du manteau. Pas de meuble. Aucune autre personne.",
+          "action": "La pie, sous la lampe, baisse le bord de son fedora d'une main et tient son revers de l'autre, l'air entendu : c'est exactement la scène demandée. Pour la phrase « Mais voilà le piège », l'image montre une ambiance de révélation, sans piège concret."
+        },
+        "modele": "opus",
+        "duree": 16,
+        "version": 1,
+        "date": "2026-10-07T14:23:50.677Z"
+      }
+    },
+    "15": {
+      "fichier": "images/15.png",
+      "type": "N",
+      "taille": "1584×2816",
+      "duree": 30,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 0
+      },
+      "version": 1,
+      "date": "2026-10-07T14:23:39.874Z",
+      "marche": 0,
+      "verification": {
+        "numero": 15,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Un petit moniteur d'ordinateur, vu de dos, est posé sur le comptoir au centre, alors que la scène demandait « no screens ». Il est discret et ne montre aucun texte.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est utilisable : le décor de comptoir d'aéroport est propre et l'agente faussement désolée face au client contrarié correspond bien à la scène. Seul défaut : un petit moniteur vu de dos sur le comptoir, alors que la scène excluait les écrans (mineur).",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "sans objet (scène sans la pie) ; aucune pie ni mascotte animale visible",
+          "bords": "Haut : plafond avec dalles et spot. Bas : sol brillant avec les reflets des personnages. Gauche : poteau de file d'attente avec sangle rouge et bagage marron en partie coupés, panneau mural clair vierge. Droite : fauteuil de bureau vide coupé par le bord. Aucun cadre, aucune bordure, aucune vignette.",
+          "texte": "Badge doré de l'agente : vierge. Panneau mural à gauche : vierge. Moniteur sur le comptoir : vu de dos, sans texte. Aucun texte lisible.",
+          "decor": "Comptoir d'enregistrement dans un hall d'aéroport qui remplit tout le fond (murs, plafond, sol réfléchissant). Rien ne flotte. Un petit moniteur noir est posé sur le comptoir, vu de dos, alors que la scène demandait « no screens ». Aucun panneau ni enseigne.",
+          "objets": "Personne n'a d'objet en main : le jeune homme pose une main sur le comptoir, l'agente a les deux mains ouvertes. Le fauteuil de bureau vide à droite repose sur ses roulettes au sol. Seules deux personnes sont présentes, toutes deux décrites dans la scène.",
+          "action": "À droite derrière le comptoir, l'agente en uniforme marine et foulard bleu clair écarte les mains avec un sourire gêné. À gauche, le jeune homme en sweat moutarde a l'air contrarié et entier de la tête aux pieds. L'agente n'est visible qu'à partir de la taille, ce qui est normal derrière un comptoir. La situation (refus poli de la compagnie face à un client mécontent) est lisible."
+        },
+        "modele": "opus",
+        "duree": 17.5,
+        "version": 1,
+        "date": "2026-10-07T14:24:00.105Z"
+      }
+    },
+    "16": {
+      "fichier": "images/16.png",
+      "type": "N",
+      "taille": "1584×2816",
+      "duree": 23.5,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 2
+      },
+      "version": 1,
+      "date": "2026-10-07T14:23:59.646Z",
+      "marche": 0,
+      "verification": {
+        "numero": 16,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "La scène excluait les panneaux, mais de petits panneaux de signalisation apparaissent : un panneau jaune coupé au bord gauche (signe « = »), des panneaux bleu et jaune avec une flèche en bas à gauche, et de petits panneaux lumineux au pied de la passerelle à droite. Ils sont petits, en marge et sans texte lisible.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est utilisable : le salon d'aéroport vide, l'orage avec son éclair et l'avion cloué au sol rendent très bien la tempête. Seul défaut, mineur : quelques petits panneaux de signalisation sans texte lisible, alors que la scène les excluait.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "sans objet : aucune pie, aucun animal ni mascotte dans l'image.",
+          "bords": "Haut : plafond à dalles avec un luminaire coupé en haut à droite. Bas : rangées de sièges noirs à gauche et jaunes à droite, coupées par le bord, ce qui est normal pour un décor. Gauche : montant de la vitre, un petit panneau jaune coupé vers le milieu de la hauteur et des panneaux en bas à gauche. Droite : montant de la vitre, passerelle d'embarquement coupée. Aucun cadre, aucune bordure, aucune vignette.",
+          "texte": "Le panneau jaune coupé au bord gauche ne porte qu'un signe « = ». Le panneau bleu en bas à gauche porte une flèche et un pictogramme. Les petits panneaux lumineux au pied de la passerelle à droite sont vierges ou indistincts. L'avion n'a ni logo ni immatriculation. Rien n'est lisible à taille de téléphone.",
+          "decor": "Salle d'embarquement vide vue de l'intérieur, avec une immense baie vitrée. Dehors : nuages noirs, gros éclair, pluie battante, avion de ligne garé près d'une passerelle sur un tarmac éclairé. Le lieu remplit tout le fond, sans objet flottant. Les proportions sont correctes.",
+          "objets": "Aucun objet tenu en main et aucune personne. Les sièges de gauche et de droite reposent sur leurs pieds, posés au sol. Il y a quelques petits panneaux de signalisation : un panneau jaune au bord gauche, des panneaux bleu et jaune en bas à gauche derrière la vitre, et de petits panneaux près de la passerelle à droite.",
+          "action": "La tempête est bien visible : éclair violent, pluie et ciel orageux au-dessus d'un avion cloué au sol, vus depuis un salon d'aéroport vide. Cela illustre clairement « Une tempête, oui, ça compte »."
+        },
+        "modele": "opus",
+        "duree": 17.1,
+        "version": 1,
+        "date": "2026-10-07T14:24:20.492Z"
+      }
+    },
+    "17": {
+      "fichier": "images/17.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "ocr": {
+        "suspects": []
+      },
+      "version": 4,
+      "date": "2026-10-07T15:36:47.448Z",
+      "marche": null,
+      "repriseDe": 1,
+      "retenue": "romain",
+      "motif": "refus vérif trop sévère",
+      "verification": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "personnage_en_trop",
+            "niveau": "bloquant",
+            "detail": "Un quatrième employé en uniforme, à moitié coupé, se trouve au bord droit derrière les trois demandés (épaule, bras croisés, jambe et chaussure visibles).",
+            "effectif": "bloquant"
+          }
+        ],
+        "commentaire": "J'ai trouvé un seul défaut, bloquant : en plus des trois employés demandés, un quatrième est à moitié visible au bord droit, donc l'image est à refaire. Le reste est bon : la pie est conforme, l'image ne contient aucun texte et la grève du personnel se comprend bien.",
+        "version": 4,
+        "date": "2026-10-07T15:36:47.448Z"
+      }
+    },
+    "18": {
+      "fichier": "images/18.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "duree": 39.6,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 0
+      },
+      "version": 1,
+      "date": "2026-10-07T14:24:39.714Z",
+      "marche": 0,
+      "verification": {
+        "numero": 18,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [],
+        "commentaire": "Image conforme : la pie tient bien un maillet de juge au-dessus de sa paume gantée, avec un sourire entendu. Sa tenue est correcte, elle a bien deux mains, le plastron est visible et le cadrage est propre. Aucun défaut relevé.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible (seule la longue queue noir et blanc sort sous le manteau, à gauche). Deux bras dans les manches du trench, deux mains gantées bleu canard : la main droite (côté proche) tient le manche du maillet, la main gauche est ouverte paume vers le haut à droite. Plastron blanc visible dans le V du col (buste de trois-quarts). Trench beige croisé fermé, ceinturé, pattes aux poignets ; fedora noir à bande beige avec plume grise ; bec gris foncé.",
+          "bords": "Rien ne touche les bords : chapeau bien en dessous du bord haut, pattes et ombre au-dessus du bord bas, queue loin du bord gauche, main ouverte loin du bord droit. Pas de cadre ni de bordure.",
+          "texte": "Aucune zone de texte (pas d'enseigne, papier ou écran) ; rien de lisible.",
+          "decor": "Fond uni bleu nuit avec quelques petites étoiles dorées, ombre au sol sous les pattes. Pas d'objet flottant ni d'écran.",
+          "objets": "Un seul objet tenu : un maillet de juge en bois, tenu correctement par le manche, tête au-dessus de la paume ouverte. Pas de meuble. Aucune autre personne.",
+          "action": "La pie tient le maillet au-dessus de sa paume ouverte, prête à le taper, avec un sourire entendu : conforme à la scène demandée et en lien avec le verdict judiciaire de la phrase."
+        },
+        "modele": "opus",
+        "duree": 13,
+        "version": 1,
+        "date": "2026-10-07T14:24:55.350Z"
+      }
+    },
+    "19": {
+      "fichier": "images/19.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "duree": 42.3,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 2
+      },
+      "version": 1,
+      "date": "2026-10-07T14:25:02.815Z",
+      "marche": 0,
+      "verification": {
+        "numero": 19,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [],
+        "commentaire": "Image conforme : la pie est entière, a deux mains gantées et un plastron visible, et rien ne trahit des ailes. L'index levé et la loupe illustrent bien la phrase. Aucun défaut relevé.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible : les bras sortent des manches du trench. Deux mains gantées bleu canard : la main gauche de l'image (bras droit de la pie) est levée, index pointé vers le haut ; l'autre main, devant la poitrine, tient la loupe. Chaque bras se suit jusqu'à son épaule. Le plastron blanc est bien visible dans le V du col. Le trench beige croisé est fermé, avec ceinture à boucle dorée et pattes aux poignets. Fedora noir à bande beige avec une plume grise, bec gris foncé, yeux jaunes (les yeux, pas le bec).",
+          "bords": "Rien ne touche les quatre bords. La pie est entière, avec de l'espace au-dessus du chapeau et sous les pattes. Pas de cadre, de bordure ni de vignette.",
+          "texte": "Aucune zone de texte : fond uni bleu nuit avec quelques petites étoiles dorées. Rien de lisible.",
+          "decor": "Fond uni bleu nuit, comme demandé, avec de petites étincelles décoratives et une ombre au sol sous les pattes. Rien ne flotte de façon gênante.",
+          "objets": "Un seul objet tenu en main : la loupe, de façon cohérente, le manche dans la main gantée. Pas de meuble. Aucune autre personne.",
+          "action": "La pie se penche légèrement, la tête inclinée vers le spectateur, l'index levé, la loupe dans l'autre main, avec un sourire curieux. C'est conforme à la scène demandée, et le geste « et ça va plus loin » se lit bien."
+        },
+        "modele": "opus",
+        "duree": 14.9,
+        "version": 1,
+        "date": "2026-10-07T14:25:20.981Z"
+      }
+    },
+    "20": {
+      "fichier": "images/20.png",
+      "type": "N",
+      "taille": "1584×2816",
+      "duree": 23.6,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 2
+      },
+      "version": 1,
+      "date": "2026-10-07T14:25:18.967Z",
+      "marche": 0,
+      "verification": {
+        "numero": 20,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "On ne compte que 4 calendriers en éventail au lieu des 5 demandés, alors que le nombre correspond aux « cinq ans » de la phrase.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre, sans texte ni bordure, et les calendriers vierges sont bien en éventail. Il n'y en a pourtant que 4 au lieu de 5, ce qui rend l'idée de « cinq ans » moins évidente.",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "sans objet : aucune pie ni aucun animal dans l'image",
+          "bords": "Rien ne touche les quatre bords. Les calendriers sont centrés avec une marge autour, fond bleu nuit uni avec quelques petites étoiles dorées. Aucun cadre, aucune bordure, aucune vignette.",
+          "texte": "J'ai examiné les en-têtes et les cases des calendriers : les bandeaux du haut sont vides (juste un trait gris), les cases sont blanches, sans chiffres ni lettres. Aucun texte.",
+          "decor": "Fond uni bleu nuit avec des étoiles décoratives, conforme à [FOND UNI]. Une ombre elliptique sous les calendriers les pose au sol. Proportions cohérentes.",
+          "objets": "Aucun objet n'est tenu en main et il n'y a ni personnage ni meuble. Le sujet est un éventail de calendriers à spirale, vierges et quadrillés : je n'en compte que 4 (de l'arrière vers l'avant), alors que la scène en demande 5.",
+          "action": "Des calendriers muraux vierges disposés en éventail, l'un derrière l'autre, évoquent des années qui passent. En revanche il y en a 4 et non 5, ce qui affaiblit le lien avec « cinq ans »."
+        },
+        "modele": "opus",
+        "duree": 13.4,
+        "version": 1,
+        "date": "2026-10-07T14:25:34.712Z"
+      }
+    },
+    "21": {
+      "fichier": "images/21.png",
+      "type": "N",
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "ocr": {
+        "suspects": []
+      },
+      "version": 4,
+      "date": "2026-10-07T15:36:47.452Z",
+      "marche": null,
+      "repriseDe": 1,
+      "retenue": "romain",
+      "motif": "refus vérif trop sévère",
+      "verification": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "texte_lisible",
+            "niveau": "mineur",
+            "detail": "La carte d'embarquement tenue en main porte de petites pseudo-lettres illisibles à taille de téléphone.",
+            "effectif": "mineur"
+          },
+          {
+            "code": "objet_incoherent",
+            "niveau": "bloquant",
+            "detail": "La carte d'embarquement tenue en main est plate et pas froissée comme demandé, alors qu'un papier froissé à part se trouve dans la valise. C'est un léger doublon qui reste tolérable.",
+            "effectif": "bloquant"
+          }
+        ],
+        "commentaire": "L'image est réussie et utilisable : le jeune homme surpris tient une carte d'embarquement trouvée dans une vieille valise sur son lit, dans une chambre qui remplit le fond. Il y a seulement deux défauts mineurs : de petites pseudo-lettres illisibles sur la carte, et une carte plate alors qu'un papier froissé à part est dans la valise.",
+        "version": 4,
+        "date": "2026-10-07T15:36:47.452Z"
+      }
+    },
+    "22": {
+      "fichier": "images/22.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "duree": 40,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 0
+      },
+      "version": 1,
+      "date": "2026-10-07T14:26:14.677Z",
+      "marche": 0,
+      "verification": {
+        "numero": 22,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "texte_lisible",
+            "niveau": "mineur",
+            "detail": "Badge nominatif de l'agente avec un pseudo-texte minuscule, illisible à taille de téléphone.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "Image conforme : la pie, dans sa tenue v2 complète, tend une enveloppe vierge à l'agente au comptoir, sans écran ni panneau. Seul défaut : le badge porte un pseudo-texte illisible, ce qui reste mineur.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible. Pie de trois-quarts vers la droite : une main gantée bleu canard visible (bras droit tendu, elle tient l'enveloppe) ; l'autre bras est caché derrière le corps, une occlusion normale pour cette pose. Une bande blanche est visible dans le V du col. Trench beige croisé fermé et ceinturé, avec pattes aux poignets. Fedora noir avec bande beige et plume grise, bec gris foncé. La queue noir et blanc sort sous le manteau.",
+          "bords": "Haut : plafond et rampe lumineuse. Droite : comptoir et chaise de l'agente coupés par le bord, normal pour le décor. Bas : sol réfléchissant. Gauche : poteau de file d'attente coupé, et le bout de la queue passe très près du bord sans être nettement rogné. Ni cadre ni bordure.",
+          "texte": "Badge nominatif sur la veste de l'agente : pseudo-texte minuscule, illisible à taille de téléphone. Pas d'enseigne ni d'écran. L'enveloppe est vierge.",
+          "decor": "Comptoir d'enregistrement d'aéroport qui remplit tout le fond : murs dorés, plafond, poteau à sangle. Rien ne flotte, les proportions sont cohérentes, aucun écran ni panneau.",
+          "objets": "Une seule enveloppe blanche vierge, tenue par la pie au-dessus du comptoir, de façon cohérente. La chaise de l'agente est à peine visible derrière le comptoir. Personnes présentes : la pie et l'agente (uniforme marine, foulard bleu clair, derrière le comptoir à droite), toutes deux décrites dans la scène.",
+          "action": "La pie tend une enveloppe à l'agente de la compagnie aérienne au comptoir : cela illustre bien l'idée de « faire sa demande directement auprès de la compagnie »."
+        },
+        "modele": "opus",
+        "duree": 22.1,
+        "version": 1,
+        "date": "2026-10-07T14:26:39.924Z"
+      }
+    },
+    "23": {
+      "fichier": "images/23.png",
+      "type": "N",
+      "taille": "1584×2816",
+      "duree": 27.7,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 0
+      },
+      "version": 1,
+      "date": "2026-10-07T14:27:07.595Z",
+      "marche": 0,
+      "verification": {
+        "numero": 23,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "L'homme louche est placé dos à dos avec le jeune homme et regarde vers la droite, à l'opposé du téléphone. Il ne regarde pas par-dessus son épaule comme demandé, ce qui affaiblit l'idée d'espionnage ou d'arnaque.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et utilisable : décor complet, aucun texte et deux personnages entiers. En revanche, l'homme louche tourne le dos au téléphone au lieu de regarder par-dessus l'épaule du jeune homme, donc le lien avec « les sites qui le font pour toi » est moins évident.",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "sans objet (scène N, aucune pie ni mascotte animale visible)",
+          "bords": "Haut : plafond. Gauche : mur jaune avec un tableau coupé, une lampe et une table basse coupée (décor). Droite : mur jaune, canapé et étagère coupés (décor). Bas : tapis et feuillage flou en bas à gauche. Les deux personnages sont entiers, des chaussures au chapeau. Pas de cadre ni de bordure.",
+          "texte": "Écran du téléphone : bleu uni, aucun texte. Livres sur la table basse et l'étagère : pas de titres lisibles. Tableau à gauche : coupé, aucun texte. Rien de lisible.",
+          "decor": "Salon complet qui remplit tout le fond (mur bleu, murs jaunes, porte, canapé, table basse, tapis, parquet). Rien ne flotte et les proportions sont correctes. Le jeune homme est vu de trois quarts dos et tourné vers la gauche : on voit un peu l'écran de profil, mais il ne nous fait pas face.",
+          "objets": "Un seul téléphone, tenu à deux mains par le jeune homme, de façon cohérente. L'homme louche n'a rien dans les mains : il se les frotte. Il n'y a aucun siège occupé. Le canapé et la table basse posent bien au sol. Il n'y a que les deux personnes prévues par la scène.",
+          "action": "Le jeune homme en sweat moutarde regarde son téléphone. L'homme louche en costume rayé, avec lunettes noires et chapeau, se frotte les mains, mais il est dos à dos avec le jeune homme et regarde vers la droite : il ne regarde pas par-dessus son épaule ni l'écran."
+        },
+        "modele": "opus",
+        "duree": 31.4,
+        "version": 1,
+        "date": "2026-10-07T14:27:41.944Z"
+      }
+    },
+    "24": {
+      "fichier": "images/24.png",
+      "type": "N",
+      "taille": "1584×2816",
+      "duree": 29.9,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 1
+      },
+      "version": 1,
+      "date": "2026-10-07T14:27:55.288Z",
+      "marche": 0,
+      "verification": {
+        "numero": 24,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "symboles_objet",
+            "niveau": "mineur",
+            "detail": "La face de la pièce porte un grand symbole en relief (cercle surmonté d'une croix, proche de ♀ ou d'un signe monétaire déformé), alors que la scène demandait « no symbols ».",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est claire : une main gantée emporte une part de la pièce d'or, ce qui colle à la phrase. Seul défaut, mineur : le symbole en relief sur la face de la pièce, alors que la scène demandait de ne pas en mettre.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "sans objet : aucune pie ni mascotte animale.",
+          "bords": "Haut : rien, fond bleu. Droit : seul l'avant-bras de la main gantée sort par le bord droit, en haut, comme demandé. Bas et gauche : rien, la pièce et son ombre sont entières. Pas de cadre, pas de bordure, pas d'image dans l'image.",
+          "texte": "Aucun texte, aucun chiffre. La face de la pièce porte en relief un grand symbole : un cercle surmonté d'une croix, qui ressemble à un ♀ ou à un signe monétaire déformé. Ce n'est pas du texte, mais c'est un symbole bien visible.",
+          "decor": "Fond bleu nuit uni avec quelques petites étoiles scintillantes discrètes. La pièce est posée sur une ombre au sol, cohérente. Rien ne flotte de façon gênante.",
+          "objets": "Un seul objet est tenu : la part de pièce, tenue par la main gantée grise (manchette blanche) entre le pouce et les doigts. La prise est crédible. Sa taille et sa forme correspondent à peu près à l'entaille en V de la pièce. Aucun meuble, aucune personne en dehors de la main demandée.",
+          "action": "Une grosse pièce d'or a une part en moins, et une main gantée venue du bord emporte cette part. Cela illustre bien l'idée de « garder une grosse part de l'indemnité ». La part reste toutefois modeste (environ un huitième de la pièce)."
+        },
+        "modele": "opus",
+        "duree": 20.8,
+        "version": 1,
+        "date": "2026-10-07T14:28:18.507Z"
+      }
+    },
+    "25": {
+      "fichier": "images/25.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "duree": 46.8,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 31
+      },
+      "version": 1,
+      "date": "2026-10-07T14:28:28.714Z",
+      "marche": 0,
+      "verification": {
+        "numero": 25,
+        "verdict": "ok",
+        "strict": true,
+        "defauts": [],
+        "commentaire": "L'image est conforme : la pie est entière, la tenue est correcte, elle a bien deux mains (loupe et main ouverte en invitation), le plastron est visible et la salle d'aéroport de nuit ne montre ni écran ni panneau. Elle peut servir d'image finale.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible : les bras sortent des manches du trench, qui ont leurs pattes aux poignets. Deux mains gantées bleu canard : la gauche (côté spectateur) tient la loupe, la droite est ouverte, paume vers le haut, en geste d'invitation. Chaque bras se suit jusqu'à son épaule. Plastron blanc bien visible dans le V du col. Trench beige croisé, fermé et ceinturé avec une boucle, qui descend aux genoux. Fedora noir avec bande beige et plume grise. Bec gris foncé. La longue queue noir et blanc sort sous le manteau. Les plumes noires du bas du corps visibles sous l'ourlet sont normales. Un sourcil est relevé, avec une expression narquoise.",
+          "bords": "Haut : ciel nocturne vu par la baie vitrée, avec un bon espace au-dessus du chapeau. Gauche : un comptoir et une poubelle coupés par le bord, c'est du décor. Droite : la rangée de sièges et le mur sont coupés, c'est aussi du décor. Bas : sol. La pie est entière, pattes comprises. Pas de cadre, pas de bordure.",
+          "texte": "J'ai regardé le comptoir à gauche, le mur, la baie vitrée et les lumières de la piste : aucun texte, aucune enseigne, aucun panneau. Sur le comptoir, au bord gauche, un minuscule rectangle sombre est à peine perceptible, sans contenu.",
+          "decor": "Salle d'attente d'aéroport la nuit, qui remplit tout le fond : baie vitrée avec la piste éclairée, comptoir, mur beige, rangée de sièges vides noirs. Le sol doré pailleté et brillant relève du style. Les étoiles se trouvent dans le ciel derrière la vitre, c'est cohérent. Aucun écran d'affichage, aucun panneau.",
+          "objets": "Un seul objet tenu : la loupe, dans la main gauche, tenue correctement par le manche, sans doublon. Les sièges sont vides et leurs pieds et piètements touchent le sol, aussi bien la rangée de droite que celle du fond à gauche. Aucune autre personne.",
+          "action": "La pie se tient debout, de face et en entier, à côté de la rangée de sièges vides. Elle tient la loupe d'une main et ouvre l'autre vers le spectateur pour l'inviter à répondre, un sourcil relevé. Cela correspond à la question posée au spectateur."
+        },
+        "modele": "opus",
+        "duree": 27.9,
+        "version": 1,
+        "date": "2026-10-07T14:29:03.594Z"
+      }
+    },
+    "02": {
+      "fichier": "images/02.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "duree": 36.9,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 4
+      },
+      "version": 1,
+      "date": "2026-10-07T14:17:50.866Z",
+      "marche": 0,
+      "verification": {
+        "numero": 2,
+        "verdict": "ok",
+        "strict": true,
+        "defauts": [],
+        "commentaire": "Je n'ai relevé aucun défaut, même mineur, sur cette image d'accroche : la tenue est conforme, le plastron se voit, il y a deux mains gantées et le sac d'argent est unique et bien tenu. La pie le désigne avec un sourire complice, ce qui illustre clairement l'idée d'un argent dû.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible : seules la queue noir et blanc et les pattes noires dépassent sous l'ourlet. Deux bras, deux mains gantées bleu canard. La main droite de la pie (à gauche de l'image) est levée à hauteur d'épaule, index tendu vers la droite en direction du sac. La main gauche (à droite de l'image) tient le sac par le col noué. Plastron blanc bien visible dans le V du col. Trench beige croisé fermé, ceinturé avec boucle, pattes aux poignets. Fedora noir avec bande beige et plume grise. Bec gris foncé. Sourire en coin, œil mi-clos et complice.",
+          "bords": "Rien ne touche les bords : il y a de l'espace au-dessus du chapeau, la queue et les pattes sont entières, et l'ombre au sol est complète. Ni cadre, ni bordure, ni vignette.",
+          "texte": "Aucun texte, ni sur le sac ni sur le fond.",
+          "decor": "Fond uni bleu nuit, avec quelques petites étincelles dorées décoratives et une ombre ovale au sol. Rien ne flotte de façon incohérente.",
+          "objets": "Un seul objet : un sac en toile marron uni, fermé par une ficelle, tenu de façon crédible par le col noué. Il n'est pas en double et ne porte aucun symbole. Pas de meuble. Aucune autre personne.",
+          "action": "La pie brandit le sac d'argent d'une main et le désigne de l'index de l'autre, avec un sourire entendu. C'est conforme à la scène et à la phrase sur l'argent dû."
+        },
+        "modele": "opus",
+        "duree": 20.1,
+        "version": 1,
+        "date": "2026-10-07T14:18:16.869Z"
+      }
+    },
+    "03": {
+      "fichier": "images/03.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "ocr": {
+        "suspects": []
+      },
+      "version": 5,
+      "date": "2026-10-07T15:36:47.442Z",
+      "marche": null,
+      "repriseDe": 2,
+      "retenue": "romain",
+      "motif": "refus vérif trop sévère",
+      "verification": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "bloquant",
+            "detail": "Panneau d'affichage sombre en haut de l'image, avec de grandes lettres jaunes, alors que la scène exclut les panneaux et les écrans (« no screens, no signs »).",
+            "effectif": "bloquant"
+          },
+          {
+            "code": "texte_lisible",
+            "niveau": "bloquant",
+            "detail": "Les lettres jaunes du panneau en haut (« ENE… ») sont coupées par le bord mais nettement visibles à taille de téléphone. Sur une image d'accroche ou finale, cela compte comme bloquant.",
+            "effectif": "bloquant"
+          },
+          {
+            "code": "autre",
+            "niveau": "bloquant",
+            "detail": "Le sifflotement innocent de l'agente n'est pas clair : une tige de micro-casque devant sa bouche brouille l'expression, et elle regarde vers la pie au lieu de se détourner franchement. C'est un petit écart, mais il compte comme bloquant sur une image d'accroche ou finale.",
+            "effectif": "bloquant"
+          }
+        ],
+        "commentaire": "La pie est conforme et bien cadrée, et le décor d'aéroport est réussi. Mais il y a un panneau avec des lettres jaunes en haut, et le sifflotement de l'agente se lit mal à cause du micro : comme c'est une image d'accroche ou finale, elle est à refaire.",
+        "version": 5,
+        "date": "2026-10-07T15:36:47.442Z"
+      }
+    },
+    "01": {
+      "fichier": "images/01.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "duree": 48.2,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 0
+      },
+      "version": 1,
+      "date": "2026-10-07T14:18:02.039Z",
+      "marche": 0,
+      "verification": {
+        "numero": 1,
+        "verdict": "ok",
+        "strict": true,
+        "defauts": [],
+        "commentaire": "J'ai examiné l'image en entier, y compris les quatre bords, et je n'ai trouvé aucun défaut : elle peut servir d'image d'accroche. La pie est conforme et entière, le décor d'aéroport de nuit est complet, sans texte ni écran, et la scène correspond à la phrase.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible : les bras sont dans les manches du trench avec pattes aux poignets. Deux mains gantées bleu canard : la droite à l'image (bras droit de la pie) tient la loupe devant le bec, la gauche à l'image est posée paume ouverte contre la vitre. Chaque bras se suit jusqu'à son épaule. Plastron blanc visible dans le V du col (vue de trois-quarts). Trench beige croisé, fermé, ceinturé avec boucle, jusqu'aux genoux. Fedora noir avec une bande beige et une plume grise. Bec gris foncé. Queue noir et blanc sous le manteau, pattes grises posées au sol avec une ombre.",
+          "bords": "Haut : plafond et fenêtres, avec bien de l'espace au-dessus du chapeau. Gauche et bas : sièges du premier plan coupés par le cadre (décor seulement). Droite : fenêtre, avion et rambarde. La pie est entière, rien ne la coupe. Pas de cadre, de bordure ni de vignette.",
+          "texte": "J'ai examiné la queue et le fuselage de l'avion, les murs du fond et la zone de porte à gauche. Il n'y a ni enseigne, ni écran, ni panneau, ni texte. La dérive porte une livrée bleu et rouge générique, sans logo ni lettres.",
+          "decor": "Salle d'attente d'aéroport de nuit qui remplit tout le fond : rangées de sièges noirs vides, grande baie vitrée, avion stationné et ciel étoilé. Rien ne flotte. Les proportions sont cohérentes. Il n'y a aucun écran.",
+          "objets": "Un seul objet tenu en main, la loupe, tenue correctement par le manche, sans doublon dans le décor. Les sièges vides ont des pieds centraux qui touchent le sol, et personne n'y est assis. Aucune autre personne présente.",
+          "action": "La pie se tient devant la vitre et regarde vers l'avion au travers de sa loupe, une main sur la vitre, dans un terminal de nuit : cela évoque l'attente d'un vol ou un vol retardé, ce qui va avec « Si ton avion a eu du retard »."
+        },
+        "modele": "opus",
+        "duree": 23.4,
+        "version": 1,
+        "date": "2026-10-07T14:18:29.547Z"
+      }
+    },
+    "04": {
+      "fichier": "images/04.png",
+      "type": "N",
+      "taille": "1584×2816",
+      "duree": 26.9,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 8
+      },
+      "version": 3,
+      "date": "2026-10-07T14:20:27.346Z",
+      "marche": 2,
+      "scene": "[DÉCOR] A young man with short brown hair, a mustard-yellow hoodie and jeans asleep, slumped on a row of airport seats next to his backpack; a big night window with a plane outside. No screens, no signs.",
+      "cadrage": "Framing: closer shot, the main subject centered with empty background around it.",
+      "idee": null,
+      "verification": {
+        "numero": 4,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Le bout de la chaussure droite du jeune homme est légèrement coupé par le bord droit (seule l'extrémité du pied est concernée, pas le corps).",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est conforme : un jeune homme endormi sur des sièges d'aéroport, un avion de nuit derrière la vitre, sans texte, sans écran et sans personnage en trop. Seul défaut, mineur : le bout d'une chaussure dépasse un peu par le bord droit.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "sans objet (scène N, aucune pie ni mascotte animale visible)",
+          "bords": "Haut : plafond et luminaire. Gauche : rangée de sièges et accoudoir. Bas : sol jaune éclairé et pied des sièges. Droite : meuble/comptoir et bout de la chaussure droite du jeune homme, légèrement coupé par le bord. Pas de cadre ni de bordure, pas de vignette.",
+          "texte": "Fenêtre, avion (hublots, pas d'inscription), étiquette du sac à dos (vierge), boîtier sur le comptoir de gauche : aucun texte ni chiffre lisible. Pas d'écran ni de panneau.",
+          "decor": "Salle d'attente d'aéroport qui remplit tout le fond : mur beige, grande baie vitrée de nuit avec un avion sur le tarmac et quelques étoiles plausibles, comptoirs de chaque côté. Proportions cohérentes, rien ne flotte.",
+          "objets": "Rien tenu en main : les bras sont croisés sur la poitrine, deux mains visibles. Sac à dos posé sur le siège voisin. Rangée de sièges sur poutre avec piétements au sol (centre et bas gauche) qui touchent bien le sol. Une seule personne, celle décrite dans la scène.",
+          "action": "Jeune homme aux cheveux bruns courts, en sweat à capuche moutarde et jean, endormi et avachi sur une rangée de sièges d'aéroport, jambes tendues, sac à dos à côté, avion de nuit derrière la vitre : on voit bien l'attente interminable à l'aéroport."
+        },
+        "modele": "opus",
+        "duree": 25.8,
+        "version": 3,
+        "date": "2026-10-07T14:20:56.298Z"
+      }
+    },
+    "05": {
+      "fichier": "images/05.png",
+      "type": "N",
+      "taille": "1584×2816",
+      "duree": 23.1,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 2
+      },
+      "version": 1,
+      "date": "2026-10-07T14:18:52.653Z",
+      "marche": 0,
+      "verification": {
+        "numero": 5,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "decor_flottant",
+            "niveau": "mineur",
+            "detail": "Taches de lumière jaune chaude arbitraires sur le mur bleu (en haut à gauche, sur le mur de droite) sans source visible : petite incohérence d'éclairage.",
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "La porte d'entrée en bois à ferrures, avec un style presque médiéval, détonne un peu dans un appartement moderne.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est utilisable : on voit bien le jeune homme épuisé, tête basse, avec sa valise posée près de la porte, sans texte ni personnage en trop. Il reste seulement de petites bizarreries d'éclairage et une porte au style un peu décalé.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "sans objet : aucune pie ni mascotte animale. Le jeune homme a deux bras et deux mains, pendants le long du corps (bras ballants, épaules basses).",
+          "bords": "Haut : plafond gris-bleu. Gauche : fauteuil jaune et cadre au mur coupés (éléments de décor). Bas : sol carrelé et coin d'un meuble sombre au premier plan en bas à gauche. Droite : mur jaune et interrupteur. Le personnage est entier, rien ne le coupe. Pas de cadre ni de bordure.",
+          "texte": "Cadres au mur (gauche) : images sombres, pas de texte. Interrupteurs, porte, valise : aucun texte ni chiffre. Rien de lisible.",
+          "decor": "Intérieur d'appartement de nuit qui remplit tout le fond : murs bleus, porte d'entrée, commode, fauteuil, carrelage. Taches de lumière jaune un peu arbitraires sur les murs et le sol. La porte en bois avec ses ferrures fait un peu médiévale pour un appartement. Proportions correctes.",
+          "objets": "Il n'a rien en main. La valise à roulettes est posée au sol contre la porte, ses roues touchent le sol. La commode a des pieds au sol. Le fauteuil coupé à gauche n'est pas utilisé. Une seule personne, celle qui est décrite.",
+          "action": "Le jeune homme (cheveux bruns, sweat moutarde, jean) se tient près de la porte, tête basse, yeux fermés, épaules tombantes, avec la valise lâchée à côté de la porte : on comprend qu'il rentre épuisé."
+        },
+        "modele": "opus",
+        "duree": 14.8,
+        "version": 1,
+        "date": "2026-10-07T14:19:10.245Z"
+      }
+    },
+    "06": {
+      "fichier": "images/06.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "duree": 36.1,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 0
+      },
+      "version": 1,
+      "date": "2026-10-07T14:19:46.354Z",
+      "marche": 0,
+      "verification": {
+        "numero": 6,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [],
+        "commentaire": "Image conforme : la pie est entière et dans la tenue v2, sans aile visible, et tient à deux mains un bouclier doré vierge qui illustre bien la protection des passagers. Je n'ai relevé aucun défaut.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible (épaules, côtés, poignets propres). Deux mains gantées bleu canard : la gauche (côté spectateur) agrippe le bord gauche du bouclier, avec un bout de manche beige visible derrière ; la droite tient le bord droit, bras qui remonte vers l'épaule droite avec patte de poignet. Plastron blanc visible dans le V du col. Trench beige croisé, ceinturé, fermé jusqu'aux genoux ; fedora noir à bande beige et plume grise ; bec gris foncé. Queue noir et blanc sous le manteau, pattes noires : conformes.",
+          "bords": "Rien ne touche les bords : espace au-dessus du chapeau, pattes et ombre au sol entières, queue entière à droite. Pas de cadre ni de bordure.",
+          "texte": "Bouclier doré entièrement vierge (seulement des rivets sur le pourtour), aucun texte nulle part.",
+          "decor": "Fond uni bleu nuit avec quelques petites étincelles dorées et une ombre au sol ; rien ne flotte, cohérent avec [FOND UNI].",
+          "objets": "Un seul objet : un grand bouclier doré à emblème vierge, tenu à deux mains de façon plausible devant le buste. Aucun meuble, aucune autre personne.",
+          "action": "La pie présente fièrement un bouclier doré vierge à deux mains, expression assurée : l'idée de protection est bien rendue. La lueur dorée se limite aux reflets et aux étincelles, ce qui reste acceptable."
+        },
+        "modele": "opus",
+        "duree": 16.4,
+        "version": 1,
+        "date": "2026-10-07T14:20:04.970Z"
+      }
+    },
+    "07": {
+      "fichier": "images/07.png",
+      "type": "N",
+      "taille": "1584×2816",
+      "duree": 25.9,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 0
+      },
+      "version": 1,
+      "date": "2026-10-07T14:20:30.847Z",
+      "marche": 0,
+      "verification": {
+        "numero": 7,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Perspective incohérente : l'avion est dessiné en vue de dessus ou de dessous, nez vers le haut, au-dessus d'un sol vu à l'horizontale avec une ombre ovale. On dirait qu'il monte à la verticale.",
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Sous le pare-brise du cockpit, un trait courbe ressemble à une bouche boudeuse et donne un air de visage au nez de l'avion.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est utilisable : un avion sans logo décolle de nuit, avec des lumières dorées au bout des ailes, et on n'y voit ni texte ni cadre. Seules la perspective bizarre (avion vu de dessus au-dessus d'un sol vu de côté) et le trait en forme de bouche sous le cockpit sont des défauts mineurs.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "sans objet : aucune pie ni mascotte, aucun bras ni aucune main.",
+          "bords": "Haut : ciel étoilé, rien n'est coupé. Gauche et droite : les bouts d'ailes lumineux arrivent près des bords sans les toucher. Bas : le sol sombre occupe toute la largeur. Pas de cadre, de bordure ni d'image dans l'image.",
+          "texte": "Fuselage uni, sans logo ni inscription ; les hublots ne sont que des tirets. Pas d'enseigne ni de panneau. Rien de lisible.",
+          "decor": "Le ciel de nuit bleu étoilé remplit le fond, avec un sol ou une piste sombre en bas et une ombre ovale sous l'avion. La perspective est incohérente : l'avion est dessiné vu du dessus ou du dessous, nez vers le haut, alors que le sol est vu à l'horizontale. L'avion semble monter à la verticale au-dessus de son ombre. Sous le cockpit, un trait courbe fait vaguement penser à une bouche.",
+          "objets": "Un seul avion de ligne blanc, bimoteur, avec des lumières dorées au bout des ailes. Rien n'est tenu en main, il n'y a aucun siège ni aucune personne.",
+          "action": "Un avion de ligne décolle de nuit et s'élève au-dessus du sol : la phrase sur le départ d'un vol est bien illustrée."
+        },
+        "modele": "opus",
+        "duree": 17.2,
+        "version": 1,
+        "date": "2026-10-07T14:20:51.024Z"
+      }
+    },
+    "08": {
+      "fichier": "images/08.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "duree": 46.3,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 3
+      },
+      "version": 1,
+      "date": "2026-10-07T14:21:33.928Z",
+      "marche": 0,
+      "verification": {
+        "numero": 8,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [],
+        "commentaire": "L'image est conforme : la pie, entière et en tenue correcte, guide de nuit un avion sans logo avec deux bâtons orange, un dans chaque main, et l'image ne contient aucun texte. L'idée de « compagnie européenne » ne se voit pas sans la voix, mais celle du vol en avion se comprend.",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible. Deux bras levés en V, chacun se termine par une main gantée bleu canard qui tient un bâton/raquette orange lumineux : 2 mains au total. Buste de face, plastron blanc bien visible dans le V du col. Trench beige croisé fermé, ceinturé avec boucle, pattes aux poignets ; fedora noir à bande beige avec plume grise ; bec gris foncé. Queue noir et blanc sous le manteau, pattes noires debout sur la piste.",
+          "bords": "Haut : ciel étoilé, les raquettes orange restent dans le cadre. Bas : marquages de piste. Gauche et droite : piste et ailes de l'avion qui sortent du cadre, ce qui est normal. Pas de cadre, de bordure ni d'image dans l'image.",
+          "texte": "Fuselage de l'avion blanc, sans logo ni inscription. Lumières lointaines de l'aéroport sans texte. Aucun texte lisible.",
+          "decor": "Piste de nuit avec ligne axiale jaune et bandes blanches, avion de ligne face caméra phares allumés, ciel étoilé. Le lieu remplit tout le fond. Rien ne flotte, la perspective est cohérente (pie au premier plan, avion derrière).",
+          "objets": "Deux bâtons de guidage orange lumineux en forme de raquette, un dans chaque main, sans doublon dans le décor. Aucun siège ni meuble. Aucune autre personne visible.",
+          "action": "La pie guide l'avion de ligne au sol avec deux bâtons orange levés, ce qui correspond à la scène demandée. L'avion roule ou vient d'atterrir face à elle."
+        },
+        "modele": "opus",
+        "duree": 15.3,
+        "version": 1,
+        "date": "2026-10-07T14:21:53.295Z"
+      }
+    },
+    "09": {
+      "fichier": "images/09.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "duree": 42.9,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 1
+      },
+      "version": 2,
+      "date": "2026-10-07T14:22:43.700Z",
+      "marche": 1,
+      "verification": {
+        "numero": 9,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Bord droit, à mi-hauteur : petit bandeau d'affichage noir partiellement coupé, malgré « no signs ». Il est discret et coupé par le bord, et ne casse pas l'image.",
+            "effectif": "mineur"
+          },
+          {
+            "code": "texte_lisible",
+            "niveau": "mineur",
+            "detail": "Pseudo-lettres jaunes illisibles sur le bandeau du bord droit.",
+            "effectif": "mineur"
+          },
+          {
+            "code": "decor_flottant",
+            "niveau": "mineur",
+            "detail": "Reflet d'une forme de queue dans le sol en bas au centre-droit, qui ne correspond pas à la pose. L'horloge est à la fois suspendue à une tige et posée contre le mur.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est conforme : la pie entière, au design correct, montre l'horloge sans chiffres dans un hall d'aéroport de nuit. Il n'y a que des défauts mineurs (petit bandeau illisible coupé à droite, reflet étrange au sol). Elle est utilisable.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible ; deux bras et deux mains gantées bleu canard : main droite (à gauche de l'image) levée, index pointé vers l'horloge ; main gauche qui tient la loupe. Le plastron blanc est bien visible dans le V du col. Trench beige croisé, fermé et ceinturé, avec pattes aux poignets. Fedora noir avec bande beige et plume grise. Bec gris foncé. La queue noir et blanc sort sous le manteau.",
+          "bords": "Haut : la tige de suspension de l'horloge et le plafond touchent le bord, rien de gênant. Gauche : les sièges sont légèrement coupés. Droite : un bandeau d'affichage noir à lettres jaunes est coupé par le bord. Bas : sol réfléchissant. La pie est entière, pattes comprises. Aucun cadre ni bordure.",
+          "texte": "Le cadran de l'horloge n'a que des traits, sans chiffres. Sur le bord droit, un petit bandeau noir porte des pseudo-lettres jaunes (« T… ») illisibles à taille de téléphone. Au fond, de petits écrans de comptoir, vus de dos ou trop petits pour être lus.",
+          "decor": "Le hall d'arrivée de nuit remplit tout le fond : mur bleu nuit, baies vitrées avec ciel étoilé à droite, comptoirs et poteaux à files d'attente, sol doré brillant. L'horloge est accrochée à une tige au plafond tout en étant collée au mur, ce qui est un peu ambigu. Une étrange forme de queue se reflète dans le sol en bas au centre-droit.",
+          "objets": "Loupe tenue normalement dans la main gauche, en un seul exemplaire. Banc de sièges à gauche, pieds au sol, personne n'y est assis. Aucune autre personne ni silhouette.",
+          "action": "La pie se tient sous la grande horloge ronde et la montre du doigt en tenant sa loupe : c'est conforme à la scène et ça évoque bien l'heure ou le retard à l'arrivée."
+        },
+        "modele": "opus",
+        "duree": 22.1,
+        "version": 2,
+        "date": "2026-10-07T14:23:09.836Z"
+      }
+    }
+  },
+  "essais": [
+    {
+      "numero": 2,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 36.9,
+      "date": "2026-10-07T14:17:50.866Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "f35f6bf0d5",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 3,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 40.4,
+      "date": "2026-10-07T14:17:54.402Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "87d65b638f",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 1,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 48.2,
+      "date": "2026-10-07T14:18:02.039Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "64f13320f4",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 4,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 25.8,
+      "date": "2026-10-07T14:18:42.711Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "3e500292e7",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 5,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 23.1,
+      "date": "2026-10-07T14:18:52.653Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "f629c91e7f",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 3,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 44.9,
+      "date": "2026-10-07T14:19:07.245Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "87d65b638f",
+      "marche": 1,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 4,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 37.2,
+      "date": "2026-10-07T14:19:38.117Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "3e500292e7",
+      "marche": 1,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 6,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 36.1,
+      "date": "2026-10-07T14:19:46.354Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "2a6b044b5a",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 3,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 43.9,
+      "date": "2026-10-07T14:20:20.589Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "9f79ec6513",
+      "marche": 2,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 4,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 26.9,
+      "date": "2026-10-07T14:20:27.346Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "f4d2b90cc6",
+      "marche": 2,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 7,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 25.9,
+      "date": "2026-10-07T14:20:30.847Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "6d12f635ab",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 8,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 46.3,
+      "date": "2026-10-07T14:21:33.928Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "cc56283861",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 9,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 44.7,
+      "date": "2026-10-07T14:21:35.728Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "5b89709888",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 10,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 39.9,
+      "date": "2026-10-07T14:21:36.231Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "1cbb197c2b",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 11,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 24.6,
+      "date": "2026-10-07T14:22:17.867Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "cd70d77d57",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 12,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 27,
+      "date": "2026-10-07T14:22:22.151Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "1587ed2042",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 9,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 42.9,
+      "date": "2026-10-07T14:22:43.700Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "5b89709888",
+      "marche": 1,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 13,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 45.3,
+      "date": "2026-10-07T14:23:21.080Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "aed2981344",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 14,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 51.9,
+      "date": "2026-10-07T14:23:30.677Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "f853fb88a9",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 15,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 30,
+      "date": "2026-10-07T14:23:39.874Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "85b44920c5",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 16,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 23.5,
+      "date": "2026-10-07T14:23:59.646Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "593b91b7b4",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 17,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 47.2,
+      "date": "2026-10-07T14:24:37.860Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "db1f7ab2a0",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 18,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 39.6,
+      "date": "2026-10-07T14:24:39.714Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "38b7248740",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 19,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 42.3,
+      "date": "2026-10-07T14:25:02.815Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "921cbb2601",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 20,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 23.6,
+      "date": "2026-10-07T14:25:18.967Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "6a506bb59c",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 17,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 43,
+      "date": "2026-10-07T14:25:38.674Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "db1f7ab2a0",
+      "marche": 1,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 21,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 28.6,
+      "date": "2026-10-07T14:25:49.608Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "5f238f9655",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 22,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 40,
+      "date": "2026-10-07T14:26:14.677Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "a1d5f02dc7",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 21,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 34.2,
+      "date": "2026-10-07T14:26:42.163Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "5f238f9655",
+      "marche": 1,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 17,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 42.3,
+      "date": "2026-10-07T14:26:53.917Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "44c4ecaa0f",
+      "marche": 3,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 23,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 27.7,
+      "date": "2026-10-07T14:27:07.595Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "c019eee451",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 21,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 34.2,
+      "date": "2026-10-07T14:27:50.924Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "d03a39b059",
+      "marche": 3,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 24,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 29.9,
+      "date": "2026-10-07T14:27:55.288Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "959821cdcc",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 25,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 46.8,
+      "date": "2026-10-07T14:28:28.714Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "84e543f9cc",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 3,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "date": "2026-10-07T14:29:10.245Z",
+      "reutilisee": 15,
+      "coutUsd": 0,
+      "note": "réutilisée (15)",
+      "marche": 5
+    },
+    {
+      "numero": 3,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "date": "2026-10-07T15:36:47.442Z",
+      "reprise": 2,
+      "coutUsd": 0,
+      "note": "essai v2 repris (romain)",
+      "marche": null
+    },
+    {
+      "numero": 17,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "date": "2026-10-07T15:36:47.448Z",
+      "reprise": 1,
+      "coutUsd": 0,
+      "note": "essai v1 repris (romain)",
+      "marche": null
+    },
+    {
+      "numero": 21,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "date": "2026-10-07T15:36:47.452Z",
+      "reprise": 1,
+      "coutUsd": 0,
+      "note": "essai v1 repris (romain)",
+      "marche": null
+    }
+  ]
+}

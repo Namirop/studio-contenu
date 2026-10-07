@@ -191,6 +191,40 @@ commentaires/vidéo 0,004 $.
   `notes-arret2.json` ; code `moteur/lib/format-suite.mjs` + `format-rapport.mjs`). Coût total ~6,3 $
   (Apify 2,98 / OpenRouter 3,33). Rythme : comptages manuels = référence (pas de passe Luna). Vidéos
   supprimées (dérivés gardés). Référence scripts : `rapports/reussites-transcriptions.md` (20 plus forts lifts).
+- **Vérification auto des images (06/10/2026)** : `production/verifier-images.mjs` + `lib/verification.mjs`, Claude
+  headless (`claude -p`, abonnement : ANTHROPIC_API_KEY retirée de l'env de l'enfant), mode **ombre** par défaut dans
+  `generer-images.mjs` (`--verif ombre|auto|non`), escalade `--refaire` (marches 1-5, essais dans `validation.json`).
+  Calibration v2+v3 (`production/calibration/`) : 0 refus raté sur 15, mais 38 faux positifs sur 53 (20 = ailes
+  pendantes que Romain tolère, 10 = vrais défauts passés à la validation). Vidéo 4 (seedream-4.5) générée le 06/10.
+- **Atelier pie (06/10/2026, `production/atelier-pie/fiche.md` + `atelier.mjs`)** : pie redéfinie, design **V2** (bras dans
+  les manches, gants seuls, aucune aile, trench fermé, plastron blanc dans le V du col). Refs `tests-modeles/refs/`
+  `ref-34`, `ref-34-gauche`, `ref-profil` (anciennes dans `refs/archive/`). Blocs v2 dans `blocs-communs.md` (scènes
+  balisées `[DÉCOR]` / `[FOND UNI]` / `waist-up`, lues par `lib/scenes.mjs`), vérif **grille v2** (`lib/verification.mjs`,
+  `--design v1` pour recalibrer l'ancienne pie ; ailes pendantes = refus, `validation.json` v2/v3 reclassés). Arrêt 3
+  atteint, pie validée sur 4.5 / 4.0 / Flash (préférence Flash, 4.5, 4.0). Retour arrêt 3 appliqué : vérif à **deux
+  niveaux** (bloquant = escalade ; mineur = noté), cadrage large sans « ½ hauteur » ni waist-up, zoom lent vers le
+  visage sur la dernière image au montage (`zoomVisage` 1,3, visage localisé par Claude), règle « pas de gestes fins »,
+  scripts qui échouent bruyamment (vérif relancée 3× avec délai). Accord vérif/Romain 86/92 (93 %,
+  `calibration/verif-2026-10-06-20-06.md`). **Vidéo 4 refaite** (arrêt 4, 06/10) : 18 scènes régénérées (`--refonte`),
+  vérif 15 OK / 3 refus (10, 13, 22). Validation Romain : refus 01, 06, 07, 10, 13, 19, 22, 23 → règles ajoutées
+  (images 1-3 et dernière : tout défaut visible bloquant ; bloquants objet incohérent / meuble incomplet / personnage
+  en trop), scènes réécrites, `--refaire` (marche 1) : vérif 7 OK, 22 encore refusée (enseigne « SYMENS »).
+  Accord vérif/Romain : vidéo 4 24/26, vidéos 2-3 63/68. 22 : marche 3 refusée (« EXIT »), repli marche 5 = image 06.
+  **Vidéo 4 montée** (06/10, `video-04-resiliation/sortie/coupe.mp4`, 65,4 s, sans musique : aucune piste sur le disque,
+  les vidéos 1 à 3 n'en avaient pas non plus ; `musique.volumeDb` passé à −23 dB). Quota 4.5 : 87/200.
+  Sous-titres réduits (taille 86, contour 7, hauteur 0,64) le 07/10. **Vidéo 4 validée par Romain le 07/10/2026**
+  (musique ajoutée par lui dans TikTok à la publication).
+- **Vidéo 5 (retard d'avion, seedream-4.0) : premier test de la vérif en mode auto (07/10/2026)**. `--verif auto` :
+  plafond `--essais-max 3` (initiale comprise, le dernier essai change de marche), images traitées 3 en parallèle,
+  replis faits en fin d'exécution ; marche 2 sans waist-up (pie en pied, plus grande) ; règle §4 « aéroports » ajoutée.
+  Résultat : 20/25 OK du premier coup, 9 régénérations, 1 repli (03 ← 15), 34 images de quota 4.0 (124 restantes).
+  Planche avec bilan, historique des essais et champ « décision de la vérif » (exporté : `decisionVerif`, `noteVerif`).
+  Choix de Romain sur la planche : essais 03-v2, 17-v1 et 21-v1 retenus (`retenir-essai.mjs`, refus trop sévères).
+  **Vérif recalibrée le 07/10** (`lib/verification.mjs`) : image propre et lisible, **test des 1,5 s** (un défaut qu'on ne
+  remarque pas en 1,5 s est rétrogradé en mineur, y compris sur les images strictes), garde-fou des justifications,
+  code « autre » jamais bloquant. Rejeu sans régénération (`verifier-images.mjs`, attendus dans
+  `calibration/attendus-video-05-retard-avion.json`) : **34/34** d'accord avec Romain (ancienne grille 27/34).
+  **Vidéo 5 montée** le 07/10 (`video-05-retard-avion/sortie/coupe.mp4`, 68,8 s, 25 images, 0 écartée, sans musique).
 
 ## Commandes
 

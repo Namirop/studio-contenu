@@ -13,7 +13,7 @@
     "dry-run": "node veille.mjs --dry-run",
     "banc": "node moteur/banc.mjs",
     "banc:emettre": "node moteur/banc.mjs --emettre",
-    "test": "node --test \"lib/*.test.mjs\" \"moteur/**/*.test.mjs\"",
+    "test": "node --test \"lib/*.test.mjs\" \"moteur/**/*.test.mjs\" \"projets/*/production/**/*.test.mjs\"",
     "test:moteur": "node --test \"moteur/**/*.test.mjs\""
   },
   "dependencies": {

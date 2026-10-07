@@ -1,0 +1,109 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Pie,Montserrat ExtraBold,86,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,7,2,5,130,130,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.80,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}SI UN ABONNEMENT
+Dialogue: 0,0:00:00.80,0:00:01.68,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}TE FAIT GALÉRER
+Dialogue: 0,0:00:01.68,0:00:02.63,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}POUR LE QUITTER
+Dialogue: 0,0:00:02.63,0:00:03.39,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}IL EST PEUT-ÊTRE
+Dialogue: 0,0:00:03.39,0:00:03.71,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}EN TRAIN
+Dialogue: 0,0:00:03.71,0:00:04.31,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}D'ENFREINDRE
+Dialogue: 0,0:00:04.31,0:00:04.92,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}LA LOI
+Dialogue: 0,0:00:04.92,0:00:05.44,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}TU CHERCHES
+Dialogue: 0,0:00:05.44,0:00:05.88,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}LE BOUTON
+Dialogue: 0,0:00:05.88,0:00:06.74,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}POUR RÉSILIER
+Dialogue: 0,0:00:06.74,0:00:07.79,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}INTROUVABLE
+Dialogue: 0,0:00:07.79,0:00:08.43,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}ON TE DEMANDE
+Dialogue: 0,0:00:08.43,0:00:09.15,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}D'APPELER
+Dialogue: 0,0:00:09.15,0:00:09.55,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}D'ÉCRIRE
+Dialogue: 0,0:00:09.55,0:00:10.31,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}UNE LETTRE
+Dialogue: 0,0:00:10.31,0:00:10.87,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}OU DE PASSER
+Dialogue: 0,0:00:10.87,0:00:11.71,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}EN AGENCE
+Dialogue: 0,0:00:11.71,0:00:12.51,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}SAUF QUE DEPUIS
+Dialogue: 0,0:00:12.51,0:00:12.99,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}JUIN DEUX MILLE
+Dialogue: 0,0:00:12.99,0:00:13.83,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}VINGT-TROIS
+Dialogue: 0,0:00:13.83,0:00:14.70,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}C'EST FINI
+Dialogue: 0,0:00:14.70,0:00:15.10,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}SI TU AS
+Dialogue: 0,0:00:15.10,0:00:15.66,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}PU T'ABONNER
+Dialogue: 0,0:00:15.66,0:00:16.62,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}SUR INTERNET
+Dialogue: 0,0:00:16.62,0:00:17.42,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}TU DOIS POUVOIR
+Dialogue: 0,0:00:17.42,0:00:18.14,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}RÉSILIER
+Dialogue: 0,0:00:18.14,0:00:19.08,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}SUR INTERNET
+Dialogue: 0,0:00:19.08,0:00:19.93,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}FACILEMENT
+Dialogue: 0,0:00:19.93,0:00:20.73,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}AVEC UN BOUTON
+Dialogue: 0,0:00:20.73,0:00:21.13,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}CLAIREMENT
+Dialogue: 0,0:00:21.13,0:00:22.01,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}INDIQUÉ
+Dialogue: 0,0:00:22.01,0:00:22.65,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}DIRECTEMENT
+Dialogue: 0,0:00:22.65,0:00:23.29,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}SUR LE SITE
+Dialogue: 0,0:00:23.29,0:00:24.03,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}OU L'APPLI
+Dialogue: 0,0:00:24.03,0:00:24.51,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}ET UNE FOIS
+Dialogue: 0,0:00:24.51,0:00:24.99,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}TA DEMANDE
+Dialogue: 0,0:00:24.99,0:00:25.71,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}ENVOYÉE
+Dialogue: 0,0:00:25.71,0:00:26.27,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}L'ENTREPRISE
+Dialogue: 0,0:00:26.27,0:00:26.47,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}DOIT
+Dialogue: 0,0:00:26.47,0:00:27.11,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}TE CONFIRMER
+Dialogue: 0,0:00:27.11,0:00:28.15,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}LA RÉSILIATION
+Dialogue: 0,0:00:28.15,0:00:28.79,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}ET LA DATE
+Dialogue: 0,0:00:28.79,0:00:29.39,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}OÙ ELLE PREND
+Dialogue: 0,0:00:29.39,0:00:29.91,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}EFFET
+Dialogue: 0,0:00:29.91,0:00:30.55,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}MAIS VOILÀ
+Dialogue: 0,0:00:30.55,0:00:31.51,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}LE {\c&H4AB8E8&}PIÈGE{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.51,0:00:31.86,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}BEAUCOUP
+Dialogue: 0,0:00:31.86,0:00:32.55,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}D'ABONNEMENTS SE
+Dialogue: 0,0:00:32.55,0:00:33.11,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}RENOUVELLENT
+Dialogue: 0,0:00:33.11,0:00:33.86,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}TOUT SEULS
+Dialogue: 0,0:00:33.86,0:00:34.38,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}ET LA DATE
+Dialogue: 0,0:00:34.38,0:00:34.70,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}LIMITE
+Dialogue: 0,0:00:34.70,0:00:35.50,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}POUR RÉSILIER
+Dialogue: 0,0:00:35.50,0:00:36.22,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}PASSE SANS
+Dialogue: 0,0:00:36.22,0:00:36.70,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}QUE TU T'EN
+Dialogue: 0,0:00:36.70,0:00:37.59,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}RENDES COMPTE
+Dialogue: 0,0:00:37.59,0:00:37.87,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}SAUF
+Dialogue: 0,0:00:37.87,0:00:38.47,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}QUE LA LOI
+Dialogue: 0,0:00:38.47,0:00:39.39,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}A PRÉVU ÇA
+Dialogue: 0,0:00:39.39,0:00:39.94,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}AUSSI
+Dialogue: 0,0:00:39.94,0:00:40.46,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}POUR BEAUCOUP
+Dialogue: 0,0:00:40.46,0:00:40.98,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}DE CONTRATS
+Dialogue: 0,0:00:40.98,0:00:41.46,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}RENOUVELÉS
+Dialogue: 0,0:00:41.46,0:00:42.30,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}AUTOMATIQUEMENT
+Dialogue: 0,0:00:42.30,0:00:42.86,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}COMME UNE SALLE
+Dialogue: 0,0:00:42.86,0:00:43.62,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}DE SPORT
+Dialogue: 0,0:00:43.62,0:00:44.22,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}L'ENTREPRISE
+Dialogue: 0,0:00:44.22,0:00:45.22,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}DOIT TE PRÉVENIR
+Dialogue: 0,0:00:45.22,0:00:46.02,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}AVANT LA DATE
+Dialogue: 0,0:00:46.02,0:00:46.65,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}LIMITE
+Dialogue: 0,0:00:46.65,0:00:46.77,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}SI
+Dialogue: 0,0:00:46.77,0:00:47.13,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}ELLE NE L'A
+Dialogue: 0,0:00:47.13,0:00:47.82,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}PAS FAIT
+Dialogue: 0,0:00:47.82,0:00:48.66,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}TU PEUX RÉSILIER
+Dialogue: 0,0:00:48.66,0:00:49.50,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}QUAND TU VEUX
+Dialogue: 0,0:00:49.50,0:00:49.74,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}APRÈS
+Dialogue: 0,0:00:49.74,0:00:50.85,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}LE RENOUVELLEMENT
+Dialogue: 0,0:00:50.85,0:00:51.59,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}SANS FRAIS
+Dialogue: 0,0:00:51.59,0:00:52.07,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}UN DERNIER
+Dialogue: 0,0:00:52.07,0:00:52.85,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}CONSEIL
+Dialogue: 0,0:00:52.85,0:00:53.49,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}FAIS {\c&H4AB8E8&}TOUJOURS{\c&HFFFFFF&}
+Dialogue: 0,0:00:53.49,0:00:54.02,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}UNE CAPTURE
+Dialogue: 0,0:00:54.02,0:00:54.33,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}D'ÉCRAN
+Dialogue: 0,0:00:54.33,0:00:54.97,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}DE TA DEMANDE
+Dialogue: 0,0:00:54.97,0:00:55.89,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}DE RÉSILIATION
+Dialogue: 0,0:00:55.89,0:00:56.05,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}ET
+Dialogue: 0,0:00:56.05,0:00:57.29,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}DE LA CONFIRMATION
+Dialogue: 0,0:00:57.29,0:00:58.17,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}C'EST TA PREUVE
+Dialogue: 0,0:00:58.17,0:00:58.33,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}SI
+Dialogue: 0,0:00:58.33,0:00:58.97,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}ON TE PRÉLÈVE
+Dialogue: 0,0:00:58.97,0:00:59.54,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}ENCORE
+Dialogue: 0,0:00:59.54,0:01:00.27,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}ET TOI
+Dialogue: 0,0:01:00.27,0:01:00.83,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}QUEL ABONNEMENT
+Dialogue: 0,0:01:00.83,0:01:01.47,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}T'A DÉJÀ FAIT
+Dialogue: 0,0:01:01.47,0:01:02.03,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}GALÉRER
+Dialogue: 0,0:01:02.03,0:01:05.37,Pie,,0,0,0,,{\pos(540,1229)}{\fscx72\fscy72\t(0,90,\fscx106\fscy106)\t(90,160,\fscx100\fscy100)}POUR PARTIR

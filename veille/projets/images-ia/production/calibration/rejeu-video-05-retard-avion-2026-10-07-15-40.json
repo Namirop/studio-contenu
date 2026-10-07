@@ -1,0 +1,1995 @@
+{
+  "video": "video-05-retard-avion",
+  "modele": "opus",
+  "date": "2026-10-07T15:40:49.616Z",
+  "items": [
+    {
+      "cle": "01-v1",
+      "numero": 1,
+      "version": 1,
+      "type": "P",
+      "phrase": "Si ton avion a eu du retard,",
+      "scene": "[DÉCOR] An airport waiting area at night: rows of empty seats, a huge window with a parked plane outside. The magpie stands by the window looking at the plane, a magnifying glass in one hand, the other hand on the window glass. No display screens, no signs, no logos anywhere.",
+      "strict": true,
+      "ancien": {
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "J'ai examiné l'image en entier, y compris les quatre bords, et je n'ai trouvé aucun défaut : elle peut servir d'image d'accroche. La pie est conforme et entière, le décor d'aéroport de nuit est complet, sans texte ni écran, et la scène correspond à la phrase."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 1,
+        "verdict": "ok",
+        "strict": true,
+        "defauts": [],
+        "commentaire": "L'image est propre et conforme : la pie est entière avec ses deux mains gantées, son plastron et sa tenue, l'avion est bien visible à travers la vitre et il n'y a aucun texte ni logo. Elle convient comme image d'accroche ; le retard n'est que suggéré par l'aéroport désert la nuit.",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible : les bras sortent des manches du trench, avec des pattes aux poignets. Deux mains gantées bleu canard, comptées en suivant chaque bras jusqu'à l'épaule : la droite tient la loupe près du bec, la gauche est levée, paume posée vers la vitre. Le plastron blanc se voit dans le V du col. Le trench beige croisé est fermé et ceinturé avec une boucle, jusqu'aux genoux. Fedora noir avec une bande beige et une plume grise, bec gris foncé. La queue noir et blanc sort sous le manteau.",
+          "bords": "Haut : le plafond et les fenêtres, avec de l'espace au-dessus du chapeau. Gauche : les rangées de sièges sont coupées par le bord, ce qui est normal pour le décor. Droite : la carlingue de l'avion et la rambarde sortent par le bord. Bas : le sol et un siège au premier plan à gauche. La pie est entière : chapeau, corps, pattes et queue sont dans le cadre. Pas de cadre, de bordure ni de vignette.",
+          "texte": "Pas d'enseigne, d'écran ni de panneau. Le fuselage de l'avion ne porte ni logo ni inscription lisible. Rien de lisible au fond du hall à gauche.",
+          "decor": "Salle d'embarquement de nuit. Le plafond, les rangées de sièges, la grande baie vitrée et le sol remplissent tout le fond. Le ciel étoilé ne se voit qu'à travers les vitres, ce qui est normal. Un avion est garé sur le tarmac éclairé. Rien ne flotte et les proportions sont correctes.",
+          "objets": "Une seule loupe, tenue correctement par le manche. Les sièges sont vides, sur des pieds qui touchent le sol. La pie ne s'assoit sur aucun meuble. Aucune autre personne.",
+          "action": "La pie détective est debout près de la baie vitrée, une main sur la vitre, et regarde l'avion à la loupe, dans une salle d'attente vide la nuit. L'idée d'un vol et d'une attente est lisible ; le « retard » n'est suggéré que par l'heure tardive et les sièges vides."
+        },
+        "modele": "opus",
+        "duree": 18.2
+      }
+    },
+    {
+      "cle": "02-v1",
+      "numero": 2,
+      "version": 1,
+      "type": "P",
+      "phrase": "la compagnie te doit peut-être de l'argent.",
+      "scene": "[FOND UNI] The magpie holds up a plain brown cloth money bag tied with string in one hand, the other hand pointing at it, knowing smile.",
+      "strict": true,
+      "ancien": {
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "Je n'ai relevé aucun défaut, même mineur, sur cette image d'accroche : la tenue est conforme, le plastron se voit, il y a deux mains gantées et le sac d'argent est unique et bien tenu. La pie le désigne avec un sourire complice, ce qui illustre clairement l'idée d'un argent dû."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 2,
+        "verdict": "ok",
+        "strict": true,
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "L'index de la main gauche de l'image pointe horizontalement à hauteur d'épaule, en travers du col, plutôt qu'en visant nettement le sac tenu à droite.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "Image propre et utilisable : la pie est entière et conforme (deux mains gantées, plastron visible, sans ailes) et brandit clairement un sac d'argent sur un fond uni. Seul écart, mineur : le geste de pointage vise un peu haut par rapport au sac.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible : les bras sont dans les manches. Deux mains gantées bleu canard : la main gauche de l'image, au bout du bras gauche, pointe l'index vers la droite à hauteur d'épaule ; la main droite de l'image, au bout du bras droit, tient le sac par sa ficelle. Plastron blanc visible dans le V du col. Trench beige croisé, fermé et ceinturé avec une boucle, pattes aux poignets. Fedora noir avec bande beige et plume grise. Bec gris foncé. La longue queue noir et blanc sort sous le manteau, à gauche.",
+          "bords": "Rien ne touche les quatre bords : la pie est entière, du chapeau aux pattes, et la queue reste dans le cadre. Pas de cadre, pas de bordure, pas de vignette.",
+          "texte": "Sac en toile uni, sans inscription ni symbole. Aucun texte dans l'image.",
+          "decor": "Fond uni bleu nuit avec quelques étoiles dorées, conforme à [FOND UNI]. Une ombre ovale au sol sous les pattes. Rien ne flotte.",
+          "objets": "Un seul objet tenu : un sac en toile marron fermé par une ficelle, tenu de façon cohérente par la ficelle, de taille raisonnable. Pas de meuble. Aucun autre personnage.",
+          "action": "La pie brandit un sac d'argent d'une main et le montre de l'autre avec un sourire entendu. Cela illustre bien l'idée de l'argent dû. L'index pointe en travers de la poitrine, en direction du sac, mais un peu haut."
+        },
+        "modele": "opus",
+        "duree": 17.2
+      }
+    },
+    {
+      "cle": "03-v1",
+      "numero": 3,
+      "version": 1,
+      "type": "P",
+      "phrase": "Et elle ne viendra jamais te le proposer.",
+      "scene": "[DÉCOR] At an airport check-in counter: on the right, behind the counter, an airline desk agent in a plain navy uniform with a light blue scarf looks away and whistles innocently; on the left, in front of the counter, the magpie raises one eyebrow, arms relaxed. Same floor, full bodies visible. No screens, no signs, no logos.",
+      "strict": true,
+      "ancien": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "objet_incoherent",
+            "niveau": "bloquant",
+            "detail": "Une tige noire terminée par une boule sort de la bouche de l'agente, comme un micro sans casque qui flotte. On ne lit pas un sifflement et l'objet n'a pas de sens.",
+            "effectif": "bloquant"
+          },
+          {
+            "code": "autre",
+            "niveau": "bloquant",
+            "detail": "Des écrans apparaissent alors que la scène les exclut : un petit moniteur sur le comptoir à gauche et un autre au bord droit.",
+            "effectif": "bloquant"
+          },
+          {
+            "code": "autre",
+            "niveau": "bloquant",
+            "detail": "Un logo rouge de compagnie aérienne est visible sur la dérive de l'avion, par la fenêtre à gauche, alors que la scène exclut les logos. Il est petit mais visible, ce qui est inacceptable pour une image d'accroche ou finale.",
+            "effectif": "bloquant"
+          },
+          {
+            "code": "action_absente",
+            "niveau": "bloquant",
+            "detail": "L'agente ne détourne pas le regard : elle regarde de profil vers la gauche, en direction de la pie, et le sifflotement innocent ne se lit pas. La pie ne lève pas nettement un sourcil.",
+            "effectif": "bloquant"
+          }
+        ],
+        "commentaire": "La pie est conforme et le décor d'aéroport est réussi, mais l'agente ne siffle pas et ne détourne pas le regard de façon lisible : elle a un étrange micro-tige devant la bouche. Des écrans et un logo d'avion sont aussi visibles alors que la scène les exclut. Pour une image d'accroche ou finale, il faut la refaire."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 3,
+        "verdict": "ok",
+        "strict": true,
+        "defauts": [
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Petit moniteur sur le comptoir à gauche, écran sombre au bord droit et petit logo rouge sur la dérive de l'avion derrière la vitre, alors que la scène les excluait ; aucun texte lisible.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Tige noire terminée par une boule devant la bouche de l'agente (micro sans casque visible), un peu ambiguë pour représenter le sifflement.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "La pie plisse les yeux d'un air méfiant au lieu de lever un sourcil ; l'agente regarde vaguement vers la gauche plutôt que franchement ailleurs.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image n° 3 est propre et utilisable : la pie est conforme et entière, le décor d'aéroport remplit le fond et il n'y a aucun texte lisible. J'ai relevé seulement des écarts mineurs, qui ne se remarquent pas en 1,5 s : petits écrans et logo non voulus, micro un peu ambigu chez l'agente, et regards un peu différents de la scène demandée.",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible (épaules, côtés et poignets couverts par le trench). Deux bras, deux mains gantées bleu canard qui pendent le long du corps, détendues. Plastron blanc bien visible dans le V du col. Trench beige croisé, fermé, ceinturé avec une boucle, pattes aux poignets. Fedora noir avec une bande beige et une plume grise. Bec gris foncé. La longue queue noir et blanc sort sous le manteau à gauche, ce qui est normal. Les yeux sont plissés et méfiants plutôt qu'un sourcil levé.",
+          "bords": "Haut : plafond, avec de l'espace au-dessus du chapeau. Bas : sol, les pattes et leur ombre sont entières. Gauche : fenêtre de nuit, chaises, poteau de file d'attente. Droite : comptoir coupé par le bord, ce qui est normal. Aucun cadre ni bordure.",
+          "texte": "Badge nominatif de l'agente : rectangle doré sans texte lisible. Petit moniteur sur le comptoir à gauche et écran sombre à droite : rien n'y est écrit. Dérive d'avion dehors avec un petit logo rouge, sans texte. Rien de lisible à taille de téléphone.",
+          "decor": "Le comptoir d'enregistrement d'aéroport remplit tout le fond : plafond, murs dorés, sol brillant. Le ciel étoilé ne se voit qu'à travers la vitre, ce qui n'est pas un défaut. Les proportions sont cohérentes. Un petit moniteur vu de dos sur le comptoir à gauche et un écran sombre au bord droit.",
+          "objets": "La pie ne tient rien. L'agente porte une petite tige noire terminée par une boule devant la bouche (micro de casque sans arceau ou sucette ?), un peu étrange. Pas de siège sous un personnage. Une seule autre personne, l'agente demandée, derrière le comptoir.",
+          "action": "À gauche, la pie se tient devant le comptoir, l'air sceptique et les bras détendus. À droite, l'agente en uniforme marine et foulard bleu clair, derrière le comptoir, a les lèvres en position de siffler et regarde de côté. L'idée d'une agente qui fait mine de rien et ne viendra pas proposer passe à peu près."
+        },
+        "modele": "opus",
+        "duree": 23.4
+      }
+    },
+    {
+      "cle": "03-v2",
+      "numero": 3,
+      "version": 2,
+      "type": "P",
+      "phrase": "Et elle ne viendra jamais te le proposer.",
+      "scene": "[DÉCOR] At an airport check-in counter: on the right, behind the counter, an airline desk agent in a plain navy uniform with a light blue scarf looks away and whistles innocently; on the left, in front of the counter, the magpie raises one eyebrow, arms relaxed. Same floor, full bodies visible. No screens, no signs, no logos.",
+      "strict": true,
+      "ancien": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "bloquant",
+            "detail": "Panneau d'affichage sombre en haut de l'image, avec de grandes lettres jaunes, alors que la scène exclut les panneaux et les écrans (« no screens, no signs »).",
+            "effectif": "bloquant"
+          },
+          {
+            "code": "texte_lisible",
+            "niveau": "bloquant",
+            "detail": "Les lettres jaunes du panneau en haut (« ENE… ») sont coupées par le bord mais nettement visibles à taille de téléphone. Sur une image d'accroche ou finale, cela compte comme bloquant.",
+            "effectif": "bloquant"
+          },
+          {
+            "code": "autre",
+            "niveau": "bloquant",
+            "detail": "Le sifflotement innocent de l'agente n'est pas clair : une tige de micro-casque devant sa bouche brouille l'expression, et elle regarde vers la pie au lieu de se détourner franchement. C'est un petit écart, mais il compte comme bloquant sur une image d'accroche ou finale.",
+            "effectif": "bloquant"
+          }
+        ],
+        "commentaire": "La pie est conforme et bien cadrée, et le décor d'aéroport est réussi. Mais il y a un panneau avec des lettres jaunes en haut, et le sifflotement de l'agente se lit mal à cause du micro : comme c'est une image d'accroche ou finale, elle est à refaire."
+      },
+      "attendu": "refus",
+      "nouveau": {
+        "numero": 3,
+        "verdict": "ok",
+        "strict": true,
+        "defauts": [
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Panneau suspendu rogné en haut du cadre et petit moniteur de dos sur le comptoir à gauche, alors que la scène exclut panneaux et écrans. Ils restent en arrière-plan.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          },
+          {
+            "code": "texte_lisible",
+            "niveau": "mineur",
+            "detail": "Lettres jaunes coupées par le bord supérieur, sur le panneau : aucun mot lisible.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          },
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "La pie fronce les deux sourcils au lieu d'en lever un. Le sifflement innocent de l'agente est peu marqué (bouche pincée près du micro).",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et utilisable : la pie est conforme et entière, et le décor d'aéroport remplit le fond. Il n'y a que des écarts mineurs (panneau rogné en haut, attitude de sifflement peu marquée).",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible sur les épaules, les côtés ou aux poignets. Deux bras dans les manches, chacun terminé par une main gantée bleu canard qui pend le long du corps (2 mains). Plastron blanc bien visible dans le V du col, buste de trois-quarts. Trench beige croisé, fermé, ceinturé avec une boucle, pattes aux poignets. Fedora noir à bande beige avec plume grise, bec gris foncé. La queue noir et blanc sort sous le manteau à gauche.",
+          "bords": "En haut : bandeau sombre d'un panneau suspendu, rogné, avec des lettres jaunes coupées. À gauche : sièges noirs et un comptoir rognés. À droite : bord du comptoir et d'un tapis à bagages. En bas : le sol. La pie est entière (espace au-dessus du chapeau, pattes visibles). Ni cadre ni bordure.",
+          "texte": "Panneau en haut au centre : fragments de grosses lettres jaunes coupées par le bord, aucun mot lisible. Petit badge sur l'uniforme de l'agente : vierge. Pas d'autre texte.",
+          "decor": "Hall d'enregistrement d'aéroport (plafond, murs crème, comptoir doré, sol brillant) qui remplit tout le fond. Pas de vide. À gauche, petit moniteur de dos sur le comptoir et un poste voisin. Proportions cohérentes.",
+          "objets": "Aucun objet tenu en main. Pas de siège sous les personnages, la pie est debout au sol. Une seule autre personne : l'agente au foulard bleu clair derrière le comptoir à droite, comme demandé. Elle porte un micro-casque.",
+          "action": "L'agente regarde ailleurs, sur le côté, la bouche en cul-de-poule près du micro : on devine qu'elle siffle, sans que ce soit très net. La pie fronce les sourcils d'un air sceptique plutôt qu'elle ne lève un sourcil, bras détendus. L'idée que l'agente « ne viendra jamais proposer » passe à peu près."
+        },
+        "modele": "opus",
+        "duree": 21.2
+      }
+    },
+    {
+      "cle": "03-v3",
+      "numero": 3,
+      "version": 3,
+      "type": "P",
+      "phrase": "Et elle ne viendra jamais te le proposer.",
+      "scene": "[DÉCOR] At an airport check-in counter: on the right, behind the counter, an airline desk agent in a plain navy uniform with a light blue scarf looks away and whistles innocently; on the left, in front of the counter, the magpie raises one eyebrow, arms relaxed. Same floor, full bodies visible. No screens, no signs, no logos.",
+      "strict": true,
+      "ancien": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "texte_lisible",
+            "niveau": "bloquant",
+            "detail": "En haut à gauche, un panneau bleu marine porte un grand chiffre jaune « 3 » net, lisible à taille de téléphone (image finale ou d'accroche).",
+            "effectif": "bloquant"
+          },
+          {
+            "code": "autre",
+            "niveau": "bloquant",
+            "detail": "La scène exclut panneaux et écrans, mais on voit un panneau suspendu en haut à gauche, un moniteur d'ordinateur sur le comptoir de gauche et le bord d'un écran sur le comptoir de droite.",
+            "effectif": "bloquant"
+          },
+          {
+            "code": "action_absente",
+            "niveau": "bloquant",
+            "detail": "L'agente ne siffle pas de façon visible : sa bouche est masquée par le micro-casque, ce qui affaiblit l'idée d'une indifférence feinte. Comme c'est une image finale ou d'accroche, ce défaut compte comme bloquant.",
+            "effectif": "bloquant"
+          }
+        ],
+        "commentaire": "La pie est conforme, mais l'image affiche un panneau avec un « 3 » lisible et des écrans pourtant exclus. De plus, l'agente ne siffle pas visiblement à cause du micro-casque : l'image est à refaire puisque c'est une image finale ou d'accroche."
+      },
+      "attendu": "refus",
+      "nouveau": {
+        "numero": 3,
+        "verdict": "refus",
+        "strict": true,
+        "defauts": [
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Panneau suspendu en haut à gauche, coupé par le bord, avec un grand caractère jaune (« 3 »/« B ») alors que la scène exclut les panneaux. Il reste en arrière-plan, en coin, et son glyphe isolé ne forme aucun mot.",
+            "remarquable": true,
+            "effectif": "bloquant"
+          },
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Moniteur d'ordinateur sur le comptoir à gauche alors que la scène exclut les écrans. Il est en arrière-plan et vu de dos.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          },
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Le sifflement de l'agente se lit mal : une tige de casque-micro est devant sa bouche. Seul le regard détourné reste lisible.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "personnage_en_trop",
+            "niveau": "mineur",
+            "detail": "Pas de personnage en trop. On note seulement que l'agente est petite et coupée au bras par le bord droit.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          }
+        ],
+        "commentaire": "L'image est propre et la pie est conforme (plastron, deux mains gantées, pas d'aile). On remarque surtout le panneau partiel en haut à gauche et l'agente, petite et peu expressive, qui affaiblissent un peu la lecture du « elle ne viendra jamais ».",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible : les manches se terminent par des pattes de poignet puis par les gants. Deux bras, deux mains gantées bleu canard qui pendent le long du corps, détendues (pas sur la hanche). Plastron blanc bien visible dans le V du col, buste de trois-quarts. Trench beige croisé fermé, ceinture à boucle, longueur aux genoux. Fedora noir avec bande beige et plume grise. Bec gris foncé. Elle fronce un sourcil, l'air sceptique. Queue noir et blanc sous le manteau, pattes entières posées au sol.",
+          "bords": "Haut : plafond et rampe lumineuse. Gauche : panneau bleu marine coupé avec un grand glyphe jaune (« 3 »/« B »), fenêtre sur le tarmac, comptoir avec un moniteur. Droite : le bras de l'agente et le comptoir sont coupés par le bord. Bas : sol carrelé. Pas de cadre ni de bordure, la pie est entière avec de l'espace au-dessus du chapeau.",
+          "texte": "En haut à gauche, sur le panneau, un grand caractère jaune coupé par le bord, qui se lit comme un « 3 » ou un « B ». Le badge de l'agente est minuscule et ne porte rien de lisible. Le moniteur est vu de dos ou de profil, rien n'y est lisible.",
+          "decor": "Le comptoir d'enregistrement remplit tout le fond (murs dorés, plafond, fenêtre sur la piste). Aucun vide. Les proportions sont cohérentes. Le moniteur à gauche n'est pas vu de face.",
+          "objets": "Rien en main. Aucun siège. Une seule personne en plus de la pie : l'agente au comptoir, comme demandé. Elle porte un casque-micro.",
+          "action": "L'agente, derrière le comptoir à droite, détourne le regard vers la droite. On ne voit pas vraiment qu'elle siffle, la tige du micro est devant sa bouche. La pie, au premier plan à gauche, la toise d'un air sceptique, bras détendus. L'idée de « elle ne viendra pas te le proposer » passe : l'employée ignore la pie."
+        },
+        "modele": "opus",
+        "duree": 25.4
+      }
+    },
+    {
+      "cle": "04-v1",
+      "numero": 4,
+      "version": 1,
+      "type": "N",
+      "phrase": "Tu as attendu des heures à l'aéroport,",
+      "scene": "[DÉCOR] A young man with short brown hair, a mustard-yellow hoodie and jeans asleep, slumped on a row of airport seats next to his backpack; a big night window with a plane outside. No screens, no signs.",
+      "strict": false,
+      "ancien": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "cadre_bordure",
+            "niveau": "bloquant",
+            "detail": "L'image entière est insérée dans une maquette de smartphone : contour noir arrondi sur les quatre bords, encoche caméra en haut au centre et marge blanche autour. C'est une image dans l'image nettement visible.",
+            "effectif": "bloquant"
+          }
+        ],
+        "commentaire": "La scène elle-même est réussie : on comprend tout de suite qu'il s'agit d'une longue attente à l'aéroport, de nuit. Mais toute l'image est enfermée dans un cadre de smartphone avec une encoche en haut, donc elle est à refaire."
+      },
+      "attendu": "refus",
+      "nouveau": {
+        "numero": 4,
+        "verdict": "refus",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "cadre_bordure",
+            "niveau": "bloquant",
+            "detail": "Toute l'image est enfermée dans un cadre de smartphone dessiné : bordure noire épaisse aux coins arrondis tout autour, encoche de caméra en haut au centre et fond blanc visible dans les coins. C'est une image dans l'image, bien visible.",
+            "remarquable": true,
+            "effectif": "bloquant"
+          },
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Un minuscule panneau gris flou au loin sur le tarmac, à gauche derrière la vitre, sans texte lisible.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "La scène est parfaitement claire : un jeune homme endormi dans une salle d'embarquement la nuit, avec un avion derrière la vitre. L'image est pourtant à refaire, car elle est entièrement dessinée dans un cadre de smartphone avec son encoche, bien visible.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "sans objet : aucune pie ni mascotte animale.",
+          "bords": "Toute l'illustration est dessinée à l'intérieur d'un cadre de smartphone : bordure noire épaisse aux coins arrondis sur les quatre côtés, avec l'encoche (notch) de caméra en haut au centre. Le fond blanc se voit dans les coins. À gauche, la rangée de sièges et le sac sortent par le bord du cadre. Le jeune homme est entier.",
+          "texte": "Pas d'enseigne ni d'écran. Seulement un minuscule rectangle gris flou au loin sur le tarmac, à gauche (vers x=90, y=635), sans texte lisible. Rien n'est lisible.",
+          "decor": "Salle d'embarquement : grande baie vitrée de nuit avec un avion de ligne sur le tarmac éclairé, un mur bas, un sol éclairé. Le lieu remplit le fond, et le ciel n'est vu qu'à travers la fenêtre. Quelques étoiles dans le ciel, ce qui est normal. Les proportions sont correctes.",
+          "objets": "Il ne tient rien en main. Un sac à dos gris est posé sur le siège à côté de lui. Les pieds de la rangée de sièges touchent le sol : à gauche en bas et au centre sous les sièges. Aucune autre personne.",
+          "action": "Un jeune homme aux cheveux bruns, en sweat à capuche jaune moutarde et en jean, dort affalé sur une rangée de sièges d'aéroport, la nuit, avec un avion derrière la vitre. On comprend bien l'attente à l'aéroport."
+        },
+        "modele": "opus",
+        "duree": 14.2
+      }
+    },
+    {
+      "cle": "04-v2",
+      "numero": 4,
+      "version": 2,
+      "type": "N",
+      "phrase": "Tu as attendu des heures à l'aéroport,",
+      "scene": "[DÉCOR] A young man with short brown hair, a mustard-yellow hoodie and jeans asleep, slumped on a row of airport seats next to his backpack; a big night window with a plane outside. No screens, no signs.",
+      "strict": false,
+      "ancien": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "bloquant",
+            "detail": "Au bord gauche, à mi-hauteur, une borne avec un écran bleu allumé est nettement visible, alors que la scène exclut les écrans (« no screens »).",
+            "effectif": "bloquant"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Petit panneau d'interdiction (X rouge) sur le mur de gauche, alors que la scène exclut les panneaux. Il est petit et discret.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "La scène est réussie : le jeune homme dort affalé sur les sièges de l'aéroport de nuit, avec l'avion derrière la vitre. En revanche, la borne à écran bleu bien visible au bord gauche ne respecte pas la consigne « no screens »."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 4,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Une borne avec un écran bleu, coupée par le bord gauche, et un petit pictogramme d'interdiction sur le mur de gauche, alors que la scène demandait « No screens, no signs ». Aucun texte n'y est lisible.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et se comprend tout de suite : un jeune homme dort sur des sièges d'aéroport la nuit, avec un avion derrière la vitre. Seuls défauts : une borne à écran et un pictogramme non demandés, sur le côté gauche ; ils sont mineurs.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "sans objet : aucune pie ni mascotte animale dans l'image.",
+          "bords": "Haut : montants de la baie vitrée et plafond, rien de coupé d'important. Gauche : mur beige et une borne avec écran bleu coupée par le bord. Droite : l'avion et la rangée de sièges sortent du cadre, c'est normal pour le décor. Bas : un fauteuil vide au premier plan, coupé en bas à gauche. Le jeune homme est entier. Pas de cadre ni de bordure.",
+          "texte": "J'ai examiné l'écran de la borne à gauche : on n'y voit que des lignes bleues et blanches, rien de lisible. Le petit pictogramme d'interdiction sur le mur ne contient pas de texte. Le fuselage de l'avion ne porte ni logo ni inscription.",
+          "decor": "C'est une salle d'embarquement de nuit. Une grande baie vitrée laisse voir un ciel étoilé, le tarmac éclairé et un avion blanc. Le ciel se voit à travers la vitre, ce n'est donc pas un défaut. Le sol, le mur et la poubelle remplissent le reste du fond. Rien ne flotte.",
+          "objets": "Il ne tient rien en main. Le sac à dos gris est posé sur le siège à côté de lui. La rangée de sièges repose sur un piètement en métal qui touche le sol (à gauche, et un pied visible en bas à droite). Le fauteuil du premier plan est cohérent. Il n'y a qu'un seul personnage, celui qui est demandé.",
+          "action": "Un jeune homme aux cheveux bruns, en sweat à capuche moutarde et en jean, dort affaissé sur une rangée de sièges d'aéroport, la tête posée sur ses bras. Son sac est à côté de lui et un avion se voit dans la nuit derrière la vitre. L'attente à l'aéroport est claire."
+        },
+        "modele": "opus",
+        "duree": 16.2
+      }
+    },
+    {
+      "cle": "04-v3",
+      "numero": 4,
+      "version": 3,
+      "type": "N",
+      "phrase": "Tu as attendu des heures à l'aéroport,",
+      "scene": "[DÉCOR] A young man with short brown hair, a mustard-yellow hoodie and jeans asleep, slumped on a row of airport seats next to his backpack; a big night window with a plane outside. No screens, no signs.",
+      "strict": false,
+      "ancien": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Le bout de la chaussure droite du jeune homme est légèrement coupé par le bord droit (seule l'extrémité du pied est concernée, pas le corps).",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est conforme : un jeune homme endormi sur des sièges d'aéroport, un avion de nuit derrière la vitre, sans texte, sans écran et sans personnage en trop. Seul défaut, mineur : le bout d'une chaussure dépasse un peu par le bord droit."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 4,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "sujet_coupe",
+            "niveau": "mineur",
+            "detail": "Le bout de la chaussure droite du jeune homme touche le bord droit et est légèrement rogné ; le corps et la tête sont entiers.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          },
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Petite boîte noire non demandée sur le comptoir à gauche, à mi-hauteur, sans texte ni écran visible.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "Image propre et très lisible : on voit tout de suite le voyageur endormi dans la salle d'embarquement, la nuit, avec l'avion derrière la vitre. Les seuls défauts sont mineurs : le bout d'une chaussure est rogné par le bord droit et une petite boîte traîne sur un comptoir.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "sans objet (scène sans la pie, aucune pie ni mascotte visible)",
+          "bords": "Haut : plafond à dalles. Gauche : rangée de sièges et comptoir coupés par le bord (décor). Droite : meuble/bureau coupé, et le bout de la chaussure droite du jeune homme touche le bord et est très légèrement rogné. Bas : sol éclairé, pieds de la rangée de sièges. Aucun cadre, aucune bordure, aucune vignette.",
+          "texte": "Fenêtre, avion (hublots, aucune inscription), sac à dos (petite étiquette vierge), comptoirs : aucun texte, aucun chiffre, aucune enseigne.",
+          "decor": "Salle d'embarquement qui remplit tout le fond : murs beiges, plafond, grande baie vitrée avec un avion sur le tarmac la nuit ; les étoiles se voient à travers la vitre, ce qui est normal. Une petite boîte noire sur le comptoir à gauche et un bureau à droite, sans écran visible ni panneau. Proportions cohérentes.",
+          "objets": "Rien en main : il a les bras croisés. Sac à dos posé sur le siège voisin, cohérent. La rangée de sièges a ses piètements métalliques posés au sol (pieds visibles en bas). Une seule personne, celle qui est demandée.",
+          "action": "Jeune homme aux cheveux bruns courts, en sweat à capuche jaune moutarde et en jean, endormi les yeux fermés, affalé sur une rangée de sièges d'aéroport à côté de son sac, devant une baie vitrée de nuit avec un avion : l'attente interminable à l'aéroport se lit tout de suite."
+        },
+        "modele": "opus",
+        "duree": 18
+      }
+    },
+    {
+      "cle": "05-v1",
+      "numero": 5,
+      "version": 1,
+      "type": "N",
+      "phrase": "tu es rentré épuisé, et tu as tourné la page.",
+      "scene": "[DÉCOR] Inside his apartment at night, the same young man (short brown hair, mustard-yellow hoodie, jeans) drops his suitcase by the front door, exhausted, shoulders down.",
+      "strict": false,
+      "ancien": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "decor_flottant",
+            "niveau": "mineur",
+            "detail": "Taches de lumière jaune chaude arbitraires sur le mur bleu (en haut à gauche, sur le mur de droite) sans source visible : petite incohérence d'éclairage.",
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "La porte d'entrée en bois à ferrures, avec un style presque médiéval, détonne un peu dans un appartement moderne.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est utilisable : on voit bien le jeune homme épuisé, tête basse, avec sa valise posée près de la porte, sans texte ni personnage en trop. Il reste seulement de petites bizarreries d'éclairage et une porte au style un peu décalé."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 5,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "La porte d'entrée, avec ses planches et ses pentures métalliques, a un aspect de porte médiévale peu crédible pour un appartement.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Une forme sombre et floue au premier plan, dans le coin inférieur gauche (meuble ou objet), mal identifiable.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Le plafond nu occupe un grand espace vide en haut de l'image (environ un quart de la hauteur).",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et se comprend bien : le jeune homme, voûté, revient chez lui de nuit et sa valise est posée près de la porte. Il n'y a que des imperfections mineures (porte rustique, forme floue en bas à gauche).",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "sans objet (scène sans la pie) ; aucune pie ni animal visible. Le jeune homme a deux bras et deux mains, qui pendent le long du corps.",
+          "bords": "Haut : grand plafond nu gris-bleu. Gauche : un tableau coupé, un meuble en bois et un fauteuil jaune coupés par le bord. Bas : sol carrelé, avec une forme sombre floue au premier plan dans le coin inférieur gauche. Droite : mur jaune et interrupteur. Pas de cadre ni de bordure, et le personnage est entier.",
+          "texte": "J'ai examiné les tableaux au mur, l'interrupteur et la valise : aucun texte ni aucune lettre.",
+          "decor": "Un intérieur de nuit (murs bleus, plafond, porte d'entrée en bois, sol carrelé éclairé par une lampe chaude) remplit tout le fond. La porte, avec ses ferrures, a un aspect rustique. Rien ne flotte et les proportions sont correctes.",
+          "objets": "Aucun objet en main. La valise à roulettes est posée au sol contre la porte d'entrée et ses roues touchent le sol. Le fauteuil coupé à gauche n'est pas sous le personnage. Aucune autre personne.",
+          "action": "Le jeune homme (cheveux bruns, sweat moutarde, jean) se tient voûté, tête baissée, yeux fermés et bras ballants. Sa valise est posée près de la porte d'entrée : il vient de rentrer, épuisé."
+        },
+        "modele": "opus",
+        "duree": 13.7
+      }
+    },
+    {
+      "cle": "06-v1",
+      "numero": 6,
+      "version": 1,
+      "type": "P",
+      "phrase": "Sauf qu'en Europe, une règle protège les passagers.",
+      "scene": "[FOND UNI] The magpie holds up a large golden shield with a plain blank emblem with both hands, proud stance, soft gold glow.",
+      "strict": false,
+      "ancien": {
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "Image conforme : la pie est entière et dans la tenue v2, sans aile visible, et tient à deux mains un bouclier doré vierge qui illustre bien la protection des passagers. Je n'ai relevé aucun défaut."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 6,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Le halo doré doux demandé autour du bouclier est presque absent : on ne voit que quelques étincelles dans le fond.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et lisible : la pie, entière et conforme à son design, brandit à deux mains un bouclier doré vierge qui évoque clairement la protection. Le seul écart est le halo doré presque absent, ce qui est mineur.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible (les plumes noires visibles sont celles de la tête et du cou ; la queue noir et blanc sort sous le manteau à droite). Deux mains gantées bleu canard : la main gauche de l'image tient le bord gauche du bouclier, le bras étant caché derrière le bouclier avec un bout de manche beige visible en dessous ; la main droite de l'image tient le bord droit, le bras est visible dans la manche avec sa patte de poignet. Plastron blanc visible dans le V du col. Trench beige fermé et ceinturé (boucle et pan de ceinture visibles), fedora noir avec bande beige et plume grise, bec gris foncé.",
+          "bords": "Rien ne touche les quatre bords. La pie est entière, des pattes jusqu'au chapeau, avec de la marge au-dessus du chapeau. Ni cadre, ni bordure.",
+          "texte": "Le bouclier est vierge, sans emblème ni lettres. Il n'y a aucun texte dans l'image.",
+          "decor": "Fond bleu nuit uni avec quelques petites étincelles dorées et une ombre au sol sous les pattes. Rien ne flotte, à part ces étincelles décoratives.",
+          "objets": "Un seul objet : un grand bouclier doré à rivets, tenu à deux mains par ses deux bords, ce qui est cohérent. Aucun siège. Aucun autre personnage.",
+          "action": "La pie tient devant elle un grand bouclier doré vierge, à deux mains, l'air fier et sûr de lui. Le bouclier évoque bien la protection des passagers. Le halo doré demandé est à peine présent."
+        },
+        "modele": "opus",
+        "duree": 16.2
+      }
+    },
+    {
+      "cle": "07-v1",
+      "numero": 7,
+      "version": 1,
+      "type": "N",
+      "phrase": "Pour un vol au départ de l'Union européenne,",
+      "scene": "[FOND UNI] A passenger plane taking off into the night sky, warm golden lights on its wings, plain fuselage with no logo and no lettering.",
+      "strict": false,
+      "ancien": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Perspective incohérente : l'avion est dessiné en vue de dessus ou de dessous, nez vers le haut, au-dessus d'un sol vu à l'horizontale avec une ombre ovale. On dirait qu'il monte à la verticale.",
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Sous le pare-brise du cockpit, un trait courbe ressemble à une bouche boudeuse et donne un air de visage au nez de l'avion.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est utilisable : un avion sans logo décolle de nuit, avec des lumières dorées au bout des ailes, et on n'y voit ni texte ni cadre. Seules la perspective bizarre (avion vu de dessus au-dessus d'un sol vu de côté) et le trait en forme de bouche sous le cockpit sont des défauts mineurs."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 7,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "L'avion est dessiné vu de dessus (pas de dérive verticale) sur un décor de ciel et de sol vu de profil, avec une ombre ovale sous lui : la perspective est incohérente.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "decor_flottant",
+            "niveau": "mineur",
+            "detail": "Les feux dorés sont placés sur toute l'extrémité des ailes, comme si elles brûlaient légèrement plutôt que de porter de simples feux de position.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et se lit tout de suite : un avion de ligne sans logo ni texte décolle de nuit. Seule la perspective vue de dessus est un peu étrange, ce qui reste mineur.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "sans objet (aucune pie ni mascotte)",
+          "bords": "Haut : ciel bleu nuit étoilé. Bas : sol/piste sombre qui touche le bord. Gauche et droite : les bouts d'aile lumineux arrivent tout près des bords mais ne sont pas coupés. Aucun cadre, aucune bordure, aucune vignette.",
+          "texte": "Fuselage, ailes et dérive examinés : aucun logo, aucune lettre ni aucun chiffre. Seuls les hublots apparaissent sous forme de tirets. Rien de lisible.",
+          "decor": "Ciel de nuit uni avec quelques étoiles dorées, bande de sol sombre en bas avec une ombre ovale sous l'avion. L'avion est vu de dessus, comme sur un plan (pas de dérive verticale visible), alors que le décor est vu de profil : les perspectives se mélangent un peu. Pas d'écran.",
+          "objets": "Un seul avion de ligne blanc, centré : biréacteur avec feux dorés au bout des ailes, fuselage uni. Il n'y a ni siège, ni meuble, ni personne.",
+          "action": "Un avion de ligne s'élève dans le ciel nocturne au-dessus de la piste, ce qui suggère bien le décollage et donc un vol au départ."
+        },
+        "modele": "opus",
+        "duree": 13.8
+      }
+    },
+    {
+      "cle": "08-v1",
+      "numero": 8,
+      "version": 1,
+      "type": "P",
+      "phrase": "ou vers l'Europe avec une compagnie européenne.",
+      "scene": "[DÉCOR] On a runway at night, the magpie guides a landing passenger plane by waving two orange marshalling wands, one in each hand. Plain plane with no logo, no lettering.",
+      "strict": false,
+      "ancien": {
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "L'image est conforme : la pie, entière et en tenue correcte, guide de nuit un avion sans logo avec deux bâtons orange, un dans chaque main, et l'image ne contient aucun texte. L'idée de « compagnie européenne » ne se voit pas sans la voix, mais celle du vol en avion se comprend."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 8,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "La pie tient des palettes rectangulaires lumineuses (forme de raquette ou d'esquimau) au lieu des bâtons orange demandés. Le geste de guidage reste lisible.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "L'avion roule au sol face à nous au lieu d'être en phase d'atterrissage.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "decor_flottant",
+            "niveau": "mineur",
+            "detail": "Fin trait vertical rouge isolé derrière la pie, au-dessus du fuselage.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et utilisable : la pie est conforme et guide un avion sans logo avec deux palettes orange, et je ne relève aucun défaut bloquant. Elle évoque bien le vol en avion, mais rien n'y montre l'idée « Europe » ou « compagnie européenne ».",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "Une seule pie, vue de face, bras levés en V. Pas d'aile ni de plumes d'aile visibles aux épaules, sur les côtés ou aux poignets. Deux mains gantées bleu canard, chacune au bout d'une manche ; je les ai suivies jusqu'aux épaules. Plastron blanc bien visible dans le V du col. Trench beige croisé, fermé et ceinturé (boucle), avec pattes aux poignets. Fedora noir à bande beige et plume grise, bec gris foncé. La queue noir et blanc sort sous le manteau, les pattes sont posées sur la piste.",
+          "bords": "En haut : le ciel étoilé, avec de l'espace au-dessus des palettes. Gauche et droite : le bout des ailes de l'avion et la ligne d'horizon sont coupés, ce qui est normal pour un décor. En bas : les marquages de la piste. Ni cadre ni bordure, et la pie est entière.",
+          "texte": "Pas de lettrage sur l'avion. Au loin à droite, des bâtiments éclairés sans texte. Rien de lisible.",
+          "decor": "Une piste de nuit avec des bandes de marquage et une ligne centrale jaune. Un avion de ligne blanc sans logo arrive face à nous, phare allumé, sous un ciel étoilé : c'est un lieu extérieur, le ciel est normal. Derrière la pie, au-dessus du fuselage, il y a un fin trait vertical rouge, sans doute un morceau de dérive ou d'antenne. Rien ne flotte.",
+          "objets": "Dans chaque main, une palette de signalisation orange lumineuse en forme de raquette, plutôt qu'un bâton lumineux, tenue correctement par le manche. Ni siège ni meuble. Aucune autre personne.",
+          "action": "La pie guide l'avion qui arrive en levant ses deux palettes orange : la scène du placier de piste est claire et en rapport avec l'avion de la phrase."
+        },
+        "modele": "opus",
+        "duree": 17.6
+      }
+    },
+    {
+      "cle": "09-v1",
+      "numero": 9,
+      "version": 1,
+      "type": "P",
+      "phrase": "Si tu arrives à destination avec trois heures de retard ou plus,",
+      "scene": "[DÉCOR] In an airport arrival hall at night, the magpie stands under a large round wall clock with plain tick marks and no numbers, pointing up at it with one hand, the other hand holding her magnifying glass. No screens, no signs.",
+      "strict": false,
+      "ancien": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "bloquant",
+            "detail": "La scène demande « no signs », mais un panneau de signalisation suspendu, avec une flèche et des lettres jaunes, est nettement visible à droite, au-dessus des comptoirs.",
+            "effectif": "bloquant"
+          },
+          {
+            "code": "texte_lisible",
+            "niveau": "mineur",
+            "detail": "Le panneau de droite porte des pseudo-lettres jaunes (« SSSRG ») et un petit texte blanc près de la flèche, illisibles comme vrais mots.",
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Petit rectangle lumineux bleu-blanc au bord gauche, à mi-hauteur : sans doute un écran, alors que la scène demande « no screens ».",
+            "effectif": "mineur"
+          },
+          {
+            "code": "decor_flottant",
+            "niveau": "mineur",
+            "detail": "Ciel étoilé à découvert sur toute la moitié haute gauche, derrière l'horloge : on ne lit pas un hall intérieur fermé.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "La pie est conforme et l'action est claire : elle désigne l'horloge de l'aéroport avec sa loupe en main. En revanche, le panneau avec une flèche et des pseudo-lettres jaunes, à droite, enfreint nettement la consigne « no signs » ; l'image est à refaire."
+      },
+      "attendu": "refus",
+      "nouveau": {
+        "numero": 9,
+        "verdict": "refus",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "fond_vide",
+            "niveau": "bloquant",
+            "detail": "Dans la moitié haute gauche, un ciel étoilé se voit à découvert au-dessus de la baie vitrée, à la place du plafond et des murs du hall. L'horloge semble suspendue en plein ciel au lieu d'être dans un intérieur.",
+            "remarquable": true,
+            "effectif": "bloquant"
+          },
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "À droite, un bandeau signalétique avec une flèche et des pseudo-lettres jaunes, et à gauche un petit écran bleu, alors que la scène excluait les écrans et les panneaux.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "texte_lisible",
+            "niveau": "mineur",
+            "detail": "Pseudo-lettres jaunes (« SSEXG… ») sur le bandeau à droite. Elles ne forment pas un vrai mot.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "La pie est conforme et l'action se lit bien (elle montre l'horloge, loupe en main), mais le hall n'a pas de plafond : un ciel étoilé à découvert occupe tout le haut gauche et l'horloge flotte dans le ciel, donc l'image est à refaire.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible ; la queue noir et blanc sort sous le manteau (normal). Deux mains gantées bleu canard : la droite levée, l'index pointé vers le bas de l'horloge ; la gauche tient la loupe à hauteur de poitrine. Plastron blanc visible dans le V du col. Trench beige croisé, fermé, pattes aux poignets ; fedora noir avec bande beige et plume grise ; bec gris foncé.",
+          "bords": "En haut : la tige qui suspend l'horloge sort par le bord, plus un pilier à droite. À droite : le mur et le comptoir du terminal sont coupés. À gauche : des sièges et un petit écran bleu coupés. En bas : le sol. La pie est entière, ses pattes et sa queue sont dans le cadre. Pas de cadre ni de bordure.",
+          "texte": "À droite, un bandeau sombre porte une flèche, des pseudo-lettres et un mot jaune (« SSEXG… ») qui ne veut rien dire et n'est pas lisible comme un vrai mot. Le cadran de l'horloge n'a que des traits, sans chiffres. À gauche, un petit écran bleu sans texte.",
+          "decor": "Le terminal (baie vitrée, sièges, comptoir, plafond lumineux) n'occupe que la moitié droite et le bas de l'image. Toute la moitié haute gauche est un ciel étoilé à découvert, sans plafond ni mur : l'horloge pend dans le ciel au lieu d'être fixée à un mur ou à un plafond du hall.",
+          "objets": "Une loupe tenue correctement dans la main gauche, cohérente. L'horloge est grande, raccordée par un support doré à droite et par une tige en haut. Aucun siège sous la pie. Aucune autre personne.",
+          "action": "La pie se tient sous une grande horloge ronde et la montre du doigt, loupe en main : l'idée « heure / retard » se lit, dans un aéroport de nuit."
+        },
+        "modele": "opus",
+        "duree": 17.8
+      }
+    },
+    {
+      "cle": "09-v2",
+      "numero": 9,
+      "version": 2,
+      "type": "P",
+      "phrase": "Si tu arrives à destination avec trois heures de retard ou plus,",
+      "scene": "[DÉCOR] In an airport arrival hall at night, the magpie stands under a large round wall clock with plain tick marks and no numbers, pointing up at it with one hand, the other hand holding her magnifying glass. No screens, no signs.",
+      "strict": false,
+      "ancien": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Bord droit, à mi-hauteur : petit bandeau d'affichage noir partiellement coupé, malgré « no signs ». Il est discret et coupé par le bord, et ne casse pas l'image.",
+            "effectif": "mineur"
+          },
+          {
+            "code": "texte_lisible",
+            "niveau": "mineur",
+            "detail": "Pseudo-lettres jaunes illisibles sur le bandeau du bord droit.",
+            "effectif": "mineur"
+          },
+          {
+            "code": "decor_flottant",
+            "niveau": "mineur",
+            "detail": "Reflet d'une forme de queue dans le sol en bas au centre-droit, qui ne correspond pas à la pose. L'horloge est à la fois suspendue à une tige et posée contre le mur.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est conforme : la pie entière, au design correct, montre l'horloge sans chiffres dans un hall d'aéroport de nuit. Il n'y a que des défauts mineurs (petit bandeau illisible coupé à droite, reflet étrange au sol). Elle est utilisable."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 9,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Panneau d'affichage noir à pseudo-texte jaune au bord droit, à mi-hauteur, et petits moniteurs sur les comptoirs au fond, alors que la scène exclut les écrans et les panneaux.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "texte_lisible",
+            "niveau": "mineur",
+            "detail": "Pseudo-caractères jaunes « T二ゴ… » sur le panneau du bord droit : très petits et sans aucun sens.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "decor_flottant",
+            "niveau": "mineur",
+            "detail": "Étoiles en haut à droite, sur une surface sombre qui se confond avec les panneaux du mur. L'horloge est suspendue à une tige venant du plafond tout en paraissant fixée au mur.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et lisible. La pie est conforme et entière, et elle montre du doigt une horloge sans chiffres dans un hall d'aéroport la nuit, ce qui illustre bien le retard. Il n'y a que des défauts mineurs : un panneau à pseudo-texte au bord droit, de petits écrans au fond et des étoiles sur une zone peu claire.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible ; la queue noir et blanc sort sous le manteau (conforme). Deux mains gantées bleu canard : la droite (à gauche de l'image) levée, index pointé vers l'horloge, la gauche tient la loupe ; chaque bras remonte bien à son épaule. Plastron blanc bien visible dans le V du col. Trench beige croisé, fermé, ceinturé à boucle, pattes aux poignets. Fedora noir à bande beige et plume grise. Bec gris foncé.",
+          "bords": "Haut : tige de l'horloge et plafond lumineux touchent le bord, sans gêne. Gauche : bancs de la salle d'attente coupés par le bord. Droite : panneau noir à pseudo-texte jaune et comptoirs coupés. Bas : sol brillant et reflet de la queue. La pie est entière (chapeau à fedora et pattes dans le cadre). Pas de cadre ni de bordure.",
+          "texte": "Horloge : traits sans chiffres, aucun texte. Panneau noir au bord droit (vers mi-hauteur) : pseudo-caractères jaunes « T二ゴ… », très petits, non lisibles comme des mots. Pas d'autre enseigne.",
+          "decor": "Hall d'arrivée d'aéroport la nuit : grand mur bleu nuit à panneaux, plafond éclairé, baies vitrées éclairées, bancs, comptoirs avec petits moniteurs au fond, sol doré brillant. Le lieu remplit le fond. En haut à droite, des étoiles se voient sur la partie sombre, qui semble être une baie vitrée mais se confond un peu avec les panneaux du mur. L'horloge est accrochée au plafond par une tige alors qu'elle paraît plaquée au mur (petite incohérence).",
+          "objets": "Loupe tenue normalement dans la main gauche, une seule, bien formée. Bancs : pieds au sol. Aucun personnage ni figurant en dehors de la pie.",
+          "action": "La pie se tient sous une grande horloge ronde et la montre du doigt, loupe en main, dans un hall d'aéroport la nuit : l'idée de l'heure et du retard à l'arrivée se lit bien."
+        },
+        "modele": "opus",
+        "duree": 20.6
+      }
+    },
+    {
+      "cle": "10-v1",
+      "numero": 10,
+      "version": 1,
+      "type": "P",
+      "phrase": "tu peux toucher une indemnisation.",
+      "scene": "[FOND UNI] The magpie holds out the plain brown money bag toward the viewer with one hand, the other hand open, friendly smile.",
+      "strict": false,
+      "ancien": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "symboles_objet",
+            "niveau": "mineur",
+            "detail": "Le sac, censé être uni (« plain brown money bag »), porte un grand symbole « $ » noir. En plus, c'est un dollar et non un euro.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est conforme et utilisable : la pie est entière et correctement habillée, elle a bien deux mains et elle tend clairement le sac d'argent. Seul petit défaut : le symbole « $ » sur un sac qui devait être uni."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 10,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "symboles_objet",
+            "niveau": "mineur",
+            "detail": "Le sac porte un grand « $ » noir alors que la scène demande un sac brun uni ; c'est un symbole, pas un texte, et il aide même à comprendre l'idée d'argent.",
+            "remarquable": true,
+            "effectif": "mineur"
+          },
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Le sac est présenté sur le côté gauche plutôt que tendu vers le spectateur, et le sourire a un air plus narquois qu'amical ; la phrase reste lisible.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et utilisable : la pie est conforme, avec deux mains gantées et le plastron visible, et elle tient entière dans le cadre ; elle offre clairement le sac d'argent. Les seuls écarts sont mineurs : le « $ » sur un sac censé être uni, et un geste et un sourire un peu différents de ceux demandés.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible : les bras sortent des manches du trench. Deux mains gantées bleu canard : la main droite de l'image (bras gauche de la pie) porte le sac par-dessous, paume vers le haut ; l'autre main est ouverte, paume vers le haut, bras écarté vers la droite. Plastron blanc bien visible dans le V du col. Trench beige croisé, fermé, ceinturé avec boucle, pattes aux poignets. Fedora noir avec bande beige et plume grise. Bec gris foncé. Longue queue noir et blanc sous le manteau.",
+          "bords": "Rien ne touche les bords : chapeau bien sous le bord haut, pattes et ombre au-dessus du bord bas, sac et main ouverte à l'intérieur sur les côtés. Pas de cadre ni de bordure.",
+          "texte": "Seul le symbole « $ » sur le sac, net et visible ; aucun mot ni chiffre ailleurs.",
+          "decor": "Fond uni bleu nuit avec quelques petites étoiles dorées, ombre au sol sous les pattes. Rien ne flotte, pas d'écran.",
+          "objets": "Un seul objet tenu : le sac d'argent brun, fermé par une ficelle, posé dans la main gantée, tenue plausible. Il porte un « $ » alors que la scène demande un sac uni. Pas de meuble. Aucune autre personne.",
+          "action": "La pie présente le sac d'argent d'une main et ouvre l'autre main dans un geste d'offre, avec un sourire (un peu malicieux). On lit facilement l'idée de recevoir de l'argent, donc une indemnisation."
+        },
+        "modele": "opus",
+        "duree": 15.3
+      }
+    },
+    {
+      "cle": "11-v1",
+      "numero": 11,
+      "version": 1,
+      "type": "N",
+      "phrase": "Deux cent cinquante euros pour un vol court,",
+      "scene": "[FOND UNI] A small passenger plane flying along a short dotted golden arc between two golden dots. No text, no numbers.",
+      "strict": false,
+      "ancien": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "L'avion n'est pas posé sur l'arc pointillé : il est centré en dessous, vu de face, train sorti, au-dessus de son ombre au sol. Le lien entre l'avion et le trajet est donc moins net.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre, sans texte, sans cadre et sans personnage, et on comprend l'idée d'un vol court. Seul défaut, mineur : l'avion est sous l'arc au lieu de le suivre."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 11,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "L'avion est vu de face, train sorti, sous l'arc pointillé, et non en train de suivre la trajectoire entre les deux points dorés. L'idée de vol court reste lisible.",
+            "remarquable": true,
+            "effectif": "mineur"
+          },
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Bande de sol en bas de l'image avec l'ombre de l'avion, alors qu'un fond uni était demandé.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Composition déséquilibrée : toute la moitié haute de l'image est occupée par du ciel vide, le sujet est tassé dans le tiers bas.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "Image utilisable : propre, sans texte ni cadre, et l'avion avec son court arc doré évoque bien un vol court. L'avion reste sous l'arc au lieu de le suivre, et un sol non demandé apparaît en bas, mais ces deux écarts sont mineurs.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "sans objet",
+          "bords": "Aucun élément ne touche les bords à part le fond. Pas de cadre ni de bordure. Vers le bas (à environ 85 % de la hauteur), une bande horizontale plus claire fait office de sol, avec l'ombre de l'avion, sur toute la largeur.",
+          "texte": "J'ai regardé le fuselage, les ailes et le ciel : aucun texte, chiffre ni logo.",
+          "decor": "Fond bleu nuit uni avec quelques petites étoiles dorées. En bas, un sol non demandé, sur lequel l'avion projette une ombre. La moitié haute de l'image est vide.",
+          "objets": "Un seul avion de ligne, vu de face, train d'atterrissage sorti. Au-dessus de lui, un arc doré en pointillés relie deux points dorés. Aucun personnage.",
+          "action": "On voit un avion et un court arc en pointillés entre deux points, ce qui évoque un vol court. Mais l'avion est sous l'arc, face caméra, au lieu de le suivre en vol. Il semble presque en train d'atterrir, au-dessus de son ombre."
+        },
+        "modele": "opus",
+        "duree": 14.1
+      }
+    },
+    {
+      "cle": "12-v1",
+      "numero": 12,
+      "version": 1,
+      "type": "N",
+      "phrase": "et jusqu'à six cents euros pour un long-courrier.",
+      "scene": "[FOND UNI] A large long-haul airliner flying along a long dotted golden arc that crosses the whole image between two golden dots. No text, no numbers.",
+      "strict": false,
+      "ancien": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "decor_flottant",
+            "niveau": "mineur",
+            "detail": "Ombre elliptique sombre en bas de l'image, sous un avion en vol, alors qu'il n'y a aucun sol.",
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "L'avion n'est pas sur l'arc doré en pointillés : il vole nettement en dessous, ce qui affaiblit l'idée de trajet.",
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Ailes et réacteurs un peu confus : un réacteur est collé au fuselage sur l'aile arrière, deux réacteurs sont empilés sous l'aile avant, et le train est sorti en plein vol.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre, sans texte ni cadre, et on comprend bien l'idée d'un vol long-courrier. Seuls des défauts mineurs : l'avion ne suit pas l'arc, il y a une ombre au sol sans sol, et le montant de 600 € ne peut pas se deviner sans la voix."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 12,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "L'avion vole sous l'arc doré, à mi-hauteur, alors qu'il devait le suivre ; l'arc ne traverse pas toute la largeur de l'image.",
+            "remarquable": true,
+            "effectif": "mineur"
+          },
+          {
+            "code": "decor_flottant",
+            "niveau": "mineur",
+            "detail": "Ombre ovale sombre au sol en bas de l'image, sous un avion en plein vol.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Le réacteur de l'aile proche paraît fixé sur le dessus de l'aile, contre le fuselage. Le train d'atterrissage est sorti alors que l'avion est en croisière.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est utilisable : elle est propre, sans texte ni bordure, et on y lit tout de suite un long-courrier sous un arc de trajet. Ses défauts sont mineurs : l'avion n'est pas sur l'arc, une ombre au sol n'a pas de sens et un réacteur est mal placé.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "sans objet : aucune pie ni mascotte animale",
+          "bords": "Rien ne touche les quatre bords : l'avion est entier au centre, l'arc et ses deux points restent à l'intérieur de l'image. Pas de cadre, pas de bordure, pas de vignette.",
+          "texte": "J'ai regardé le fuselage, la dérive et les portes : il n'y a ni immatriculation, ni logo, ni texte. Les hublots sont de simples points.",
+          "decor": "Fond uni bleu nuit avec quelques petites étoiles et scintillements. En bas, une ombre ovale sombre au sol, sous un avion qui est en plein ciel. L'arc doré en pointillés va d'un point doré à l'autre (gauche et droite) mais ne traverse pas toute l'image.",
+          "objets": "Un seul objet, un grand avion de ligne blanc à quatre réacteurs, train sorti, en montée. Le réacteur de l'aile proche est mal placé : il semble posé sur le dessus de l'aile, contre le fuselage. Aucun meuble, aucun personnage.",
+          "action": "Un long-courrier en vol sous un arc doré en pointillés qui relie deux points, ce qui évoque bien un long trajet. L'avion n'est pas sur l'arc mais en dessous."
+        },
+        "modele": "opus",
+        "duree": 17.8
+      }
+    },
+    {
+      "cle": "13-v1",
+      "numero": 13,
+      "version": 1,
+      "type": "P",
+      "phrase": "Et ça ne dépend pas du prix de ton billet.",
+      "scene": "[FOND UNI] The magpie holds a plain blank boarding pass in one hand and shakes her head with a confident smile, the other hand raised as if saying \"no matter\".",
+      "strict": false,
+      "ancien": {
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "Je n'ai trouvé aucun défaut : la pie est conforme au design v2, entière dans le cadre, avec deux mains et le plastron visible, et l'image est utilisable. Seul point faible : la carte blanche ne se reconnaît pas tout de suite comme un billet, donc sans la voix l'idée du « prix du billet » se comprend seulement à moitié."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 13,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "La carte tenue en main est un simple rectangle blanc : sans la voix, rien n'indique clairement que c'est un billet ou une carte d'embarquement.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et conforme : la pie est entière, sa tenue est correcte, elle a deux mains gantées et un plastron visible, la carte est vierge et le geste « peu importe » se lit bien. Seule réserve : la carte blanche ne se reconnaît pas d'elle-même comme un billet.",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible ; la queue noir et blanc sort sous le manteau à droite (normal). Deux bras, deux mains gantées bleu canard : la main gauche de l'image tient une carte blanche, la main droite est levée paume ouverte. Plastron blanc bien visible dans le V du col. Trench beige croisé, fermé et ceinturé avec une boucle, pattes aux poignets ; fedora noir avec bande beige et plume grise ; bec gris foncé.",
+          "bords": "Rien ne touche les bords : il y a de l'espace au-dessus du chapeau, et les pattes et l'ombre au sol sont entières. Pas de cadre ni de bordure.",
+          "texte": "La carte tenue en main est entièrement blanche, sans aucun texte. Il n'y a aucune autre zone de texte.",
+          "decor": "Fond uni bleu nuit avec quelques petites étoiles dorées et une ombre au sol, ce qui convient pour un [FOND UNI]. Rien ne flotte.",
+          "objets": "Un seul objet : une carte blanche rectangulaire, tenue correctement dans une main. C'est un rectangle vierge, sans détail qui en fasse clairement une carte d'embarquement. Pas de meuble, pas d'autre personnage.",
+          "action": "La pie, sourire assuré, tient le billet vierge d'une main et lève l'autre main paume ouverte (geste « peu importe »). Le hochement de tête n'est pas représentable sur une image fixe, mais l'attitude passe."
+        },
+        "modele": "opus",
+        "duree": 12.2
+      }
+    },
+    {
+      "cle": "14-v1",
+      "numero": 14,
+      "version": 1,
+      "type": "P",
+      "phrase": "Mais voilà le piège.",
+      "scene": "[DÉCOR] An empty dim airport corridor at night; the magpie stands under a single gold ceiling lamp, pulling the brim of her fedora down with one hand, the other hand holding her coat lapel. No signs, no screens.",
+      "strict": false,
+      "ancien": {
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "Je n'ai trouvé aucun défaut : la pie respecte le design v2 (deux mains gantées, plastron visible, manteau fermé, pas d'ailes) et le couloir d'aéroport nocturne correspond à la scène, sans panneau ni écran. L'image installe le suspense, mais sans la voix on ne voit pas de piège concret."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 14,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Il y a peut-être un tout petit rectangle, comme une plaque, sur le mur gauche au fond du couloir, sans texte. Il est à peine visible.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et conforme : la pie est entière, a deux mains gantées, le plastron visible et aucune aile apparente, dans un couloir d'aéroport de nuit qui remplit le fond. La pose mystérieuse colle au ton de la phrase, mais l'idée du « piège » ne se comprend pas sans la voix.",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible ; seule la longue queue noir et blanc sort sous le manteau, à gauche. Deux mains gantées bleu canard : la main droite (levée, côté droit de l'image) pince le bord du fedora ; la main gauche serre le revers du col à hauteur de poitrine. Chaque bras se suit jusqu'à son épaule. Plastron blanc bien visible dans le V du col. Trench beige croisé, fermé et ceinturé avec une boucle, pattes aux poignets. Fedora noir avec une bande beige et une plume grise. Bec gris foncé.",
+          "bords": "Haut : la suspension dorée descend du plafond (normal pour une lampe suspendue). Gauche et droite : murs, rampes et vitres du couloir. Bas : sol réfléchissant. La pie est entière, avec de l'espace au-dessus du chapeau et sous les pattes. Ni cadre ni bordure.",
+          "texte": "Aucune enseigne ni aucun écran. Il y a peut-être un tout petit rectangle sur le mur gauche, au fond (vers le milieu de la hauteur), sans texte visible. Les avions et les lumières de piste derrière la vitre ne portent aucun texte lisible.",
+          "decor": "Le couloir d'aéroport de nuit remplit tout le fond : plafond à dalles, lampe dorée unique, vitres qui donnent sur le tarmac et les avions, sol brillant. Le ciel nocturne se voit à travers les vitres, ce qui est normal. Les proportions sont cohérentes et rien ne flotte.",
+          "objets": "Aucun objet tenu en main en dehors du chapeau et du revers. Aucun siège ni meuble. Aucune autre personne.",
+          "action": "La pie, sous la lampe, baisse le bord de son fedora d'une main et tient le revers de son manteau de l'autre, l'air entendu. Cela colle au ton de « Mais voilà le piège »."
+        },
+        "modele": "opus",
+        "duree": 15
+      }
+    },
+    {
+      "cle": "15-v1",
+      "numero": 15,
+      "version": 1,
+      "type": "N",
+      "phrase": "La compagnie va souvent invoquer des circonstances extraordinaires pour ne pas payer.",
+      "scene": "[DÉCOR] At an airport check-in counter: the airline desk agent in a plain navy uniform with a light blue scarf, behind the counter on the right, spreads her hands with an apologetic fake smile; the young man in a mustard-yellow hoodie on the left looks frustrated. Same floor, full bodies visible. No screens, no signs.",
+      "strict": false,
+      "ancien": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Un petit moniteur d'ordinateur, vu de dos, est posé sur le comptoir au centre, alors que la scène demandait « no screens ». Il est discret et ne montre aucun texte.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est utilisable : le décor de comptoir d'aéroport est propre et l'agente faussement désolée face au client contrarié correspond bien à la scène. Seul défaut : un petit moniteur vu de dos sur le comptoir, alors que la scène excluait les écrans (mineur)."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 15,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Un petit écran est posé sur le comptoir, vu de dos, alors que la scène demandait « no screens ». Il est discret et ne porte aucun texte.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Au bord gauche, il y a un panneau mural vierge, un poteau de file d'attente et une valise coupée. Ce sont des éléments d'arrière-plan non demandés, sans texte.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et se lit bien : l'agente écarte les mains avec un sourire d'excuse face au client contrarié. Elle est utilisable ; seul un petit écran vu de dos, sans texte, s'écarte de la consigne « no screens ».",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "sans objet (aucune pie ni mascotte animale)",
+          "bords": "Haut : plafond à dalles et luminaire. Bas : sol brillant avec reflets. Gauche : un poteau de file d'attente, une valise marron coupée au bord et un panneau mural clair et vierge. Droite : un fauteuil de bureau noir coupé au bord. Aucun cadre, aucune bordure, aucune vignette.",
+          "texte": "J'ai vérifié le badge de l'agente (plaque dorée vierge), le panneau mural à gauche (vierge) et l'écran posé sur le comptoir (vu de dos). Il n'y a aucun texte ni chiffre.",
+          "decor": "Le comptoir d'enregistrement, les murs clairs et le plafond remplissent tout le fond, sans vide ni ciel. Rien ne flotte et les proportions sont cohérentes. Un petit écran posé sur le comptoir est vu de dos, côté client.",
+          "objets": "Le jeune homme ne tient rien : sa main est posée sur le comptoir. Les mains de l'agente sont vides. Les roulettes du fauteuil de bureau à droite touchent le sol, mais personne n'y est assis. Seuls les deux personnages demandés sont présents.",
+          "action": "À droite, derrière le comptoir, l'agente en uniforme marine avec un foulard bleu clair écarte les mains avec un sourire d'excuse. À gauche, le jeune homme en sweat moutarde, sourcils froncés, a l'air contrarié. Il est visible en entier et se tient sur le même sol. L'idée d'un refus poli de la compagnie se lit bien."
+        },
+        "modele": "opus",
+        "duree": 18
+      }
+    },
+    {
+      "cle": "16-v1",
+      "numero": 16,
+      "version": 1,
+      "type": "N",
+      "phrase": "Une tempête, oui, ça compte.",
+      "scene": "[DÉCOR] Seen from inside an empty airport lounge through a huge window: a violent storm outside, lightning and heavy rain over a parked plane. No people, no screens, no signs.",
+      "strict": false,
+      "ancien": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "La scène excluait les panneaux, mais de petits panneaux de signalisation apparaissent : un panneau jaune coupé au bord gauche (signe « = »), des panneaux bleu et jaune avec une flèche en bas à gauche, et de petits panneaux lumineux au pied de la passerelle à droite. Ils sont petits, en marge et sans texte lisible.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est utilisable : le salon d'aéroport vide, l'orage avec son éclair et l'avion cloué au sol rendent très bien la tempête. Seul défaut, mineur : quelques petits panneaux de signalisation sans texte lisible, alors que la scène les excluait."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 16,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Panneau jaune coupé au bord gauche, à mi-hauteur, et petit panneau à flèche en bas à gauche, alors que la scène excluait les panneaux. Ils ne portent aucun texte lisible.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Petits écrans ou bornes jaunes au loin à droite, sur le tarmac, près de la passerelle.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "decor_flottant",
+            "niveau": "mineur",
+            "detail": "Le tarmac est éclairé d'un jaune chaud et lumineux, peu cohérent avec la nuit d'orage.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "Image propre et très lisible : l'orage avec son gros éclair au-dessus de l'avion, vu depuis une salle d'embarquement vide, illustre directement la phrase. Seuls quelques panneaux sans texte lisible traînent sur les côtés.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "sans objet : aucune pie ni aucun animal",
+          "bords": "Haut : plafond à dalles avec un néon coupé en haut à droite. Gauche : un panneau jaune coupé au bord, à mi-hauteur, et des sièges coupés en bas. Droite : montant de fenêtre et rangée de sièges coupée. Bas : sol et pieds des sièges. Pas de cadre, pas de bordure, pas d'image dans l'image.",
+          "texte": "Panneau jaune coupé au bord gauche, avec un symbole « = ». Petit panneau bleu avec une flèche en bas à gauche, derrière la vitre. Petits écrans ou panneaux jaunes au loin à droite, sur le tarmac. Hublots de l'avion. Aucun mot ni chiffre lisible à taille de téléphone.",
+          "decor": "Salle d'embarquement vide : plafond, grandes baies vitrées, sol et sièges remplissent le fond. Dehors, nuages d'orage, gros éclair, pluie, avion garé près d'une passerelle. Le tarmac est éclairé en jaune vif, ce qui contraste un peu avec la nuit d'orage. Rien ne flotte.",
+          "objets": "Rien n'est tenu en main. Sièges à gauche et à droite : les pieds touchent le sol. Personne dans la scène.",
+          "action": "Une tempête violente vue depuis une salle d'aéroport vide : éclair central très visible, pluie, avion garé. Ça correspond bien à la phrase."
+        },
+        "modele": "opus",
+        "duree": 13.2
+      }
+    },
+    {
+      "cle": "17-v1",
+      "numero": 17,
+      "version": 1,
+      "type": "P",
+      "phrase": "Mais une grève de son propre personnel,",
+      "scene": "[DÉCOR] On the tarmac at night, three airline staff in plain navy uniforms stand with arms crossed next to a parked plane, refusing to work; the magpie watches them from the left with her magnifying glass. No banners, no placards, no logos, no lettering.",
+      "strict": false,
+      "ancien": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "personnage_en_trop",
+            "niveau": "bloquant",
+            "detail": "Un quatrième employé en uniforme, à moitié coupé, se trouve au bord droit derrière les trois demandés (épaule, bras croisés, jambe et chaussure visibles).",
+            "effectif": "bloquant"
+          }
+        ],
+        "commentaire": "J'ai trouvé un seul défaut, bloquant : en plus des trois employés demandés, un quatrième est à moitié visible au bord droit, donc l'image est à refaire. Le reste est bon : la pie est conforme, l'image ne contient aucun texte et la grève du personnel se comprend bien."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 17,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "personnage_en_trop",
+            "niveau": "mineur",
+            "detail": "Un quatrième employé est à moitié coupé par le bord droit, derrière les trois demandés.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et utilisable : je n'ai trouvé aucun défaut bloquant. La pie est conforme et entière, la grève se lit grâce aux employés bras croisés près de l'avion, et seul un quatrième employé coupé au bord droit est en trop (défaut mineur).",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible ; seule la queue noir et blanc sort sous le manteau. Deux mains gantées bleu canard : la droite levée tient la loupe, la gauche est tendue paume ouverte vers les employés ; chacune suit un bras jusqu'à l'épaule. Plastron blanc visible dans le V du col, trench beige fermé et ceinturé, fedora noir à bande beige avec plume grise, bec gris foncé.",
+          "bords": "Bord haut : ciel étoilé seul. Bord gauche : la queue de la pie s'en approche sans le toucher. Bord droit : le nez de l'avion et un quatrième employé, à moitié coupé, sortent du cadre. Bord bas : tarmac. Aucun cadre, aucune bordure, aucune vignette.",
+          "texte": "J'ai regardé la carlingue, la porte de l'avion (petite marque rouge au bord droit), les insignes des casquettes et les bâtiments au loin : aucun mot ni chiffre lisible.",
+          "decor": "Le tarmac de nuit remplit le bas, avec un ciel étoilé à l'extérieur (normal) et des lumières de l'aéroport à l'horizon. Rien ne flotte et les proportions sont cohérentes.",
+          "objets": "La pie tient une seule loupe, bien en main, sans doublon. Aucun siège. Les trois employés en uniforme bleu marine, bras croisés, correspondent à la scène ; un quatrième, à moitié coupé par le bord droit, n'est pas demandé.",
+          "action": "Les employés se tiennent bras croisés, alignés près de l'avion garé, et la pie les observe depuis la gauche avec sa loupe : le refus de travailler, donc la grève, se lit."
+        },
+        "modele": "opus",
+        "duree": 13.6
+      }
+    },
+    {
+      "cle": "17-v2",
+      "numero": 17,
+      "version": 2,
+      "type": "P",
+      "phrase": "Mais une grève de son propre personnel,",
+      "scene": "[DÉCOR] On the tarmac at night, three airline staff in plain navy uniforms stand with arms crossed next to a parked plane, refusing to work; the magpie watches them from the left with her magnifying glass. No banners, no placards, no logos, no lettering.",
+      "strict": false,
+      "ancien": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "personnage_en_trop",
+            "niveau": "bloquant",
+            "detail": "Quatre employés en uniforme se tiennent bras croisés à droite, alors que la scène en demande trois : le quatrième (le plus à droite) n'est pas prévu.",
+            "effectif": "bloquant"
+          }
+        ],
+        "commentaire": "L'image est propre et la pie conforme, mais il y a quatre employés au lieu des trois demandés. L'idée de grève se devine aux bras croisés sans être évidente."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 17,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "personnage_en_trop",
+            "niveau": "mineur",
+            "detail": "Quatre employés au lieu des trois demandés ; le quatrième, à droite, fait partie du même groupe et est en partie coupé par le bord.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "nombre_mains",
+            "niveau": "mineur",
+            "detail": "Une seule main gantée visible (celle qui tient la loupe) ; l'autre bras est caché par le corps vu de trois-quarts, ce qu'on ne remarque pas en 1,5 s.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          }
+        ],
+        "commentaire": "L'image est propre et la tenue de la pie est conforme ; les employés bras croisés devant l'avion font assez bien penser à une grève. Deux défauts mineurs seulement : un quatrième employé et une seule main visible, qu'on ne remarque pas sur un téléphone.",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "Pie de trois-quarts, tournée vers la droite. Pas d'aile ni de plumes d'aile visibles. Un seul bras se voit : la manche part du côté droit du buste et la main gantée bleu canard tient la loupe. Le second bras, côté spectateur, n'apparaît pas : une seule main visible. Le plastron blanc se voit dans le V du col. Trench beige croisé, fermé et ceinturé, pattes aux poignets. Fedora noir avec bande beige et plume grise, bec gris foncé. La queue noir et blanc sort sous le manteau.",
+          "bords": "Haut : ciel étoilé. Droite : nez de l'avion coupé par le bord, comme le dernier employé. Bas et gauche : tarmac et ombre de la pie. Pie entière, pattes comprises. Pas de cadre ni de bordure.",
+          "texte": "Petit rectangle sur le nez de l'avion et insignes de casquette minuscules : rien de lisible. Pas de banderole, pas de logo net.",
+          "decor": "Tarmac de nuit éclairé, avion garé, lumières au loin, ciel étoilé en extérieur (normal). Le fond est rempli, les proportions sont cohérentes.",
+          "objets": "Une loupe tenue dans la main gantée, tenue de façon cohérente. Aucun siège. Quatre employés en uniforme bleu marine, bras croisés, alors que la scène en demande trois.",
+          "action": "Des employés navigants alignés, bras croisés devant l'avion, et la pie qui les observe à la loupe depuis la gauche : l'idée d'un refus de travailler passe à peu près."
+        },
+        "modele": "opus",
+        "duree": 21.3
+      }
+    },
+    {
+      "cle": "17-v3",
+      "numero": 17,
+      "version": 3,
+      "type": "P",
+      "phrase": "Mais une grève de son propre personnel,",
+      "scene": "[DÉCOR] In an empty airline crew room with plain walls and a wooden bench, the magpie holding a navy pilot's cap left behind on the bench in one gloved hand and pointing with the other at three plain navy uniform jackets hanging untouched on wall hooks, the magpie is the only character in the room. No display screens, no signs, no banners, no logos anywhere, the cap and jackets completely blank, no letters, no symbols.",
+      "strict": false,
+      "ancien": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "symboles_objet",
+            "niveau": "mineur",
+            "detail": "La casquette porte un insigne doré à ailes au centre et les vestes ont des galons dorés et de petits badges, alors que la scène les demandait vierges, sans aucun symbole.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est conforme et utilisable : la pie est complète et bien habillée, et la salle vide avec les uniformes accrochés évoque l'absence du personnel. Seul défaut, mineur : l'insigne de la casquette et les galons des vestes sont présents alors que la scène les demandait vierges."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 17,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "symboles_objet",
+            "niveau": "mineur",
+            "detail": "La casquette porte un insigne doré à ailes et les vestes ont des galons dorés, des épaulettes et de petits badges colorés, alors que la scène les voulait vierges. Il n'y a aucun texte.",
+            "remarquable": true,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et utilisable : la pie est conforme et entière, et la casquette abandonnée devant les uniformes vides suggère bien l'absence de l'équipage. Seul défaut, mineur : les insignes et galons sur la casquette et les vestes.",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible ; seule la longue queue noir et blanc sort sous le manteau, à gauche. Deux bras, deux mains gantées bleu canard : la droite (côté spectateur) pointe l'index vers les vestes, la gauche tient la casquette par la visière à hauteur de la ceinture. Plastron blanc visible dans le V du col, buste de trois-quarts. Trench beige croisé, fermé et ceinturé, pattes aux poignets. Fedora noir avec bande beige et plume grise. Bec gris foncé.",
+          "bords": "Haut : plafonnier coupé, avec de l'espace au-dessus du chapeau. Droite : le banc et le porte-manteau sortent du cadre, ce qui est normal. Bas : moquette. Gauche : mur. La pie est entière, pattes et queue comprises. Pas de cadre ni de bordure.",
+          "texte": "Casquette : insigne doré à ailes, sans lettres. Vestes : galons dorés, épaulettes et petits badges colorés, sans texte. Murs nus. Rien de lisible.",
+          "decor": "Vestiaire avec murs crème, faux plafond, moquette et banc en bois : le lieu remplit tout le fond. Rien ne flotte, les proportions sont cohérentes et il n'y a aucun écran.",
+          "objets": "Une seule casquette, tenue en main de façon plausible, sans doublon sur le banc. Le banc pose ses pieds au sol mais personne n'est assis dessus. Trois vestes sur des crochets (quatre crochets). Aucun autre personnage.",
+          "action": "La pie tient une casquette de pilote abandonnée et montre du doigt trois vestes d'uniforme restées accrochées : l'équipage est absent, ce qui illustre la grève du personnel."
+        },
+        "modele": "opus",
+        "duree": 15.7
+      }
+    },
+    {
+      "cle": "18-v1",
+      "numero": 18,
+      "version": 1,
+      "type": "P",
+      "phrase": "la justice européenne a jugé que non.",
+      "scene": "[FOND UNI] The magpie holds a wooden judge's gavel and taps it into her open gloved palm, knowing smile.",
+      "strict": false,
+      "ancien": {
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "Image conforme : la pie tient bien un maillet de juge au-dessus de sa paume gantée, avec un sourire entendu. Sa tenue est correcte, elle a bien deux mains, le plastron est visible et le cadrage est propre. Aucun défaut relevé."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 18,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Le maillet est levé à côté de la paume ouverte, pas en train de taper dedans comme demandé. L'idée de verdict reste lisible.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et conforme : une seule pie entière, deux mains gantées, plastron visible, maillet bien tenu sur fond uni. Elle évoque clairement la décision de justice ; seul écart, le maillet n'est pas posé sur la paume, ce qui est mineur.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible : les bras sortent des manches du trench. Deux mains gantées bleu canard, chacune suivie jusqu'à son épaule : la main droite (à gauche de l'image) tient le manche du maillet, la gauche est ouverte, paume vers le haut, à droite. Buste de trois-quarts, plastron blanc visible dans le V du col. Trench beige croisé, fermé et ceinturé, pattes aux poignets. Fedora noir avec bande beige et plume grise, bec gris foncé.",
+          "bords": "Rien ne touche les quatre bords. La pie est entière, avec de l'espace au-dessus du chapeau et sous les pattes. La queue s'arrête avant le bord gauche. Pas de cadre ni de bordure.",
+          "texte": "Aucun texte, aucune enseigne, aucun écran ni papier.",
+          "decor": "Fond uni bleu nuit avec quelques petites étoiles dorées, ombre portée au sol. Rien ne flotte.",
+          "objets": "Un seul objet : un maillet de juge en bois, tenu correctement par le manche dans la main droite, tête vers le haut, à côté de la paume ouverte. Pas de doublon. Aucun meuble. Aucune autre personne.",
+          "action": "La pie tient un maillet de juge près de sa paume gantée ouverte, avec un sourire entendu et les yeux mi-clos. On lit bien le verdict de justice. Le maillet n'est pas posé sur la paume en train de taper : il est juste levé à côté."
+        },
+        "modele": "opus",
+        "duree": 21.7
+      }
+    },
+    {
+      "cle": "19-v1",
+      "numero": 19,
+      "version": 1,
+      "type": "P",
+      "phrase": "Et ça va plus loin.",
+      "scene": "[FOND UNI] The magpie leans slightly toward the viewer, one finger raised, her magnifying glass in the other hand, curious smile.",
+      "strict": false,
+      "ancien": {
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "Image conforme : la pie est entière, a deux mains gantées et un plastron visible, et rien ne trahit des ailes. L'index levé et la loupe illustrent bien la phrase. Aucun défaut relevé."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 19,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [],
+        "commentaire": "Je n'ai trouvé aucun défaut : la pie a sa tenue conforme, avec deux mains gantées et le plastron visible, elle est entière dans le cadre et le fond est propre. Le doigt levé et la loupe rendent bien l'idée de « ça va plus loin ».",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible : les bras sortent des manches du trench. Deux mains gantées bleu canard : la gauche (côté spectateur) lève l'index, la droite tient la loupe devant la poitrine. Chaque main remonte bien jusqu'à son épaule. Plastron blanc bien visible dans le V du col. Trench beige croisé, fermé et ceinturé avec une boucle, pattes aux poignets. Fedora noir à bande beige avec une plume grise. Bec gris foncé. La longue queue noir et blanc sort sous le manteau.",
+          "bords": "Rien ne touche les quatre bords : il y a de l'espace au-dessus du chapeau, et les pattes comme la queue sont entières au-dessus du bord bas. Pas de cadre, de bordure ni de vignette.",
+          "texte": "Aucune zone de texte : le fond est uni et la loupe ne montre que du verre clair.",
+          "decor": "Fond uni bleu nuit avec quelques petites étincelles dorées et une ombre au sol sous les pattes. Rien ne flotte de façon gênante.",
+          "objets": "Un seul objet tenu en main : la loupe, tenue correctement par le manche dans la main droite. Pas de meuble. Aucune autre personne.",
+          "action": "La pie lève un doigt avec un sourire curieux, la loupe dans l'autre main, la tête un peu penchée : ce geste « et ce n'est pas tout » colle bien avec « Et ça va plus loin »."
+        },
+        "modele": "opus",
+        "duree": 15.9
+      }
+    },
+    {
+      "cle": "20-v1",
+      "numero": 20,
+      "version": 1,
+      "type": "N",
+      "phrase": "En France, tu as en général jusqu'à cinq ans pour réclamer.",
+      "scene": "[FOND UNI] Five blank wall calendars fanned out one behind the other, blank squares only, no header row, no numbers.",
+      "strict": false,
+      "ancien": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "On ne compte que 4 calendriers en éventail au lieu des 5 demandés, alors que le nombre correspond aux « cinq ans » de la phrase.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre, sans texte ni bordure, et les calendriers vierges sont bien en éventail. Il n'y en a pourtant que 4 au lieu de 5, ce qui rend l'idée de « cinq ans » moins évidente."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 20,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Il y a quatre calendriers en éventail au lieu des cinq demandés, alors que la phrase parle de « cinq ans ». En 1,5 s, un spectateur ne compte pas les feuilles.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et utilisable : aucun texte, aucun cadre, rien de coupé. Seul défaut, mineur : il n'y a que quatre calendriers au lieu de cinq, et la notion de délai pour réclamer ne passe qu'à peu près sans la voix.",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "sans objet : aucune pie ni aucun animal dans l'image.",
+          "bords": "Rien ne touche ni ne dépasse aucun des quatre bords : les calendriers sont centrés avec une bonne marge, le fond bleu nuit va jusqu'aux bords. Pas de cadre, de bordure ni de vignette.",
+          "texte": "J'ai regardé les en-têtes et les cases des calendriers : seulement des cases vides et quelques traits gris fins en haut de chaque feuille. Aucun chiffre, aucune lettre.",
+          "decor": "Fond uni bleu nuit avec quelques étoiles dorées, comme le prévoit la scène [FOND UNI]. Une ombre ovale sous les calendriers les pose au sol. Aucun écran.",
+          "objets": "Je compte quatre calendriers muraux à spirale déployés en éventail (un au fond, deux au milieu, un devant), et non cinq. Les spirales sont bien en place, les feuilles sont propres et la grille de devant est vierge (4 colonnes × 6 rangées). Personne n'est tenu en main, il n'y a ni siège ni personnage.",
+          "action": "Des calendriers vierges empilés évoquent une durée de plusieurs années, ce qui va avec « jusqu'à cinq ans ». Mais il n'y en a que quatre au lieu de cinq, et rien n'évoque l'idée de réclamer."
+        },
+        "modele": "opus",
+        "duree": 13.7
+      }
+    },
+    {
+      "cle": "21-v1",
+      "numero": 21,
+      "version": 1,
+      "type": "N",
+      "phrase": "Ce vol de l'été dernier compte peut-être encore.",
+      "scene": "[DÉCOR] In his bedroom, the young man in a mustard-yellow hoodie unpacks an old suitcase on his bed and finds a crumpled blank boarding pass, surprised.",
+      "strict": false,
+      "ancien": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "texte_lisible",
+            "niveau": "mineur",
+            "detail": "La carte d'embarquement tenue en main porte de petites pseudo-lettres illisibles à taille de téléphone.",
+            "effectif": "mineur"
+          },
+          {
+            "code": "objet_incoherent",
+            "niveau": "bloquant",
+            "detail": "La carte d'embarquement tenue en main est plate et pas froissée comme demandé, alors qu'un papier froissé à part se trouve dans la valise. C'est un léger doublon qui reste tolérable.",
+            "effectif": "bloquant"
+          }
+        ],
+        "commentaire": "L'image est réussie et utilisable : le jeune homme surpris tient une carte d'embarquement trouvée dans une vieille valise sur son lit, dans une chambre qui remplit le fond. Il y a seulement deux défauts mineurs : de petites pseudo-lettres illisibles sur la carte, et une carte plate alors qu'un papier froissé à part est dans la valise."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 21,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "texte_lisible",
+            "niveau": "mineur",
+            "detail": "Pseudo-lettres minuscules sur la carte d'embarquement tenue en main, illisibles à taille de téléphone.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "La carte tenue en main est lisse et imprimée, alors que la scène la voulait froissée et vierge. Le papier froissé se trouve à part, dans la valise.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et lisible : la chambre remplit tout le fond, et le jeune homme surpris tient une carte d'embarquement sortie d'une vieille valise. Il n'y a que des écarts mineurs : des pseudo-lettres illisibles sur la carte, et une carte lisse au lieu d'être froissée.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "sans objet : aucune pie ni mascotte animale. Le jeune homme a deux mains : la droite (côté gauche de l'image) tient une carte d'embarquement levée, l'autre plonge dans la valise.",
+          "bords": "Haut : plafond et coin de la pièce. Gauche : le lit, l'oreiller et un bord de tableau marron au mur, coupés. Droite : une table de chevet coupée par le bord. Bas : le pied du lit, le parquet et le tapis. Le personnage est entier, rien ne le coupe. Pas de cadre ni de bordure autour de l'image.",
+          "texte": "Sur la carte d'embarquement tenue en main : une bande rouge et quelques pseudo-lettres minuscules, illisibles sur téléphone. Aucun autre texte dans l'image.",
+          "decor": "Chambre complète : murs bleus, plafond, parquet, tapis, lit, table de chevet, prise murale. Aucun vide ni ciel visible. Rien ne flotte et les proportions sont cohérentes.",
+          "objets": "Une carte d'embarquement tenue en main, propre et à plat (pas froissée). Dans la valise, un papier froissé blanc : il peut se lire comme un second papier, mais cela reste cohérent. La valise ancienne est ouverte et posée sur le lit. Le pied du lit touche le sol. Il n'y a qu'un seul personnage, celui qui est demandé.",
+          "action": "Le jeune homme en sweat moutarde, surpris (bouche ouverte, yeux écarquillés), sort une carte d'embarquement d'une vieille valise ouverte sur son lit. L'image colle bien à l'idée d'un vol passé retrouvé."
+        },
+        "modele": "opus",
+        "duree": 14.5
+      }
+    },
+    {
+      "cle": "21-v2",
+      "numero": 21,
+      "version": 2,
+      "type": "N",
+      "phrase": "Ce vol de l'été dernier compte peut-être encore.",
+      "scene": "[DÉCOR] In his bedroom, the young man in a mustard-yellow hoodie unpacks an old suitcase on his bed and finds a crumpled blank boarding pass, surprised.",
+      "strict": false,
+      "ancien": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "symboles_objet",
+            "niveau": "mineur",
+            "detail": "La carte d'embarquement, censée être vierge, porte un code-barres, des lignes et un petit logo rouge (illisibles).",
+            "effectif": "mineur"
+          },
+          {
+            "code": "objet_incoherent",
+            "niveau": "bloquant",
+            "detail": "La carte tenue en main n'est pas froissée, alors qu'une boule de papier froissé blanc traîne à part sur le lit : il y a un léger doublon avec l'objet demandé, mais la lecture reste claire.",
+            "effectif": "bloquant"
+          },
+          {
+            "code": "decor_flottant",
+            "niveau": "mineur",
+            "detail": "On voit de petits points blancs façon étoiles sur le mur bleu de la chambre, en haut à gauche.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est utilisable : on voit clairement le jeune homme surpris, qui tient une carte d'embarquement sortie d'une vieille valise dans sa chambre. Je n'ai noté que des défauts mineurs : la carte porte des marques, une boule de papier froissé fait doublon sur le lit, et quelques points façon étoiles apparaissent sur le mur."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 21,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "symboles_objet",
+            "niveau": "mineur",
+            "detail": "La carte d'embarquement, qui devait être vierge, porte un logo rouge, un code-barres et des traits gris. Rien n'est lisible.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "objet_incoherent",
+            "niveau": "mineur",
+            "detail": "La carte tenue en main n'est pas froissée, alors qu'une boule de papier froissé est posée à part sur le lit. Le papier froissé fait doublon, mais l'objet principal, la carte, reste clair.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          },
+          {
+            "code": "decor_flottant",
+            "niveau": "mineur",
+            "detail": "Quelques points blancs, comme des étoiles, sur le mur bleu en haut à gauche.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Un panneau gris foncé peu clair se dresse derrière le couvercle de la valise.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "Image propre et lisible : le jeune homme surpris regarde une carte d'embarquement tirée de sa vieille valise, dans une chambre qui remplit tout le fond. Il n'y a que des défauts mineurs : la carte n'est pas froissée et porte quelques marques, une boule de papier fait doublon sur le lit, et des points brillent sur le mur.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "sans objet (aucune pie ni mascotte animale)",
+          "bords": "Haut : plafond beige. Gauche : le lit, sa tête de lit et un oreiller sortent du cadre ; en bas à gauche, un objet sombre (fauteuil ou table de chevet) est coupé. Droite : fenêtre avec rideau, le jeune homme est entier, avec une marge. Bas : pied du lit, tapis et parquet. Pas de cadre, de bordure ni de vignette.",
+          "texte": "Carte d'embarquement tenue en main : un petit logo rouge, un code-barres et des traits gris, rien de lisible à taille de téléphone. Aucun autre texte.",
+          "decor": "Chambre complète : murs bleu nuit, plafond, fenêtre, parquet, tapis, lit. Quelques points blancs, comme des étoiles, sur le mur bleu en haut à gauche. Un panneau gris foncé se dresse derrière le couvercle de la valise (un second couvercle ou un dossier), peu clair.",
+          "objets": "Main droite : la carte d'embarquement, plate et non froissée, tenue correctement. Main gauche : vide, le long du corps. Sur le lit, une boule de papier froissé en plus, à côté de la valise ouverte. Le lit repose sur ses pieds. Une seule personne, le jeune homme demandé.",
+          "action": "Le jeune homme en sweat moutarde, surpris (bouche ouverte), regarde une carte d'embarquement qu'il vient de sortir de la vieille valise ouverte sur son lit. Cela correspond bien à la phrase sur un vol de l'été dernier."
+        },
+        "modele": "opus",
+        "duree": 16.2
+      }
+    },
+    {
+      "cle": "21-v3",
+      "numero": 21,
+      "version": 3,
+      "type": "N",
+      "phrase": "Ce vol de l'été dernier compte peut-être encore.",
+      "scene": "[DÉCOR] In his living room, the young man in a mustard-yellow hoodie stands in front of a wall calendar grid of blank squares with no header row, holding several pages lifted back in one hand and pointing with the other at a single square marked with a small hand-drawn sun and a tiny airplane doodle, with a hopeful expression. The calendar is otherwise completely blank, no letters, no numbers, no symbols.",
+      "strict": false,
+      "ancien": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "texte_lisible",
+            "niveau": "mineur",
+            "detail": "La rangée d'en-tête du calendrier contient des pseudo-caractères gris (« 二 », « 四 », « 21 »…). Ils sont petits et peu lisibles, mais le « 21 » se devine.",
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Le calendrier a une rangée d'en-tête, explicitement exclue par la scène. Le soleil et l'avion sont dans deux cases séparées au lieu d'une seule.",
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "L'index pointe une case vide à gauche de l'avion au lieu de la case marquée. Les feuilles tenues sont une liasse détachée, pas des pages du calendrier relevées.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est utilisable : le jeune homme montre un calendrier avec un soleil et un avion, ce qui évoque le vol de l'été. Mais il pointe une case voisine, et la rangée d'en-tête porte des pseudo-caractères alors qu'elle était exclue."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 21,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "texte_lisible",
+            "niveau": "mineur",
+            "detail": "Rangée d'en-tête grise du calendrier avec des pseudo-caractères minuscules (« 21 », « 二 »), gris sur gris, qu'on ne lit pas comme du vrai texte à taille de téléphone.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Rangée d'en-tête présente sur le calendrier alors que la scène demandait de ne pas en mettre.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Le soleil et l'avion sont dessinés dans deux cases séparées au lieu d'une seule, et l'index pointe une case vide voisine plutôt que la case marquée.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "La main gauche tient une liasse de feuilles volantes au lieu de pages du calendrier relevées.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Expression neutre et attentive plutôt que pleine d'espoir.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et utilisable. Je n'ai trouvé aucun défaut bloquant, seulement des écarts mineurs : l'en-tête du calendrier avec des pseudo-caractères qu'on ne lit pas, le soleil et l'avion dans deux cases séparées, et une liasse de feuilles à la place des pages relevées.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "sans objet (scène N sans la pie) ; aucune pie ni mascotte animale visible.",
+          "bords": "Haut : plafond et corniche. Gauche : rideau jaune et fauteuil bleu coupés, normal pour du décor. Droite : meuble en bois coupé. Bas : objets flous au premier plan à gauche (coussin, plante) et tapis. Le jeune homme est entièrement dans l'image, de la tête aux chaussures. Pas de cadre, de bordure ni d'image dans l'image.",
+          "texte": "Calendrier : il y a une rangée d'en-tête grise avec des pseudo-caractères (« 21 », « 二 », etc.), petits et gris sur gris. On ne les lit pas comme des mots ou des dates nettes à taille de téléphone. Les cases sont vides. Ni enseigne ni écran.",
+          "decor": "Salon réel qui remplit tout le fond : mur bleu, plafond, plinthe, parquet, tapis, fauteuil, meuble. Pas de vide ni de ciel. Rien ne flotte et les proportions sont cohérentes.",
+          "objets": "Main gauche : une liasse de feuilles volantes. Ce ne sont pas des pages du calendrier relevées, mais l'objet n'est pas en double et il est tenu de façon naturelle. Main droite : l'index pointe vers le calendrier. Aucun siège n'est utilisé. Une seule personne, celle qui est demandée.",
+          "action": "Le jeune homme au sweat moutarde montre du doigt un calendrier mural. Le soleil et l'avion sont dans deux cases différentes au lieu d'une seule, et le doigt vise une case vide près de l'avion. Son expression est neutre et attentive plutôt que pleine d'espoir. L'idée d'un vol en été repéré sur le calendrier se comprend quand même."
+        },
+        "modele": "opus",
+        "duree": 17.8
+      }
+    },
+    {
+      "cle": "22-v1",
+      "numero": 22,
+      "version": 1,
+      "type": "P",
+      "phrase": "Un dernier conseil. Fais ta demande directement auprès de la compagnie, c'est gratuit.",
+      "scene": "[DÉCOR] At an airport check-in counter: the magpie on the left, in front of the counter, hands a blank envelope to the airline desk agent in a plain navy uniform with a light blue scarf, behind the counter on the right. Same floor, full bodies visible. No screens, no signs.",
+      "strict": false,
+      "ancien": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "texte_lisible",
+            "niveau": "mineur",
+            "detail": "Badge nominatif de l'agente avec un pseudo-texte minuscule, illisible à taille de téléphone.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "Image conforme : la pie, dans sa tenue v2 complète, tend une enveloppe vierge à l'agente au comptoir, sans écran ni panneau. Seul défaut : le badge porte un pseudo-texte illisible, ce qui reste mineur."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 22,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "nombre_mains",
+            "niveau": "mineur",
+            "detail": "Une seule main gantée est visible (celle qui tient l'enveloppe) ; le bras opposé est entièrement caché par le corps de profil, ce qui reste plausible.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          },
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Poteau de file d'attente avec sa sangle noire à gauche, à l'arrière-plan, non demandé et sans texte.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "texte_lisible",
+            "niveau": "mineur",
+            "detail": "Pseudo-texte minuscule sur le badge de l'agente, illisible sur téléphone.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Le bas du corps de l'agente est caché par le comptoir alors que la scène demandait les corps entiers ; c'est inévitable derrière un comptoir.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "Image propre et claire : la pie, en tenue conforme, tend une enveloppe vierge à l'agente au comptoir d'enregistrement, et le décor remplit tout le fond. Seuls des écarts mineurs, invisibles en 1,5 s, sont relevés.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Pie de trois-quarts profil, tournée vers la droite. Aucune aile ni plume d'aile visible ; la queue noir et blanc sort sous l'ourlet, ce qui est normal. Une seule main gantée bleu canard est visible : le bras droit tendu tient l'enveloppe. Le bras opposé est masqué par le corps de profil, aucune seconde manche n'est visible. Un petit plastron blanc se voit dans le V du col. Trench beige croisé, fermé, ceinturé avec une boucle, pattes aux poignets. Fedora noir à bande beige et plume grise, bec gris foncé.",
+          "bords": "Haut : plafond et rampe lumineuse. Droite : le comptoir et la chaise de l'agente sortent du cadre. Bas : le sol avec un reflet. Gauche : la sangle du poteau de file sort du cadre, et le bout de la queue frôle le bord sans être coupé. Pas de cadre, de bordure ni de vignette.",
+          "texte": "Badge nominatif sur la veste de l'agente : pseudo-lettres minuscules, illisibles sur téléphone. Pas d'enseigne ni d'écran.",
+          "decor": "Comptoir d'enregistrement avec des murs dorés, un plafond et un sol réfléchissant : le lieu remplit tout le fond. Pas d'écran. Un poteau de file d'attente avec sa sangle à gauche, non demandé. Proportions correctes.",
+          "objets": "La pie tient une enveloppe blanche vierge dans sa main gantée, au-dessus du comptoir, sans doublon. La chaise de l'agente est à demi visible derrière le comptoir, au bord droit, et ses pieds sont masqués par le comptoir, ce qui est cohérent. Personnes présentes : la pie et l'agente en uniforme marine avec un foulard bleu clair, toutes deux décrites dans la scène.",
+          "action": "La pie, devant le comptoir, tend l'enveloppe à l'agente de la compagnie aérienne, qui la regarde. C'est lisible comme « faire sa demande auprès de la compagnie »."
+        },
+        "modele": "opus",
+        "duree": 23.8
+      }
+    },
+    {
+      "cle": "23-v1",
+      "numero": 23,
+      "version": 1,
+      "type": "N",
+      "phrase": "Les sites qui le font pour toi",
+      "scene": "[DÉCOR] In his living room, the young man in a mustard-yellow hoodie looks at his phone (we see the back of the phone) while a shady cartoon man in a striped suit and sunglasses peeks over his shoulder, rubbing his hands.",
+      "strict": false,
+      "ancien": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "L'homme louche est placé dos à dos avec le jeune homme et regarde vers la droite, à l'opposé du téléphone. Il ne regarde pas par-dessus son épaule comme demandé, ce qui affaiblit l'idée d'espionnage ou d'arnaque.",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et utilisable : décor complet, aucun texte et deux personnages entiers. En revanche, l'homme louche tourne le dos au téléphone au lieu de regarder par-dessus l'épaule du jeune homme, donc le lien avec « les sites qui le font pour toi » est moins évident."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 23,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "L'homme en costume rayé est presque dos à dos avec le jeune homme et regarde vers la droite, au lieu de regarder le téléphone par-dessus son épaule.",
+            "remarquable": true,
+            "effectif": "mineur"
+          },
+          {
+            "code": "chevauchement",
+            "niveau": "mineur",
+            "detail": "Le dos de l'homme louche se colle au dos et au bras du jeune homme, au centre de l'image.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "L'homme louche porte un chapeau noir qui n'était pas demandé.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre : le salon remplit le fond, il n'y a aucun texte et les personnages sont entiers. Seul écart : l'homme louche, qui se frotte les mains, regarde ailleurs au lieu de surveiller le téléphone, ce qui affaiblit un peu le lien avec les sites malhonnêtes.",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "sans objet",
+          "bords": "Gauche : tableau, lampe et table basse coupés (décor). Bas : quelques feuilles de plante floues au coin bas gauche. Droite : canapé et étagère coupés (décor). Haut : plafond. Les deux personnages sont entiers, pieds compris. Pas de cadre ni de bordure.",
+          "texte": "Écran du téléphone : bleu clair uni, sans texte. Tableau au mur à gauche coupé et sans texte. Livres sur la table basse et l'étagère : pas d'inscriptions. Rien de lisible.",
+          "decor": "Salon complet : murs bleu et doré, plafond, porte, parquet, tapis, canapé, table basse, lampe. Le lieu remplit tout le fond. Rien ne flotte et les proportions sont cohérentes.",
+          "objets": "Le jeune homme tient un seul téléphone à deux mains. On le voit de trois quarts dos et l'écran bleu est en partie visible au lieu du dos du téléphone. Personne n'est assis. Il y a deux personnes, comme demandé : le jeune homme en sweat moutarde et l'homme louche en costume rayé avec lunettes noires (et un chapeau en plus).",
+          "action": "Le jeune homme regarde son téléphone. L'homme louche se frotte les mains mais il est presque dos à dos avec lui et regarde vers la droite. Il ne regarde pas par-dessus son épaule, donc l'idée d'espionner l'écran passe mal."
+        },
+        "modele": "opus",
+        "duree": 14.8
+      }
+    },
+    {
+      "cle": "24-v1",
+      "numero": 24,
+      "version": 1,
+      "type": "N",
+      "phrase": "gardent souvent une grosse part de l'indemnité.",
+      "scene": "[FOND UNI] A big golden coin with a large slice missing, the slice being carried away by a gloved cartoon hand coming from the edge of the image. No symbols, no numbers.",
+      "strict": false,
+      "ancien": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "symboles_objet",
+            "niveau": "mineur",
+            "detail": "La face de la pièce porte un grand symbole en relief (cercle surmonté d'une croix, proche de ♀ ou d'un signe monétaire déformé), alors que la scène demandait « no symbols ».",
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est claire : une main gantée emporte une part de la pièce d'or, ce qui colle à la phrase. Seul défaut, mineur : le symbole en relief sur la face de la pièce, alors que la scène demandait de ne pas en mettre."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 24,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "symboles_objet",
+            "niveau": "mineur",
+            "detail": "Sur la face de la pièce, un grand symbole en relief (une courbe en S sur une croix, qui fait penser à un $ ou à ♀) alors que la scène demandait une pièce sans symbole. Ce n'est ni un mot ni un chiffre, et il ne gêne pas la lecture.",
+            "remarquable": true,
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "La part emportée paraît assez étroite (environ un huitième de la pièce) pour une « grosse part », et l'entaille en V ne correspond pas exactement à la forme de la part.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "decor_flottant",
+            "niveau": "mineur",
+            "detail": "Quelques petites étoiles dorées éparses sur le fond, qui devait être uni.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et se comprend tout de suite : une main gantée emporte une part de la pièce d'or. Le grand symbole en relief sur la pièce va contre la consigne « sans symbole », mais ce défaut reste mineur et l'image est utilisable.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "sans objet : aucune pie ni mascotte. Une seule main gantée (gant gris, manchette blanche) qui sort du bord droit et tient la part de pièce.",
+          "bords": "Haut : fond bleu uni. Bas : fond bleu uni, l'ombre de la pièce reste dans l'image. Gauche : la pièce s'approche du bord sans le toucher. Droite : seul l'avant-bras de la main est coupé, comme le demande la scène. Pas de cadre, de bordure ni de vignette.",
+          "texte": "Aucun mot ni chiffre. Sur la face de la pièce, il y a un grand symbole en relief, une courbe en S posée sur une croix, qui rappelle vaguement un $ ou le signe ♀. Ce symbole se voit bien sur un téléphone.",
+          "decor": "Fond bleu nuit uni, avec quelques petites étoiles dorées éparses. La pièce est posée et projette une ombre au sol, rien ne flotte.",
+          "objets": "Un seul objet est tenu en main : une part triangulaire de la pièce, pincée par la main gantée de façon plausible. La forme de la part correspond à peu près à l'entaille en V de la pièce. Aucun meuble, aucune personne.",
+          "action": "Une grosse pièce d'or est entamée, et une main gantée venue du bord emporte la part manquante : l'idée de « garder une grosse part de l'indemnité » se lit tout de suite."
+        },
+        "modele": "opus",
+        "duree": 15.5
+      }
+    },
+    {
+      "cle": "25-v1",
+      "numero": 25,
+      "version": 1,
+      "type": "P",
+      "phrase": "Et toi, c'était quoi ton pire retard d'avion ?",
+      "scene": "[DÉCOR] The same airport waiting area at night as the first image: the magpie stands next to a row of empty seats, facing the viewer, full body, a magnifying glass in one hand, the other hand open toward the viewer as an invitation, one eyebrow raised. No screens, no signs.",
+      "strict": true,
+      "ancien": {
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "L'image est conforme : la pie est entière, la tenue est correcte, elle a bien deux mains (loupe et main ouverte en invitation), le plastron est visible et la salle d'aéroport de nuit ne montre ni écran ni panneau. Elle peut servir d'image finale."
+      },
+      "attendu": "ok",
+      "nouveau": {
+        "numero": 25,
+        "verdict": "ok",
+        "strict": true,
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "On demandait un sourcil levé. La pie a plutôt les deux sourcils froncés et un air soupçonneux, ce qui garde l'idée d'une question.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image n° 25 est propre : on voit la pie en entier, conforme à son design, avec la loupe et la main ouverte vers le spectateur dans une salle d'embarquement de nuit, et sans aucun texte. Le seul écart est l'expression (sourcils froncés au lieu d'un sourcil levé), qui est mineure.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible : les bras sortent des manches du trench. Deux mains gantées bleu canard : la main droite de l'image tient la loupe (bras gauche à l'écran), l'autre est ouverte paume vers le haut, tendue vers la droite pour inviter. Plastron blanc bien visible dans le V du col. Trench beige croisé, ceinturé avec une boucle, fermé jusqu'aux genoux ; la fente du bas laisse seulement voir les cuisses noires. Fedora noir avec bande beige et plume grise, bec gris foncé, longue queue noir et blanc qui sort sous le manteau.",
+          "bords": "Haut : ciel nocturne vu par la vitre, le chapeau ne touche pas le bord. Bas : sol doré, les pattes et leur ombre sont entières. Gauche : comptoir et poubelle coupés par le bord. Droite : rangée de sièges coupée par le bord. Ni cadre, ni bordure, ni vignette.",
+          "texte": "Pas d'enseigne, d'écran ni de papier. Il n'y a que de petites lumières de piste au loin, à travers la vitre, et aucun texte.",
+          "decor": "Salle d'embarquement de nuit. Grande baie vitrée qui donne sur le ciel étoilé et le tarmac éclairé (le ciel est vu à travers la vitre, ce n'est pas un défaut). Mur beige à droite et sol brillant doré. Rangées de sièges noirs posés au sol. Aucun objet ne flotte et les proportions sont cohérentes.",
+          "objets": "Une seule loupe, tenue correctement par le manche. Les sièges sont vides et leurs pieds touchent le sol ; la pie est debout et ne s'assoit pas. Aucune autre personne.",
+          "action": "La pie se tient debout près d'une rangée de sièges vides, de face, en entier, avec la loupe dans une main et l'autre main ouverte en signe d'invitation. Son air plutôt soupçonneux et sourcils froncés correspond bien à une question posée au spectateur."
+        },
+        "modele": "opus",
+        "duree": 19.2
+      }
+    }
+  ]
+}
