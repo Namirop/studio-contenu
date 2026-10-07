@@ -36,8 +36,9 @@ montage. Ce fichier suffit à reprendre la production sans l'historique des conv
 - Vidéo 5 (seedream-4.0) : premier passage en `--verif auto` (20/25 OK du premier coup). Vérif recalibrée le
   07/10 : rejeu **34/34** d'accord avec Romain (`calibration/attendus-video-05-retard-avion.json`).
 - Quotas gratuits (décompte local) : 4.0 → 124/200 restants (07/10) ; 4.5 → « 87/200 » relevé au 06/10.
-- **À surveiller** : `monter.mjs` réutilise un clip de `.cache/clips/` dès qu'il existe, même tronqué par un
-  plantage (ffmpeg en manque de RAM le 07/10). Après un montage interrompu, vider `.cache/clips/` de la vidéo.
+- Montage : les clips (`.cache/clips/`) et `sortie/coupe.mp4` sont écrits via un `*.part.mp4` renommé en fin de
+  rendu (`ecrireAtomique`, `lib/montage.mjs`), depuis qu'un plantage ffmpeg (manque de RAM, 07/10) avait laissé
+  des clips tronqués repris par le cache. Un `*.part.mp4` restant après un arrêt brutal est sans effet, supprimable.
 
 ## Commandes
 

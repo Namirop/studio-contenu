@@ -4,12 +4,28 @@
 
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, statSync } from "node:fs";
+import { existsSync, renameSync, rmSync, statSync } from "node:fs";
+import { resolve } from "node:path";
 import { promisify } from "node:util";
 
 const exec = promisify(execFile);
 export const ffmpeg = (args, opts = {}) =>
   exec("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", ...args], { maxBuffer: 1 << 26, ...opts });
+
+/**
+ * Écrit `sortie` via un fichier temporaire (`x.part.mp4`), renommé seulement si `ecrire` réussit : un rendu
+ * interrompu (plantage, manque de mémoire) ne laisse ni clip tronqué que le cache reprendrait, ni sortie
+ * valide écrasée par un fichier vide.
+ */
+export async function ecrireAtomique(sortie, ecrire) {
+  const temp = sortie.replace(/(\.[^./\\]+)?$/, ".part$1");
+  try {
+    await ecrire(temp);
+    renameSync(temp, sortie);
+  } finally {
+    rmSync(temp, { force: true });
+  }
+}
 
 export async function sonder(fichier) {
   const { stdout } = await exec("ffprobe", ["-v", "error", "-show_entries", "format=duration:stream=codec_type,codec_name,width,height,r_frame_rate", "-of", "json", fichier]);
@@ -37,7 +53,8 @@ export async function rendreClip({ image, frames, mouvement: mv, sortie, fps, la
     "setsar=1",
     "format=yuv420p",
   ].join(",");
-  await ffmpeg(["-i", image, "-vf", vf, "-frames:v", String(frames), "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-r", String(fps), sortie]);
+  await ecrireAtomique(sortie, (f) =>
+    ffmpeg(["-i", image, "-vf", vf, "-frames:v", String(frames), "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-r", String(fps), f]));
 }
 
 export const empreinteClip = (o) => {
@@ -175,12 +192,13 @@ export async function assembler({ clips, transition, fondu, fps, totalFrames, vo
   // Niveau TikTok : loudnorm (crêtes vraies limitées) puis retour à 48 kHz
   f.push(`[mixe]loudnorm=I=${lufs}:TP=-1.5:LRA=11,aresample=48000[a]`);
 
-  await ffmpeg(
+  // sortie résolue depuis cwd (celui de ffmpeg) pour que le renommage vise le même fichier
+  await ecrireAtomique(resolve(cwd ?? ".", sortie), (s) => ffmpeg(
     [...entrees, "-filter_complex", f.join(";"), "-map", "[v]", "-map", "[a]", "-t", duree.toFixed(3),
       "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", String(fps),
-      "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", sortie],
+      "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", s],
     { cwd },
-  );
+  ));
 }
 
 /** Planche de contrôle : une image toutes les `pas` s, avec le temps incrusté. */
