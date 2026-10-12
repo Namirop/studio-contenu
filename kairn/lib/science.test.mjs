@@ -198,3 +198,9 @@ test("sorties : rangées par langue, slug sans accents", () => {
   assert.equal(slug("un sujet vraiment très long qui dépasse largement la limite des soixante caractères"), "un-sujet-vraiment-tres-long-qui-depasse-largement-la-limite");
   assert.match(dossierSortie(RACINE, "en", "2026-10-09", "Why you forget").replace(/\\/g, "/"), /sorties\/en\/2026-10-09-why-you-forget$/);
 });
+
+test("couverture animée : plan des fondus (offsets cumulés, boucle comprise)", async () => {
+  const { planDuFondu } = await import("./animation.mjs");
+  assert.deepEqual(planDuFondu(3, { tenue: 0.4, fondu: 0.3 }), { offsets: [0.4, 1.1], duree: 1.8 });
+  assert.equal(planDuFondu(6, { tenue: 0.4, fondu: 0.3 }).duree, 3.9);
+});

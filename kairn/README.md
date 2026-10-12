@@ -79,6 +79,19 @@ node carrousel.mjs remplacer "sorties/<langue>/<dossier>" --slide 3 --requete "w
 node carrousel.mjs remplacer "sorties/<langue>/<dossier>" --slide 1 --commons "brain engraving 18th century"
 ```
 
+### Couverture animée (TikTok)
+
+```bash
+node scripts/couvertures-irm.mjs                       # une fois : banque des 10 réseaux IRM (donnees/couvertures/irm)
+node carrousel.mjs animer "sorties/<langue>/<dossier>" --irm
+```
+
+Écrit `tiktok/01-anime.mp4` (~4 s) : la couverture reste identique, seule l'image enchaîne
+d'autres réseaux en fondus puis revient au départ. Sur l'iPhone, convertir le MP4 en Live Photo
+(app du type intoLive) et la poser en première image du carrousel : TikTok l'anime à l'affichage
+de la couverture et à chaque retour dessus. `--images a.png,b.png` pour d'autres images.
+Instagram ne joue pas les Live Photos : y garder `instagram/01.png`.
+
 ### Options
 
 - `--lang fr|en`, `--type memo|science` — voir plus haut (`rediger`, `generer`).

@@ -30,6 +30,8 @@ import { rendreCarrousel } from "./lib/rendu.mjs";
 import { ecrirePlanche } from "./lib/planche.mjs";
 import { ecrireSortie, dossierSortie } from "./lib/sortie.mjs";
 import { slideEnTexte } from "./lib/util.mjs";
+import { rendreCouvertureAnimee } from "./lib/animation.mjs";
+import { readdirSync } from "node:fs";
 
 const RACINE = dirname(fileURLToPath(import.meta.url));
 const AUJOURDHUI = new Date().toISOString().slice(0, 10);
@@ -362,6 +364,35 @@ async function cmdRemplacer(opts) {
   await rendreEtEcrire(carrousel, dossier, ctx, { description, formats });
 }
 
+// --- Commande : animer <dossier> [--irm [--nb 4]] [--images a.png,b.png] -------------------------
+// Couverture animée (TikTok, via Live Photo) : la couverture fixe, puis d'autres images en fondus.
+// --irm : enchaîne d'autres réseaux de la banque donnees/couvertures/irm (scripts/couvertures-irm.mjs).
+async function cmdAnimer(opts) {
+  const dossier = opts._[0];
+  if (!dossier) err("dossier requis : node carrousel.mjs animer <dossier> --irm");
+  const carrousel = validerCarrousel(JSON.parse(readFileSync(join(dossier, "slides.json"), "utf8")));
+  const base = carrousel.slides[0].image?.chemin;
+  if (!base || !existsSync(base)) err("la couverture n'a pas d'image fixe (slides.json → slides[0].image.chemin).");
+  let autres;
+  if (opts.images && opts.images !== true) {
+    autres = String(opts.images).split(",").map((s) => s.trim()).filter(Boolean);
+  } else if (opts.irm) {
+    const banque = join(RACINE, "donnees", "couvertures", "irm");
+    if (!existsSync(banque)) err("banque IRM absente : lancer node scripts/couvertures-irm.mjs");
+    const reseau = carrousel.slides[0].image?.choisie?.split("#")[1];
+    const fichiers = readdirSync(banque).filter((f) => /^\d\d-.+\.png$/.test(f) && !(reseau && f.includes(reseau)));
+    // Choix stable par carrousel (pas de hasard d'un rendu à l'autre) : décalage tiré du sujet.
+    const decalage = [...carrousel.sujet].reduce((s, c) => s + c.charCodeAt(0), 0) % fichiers.length;
+    const nb = opts.nb ? Number(opts.nb) : 4;
+    autres = Array.from({ length: Math.min(nb, fichiers.length) }, (_, k) => join(banque, fichiers[(decalage + k * 2) % fichiers.length]));
+  } else {
+    err("préciser --irm ou --images a.png,b.png.");
+  }
+  console.log(`Couverture animée : ${autres.length + 1} images…`);
+  const { mp4, duree } = await rendreCouvertureAnimee(carrousel, { dossier, images: [base, ...autres] });
+  console.log(`OK → ${mp4} (${duree} s). À convertir en Live Photo sur l'iPhone, puis à poser en 1re image du carrousel TikTok.`);
+}
+
 // --- Dispatch ----------------------------------------------------------------------------------
 const AIDE = `carrousel.mjs — générateur de carrousels Kairn
 
@@ -369,6 +400,7 @@ const AIDE = `carrousel.mjs — générateur de carrousels Kairn
   node carrousel.mjs images    <dossier>
   node carrousel.mjs generer   <fichier.json> [--sujet "..."] [--lang fr|en] [--type memo|science]
   node carrousel.mjs remplacer <dossier> --slide N (--candidate K | --requete "..." | --commons "...")
+  node carrousel.mjs animer    <dossier> (--irm [--nb 4] | --images a.png,b.png)   couverture animée (TikTok)
 
   Options : --formats tiktok,instagram   --dry-run   --forcer (passe outre le contrôle de rigueur science)
   Défauts : --lang fr, --type memo. Sorties dans sorties/<langue>/.
@@ -382,6 +414,7 @@ async function main() {
     else if (cmd === "images") await cmdImages(opts);
     else if (cmd === "generer") await cmdGenerer(opts);
     else if (cmd === "remplacer") await cmdRemplacer(opts);
+    else if (cmd === "animer") await cmdAnimer(opts);
     else { console.log(AIDE); if (cmd && cmd !== "aide" && cmd !== "--help") process.exit(1); }
   } catch (e) {
     err(e.message);

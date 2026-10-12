@@ -87,6 +87,10 @@ Bricolage Grotesque (titres) / Satoshi (corps) / Geist Mono (étiquettes).
 - **Couverture « scan »** (`image.style: "scan"`) : IRM fonctionnelle sur fond noir, affichée en
   couleur dans les marges (style des inspirations). Source : figure de Heine et al. 2012
   (CC BY 3.0, Commons), dix réseaux disponibles, recadrés côte à côte (sagittal + axial).
+- **Couverture animée (13/10/2026)** : chez @veydra.cs, l'image de couverture s'anime puis
+  s'arrête, et rejoue au retour : c'est une **Live Photo** (testé par Romain sur TikTok). `animer
+  --irm` produit `tiktok/01-anime.mp4` (texte fixe, réseaux IRM en fondus, retour à l'image de
+  départ) ; Romain le convertit en Live Photo sur l'iPhone. Banque : `scripts/couvertures-irm.mjs`.
 - **Images science** : cerveau = gravure anatomique Wikimedia Commons (Wellcome Collection, CC BY
   4.0, ou domaine public), jamais d'image générée ; CC BY-SA exclu (le partage à l'identique
   s'étendrait à la slide). Crédit CC BY ajouté à la légende.
