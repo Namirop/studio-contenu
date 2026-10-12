@@ -1,59 +1,67 @@
 // lib/redaction.mjs
-// Rédaction du texte des slides par Claude Sonnet (à partir d'un sujet + une cible, en suivant
-// regles-redaction.md et les exemples) et, dans un second temps, des consignes visuelles + requêtes
-// de recherche d'images par slide. La rédaction s'arrête AVANT les images pour validation humaine.
+// Rédaction du texte des slides par Claude Sonnet (à partir d'un sujet + une cible, en suivant les
+// règles de la langue, celles du type, et les exemples) et, dans un second temps, des consignes
+// visuelles + requêtes de recherche d'images par slide. La rédaction s'arrête AVANT les images
+// pour validation humaine.
+//
+// Langue (fr | en) : voix = regles-redaction.<langue>.md, lien et hashtags = langues/<langue>.json.
+// Le texte s'écrit directement dans la langue, jamais traduit.
+// Type (memo | science) : science ajoute regles-science.md et la bibliographie fermée.
 
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { extraireJson, slideEnTexte } from "./util.mjs";
 import { coutClaude } from "./budget.mjs";
 import { validerCarrousel } from "./gabarit.mjs";
+import { biblioPourPrompt, controlerScience, referencesCitees } from "./references.mjs";
 
-function reglesEtExemples(racine) {
-  const regles = existsSync(join(racine, "regles-redaction.md"))
-    ? readFileSync(join(racine, "regles-redaction.md"), "utf8")
-    : "";
+function exemplesMemo(racine) {
   const exemples = [];
   for (const nom of ["séries", "lecture", "vocabulaire-anglais"]) {
     const c = join(racine, "exemples", `${nom}.json`);
     if (existsSync(c)) exemples.push(readFileSync(c, "utf8"));
   }
-  return { regles, exemples };
+  return exemples;
 }
 
-const GABARIT = `Structure imposée (6 slides) :
-- slide 1 "couverture" : { "type":"couverture", "nombre":"<N>", "titre":[<2-3 lignes>], "sous_titre":"<une ligne>" }
-- slides 2 à 5 "technique" : { "type":"technique", "numero":<1..4>, "instruction":[<1-2 lignes>], "reflexe":[<1-3 lignes>], "corps":"<2-3 phrases>" }
-- slide 6 "fin" : { "type":"fin", "titre":[<3-4 lignes>], "ligne":"<une ligne>", "paragraphe":"<phrase sur Kairn>", "lien":"kairn.me" }
+const lire = (racine, fichier) => (existsSync(join(racine, fichier)) ? readFileSync(join(racine, fichier), "utf8") : "");
+
+const gabaritMemo = (langue, nb) => `Structure imposée (${nb + 2} slides) :
+- slide 1 "couverture" : { "type":"couverture", "nombre":"${nb}", "titre":[<2-3 lignes>], "sous_titre":"<une ligne>" }
+- slides 2 à ${nb + 1} "technique" : { "type":"technique", "numero":<1..${nb}>, "instruction":[<1-2 lignes>], "reflexe":[<1-3 lignes>], "corps":"<2-3 phrases>" }
+- slide ${nb + 2} "fin" : { "type":"fin", "titre":[<3-4 lignes>], "ligne":"<une ligne>", "paragraphe":"<phrase sur Kairn>", "lien":"${langue.lien}" }
 Les tableaux = retours à la ligne voulus (coupe les lignes comme un designer, propre et lisible).`;
 
-/**
- * Rédige un carrousel à partir d'un sujet et d'une cible. Rend { carrousel, description }.
- * N'appelle PAS la recherche d'images : à valider avant.
- */
-export async function redigerCarrousel({ sujet, cible, nbTechniques = 4 }, { racine, client, config, prix, budget }) {
-  const { regles, exemples } = reglesEtExemples(racine);
-  budget.verifier(config.couts.estimationsUsd.redaction, "rédaction du texte");
+const gabaritScience = (langue, nb) => `Structure imposée (${nb + 3} slides, dans cet ordre) :
+- slide 1 "couverture" : { "type":"couverture", "titre":[<1-3 lignes courtes>] }
+- slides 2 et 3 "mecanisme" #1 et #2 : { "type":"mecanisme", "numero":<1|2>, "nom":"<nom court du mécanisme>", "titre":[<1-2 lignes>], "corps":"<2-3 phrases, 2 à 4 *mots soulignés*>", "refs":["<id de la bibliographie>", ...] } — le #2 est le mécanisme que Kairn fait à ta place (se tester, revenir dessus au bon moment).
+- slide 4 "kairn" : { "type":"kairn", "renvoi":2, "titre":[<« Kairn fait le #2 à ta place. »>], "depot":"<légende courte : tu colles ton cours>", "question":"<légende courte : il t'interroge dessus>", "rate":"<tu te trompes : la question revient plus tôt>", "reussi":"<tu as juste : elle revient plus tard>" }
+- slides 5 à ${nb + 2} "mecanisme" #3 à #${nb} (même forme).
+- slide ${nb + 3} "fin" : { "type":"fin", "titre":[<1-3 lignes>], "paragraphe":"<rappel Kairn en une phrase>", "lien":"${langue.lien}" }`;
 
-  const systeme = `Tu rédiges le texte d'un carrousel Kairn (app d'apprentissage/mémorisation, FR).
-Suis STRICTEMENT ces règles de rédaction :
-${regles || "(règles absentes — reste sobre : tutoiement, aucun point d'exclamation, aucun emoji.)"}
+function consigneDescription(langue) {
+  const h = langue.description.hashtags;
+  const toujours = h.toujours.length ? `toujours ${h.toujours.join(" ")}, puis ` : "";
+  return `"description" = la légende du post, écrite en ${langue.nom} : une question à laquelle chacun a sa propre réponse, un exemple de réponse en première personne, puis exactement ${h.nombre} hashtags en minuscules (${toujours}les plus pertinents pour CE sujet parmi : ${h.suggestions.join(" ")}).`;
+}
 
-${GABARIT}
+/** Insère la ligne « études citées » avant les hashtags de la description (type science). */
+export function ajouterEtudes(description, refs, langue) {
+  if (!refs.length) return description;
+  return insererAvantHashtags(description, `${langue.description.etudesCitees} ${refs.map((r) => r.court).join(" ; ")}.`);
+}
 
-Rends UNIQUEMENT un JSON : { "sujet":"...", "cible":"...", "slides":[...], "description":"..." }.
-"description" = la légende du post : une question à laquelle chacun a sa propre réponse, un exemple de réponse en première personne, puis trois hashtags. Rien d'autre que le JSON.`;
+/** Insère une ligne juste avant les hashtags finaux de la description (ou à la fin s'il n'y en a pas). */
+export function insererAvantHashtags(description, ligne) {
+  if (description.includes(ligne)) return description;
+  // Les hashtags finaux (sur leur ligne ou en fin de phrase) sont détachés puis remis à la fin.
+  const m = description.trim().match(/^([\s\S]*?)((?:\s*#[\p{L}\p{N}_]+)+)\s*$/u);
+  if (!m) return `${description.trim()}\n\n${ligne}`;
+  return `${m[1].trimEnd()}\n\n${ligne}\n\n${m[2].trim()}`;
+}
 
-  const messages = [
-    {
-      role: "user",
-      content:
-        `SUJET : ${sujet}\nCIBLE : ${cible || "(non précisée)"}\nNOMBRE DE TECHNIQUES : ${nbTechniques}\n\n` +
-        `Exemples de carrousels déjà publiés (pour le ton et la structure, ne les copie pas) :\n` +
-        exemples.map((e, i) => `--- exemple ${i + 1} ---\n${e}`).join("\n\n"),
-    },
-  ];
-
+async function appelClaude({ systeme, messages }, { client, config, prix, budget }, quoi) {
+  budget.verifier(config.couts.estimationsUsd.redaction, quoi);
   const rep = await client.messages.create({
     model: config.modeles.redaction,
     max_tokens: config.redaction.maxTokens,
@@ -62,40 +70,122 @@ Rends UNIQUEMENT un JSON : { "sujet":"...", "cible":"...", "slides":[...], "desc
     messages,
   });
   budget.ajouter(coutClaude(rep.usage, config.modeles.redaction, prix));
-
-  const texte = rep.content.filter((b) => b.type === "text").map((b) => b.text).join("");
-  const parse = extraireJson(texte);
-  const carrousel = validerCarrousel(parse);
-  return { carrousel, description: (parse.description || "").trim() };
+  return rep.content.filter((b) => b.type === "text").map((b) => b.text).join("");
 }
 
-const SYS_IMAGES = `Pour chaque slide d'un carrousel Kairn, tu écris :
+/**
+ * Rédige un carrousel à partir d'un sujet et d'une cible. Rend { carrousel, description, controle }.
+ * N'appelle PAS la recherche d'images : à valider avant.
+ * @param sujetsDeja  sujets déjà traités dans cette langue (pour ne pas se répéter)
+ */
+export async function redigerCarrousel(
+  { sujet, cible, nbTechniques = 4, langue, type = "memo", sujetsDeja = [] },
+  ctx,
+) {
+  const { racine } = ctx;
+  const science = type === "science";
+  const nb = nbTechniques;
+
+  const blocs = [
+    `Tu rédiges le texte d'un carrousel Kairn (app d'apprentissage et de mémorisation) pour un public ${langue.public}.`,
+    `LANGUE DU CARROUSEL : ${langue.nom}. Écris directement dans cette langue, avec les tournures, références et exemples de ce public. Ne traduis jamais depuis une autre langue.`,
+    `Suis STRICTEMENT ces règles de voix :\n${langue.texteRegles || "(règles absentes — reste sobre : aucun point d'exclamation, aucun emoji.)"}`,
+  ];
+  if (science) {
+    blocs.push(`Règles du type « science » (prioritaires sur la structure memo) :\n${lire(racine, "regles-science.md")}`);
+    blocs.push(`BIBLIOGRAPHIE (les seules références citables, par leur id) :\n${biblioPourPrompt(racine)}`);
+  }
+  blocs.push(science ? gabaritScience(langue, nb) : gabaritMemo(langue, nb));
+  blocs.push(`Rends UNIQUEMENT un JSON : { "sujet":"...", "cible":"...", "slides":[...], "description":"..." }.\n${consigneDescription(langue)} Rien d'autre que le JSON.`);
+  const systeme = blocs.join("\n\n");
+
+  const deja = sujetsDeja.length
+    ? `\nSUJETS DÉJÀ TRAITÉS DANS CETTE LANGUE (trouve un angle neuf, ne recopie ni leurs titres ni leurs exemples) :\n${sujetsDeja.map((s) => `- ${s}`).join("\n")}\n`
+    : "";
+  let contenu = `SUJET : ${sujet}\nCIBLE : ${cible || "(non précisée)"}\nNOMBRE DE ${science ? "MÉCANISMES" : "TECHNIQUES"} : ${nb}\n${deja}`;
+  if (!science) {
+    const note = langue.code === "fr" ? "" : " Ils sont en français : ne t'en sers que pour la structure et le niveau d'exigence, n'en traduis rien.";
+    contenu += `\nExemples de carrousels déjà publiés (pour le ton et la structure, ne les copie pas).${note}\n` +
+      exemplesMemo(racine).map((e, i) => `--- exemple ${i + 1} ---\n${e}`).join("\n\n");
+  }
+
+  const messages = [{ role: "user", content: contenu }];
+  // Une relance corrective au plus : JSON hors schéma, ou (type science) erreurs de rigueur.
+  for (let essai = 1; ; essai++) {
+    const texte = await appelClaude({ systeme, messages }, ctx, essai === 1 ? "rédaction du texte" : "relance corrective");
+    let resultat = null;
+    let erreurs;
+    try {
+      resultat = analyser(texte, { langue, type, racine });
+      erreurs = resultat.controle.erreurs;
+    } catch (e) {
+      erreurs = [e.message];
+    }
+    if (!erreurs.length || essai === 2) {
+      if (!resultat) throw new Error(`rédaction invalide après relance :\n${erreurs.join("\n")}`);
+      return resultat;
+    }
+    console.log(`${erreurs.length} erreur(s) au contrôle, relance corrective…`);
+    messages.push({ role: "assistant", content: texte });
+    messages.push({
+      role: "user",
+      content: `Le contrôle automatique a relevé ces erreurs :\n${erreurs.map((e) => `- ${e}`).join("\n")}\nCorrige-les sans rien changer d'autre, et rends le JSON complet au format imposé.`,
+    });
+  }
+}
+
+function analyser(texte, { langue, type, racine }) {
+  const parse = extraireJson(texte);
+  parse.gabarit = type;
+  parse.langue = langue.code;
+  const carrousel = validerCarrousel(parse);
+  const fin = carrousel.slides.at(-1);
+  if (fin?.type === "fin") fin.lien = langue.lien; // le lien vient de la langue, jamais du modèle
+  let description = (parse.description || "").trim();
+  let controle = { erreurs: [], alertes: [] };
+  if (type === "science") {
+    controle = controlerScience(carrousel, racine);
+    description = ajouterEtudes(description, referencesCitees(carrousel, racine), langue);
+  }
+  delete carrousel.description;
+  return { carrousel, description, controle };
+}
+
+const SYS_IMAGES_MEMO = `Pour chaque slide d'un carrousel Kairn, tu écris :
 - "consigne" : une phrase FR décrivant la photo idéale, liée au TEXTE DE CETTE slide (pas au thème général) — une scène concrète, lumière chaude de soirée, aspect photo de téléphone réelle.
 - "requetes" : 3 ou 4 requêtes de recherche d'images, EN ANGLAIS (meilleure couverture des banques), concrètes et variées.
 Réponds UNIQUEMENT en JSON : {"slides":[{"consigne":"...","requetes":["...","..."]}, ...]} dans l'ordre des slides.`;
+
+const SYS_IMAGES_SCIENCE = `Pour chaque slide d'un carrousel Kairn de type « science » (page claire, une photo en encart par slide), tu écris :
+- "consigne" : une phrase FR décrivant l'image idéale, liée au TEXTE DE CETTE slide (pas au thème général).
+  · Couverture : une illustration du cerveau — gravure ou planche anatomique ancienne (domaine public), ou coupe d'IRM — cerveau entier bien visible, sans pathologie.
+  · Mécanismes et fin : une photo réelle, prise sur le vif, d'une scène concrète qui montre ce que dit la slide (le geste, le moment, l'objet), lumière naturelle, pas de stock posé ni d'image générée.
+- "requetes" : 3 ou 4 requêtes EN ANGLAIS pour Unsplash / Pexels (photos réelles). Pour la couverture : [] (pas de banque photo pour le cerveau).
+- "commons" : requêtes EN ANGLAIS pour Wikimedia Commons. Couverture : 3 ou 4 requêtes d'illustrations anatomiques (ex. "brain engraving 18th century", "Gray's anatomy brain", "medial section of brain engraving", "brain MRI sagittal"). Autres slides : [] sauf si une image historique colle mieux au texte (ex. portrait de Hermann Ebbinghaus).
+Réponds UNIQUEMENT en JSON : {"slides":[{"consigne":"...","requetes":[...],"commons":[...]}, ...]} dans l'ordre des slides.`;
 
 /**
  * Écrit consigne visuelle + requêtes par slide et les attache à carrousel.slides[i].image.
  * Rend le carrousel modifié (mute aussi les slides en place).
  */
-export async function consignesImages(carrousel, { client, config, prix, budget }) {
-  budget.verifier(config.couts.estimationsUsd.redaction, "consignes visuelles");
+export async function consignesImages(carrousel, ctx) {
+  const science = carrousel.gabarit === "science";
   const liste = carrousel.slides.map((s, i) => `Slide ${i + 1} (${s.type}) : ${slideEnTexte(s)}`).join("\n");
-  const rep = await client.messages.create({
-    model: config.modeles.redaction,
-    max_tokens: config.redaction.maxTokens,
-    output_config: { effort: config.redaction.effort },
-    system: SYS_IMAGES,
-    messages: [{ role: "user", content: `Carrousel « ${carrousel.sujet} » :\n${liste}` }],
-  });
-  budget.ajouter(coutClaude(rep.usage, config.modeles.redaction, prix));
-
-  const texte = rep.content.filter((b) => b.type === "text").map((b) => b.text).join("");
+  const texte = await appelClaude(
+    { systeme: science ? SYS_IMAGES_SCIENCE : SYS_IMAGES_MEMO, messages: [{ role: "user", content: `Carrousel « ${carrousel.sujet} » :\n${liste}` }] },
+    ctx,
+    "consignes visuelles",
+  );
   const parse = extraireJson(texte);
   const slides = Array.isArray(parse) ? parse : parse.slides || [];
   carrousel.slides.forEach((s, i) => {
     const info = slides[i] || {};
-    s.image = { ...(s.image || {}), consigne: info.consigne || "", requetes: (info.requetes || []).filter(Boolean) };
+    s.image = {
+      ...(s.image || {}),
+      consigne: info.consigne || "",
+      requetes: (info.requetes || []).filter(Boolean),
+      ...(science ? { commons: (info.commons || []).filter(Boolean) } : {}),
+    };
   });
   return carrousel;
 }

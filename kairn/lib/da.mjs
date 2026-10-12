@@ -3,11 +3,15 @@
 // Source unique de vérité pour le rendu ET pour exemples/DA.md. Les valeurs sont mesurées sur
 // les PNG d'origine (voir scripts/echantillon-couleurs.mjs et scripts/mesures.mjs).
 
+// Couleurs : alignées le 12/10/2026 sur la palette « lavis » de l'app (Desktop/kairn/app/globals.css).
+// Le texte se pose sur une photo assombrie : ce sont donc les variantes « surface sombre » de l'app
+// (accent clair, gris feuille) qui tiennent le contraste. Les valeurs mesurées sur les carrousels
+// d'origine (ancienne charte) : accent #c6de85, blanc #f2f2ef, gris #b1aca2, noir 12,9,6.
 export const COULEURS = {
-  accent: "#c6de85", // vert lime doux (mesuré 198,222,133 sur les six slides)
-  blanc: "#f2f2ef", // blanc cassé, légèrement chaud (242,242,239)
-  gris: "#b1aca2", // gris chaud clair des étiquettes « LA TECHNIQUE »
-  noir: "12, 9, 6", // noir chaud du dégradé du bas (composantes RVB pour rgba())
+  accent: "#86b7f0", // --accent-clair : chiffres, réflexe, titre et lien de fin
+  blanc: "#eef5f7", // --surface-papier
+  gris: "#8fb2c4", // --stone-400 : étiquettes « LA TECHNIQUE » (texte second sur sombre)
+  noir: "11, 28, 44", // --ombre-du-cairn #0b1c2c : bas du dégradé (composantes RVB pour rgba())
 };
 
 // Deux formats, même largeur (1080) : les tailles de texte ne changent pas d'un format à

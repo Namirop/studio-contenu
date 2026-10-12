@@ -26,17 +26,23 @@ export function extraireJson(texte) {
 }
 
 const lignes = (v) => (Array.isArray(v) ? v.join(" ") : v);
+const sansMarques = (s) => String(s || "").replace(/\*([^*]+)\*/g, "$1"); // retire les *soulignés*
 
 /** Résumé texte d'une slide (pour les prompts de rédaction/classement). */
 export function slideEnTexte(slide) {
-  if (slide.type === "couverture") return `COUVERTURE — ${slide.nombre} ${lignes(slide.titre)}. ${slide.sous_titre}`;
-  if (slide.type === "fin") return `FIN — ${lignes(slide.titre)} / ${slide.ligne} / ${slide.paragraphe} / ${slide.lien}`;
+  if (slide.type === "couverture") {
+    return slide.nombre ? `COUVERTURE — ${slide.nombre} ${lignes(slide.titre)}. ${slide.sous_titre}` : `COUVERTURE — ${lignes(slide.titre)}`;
+  }
+  if (slide.type === "fin") return `FIN — ${[lignes(slide.titre), slide.ligne, slide.paragraphe, slide.lien].filter(Boolean).join(" / ")}`;
+  if (slide.type === "mecanisme") return `#${slide.numero} ${slide.nom} — ${lignes(slide.titre)}. ${sansMarques(slide.corps)}`;
+  if (slide.type === "kairn") return `KAIRN (renvoie au #${slide.renvoi}) — ${lignes(slide.titre)} ${slide.depot} / ${slide.question} / ${slide.rate} / ${slide.reussi}`;
   return `#${slide.numero} — ${lignes(slide.instruction)} → ${lignes(slide.reflexe)}. ${slide.corps}`;
 }
 
 /** Le texte concret de la slide (sans les métadonnées), pour juger le lien image/texte. */
 export function texteSlide(slide) {
-  if (slide.type === "couverture") return `${lignes(slide.titre)}. ${slide.sous_titre}`;
+  if (slide.type === "couverture") return [lignes(slide.titre), slide.sous_titre].filter(Boolean).join(". ");
+  if (slide.type === "mecanisme") return `${slide.nom}. ${lignes(slide.titre)}. ${sansMarques(slide.corps)}`;
   if (slide.type === "fin") return `${lignes(slide.titre)} ${slide.paragraphe}`;
   return `${lignes(slide.instruction)} ${lignes(slide.reflexe)} ${slide.corps}`;
 }

@@ -1,5 +1,5 @@
 {
-  "genereLe": "2026-09-28T12:07:57.413Z",
+  "genereLe": "2026-10-12T20:06:37.468Z",
   "entrees": [
     {
       "fichier": "bureau/cairn/1-pierres.png",
@@ -9,6 +9,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:54.317Z"
     },
     {
@@ -19,6 +20,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:56.222Z"
     },
     {
@@ -29,6 +31,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:55.254Z"
     },
     {
@@ -39,6 +42,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:16.978Z"
     },
     {
@@ -49,6 +53,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": "article-presse",
+      "langue": "FR",
       "date": "2026-09-28T11:52:27.812Z"
     },
     {
@@ -59,6 +64,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": "capture-assistant",
+      "langue": "FR",
       "date": "2026-09-28T11:52:29.624Z"
     },
     {
@@ -69,6 +75,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": "cours-histoire",
+      "langue": "FR",
       "date": "2026-09-28T11:52:24.196Z"
     },
     {
@@ -79,6 +86,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": "notes-lecture",
+      "langue": "FR",
       "date": "2026-09-28T11:52:22.380Z"
     },
     {
@@ -89,6 +97,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": "repliques-series",
+      "langue": "FR",
       "date": "2026-09-28T11:52:20.561Z"
     },
     {
@@ -99,6 +108,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": "reponse-assistant",
+      "langue": "FR",
       "date": "2026-09-28T11:52:26.003Z"
     },
     {
@@ -109,6 +119,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": "vocabulaire-anglais",
+      "langue": "FR",
       "date": "2026-09-28T11:52:18.797Z"
     },
     {
@@ -119,6 +130,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": "capture-assistant",
+      "langue": "FR",
       "date": "2026-09-28T11:52:42.657Z"
     },
     {
@@ -129,6 +141,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": "article-presse",
+      "langue": "FR",
       "date": "2026-09-28T11:52:41.104Z"
     },
     {
@@ -139,6 +152,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": "cours-histoire",
+      "langue": "FR",
       "date": "2026-09-28T11:52:37.940Z"
     },
     {
@@ -149,6 +163,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": "notes-lecture",
+      "langue": "FR",
       "date": "2026-09-28T11:52:36.307Z"
     },
     {
@@ -159,6 +174,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": "repliques-series",
+      "langue": "FR",
       "date": "2026-09-28T11:52:34.708Z"
     },
     {
@@ -169,6 +185,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": "reponse-assistant",
+      "langue": "FR",
       "date": "2026-09-28T11:52:39.531Z"
     },
     {
@@ -179,6 +196,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": "vocabulaire-anglais",
+      "langue": "FR",
       "date": "2026-09-28T11:52:33.127Z"
     },
     {
@@ -189,6 +207,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:31.584Z"
     },
     {
@@ -199,6 +218,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:56.881Z"
     },
     {
@@ -209,6 +229,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:54:43.425Z"
     },
     {
@@ -219,6 +240,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:09.059Z"
     },
     {
@@ -229,6 +251,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:10.157Z"
     },
     {
@@ -239,6 +262,7 @@
       "viewport": "bureau",
       "format": "CLOZE",
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:50.990Z"
     },
     {
@@ -249,6 +273,7 @@
       "viewport": "bureau",
       "format": "CLOZE",
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:49.857Z"
     },
     {
@@ -259,6 +284,7 @@
       "viewport": "bureau",
       "format": "CODE",
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:53.356Z"
     },
     {
@@ -269,6 +295,7 @@
       "viewport": "bureau",
       "format": "EXPLAIN",
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:52.185Z"
     },
     {
@@ -279,6 +306,7 @@
       "viewport": "bureau",
       "format": "MCQ",
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:48.655Z"
     },
     {
@@ -289,6 +317,7 @@
       "viewport": "bureau",
       "format": "MCQ",
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:47.465Z"
     },
     {
@@ -299,6 +328,7 @@
       "viewport": "bureau",
       "format": "SHORT_ANSWER",
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:43.827Z"
     },
     {
@@ -309,6 +339,7 @@
       "viewport": "bureau",
       "format": "TRUE_FALSE",
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:46.259Z"
     },
     {
@@ -319,6 +350,7 @@
       "viewport": "bureau",
       "format": "TRUE_FALSE",
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:44.987Z"
     },
     {
@@ -329,6 +361,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:15.478Z"
     },
     {
@@ -339,6 +372,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:13.627Z"
     },
     {
@@ -349,6 +383,7 @@
       "viewport": "bureau",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:54:46.099Z"
     },
     {
@@ -359,6 +394,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T12:07:17.838Z"
     },
     {
@@ -369,6 +405,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:04.694Z"
     },
     {
@@ -379,6 +416,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:06.635Z"
     },
     {
@@ -389,6 +427,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:05.651Z"
     },
     {
@@ -399,6 +438,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:51:23.820Z"
     },
     {
@@ -409,6 +449,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": "article-presse",
+      "langue": "FR",
       "date": "2026-09-28T11:51:35.955Z"
     },
     {
@@ -419,6 +460,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": "capture-assistant",
+      "langue": "FR",
       "date": "2026-09-28T11:51:38.117Z"
     },
     {
@@ -429,6 +471,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": "cours-histoire",
+      "langue": "FR",
       "date": "2026-09-28T11:51:32.465Z"
     },
     {
@@ -439,6 +482,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": "notes-lecture",
+      "langue": "FR",
       "date": "2026-09-28T11:51:30.762Z"
     },
     {
@@ -449,6 +493,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": "repliques-series",
+      "langue": "FR",
       "date": "2026-09-28T11:51:29.032Z"
     },
     {
@@ -459,6 +504,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": "reponse-assistant",
+      "langue": "FR",
       "date": "2026-09-28T11:51:34.230Z"
     },
     {
@@ -469,6 +515,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": "vocabulaire-anglais",
+      "langue": "FR",
       "date": "2026-09-28T11:51:27.310Z"
     },
     {
@@ -479,6 +526,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T12:07:26.787Z"
     },
     {
@@ -489,6 +537,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": "capture-assistant",
+      "langue": "FR",
       "date": "2026-09-28T11:51:51.622Z"
     },
     {
@@ -499,7 +548,19 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": "article-presse",
+      "langue": "FR",
       "date": "2026-09-28T11:51:50.111Z"
+    },
+    {
+      "fichier": "mobile/depot-colle/cours-biologie.en.png",
+      "type": "capture",
+      "ecran": "depot-colle",
+      "sujet": "cours-biologie",
+      "viewport": "mobile",
+      "format": null,
+      "depotSource": "cours-biologie",
+      "langue": "EN",
+      "date": "2026-10-12T20:06:26.105Z"
     },
     {
       "fichier": "mobile/depot-colle/cours-histoire.png",
@@ -509,7 +570,8 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": "cours-histoire",
-      "date": "2026-09-28T11:51:47.109Z"
+      "langue": "FR",
+      "date": "2026-10-12T20:06:35.739Z"
     },
     {
       "fichier": "mobile/depot-colle/notes-lecture.png",
@@ -519,6 +581,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": "notes-lecture",
+      "langue": "FR",
       "date": "2026-09-28T11:51:45.593Z"
     },
     {
@@ -529,6 +592,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": "repliques-series",
+      "langue": "FR",
       "date": "2026-09-28T11:51:44.070Z"
     },
     {
@@ -539,6 +603,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": "reponse-assistant",
+      "langue": "FR",
       "date": "2026-09-28T11:51:48.643Z"
     },
     {
@@ -549,6 +614,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": "vocabulaire-anglais",
+      "langue": "FR",
       "date": "2026-09-28T11:51:42.568Z"
     },
     {
@@ -559,6 +625,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T12:07:57.413Z"
     },
     {
@@ -569,6 +636,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:51:41.022Z"
     },
     {
@@ -579,6 +647,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:07.267Z"
     },
     {
@@ -589,6 +658,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:53:49.061Z"
     },
     {
@@ -599,6 +669,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:51:10.458Z"
     },
     {
@@ -609,6 +680,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:51:11.610Z"
     },
     {
@@ -619,6 +691,7 @@
       "viewport": "mobile",
       "format": "CLOZE",
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:01.322Z"
     },
     {
@@ -629,6 +702,7 @@
       "viewport": "mobile",
       "format": "CLOZE",
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:00.183Z"
     },
     {
@@ -639,6 +713,7 @@
       "viewport": "mobile",
       "format": "CODE",
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:03.779Z"
     },
     {
@@ -649,7 +724,19 @@
       "viewport": "mobile",
       "format": "EXPLAIN",
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:52:02.552Z"
+    },
+    {
+      "fichier": "mobile/question/mcq-faux.en.png",
+      "type": "capture",
+      "ecran": "question",
+      "sujet": "mcq-faux",
+      "viewport": "mobile",
+      "format": "MCQ",
+      "depotSource": null,
+      "langue": "EN",
+      "date": "2026-10-12T20:06:27.831Z"
     },
     {
       "fichier": "mobile/question/mcq-faux.png",
@@ -659,7 +746,8 @@
       "viewport": "mobile",
       "format": "MCQ",
       "depotSource": null,
-      "date": "2026-09-28T11:51:59.052Z"
+      "langue": "FR",
+      "date": "2026-10-12T20:06:37.466Z"
     },
     {
       "fichier": "mobile/question/mcq-juste.png",
@@ -669,6 +757,7 @@
       "viewport": "mobile",
       "format": "MCQ",
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:51:57.787Z"
     },
     {
@@ -679,6 +768,7 @@
       "viewport": "mobile",
       "format": "SHORT_ANSWER",
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:51:54.254Z"
     },
     {
@@ -689,6 +779,7 @@
       "viewport": "mobile",
       "format": "TRUE_FALSE",
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:51:56.631Z"
     },
     {
@@ -699,6 +790,7 @@
       "viewport": "mobile",
       "format": "TRUE_FALSE",
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:51:55.400Z"
     },
     {
@@ -709,6 +801,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:51:21.658Z"
     },
     {
@@ -719,6 +812,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T12:07:41.828Z"
     },
     {
@@ -729,6 +823,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:51:18.894Z"
     },
     {
@@ -739,6 +834,7 @@
       "viewport": "mobile",
       "format": null,
       "depotSource": null,
+      "langue": "FR",
       "date": "2026-09-28T11:53:51.589Z"
     }
   ]

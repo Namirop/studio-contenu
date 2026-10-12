@@ -1,5 +1,12 @@
 # Direction artistique — carrousels Kairn
 
+> **Couleurs mises à jour le 12/10/2026** : les carrousels suivent la palette « lavis » de l'app
+> (`Desktop/kairn/app/globals.css`). Memo : accent `#86b7f0` (accent clair), blanc `#eef5f7`,
+> gris `#8fb2c4`, dégradé vers `#0b1c2c`. Science : papier `#eef5f7`, encre `#0d2236`, gris
+> `#345770`, soulignés et pastilles `#86b7f0`, « Lien en bio » sur l'accent `#1b4fc4`, lichen
+> `#9fc22e` réservé à « tu as juste ». Les valeurs ci-dessous (lime, noir chaud) sont celles
+> mesurées sur les carrousels d'origine ; `lib/da.mjs` et `lib/da-science.mjs` font foi.
+
 Mesurée sur les PNG d'origine (`séries`, `lecture`, `vocabulaire anglais`) et encodée dans
 `lib/da.mjs` (source unique de vérité du rendu). Ce document décrit ; le code applique. Si les
 deux divergent un jour, `lib/da.mjs` fait foi — corriger ce fichier.
@@ -89,3 +96,30 @@ les tailles de texte ont été volontairement remontées de ~9-10 % le 30/09** (
 seul écart assumé avec les originaux mesurés. Les originaux portant déjà photo + traitement + texte, le
 calage se fait sur fond plat (texte seul) pour comparer proprement la typographie ; le traitement
 photo (voile + dégradé) est, lui, calé sur les couleurs mesurées et vérifié sur photos neuves.
+
+## Type « science » (`lib/da-science.mjs`)
+
+Gabarit à part, tiré de la famille « science-editorial » des inspirations
+(`inspirations/carrousels/README.md`) et ramené à la charte Kairn. Mêmes canevas (1080 × 1440 et
+1080 × 1350), mêmes polices ; le gabarit memo n'est pas touché.
+
+| Rôle | Valeur |
+|---|---|
+| Papier | `#f2f2ef` (le blanc Kairn) |
+| Encre | `rgb(23, 18, 12)` (noir chaud) |
+| Gris (étiquettes, sources, mention) | `#77726a` |
+| Accent | `#c6de85` : soulignement des mots-clés, pastille du numéro, bandeau du lien |
+
+- **Marges** : 88 px sur les côtés ; haut 150 px / bas 250 px sur TikTok (onglets en haut, légende
+  et boutons en bas), 100 / 100 px sur Instagram.
+- **Couverture** : titre Bricolage 92 px / 600, puis l'illustration du cerveau en `multiply`
+  (avec un léger éclaircissement) pour que le papier des planches anciennes se fonde dans la page,
+  puis la mention de la langue (« (études à l'appui) ») en Satoshi 30 px gris.
+- **Mécanisme** : pastille « 01 » + nom du mécanisme en Geist Mono 23 px capitales → titre
+  Bricolage 66 px / 600 → corps Satoshi 36 px, mots `*soulignés*` d'un trait lime de 0.22 em →
+  photo en encart de 700 px de large (alternée droite / gauche, hauteur 300 à 700 px) → source en
+  Geist Mono 21 px sous la photo (« SOURCE · Roediger & Karpicke, 2006 »).
+- **Fin** : titre 66 px, phrase Kairn 36 px, lien en Bricolage 54 px / 800 sur un bandeau lime,
+  photo en encart.
+- Titres : les lignes du JSON sont jointes et la coupe est équilibrée par le navigateur
+  (`text-wrap: balance`). Apostrophe courbe ; en français, espace insécable avant `: ; ? ! »`.

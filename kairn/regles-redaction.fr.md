@@ -61,7 +61,12 @@ Les étiquettes « LA TECHNIQUE » et « LE RÉFLEXE » sont fixes (posées par 
   te les redemande aux bons moments. » Pas de superlatif, pas de « télécharge ».
 - `lien` : `kairn.me`, en minuscules.
 
-Kairn n'apparaît **nulle part ailleurs** que sur cette slide.
+Kairn n'apparaît **nulle part ailleurs** que sur cette slide (gabarit memo). Dans le gabarit
+science, Kairn a en plus sa propre slide en 4e position (voir `regles-science.md`).
+
+**« Lien en bio » est autorisé sur les slides** (décision du 12/10/2026) : `kairn.me` écrit sur une
+slide n'est pas cliquable, le lien de la bio l'est. Le gabarit science pose « Lien en bio » sur la
+slide Kairn et la dernière slide.
 
 ## Description (légende du post)
 
@@ -71,4 +76,4 @@ Trois éléments, dans cet ordre :
 2. un **exemple de réponse en première personne** (« Moi, je… ») qui montre le ton attendu ;
 3. **trois hashtags**, en minuscules, liés au thème.
 
-Pas d'emoji, pas de « lien en bio », pas d'appel à s'abonner.
+Pas d'emoji, pas d'appel à s'abonner. (« Lien en bio » vit sur les slides, pas dans la légende.)

@@ -1,6 +1,7 @@
 // lib/rendu.mjs
 // Rendu d'un carrousel en PNG : HTML/CSS (polices locales) → capture Playwright.
-// Un slide = une photo de fond + traitement (voile + dégradé) + un bloc de texte ancré en bas.
+// Gabarit memo : un slide = une photo de fond + traitement (voile + dégradé) + un bloc de texte
+// ancré en bas. Gabarit science : HTML produit par rendu-science.mjs (page claire, photo en encart).
 
 import { readFileSync, existsSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -9,13 +10,17 @@ import { chromium } from "playwright";
 import {
   COULEURS, FORMATS, MARGE, LARGEUR_CORPS, VOILE, POLICES, TYPO, ETIQUETTES, degradeCss,
 } from "./da.mjs";
+import { htmlSlideScience } from "./rendu-science.mjs";
+import { lireLangue } from "./langue.mjs";
+import { chargerReferences } from "./references.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
-const DOSSIER_POLICES = join(ICI, "..", "polices");
+const RACINE = join(ICI, "..");
+const DOSSIER_POLICES = join(RACINE, "polices");
 
 // --- Polices embarquées en base64 (lues une seule fois) ---------------------------------------
 let _policesCss = null;
-function policesCss() {
+export function policesCss() {
   if (_policesCss) return _policesCss;
   const b64 = (f) => readFileSync(join(DOSSIER_POLICES, f)).toString("base64");
   const face = (fam, f, type, poids, extra = "") =>
@@ -41,6 +46,28 @@ const echapper = (s) =>
 const enLignes = (v) => (Array.isArray(v) ? v : [v]);
 const brLignes = (v) => enLignes(v).map(echapper).join("<br>");
 
+// Banque de captures de l'appli (générée depuis le dépôt de l'app, hors de ce dépôt).
+const ASSETS = join(RACINE, "..", "commun", "assets");
+
+/**
+ * Captures de la slide Kairn (dépôt, question) en data URL, dans la langue du carrousel.
+ * Capture absente dans cette langue → repli sur le français, signalé (à ne pas publier tel quel).
+ */
+export function capturesKairn(langue) {
+  const fr = lireLangue(RACINE, "fr").kairn.captures;
+  const out = {};
+  for (const cle of ["depot", "question"]) {
+    let rel = langue.kairn.captures[cle];
+    if (!rel || !existsSync(join(ASSETS, rel))) {
+      console.warn(`  ! slide Kairn : capture « ${cle} » absente en ${langue.code}${rel ? ` (${rel})` : ""} — repli sur la capture française, à remplacer avant publication.`);
+      rel = fr[cle];
+    }
+    const chemin = rel && join(ASSETS, rel);
+    out[cle] = chemin && existsSync(chemin) ? imageDataUrl(chemin) : null;
+  }
+  return out;
+}
+
 function imageDataUrl(chemin) {
   const buf = readFileSync(chemin);
   const ext = chemin.toLowerCase().endsWith(".png") ? "png" : chemin.toLowerCase().match(/\.jpe?g$/) ? "jpeg" : "png";
@@ -55,7 +82,7 @@ function feuilleStyle(format) {
 *{margin:0;padding:0;box-sizing:border-box;}
 html,body{margin:0;}
 .slide{position:relative;width:${format.largeur}px;height:${format.hauteur}px;overflow:hidden;
-  background:#17110b;font-family:'${POLICES.corps}',system-ui,sans-serif;
+  background:#0b1c2c;font-family:'${POLICES.corps}',system-ui,sans-serif;
   -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;}
 .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
 .voile{position:absolute;inset:0;background:rgba(0,0,0,${VOILE});}
@@ -90,7 +117,7 @@ html,body{margin:0;}
 }
 
 // --- Corps du bloc de texte selon le type de slide --------------------------------------------
-function blocSlide(slide) {
+function blocSlide(slide, etiquettes = ETIQUETTES) {
   if (slide.type === "couverture") {
     const lignes = enLignes(slide.titre);
     const premiere = `<span class="num">${echapper(slide.nombre)}</span> ${echapper(lignes[0])}`;
@@ -101,9 +128,9 @@ function blocSlide(slide) {
   }
   if (slide.type === "technique") {
     return `<div class="tf num-tech">#${echapper(slide.numero)}</div>
-      <div class="etiquette gris">${echapper(ETIQUETTES.technique)}</div>
+      <div class="etiquette gris">${echapper(etiquettes.technique)}</div>
       <h2 class="tf instruction">${brLignes(slide.instruction)}</h2>
-      <div class="etiquette acc">${echapper(ETIQUETTES.reflexe)}</div>
+      <div class="etiquette acc">${echapper(etiquettes.reflexe)}</div>
       <p class="tf reflexe">${brLignes(slide.reflexe)}</p>
       <p class="corps">${echapper(slide.corps)}</p>`;
   }
@@ -115,13 +142,13 @@ function blocSlide(slide) {
 }
 
 /** HTML complet d'un slide. `plateUrl` = data URL de la photo (ou null). */
-export function htmlSlide(slide, format, { plateUrl = null, traitement = { voile: true, degrade: true } } = {}) {
+export function htmlSlide(slide, format, { plateUrl = null, traitement = { voile: true, degrade: true }, etiquettes = ETIQUETTES, lang = "fr" } = {}) {
   const fond = plateUrl ? `<img class="photo" src="${plateUrl}">` : "";
   const voile = traitement.voile ? `<div class="voile"></div>` : "";
   const degrade = traitement.degrade ? `<div class="degrade"></div>` : "";
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8">
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
 <style>${policesCss()}\n${feuilleStyle(format)}</style></head>
-<body><div class="slide">${fond}${voile}${degrade}<div class="bloc">${blocSlide(slide)}</div></div></body></html>`;
+<body><div class="slide">${fond}${voile}${degrade}<div class="bloc">${blocSlide(slide, etiquettes)}</div></div></body></html>`;
 }
 
 const traitementDe = (t) =>
@@ -136,6 +163,10 @@ const traitementDe = (t) =>
  */
 export async function rendreCarrousel(carrousel, { formats = ["tiktok", "instagram"], plaques = {}, dossier, traitement = "complet" } = {}) {
   const trait = traitementDe(traitement);
+  const langue = lireLangue(RACINE, carrousel.langue || "fr");
+  const science = carrousel.gabarit === "science";
+  const biblio = science ? chargerReferences(RACINE) : null;
+  const captures = science && carrousel.slides.some((s) => s.type === "kairn") ? capturesKairn(langue) : {};
   const fichiers = [];
   const navigateur = await chromium.launch();
   try {
@@ -149,7 +180,9 @@ export async function rendreCarrousel(carrousel, { formats = ["tiktok", "instagr
         const slide = carrousel.slides[i];
         const platePath = plaques[nomFormat]?.[i] ?? plaques.tous?.[i] ?? slide.image?.chemin ?? null;
         const plateUrl = platePath && existsSync(platePath) ? imageDataUrl(platePath) : null;
-        const html = htmlSlide(slide, format, { plateUrl, traitement: trait });
+        const html = science
+          ? htmlSlideScience(slide, nomFormat, { plateUrl, langue, biblio, polices: policesCss(), captures })
+          : htmlSlide(slide, format, { plateUrl, traitement: trait, etiquettes: langue.etiquettes, lang: langue.code });
         await page.setContent(html, { waitUntil: "load" });
         await page.evaluate(() => document.fonts.ready);
         const chemin = join(sousDossier, `${String(i + 1).padStart(2, "0")}.png`);

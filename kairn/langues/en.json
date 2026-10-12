@@ -1,0 +1,44 @@
+{
+  "code": "en",
+  "nom": "English (US)",
+  "public": "American high school and college students, and adults who study on their own",
+  "regles": "regles-redaction.en.md",
+  "lien": "kairn.me/en",
+  "etiquettes": {
+    "technique": "THE TECHNIQUE",
+    "reflexe": "THE KEY"
+  },
+  "science": {
+    "mention": "(with the studies behind it)",
+    "source": "SOURCE",
+    "sources": "SOURCES"
+  },
+  "description": {
+    "hashtags": {
+      "nombre": 4,
+      "toujours": [
+        "#studytok"
+      ],
+      "suggestions": [
+        "#studytips",
+        "#memory",
+        "#learnontiktok",
+        "#studying",
+        "#psychology",
+        "#neuroscience",
+        "#finalsweek",
+        "#collegelife"
+      ]
+    },
+    "etudesCitees": "Studies cited:",
+    "illustrations": "Illustrations:"
+  },
+  "kairn": {
+    "etiquette": "KAIRN",
+    "bio": "Link in bio",
+    "captures": {
+      "depot": "mobile/depot-colle/cours-biologie.en.png",
+      "question": "mobile/question/mcq-faux.en.png"
+    }
+  }
+}

@@ -1,0 +1,200 @@
+// Tests : langue en paramètre, gabarit science, contrôles de rigueur, licences Commons.
+//   npm test
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { lireLangue, verifierType } from "./langue.mjs";
+import { validerCarrousel } from "./gabarit.mjs";
+import { controlerScience, chargerReferences } from "./references.mjs";
+import { licenceAcceptee, versCandidate } from "./commons.mjs";
+import { ajouterEtudes } from "./redaction.mjs";
+import { souligner, htmlSlideScience } from "./rendu-science.mjs";
+import { slug, dossierSortie } from "./sortie.mjs";
+
+const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+const science = (milieu, fin = {}) => ({
+  sujet: "test", gabarit: "science", langue: "en",
+  slides: [
+    { type: "couverture", titre: ["How your brain forgets"] },
+    ...milieu,
+    { type: "fin", titre: "One idea.", paragraphe: "Kairn asks you again at the right time.", ...fin },
+  ],
+});
+const meca = (n, extra = {}) => ({
+  type: "mecanisme", numero: n, nom: "The testing effect", titre: "Pulling it out beats putting it back in",
+  corps: "Students who tried to recall a text kept more of it *a week later*.", refs: ["roediger-karpicke-2006"], ...extra,
+});
+
+test("langues : fr et en se chargent, avec leurs liens et règles", () => {
+  const fr = lireLangue(RACINE, "fr");
+  const en = lireLangue(RACINE, "en");
+  assert.equal(fr.lien, "kairn.me");
+  assert.equal(en.lien, "kairn.me/en");
+  assert.match(fr.texteRegles, /Tutoiement/);
+  assert.match(en.texteRegles, /Never translate from French/);
+  assert.ok(en.description.hashtags.toujours.includes("#studytok"));
+  assert.throws(() => lireLangue(RACINE, "de"), /langue inconnue/);
+  assert.equal(verifierType("SCIENCE"), "science");
+  assert.throws(() => verifierType("dopamine"), /type inconnu/);
+});
+
+test("gabarit memo inchangé : les exemples de référence restent valides (fr par défaut)", () => {
+  for (const nom of ["séries", "lecture", "vocabulaire-anglais"]) {
+    const c = validerCarrousel(JSON.parse(readFileSync(join(RACINE, "exemples", `${nom}.json`), "utf8")));
+    assert.equal(c.gabarit, "memo");
+    assert.equal(c.langue, "fr");
+  }
+});
+
+test("gabarit science : 3 à 5 mécanismes, refs obligatoires", () => {
+  const ok = validerCarrousel(science([meca(1), meca(2), meca(3)]));
+  assert.equal(ok.slides.length, 5);
+  assert.throws(() => validerCarrousel(science([meca(1), meca(2)])), /3 à 5/);
+  assert.throws(() => validerCarrousel(science([meca(1), meca(2), meca(3, { refs: [] })])), /refs/);
+  assert.throws(() => validerCarrousel(science([meca(1), meca(2), { type: "technique", numero: 3 }])));
+});
+
+const kairnSlide = (renvoi = 2, extra = {}) => ({
+  type: "kairn", renvoi, titre: "Kairn does #2 for you.", depot: "You paste your notes.",
+  question: "It quizzes you on them.", rate: "Miss it: it comes back sooner.", reussi: "Get it right: it comes back later.", ...extra,
+});
+
+test("gabarit science : slide Kairn juste après le mécanisme qu'elle reprend, 7 slides max", () => {
+  const ok = validerCarrousel(science([meca(1), meca(2), kairnSlide(2), meca(3)]));
+  assert.equal(ok.slides[3].type, "kairn");
+  assert.throws(() => validerCarrousel(science([meca(1), meca(2), kairnSlide(1), meca(3)])), /suivre directement le mécanisme #1/);
+  assert.throws(() => validerCarrousel(science([meca(1), meca(2), kairnSlide(2), meca(3), meca(4), meca(5)])), /7 slides au maximum/);
+  assert.throws(() => validerCarrousel(science([meca(1), meca(2), kairnSlide(2), kairnSlide(2)])), /une seule slide/);
+});
+
+test("rigueur : Kairn autorisé sur sa slide, sans chiffre ; alerte si mal placée ou absente", () => {
+  const ok = validerCarrousel(science([meca(1), meca(2), kairnSlide(2), meca(3)]));
+  assert.deepEqual(controlerScience(ok, RACINE), { erreurs: [], alertes: [] });
+  const chiffre = validerCarrousel(science([meca(1), meca(2), kairnSlide(2, { reussi: "Get it right: back in 7 days." }), meca(3)]));
+  assert.match(controlerScience(chiffre, RACINE).erreurs.join("\n"), /chiffre sur la slide Kairn/);
+  const tard = validerCarrousel(science([meca(1), meca(2), meca(3), kairnSlide(3)]));
+  assert.match(controlerScience(tard, RACINE).alertes.join("\n"), /4e position/);
+  const sans = validerCarrousel(science([meca(1), meca(2), meca(3)]));
+  assert.match(controlerScience(sans, RACINE).alertes.join("\n"), /pas de slide Kairn/);
+});
+
+test("rendu science : slide Kairn avec les deux captures et « lien en bio »", () => {
+  const fr = lireLangue(RACINE, "fr");
+  const c = validerCarrousel({ ...science([meca(1), meca(2), kairnSlide(2), meca(3)]), langue: "fr" });
+  const html = htmlSlideScience(c.slides[3], "tiktok", { langue: fr, captures: { depot: "data:a", question: "data:b" } });
+  assert.match(html, /src="data:a"/);
+  assert.match(html, /src="data:b"/);
+  assert.match(html, /Lien en bio/);
+  assert.match(htmlSlideScience(c.slides.at(-1), "tiktok", { langue: fr }), /Lien en bio/);
+});
+
+test("rigueur : un carrousel propre passe", () => {
+  const c = validerCarrousel(science([meca(1), meca(2), meca(3)]));
+  assert.deepEqual(controlerScience(c, RACINE).erreurs, []);
+});
+
+test("rigueur : référence inconnue, pourcentage, nombre hors source, neuromythe, Kairn hors fin", () => {
+  const c = validerCarrousel(science([
+    meca(1, { refs: ["inventee-2024"] }),
+    meca(2, { corps: "You forget 70% of it in *24 hours*." }),
+    meca(3, { corps: "Use your *learning style*, and Kairn will help." }),
+  ]));
+  const { erreurs } = controlerScience(c, RACINE);
+  const texte = erreurs.join("\n");
+  assert.match(texte, /slide 2 : référence\(s\) hors bibliographie : inventee-2024/);
+  assert.match(texte, /slide 3 : pourcentage/);
+  assert.match(texte, /slide 3 : nombre « 24 »/);
+  assert.match(texte, /slide 4 : neuromythe/);
+  assert.match(texte, /slide 4 : Kairn cité ailleurs/);
+});
+
+test("rigueur : une slide tenue seulement par une enquête ou une synthèse est refusée", () => {
+  const c = validerCarrousel(science([meca(1, { refs: ["karpicke-butler-roediger-2009"] }), meca(2), meca(3)]));
+  assert.match(controlerScience(c, RACINE).erreurs.join("\n"), /slide 2 : seulement des références d'appui/);
+  const appuyee = validerCarrousel(science([meca(1, { refs: ["roediger-karpicke-2006", "dunlosky-2013"] }), meca(2), meca(3)]));
+  assert.deepEqual(controlerScience(appuyee, RACINE).erreurs, []);
+});
+
+test("rigueur : une tournure causale remonte en alerte", () => {
+  const c = validerCarrousel(science([meca(1, { corps: "C’est pour ça que tu *oublies*." }), meca(2), meca(3)]));
+  assert.match(controlerScience(c, RACINE).alertes.join("\n"), /slide 2 : tournure causale/);
+});
+
+test("rigueur : un mythe peut être nommé pour être démonté, avec une étude de démontage", () => {
+  const corps = "People who call themselves *visual learners* didn't learn better from visuals.";
+  const avec = validerCarrousel(science([meca(1, { corps, refs: ["rogowsky-2015", "pashler-2008"] }), meca(2), meca(3)]));
+  assert.deepEqual(controlerScience(avec, RACINE).erreurs, []);
+  const sans = validerCarrousel(science([meca(1, { corps, refs: ["roediger-karpicke-2006"] }), meca(2), meca(3)]));
+  assert.match(controlerScience(sans, RACINE).erreurs.join("\n"), /slide 2 : neuromythe/);
+});
+
+test("rigueur : un chiffre présent dans la bibliographie est admis", () => {
+  const c = validerCarrousel(science([
+    meca(1, { corps: "People who slept still remembered more *6 months* later.", refs: ["mazza-2016"] }),
+    meca(2), meca(3),
+  ]));
+  assert.deepEqual(controlerScience(c, RACINE).erreurs, []);
+});
+
+test("bibliographie : ids uniques, champs complets", () => {
+  const biblio = chargerReferences(RACINE);
+  assert.ok(biblio.size >= 20);
+  for (const r of biblio.values()) {
+    for (const champ of ["court", "citation", "etabli", "limites"]) assert.ok(r[champ], `${r.id}.${champ}`);
+    assert.ok(Array.isArray(r.chiffres));
+  }
+});
+
+test("Commons : licences sans partage à l'identique uniquement", () => {
+  for (const ok of ["Public domain", "CC0", "No restrictions", "CC BY 4.0", "CC BY 2.5", "Attribution"]) assert.ok(licenceAcceptee(ok), ok);
+  for (const ko of ["CC BY-SA 3.0", "CC BY-SA 4.0", "CC BY-NC 4.0", "GFDL", "", "Fair use"]) assert.ok(!licenceAcceptee(ko), ko);
+});
+
+test("Commons : pathologies, petites images et licences SA écartées", () => {
+  const page = (titre, licence, largeur = 1500) => ({
+    title: `File:${titre}`,
+    imageinfo: [{ width: largeur, height: 1000, thumburl: "https://x/y.jpg", descriptionurl: "https://c/f",
+      extmetadata: { LicenseShortName: { value: licence }, Credit: { value: "Wellcome Collection gallery" } } }],
+  });
+  assert.equal(versCandidate(page("Brain engraving.jpg", "CC BY 4.0"), "q").auteur, "Wellcome Collection");
+  assert.equal(versCandidate(page("MRI of patient with Chiari malformation.jpg", "CC BY 4.0"), "q"), null);
+  assert.equal(versCandidate(page("Brain.jpg", "CC BY-SA 3.0"), "q"), null);
+  assert.equal(versCandidate(page("Brain.jpg", "Public domain", 400), "q"), null);
+  assert.equal(versCandidate(page("Lobes of the brain UKR.png", "Public domain"), "q"), null);
+  assert.equal(versCandidate(page("Brain diagram ja.svg", "Public domain"), "q"), null);
+  assert.ok(versCandidate(page("Brain lateral view.jpg", "Public domain"), "q"));
+});
+
+test("description : la ligne des études s'insère avant les hashtags", () => {
+  const en = lireLangue(RACINE, "en");
+  const d = ajouterEtudes("Question?\n\nMine is X.\n\n#studytok #memory", [{ court: "A, 2006" }, { court: "B, 2010" }], en);
+  assert.equal(d, "Question?\n\nMine is X.\n\nStudies cited: A, 2006 ; B, 2010.\n\n#studytok #memory");
+  const enLigne = ajouterEtudes("Question? Mine is X. #studytok #memory", [{ court: "A, 2006" }], en);
+  assert.equal(enLigne, "Question? Mine is X.\n\nStudies cited: A, 2006.\n\n#studytok #memory");
+});
+
+test("rendu science : soulignés échappés, lien et mention de la langue", () => {
+  assert.equal(souligner("a *b & c* d <x>"), "a <u>b &amp; c</u> d &lt;x&gt;");
+  assert.equal(souligner("demande-toi *bien*"), '<span style="white-space:nowrap">demande-toi</span> <u>bien</u>');
+  const en = lireLangue(RACINE, "en");
+  const c = validerCarrousel(science([meca(1), meca(2), meca(3)]));
+  const fin = htmlSlideScience(c.slides.at(-1), "tiktok", { langue: en, biblio: chargerReferences(RACINE) });
+  assert.match(fin, /kairn\.me\/en/);
+  assert.match(fin, /lang="en"/);
+  const cover = htmlSlideScience(c.slides[0], "instagram", { langue: en });
+  assert.match(cover, /with the studies behind it/);
+  const m = htmlSlideScience(c.slides[1], "tiktok", { langue: en, biblio: chargerReferences(RACINE) });
+  assert.match(m, /Roediger &amp; Karpicke, 2006/);
+});
+
+test("sorties : rangées par langue, slug sans accents", () => {
+  assert.equal(slug("Réviser à l'été"), "reviser-a-l-ete");
+  assert.equal(slug("ce qui arrive à un souvenir quand tu fermes le cours"), "ce-qui-arrive-a-un-souvenir-quand-tu-fermes-le-cours");
+  assert.equal(slug("un sujet vraiment très long qui dépasse largement la limite des soixante caractères"), "un-sujet-vraiment-tres-long-qui-depasse-largement-la-limite");
+  assert.match(dossierSortie(RACINE, "en", "2026-10-09", "Why you forget").replace(/\\/g, "/"), /sorties\/en\/2026-10-09-why-you-forget$/);
+});

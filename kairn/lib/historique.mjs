@@ -1,25 +1,30 @@
 // lib/historique.mjs
-// Historique local des images déjà utilisées (aucune réutilisation d'un carrousel à l'autre)
-// et lecture du dossier photos-perso/ (photos taguées, prioritaires quand elles collent).
+// Historique local, séparé par langue (donnees/<langue>/) : images déjà utilisées (aucune
+// réutilisation d'un carrousel à l'autre sur un même compte) et sujets déjà traités. Lecture du
+// dossier photos-perso/ (photos taguées, prioritaires quand elles collent).
 
 import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
-const CHEMIN = (racine) => join(racine, "donnees", "images-utilisees.json");
+const DOSSIER = (racine, langue) => join(racine, "donnees", langue);
+const CHEMIN = (racine, langue) => join(DOSSIER(racine, langue), "images-utilisees.json");
+const CHEMIN_SUJETS = (racine, langue) => join(DOSSIER(racine, langue), "sujets.json");
 
-/** Ensemble des ids d'images déjà utilisées (à exclure des nouvelles recherches). */
-export function chargerHistorique(racine) {
-  const c = CHEMIN(racine);
+const lireJson = (c) => (existsSync(c) ? JSON.parse(readFileSync(c, "utf8")) : []);
+
+/** Ensemble des ids d'images déjà utilisées dans cette langue (à exclure des nouvelles recherches). */
+export function chargerHistorique(racine, langue = "fr") {
+  const c = CHEMIN(racine, langue);
   if (!existsSync(c)) return new Set();
   const journal = JSON.parse(readFileSync(c, "utf8"));
   return new Set(journal.map((e) => e.id));
 }
 
-/** Ajoute des images à l'historique (avec le sujet et la date). */
-export function enregistrerUtilisees(racine, candidates, sujet, date) {
-  const c = CHEMIN(racine);
-  mkdirSync(join(racine, "donnees"), { recursive: true });
-  const journal = existsSync(c) ? JSON.parse(readFileSync(c, "utf8")) : [];
+/** Ajoute des images à l'historique de la langue (avec le sujet et la date). */
+export function enregistrerUtilisees(racine, candidates, sujet, date, langue = "fr") {
+  const c = CHEMIN(racine, langue);
+  mkdirSync(DOSSIER(racine, langue), { recursive: true });
+  const journal = lireJson(c);
   const connus = new Set(journal.map((e) => e.id));
   for (const cand of candidates) {
     if (cand && !connus.has(cand.id)) {
@@ -27,6 +32,20 @@ export function enregistrerUtilisees(racine, candidates, sujet, date) {
       connus.add(cand.id);
     }
   }
+  writeFileSync(c, JSON.stringify(journal, null, 1));
+}
+
+/** Sujets déjà traités dans cette langue : [{ sujet, type, date, dossier, refs? }]. */
+export function chargerSujets(racine, langue = "fr") {
+  return lireJson(CHEMIN_SUJETS(racine, langue));
+}
+
+/** Enregistre (ou met à jour, même dossier) un sujet traité dans l'historique de la langue. */
+export function enregistrerSujet(racine, langue, entree) {
+  const c = CHEMIN_SUJETS(racine, langue);
+  mkdirSync(DOSSIER(racine, langue), { recursive: true });
+  const journal = lireJson(c).filter((e) => e.dossier !== entree.dossier);
+  journal.push(entree);
   writeFileSync(c, JSON.stringify(journal, null, 1));
 }
 

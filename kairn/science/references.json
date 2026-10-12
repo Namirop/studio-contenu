@@ -1,0 +1,362 @@
+{
+  "_lisezmoi": "Bibliographie fermée du type science : le modèle de rédaction ne peut citer QUE ces identifiants (vérifié au code). `etabli` = ce qu'on a le droit de dire ; `limites` = ce qu'il ne faut pas en tirer ; `chiffres` = les seuls nombres citables tels quels. Ajouter une entrée = vérifier la référence (auteurs, année, revue, DOI) sur la source primaire avant. `appui: true` = enquête, synthèse ou démontage de mythe : peut appuyer une phrase, jamais tenir une slide seule (vérifié au code).",
+  "references": [
+    {
+      "id": "ebbinghaus-1885",
+      "mecanisme": "courbe de l'oubli",
+      "court": "Ebbinghaus, 1885",
+      "citation": "Ebbinghaus, H. (1885). Über das Gedächtnis: Untersuchungen zur experimentellen Psychologie. Leipzig : Duncker & Humblot. Trad. angl. (1913) : Memory: A contribution to experimental psychology. New York : Teachers College, Columbia University.",
+      "doi": null,
+      "etabli": "Ce qu'on a appris se perd surtout dans les premières heures, puis l'oubli ralentit : la courbe descend vite au début et s'aplatit ensuite. Réapprendre est plus rapide que la première fois (méthode des économies).",
+      "limites": "Un seul sujet (Ebbinghaus lui-même), des syllabes sans signification, une mesure en « économies » au réapprentissage et non un pourcentage de souvenirs. Ne PAS en tirer « tu oublies X % en 24 h ». Le matériel qui a du sens s'oublie plus lentement.",
+      "chiffres": []
+    },
+    {
+      "id": "murre-dros-2015",
+      "mecanisme": "courbe de l'oubli",
+      "court": "Murre & Dros, 2015",
+      "citation": "Murre, J. M. J., & Dros, J. (2015). Replication and analysis of Ebbinghaus' forgetting curve. PLoS ONE, 10(7), e0120644.",
+      "doi": "10.1371/journal.pone.0120644",
+      "etabli": "La forme de la courbe d'Ebbinghaus se retrouve 130 ans plus tard avec le même protocole : oubli rapide au début, puis plus lent. Les auteurs observent un léger mieux à 24 h, qu'ils rapprochent d'un effet du sommeil.",
+      "limites": "Un seul participant, mêmes syllabes sans signification. L'effet du sommeil à 24 h est une interprétation des auteurs, pas une démonstration.",
+      "chiffres": []
+    },
+    {
+      "id": "roediger-karpicke-2006",
+      "mecanisme": "effet de test (récupération active)",
+      "court": "Roediger & Karpicke, 2006",
+      "citation": "Roediger, H. L., III, & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. Psychological Science, 17(3), 249–255.",
+      "doi": "10.1111/j.1467-9280.2006.01693.x",
+      "etabli": "Des étudiants qui essaient de se rappeler un texte (sans le relire, sans correction) le retiennent mieux deux jours et une semaine plus tard que ceux qui le relisent autant de fois. Relire donne un meilleur score à 5 minutes, et rend plus confiant, mais pas plus durable.",
+      "limites": "Textes en prose, tests de rappel libre. Le bénéfice apparaît sur le délai long, pas tout de suite.",
+      "chiffres": [
+        "5 minutes",
+        "2 jours",
+        "two days",
+        "une semaine",
+        "a week",
+        "one week"
+      ]
+    },
+    {
+      "id": "karpicke-roediger-2008",
+      "mecanisme": "effet de test (récupération active)",
+      "court": "Karpicke & Roediger, 2008",
+      "citation": "Karpicke, J. D., & Roediger, H. L., III (2008). The critical importance of retrieval for learning. Science, 319(5865), 966–968.",
+      "doi": "10.1126/science.1152408",
+      "etabli": "En apprenant des paires de mots swahili-anglais, continuer à se tester sur les mots déjà sus améliore nettement le souvenir une semaine plus tard ; continuer à les réétudier n'apporte presque rien. Les étudiants ne prévoient pas cet écart.",
+      "limites": "Vocabulaire (paires de mots). Ne pas étendre à « tout apprentissage » sans prudence.",
+      "chiffres": [
+        "une semaine",
+        "a week",
+        "one week"
+      ]
+    },
+    {
+      "id": "karpicke-blunt-2011",
+      "mecanisme": "effet de test (récupération active)",
+      "court": "Karpicke & Blunt, 2011",
+      "citation": "Karpicke, J. D., & Blunt, J. R. (2011). Retrieval practice produces more learning than elaborative studying with concept mapping. Science, 331(6018), 772–775.",
+      "doi": "10.1126/science.1199327",
+      "etabli": "Lire un texte de sciences puis écrire de mémoire tout ce qu'on en retient donne de meilleurs résultats une semaine plus tard que faire une carte mentale du texte, y compris sur des questions de raisonnement. Les étudiants prévoyaient l'inverse.",
+      "limites": "Les cartes mentales étaient faites texte sous les yeux (élaboration, pas récupération). Ne pas dire que les cartes mentales sont « inutiles ».",
+      "chiffres": [
+        "une semaine",
+        "a week",
+        "one week"
+      ]
+    },
+    {
+      "id": "karpicke-butler-roediger-2009",
+      "mecanisme": "illusion de maîtrise",
+      "court": "Karpicke, Butler & Roediger, 2009",
+      "citation": "Karpicke, J. D., Butler, A. C., & Roediger, H. L., III (2009). Metacognitive strategies in student learning: Do students practise retrieval when they study on their own? Memory, 17(4), 471–479.",
+      "doi": "10.1080/09658210802647009",
+      "etabli": "Interrogés sur leur façon de réviser, la plupart des étudiants citent la relecture ; peu se testent eux-mêmes, et ceux qui le font s'en servent surtout pour vérifier, pas pour apprendre.",
+      "limites": "Enquête déclarative auprès d'étudiants d'une université américaine.",
+      "chiffres": [],
+      "appui": true
+    },
+    {
+      "id": "cepeda-2006",
+      "mecanisme": "effet d'espacement",
+      "court": "Cepeda et al., 2006",
+      "citation": "Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. Psychological Bulletin, 132(3), 354–380.",
+      "doi": "10.1037/0033-2909.132.3.354",
+      "etabli": "Synthèse de centaines d'expériences : à temps de travail égal, répartir les révisions en plusieurs séances espacées donne un meilleur souvenir à long terme que tout faire d'un coup. Plus on doit retenir longtemps, plus l'écart idéal entre les séances est grand.",
+      "limites": "Surtout du matériel verbal (mots, faits). Il n'existe pas un calendrier universel ; l'écart idéal dépend du moment où il faudra s'en souvenir.",
+      "chiffres": []
+    },
+    {
+      "id": "cepeda-2008",
+      "mecanisme": "effet d'espacement",
+      "court": "Cepeda et al., 2008",
+      "citation": "Cepeda, N. J., Vul, E., Rohrer, D., Wixted, J. T., & Pashler, H. (2008). Spacing effects in learning: A temporal ridgeline of optimal retention. Psychological Science, 19(11), 1095–1102.",
+      "doi": "10.1111/j.1467-9280.2008.02209.x",
+      "etabli": "L'écart idéal entre deux séances dépend de la date du test : il grandit quand le test est loin. Un écart trop court coûte nettement plus qu'un écart un peu trop long.",
+      "limites": "Faits peu connus appris en ligne, deux séances seulement.",
+      "chiffres": []
+    },
+    {
+      "id": "rohrer-taylor-2007",
+      "mecanisme": "entrelacement",
+      "court": "Rohrer & Taylor, 2007",
+      "citation": "Rohrer, D., & Taylor, K. (2007). The shuffling of mathematics problems improves learning. Instructional Science, 35(6), 481–498.",
+      "doi": "10.1007/s11251-007-9015-8",
+      "etabli": "Des exercices de maths mélangés (plusieurs types de problèmes dans la même séance) donnent de meilleurs résultats au test une semaine plus tard que des exercices groupés par type, alors que l'entraînement lui-même paraît plus difficile.",
+      "limites": "Problèmes de géométrie (volumes de solides), étudiants. Ne pas citer de multiplicateur (« deux fois plus »).",
+      "chiffres": [
+        "une semaine",
+        "a week",
+        "one week"
+      ]
+    },
+    {
+      "id": "kornell-bjork-2008",
+      "mecanisme": "entrelacement",
+      "court": "Kornell & Bjork, 2008",
+      "citation": "Kornell, N., & Bjork, R. A. (2008). Learning concepts and categories: Is spacing the \"enemy of induction\"? Psychological Science, 19(6), 585–592.",
+      "doi": "10.1111/j.1467-9280.2008.02127.x",
+      "etabli": "Apprendre à reconnaître le style de peintres en mélangeant leurs tableaux marche mieux que de les voir peintre par peintre ; pourtant la plupart des participants pensaient que regrouper était plus efficace.",
+      "limites": "Reconnaissance de styles visuels (catégories).",
+      "chiffres": []
+    },
+    {
+      "id": "kornell-hays-bjork-2009",
+      "mecanisme": "essayer avant d'apprendre (prétest)",
+      "court": "Kornell, Hays & Bjork, 2009",
+      "citation": "Kornell, N., Hays, M. J., & Bjork, R. A. (2009). Unsuccessful retrieval attempts enhance subsequent learning. Journal of Experimental Psychology: Learning, Memory, and Cognition, 35(4), 989–998.",
+      "doi": "10.1037/a0015729",
+      "etabli": "Essayer de répondre à une question (et se tromper) avant de voir la réponse aide à mieux retenir la réponse que de la lire directement.",
+      "limites": "Questions de culture fictives et associations de mots ; la bonne réponse est montrée juste après la tentative.",
+      "chiffres": []
+    },
+    {
+      "id": "richland-kornell-kao-2009",
+      "mecanisme": "essayer avant d'apprendre (prétest)",
+      "court": "Richland, Kornell & Kao, 2009",
+      "citation": "Richland, L. E., Kornell, N., & Kao, L. S. (2009). The pretesting effect: Do unsuccessful retrieval attempts enhance learning? Journal of Experimental Psychology: Applied, 15(3), 243–257.",
+      "doi": "10.1037/a0016496",
+      "etabli": "Répondre à des questions sur un texte avant de le lire, même en se trompant, améliore ensuite le résultat sur ces questions par rapport à une simple lecture, même plus longue.",
+      "limites": "Texte scientifique (vision des couleurs), étudiants ; l'effet porte surtout sur les points prétestés.",
+      "chiffres": []
+    },
+    {
+      "id": "slamecka-graf-1978",
+      "mecanisme": "effet de génération",
+      "court": "Slamecka & Graf, 1978",
+      "citation": "Slamecka, N. J., & Graf, P. (1978). The generation effect: Delineation of a phenomenon. Journal of Experimental Psychology: Human Learning and Memory, 4(6), 592–604.",
+      "doi": "10.1037/0278-7393.4.6.592",
+      "etabli": "Un mot qu'on produit soi-même à partir d'un indice (compléter, trouver un synonyme) est mieux retenu que le même mot simplement lu.",
+      "limites": "Mots isolés en laboratoire.",
+      "chiffres": []
+    },
+    {
+      "id": "jenkins-dallenbach-1924",
+      "mecanisme": "sommeil et consolidation",
+      "court": "Jenkins & Dallenbach, 1924",
+      "citation": "Jenkins, J. G., & Dallenbach, K. M. (1924). Obliviscence during sleep and waking. The American Journal of Psychology, 35(4), 605–612.",
+      "doi": "10.2307/1414040",
+      "etabli": "Des syllabes apprises juste avant de dormir sont mieux rappelées après le sommeil qu'après le même temps passé éveillé.",
+      "limites": "Deux participants, étude historique. Les auteurs l'expliquaient par moins d'interférence, pas par une consolidation active.",
+      "chiffres": []
+    },
+    {
+      "id": "diekelmann-born-2010",
+      "mecanisme": "sommeil et consolidation",
+      "court": "Diekelmann & Born, 2010",
+      "citation": "Diekelmann, S., & Born, J. (2010). The memory function of sleep. Nature Reviews Neuroscience, 11(2), 114–126.",
+      "doi": "10.1038/nrn2762",
+      "etabli": "Synthèse : le sommeil qui suit l'apprentissage aide à consolider les nouveaux souvenirs. Pendant le sommeil profond, des souvenirs récents sont réactivés, et l'information passerait de l'hippocampe vers le cortex pour y être stockée plus durablement.",
+      "limites": "Article de synthèse ; le transfert hippocampe → cortex est un modèle (consolidation systémique active), pas un fait observé directement chez toi. Aucun nombre d'heures de sommeil à citer.",
+      "chiffres": []
+    },
+    {
+      "id": "mazza-2016",
+      "mecanisme": "sommeil et consolidation",
+      "court": "Mazza et al., 2016",
+      "citation": "Mazza, S., Gerbier, E., Gustin, M.-P., Kasikci, Z., Koenig, O., Toppino, T. C., & Magnin, M. (2016). Relearn faster and retain longer: Along with practice, sleep makes perfect. Psychological Science, 27(10), 1321–1330.",
+      "doi": "10.1177/0956797616659930",
+      "etabli": "Des personnes qui ont dormi entre deux séances de vocabulaire (le soir puis le lendemain matin) ont eu besoin d'environ deux fois moins d'essais pour réapprendre, et se souvenaient mieux une semaine et six mois plus tard, que celles qui ont fait les deux séances dans la même journée.",
+      "limites": "Paires de mots étrangers, une quarantaine de participants, deux séances à 12 heures d'écart.",
+      "chiffres": [
+        "deux fois moins d'essais",
+        "half as many tries",
+        "about half",
+        "six mois",
+        "6 mois",
+        "six months",
+        "6 months",
+        "12 heures",
+        "12 hours",
+        "une semaine",
+        "a week",
+        "one week"
+      ]
+    },
+    {
+      "id": "dewar-2012",
+      "mecanisme": "repos éveillé après l'apprentissage",
+      "court": "Dewar et al., 2012",
+      "citation": "Dewar, M., Alber, J., Butler, C., Cowan, N., & Della Sala, S. (2012). Brief wakeful resting boosts new memories over the long term. Psychological Science, 23(9), 955–960.",
+      "doi": "10.1177/0956797612441220",
+      "etabli": "Rester 10 minutes au calme, les yeux fermés, juste après avoir écouté une histoire aide à s'en souvenir, peu après et encore 7 jours plus tard, par rapport à 10 minutes passées sur un jeu des différences.",
+      "limites": "Participants âgés de 61 à 87 ans, petits effectifs, histoires courtes. Formuler prudemment pour un public étudiant (« chez des adultes »).",
+      "chiffres": [
+        "10 minutes",
+        "7 jours",
+        "7 days",
+        "seven days",
+        "une semaine",
+        "a week"
+      ]
+    },
+    {
+      "id": "mcgeoch-1932",
+      "mecanisme": "interférence",
+      "court": "McGeoch, 1932",
+      "citation": "McGeoch, J. A. (1932). Forgetting and the law of disuse. Psychological Review, 39(4), 352–370.",
+      "doi": "10.1037/h0069819",
+      "etabli": "On n'oublie pas seulement parce que le temps passe : ce qu'on apprend ensuite entre en concurrence avec le souvenir (interférence rétroactive).",
+      "limites": "Article théorique appuyé sur des expériences de listes.",
+      "chiffres": []
+    },
+    {
+      "id": "underwood-1957",
+      "mecanisme": "interférence",
+      "court": "Underwood, 1957",
+      "citation": "Underwood, B. J. (1957). Interference and forgetting. Psychological Review, 64(1), 49–60.",
+      "doi": "10.1037/h0044616",
+      "etabli": "Une grande part de l'oubli d'une liste vient des listes apprises AVANT elle (interférence proactive) : plus on a appris de choses semblables, plus la nouvelle s'oublie vite.",
+      "limites": "Listes de syllabes en laboratoire ; l'effet est d'autant plus fort que les contenus se ressemblent.",
+      "chiffres": []
+    },
+    {
+      "id": "scoville-milner-1957",
+      "mecanisme": "hippocampe",
+      "court": "Scoville & Milner, 1957",
+      "citation": "Scoville, W. B., & Milner, B. (1957). Loss of recent memory after bilateral hippocampal lesions. Journal of Neurology, Neurosurgery, and Psychiatry, 20(1), 11–21.",
+      "doi": "10.1136/jnnp.20.1.11",
+      "etabli": "Après l'ablation des deux hippocampes (et des zones voisines), le patient H.M. ne pouvait plus former de nouveaux souvenirs durables, alors que son intelligence et beaucoup de souvenirs anciens étaient préservés : l'hippocampe est indispensable pour fixer de nouveaux souvenirs.",
+      "limites": "Cas clinique ; la lésion touchait aussi des structures voisines du lobe temporal médian. Ne pas dire que l'hippocampe « stocke » tous les souvenirs.",
+      "chiffres": []
+    },
+    {
+      "id": "bjork-1994",
+      "mecanisme": "difficultés désirables",
+      "court": "Bjork, 1994",
+      "citation": "Bjork, R. A. (1994). Memory and metamemory considerations in the training of human beings. In J. Metcalfe & A. P. Shimamura (Eds.), Metacognition: Knowing about knowing (pp. 185–205). Cambridge, MA : MIT Press.",
+      "doi": null,
+      "etabli": "Ce qui rend l'apprentissage plus difficile sur le moment (espacer, varier, se tester) mène souvent à un meilleur souvenir à long terme ; la facilité pendant l'apprentissage est un mauvais indicateur de ce qu'on retiendra.",
+      "limites": "Chapitre de synthèse. Toutes les difficultés ne sont pas « désirables » : seulement celles qui obligent à récupérer ou à reconstruire.",
+      "chiffres": []
+    },
+    {
+      "id": "dunlosky-2013",
+      "mecanisme": "synthèse des techniques",
+      "court": "Dunlosky et al., 2013",
+      "citation": "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques: Promising directions from cognitive and educational psychology. Psychological Science in the Public Interest, 14(1), 4–58.",
+      "doi": "10.1177/1529100612453266",
+      "etabli": "Revue de dix techniques : se tester et répartir ses révisions dans le temps sont jugées les plus utiles ; surligner et relire font partie des moins utiles.",
+      "limites": "Jugement d'utilité par les auteurs à partir de la littérature, pas une expérience unique.",
+      "chiffres": [
+        "dix techniques",
+        "ten techniques",
+        "10 techniques"
+      ],
+      "appui": true
+    },
+    {
+      "id": "pashler-2008",
+      "mecanisme": "neuromythe : styles d'apprentissage",
+      "court": "Pashler et al., 2008",
+      "citation": "Pashler, H., McDaniel, M., Rohrer, D., & Bjork, R. (2008). Learning styles: Concepts and evidence. Psychological Science in the Public Interest, 9(3), 105–119.",
+      "doi": "10.1111/j.1539-6053.2009.01038.x",
+      "etabli": "Il n'y a pas de preuve solide qu'adapter l'enseignement au « style d'apprentissage » préféré (visuel, auditif…) améliore l'apprentissage.",
+      "limites": "À citer seulement pour démonter le mythe.",
+      "chiffres": [],
+      "appui": true
+    },
+    {
+      "id": "dekker-2012",
+      "mecanisme": "neuromythes",
+      "court": "Dekker et al., 2012",
+      "citation": "Dekker, S., Lee, N. C., Howard-Jones, P., & Jolles, J. (2012). Neuromyths in education: Prevalence and predictors of misconceptions among teachers. Frontiers in Psychology, 3, 429.",
+      "doi": "10.3389/fpsyg.2012.00429",
+      "etabli": "Beaucoup d'enseignants croient à des neuromythes (styles d'apprentissage, cerveau gauche / cerveau droit…), y compris parmi ceux qui s'intéressent au cerveau.",
+      "limites": "Enquête au Royaume-Uni et aux Pays-Bas. À citer seulement pour démonter un mythe.",
+      "chiffres": [],
+      "appui": true
+    },
+    {
+      "id": "karpicke-roediger-2007",
+      "mecanisme": "moment de la première récupération",
+      "court": "Karpicke & Roediger, 2007",
+      "citation": "Karpicke, J. D., & Roediger, H. L., III (2007). Expanding retrieval practice promotes short-term retention, but equally spaced retrieval enhances long-term retention. Journal of Experimental Psychology: Learning, Memory, and Cognition, 33(4), 704–719.",
+      "doi": "10.1037/0278-7393.33.4.704",
+      "etabli": "Avec des paires de mots, des tests à intervalles croissants aidaient 10 minutes après l'apprentissage, mais deux jours plus tard des tests à intervalles égaux donnaient un meilleur souvenir. Le facteur décisif pour le long terme : attendre un peu avant le PREMIER test (le rendre plus difficile) plutôt que de se tester tout de suite ; l'espacement des tests suivants comptait peu.",
+      "limites": "Vocabulaire (paires de mots), étudiants, délai final de deux jours. Les travaux suivants sur intervalles croissants vs égaux sont mitigés : ne pas affirmer qu'un calendrier précis est « le bon ».",
+      "chiffres": ["10 minutes", "deux jours", "2 jours", "two days", "2 days"]
+    },
+    {
+      "id": "rawson-dunlosky-2011",
+      "mecanisme": "réapprentissage successif",
+      "court": "Rawson & Dunlosky, 2011",
+      "citation": "Rawson, K. A., & Dunlosky, J. (2011). Optimizing schedules of retrieval practice for durable and efficient learning: How much is enough? Journal of Experimental Psychology: General, 140(3), 283–302.",
+      "doi": "10.1037/a0023956",
+      "etabli": "Des étudiants apprenaient des définitions de notions par récupération. Réussir une définition de plus en plus de fois dans la même séance apporte de moins en moins ; la ramener dans des séances de réapprentissage espacées (plusieurs jours d'écart) pèse beaucoup sur le souvenir à long terme, et chaque réapprentissage va plus vite que l'apprentissage initial.",
+      "limites": "Définitions de notions de cours, étudiants. Ne pas citer de nombre « idéal » de rappels ou de séances.",
+      "chiffres": []
+    },
+    {
+      "id": "rogowsky-2015",
+      "mecanisme": "neuromythe : styles d'apprentissage (test expérimental)",
+      "court": "Rogowsky, Calhoun & Tallal, 2015",
+      "citation": "Rogowsky, B. A., Calhoun, B. M., & Tallal, P. (2015). Matching learning style to instructional method: Effects on comprehension. Journal of Educational Psychology, 107(1), 64–78.",
+      "doi": "10.1037/a0037478",
+      "etabli": "Des adultes qui se disaient « auditifs » ou « visuels » ont appris le même contenu en livre audio ou en texte numérique. Leur préférence ne prédisait ni leur aptitude réelle (écoute ou lecture), ni un meilleur résultat quand le format correspondait à leur style, au test immédiat comme au test différé.",
+      "limites": "Adultes diplômés, compréhension d'un texte non romanesque, deux modalités seulement (audio / texte). Ne dit pas que les préférences n'existent pas : seulement qu'adapter le format au style ne fait pas mieux apprendre.",
+      "chiffres": []
+    },
+    {
+      "id": "nestojko-2014",
+      "mecanisme": "s'attendre à enseigner",
+      "court": "Nestojko et al., 2014",
+      "citation": "Nestojko, J. F., Bui, D. C., Kornell, N., & Bjork, E. L. (2014). Expecting to teach enhances learning and organization of knowledge in free recall of text passages. Memory & Cognition, 42(7), 1038–1048.",
+      "doi": "10.3758/s13421-014-0416-z",
+      "etabli": "Des étudiants qui lisaient un texte en pensant devoir l'enseigner ensuite (alors qu'au final tout le monde passait un test, personne n'enseignait) s'en rappelaient davantage, de façon mieux organisée, et répondaient mieux aux questions sur les points principaux que ceux qui se préparaient à un test.",
+      "limites": "Test peu après la lecture ; personne n'a réellement enseigné. Un autre travail (Fiorella & Mayer, 2013) trouve que cet avantage s'efface une semaine après si on n'enseigne pas vraiment.",
+      "chiffres": []
+    },
+    {
+      "id": "fiorella-mayer-2013",
+      "mecanisme": "apprendre en enseignant",
+      "court": "Fiorella & Mayer, 2013",
+      "citation": "Fiorella, L., & Mayer, R. E. (2013). The relative benefits of learning by teaching and teaching expectancy. Contemporary Educational Psychology, 38(4), 281–288.",
+      "doi": "10.1016/j.cedpsych.2013.06.001",
+      "etabli": "Des étudiants ont étudié une leçon sur l'effet Doppler. Se préparer à enseigner aidait au test immédiat ; une semaine après, seuls ceux qui avaient réellement enseigné la leçon (en l'expliquant face caméra) gardaient l'avantage.",
+      "limites": "Une leçon de physique, étudiants, enseignement filmé sans vrai public. Ne pas citer de taille d'effet.",
+      "chiffres": ["une semaine", "a week", "one week"]
+    },
+    {
+      "id": "koh-2018",
+      "mecanisme": "apprendre en enseignant (récupération)",
+      "court": "Koh, Lee & Lim, 2018",
+      "citation": "Koh, A. W. L., Lee, S. C., & Lim, S. W. H. (2018). The learning benefits of teaching: A retrieval practice hypothesis. Applied Cognitive Psychology, 32(3), 401–410.",
+      "doi": "10.1002/acp.3410",
+      "etabli": "Expliquer une leçon face caméra SANS ses notes aidait à mieux la comprendre une semaine après ; l'expliquer en lisant un script n'apportait pas cet avantage. Selon les auteurs, le bénéfice d'enseigner vient surtout du fait de devoir aller chercher l'information dans sa mémoire.",
+      "limites": "Une leçon (effet Doppler), pas de vrai public ni d'interaction. L'explication par la seule récupération reste discutée (revue de Kobayashi, 2022).",
+      "chiffres": ["une semaine", "a week", "one week"]
+    },
+    {
+      "id": "chi-1994",
+      "mecanisme": "auto-explication",
+      "court": "Chi et al., 1994",
+      "citation": "Chi, M. T. H., de Leeuw, N., Chiu, M.-H., & LaVancher, C. (1994). Eliciting self-explanations improves understanding. Cognitive Science, 18(3), 439–477.",
+      "doi": "10.1016/0364-0213(94)90016-7",
+      "etabli": "Des collégiens à qui l'on demandait de s'expliquer à eux-mêmes chaque phrase d'un texte sur la circulation sanguine progressaient davantage entre le test avant et le test après la lecture que ceux qui lisaient le texte deux fois. Ceux qui s'expliquaient le plus construisaient tous le bon modèle du système.",
+      "limites": "Très petits effectifs (une vingtaine d'élèves de 4e), un seul texte de biologie. Formuler prudemment (« dans une petite étude »).",
+      "chiffres": []
+    }
+  ]
+}

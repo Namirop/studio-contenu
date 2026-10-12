@@ -1,9 +1,12 @@
 // lib/gabarit.mjs
-// Schéma d'un carrousel (le contenu texte des slides) et validation.
-// Six slides par défaut : couverture, 2–5 « technique », fin. Chaque champ multi-lignes accepte
-// soit une chaîne, soit un tableau de lignes (retours à la ligne voulus par le design).
+// Schéma d'un carrousel (le contenu texte des slides) et validation. Deux gabarits :
+// - "memo" (défaut, inchangé) : couverture, 1–5 « technique », fin ;
+// - "science" : couverture, 3–5 « mecanisme » (un mécanisme de la mémoire, avec ses références), fin.
+// Chaque champ multi-lignes accepte soit une chaîne, soit un tableau de lignes (retours à la ligne
+// voulus par le design). `langue` (fr | en) et `gabarit` sont portés par le JSON du carrousel.
 
 import { z } from "zod";
+import { LANGUES, TYPES } from "./langue.mjs";
 
 // Une chaîne OU un tableau de lignes → toujours normalisé en tableau de lignes.
 const Lignes = z
@@ -15,13 +18,15 @@ const Lignes = z
 const Image = z
   .object({
     consigne: z.string().optional(), // brief visuel propre à CETTE slide
-    requetes: z.array(z.string()).optional(), // requêtes de recherche
+    requetes: z.array(z.string()).optional(), // requêtes de recherche (banques photo)
+    commons: z.array(z.string()).optional(), // requêtes Wikimedia Commons (type science)
     chemin: z.string().optional(), // photo retenue (chemin local, fond du rendu)
     choisie: z.string().nullable().optional(), // id de la candidate retenue
     candidates: z.array(z.any()).optional(), // pool classé (id, source, apercu, rendu, auteur, note…)
   })
   .catchall(z.any());
 
+// --- Gabarit memo (inchangé) ---------------------------------------------------------------------
 const Couverture = z.object({
   type: z.literal("couverture"),
   nombre: z.string().min(1),
@@ -48,36 +53,106 @@ const Fin = z.object({
   image: Image.optional(),
 });
 
-const Slide = z.discriminatedUnion("type", [Couverture, Technique, Fin]);
+// --- Gabarit science -----------------------------------------------------------------------------
+const CouvertureScience = z.object({
+  type: z.literal("couverture"),
+  titre: Lignes,
+  image: Image.optional(),
+});
 
-export const Carrousel = z
-  .object({
-    sujet: z.string().min(1),
-    // Métadonnées facultatives (rédaction, cible…), tolérées et ignorées au rendu.
-    cible: z.string().optional(),
-    description: z.string().optional(),
-    slides: z.array(Slide).min(3),
-  })
-  .superRefine((c, ctx) => {
-    const s = c.slides;
-    if (s[0]?.type !== "couverture") {
-      ctx.addIssue({ code: "custom", path: ["slides", 0], message: "la première slide doit être une couverture" });
-    }
-    if (s.at(-1)?.type !== "fin") {
-      ctx.addIssue({ code: "custom", path: ["slides", s.length - 1], message: "la dernière slide doit être une fin" });
-    }
-    const techniques = s.slice(1, -1);
-    if (techniques.length < 1) ctx.addIssue({ code: "custom", path: ["slides"], message: "au moins une slide « technique »" });
-    for (let i = 0; i < techniques.length; i++) {
-      if (techniques[i].type !== "technique") {
-        ctx.addIssue({ code: "custom", path: ["slides", i + 1], message: "les slides du milieu doivent être de type « technique »" });
+const Mecanisme = z.object({
+  type: z.literal("mecanisme"),
+  numero: z.number().int().min(1).max(9),
+  nom: z.string().min(1), // nom court du mécanisme (étiquette mono)
+  titre: Lignes, // l'effet observable, en une phrase
+  corps: z.string().min(1), // ce qu'on a observé + ce que ça change ; *mots* soulignés
+  refs: z.array(z.string().min(1)).min(1).max(3), // ids de science/references.json
+  image: Image.optional(),
+});
+
+// Slide produit, placée juste après le mécanisme que Kairn fait à la place de l'utilisateur.
+// Deux captures de l'appli (dépôt, question) + la règle de planification en deux lignes.
+const KairnScience = z.object({
+  type: z.literal("kairn"),
+  renvoi: z.number().int().min(1).max(9), // numéro du mécanisme que Kairn fait à ta place
+  titre: Lignes, // « Kairn fait le #2 à ta place. »
+  depot: z.string().min(1), // légende de la capture de dépôt
+  question: z.string().min(1), // légende de la capture de question
+  rate: z.string().min(1), // ce qui se passe quand on se trompe
+  reussi: z.string().min(1), // ce qui se passe quand on a juste
+  image: Image.optional(),
+});
+
+const FinScience = z.object({
+  type: z.literal("fin"),
+  titre: Lignes,
+  paragraphe: z.string().min(1), // la phrase Kairn
+  lien: z.string().min(1).default("kairn.me"),
+  image: Image.optional(),
+});
+
+const SLIDES = {
+  memo: z.discriminatedUnion("type", [Couverture, Technique, Fin]),
+  science: z.discriminatedUnion("type", [CouvertureScience, Mecanisme, KairnScience, FinScience]),
+};
+const MILIEU = { memo: "technique", science: "mecanisme" };
+const BORNES = { memo: [1, 99], science: [3, 5] }; // nombre de slides « milieu » (hors slide Kairn)
+const SLIDES_MAX = { memo: 99, science: 7 };
+
+function schema(gabarit) {
+  return z
+    .object({
+      sujet: z.string().min(1),
+      gabarit: z.enum(TYPES).default("memo"),
+      langue: z.enum(LANGUES).default("fr"),
+      // Métadonnées facultatives (rédaction, cible…), tolérées et ignorées au rendu.
+      cible: z.string().optional(),
+      description: z.string().optional(),
+      slides: z.array(SLIDES[gabarit]).min(3),
+    })
+    .superRefine((c, ctx) => {
+      const s = c.slides;
+      if (s[0]?.type !== "couverture") {
+        ctx.addIssue({ code: "custom", path: ["slides", 0], message: "la première slide doit être une couverture" });
       }
-    }
-  });
+      if (s.at(-1)?.type !== "fin") {
+        ctx.addIssue({ code: "custom", path: ["slides", s.length - 1], message: "la dernière slide doit être une fin" });
+      }
+      if (s.length > SLIDES_MAX[gabarit]) {
+        ctx.addIssue({ code: "custom", path: ["slides"], message: `${SLIDES_MAX[gabarit]} slides au maximum (${s.length})` });
+      }
+      const milieu = s.slice(1, -1);
+      const kairn = milieu.filter((x) => x.type === "kairn");
+      const mecas = milieu.filter((x) => x.type !== "kairn");
+      const [min, max] = BORNES[gabarit];
+      if (mecas.length < min || mecas.length > max) {
+        ctx.addIssue({ code: "custom", path: ["slides"], message: `${min} à ${max} slides « ${MILIEU[gabarit]} » attendues (${mecas.length})` });
+      }
+      for (let i = 0; i < milieu.length; i++) {
+        if (milieu[i].type !== MILIEU[gabarit] && milieu[i].type !== "kairn") {
+          ctx.addIssue({ code: "custom", path: ["slides", i + 1], message: `les slides du milieu doivent être de type « ${MILIEU[gabarit]} »` });
+        }
+      }
+      // Slide Kairn : une seule, juste après le mécanisme auquel elle renvoie.
+      if (kairn.length > 1) ctx.addIssue({ code: "custom", path: ["slides"], message: "une seule slide « kairn »" });
+      const ik = s.findIndex((x) => x.type === "kairn");
+      if (ik !== -1) {
+        const avant = s[ik - 1];
+        if (avant?.type !== "mecanisme" || avant.numero !== s[ik].renvoi) {
+          ctx.addIssue({ code: "custom", path: ["slides", ik], message: `la slide « kairn » doit suivre directement le mécanisme #${s[ik].renvoi}` });
+        }
+      }
+    });
+}
 
-/** Lit et valide un fichier JSON de carrousel. Rend l'objet normalisé (lignes en tableaux). */
+export const Carrousel = schema("memo");
+export const CarrouselScience = schema("science");
+
+/** Lit et valide un objet carrousel (le gabarit vient de `brut.gabarit`, « memo » par défaut). */
 export function validerCarrousel(brut) {
-  const r = Carrousel.safeParse(brut);
+  const gabarit = brut?.gabarit ?? "memo";
+  if (!TYPES.includes(gabarit)) throw new Error(`carrousel invalide : gabarit inconnu « ${gabarit} »`);
+  const r = (gabarit === "science" ? CarrouselScience : Carrousel).safeParse(brut);
   if (!r.success) {
     const details = r.error.issues.map((i) => `  - ${i.path.join(".")} : ${i.message}`).join("\n");
     throw new Error(`carrousel invalide :\n${details}`);

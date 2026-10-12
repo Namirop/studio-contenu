@@ -1,21 +1,35 @@
-// lib/sortie.mjs — écriture du dossier de sortie (slides.json, description.txt, credits.txt).
+// lib/sortie.mjs — écriture du dossier de sortie (slides.json, description.txt, credits.txt et,
+// pour le type science, sources.md). Les sorties sont rangées par langue : sorties/<langue>/….
 
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { chargerReferences, controlerScience } from "./references.mjs";
 
 /** Slug de sujet pour un nom de dossier : minuscules, sans accents, tirets. */
 export function slug(sujet) {
   return String(sujet)
     .normalize("NFD").replace(/[̀-ͯ]/g, "")
     .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")
-    .slice(0, 50) || "carrousel";
+    .replace(/^(.{0,60})(-.*)?$/, "$1") // coupe à 60 caractères au plus, sur une limite de mot
+    .slice(0, 60) || "carrousel";
 }
 
 export function nomDossier(date, sujet) {
   return `${date}-${slug(sujet)}`;
 }
 
-/** credits.txt : photographe et lien de chaque image retenue. */
+/** Dossier de sortie d'un carrousel : sorties/<langue>/<date>-<sujet>. */
+export function dossierSortie(racine, langue, date, sujet) {
+  return join(racine, "sorties", langue, nomDossier(date, sujet));
+}
+
+const SOURCES_IMAGES = {
+  unsplash: "Photos via Unsplash (unsplash.com).",
+  pexels: "Photos via Pexels (pexels.com).",
+  commons: "Illustrations via Wikimedia Commons (commons.wikimedia.org), licences indiquées par image.",
+};
+
+/** credits.txt : auteur, licence (Commons) et lien de chaque image retenue. */
 function texteCredits(carrousel) {
   const lignes = ["Crédits photos", "=============="];
   const parSource = new Set();
@@ -26,20 +40,79 @@ function texteCredits(carrousel) {
     if (!c) return;
     parSource.add(c.source);
     const lien = c.lienPhoto || c.lienAuteur || "";
-    lignes.push(`Slide ${i + 1} — ${c.auteur} (${c.source})${lien ? ` — ${lien}` : ""}`);
+    const licence = c.licence ? `, ${c.licence}` : "";
+    lignes.push(`Slide ${i + 1} — ${c.auteur} (${c.source}${licence})${lien ? ` — ${lien}` : ""}`);
   });
   lignes.push("");
-  if (parSource.has("unsplash")) lignes.push("Photos via Unsplash (unsplash.com).");
-  if (parSource.has("pexels")) lignes.push("Photos via Pexels (pexels.com).");
+  for (const s of ["unsplash", "pexels", "commons"]) if (parSource.has(s)) lignes.push(SOURCES_IMAGES[s]);
   return lignes.join("\n") + "\n";
 }
 
+const lignesTexte = (v) => (Array.isArray(v) ? v.join(" ") : v || "");
+const sansMarques = (s) => String(s || "").replace(/\*([^*]+)\*/g, "$1");
+
+/** sources.md : pour chaque slide, l'affirmation et la référence qui la soutient (à relire avant publication). */
+export function texteSources(carrousel, racine) {
+  const biblio = chargerReferences(racine);
+  const { erreurs, alertes } = controlerScience(carrousel, racine);
+  const out = [
+    `# Sources — ${carrousel.sujet} (${carrousel.langue})`,
+    "",
+    "À relire avant publication. Pour chaque slide : ce qu'elle affirme (texte tel que publié), la",
+    "référence qui le soutient, ce que cette référence établit et ce qu'il ne faut pas en tirer.",
+    "Bibliographie fermée : `science/references.json` (DOI vérifiés par `scripts/verifier-references.mjs`).",
+    "",
+  ];
+  const citees = new Map();
+  carrousel.slides.forEach((s, i) => {
+    const n = i + 1;
+    if (s.type === "couverture") {
+      out.push(`## Slide ${n} — couverture`, "", `> ${lignesTexte(s.titre)}`, "",
+        "Accroche, pas d'affirmation à sourcer en propre : chaque mécanisme annoncé est sourcé sur sa slide.", "");
+      return;
+    }
+    if (s.type === "kairn") {
+      out.push(`## Slide ${n} — Kairn (reprend le #${s.renvoi})`, "",
+        `> ${lignesTexte(s.titre)} ${sansMarques(s.depot)} / ${sansMarques(s.question)} / ${sansMarques(s.rate)} / ${sansMarques(s.reussi)}`, "",
+        "Slide produit : elle décrit ce que fait l'app (dépôt, questions, répétition espacée FSRS : une question",
+        "ratée revient plus tôt, réussie revient plus tard — voir PRODUCT.md de l'app). Ce n'est pas une",
+        "affirmation scientifique et elle ne s'appuie sur aucune étude.", "");
+      return;
+    }
+    if (s.type === "fin") {
+      out.push(`## Slide ${n} — fin`, "", `> ${lignesTexte(s.titre)} ${sansMarques(s.paragraphe)}`, "",
+        "Le titre résume les slides précédentes (mêmes sources). La phrase Kairn décrit ce que fait",
+        "l'app : ce n'est pas une affirmation scientifique et elle ne s'appuie sur aucune étude.", "");
+      return;
+    }
+    out.push(`## Slide ${n} — ${String(s.numero).padStart(2, "0")} · ${s.nom}`, "",
+      `> **${lignesTexte(s.titre)}** ${sansMarques(s.corps)}`, "");
+    for (const id of s.refs || []) {
+      const r = biblio.get(id);
+      if (!r) { out.push(`- **Référence inconnue : \`${id}\`** (hors bibliographie, à corriger).`, ""); continue; }
+      citees.set(id, r);
+      out.push(`**${r.court}** — ${r.citation}${r.doi ? ` https://doi.org/${r.doi}` : ""}`, "",
+        `- Ce que la référence établit : ${r.etabli}`,
+        `- Limites (à ne pas dépasser) : ${r.limites}`,
+        `- Chiffres citables : ${r.chiffres.length ? r.chiffres.join(", ") : "aucun"}`, "");
+    }
+  });
+  out.push("## Contrôle automatique", "");
+  if (!erreurs.length && !alertes.length) out.push("Aucune erreur ni alerte (références connues, aucun chiffre hors source, aucun neuromythe détecté).");
+  for (const e of erreurs) out.push(`- ERREUR : ${e}`);
+  for (const a of alertes) out.push(`- alerte : ${a}`);
+  out.push("", "## Bibliographie", "");
+  for (const r of citees.values()) out.push(`- ${r.citation}${r.doi ? ` https://doi.org/${r.doi}` : ""}`);
+  return out.join("\n") + "\n";
+}
+
 /**
- * Écrit slides.json (état complet : contenu + images + candidates), description.txt, credits.txt.
- * slides.json est relu par la commande `remplacer` et par la génération de la planche.
+ * Écrit slides.json (état complet : contenu + images + candidates), description.txt, credits.txt
+ * et, pour le type science, sources.md. slides.json est relu par `images`, `remplacer` et la planche.
  */
-export function ecrireSortie(dossier, { carrousel, description }) {
+export function ecrireSortie(dossier, { carrousel, description, racine }) {
   writeFileSync(join(dossier, "slides.json"), JSON.stringify(carrousel, null, 2));
   if (description != null) writeFileSync(join(dossier, "description.txt"), description.trim() + "\n");
   writeFileSync(join(dossier, "credits.txt"), texteCredits(carrousel));
+  if (carrousel.gabarit === "science" && racine) writeFileSync(join(dossier, "sources.md"), texteSources(carrousel, racine));
 }

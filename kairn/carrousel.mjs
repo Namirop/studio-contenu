@@ -2,28 +2,34 @@
 // carrousel.mjs — générateur de carrousels TikTok/Instagram Kairn.
 //
 // Commandes :
-//   rediger   --sujet "..." [--cible "..."] [--nb 4]   Sonnet rédige le texte, PUIS S'ARRÊTE
+//   rediger   --sujet "..." [--cible "..."] [--nb 4] [--lang fr|en] [--type memo|science]
+//             Sonnet rédige le texte, PUIS S'ARRÊTE (validation humaine)
 //   images    <dossier>                                 images + rendu à partir d'un texte validé
-//   generer   <fichier.json> [--sujet "..."]            texte fourni → images (si besoin) + rendu
+//   generer   <fichier.json> [--sujet "..."] [--lang …] [--type …]   texte fourni → images (si besoin) + rendu
 //   remplacer <dossier> --slide N (--candidate K | --requete "...")   change une image, re-rend
 //
 // Options communes : --formats tiktok,instagram   --dry-run   --continuer (rediger → enchaîne images)
+// La langue et le type sont portés par slides.json : `images` et `remplacer` les relisent.
 
 import { readFileSync, existsSync, mkdirSync, copyFileSync } from "node:fs";
-import { join, dirname, extname, basename } from "node:path";
+import { join, dirname, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
 
 import { lireConfig, chargerEnv } from "./lib/config.mjs";
 import { creerBudget, usd } from "./lib/budget.mjs";
 import { validerCarrousel } from "./lib/gabarit.mjs";
-import { redigerCarrousel, consignesImages } from "./lib/redaction.mjs";
+import { lireLangue, verifierType } from "./lib/langue.mjs";
+import { redigerCarrousel, consignesImages, insererAvantHashtags } from "./lib/redaction.mjs";
 import { chercherCandidates, declencherTelechargement, telechargerImage } from "./lib/images.mjs";
+import { chercherCommons, telechargerCommons } from "./lib/commons.mjs";
 import { classerCandidates } from "./lib/classement.mjs";
-import { chargerHistorique, enregistrerUtilisees, candidatesPerso } from "./lib/historique.mjs";
+import { chargerHistorique, enregistrerUtilisees, candidatesPerso, chargerSujets, enregistrerSujet } from "./lib/historique.mjs";
+import { controlerScience } from "./lib/references.mjs";
 import { rendreCarrousel } from "./lib/rendu.mjs";
 import { ecrirePlanche } from "./lib/planche.mjs";
-import { ecrireSortie, nomDossier } from "./lib/sortie.mjs";
+import { ecrireSortie, dossierSortie } from "./lib/sortie.mjs";
+import { slideEnTexte } from "./lib/util.mjs";
 
 const RACINE = dirname(fileURLToPath(import.meta.url));
 const AUJOURDHUI = new Date().toISOString().slice(0, 10);
@@ -56,28 +62,38 @@ function contexte({ dryRun = false } = {}) {
     if (!cles.anthropic) err("ANTHROPIC_API_KEY absente (commun/.env). Nécessaire hors --dry-run.");
     client = new Anthropic({ apiKey: cles.anthropic });
   }
-  return { config, cles, prix, budget, client };
+  return { racine: RACINE, config, cles, prix, budget, client };
 }
+
+// Images générées par IA : exclues des banques (règle du type science, appliquée partout).
+const GENEREE = /\b(ai[- ]generated|generative ai|ai art|midjourney|stable diffusion|dall-?e)\b/i;
+// Comptes de marques sur les banques (Unsplash+) : pubs produit, parfois d'un concurrent, parfois générées.
+const MARQUE = /\b(microsoft|windows|copilot|linkedin|google|deepmind|openai|adobe|meta|samsung|apple|getty|shutterstock|istock)\b/i;
+const exclue = (c) => GENEREE.test(c.alt) || MARQUE.test(c.auteur);
 
 // --- Recherche + classement + sélection des images d'un carrousel ------------------------------
 async function choisirImages(carrousel, ctx) {
-  const { config, cles, budget } = ctx;
-  if (!cles.unsplash && !cles.pexels) {
+  const { config, cles } = ctx;
+  const science = carrousel.gabarit === "science";
+  if (!cles.unsplash && !cles.pexels && !science) {
     err("aucune clé d'images (UNSPLASH_ACCESS_KEY / PEXELS_API_KEY dans commun/.env).");
   }
-  const dejaVues = chargerHistorique(RACINE);
+  const dejaVues = chargerHistorique(RACINE, carrousel.langue);
   for (let i = 0; i < carrousel.slides.length; i++) {
     const slide = carrousel.slides[i];
+    if (slide.type === "kairn") continue; // captures de l'appli, pas de recherche d'image
     const requetes = slide.image?.requetes || [];
-    if (requetes.length === 0) { console.warn(`  ! slide ${i + 1} sans requêtes, sautée.`); continue; }
+    const commons = science ? slide.image?.commons || [] : [];
+    if (requetes.length === 0 && commons.length === 0) { console.warn(`  ! slide ${i + 1} sans requêtes, sautée.`); continue; }
     process.stdout.write(`  slide ${i + 1}/${carrousel.slides.length} : recherche… `);
-    const perso = candidatesPerso(RACINE, requetes);
-    const stock = await chercherCandidates(requetes, { cles, config, dejaVues });
-    const pool = [...perso, ...stock].slice(0, config.images.candidatesParSlide);
+    const perso = requetes.length ? candidatesPerso(RACINE, requetes) : [];
+    const stock = requetes.length ? await chercherCandidates(requetes, { cles, config, dejaVues }) : [];
+    const illus = commons.length ? await chercherCommons(commons, { dejaVues, plafond: slide.type === "couverture" ? 8 : 3 }) : [];
+    const pool = [...perso, ...illus, ...stock.filter((c) => !exclue(c))].slice(0, config.images.candidatesParSlide);
     if (pool.length < config.images.candidatesMin) {
       console.warn(`\n  ! slide ${i + 1} : ${pool.length} candidate(s) seulement (min ${config.images.candidatesMin}).`);
     }
-    const { ordre, notes } = await classerCandidates(slide, pool, slide.image?.consigne, ctx);
+    const { ordre, notes } = await classerCandidates(slide, pool, slide.image?.consigne, { ...ctx, gabarit: carrousel.gabarit });
     const choix = ordre[0];
     slide.image = {
       ...slide.image,
@@ -106,6 +122,11 @@ async function telechargerFonds(carrousel, dossier, ctx) {
         const dest = join(fonds, `${nom}${extname(c.rendu) || ".jpg"}`);
         copyFileSync(c.rendu, dest);
         img.chemin = dest;
+      } else if (c.source === "commons") {
+        const ext = (c.rendu.match(/\.(png|jpe?g)(?:$|\?)/i)?.[1] || "jpg").toLowerCase();
+        const dest = join(fonds, `${nom}.${ext === "jpeg" ? "jpg" : ext}`);
+        await telechargerCommons(c.rendu, dest);
+        img.chemin = dest;
       } else {
         const dest = join(fonds, `${nom}.jpg`);
         await telechargerImage(c.rendu, dest);
@@ -120,73 +141,111 @@ async function telechargerFonds(carrousel, dossier, ctx) {
 }
 
 // --- Rendu + planche + sorties ------------------------------------------------------------------
+/** Licence CC BY (Commons) : le crédit doit accompagner la publication → ligne dans la légende. */
+function crediterIllustrations(carrousel, description) {
+  if (description == null) return description;
+  const parAuteur = new Map();
+  for (const s of carrousel.slides) {
+    const c = (s.image?.candidates || []).find((x) => x.id === s.image?.choisie);
+    if (c?.licence && /^cc[ -]by|^attribution$/i.test(c.licence)) parAuteur.set(`${c.auteur} (${c.licence})`, true);
+  }
+  if (!parAuteur.size) return description;
+  const libelle = lireLangue(RACINE, carrousel.langue).description.illustrations;
+  return insererAvantHashtags(description, `${libelle} ${[...parAuteur.keys()].join(" ; ")}, via Wikimedia Commons.`);
+}
+
 async function rendreEtEcrire(carrousel, dossier, ctx, { description, formats }) {
   console.log("Rendu des PNG…");
   await rendreCarrousel(carrousel, { formats, dossier, traitement: "complet" });
-  ecrireSortie(dossier, { carrousel, description });
+  description = crediterIllustrations(carrousel, description);
+  ecrireSortie(dossier, { carrousel, description, racine: RACINE });
   const planche = ecrirePlanche(dossier, carrousel);
-  // Historique : marque les photos retenues comme utilisées.
+  // Historique de la langue : photos retenues marquées comme utilisées, sujet enregistré.
   const choisies = carrousel.slides
     .map((s) => (s.image?.candidates || []).find((c) => c.id === s.image?.choisie))
     .filter(Boolean);
-  enregistrerUtilisees(RACINE, choisies, carrousel.sujet, AUJOURDHUI);
+  enregistrerUtilisees(RACINE, choisies, carrousel.sujet, AUJOURDHUI, carrousel.langue);
+  enregistrerSujet(RACINE, carrousel.langue, {
+    sujet: carrousel.sujet,
+    type: carrousel.gabarit,
+    date: AUJOURDHUI,
+    dossier: dossier.replace(RACINE, "").replace(/^[\\/]+/, "").split("\\").join("/"),
+    ...(carrousel.gabarit === "science" ? { refs: [...new Set(carrousel.slides.flatMap((s) => s.refs || []))] } : {}),
+  });
   console.log(`\nOK → ${dossier}`);
   console.log(`Planche de revue : ${planche}`);
+  if (carrousel.gabarit === "science") console.log(`Sources à relire avant publication : ${join(dossier, "sources.md")}`);
   console.log(`Coût Claude : ${usd(ctx.budget.total())} (plafond ${usd(ctx.budget.plafond)}).`);
 }
 
 const formatsDe = (opts, config) =>
   opts.formats ? String(opts.formats).split(",").map((s) => s.trim()).filter(Boolean) : config.formats;
 
+const langueDe = (opts, defaut = "fr") => lireLangue(RACINE, opts.lang && opts.lang !== true ? opts.lang : defaut);
+const typeDe = (opts, defaut = "memo") => verifierType(opts.type && opts.type !== true ? opts.type : defaut);
+
+/** Type science : les erreurs du contrôle de rigueur bloquent la suite (images + rendu). */
+function exigerRigueur(carrousel, opts) {
+  if (carrousel.gabarit !== "science") return;
+  const { erreurs, alertes } = controlerScience(carrousel, RACINE);
+  for (const a of alertes) console.warn(`  alerte : ${a}`);
+  if (erreurs.length && !opts.forcer) {
+    err(`contrôle de rigueur :\n${erreurs.map((e) => `  - ${e}`).join("\n")}\nCorrige slides.json (ou --forcer si c'est voulu).`);
+  }
+}
+
 // --- Commande : rediger ------------------------------------------------------------------------
 async function cmdRediger(opts) {
   if (!opts.sujet) err("--sujet requis.");
   const dryRun = !!opts["dry-run"];
   const ctx = contexte({ dryRun });
+  const langue = langueDe(opts);
+  const type = typeDe(opts);
   const nb = opts.nb ? Number(opts.nb) : 4;
+  if (type === "science" && (nb < 3 || nb > 4)) err("type science : --nb 3 ou 4 (avec la slide Kairn : 6 ou 7 slides en tout).");
 
   if (dryRun) {
     const e = ctx.config.couts.estimationsUsd;
     const nbSlides = nb + 2;
     const total = e.redaction + e.redaction + e.classementParSlide * nbSlides;
-    console.log(`[dry-run] rédaction + consignes + classement (${nbSlides} slides) ≈ ${usd(total)} (plafond ${usd(ctx.budget.plafond)}).`);
+    console.log(`[dry-run] ${type}/${langue.code} : rédaction + consignes + classement (${nbSlides} slides) ≈ ${usd(total)} (plafond ${usd(ctx.budget.plafond)}).`);
     console.log("[dry-run] aucun appel effectué.");
     return;
   }
 
-  console.log(`Rédaction « ${opts.sujet} »…`);
-  const { carrousel, description } = await redigerCarrousel(
-    { sujet: opts.sujet, cible: opts.cible === true ? "" : opts.cible, nbTechniques: nb },
-    { racine: RACINE, ...ctx },
+  const sujetsDeja = chargerSujets(RACINE, langue.code).map((s) => `${s.sujet}${s.type ? ` (${s.type})` : ""}`);
+  console.log(`Rédaction « ${opts.sujet} » — type ${type}, langue ${langue.code}…`);
+  const { carrousel, description, controle } = await redigerCarrousel(
+    { sujet: opts.sujet, cible: opts.cible === true ? "" : opts.cible, nbTechniques: nb, langue, type, sujetsDeja },
+    ctx,
   );
 
   // Aperçu texte pour validation.
   console.log("\n=== TEXTE PROPOSÉ ===");
-  for (const s of carrousel.slides) {
-    if (s.type === "couverture") console.log(`\n[Couverture] ${s.nombre} ${[].concat(s.titre).join(" / ")}\n  ${s.sous_titre}`);
-    else if (s.type === "fin") console.log(`\n[Fin] ${[].concat(s.titre).join(" / ")}\n  ${s.ligne}\n  ${s.paragraphe}\n  ${s.lien}`);
-    else console.log(`\n[#${s.numero}] ${[].concat(s.instruction).join(" / ")}\n  → ${[].concat(s.reflexe).join(" / ")}\n  ${s.corps}`);
-  }
+  for (const s of carrousel.slides) console.log(`\n${slideEnTexte(s)}${s.refs ? `\n  refs : ${s.refs.join(", ")}` : ""}`);
   console.log(`\n[Description]\n${description}`);
+  for (const e of controle.erreurs) console.warn(`  ERREUR de rigueur : ${e}`);
+  for (const a of controle.alertes) console.warn(`  alerte : ${a}`);
   console.log(`\nCoût rédaction : ${usd(ctx.budget.total())}.`);
 
-  const dossier = join(RACINE, "sorties", nomDossier(AUJOURDHUI, opts.sujet));
+  const dossier = dossierSortie(RACINE, langue.code, AUJOURDHUI, opts.sujet);
   mkdirSync(dossier, { recursive: true });
-  ecrireSortie(dossier, { carrousel, description });
+  ecrireSortie(dossier, { carrousel, description, racine: RACINE });
 
   if (opts.continuer) {
     console.log("\n--continuer : enchaînement sur les images.");
+    exigerRigueur(carrousel, opts);
     await pipelineImages(carrousel, dossier, ctx, { description, formats: formatsDe(opts, ctx.config) });
   } else {
-    console.log(`\nTexte enregistré dans ${join(dossier, "slides.json")}.`);
+    console.log(`\nTexte enregistré dans ${join(dossier, "slides.json")}${type === "science" ? " (+ sources.md)" : ""}.`);
     console.log(`Valide/édite ce fichier, puis lance :  node carrousel.mjs images "${dossier}"`);
   }
 }
 
 // --- Sous-flux : consignes → images → fonds → rendu --------------------------------------------
 async function pipelineImages(carrousel, dossier, ctx, { description, formats }) {
-  const besoinConsignes = carrousel.slides.some((s) => !(s.image?.requetes?.length));
-  if (besoinConsignes) {
+  const aDesRequetes = (s) => s.image?.requetes?.length || s.image?.commons?.length;
+  if (carrousel.slides.some((s) => s.type !== "kairn" && !aDesRequetes(s))) {
     console.log("Consignes visuelles + requêtes…");
     await consignesImages(carrousel, ctx);
   }
@@ -205,11 +264,12 @@ async function cmdImages(opts) {
   const dryRun = !!opts["dry-run"];
   const ctx = contexte({ dryRun });
   const carrousel = validerCarrousel(JSON.parse(readFileSync(fichier, "utf8")));
+  exigerRigueur(carrousel, opts);
 
   if (dryRun) {
     const e = ctx.config.couts.estimationsUsd;
     const nbSlides = carrousel.slides.length;
-    const consignes = carrousel.slides.some((s) => !(s.image?.requetes?.length)) ? e.redaction : 0;
+    const consignes = carrousel.slides.some((s) => s.type !== "kairn" && !(s.image?.requetes?.length || s.image?.commons?.length)) ? e.redaction : 0;
     const total = consignes + e.classementParSlide * nbSlides;
     console.log(`[dry-run] ${consignes ? "consignes + " : ""}classement (${nbSlides} slides) ≈ ${usd(total)} (plafond ${usd(ctx.budget.plafond)}).`);
     console.log("[dry-run] aucune recherche, aucun rendu.");
@@ -226,13 +286,17 @@ async function cmdGenerer(opts) {
   const ctx = contexte({ dryRun: !!opts["dry-run"] });
   const brut = JSON.parse(readFileSync(fichier, "utf8"));
   if (opts.sujet) brut.sujet = opts.sujet;
+  brut.langue = langueDe(opts, brut.langue || "fr").code;
+  brut.gabarit = typeDe(opts, brut.gabarit || "memo");
   const carrousel = validerCarrousel(brut);
-  const sujet = carrousel.sujet;
-  const dossier = join(RACINE, "sorties", nomDossier(AUJOURDHUI, sujet));
+  const fin = carrousel.slides.at(-1);
+  if (fin?.type === "fin") fin.lien = lireLangue(RACINE, carrousel.langue).lien;
+  exigerRigueur(carrousel, opts);
+  const dossier = dossierSortie(RACINE, carrousel.langue, AUJOURDHUI, carrousel.sujet);
   mkdirSync(dossier, { recursive: true });
 
   const formats = formatsDe(opts, ctx.config);
-  const toutesImages = carrousel.slides.every((s) => s.image?.chemin && existsSync(s.image.chemin));
+  const toutesImages = carrousel.slides.every((s) => s.type === "kairn" || (s.image?.chemin && existsSync(s.image.chemin)));
   if (toutesImages) {
     // Rendu direct : toutes les photos sont déjà fournies (chemins locaux).
     if (opts["dry-run"]) { console.log("[dry-run] rendu direct, aucun appel payant."); return; }
@@ -242,14 +306,14 @@ async function cmdGenerer(opts) {
   }
   if (opts["dry-run"]) {
     const e = ctx.config.couts.estimationsUsd;
-    const consignes = carrousel.slides.some((s) => !(s.image?.requetes?.length)) ? e.redaction : 0;
+    const consignes = carrousel.slides.some((s) => s.type !== "kairn" && !(s.image?.requetes?.length || s.image?.commons?.length)) ? e.redaction : 0;
     console.log(`[dry-run] ${consignes ? "consignes + " : ""}classement (${carrousel.slides.length} slides) ≈ ${usd(consignes + e.classementParSlide * carrousel.slides.length)}.`);
     return;
   }
   await pipelineImages(carrousel, dossier, ctx, { description: brut.description || null, formats });
 }
 
-// --- Commande : remplacer <dossier> --slide N (--candidate K | --requete "...") -----------------
+// --- Commande : remplacer <dossier> --slide N (--candidate K | --requete "..." | --commons "...") --
 async function cmdRemplacer(opts) {
   const dossier = opts._[0];
   if (!dossier) err("dossier requis : node carrousel.mjs remplacer <dossier> --slide N ...");
@@ -262,25 +326,33 @@ async function cmdRemplacer(opts) {
   const slide = carrousel.slides[n - 1];
   if (!slide) err(`slide ${n} inexistante (carrousel de ${carrousel.slides.length} slides).`);
 
+  const nouvelle = (opts.requete && opts.requete !== true) || (opts.commons && opts.commons !== true);
   if (opts.candidate) {
     const k = Number(opts.candidate);
     const cand = (slide.image?.candidates || [])[k - 1];
     if (!cand) err(`candidate ${k} inexistante pour la slide ${n}.`);
     slide.image.choisie = cand.id;
     console.log(`Slide ${n} → candidate ${k} : ${cand.source} (${cand.auteur}).`);
-  } else if (opts.requete && opts.requete !== true) {
-    console.log(`Slide ${n} : nouvelle recherche « ${opts.requete} »…`);
-    const dejaVues = chargerHistorique(RACINE);
-    const perso = candidatesPerso(RACINE, [opts.requete]);
-    const stock = await chercherCandidates([opts.requete], { cles: ctx.cles, config: ctx.config, dejaVues });
-    const pool = [...perso, ...stock].slice(0, ctx.config.images.candidatesParSlide);
+  } else if (nouvelle) {
+    const dejaVues = chargerHistorique(RACINE, carrousel.langue);
+    let pool;
+    if (opts.commons && opts.commons !== true) {
+      console.log(`Slide ${n} : nouvelle recherche Wikimedia Commons « ${opts.commons} »…`);
+      pool = await chercherCommons([opts.commons], { dejaVues, plafond: ctx.config.images.candidatesParSlide });
+    } else {
+      console.log(`Slide ${n} : nouvelle recherche « ${opts.requete} »…`);
+      const perso = candidatesPerso(RACINE, [opts.requete]);
+      const stock = await chercherCandidates([opts.requete], { cles: ctx.cles, config: ctx.config, dejaVues });
+      pool = [...perso, ...stock.filter((c) => !exclue(c))].slice(0, ctx.config.images.candidatesParSlide);
+    }
     if (pool.length === 0) err("aucune image trouvée pour cette requête.");
-    const { ordre, notes } = await classerCandidates(slide, pool, slide.image?.consigne, ctx);
+    const { ordre, notes } = await classerCandidates(slide, pool, slide.image?.consigne, { ...ctx, gabarit: carrousel.gabarit });
+    slide.image = slide.image || {};
     slide.image.candidates = ordre.map((c) => ({ ...c, note: notes.get(c.id)?.note ?? null, raison: notes.get(c.id)?.raison || "" }));
     slide.image.choisie = ordre[0]?.id || null;
     console.log(`Slide ${n} → ${ordre[0]?.source} (${ordre[0]?.auteur}).`);
   } else {
-    err("préciser --candidate K ou --requete \"...\".");
+    err("préciser --candidate K, --requete \"...\" ou --commons \"...\".");
   }
 
   // Re-télécharge le fond de cette slide, puis re-rend tout le carrousel (sans coût API supplémentaire).
@@ -293,12 +365,13 @@ async function cmdRemplacer(opts) {
 // --- Dispatch ----------------------------------------------------------------------------------
 const AIDE = `carrousel.mjs — générateur de carrousels Kairn
 
-  node carrousel.mjs rediger   --sujet "..." [--cible "..."] [--nb 4] [--continuer]
+  node carrousel.mjs rediger   --sujet "..." [--cible "..."] [--nb 4] [--lang fr|en] [--type memo|science] [--continuer]
   node carrousel.mjs images    <dossier>
-  node carrousel.mjs generer   <fichier.json> [--sujet "..."]
-  node carrousel.mjs remplacer <dossier> --slide N (--candidate K | --requete "...")
+  node carrousel.mjs generer   <fichier.json> [--sujet "..."] [--lang fr|en] [--type memo|science]
+  node carrousel.mjs remplacer <dossier> --slide N (--candidate K | --requete "..." | --commons "...")
 
-  Options : --formats tiktok,instagram   --dry-run
+  Options : --formats tiktok,instagram   --dry-run   --forcer (passe outre le contrôle de rigueur science)
+  Défauts : --lang fr, --type memo. Sorties dans sorties/<langue>/.
 `;
 
 async function main() {

@@ -1,5 +1,5 @@
 // lib/planche.mjs
-// planche.html : les six slides rendues côte à côte, et sous chacune ses autres candidates.
+// planche.html : les slides rendues côte à côte, et sous chacune ses autres candidates.
 // Page de revue interne (sobre) — sert à valider les photos et à repérer un remplacement.
 
 import { writeFileSync } from "node:fs";
@@ -19,7 +19,7 @@ function colonneSlide(slide, i) {
       <img src="${ech(c.apercu)}" alt="">
       <figcaption>
         <span class="k">candidate ${k + 1}</span>
-        <span class="src">${ech(c.source)} · ${ech(c.auteur)}</span>
+        <span class="src">${ech(c.source)} · ${ech(c.auteur)}${c.licence ? ` · ${ech(c.licence)}` : ""}</span>
         ${c.note != null ? `<span class="note">note ${ech(c.note)}/10</span>` : ""}
         <code>--slide ${i + 1} --candidate ${k + 1}</code>
       </figcaption>
@@ -48,7 +48,7 @@ export function ecrirePlanche(dossier, carrousel) {
   h1 { font-size: 20px; font-weight: 700; margin: 0 0 4px; }
   .sujet { color: #c6de85; }
   .aide { color: #9a958b; margin: 0 0 24px; font-size: 13px; }
-  .grille { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+  .grille { display: grid; grid-template-columns: repeat(${carrousel.slides.length}, 1fr); gap: 18px; }
   @media (max-width: 1200px) { .grille { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 640px) { .grille { grid-template-columns: repeat(2, 1fr); } }
   .col h2 { font-size: 13px; font-weight: 600; color: #9a958b; text-transform: uppercase;
@@ -68,7 +68,7 @@ export function ecrirePlanche(dossier, carrousel) {
 </style></head>
 <body>
   <h1>Planche — <span class="sujet">${ech(carrousel.sujet)}</span></h1>
-  <p class="aide">Six slides (format TikTok). Sous chacune, les autres candidates. Pour remplacer :
+  <p class="aide">${carrousel.slides.length} slides (format TikTok), ${ech(carrousel.gabarit || "memo")} / ${ech(carrousel.langue || "fr")}. Sous chacune, les autres candidates. Pour remplacer :
     <code>node carrousel.mjs remplacer &lt;dossier&gt; --slide N --candidate K</code>.</p>
   <div class="grille">
     ${carrousel.slides.map(colonneSlide).join("")}

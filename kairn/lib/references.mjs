@@ -1,0 +1,117 @@
+// lib/references.mjs
+// Bibliographie fermée du type science (science/references.json) et contrôles de rigueur sur le
+// texte : références inconnues, chiffres hors bibliographie, pourcentages, neuromythes.
+
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+let _biblio = null;
+
+/** Map id → entrée de science/references.json. */
+export function chargerReferences(racine) {
+  if (_biblio) return _biblio;
+  const { references } = JSON.parse(readFileSync(join(racine, "science", "references.json"), "utf8"));
+  _biblio = new Map(references.map((r) => [r.id, r]));
+  return _biblio;
+}
+
+// Neuromythes et formules interdites (FR + EN). Un match = erreur bloquante.
+const NEUROMYTHES = [
+  [/\b10\s?%\s?(of|du|de)\b/i, "« 10 % du cerveau »"],
+  [/(left|right)[- ]brain(ed)?\b/i, "cerveau gauche / droit"],
+  [/cerveau (gauche|droit)/i, "cerveau gauche / droit"],
+  [/learning styles?\b|(visual|auditory|kinesthetic) learner/i, "styles d'apprentissage"],
+  [/styles? d.apprentissage|(apprenant|profil) (visuel|auditif|kinesth)/i, "styles d'apprentissage"],
+  [/hack(er)? (your|ton|son) (brain|cerveau)/i, "« hacker son cerveau »"],
+  [/dopamine/i, "dopamine (hors sujet mémoire, type « real dopamine » réservé)"],
+];
+
+// Tournures qui attribuent une cause : souvent au-delà de ce que l'étude a testé (alerte).
+const CAUSAL = /c[’']est (pour ça|pourquoi)|voilà pourquoi|ce qui explique|that's why|which is why|this is why|that explains/i;
+
+const lignes = (v) => (Array.isArray(v) ? v.join(" ") : v || "");
+
+/** Texte affiché d'une slide science (pour les contrôles). */
+function texteAffiche(slide) {
+  return [lignes(slide.titre), slide.corps, slide.paragraphe, slide.depot, slide.question, slide.rate, slide.reussi]
+    .filter(Boolean).join(" ");
+}
+
+/**
+ * Contrôle un carrousel science contre la bibliographie.
+ * Rend { erreurs: [...], alertes: [...] } — les erreurs bloquent, les alertes sont à relire.
+ */
+export function controlerScience(carrousel, racine) {
+  const biblio = chargerReferences(racine);
+  const erreurs = [];
+  const alertes = [];
+  carrousel.slides.forEach((s, i) => {
+    const n = i + 1;
+    const texte = texteAffiche(s);
+    // Nommer un mythe est permis seulement pour le démonter : la slide cite alors une référence
+    // de démontage (mécanisme « neuromythe… » dans la bibliographie). La dopamine reste interdite.
+    const demonte = (s.refs || []).some((r) => /^neuromythe/.test(biblio.get(r)?.mecanisme || ""));
+    for (const [motif, nom] of NEUROMYTHES) {
+      if (demonte && !/dopamine/.test(nom)) continue;
+      if (motif.test(texte)) erreurs.push(`slide ${n} : neuromythe ou formule interdite (${nom}).`);
+    }
+    if (/!/.test(texte)) erreurs.push(`slide ${n} : point d'exclamation.`);
+    if (/\p{Extended_Pictographic}/u.test(texte)) erreurs.push(`slide ${n} : emoji.`);
+    if (s.type === "mecanisme") {
+      const refs = s.refs || [];
+      if (!refs.length) erreurs.push(`slide ${n} : aucune référence.`);
+      const inconnues = refs.filter((r) => !biblio.has(r));
+      if (inconnues.length) erreurs.push(`slide ${n} : référence(s) hors bibliographie : ${inconnues.join(", ")}.`);
+      if (refs.length && refs.every((r) => biblio.get(r)?.appui)) {
+        erreurs.push(`slide ${n} : seulement des références d'appui (${refs.join(", ")}) : une slide = un mécanisme de la mémoire.`);
+      }
+      if (CAUSAL.test(s.corps || "")) alertes.push(`slide ${n} : tournure causale (« c'est pour ça que »…) : vérifier que la source teste cette cause.`);
+      if (/%/.test(texte)) erreurs.push(`slide ${n} : pourcentage (interdit : formulation qualitative).`);
+      // Un nombre n'est admis que s'il figure dans `chiffres` d'une des références citées.
+      const permis = refs.flatMap((r) => biblio.get(r)?.chiffres || []).map((c) => c.toLowerCase());
+      const nombres = texte.match(/\d+([.,]\d+)?/g) || [];
+      for (const nb of nombres) {
+        if (!permis.some((c) => c.includes(nb))) {
+          erreurs.push(`slide ${n} : nombre « ${nb} » absent des chiffres autorisés de ${refs.join(", ") || "(aucune ref)"}.`);
+        }
+      }
+      if (!/\*[^*]+\*/.test(s.corps || "")) alertes.push(`slide ${n} : aucun mot souligné (*…*) dans le corps.`);
+    } else if (s.type !== "couverture" && /%/.test(texte)) {
+      erreurs.push(`slide ${n} : pourcentage.`);
+    }
+    if (s.type === "fin" && !/kairn/i.test(s.paragraphe || "")) erreurs.push(`slide ${n} : la phrase Kairn manque.`);
+    if (!["fin", "kairn"].includes(s.type) && /kairn/i.test(texte)) {
+      erreurs.push(`slide ${n} : Kairn cité ailleurs que sur la slide Kairn et la dernière slide.`);
+    }
+    if (s.type === "kairn") {
+      if (/\d/.test(texte.replace(/#\d/g, ""))) erreurs.push(`slide ${n} : chiffre sur la slide Kairn (aucune promesse chiffrée).`);
+      if (i !== 3) alertes.push(`slide ${n} : la slide Kairn est prévue en 4e position (couverture, deux mécanismes, Kairn).`);
+    }
+  });
+  if (!carrousel.slides.some((s) => s.type === "kairn")) {
+    alertes.push("pas de slide Kairn (prévue en 4e position, juste après le mécanisme qu'elle reprend).");
+  }
+  return { erreurs, alertes };
+}
+
+/** Références citées dans le carrousel, dans l'ordre d'apparition, sans doublon. */
+export function referencesCitees(carrousel, racine) {
+  const biblio = chargerReferences(racine);
+  const vus = new Set();
+  const liste = [];
+  for (const s of carrousel.slides) {
+    for (const id of s.refs || []) {
+      if (!vus.has(id) && biblio.has(id)) { vus.add(id); liste.push(biblio.get(id)); }
+    }
+  }
+  return liste;
+}
+
+/** Bibliographie résumée pour le prompt de rédaction (id, mécanisme, ce qui est établi, limites, chiffres). */
+export function biblioPourPrompt(racine) {
+  return [...chargerReferences(racine).values()]
+    .map((r) =>
+      `- id="${r.id}" [${r.mecanisme}] ${r.court}\n  ÉTABLI : ${r.etabli}\n  LIMITES : ${r.limites}\n  CHIFFRES AUTORISÉS : ${r.chiffres.length ? r.chiffres.join(" | ") : "aucun"}`,
+    )
+    .join("\n");
+}
