@@ -344,15 +344,18 @@ function videoReduite(dataDir, id) {
   return sortie;
 }
 
-export async function niveau3({ dataDir, config, cles, budget }) {
+/** `ids` (optionnel) : décompose ces vidéos-là (côté « haut »/« bas » donné par `cotes[id]`) au lieu des contrastés à 20 %. */
+export async function niveau3({ dataDir, config, cles, budget, ids = null, cotes = {} }) {
   const P = C(dataDir);
   const cache = creerCache(dataDir);
-  const taches = contenusContrastes(dataDir, config);
+  const taches = ids
+    ? chargerProjet(dataDir, config).comptes.flatMap((x) => x.contenus.filter((c) => ids.includes(c.id)).map((c) => ({ compte: x.compte, c, cote: cotes[c.id] ?? null })))
+    : contenusContrastes(dataDir, config);
   const journal = [];
   let arret = false;
   await enPool(taches, 3, async ({ compte, c, cote }) => {
     if (existsSync(P.n3(c.id))) return;
-    if (!existsSync(P.video(c.id))) { journal.push({ compte, id: c.id, statut: "video-manquante" }); return; }
+    if (!existsSync(P.video(c.id)) && !existsSync(join(dataDir, "extraction", c.id, "n3.mp4"))) { journal.push({ compte, id: c.id, statut: "video-manquante" }); return; }
     if (!budget.peutPoste("modeles", 0.05)) { arret = true; journal.push({ compte, id: c.id, statut: "budget" }); return; }
     const cle = { contenu: c.id, modele: "qwen-omni", mode: "format-niveau3", versionPrompt: "1" };
     try {
@@ -396,8 +399,11 @@ export const promptT4Format =
   `Puis "sujets_demandes" : pour chaque commentaire "demande_sujet", { index, sujet } avec le sujet demandé en quelques mots ` +
   `(nom commun, ex. « les impôts sur l'héritage »). Puis "citations" : jusqu'à 3 verbatims parlants.\n${RENDU}`;
 
-export async function commentaires({ dataDir, config, veilleConfig, cles, budget, gestionnaire }) {
-  const taches = contenusContrastes(dataDir, config);
+/** `ids` (optionnel) : commentaires de ces vidéos-là au lieu des contrastés à 20 %. */
+export async function commentaires({ dataDir, config, veilleConfig, cles, budget, gestionnaire, ids = null }) {
+  const taches = ids
+    ? chargerProjet(dataDir, config).comptes.flatMap((x) => x.contenus.filter((c) => ids.includes(c.id)).map((c) => ({ compte: x.compte, c })))
+    : contenusContrastes(dataDir, config);
   const coms = await collecterCommentairesReprenable({ dataDir, contenus: taches.map((t) => t.c), veilleConfig, cles, budget, gestionnaire, tailleTranche: 15 });
   const P = C(dataDir);
   const cache = creerCache(dataDir);
