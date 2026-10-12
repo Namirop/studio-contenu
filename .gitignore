@@ -43,6 +43,14 @@ commun/assets/**/*.mp4
 # Éléments écartés lors du rangement du 07/10/2026, en attente de suppression manuelle par Romain.
 _a_supprimer/
 
+# kairn montage : audio de travail et analyses des vidéos d'inspiration (contenus de tiers, jamais versionnés).
+kairn/**/*.mp3
+kairn/montage/inspirations/
+
+# kairn : modèles de détourage et de débruitage (téléchargés depuis leurs dépôts officiels), sorties audio de travail
+kairn/montage/modeles/
+kairn/videos/*/audio/
+
 # kairn : captures de carrousels d'inspiration (contenus de tiers, jamais versionnés) ; seul le README l'est.
 kairn/inspirations/**/*.jpg
 kairn/inspirations/**/*.jpeg

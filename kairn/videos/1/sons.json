@@ -1,0 +1,232 @@
+{
+ "note": "Effets sonores de la vidéo 1 (montage/sfx.py) ; temps montés en s, calés sur Video1.tsx. Les « pop » d'apparition sont retirés (09/10) : Romain fournit un autre son. Les tintements (cloche) sont retirés (09/10).",
+ "reperes": [
+  {
+   "t": 0.04,
+   "son": "impact",
+   "gain": 0.85,
+   "note": "titre : ARRÊTE"
+  },
+  {
+   "t": 0.44,
+   "son": "impact",
+   "gain": 0.9,
+   "note": "titre : D'ENREGISTRER"
+  },
+  {
+   "t": 0.44,
+   "son": "souffle-doux",
+   "gain": 0.8,
+   "note": "icône enregistrer : sort de derrière l'épaule"
+  },
+  {
+   "t": 0.94,
+   "son": "clic",
+   "gain": 1.2,
+   "note": "icône enregistrer : appui (devient jaune)"
+  },
+  {
+   "t": 1.28,
+   "son": "impact-fort",
+   "note": "titre : TES TIKTOKS"
+  },
+  {
+   "t": 5.17,
+   "son": "souffle-descente",
+   "note": "écran coupé 1 : entrée"
+  },
+  {
+   "t": 8.32,
+   "son": "souffle-montee",
+   "gain": 0.9,
+   "note": "écran coupé 1 : sortie"
+  },
+  {
+   "t": 11.28,
+   "son": "souffle-doux",
+   "note": "ligne 5 : l'idée sort de derrière la tête"
+  },
+  {
+   "t": 12.19,
+   "son": "souffle-descente",
+   "gain": 0.9,
+   "note": "insert du dépôt"
+  },
+  {
+   "t": 12.54,
+   "son": "clic",
+   "note": "phrase collée"
+  },
+  {
+   "t": 13.19,
+   "son": "clic",
+   "note": "appui sur Déposer"
+  },
+  {
+   "t": 15.12,
+   "son": "souffle-descente",
+   "note": "écran coupé 2 : entrée"
+  },
+  {
+   "t": 15.86,
+   "son": "souffle-doux",
+   "note": "ligne 6 : le dépôt se transforme en questions"
+  },
+  {
+   "t": 17.35,
+   "son": "souffle-doux",
+   "gain": 0.8,
+   "note": "ligne 6 : l'écran de quiz monte"
+  },
+  {
+   "t": 18.15,
+   "son": "clic",
+   "gain": 1.2,
+   "note": "ligne 6 : appui sur Vrai"
+  },
+  {
+   "t": 18.59,
+   "son": "souffle-montee",
+   "gain": 0.9,
+   "note": "écran coupé 2 : sortie"
+  },
+  {
+   "t": 19.22,
+   "son": "souffle-montee",
+   "gain": 0.6,
+   "note": "ligne 7 : la question saute à 12 jours"
+  },
+  {
+   "t": 21.71,
+   "son": "souffle-doux",
+   "gain": 0.8,
+   "note": "ligne 7 : elle revient à demain"
+  },
+  {
+   "t": 23.14,
+   "son": "souffle-doux",
+   "note": "chronomètre : entrée"
+  },
+  {
+   "t": 23.219,
+   "son": "tic"
+  },
+  {
+   "t": 23.258,
+   "son": "tic"
+  },
+  {
+   "t": 23.298,
+   "son": "tic"
+  },
+  {
+   "t": 23.339,
+   "son": "tic"
+  },
+  {
+   "t": 23.38,
+   "son": "tic"
+  },
+  {
+   "t": 23.423,
+   "son": "tic"
+  },
+  {
+   "t": 23.466,
+   "son": "tic"
+  },
+  {
+   "t": 23.51,
+   "son": "tic"
+  },
+  {
+   "t": 23.556,
+   "son": "tic"
+  },
+  {
+   "t": 23.602,
+   "son": "tic"
+  },
+  {
+   "t": 23.65,
+   "son": "tic"
+  },
+  {
+   "t": 23.698,
+   "son": "tic"
+  },
+  {
+   "t": 23.749,
+   "son": "tic"
+  },
+  {
+   "t": 23.8,
+   "son": "tic"
+  },
+  {
+   "t": 23.854,
+   "son": "tic"
+  },
+  {
+   "t": 23.909,
+   "son": "tic"
+  },
+  {
+   "t": 23.966,
+   "son": "tic"
+  },
+  {
+   "t": 24.025,
+   "son": "tic"
+  },
+  {
+   "t": 24.087,
+   "son": "tic"
+  },
+  {
+   "t": 24.152,
+   "son": "tic"
+  },
+  {
+   "t": 24.22,
+   "son": "tic"
+  },
+  {
+   "t": 24.292,
+   "son": "tic"
+  },
+  {
+   "t": 24.369,
+   "son": "tic"
+  },
+  {
+   "t": 24.451,
+   "son": "tic"
+  },
+  {
+   "t": 24.541,
+   "son": "tic"
+  },
+  {
+   "t": 24.64,
+   "son": "tic"
+  },
+  {
+   "t": 24.753,
+   "son": "tic"
+  },
+  {
+   "t": 24.886,
+   "son": "tic"
+  },
+  {
+   "t": 25.06,
+   "son": "tic"
+  },
+  {
+   "t": 29.45,
+   "son": "souffle-doux",
+   "note": "ligne 9 : la marque Kairn derrière la tête"
+  }
+ ]
+}

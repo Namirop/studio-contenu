@@ -1,0 +1,14 @@
+{
+ "note": "Erreurs de transcription connues (Whisper) : mot dit tel que transcrit, en minuscules sans ponctuation finale → forme écrite. Sert au texte des sous-titres (montage/lib/derush.mjs, texteDit).",
+ "mots": {
+  "kern": "Kairn",
+  "kerne": "Kairn",
+  "cairn": "Kairn",
+  "d'ankern": "dans Kairn",
+  "ankern": "dans Kairn"
+ },
+ "nomsPropres": [
+  "Kairn",
+  "TikTok"
+ ]
+}

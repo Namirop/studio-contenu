@@ -1,0 +1,248 @@
+{
+ "video": "videos/1",
+ "version": 3,
+ "note": "Plan de montage de la vidéo 1 tel que rendu dans la version finale (sortie/video1-v7.mp4, montage/remotion/src/Video1.tsx, validée le 09/10/2026). Temps en secondes sur la timeline montée (derush/edl.json, 31,3 s).",
+ "format": {
+  "largeur": 1080,
+  "hauteur": 1920,
+  "fps": 30
+ },
+ "source": "derush/edl.json",
+ "da": {
+  "accent": "#1b4fc4",
+  "accentSurVideo": "#86b7f0",
+  "accentNote": "un seul accent : le bleu Kairn. Sur la vidéo, sa variante claire (accent-clair du produit) pour rester lisible sur le visage et les fonds sombres.",
+  "encre": "#ffffff",
+  "fondSombre": "#0d2236",
+  "surfaceClaire": "#eef5f7",
+  "policeSousTitres": "Unbounded 800/900 en capitales, style C (façon V2) : petite ligne d'amorce blanche + mot fort en grand, en accent clair",
+  "policeMarque": "Bricolage Grotesque 700 (titres de marque) ; Satoshi 500 (libellés)",
+  "animation": {
+   "courbe": "cubic-bezier(0.2, 0, 0, 1)",
+   "dureeMs": 280,
+   "regle": "un seul élément animé à la fois ; apparition = fondu + glissement de 12 px ; jamais de rebond ni de lueur"
+  },
+  "policeTitre": "Unbounded 900 en capitales, relief 3D (extrusion sombre vers le bas à droite), blanc + « TES TIKTOKS » en accent clair"
+ },
+ "global": {
+  "contourFlou": {
+   "actif": true,
+   "note": "composant ContourFlou : bords flous sur ~7 % du pourtour, centre net, sans assombrissement"
+  },
+  "sousTitres": {
+   "style": "ligne : groupe entier posé, mots à venir grisés qui blanchissent quand ils sont dits ; Unbounded 800 en capitales ; toujours sur une ligne (taille ajustée à la largeur, 74 px au plus) ; mot-clé surligné par un bloc bleu clair",
+   "decoupe": "groupes de sens courts (lib/groupes.ts, 20 caractères, 4 mots) : jamais de fin sur un mot outil ni sur un adjectif placé avant son nom",
+   "positionY": 0.56
+  },
+  "coupes": "coupe sèche à chaque ligne ; le cadrage alterne normal / serré (×1,12 centré sur le visage) pour adoucir les sauts",
+  "audio": {
+   "voix": "A : brute, normalisée à -14 LUFS (montage/traiter-audio.py)",
+   "effets": "sons.json (montage/sfx.py, mixage montage/mixer.py) : impacts du titre, souffles, clics ; ni « pop » ni tintement",
+   "musique": false
+  }
+ },
+ "lignes": [
+  {
+   "ligne": 1,
+   "debut": 0,
+   "fin": 2.44,
+   "texte": "Arrête d'enregistrer tes TikToks.",
+   "layout": "facecam",
+   "cadrage": "normal",
+   "sousTitres": false,
+   "elements": [
+    {
+     "type": "titre-ouverture",
+     "ref": "V3 0:00–0:03",
+     "position": "au niveau du sweat (haut du bloc à 940 px), lignes centrées",
+     "police": "Unbounded 900, relief 3D comme V3",
+     "mots": [
+      {
+       "texte": "ARRÊTE",
+       "t": 0.04
+      },
+      {
+       "texte": "D'ENREGISTRER",
+       "t": 0.44
+      },
+      {
+       "texte": "TES TIKTOKS",
+       "t": 1.28,
+       "accent": true
+      }
+     ],
+     "entree": "chaque mot claque à l'instant où il est dit (×1,3 → 1 en 4 images) et la prise avance d'un cran de zoom (1 → 1,035 → 1,07)",
+     "sortie": {
+      "t": 2.49,
+      "anim": "coupe"
+     }
+    },
+    {
+     "type": "derriere-la-personne",
+     "contenu": "icône « enregistrer » (Favoris) de TikTok qui sort en biais de derrière l'épaule droite sur « d'enregistrer », puis devient jaune à l'appui",
+     "detourage": "masque-l1"
+    }
+   ],
+   "transitionVersSuivante": "coupe"
+  },
+  {
+   "ligne": 2,
+   "debut": 2.44,
+   "fin": 5.17,
+   "texte": "Enregistrer, ce n'est pas apprendre. C'est reporter.",
+   "layout": "facecam",
+   "cadrage": "serre",
+   "sousTitres": true,
+   "motCle": "reporter",
+   "elements": [],
+   "transitionVersSuivante": "écran coupé : la facecam glisse en bas (280 ms)"
+  },
+  {
+   "ligne": 3,
+   "debut": 5.17,
+   "fin": 8.75,
+   "texte": "Ce qui fait retenir, c'est de revoir l'info au bon moment. Pas de la stocker.",
+   "layout": "ecran-coupe",
+   "ecranCoupe": 1,
+   "cadrage": "normal",
+   "sousTitres": true,
+   "motCle": "revoir",
+   "elements": [
+    {
+     "type": "ecran-coupe-etapes",
+     "contenu": "trois étapes reliées par un fil vertical qui se trace : « Tu vois l'info », « Tu la revois à temps », « Tu la retiens » ; les étapes passées se cochent ; bloc centré dans la moitié haute"
+    }
+   ],
+   "transitionVersSuivante": "retour facecam plein écran",
+   "facecamBas": "moitié basse : le visage recadré (cadre centré sur la tête), pas le plan large réduit"
+  },
+  {
+   "ligne": 4,
+   "debut": 8.75,
+   "fin": 10.54,
+   "texte": "Donc à la place, tu vas faire ça.",
+   "layout": "facecam",
+   "cadrage": "normal",
+   "sousTitres": true,
+   "elements": [],
+   "transitionVersSuivante": "coupe"
+  },
+  {
+   "ligne": 5,
+   "debut": 10.54,
+   "fin": 15.12,
+   "texte": "Dès qu'un TikTok t'apprend un truc, tu colles l'idée dans Kairn. Une simple phrase suffit.",
+   "layout": "facecam",
+   "cadrage": "serre",
+   "sousTitres": true,
+   "motCle": "Kairn",
+   "elements": [
+    {
+     "type": "derriere-la-personne",
+     "contenu": "bulle « I'm rooting for you = je te soutiens » qui sort de derrière la tête sur « t'apprend », puis passe devant et plonge dans le champ du dépôt quand la phrase y apparaît (variante gardée : le fil de vidéos qui défile derrière la tête)",
+     "detourage": "masque-l5"
+    },
+    {
+     "type": "insert-video",
+     "ref": "V4 33,37 s",
+     "media": "assets/depot-hd.mp4 (1170 × 2532, compte de démo, génération réelle)",
+     "cadre": "écran mobile entier dans une carte arrondie centrée, sans légende",
+     "passages": "phrase collée sur « colles », appui sur Déposer sur « dans Kairn », concept et 4 questions écrites sur « Une simple phrase suffit »",
+     "entree": {
+      "t": 12.19,
+      "anim": "fondu + défloutage en 6 images"
+     },
+     "sortie": {
+      "t": 15.12,
+      "anim": "coupe"
+     }
+    }
+   ],
+   "transitionVersSuivante": "écran coupé : la facecam glisse en bas (280 ms)"
+  },
+  {
+   "ligne": 6,
+   "debut": 15.12,
+   "fin": 19.02,
+   "texte": "Kairn, il la transforme en questions, et il te les repose juste avant que tu l'oublies.",
+   "layout": "ecran-coupe",
+   "ecranCoupe": 2,
+   "cadrage": "normal",
+   "sousTitres": true,
+   "motCle": "questions",
+   "elements": [
+    {
+     "type": "ecran-coupe-transformation",
+     "contenu": "la phrase déposée en carte, qui se divise en 4 vraies questions générées (assets/questions.json) sur « questions », puis le vrai quiz Kairn (question + Vrai/Faux) sur « repose », appui sur Vrai sur « avant »"
+    }
+   ],
+   "transitionVersSuivante": "retour facecam plein écran",
+   "facecamBas": "moitié basse : le visage recadré (cadre centré sur la tête), pas le plan large réduit"
+  },
+  {
+   "ligne": 7,
+   "debut": 19.02,
+   "fin": 23.08,
+   "texte": "Tu réponds bien ? Il attend plus longtemps avant de revenir. Tu te plantes ? Il revient plus vite.",
+   "layout": "facecam",
+   "cadrage": "normal",
+   "sousTitres": true,
+   "motCle": "plus vite",
+   "elements": [
+    {
+     "type": "illustration-haut",
+     "contenu": "ligne du temps aujourd'hui → 14 j au-dessus de la tête : le point saute à 12 jours sur « longtemps » (« DANS 12 JOURS » à « revenir »), puis revient à « DEMAIN » sur « plantes »"
+    }
+   ],
+   "transitionVersSuivante": "coupe"
+  },
+  {
+   "ligne": 8,
+   "debut": 23.08,
+   "fin": 26.14,
+   "texte": "Cinq minutes par jour, et ce que t'as vu, tu le gardes.",
+   "layout": "facecam",
+   "cadrage": "serre",
+   "sousTitres": true,
+   "motCle": "gardes",
+   "elements": [
+    {
+     "type": "derriere-la-personne",
+     "ref": "V5 4,10 s",
+     "contenu": "chronomètre bleu nuit derrière la tête (cadrage serré ×1,24) : l'aiguille fait 5 tours, l'arc se remplit jusqu'à 5:00",
+     "detourage": "RVM resnet50 (montage/detourer.py), masques dans montage/remotion/public/video1/masque-l8",
+     "entree": {
+      "t": 23.14,
+      "anim": "fondu + défloutage en 6 images"
+     }
+    }
+   ],
+   "transitionVersSuivante": "coupe"
+  },
+  {
+   "ligne": 9,
+   "debut": 26.14,
+   "fin": 31.34,
+   "texte": "Allez, je t'autorise un dernier enregistrement : cette vidéo, mais cette fois-ci, reviens-y.",
+   "layout": "facecam",
+   "cadrage": "normal",
+   "sousTitres": true,
+   "motCle": "reviens-y",
+   "elements": [
+    {
+     "type": "derriere-la-personne",
+     "contenu": "« kairn.me » en très grand (Unbounded, relief 3D) derrière la tête sur « mais cette fois-ci », jusqu'à la fin",
+     "detourage": "masque-l9"
+    }
+   ],
+   "transitionVersSuivante": "fin (dernière image tenue 0,45 s après la voix)"
+  }
+ ],
+ "budget": {
+  "ouverture mot par mot": "ligne 1",
+  "écran coupé (2 max)": "lignes 3 et 6",
+  "derrière la tête (1)": "ligne 8",
+  "insert vidéo de dépôt (1)": "ligne 5",
+  "illustrations centrées (une à la fois)": "lignes 5 (avant l'insert), 7 et 9"
+ }
+}

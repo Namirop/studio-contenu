@@ -1,0 +1,9 @@
+{
+ "note": "Les 4 questions réellement générées par Kairn pour le dépôt de la vidéo (compte de démo, base de dev, lues le 09/10/2026).",
+ "questions": [
+  { "format": "Texte à trou", "texte": "Un ami t'écrit avant un examen important : « I'm rooting for ___ »." },
+  { "format": "Vrai ou faux", "texte": "« I'm rooting for you » signifie « je me méfie de toi »." },
+  { "format": "Réponse courte", "texte": "Explique ce que veut dire quelqu'un qui te dit « I'm rooting for you »." },
+  { "format": "QCM", "texte": "Que signifie l'expression anglaise « I'm rooting for you » ?" }
+ ]
+}
