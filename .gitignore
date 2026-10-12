@@ -55,3 +55,6 @@ kairn/videos/*/audio/
 kairn/inspirations/**/*.jpg
 kairn/inspirations/**/*.jpeg
 kairn/inspirations/**/*.png
+
+# kairn montage : audio brut extrait au dérush (régénérable).
+kairn/videos/*/derush/audio.raw

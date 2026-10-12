@@ -19,3 +19,10 @@ sons/
 # Atelier de la pie : images des étapes (lourdes, locales) ; données de langue OCR (téléchargées par tesseract.js).
 atelier-pie/etape*/
 *.traineddata
+
+# Rendus vidéo et audio (lourds, régénérables par monter.mjs) et essais de titres/hook : jamais versionnés.
+# `sortie/` et `captures/` restent suivis (calage, rapport, contrôle) ; seuls leurs variantes d'essai sont ignorées.
+*.mp4
+*.mp3
+video-*/captures-*/
+video-*/sortie-*/
