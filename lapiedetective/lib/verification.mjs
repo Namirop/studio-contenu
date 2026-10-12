@@ -27,6 +27,8 @@ export const DEFAUTS = {
   bec_jaune: { pie: true, niveau: "bloquant", libelle: "bec jaune ou clair" },
   chapeau: { pie: true, niveau: "bloquant", libelle: "chapeau différent" },
   gants: { pie: true, niveau: "bloquant", libelle: "gants différents" },
+  // 12/10 (Romain, vidéo 10) : yeux jaunes vides, sans pupille, vus plusieurs fois et jamais relevés par la vérif
+  yeux: { pie: true, niveau: "bloquant", libelle: "yeux sans pupille noire ou déformés" },
   plusieurs_pies: { pie: true, niveau: "bloquant", libelle: "plusieurs pies" },
   planche_personnage: { pie: true, niveau: "bloquant", libelle: "planche de personnage" },
   main_hanche: { pie: true, niveau: "selon", libelle: "main sur la hanche" },
@@ -49,6 +51,8 @@ export const DEFAUTS = {
   proportions: { pie: false, niveau: "mineur", cause: "action", libelle: "proportions" },
   ecran_de_face: { pie: false, niveau: "mineur", cause: "action", libelle: "écran montré de face" },
   chevauchement: { pie: false, niveau: "mineur", cause: "action", libelle: "personnages mal placés" },
+  // Hook v2 (titre fixe en haut) : mineur partout, BLOQUANT seulement pour l'image 1 (voir noterDefaut)
+  haut_occupe: { pie: false, niveau: "mineur", cause: "action", libelle: "tête ou objet principal dans la bande du titre fixe (8 à 20 % de la hauteur, images 1 à 3)" },
   autre: { pie: false, niveau: "mineur", libelle: "autre" },
   // grille v1 (avant l'atelier), pour l'historique
   taches_epaules: { pie: true, niveau: "bloquant", libelle: "tache blanche sur une seule épaule (v1)" },
@@ -59,7 +63,7 @@ export const CODES_V2 = Object.keys(DEFAUTS).filter((k) => !/\(v1\)$/.test(DEFAU
 /** Niveau effectif d'un défaut : imposé par le code, sinon celui choisi par le vérificateur (bloquant par défaut). */
 export const niveauDe = (d) => (DEFAUTS[d.code]?.niveau === "selon" || !DEFAUTS[d.code] ? (d.niveau === "mineur" ? "mineur" : "bloquant") : DEFAUTS[d.code].niveau);
 /** Défauts de design de la pie (exclus d'un repli sur un essai refusé, comme le texte lisible). */
-export const DESIGN_PIE = ["ailes_plumes", "nombre_mains", "plastron", "trench", "bec_jaune", "chapeau", "gants", "plusieurs_pies", "planche_personnage"];
+export const DESIGN_PIE = ["ailes_plumes", "nombre_mains", "plastron", "trench", "bec_jaune", "chapeau", "gants", "yeux", "plusieurs_pies", "planche_personnage"];
 // Garde-fou : une justification qui dit elle-même le défaut petit ou discret ne peut pas bloquer
 export const RE_ATTENUE = /(?<!\p{L})(petite?s?|discr[eè]te?s?|l[ée]g[eè]re?s?|l[ée]gers|tol[ée]rables?|peu lisibles?|illisibles?)(?!\p{L})/iu;
 
@@ -67,9 +71,10 @@ export const RE_ATTENUE = /(?<!\p{L})(petite?s?|discr[eè]te?s?|l[ée]g[eè]re?s
  * dernière) : tout défaut remarquable bloque. Partout : un bloquant que le spectateur ne remarque pas en 1,5 s sur un
  * téléphone (`remarquable` faux), ou dont la justification le dit petit / discret / léger / tolérable / (peu) lisible,
  * devient mineur. « autre » et « écart de pose » restent toujours mineurs. Pur. */
-export function noterDefaut(d, strict = false) {
+export function noterDefaut(d, strict = false, { premiere = false } = {}) {
   const toujoursMineur = DEFAUTS[d.code]?.niveau === "mineur" && ["autre", "ecart_pose"].includes(d.code);
-  const base = toujoursMineur ? "mineur" : strict ? "bloquant" : niveauDe(d);
+  // « haut_occupe » (hook v2) : ni la règle des images strictes ni le choix du vérificateur n'y changent rien, bloquant seulement pour l'image 1
+  const base = d.code === "haut_occupe" ? (premiere ? "bloquant" : "mineur") : toujoursMineur ? "mineur" : strict ? "bloquant" : niveauDe(d);
   if (base === "bloquant" && d.remarquable === false) return { ...d, effectif: "mineur", retrograde: "pas remarqué en 1,5 s" };
   if (base === "bloquant" && RE_ATTENUE.test(d.detail ?? "")) return { ...d, effectif: "mineur", retrograde: `justification atténuée (« ${d.detail.match(RE_ATTENUE)[0]} »)` };
   return { ...d, effectif: base };
@@ -121,6 +126,7 @@ const PIE_V2 = `La pie (personnage récurrent, design v2 : ses ailes SONT ses br
 - Tenue CONFORME (à ne pas signaler) : fedora noir avec une bande beige et une petite plume grise piquée dans la bande ; trench beige croisé (deux rangées de boutons), ceinturé à la taille (boucle ou nœud), jusqu'aux genoux, avec pattes aux poignets ; gants bleu canard ; bec gris foncé.
 - [trench] BLOQUANT seulement si le trench est ouvert sur le ventre ou les jambes, ou s'il ne ressemble plus du tout à la tenue conforme (autre couleur, autre vêtement). [chapeau] BLOQUANT seulement si le fedora manque ou change nettement (autre chapeau, autre couleur). [bec_jaune] BLOQUANT : bec jaune ou clair. [gants] BLOQUANT : gants bleu canard absents.
 - [plusieurs_pies] / [planche_personnage] BLOQUANT : plus d'une pie, ou plusieurs poses.
+- [yeux] Les yeux CONFORMES sont jaunes avec une pupille noire. BLOQUANT : un œil visible est vide (tout jaune ou tout blanc, sans pupille noire), révulsé ou déformé — ça se remarque toujours, le regard est le centre du personnage. Pas un défaut : pupille petite mais présente, œil caché (profil, ombre du chapeau).
 - [main_hanche] BLOQUANT si une main ou un poing est posé franchement sur la hanche, coude écarté ; MINEUR si la main est seulement près de la ceinture ou de la hanche.
 - [anatomie] BLOQUANT si l'anatomie est franchement fausse (membre tordu, corps qui traverse un meuble, pattes devant un meuble alors que le corps est derrière) ; MINEUR pour un petit écart.
 - [queue_pattes] MINEUR : queue ou pattes rognées par un bord, queue qui traverse un objet.
@@ -142,9 +148,9 @@ const PIE_V1 = `La pie (ancien design des vidéos 1 à 4 : fedora noir, trench b
 
 /** Consigne de vérification (grille v2 à deux niveaux). `scene` : texte de la scène avec ses balises ([DÉCOR]) ; null =
  * scène inconnue (ancienne version), on juge sur la phrase. `design` : "v2" (pie redéfinie) ou "v1" (anciennes vidéos). */
-export function consigneVerification({ numero, type, phrase, scene, design = "v2", strict = false, fichier = "image.jpg" }) {
+export function consigneVerification({ numero, type, phrase, scene, design = "v2", strict = false, fichier = "image.jpg", titreFixe = false }) {
   const p = type === "P";
-  const decor = scene ? /\[D[ÉE]COR\]/i.test(scene) : false;
+  const decor = scene ? /\[D[ÉE]COR( JOUR)?\]/i.test(scene) : false;
   return `Ouvre le fichier ${fichier} avec l'outil Read et examine l'image en entier, y compris ses quatre bords, puis liste ses défauts.
 
 Image n° ${numero}, scène ${p ? "P (avec la pie détective)" : "N (sans la pie)"}.
@@ -165,7 +171,7 @@ ${p ? (design === "v1" ? PIE_V1 : PIE_V2) : "- [pie_en_trop] BLOQUANT : une pie 
 - [personnage_en_trop] personne, silhouette ou double non décrit dans la scène demandée. BLOQUANT seulement s'il est au premier plan, s'il interagit avec les personnages, ou s'il double un personnage principal (deux pies, deux clients) ; MINEUR pour un figurant du même groupe en arrière-plan ou à moitié coupé par un bord (ex. un quatrième employé derrière les trois demandés). Utilise toujours ce code pour ce cas, jamais [autre].
 - [element_parasite] élément non demandé ou exclu par la scène (panneau, écran d'affichage, borne, petit logo, banderole). MINEUR par défaut ; BLOQUANT seulement s'il est au premier plan, s'il change le sens de la scène, ou s'il porte un texte lisible à taille de téléphone (dans ce cas, signale aussi [texte_lisible]).
 - [fond_vide] BLOQUANT : scène [DÉCOR] dans un lieu (intérieur, hall, pièce) où un ciel étoilé ou un vide se voit à découvert à la place des murs ou du plafond, alors que le lieu doit remplir tout le fond. Un ciel vu À TRAVERS une fenêtre n'est pas un défaut.
-- [ecart_pose] MINEUR : pose, orientation ou regard différents de la scène demandée (profil demandé, face obtenue ; regard dans une autre direction) alors que la phrase reste lisible. Si la phrase devient illisible, c'est [action_absente].
+${titreFixe ? `- [haut_occupe] Un titre fixe (1 ou 2 lignes de lettres) sera incrusté en haut de l'image, dans la bande située entre 8 % et 20 % de la hauteur. ${numero === 1 ? "BLOQUANT pour cette image n° 1 : le visage, les yeux ou le bec de la pie, ou un objet principal, se trouvent dans cette bande et passeraient sous le titre." : "MINEUR : la tête, le chapeau de la pie ou un objet principal se trouvent dans cette bande (sous le titre) ; ce défaut ne bloque jamais cette image."} Un ciel, un mur, un plafond ou un fond vide dans cette bande, ce n'est pas un défaut.\n` : ""}- [ecart_pose] MINEUR : pose, orientation ou regard différents de la scène demandée (profil demandé, face obtenue ; regard dans une autre direction) alors que la phrase reste lisible. Si la phrase devient illisible, c'est [action_absente].
 - [decor_flottant] MINEUR : objet qui flotte, petite incohérence de lumière ou de reflet, étoiles sur un mur.
 - [proportions] MINEUR : objet de taille irréaliste. [ecran_de_face] MINEUR : écran utilisé par un personnage qui nous fait face, montré de face. [chevauchement] MINEUR : personnages sur des sols différents ou l'un caché par l'autre. [symboles_objet] MINEUR : points ou symboles sur un objet censé être vierge.
 - [autre] tout autre écart, toujours MINEUR. Un défaut qui casse l'image relève d'un des codes ci-dessus : utilise ce code-là, jamais [autre].
@@ -261,7 +267,7 @@ export async function localiserVisage(fichier, modele = MODELE_VERIF) {
 
 /** Vérifie une image (grille v2 à deux niveaux). Renvoie { numero, verdict (refus = au moins un bloquant), defauts
  * [{ code, niveau, detail }], comprehensible, commentaire, observations, modele, duree } ou { numero, erreur }. */
-export async function verifierImage({ fichier, numero, type, phrase, scene, design = "v2", strict = false, modele = MODELE_VERIF }) {
+export async function verifierImage({ fichier, numero, type, phrase, scene, design = "v2", strict = false, modele = MODELE_VERIF, titreFixe = false }) {
   const dossier = mkdtempSync(join(tmpdir(), "verif-pie-"));
   try {
     execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", fichier, "-vf", "scale=-2:1568", "-q:v", "2", join(dossier, "image.jpg")]);
@@ -270,9 +276,9 @@ export async function verifierImage({ fichier, numero, type, phrase, scene, desi
       // Relances espacées : un incident passager (CLI en cours de mise à jour, surcharge) ne doit pas faire échouer la vérif
       if (essai) await new Promise((r) => setTimeout(r, 15_000 * essai));
       try {
-        const { resultat, duree } = await appelClaude({ consigne: consigneVerification({ numero, type, phrase, scene, design, strict }), cwd: dossier, schema: SCHEMA, modele });
+        const { resultat, duree } = await appelClaude({ consigne: consigneVerification({ numero, type, phrase, scene, design, strict, titreFixe }), cwd: dossier, schema: SCHEMA, modele });
         // Niveau effectif (code, image stricte, test des 1,5 s, garde-fou des justifications) ; refus si au moins un bloquant
-        const defauts = (resultat.defauts ?? []).filter((d) => DEFAUTS[d.code] && (type === "P" || !DEFAUTS[d.code].pie)).map((d) => noterDefaut(d, strict));
+        const defauts = (resultat.defauts ?? []).filter((d) => DEFAUTS[d.code] && (type === "P" || !DEFAUTS[d.code].pie) && (titreFixe || d.code !== "haut_occupe")).map((d) => noterDefaut(d, strict, { premiere: numero === 1 }));
         for (const d of defauts.filter((x) => x.retrograde)) console.log(`  ${String(numero).padStart(2, "0")} vérif : ${d.code} rétrogradé en mineur (${d.retrograde})`);
         return { numero, verdict: bloquants(defauts).length ? "refus" : "ok", strict, defauts, commentaire: resultat.commentaire ?? "", comprehensible: resultat.comprehensible ?? null, observations: resultat.observations ?? null, modele, duree: Math.round(duree / 100) / 10 };
       } catch (e) {

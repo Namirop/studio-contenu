@@ -1,0 +1,105 @@
+video-07-colis · seedream-4.0 (byteplus seedream-4-0-250828) · 24 scènes, 24 à générer · vérif auto · 3 essais max par image
+Quota gratuit : 124 / 200 restants (décompte local)
+Coût estimé : 0.000 $ (hors régénérations de l'escalade)
+Quota au pire (toutes les images au plafond) : 72 images
+  02 N v1 marche 0 1584×2816 24.2 s 0.000 $
+  03 N v1 marche 0 1584×2816 26.2 s 0.000 $
+  02 v1 vérif OK
+  01 P v1 marche 0 1584×2816 45.3 s 0.000 $
+  03 v1 vérif REFUS · pie_en_trop, element_parasite (mineur), ecart_pose (mineur), haut_occupe (mineur)
+  04 N v1 marche 0 1584×2816 23.3 s 0.000 $
+Image too small to scale!! (1x36 vs min width of 3)
+  03 N v2 marche 1 1584×2816 23.4 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (1x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (1x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (1x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (1x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (1x36 vs min width of 3)
+Line cannot be recognized!!
+  04 v1 vérif OK · ecart_pose (mineur)
+  01 vérif : element_parasite rétrogradé en mineur (pas remarqué en 1,5 s)
+  01 v1 vérif OK · ecart_pose (mineur), ecart_pose (mineur), element_parasite (mineur), autre (mineur), autre (mineur)
+  03 vérif : element_parasite rétrogradé en mineur (pas remarqué en 1,5 s)
+  03 vérif : decor_flottant rétrogradé en mineur (pas remarqué en 1,5 s)
+  03 v2 vérif OK · ecart_pose (mineur), element_parasite (mineur), decor_flottant (mineur), haut_occupe (mineur), autre (mineur)
+  05 P v1 marche 0 1584×2816 40.7 s 0.000 $
+  06 P v1 marche 0 1584×2816 49.7 s 0.000 $
+  05 v1 vérif OK · ecart_pose (mineur), autre (mineur)
+  07 P v1 marche 0 1584×2816 43 s 0.000 $
+  06 v1 vérif OK
+  07 v1 vérif OK · ecart_pose (mineur), element_parasite (mineur)
+  10 N v1 marche 0 1584×2816 24.1 s 0.000 $
+  08 P v1 marche 0 1584×2816 46.3 s 0.000 $
+  10 v1 vérif OK · autre (mineur), decor_flottant (mineur)
+  09 P v1 marche 0 1584×2816 49.7 s 0.000 $
+  08 v1 vérif OK · ecart_pose (mineur)
+  09 v1 vérif OK
+  11 N v1 marche 0 1584×2816 37 s 0.000 $
+Image too small to scale!! (2x36 vs min width of 3)
+  13 N v1 marche 0 1584×2816 25 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+  12 P v1 marche 0 1584×2816 44.9 s 0.000 $
+  13 v1 vérif OK · autre (mineur), proportions (mineur), autre (mineur)
+  11 v1 vérif OK · autre (mineur), ecart_pose (mineur)
+  12 vérif : trench rétrogradé en mineur (pas remarqué en 1,5 s)
+  12 v1 vérif OK · trench (mineur), anatomie (mineur), decor_flottant (mineur)
+  15 N v1 marche 0 1584×2816 27.4 s 0.000 $
+Image too small to scale!! (2x36 vs min width of 3)
+  16 N v1 marche 0 1584×2816 27.2 s 0.000 $
+  14 P v1 marche 0 1584×2816 42 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+  15 v1 vérif OK · ecart_pose (mineur), decor_flottant (mineur), autre (mineur), texte_lisible (mineur)
+  14 v1 vérif OK
+  16 v1 vérif OK · decor_flottant (mineur)
+  19 N v1 marche 0 1584×2816 38.7 s 0.000 $
+  17 P v1 marche 0 1584×2816 53.4 s 0.000 $
+  18 P v1 marche 0 1584×2816 48.2 s 0.000 $
+  19 v1 vérif OK · autre (mineur)
+  17 v1 vérif REFUS · texte_lisible
+  18 v1 vérif OK · ecart_pose (mineur), symboles_objet (mineur)
+  20 N v1 marche 0 1584×2816 20.8 s 0.000 $
+  20 v1 vérif OK · decor_flottant (mineur)
+  17 P v2 marche 1 1584×2816 47.1 s 0.000 $
+  21 P v1 marche 0 1584×2816 47.8 s 0.000 $
+Image too small to scale!! (2x36 vs min width of 3)
+  22 N v1 marche 0 1584×2816 29.4 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (1x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (1x36 vs min width of 3)
+Line cannot be recognized!!
+  17 v2 vérif REFUS · texte_lisible
+  21 v1 vérif OK · anatomie (mineur), ecart_pose (mineur)
+  22 v1 vérif OK · element_parasite (mineur), autre (mineur)
+Image too small to scale!! (2x36 vs min width of 3)
+  17 P v3 marche 2 1584×2816 39.8 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+  23 N v1 marche 0 1584×2816 25.6 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+  23 vérif : sujet_coupe rétrogradé en mineur (pas remarqué en 1,5 s)
+  23 v1 vérif OK · sujet_coupe (mineur), autre (mineur), ecart_pose (mineur)
+  17 v3 vérif OK · symboles_objet (mineur)
+  24 P v1 marche 0 1584×2816 48 s 0.000 $
+  24 v1 vérif OK · autre (mineur), ecart_pose (mineur)
+Quota gratuit restant : 97 / 200 (décompte local)
+→ C:\Users\romai\Desktop\studio-contenu\lapiedetective\video-07-colis\planche.html

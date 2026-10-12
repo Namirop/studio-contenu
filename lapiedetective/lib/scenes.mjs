@@ -21,7 +21,7 @@ export function lireBlocs(md) {
   const facultatif = (libelle) => (s.search(libelle) < 0 ? null : bloc(libelle));
   const blocs = { P: bloc(/\*\*P = /), N: bloc(/\*\*N = /), suffixe: bloc(/\*\*Suffixe/) };
   // Blocs v2 (atelier pie, 06/10/2026), facultatifs : fonds [DÉCOR] / [FOND UNI] et cadrage séparé du suffixe
-  Object.assign(blocs, { decor: facultatif(/\*\*Décor\*\*/), fondUni: facultatif(/\*\*Fond uni\*\*/), cadrage: facultatif(/\*\*Cadrage\*\* /), cadrageSerre: facultatif(/\*\*Cadrage serré\*\*/) });
+  Object.assign(blocs, { decor: facultatif(/\*\*Décor\*\*/), decorJour: facultatif(/\*\*Décor jour\*\*/),fondUni: facultatif(/\*\*Fond uni\*\*/), cadrage: facultatif(/\*\*Cadrage\*\* /), cadrageSerre: facultatif(/\*\*Cadrage serré\*\*/) });
   for (const k of ["P", "N"]) if (!blocs[k].includes("{SCENE}")) throw new Error(`script.md : le bloc ${k} ne contient pas {SCENE}`);
   return blocs;
 }
@@ -33,9 +33,9 @@ export function analyserScene(scene) {
   let serre = false;
   for (;;) {
     const w = texte.match(/^waist-up\b[\s,:;.-]*/i);
-    const f = texte.match(/^\[(DÉCOR|DECOR|FOND UNI)\]\s*/i);
+    const f = texte.match(/^\[(DÉCOR JOUR|DECOR JOUR|DÉCOR|DECOR|FOND UNI)\]\s*/i);
     if (w) (serre = true), (texte = texte.slice(w[0].length));
-    else if (f) (fond = /UNI/i.test(f[1]) ? "fond-uni" : "decor"), (texte = texte.slice(f[0].length));
+    else if (f) (fond = /UNI/i.test(f[1]) ? "fond-uni" : /JOUR/i.test(f[1]) ? "decor-jour" : "decor"), (texte = texte.slice(f[0].length));
     else break;
   }
   return { fond, serre, texte: texte.charAt(0).toUpperCase() + texte.slice(1) };
@@ -70,7 +70,7 @@ export function prompt(s, blocs) {
   // Blocs v2 : bloc P/N, fond de la scène, cadrage (particulier, serré ou par défaut), suffixe
   if (blocs.cadrage) {
     const { fond, serre, texte } = analyserScene(s.scene);
-    const blocFond = fond === "decor" ? blocs.decor : fond === "fond-uni" ? blocs.fondUni : null;
+    const blocFond = fond === "decor" ? blocs.decor : fond === "decor-jour" ? (blocs.decorJour ?? blocs.decor) : fond === "fond-uni" ? blocs.fondUni : null;
     // « waist-up » sans bloc « Cadrage serré » (supprimé depuis l'atelier pie) : cadrage par défaut
     const cadrage = s.cadrage ?? ((serre && blocs.cadrageSerre) || blocs.cadrage);
     return [blocs[s.type].replace("{SCENE}", () => texte), blocFond, cadrage, blocs.suffixe].filter(Boolean).join("\n\n");

@@ -1,0 +1,185 @@
+video-06-caution · seedream-4.5 (byteplus seedream-4-5-251128) · 29 scènes, 29 à générer · vérif ombre
+Quota gratuit : 87 / 200 restants (décompte local)
+Coût estimé : 0.000 $
+  01 P v1 marche 0 1440×2560 43.3 s 0.000 $
+  01 vérif : ecran_de_face rétrogradé en mineur (pas remarqué en 1,5 s)
+  01 v1 vérif REFUS · cadre_bordure, fond_vide, ecart_pose (mineur), ecran_de_face (mineur)
+  02 N v1 marche 0 1440×2560 30.7 s 0.000 $
+  02 v1 vérif REFUS · fond_vide, autre (mineur), autre (mineur)
+  03 P v1 marche 0 1440×2560 34.7 s 0.000 $
+  03 vérif : decor_flottant rétrogradé en mineur (pas remarqué en 1,5 s)
+  03 v1 vérif OK · haut_occupe (mineur), decor_flottant (mineur), ecart_pose (mineur)
+  04 N v1 marche 0 1440×2560 26.3 s 0.000 $
+  04 v1 vérif OK · ecart_pose (mineur), symboles_objet (mineur), decor_flottant (mineur)
+  05 N v1 marche 0 1440×2560 20.6 s 0.000 $
+  05 v1 vérif OK · haut_occupe (mineur), autre (mineur)
+  06 P v1 marche 0 1440×2560 40.5 s 0.000 $
+  06 v1 vérif OK · haut_occupe (mineur), ecart_pose (mineur)
+  07 P v1 marche 0 1440×2560 56.4 s 0.000 $
+  07 v1 vérif OK · haut_occupe (mineur)
+  08 N v1 marche 0 1440×2560 31.5 s 0.000 $
+  08 v1 vérif OK · haut_occupe (mineur), decor_flottant (mineur)
+Image too small to scale!! (2x36 vs min width of 3)
+  09 P v1 marche 0 1440×2560 43.5 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+  09 v1 vérif OK · ecart_pose (mineur), element_parasite (mineur), haut_occupe (mineur)
+Image too small to scale!! (1x36 vs min width of 3)
+  10 P v1 marche 0 1440×2560 38.2 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (1x36 vs min width of 3)
+Line cannot be recognized!!
+  10 v1 vérif OK · symboles_objet (mineur), haut_occupe (mineur)
+  11 P v1 marche 0 1440×2560 49.2 s 0.000 $
+  11 v1 vérif OK · queue_pattes (mineur), haut_occupe (mineur)
+  12 N v1 marche 0 1440×2560 29.5 s 0.000 $
+  12 v1 vérif OK · decor_flottant (mineur)
+Image too small to scale!! (2x36 vs min width of 3)
+  13 P v1 marche 0 1440×2560 45.3 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+  13 vérif : objet_incoherent rétrogradé en mineur (pas remarqué en 1,5 s)
+  13 v1 vérif OK · objet_incoherent (mineur), ecart_pose (mineur), haut_occupe (mineur)
+  14 N v1 marche 0 1440×2560 36.6 s 0.000 $
+  14 v1 vérif OK
+  15 P v1 marche 0 1440×2560 36.7 s 0.000 $
+  15 v1 vérif OK · symboles_objet (mineur), texte_lisible (mineur), haut_occupe (mineur)
+  16 N v1 marche 0 1440×2560 47.3 s 0.000 $
+  16 v1 vérif OK · symboles_objet (mineur), haut_occupe (mineur)
+  17 N v1 marche 0 1440×2560 25.1 s 0.000 $  ⚠ texte : CRE
+  17 v1 vérif OK · symboles_objet (mineur), haut_occupe (mineur), ecart_pose (mineur)
+Image too small to scale!! (2x36 vs min width of 3)
+  18 P v1 marche 0 1440×2560 39.2 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+  18 v1 vérif OK · symboles_objet (mineur), autre (mineur), autre (mineur), haut_occupe (mineur)
+  19 P v1 marche 0 1440×2560 48 s 0.000 $
+  19 vérif : trench rétrogradé en mineur (pas remarqué en 1,5 s)
+  19 v1 vérif OK · trench (mineur), autre (mineur), haut_occupe (mineur)
+  20 N v1 marche 0 1440×2560 22.5 s 0.000 $
+  20 v1 vérif OK · haut_occupe (mineur), autre (mineur)
+  21 N v1 marche 0 1440×2560 21.7 s 0.000 $
+  21 v1 vérif OK · element_parasite (mineur), symboles_objet (mineur), chevauchement (mineur)
+  22 P v1 marche 0 1440×2560 36.4 s 0.000 $
+  22 v1 vérif OK · haut_occupe (mineur)
+  23 N v1 marche 0 1440×2560 29.1 s 0.000 $  ⚠ texte : SON
+  23 v1 vérif OK · autre (mineur)
+  24 P v1 marche 0 1440×2560 42.6 s 0.000 $
+  24 v1 vérif OK · haut_occupe (mineur), main_hanche (mineur)
+  25 P v1 marche 0 1440×2560 44.5 s 0.000 $
+  25 v1 vérif OK · haut_occupe (mineur), autre (mineur)
+  26 P v1 marche 0 1440×2560 49.6 s 0.000 $
+  26 v1 vérif OK · haut_occupe (mineur), ecart_pose (mineur)
+  27 N v1 marche 0 1440×2560 23.2 s 0.000 $
+  27 vérif : fond_vide rétrogradé en mineur (pas remarqué en 1,5 s)
+  27 v1 vérif OK · fond_vide (mineur), ecart_pose (mineur)
+Image too small to scale!! (2x36 vs min width of 3)
+  28 P v1 marche 0 1440×2560 36.2 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+  28 v1 vérif OK · ecart_pose (mineur)
+  29 P v1 marche 0 1440×2560 39.7 s 0.000 $
+  29 v1 vérif REFUS · cadre_bordure, haut_occupe (mineur)
+Quota gratuit restant : 58 / 200 (décompte local)
+→ C:\Users\romai\Desktop\studio-contenu\lapiedetective\video-06-caution\planche.html
+video-06-caution · seedream-4.5 (byteplus seedream-4-5-251128) · 29 scènes, 6 à refaire (escalade) · vérif ombre
+Quota gratuit : 58 / 200 restants (décompte local)
+Coût estimé : 0.000 $
+  01 P v2 marche 1 1440×2560 46.9 s 0.000 $
+  01 v2 vérif REFUS · fond_vide, ecart_pose (mineur)
+  02 N v2 marche 1 1440×2560 23.9 s 0.000 $
+  02 vérif : element_parasite rétrogradé en mineur (pas remarqué en 1,5 s)
+  02 v2 vérif REFUS · fond_vide, element_parasite (mineur), autre (mineur)
+Image too small to scale!! (2x36 vs min width of 3)
+  06 P v2 marche 1 1440×2560 39.9 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+  06 v2 vérif OK · decor_flottant (mineur)
+Image too small to scale!! (2x36 vs min width of 3)
+  13 P v2 marche 1 1440×2560 42 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+  13 v2 vérif REFUS · main_hanche, ecart_pose (mineur), symboles_objet (mineur)
+Image too small to scale!! (2x36 vs min width of 3)
+  27 N v2 marche 1 1440×2560 24.9 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+  27 v2 vérif REFUS · objet_incoherent, autre (mineur)
+  29 P v2 marche 1 1440×2560 48.1 s 0.000 $
+  29 vérif : trench rétrogradé en mineur (pas remarqué en 1,5 s)
+  29 v2 vérif REFUS · fond_vide, ecart_pose (mineur), trench (mineur)
+Quota gratuit restant : 52 / 200 (décompte local)
+→ C:\Users\romai\Desktop\studio-contenu\lapiedetective\video-06-caution\planche.html
+video-06-caution · seedream-4.5 (byteplus seedream-4-5-251128) · 29 scènes, 6 à refaire (escalade) · vérif ombre
+Quota gratuit : 52 / 200 restants (décompte local)
+Coût estimé : 0.000 $
+  01 P v3 marche 1 1440×2560 44.3 s 0.000 $
+  01 vérif : queue_pattes rétrogradé en mineur (pas remarqué en 1,5 s)
+  01 vérif : ecran_de_face rétrogradé en mineur (pas remarqué en 1,5 s)
+  01 v3 vérif OK · ecart_pose (mineur), queue_pattes (mineur), ecran_de_face (mineur), autre (mineur)
+  02 N v3 marche 1 1440×2560 25.2 s 0.000 $
+  02 v3 vérif REFUS · fond_vide
+  05 N v2 marche 1 1440×2560 28.2 s 0.000 $
+  05 v2 vérif OK · ecart_pose (mineur), autre (mineur)
+  13 P v3 marche 1 1440×2560 39.5 s 0.000 $
+  13 v3 vérif OK · ecart_pose (mineur), symboles_objet (mineur), autre (mineur)
+Image too small to scale!! (2x36 vs min width of 3)
+  27 N v3 marche 1 1440×2560 30.1 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+  27 v3 vérif REFUS · cadre_bordure, autre (mineur), ecart_pose (mineur)
+  29 P v3 marche 1 1440×2560 42.4 s 0.000 $
+  29 vérif : element_parasite rétrogradé en mineur (pas remarqué en 1,5 s)
+  29 vérif : symboles_objet rétrogradé en mineur (pas remarqué en 1,5 s)
+  29 v3 vérif REFUS · fond_vide, element_parasite (mineur), symboles_objet (mineur)
+Quota gratuit restant : 46 / 200 (décompte local)
+→ C:\Users\romai\Desktop\studio-contenu\lapiedetective\video-06-caution\planche.html
+video-06-caution · seedream-4.5 (byteplus seedream-4-5-251128) · 29 scènes, 3 à refaire (escalade) · vérif ombre
+Quota gratuit : 46 / 200 restants (décompte local)
+Coût estimé : 0.000 $
+Image too small to scale!! (1x36 vs min width of 3)
+  02 N v4 marche 1 1440×2560 28 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (1x36 vs min width of 3)
+Line cannot be recognized!!
+  02 v4 vérif REFUS · fond_vide
+Image too small to scale!! (1x36 vs min width of 3)
+  27 N v4 marche 1 1440×2560 30.3 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (1x36 vs min width of 3)
+Line cannot be recognized!!
+  27 v4 vérif OK · autre (mineur)
+  29 P v4 marche 1 1440×2560 38.4 s 0.000 $
+  29 vérif : element_parasite rétrogradé en mineur (pas remarqué en 1,5 s)
+  29 v4 vérif REFUS · cadre_bordure, fond_vide, element_parasite (mineur), autre (mineur)
+Quota gratuit restant : 43 / 200 (décompte local)
+→ C:\Users\romai\Desktop\studio-contenu\lapiedetective\video-06-caution\planche.html
+video-06-caution · seedream-4.5 (byteplus seedream-4-5-251128) · 29 scènes, 3 à refaire (escalade) · vérif ombre
+Quota gratuit : 43 / 200 restants (décompte local)
+Coût estimé : 0.000 $
+  02 N v5 marche 1 1440×2560 36.3 s 0.000 $
+  02 vérif : decor_flottant rétrogradé en mineur (pas remarqué en 1,5 s)
+  02 v5 vérif OK · decor_flottant (mineur), autre (mineur)
+  27 N v5 marche 1 1440×2560 27.9 s 0.000 $
+  27 v5 vérif OK · proportions (mineur), element_parasite (mineur), autre (mineur)
+  29 P v5 marche 1 1440×2560 52 s 0.000 $
+  29 vérif : element_parasite rétrogradé en mineur (pas remarqué en 1,5 s)
+  29 vérif : symboles_objet rétrogradé en mineur (pas remarqué en 1,5 s)
+  29 v5 vérif OK · ecart_pose (mineur), element_parasite (mineur), symboles_objet (mineur)
+Quota gratuit restant : 40 / 200 (décompte local)
+→ C:\Users\romai\Desktop\studio-contenu\lapiedetective\video-06-caution\planche.html
+video-06-caution · seedream-4.5 (byteplus seedream-4-5-251128) · 29 scènes, 1 à refaire (escalade) · vérif ombre
+Quota gratuit : 40 / 200 restants (décompte local)
+Coût estimé : 0.000 $
+  27 N v6 marche 1 1440×2560 31.8 s 0.000 $
+  27 v6 vérif OK · ecart_pose (mineur), autre (mineur)
+Quota gratuit restant : 39 / 200 (décompte local)
+→ C:\Users\romai\Desktop\studio-contenu\lapiedetective\video-06-caution\planche.html

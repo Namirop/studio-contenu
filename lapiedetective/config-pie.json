@@ -1,5 +1,50 @@
 {
   "note": "Réglages par défaut des vidéos de la pie (fiche-montage.md). Commande : node monter.mjs --video <dossier> [--voix <id>] [--transition fondu|coupe] [--sfx] [--yes].",
+  "hook_v2": true,
+  "hookV2": {
+    "note": "Hook v2 (vidéo 6 et suivantes, spec du 08/10/2026, test en bloc d'après moteur/docs/rapport-hooks-images-ia.md). hook_v2:false revient à l'ancien comportement ; les vidéos 1 à 5 (sans titre_ecran) gardent l'ancien montage. Surcharge ponctuelle : --hook v1|v2.",
+    "sousTitres": {
+      "taille": 172,
+      "contour": 10,
+      "ombre": 3,
+      "motsMax": 1,
+      "caracteresMax": 20,
+      "hauteurRelative": 0.75,
+      "margeG": 70,
+      "margeD": 70,
+      "largeursPolice": {
+        "fichier": "polices/largeurs-montserrat-extrabold.json",
+        "emParTaille": 0.63
+      },
+      "note": "un mot à la fois, centré dans le tiers inférieur (75 % de la hauteur). Mesure au pixel (08/10) : hauteur d'une ligne = capitales + 2 × contour = 0,44 × taille + 2 × contour px (Montserrat ExtraBold sous libass) ; 172 px → 76 + 20 = 96 px = 5 % de 1920. Les mots trop larges pour l'écran sont réduits (balise \\fs)."
+    },
+    "titreEcran": {
+      "police": "anton",
+      "style": "or",
+      "largeurMax": 960,
+      "cap": 52,
+      "interligne": 0.4,
+      "margeV": 235,
+      "blanc": "#FFFFFF",
+      "or": "#E8B84A",
+      "contourOr": 8,
+      "contourBlanc": 0,
+      "bandeau": {
+        "couleur": "#000000",
+        "alpha": 0.62,
+        "padX": 28,
+        "padY": 18,
+        "rayon": 20
+      },
+      "polices": {
+        "montserrat": "Montserrat-ExtraBold.ttf",
+        "anton": "Anton-Regular.ttf",
+        "bebas": "BebasNeue-Regular.ttf",
+        "barlow": "BarlowCondensed-ExtraBold.ttf"
+      },
+      "note": "Titre fixe dessiné en image (lib/titre.py, Pillow) et superposé de 0 s à la fin. cap = hauteur des capitales en px (46 = la taille du titre Montserrat du premier essai, quelle que soit la police) ; interligne = écart entre lignes en fraction de cap. style « bandeau » : texte blanc sur bandeau sombre semi-transparent à coins arrondis ; style « or » : texte or #E8B84A à contour noir, sans bandeau. Surcharge : --titre-police anton|bebas|barlow|montserrat, --titre-style bandeau|or. Réglage provisoire (comparaison du 08/10) en attendant le choix de Romain."
+    }
+  },
   "voix": {
     "id": "wyZnrAs18zdIj8UgFSV8",
     "nom": "Martin Dupont - Thriller Narrator",

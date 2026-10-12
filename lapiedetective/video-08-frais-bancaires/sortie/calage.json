@@ -1,0 +1,575 @@
+{
+  "totalFrames": 1979,
+  "fps": 30,
+  "images": [
+    {
+      "numero": 1,
+      "titre": "Lucas a payé vingt euros de frais pour neuf euros.",
+      "debut": 0,
+      "frames": 91,
+      "phrase": {
+        "debut": 0,
+        "fin": 2.7
+      },
+      "interet": {
+        "x": 0.5087904425055046,
+        "y": 0.6312322653246081
+      },
+      "mouvement": {
+        "type": "zoom-avant",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.5087904425055046,
+        "fx1": 0.5087904425055046,
+        "fy0": 0.6312322653246081,
+        "fy1": 0.6312322653246081
+      },
+      "fps": 30,
+      "ecran": 91
+    },
+    {
+      "numero": 2,
+      "titre": "Son abonnement de neuf euros devait passer, mais son compte était à sec.",
+      "debut": 91,
+      "frames": 129,
+      "phrase": {
+        "debut": 3.04,
+        "fin": 7.03
+      },
+      "interet": {
+        "x": 0.543808673875295,
+        "y": 0.6670267846024531
+      },
+      "mouvement": {
+        "type": "pan-gd",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0,
+        "fx1": 1,
+        "fy0": 0.5,
+        "fy1": 0.5
+      },
+      "fps": 30,
+      "ecran": 129
+    },
+    {
+      "numero": 3,
+      "titre": "La banque a rejeté le prélèvement, et lui a facturé vingt euros.",
+      "debut": 220,
+      "frames": 114,
+      "phrase": {
+        "debut": 7.32,
+        "fin": 10.77
+      },
+      "interet": {
+        "x": 0.4887218766797205,
+        "y": 0.48732889225611237
+      },
+      "mouvement": {
+        "type": "zoom-arriere",
+        "z0": 1.08,
+        "z1": 1,
+        "fx0": 0.4887218766797205,
+        "fx1": 0.4887218766797205,
+        "fy0": 0.48732889225611237,
+        "fy1": 0.48732889225611237
+      },
+      "fps": 30,
+      "ecran": 114
+    },
+    {
+      "numero": 4,
+      "titre": "Lucas pense que c'est normal, c'est écrit dans les tarifs.",
+      "debut": 334,
+      "frames": 94,
+      "phrase": {
+        "debut": 11.14,
+        "fin": 13.94
+      },
+      "interet": {
+        "x": 0.5007266180012961,
+        "y": 0.5463827101903819
+      },
+      "mouvement": {
+        "type": "pan-hb",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0.5,
+        "fx1": 0.5,
+        "fy0": 0,
+        "fy1": 1
+      },
+      "fps": 30,
+      "ecran": 94
+    },
+    {
+      "numero": 5,
+      "titre": "Mais voilà ce que Lucas ne savait pas.",
+      "debut": 428,
+      "frames": 62,
+      "phrase": {
+        "debut": 14.26,
+        "fin": 16.02
+      },
+      "interet": {
+        "x": 0.5037323130869941,
+        "y": 0.4987787935454882
+      },
+      "mouvement": {
+        "type": "diagonale",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.85,
+        "fx1": 0.15000000000000002,
+        "fy0": 0.15000000000000002,
+        "fy1": 0.85
+      },
+      "fps": 30,
+      "ecran": 62
+    },
+    {
+      "numero": 6,
+      "titre": "Pour un prélèvement rejeté, les frais ne peuvent pas dépasser le montant du prélèvement.",
+      "debut": 490,
+      "frames": 142,
+      "phrase": {
+        "debut": 16.339999999999996,
+        "fin": 20.75
+      },
+      "interet": {
+        "x": 0.48595148622578194,
+        "y": 0.500339869572373
+      },
+      "mouvement": {
+        "type": "zoom-avant",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.48595148622578194,
+        "fx1": 0.48595148622578194,
+        "fy0": 0.500339869572373,
+        "fy1": 0.500339869572373
+      },
+      "fps": 30,
+      "ecran": 142
+    },
+    {
+      "numero": 7,
+      "titre": "Neuf euros prélevés, neuf euros de frais au maximum.",
+      "debut": 632,
+      "frames": 104,
+      "phrase": {
+        "debut": 21.08,
+        "fin": 24.29
+      },
+      "interet": {
+        "x": 0.47682902349746137,
+        "y": 0.4929276257527453
+      },
+      "mouvement": {
+        "type": "pan-dg",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 1,
+        "fx1": 0,
+        "fy0": 0.5,
+        "fy1": 0.5
+      },
+      "fps": 30,
+      "ecran": 104
+    },
+    {
+      "numero": 8,
+      "titre": "Et jamais plus de vingt euros, même pour un gros montant.",
+      "debut": 736,
+      "frames": 106,
+      "phrase": {
+        "debut": 24.53,
+        "fin": 27.8
+      },
+      "interet": {
+        "x": 0.6394476929299188,
+        "y": 0.5649538099248761
+      },
+      "mouvement": {
+        "type": "zoom-arriere",
+        "z0": 1.08,
+        "z1": 1,
+        "fx0": 0.6394476929299188,
+        "fx1": 0.6394476929299188,
+        "fy0": 0.5649538099248761,
+        "fy1": 0.5649538099248761
+      },
+      "fps": 30,
+      "ecran": 106
+    },
+    {
+      "numero": 9,
+      "titre": "Ce n'est pas un geste de la banque, c'est écrit dans la loi.",
+      "debut": 842,
+      "frames": 87,
+      "phrase": {
+        "debut": 28.06,
+        "fin": 31.13
+      },
+      "interet": {
+        "x": 0.47716419627045803,
+        "y": 0.4974020368952413
+      },
+      "mouvement": {
+        "type": "pan-bh",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0.5,
+        "fx1": 0.5,
+        "fy0": 1,
+        "fy1": 0
+      },
+      "fps": 30,
+      "ecran": 87
+    },
+    {
+      "numero": 10,
+      "titre": "Et ça va plus loin.",
+      "debut": 929,
+      "frames": 45,
+      "phrase": {
+        "debut": 31.31,
+        "fin": 32.19
+      },
+      "interet": {
+        "x": 0.5032495489884768,
+        "y": 0.4863572669140286
+      },
+      "mouvement": {
+        "type": "diagonale",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.15000000000000002,
+        "fx1": 0.85,
+        "fy0": 0.15000000000000002,
+        "fy1": 0.85
+      },
+      "fps": 30,
+      "ecran": 45
+    },
+    {
+      "numero": 11,
+      "titre": "Chaque fois que la banque traite une opération qui te met à découvert sans autorisation,",
+      "debut": 974,
+      "frames": 133,
+      "phrase": {
+        "debut": 32.48,
+        "fin": 36.64
+      },
+      "interet": {
+        "x": 0.48261428264106887,
+        "y": 0.5784728977518374
+      },
+      "mouvement": {
+        "type": "zoom-avant",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.48261428264106887,
+        "fx1": 0.48261428264106887,
+        "fy0": 0.5784728977518374,
+        "fy1": 0.5784728977518374
+      },
+      "fps": 30,
+      "ecran": 133
+    },
+    {
+      "numero": 12,
+      "titre": "elle prend une commission.",
+      "debut": 1107,
+      "frames": 45,
+      "phrase": {
+        "debut": 37.010000000000005,
+        "fin": 38.09
+      },
+      "interet": {
+        "x": 0.5493498028033953,
+        "y": 0.5760618245565463
+      },
+      "mouvement": {
+        "type": "pan-gd",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0,
+        "fx1": 1,
+        "fy0": 0.5,
+        "fy1": 0.5
+      },
+      "fps": 30,
+      "ecran": 45
+    },
+    {
+      "numero": 13,
+      "titre": "Elle est plafonnée à huit euros par opération",
+      "debut": 1152,
+      "frames": 76,
+      "phrase": {
+        "debut": 38.41,
+        "fin": 40.69
+      },
+      "interet": {
+        "x": 0.505685337781283,
+        "y": 0.47163929285306355
+      },
+      "mouvement": {
+        "type": "zoom-arriere",
+        "z0": 1.08,
+        "z1": 1,
+        "fx0": 0.505685337781283,
+        "fx1": 0.505685337781283,
+        "fy0": 0.47163929285306355,
+        "fy1": 0.47163929285306355
+      },
+      "fps": 30,
+      "ecran": 76
+    },
+    {
+      "numero": 14,
+      "titre": "et à quatre-vingts euros par mois.",
+      "debut": 1228,
+      "frames": 59,
+      "phrase": {
+        "debut": 40.92,
+        "fin": 42.6
+      },
+      "interet": {
+        "x": 0.5027152272812833,
+        "y": 0.4930288367562355
+      },
+      "mouvement": {
+        "type": "pan-hb",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0.5,
+        "fx1": 0.5,
+        "fy0": 0,
+        "fy1": 1
+      },
+      "fps": 30,
+      "ecran": 59
+    },
+    {
+      "numero": 15,
+      "titre": "Au-dessus, c'est illégal.",
+      "debut": 1287,
+      "frames": 59,
+      "phrase": {
+        "debut": 42.88999999999999,
+        "fin": 44.58
+      },
+      "interet": {
+        "x": 0.525556461188593,
+        "y": 0.4973829164518691
+      },
+      "mouvement": {
+        "type": "diagonale",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.85,
+        "fx1": 0.15000000000000002,
+        "fy0": 0.15000000000000002,
+        "fy1": 0.85
+      },
+      "fps": 30,
+      "ecran": 59
+    },
+    {
+      "numero": 16,
+      "titre": "Lucas écrit à sa conseillère,",
+      "debut": 1346,
+      "frames": 56,
+      "phrase": {
+        "debut": 44.86,
+        "fin": 46.46
+      },
+      "interet": {
+        "x": 0.43714226459072486,
+        "y": 0.6771012290740932
+      },
+      "mouvement": {
+        "type": "zoom-avant",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.43714226459072486,
+        "fx1": 0.43714226459072486,
+        "fy0": 0.6771012290740932,
+        "fy1": 0.6771012290740932
+      },
+      "fps": 30,
+      "ecran": 56
+    },
+    {
+      "numero": 17,
+      "titre": "et la banque lui rend onze euros.",
+      "debut": 1402,
+      "frames": 56,
+      "phrase": {
+        "debut": 46.72,
+        "fin": 48.32
+      },
+      "interet": {
+        "x": 0.5310250973048396,
+        "y": 0.5125431159120952
+      },
+      "mouvement": {
+        "type": "pan-dg",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 1,
+        "fx1": 0,
+        "fy0": 0.5,
+        "fy1": 0.5
+      },
+      "fps": 30,
+      "ecran": 56
+    },
+    {
+      "numero": 18,
+      "titre": "Si elle refuse, il saisit le médiateur de la banque.",
+      "debut": 1458,
+      "frames": 93,
+      "phrase": {
+        "debut": 48.6,
+        "fin": 51.38
+      },
+      "interet": {
+        "x": 0.5061778430253863,
+        "y": 0.5136302104351336
+      },
+      "mouvement": {
+        "type": "zoom-arriere",
+        "z0": 1.08,
+        "z1": 1,
+        "fx0": 0.5061778430253863,
+        "fx1": 0.5061778430253863,
+        "fy0": 0.5136302104351336,
+        "fy1": 0.5136302104351336
+      },
+      "fps": 30,
+      "ecran": 93
+    },
+    {
+      "numero": 20,
+      "titre": "Un dernier conseil.",
+      "debut": 1551,
+      "frames": 66,
+      "phrase": {
+        "debut": 52.49,
+        "fin": 53.61
+      },
+      "interet": {
+        "x": 0.48382973261735285,
+        "y": 0.4959130963035424
+      },
+      "mouvement": {
+        "type": "pan-bh",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0.5,
+        "fx1": 0.5,
+        "fy0": 1,
+        "fy1": 0
+      },
+      "fps": 30,
+      "ecran": 66
+    },
+    {
+      "numero": 21,
+      "titre": "Chaque année en janvier, ta banque t'envoie le récapitulatif de tous tes frais.",
+      "debut": 1617,
+      "frames": 138,
+      "phrase": {
+        "debut": 53.9,
+        "fin": 58.15
+      },
+      "interet": {
+        "x": 0.5074323252719367,
+        "y": 0.5827286197952931
+      },
+      "mouvement": {
+        "type": "diagonale",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.15000000000000002,
+        "fx1": 0.85,
+        "fy0": 0.15000000000000002,
+        "fy1": 0.85
+      },
+      "fps": 30,
+      "ecran": 138
+    },
+    {
+      "numero": 22,
+      "titre": "Lis-le ligne par ligne.",
+      "debut": 1755,
+      "frames": 60,
+      "phrase": {
+        "debut": 58.49,
+        "fin": 60.25000000000001
+      },
+      "interet": {
+        "x": 0.4980730659591437,
+        "y": 0.5148844476227702
+      },
+      "mouvement": {
+        "type": "zoom-avant",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.4980730659591437,
+        "fx1": 0.4980730659591437,
+        "fy0": 0.5148844476227702,
+        "fy1": 0.5148844476227702
+      },
+      "fps": 30,
+      "ecran": 60
+    },
+    {
+      "numero": 23,
+      "titre": "Et toi, tu as déjà regardé ce que ta banque te prend ?",
+      "debut": 1815,
+      "frames": 164,
+      "phrase": {
+        "debut": 60.5,
+        "fin": 63.32
+      },
+      "interet": {
+        "x": 0.44796122198398297,
+        "y": 0.5551789543130463
+      },
+      "mouvement": {
+        "type": "zoom-visage",
+        "z0": 1,
+        "z1": 1.3,
+        "fx0": 0.5,
+        "fx1": 0.5,
+        "fy0": 0,
+        "fy1": 0
+      },
+      "fps": 30,
+      "ecran": 164
+    }
+  ],
+  "ecartees": [
+    {
+      "numero": 19,
+      "titre": "C'est gratuit.",
+      "phrase": "C'est gratuit.",
+      "raison": "phrase trop courte"
+    }
+  ],
+  "alertes": [
+    "image 10 avancée de 0.33 s pour tenir 1.5 s",
+    "image 12 avancée de 0.10 s pour tenir 1.5 s",
+    "image 2 : 4.30 s (> 3.5 s)",
+    "image 3 : 3.80 s (> 3.5 s)",
+    "image 6 : 4.73 s (> 3.5 s)",
+    "image 8 : 3.53 s (> 3.5 s)",
+    "image 11 : 4.43 s (> 3.5 s)",
+    "image 21 : 4.60 s (> 3.5 s)",
+    "image 23 (dernière) : zoom lent vers le visage jusqu'à 130 %"
+  ]
+}

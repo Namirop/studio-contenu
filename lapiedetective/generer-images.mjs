@@ -28,6 +28,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { MODELES, REFS, chargerCle as cleDe, ecrirePng, genererImage, quota as quotaDe } from "./lib/generation.mjs";
 import { lireBlocs, lireScenes, prompt } from "./lib/scenes.mjs";
+import { NB_IMAGES_TITRE, controlerHook, hookV2Actif } from "./lib/hook.mjs";
+import { lireScript } from "./lib/calage.mjs";
 import { analyserTexte, fermerOcr } from "./lib/ocr.mjs";
 import { fichierVersion, reprendreEssai } from "./lib/reprise.mjs";
 import { ecrirePlanche } from "./lib/page-validation.mjs";
@@ -78,6 +80,13 @@ const md = readFileSync(join(DOSSIER, "script.md"), "utf8");
 // Blocs communs : ceux du script.md s'il en a (blocs de code « **P = » …), sinon ceux de blocs-communs.md
 const blocs = /^## Blocs communs/m.test(md) && /\*\*P = /.test(md) ? lireBlocs(md) : lireBlocs(readFileSync(join(ICI, "blocs-communs.md"), "utf8"));
 const scenes = lireScenes(md);
+const hookActif = hookV2Actif({ cfg: JSON.parse(readFileSync(join(ICI, "config-pie.json"), "utf8")), dossier: video, md });
+// Hook v2 (vidéo 6 et suivantes) : contrôles du script avant toute génération payante (scène 1 jamais en [FOND UNI], etc.)
+if (hookActif) {
+  const c = controlerHook({ md, texte: lireScript(md).texte, scenes });
+  for (const a of c.avertissements) console.log(`  ! hook v2 : ${a}`);
+  if (c.erreurs.length) throw new Error(`hook v2 — script à corriger avant de générer : ${c.erreurs.join(" | ")}`);
+}
 const strictPour = (n) => n <= 3 || n === scenes.length; // images d'accroche et image finale : zéro défaut visible
 const journal = existsSync(JOURNAL) ? JSON.parse(readFileSync(JOURNAL, "utf8")) : { modele: null, images: {}, essais: [] };
 const validation = existsSync(VALIDATION) ? JSON.parse(readFileSync(VALIDATION, "utf8")) : { video, modele: nomModele, images: [], historique: [] };
@@ -281,7 +290,7 @@ async function genererUne(s, plan, cle) {
 
 /** Vérification d'une image tout juste générée ; résultat rangé dans le journal (planche) et dans l'essai. */
 async function verifierEtConsigner(s, essai) {
-  const v = await verifierImage({ fichier: fichierDe(s.numero), numero: s.numero, type: essai.type, phrase: s.phrase, scene: essai.scene, strict: strictPour(s.numero) });
+  const v = await verifierImage({ fichier: fichierDe(s.numero), numero: s.numero, type: essai.type, phrase: s.phrase, scene: essai.scene, strict: strictPour(s.numero), titreFixe: hookActif && s.numero <= NB_IMAGES_TITRE });
   const im = journal.images[nom2(s.numero)];
   if (im?.version === essai.version) im.verification = { ...v, version: essai.version, date: new Date().toISOString() };
   essai.verif = v.erreur ? { erreur: v.erreur } : { verdict: v.verdict, defauts: v.defauts, commentaire: v.commentaire };
@@ -293,12 +302,16 @@ async function verifierEtConsigner(s, essai) {
   return v.erreur ? { verdict: "erreur", defauts: [] } : v;
 }
 
-/** Essais générés d'une scène, avec leur fichier et leur vérif, pour un repli. */
-const candidatsDe = (s, filtre = () => true) =>
-  essaisDe(s.numero)
+/**
+ * Essais générés d'une scène, avec leur fichier et leur vérif, pour un repli. Déclaration de fonction (hissée) et non
+ * `const` : generer() tourne au niveau du module avant cette ligne, et une marche 3+ l'appelait avant son initialisation.
+ */
+function candidatsDe(s, filtre = () => true) {
+  return essaisDe(s.numero)
     .filter((e) => e.marche !== 5 && e.repriseDe === undefined && !e.reutilisee && filtre(e))
     .map((e) => ({ version: e.version, fichier: fichierVersion(DOSSIER, journal, s.numero, e.version), verif: e.verif }))
     .filter((e) => existsSync(e.fichier));
+}
 
 /** Reprend un essai et le consigne (journal, validation, console). */
 function reprendre(s, version, motif) {

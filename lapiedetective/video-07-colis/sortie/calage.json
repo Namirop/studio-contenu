@@ -1,0 +1,599 @@
+{
+  "totalFrames": 2046,
+  "fps": 30,
+  "images": [
+    {
+      "numero": 1,
+      "titre": "Le colis de Lucas n'est jamais arrivé.",
+      "debut": 0,
+      "frames": 67,
+      "phrase": {
+        "debut": 0,
+        "fin": 1.92
+      },
+      "interet": {
+        "x": 0.5157801477833888,
+        "y": 0.5794489030349471
+      },
+      "mouvement": {
+        "type": "zoom-avant",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.5157801477833888,
+        "fx1": 0.5157801477833888,
+        "fy0": 0.5794489030349471,
+        "fy1": 0.5794489030349471
+      },
+      "fps": 30,
+      "ecran": 67
+    },
+    {
+      "numero": 2,
+      "titre": "Le site lui répond : voyez avec le transporteur.",
+      "debut": 67,
+      "frames": 86,
+      "phrase": {
+        "debut": 2.23,
+        "fin": 4.91
+      },
+      "interet": {
+        "x": 0.49254315523434244,
+        "y": 0.563667344809233
+      },
+      "mouvement": {
+        "type": "pan-gd",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0,
+        "fx1": 1,
+        "fy0": 0.5,
+        "fy1": 0.5
+      },
+      "fps": 30,
+      "ecran": 86
+    },
+    {
+      "numero": 3,
+      "titre": "Le transporteur, lui, dit que c'est livré.",
+      "debut": 153,
+      "frames": 78,
+      "phrase": {
+        "debut": 5.09,
+        "fin": 7.41
+      },
+      "interet": {
+        "x": 0.5131406676691479,
+        "y": 0.5416632056885611
+      },
+      "mouvement": {
+        "type": "zoom-arriere",
+        "z0": 1.08,
+        "z1": 1,
+        "fx0": 0.5131406676691479,
+        "fx1": 0.5131406676691479,
+        "fy0": 0.5416632056885611,
+        "fy1": 0.5416632056885611
+      },
+      "fps": 30,
+      "ecran": 78
+    },
+    {
+      "numero": 4,
+      "titre": "Sauf que Lucas n'a rien reçu. Il pense avoir perdu quatre-vingts euros.",
+      "debut": 231,
+      "frames": 128,
+      "phrase": {
+        "debut": 7.69,
+        "fin": 11.67
+      },
+      "interet": {
+        "x": 0.517280556947597,
+        "y": 0.6149655561860684
+      },
+      "mouvement": {
+        "type": "pan-hb",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0.5,
+        "fx1": 0.5,
+        "fy0": 0,
+        "fy1": 1
+      },
+      "fps": 30,
+      "ecran": 128
+    },
+    {
+      "numero": 5,
+      "titre": "Mais voilà ce que Lucas ne savait pas.",
+      "debut": 359,
+      "frames": 55,
+      "phrase": {
+        "debut": 11.97,
+        "fin": 13.57
+      },
+      "interet": {
+        "x": 0.511247704394608,
+        "y": 0.49737554437281395
+      },
+      "mouvement": {
+        "type": "diagonale",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.85,
+        "fx1": 0.15000000000000002,
+        "fy0": 0.15000000000000002,
+        "fy1": 0.85
+      },
+      "fps": 30,
+      "ecran": 55
+    },
+    {
+      "numero": 6,
+      "titre": "Tant que le colis n'est pas dans ses mains,",
+      "debut": 414,
+      "frames": 61,
+      "phrase": {
+        "debut": 13.8,
+        "fin": 15.44
+      },
+      "interet": {
+        "x": 0.4757745995240605,
+        "y": 0.4945443887451488
+      },
+      "mouvement": {
+        "type": "zoom-avant",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.4757745995240605,
+        "fx1": 0.4757745995240605,
+        "fy0": 0.4945443887451488,
+        "fy1": 0.4945443887451488
+      },
+      "fps": 30,
+      "ecran": 61
+    },
+    {
+      "numero": 7,
+      "titre": "il est sous la responsabilité du vendeur.",
+      "debut": 475,
+      "frames": 70,
+      "phrase": {
+        "debut": 15.82,
+        "fin": 17.98
+      },
+      "interet": {
+        "x": 0.4463638680103632,
+        "y": 0.5232982959320894
+      },
+      "mouvement": {
+        "type": "pan-dg",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 1,
+        "fx1": 0,
+        "fy0": 0.5,
+        "fy1": 0.5
+      },
+      "fps": 30,
+      "ecran": 70
+    },
+    {
+      "numero": 8,
+      "titre": "Pas du livreur, pas de la poste : du vendeur.",
+      "debut": 545,
+      "frames": 94,
+      "phrase": {
+        "debut": 18.179999999999996,
+        "fin": 21.07
+      },
+      "interet": {
+        "x": 0.4842182297337815,
+        "y": 0.5075632900156227
+      },
+      "mouvement": {
+        "type": "zoom-arriere",
+        "z0": 1.08,
+        "z1": 1,
+        "fx0": 0.4842182297337815,
+        "fx1": 0.4842182297337815,
+        "fy0": 0.5075632900156227,
+        "fy1": 0.5075632900156227
+      },
+      "fps": 30,
+      "ecran": 94
+    },
+    {
+      "numero": 9,
+      "titre": "Ce n'est pas un geste commercial, c'est écrit dans le code de la consommation.",
+      "debut": 639,
+      "frames": 126,
+      "phrase": {
+        "debut": 21.29,
+        "fin": 25.14
+      },
+      "interet": {
+        "x": 0.48267916896838553,
+        "y": 0.4955202797302703
+      },
+      "mouvement": {
+        "type": "pan-bh",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0.5,
+        "fx1": 0.5,
+        "fy0": 1,
+        "fy1": 0
+      },
+      "fps": 30,
+      "ecran": 126
+    },
+    {
+      "numero": 10,
+      "titre": "Perdu, volé ou abîmé,",
+      "debut": 765,
+      "frames": 65,
+      "phrase": {
+        "debut": 25.49,
+        "fin": 27.37
+      },
+      "interet": {
+        "x": 0.5458373677005777,
+        "y": 0.7193924555941371
+      },
+      "mouvement": {
+        "type": "diagonale",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.15000000000000002,
+        "fx1": 0.85,
+        "fy0": 0.15000000000000002,
+        "fy1": 0.85
+      },
+      "fps": 30,
+      "ecran": 65
+    },
+    {
+      "numero": 11,
+      "titre": "c'est à lui de le renvoyer ou de rembourser.",
+      "debut": 830,
+      "frames": 69,
+      "phrase": {
+        "debut": 27.66,
+        "fin": 30.02
+      },
+      "interet": {
+        "x": 0.498218880399383,
+        "y": 0.6605575884773359
+      },
+      "mouvement": {
+        "type": "zoom-avant",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.498218880399383,
+        "fx1": 0.498218880399383,
+        "fy0": 0.6605575884773359,
+        "fy1": 0.6605575884773359
+      },
+      "fps": 30,
+      "ecran": 69
+    },
+    {
+      "numero": 12,
+      "titre": "Et ça va plus loin.",
+      "debut": 899,
+      "frames": 45,
+      "phrase": {
+        "debut": 30.29,
+        "fin": 31.17
+      },
+      "interet": {
+        "x": 0.5041582177892256,
+        "y": 0.4813077149668439
+      },
+      "mouvement": {
+        "type": "pan-gd",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0,
+        "fx1": 1,
+        "fy0": 0.5,
+        "fy1": 0.5
+      },
+      "fps": 30,
+      "ecran": 45
+    },
+    {
+      "numero": 13,
+      "titre": "Si aucune date n'était promise, le vendeur avait trente jours pour livrer.",
+      "debut": 944,
+      "frames": 124,
+      "phrase": {
+        "debut": 31.47,
+        "fin": 35.35
+      },
+      "interet": {
+        "x": 0.5221387316009715,
+        "y": 0.5428599572853569
+      },
+      "mouvement": {
+        "type": "zoom-arriere",
+        "z0": 1.08,
+        "z1": 1,
+        "fx0": 0.5221387316009715,
+        "fx1": 0.5221387316009715,
+        "fy0": 0.5428599572853569,
+        "fy1": 0.5428599572853569
+      },
+      "fps": 30,
+      "ecran": 124
+    },
+    {
+      "numero": 14,
+      "titre": "Passé ce délai, Lucas lui envoie une mise en demeure, avec un dernier délai pour livrer.",
+      "debut": 1068,
+      "frames": 152,
+      "phrase": {
+        "debut": 35.599999999999994,
+        "fin": 40.33
+      },
+      "interet": {
+        "x": 0.5038588256099155,
+        "y": 0.4883901849352986
+      },
+      "mouvement": {
+        "type": "pan-hb",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0.5,
+        "fx1": 0.5,
+        "fy0": 0,
+        "fy1": 1
+      },
+      "fps": 30,
+      "ecran": 152
+    },
+    {
+      "numero": 16,
+      "titre": "Il annule la commande par écrit.",
+      "debut": 1220,
+      "frames": 82,
+      "phrase": {
+        "debut": 41.527,
+        "fin": 43.099999999999994
+      },
+      "interet": {
+        "x": 0.48098010031074356,
+        "y": 0.6927324857370164
+      },
+      "mouvement": {
+        "type": "diagonale",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.85,
+        "fx1": 0.15000000000000002,
+        "fy0": 0.15000000000000002,
+        "fy1": 0.85
+      },
+      "fps": 30,
+      "ecran": 82
+    },
+    {
+      "numero": 17,
+      "titre": "Le vendeur a alors quatorze jours pour le rembourser.",
+      "debut": 1302,
+      "frames": 92,
+      "phrase": {
+        "debut": 43.39,
+        "fin": 46.15
+      },
+      "interet": {
+        "x": 0.520527878442238,
+        "y": 0.45440745446523595
+      },
+      "mouvement": {
+        "type": "zoom-avant",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.520527878442238,
+        "fx1": 0.520527878442238,
+        "fy0": 0.45440745446523595,
+        "fy1": 0.45440745446523595
+      },
+      "fps": 30,
+      "ecran": 92
+    },
+    {
+      "numero": 18,
+      "titre": "Et s'il traîne, la somme grimpe toute seule :",
+      "debut": 1394,
+      "frames": 88,
+      "phrase": {
+        "debut": 46.45,
+        "fin": 48.98
+      },
+      "interet": {
+        "x": 0.47465284907109556,
+        "y": 0.46912225805899666
+      },
+      "mouvement": {
+        "type": "pan-dg",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 1,
+        "fx1": 0,
+        "fy0": 0.5,
+        "fy1": 0.5
+      },
+      "fps": 30,
+      "ecran": 88
+    },
+    {
+      "numero": 19,
+      "titre": "dix pour cent de plus, puis vingt, puis cinquante.",
+      "debut": 1482,
+      "frames": 98,
+      "phrase": {
+        "debut": 49.39,
+        "fin": 52.4
+      },
+      "interet": {
+        "x": 0.6084569965002835,
+        "y": 0.6429640759721977
+      },
+      "mouvement": {
+        "type": "zoom-arriere",
+        "z0": 1.08,
+        "z1": 1,
+        "fx0": 0.6084569965002835,
+        "fx1": 0.6084569965002835,
+        "fy0": 0.6429640759721977,
+        "fy1": 0.6429640759721977
+      },
+      "fps": 30,
+      "ecran": 98
+    },
+    {
+      "numero": 20,
+      "titre": "Et ça marche avec tous les vendeurs professionnels.",
+      "debut": 1580,
+      "frames": 71,
+      "phrase": {
+        "debut": 52.68,
+        "fin": 54.96
+      },
+      "interet": {
+        "x": 0.5361929258520735,
+        "y": 0.5503791360294118
+      },
+      "mouvement": {
+        "type": "pan-bh",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0.5,
+        "fx1": 0.5,
+        "fy0": 1,
+        "fy1": 0
+      },
+      "fps": 30,
+      "ecran": 71
+    },
+    {
+      "numero": 21,
+      "titre": "Un dernier conseil.",
+      "debut": 1651,
+      "frames": 45,
+      "phrase": {
+        "debut": 55.24,
+        "fin": 56.2
+      },
+      "interet": {
+        "x": 0.4766552941081243,
+        "y": 0.511146485940118
+      },
+      "mouvement": {
+        "type": "diagonale",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.15000000000000002,
+        "fx1": 0.85,
+        "fy0": 0.15000000000000002,
+        "fy1": 0.85
+      },
+      "fps": 30,
+      "ecran": 45
+    },
+    {
+      "numero": 22,
+      "titre": "Un colis abîmé, tu l'ouvres devant le livreur avant de signer.",
+      "debut": 1696,
+      "frames": 116,
+      "phrase": {
+        "debut": 56.52,
+        "fin": 60.19
+      },
+      "interet": {
+        "x": 0.549759525358248,
+        "y": 0.5225166866240908
+      },
+      "mouvement": {
+        "type": "zoom-avant",
+        "z0": 1,
+        "z1": 1.08,
+        "fx0": 0.549759525358248,
+        "fx1": 0.549759525358248,
+        "fy0": 0.5225166866240908,
+        "fy1": 0.5225166866240908
+      },
+      "fps": 30,
+      "ecran": 116
+    },
+    {
+      "numero": 23,
+      "titre": "Et garde toutes tes captures du suivi.",
+      "debut": 1812,
+      "frames": 75,
+      "phrase": {
+        "debut": 60.40000000000001,
+        "fin": 62.64
+      },
+      "interet": {
+        "x": 0.5825528002820979,
+        "y": 0.5192093160493584
+      },
+      "mouvement": {
+        "type": "pan-gd",
+        "z0": 1.06,
+        "z1": 1.06,
+        "fx0": 0,
+        "fx1": 1,
+        "fy0": 0.5,
+        "fy1": 0.5
+      },
+      "fps": 30,
+      "ecran": 75
+    },
+    {
+      "numero": 24,
+      "titre": "Et toi, on t'a déjà dit de voir avec le transporteur ?",
+      "debut": 1887,
+      "frames": 159,
+      "phrase": {
+        "debut": 62.90000000000001,
+        "fin": 65.58
+      },
+      "interet": {
+        "x": 0.5362043926636643,
+        "y": 0.5432701133248482
+      },
+      "mouvement": {
+        "type": "zoom-visage",
+        "z0": 1,
+        "z1": 1.3,
+        "fx0": 0.5433333333333333,
+        "fx1": 0.5433333333333333,
+        "fy0": 0,
+        "fy1": 0
+      },
+      "fps": 30,
+      "ecran": 159
+    }
+  ],
+  "ecartees": [
+    {
+      "numero": 15,
+      "titre": "Toujours rien ?",
+      "phrase": "Toujours rien ?",
+      "raison": "phrase trop courte"
+    }
+  ],
+  "alertes": [
+    "image 12 avancée de 0.33 s pour tenir 1.5 s",
+    "image 21 avancée de 0.20 s pour tenir 1.5 s",
+    "image 4 : 4.27 s (> 3.5 s)",
+    "image 9 : 4.20 s (> 3.5 s)",
+    "image 13 : 4.13 s (> 3.5 s)",
+    "image 14 : 5.07 s (> 3.5 s)",
+    "image 22 : 3.87 s (> 3.5 s)",
+    "image 24 (dernière) : zoom lent vers le visage jusqu'à 130 %"
+  ]
+}

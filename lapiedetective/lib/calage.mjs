@@ -94,8 +94,11 @@ export function reperer(al, titres) {
  *    d'avant peut céder ce temps sans passer sous le minimum (on garde l'image de la phrase) ;
  * 3. sinon elle est écartée et sa voisine la couvre (celle d'avant, ou celle d'après si celle
  *    d'avant dépasserait `dureeMax`).
+ *
+ * `tenirJusqua` (s, hook v2) : la 1re image est tenue jusque-là, sans coupe : les « (suite) » de la 1re phrase
+ * sont écartées, aucune image suivante ne commence avant, et l'étape 2 ne peut pas l'avancer en deçà.
  */
-export function calerImages({ al, prompts, finVoix, fps, finTenue, dureeMin, dureeMax, avanceMax = 0.5 }) {
+export function calerImages({ al, prompts, finVoix, fps, finTenue, dureeMin, dureeMax, avanceMax = 0.5, tenirJusqua = null }) {
   const groupes = [];
   for (const [i, p] of prompts.entries()) {
     if (p.suite && groupes.length) groupes.at(-1).images.push(i);
@@ -118,10 +121,21 @@ export function calerImages({ al, prompts, finVoix, fps, finTenue, dureeMin, dur
 
   const minF = dureeMin * fps;
   const maxF = dureeMax * fps;
-  const fin = (k) => (k + 1 < groupes.length ? groupes[k + 1].debut : total);
-  const parImage = (k) => (fin(k) - groupes[k].debut) / groupes[k].images.length;
+  const tenirF = tenirJusqua ? Math.round(tenirJusqua * fps) : 0;
   const ecartees = [];
   const ecarter = (idx, g, raison) => ecartees.push({ numero: idx + 1, titre: prompts[idx].titre, phrase: g.titre, raison });
+  if (tenirF) {
+    // Hook v2 : 1re image tenue jusqu'à la fin de la 1re phrase de la voix
+    while (groupes[0].images.length > 1) ecarter(groupes[0].images.pop(), groupes[0], "suite");
+    groupes.forEach((g, k) => {
+      if (k > 0 && g.debut < tenirF) {
+        alertes.push(`image ${g.images[0] + 1} décalée de ${((tenirF - g.debut) / fps).toFixed(2)} s : la 1re image est tenue jusqu'à la fin de la 1re phrase (${tenirJusqua.toFixed(2)} s)`);
+        g.debut = tenirF;
+      }
+    });
+  }
+  const fin = (k) => (k + 1 < groupes.length ? groupes[k + 1].debut : total);
+  const parImage = (k) => (fin(k) - groupes[k].debut) / groupes[k].images.length;
   for (let garde = 0; garde < prompts.length * 3; garde++) {
     let k = -1;
     groupes.forEach((_, j) => {
@@ -135,7 +149,7 @@ export function calerImages({ al, prompts, finVoix, fps, finTenue, dureeMin, dur
     }
     const deficit = Math.ceil(minF - parImage(k));
     const prec = groupes[k - 1];
-    if (prec && deficit <= avanceMax * fps && (g.debut - deficit - prec.debut) / prec.images.length >= minF) {
+    if (prec && deficit <= avanceMax * fps && g.debut - deficit >= tenirF && (g.debut - deficit - prec.debut) / prec.images.length >= minF) {
       g.debut -= deficit;
       alertes.push(`image ${g.images[0] + 1} avancée de ${(deficit / fps).toFixed(2)} s pour tenir ${dureeMin} s`);
       continue;

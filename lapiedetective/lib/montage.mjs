@@ -91,12 +91,27 @@ const assCouleur = (hex) => {
 };
 const plier = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
-/** Fichier ASS : majuscules, blanc à contour noir, au plus un mot clé en or par écran, apparition « pop ». */
+/**
+ * Fichier ASS : majuscules, blanc à contour noir, au plus un mot clé en or par écran, apparition « pop ».
+ * `st.largeurs` (hook v2, facultatif) : { em: chasse de chaque caractère en em, emParTaille } — la taille d'un écran est
+ * réduite (balise \fs) si son texte dépasse la largeur disponible (largeur − marges), pour garder la grande taille sur les
+ * mots courts. Rend aussi `reduits` : les écrans dont la taille a été réduite.
+ */
 export function sousTitresAss(ecrans, st, { largeur, hauteur }) {
   const cles = st.motsCles.map(plier);
   const estCle = (mot) => {
     const m = plier(mot).replace(/^[a-z]['’]/, ""); // « l'argent » → argent
     return cles.some((k) => m === k || m === `${k}s` || m === `${k}e` || m === `${k}es`);
+  };
+  const dispo = largeur - st.margeG - st.margeD;
+  const reduits = [];
+  const tailleReduite = (haut) => {
+    if (!st.largeurs) return null;
+    const px = [...haut].reduce((acc, c) => acc + (st.largeurs.em[c] ?? 0.75), 0) * st.largeurs.emParTaille * st.taille + 2 * st.contour;
+    if (px <= dispo) return null;
+    const fs = Math.floor(st.taille * (dispo / px));
+    reduits.push({ mot: haut, taille: fs });
+    return fs;
   };
   const lignes = ecrans.map((e) => {
     let orUtilise = false;
@@ -110,8 +125,9 @@ export function sousTitresAss(ecrans, st, { largeur, hauteur }) {
         return haut;
       })
       .join(" ");
+    const fs = tailleReduite(e.mots.join(" ").toLocaleUpperCase("fr-FR"));
     const pop = st.pop ? "{\\fscx72\\fscy72\\t(0,90,\\fscx106\\fscy106)\\t(90,160,\\fscx100\\fscy100)}" : "";
-    return { ...e, orUtilise, ligne: `Dialogue: 0,${assTemps(e.debut)},${assTemps(e.fin)},Pie,,0,0,0,,{\\pos(${largeur / 2},${Math.round(hauteur * st.hauteurRelative)})}${pop}${texte}` };
+    return { ...e, orUtilise, ligne: `Dialogue: 0,${assTemps(e.debut)},${assTemps(e.fin)},Pie,,0,0,0,,{\\pos(${largeur / 2},${Math.round(hauteur * st.hauteurRelative)})}${fs ? `{\\fs${fs}}` : ""}${pop}${texte}` };
   });
   const ass = `[Script Info]
 ScriptType: v4.00+
@@ -128,7 +144,7 @@ Style: Pie,${st.police},${st.taille},&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 ${lignes.map((l) => l.ligne).join("\n")}
 `;
-  return { ass, lignes };
+  return { ass, lignes, reduits };
 }
 
 // --- Assemblage ---
@@ -137,7 +153,7 @@ ${lignes.map((l) => l.ligne).join("\n")}
  * Vidéo finale. `clips` : [{ fichier, frames }] (frames = durée à l'écran ; le fichier en contient
  * `fondu` de plus, sauf le dernier). Transition « coupe » ou « fondu ».
  */
-export async function assembler({ clips, transition, fondu, fps, totalFrames, voix, declics, musique, mix, ass, polices, sortie, cwd, lufs }) {
+export async function assembler({ clips, transition, fondu, fps, totalFrames, voix, declics, musique, mix, ass, polices, sortie, cwd, lufs, titrePng = null, titreFin = null }) {
   const entrees = [];
   for (const c of clips) entrees.push("-i", c.fichier);
   const iVoix = clips.length;
@@ -147,6 +163,8 @@ export async function assembler({ clips, transition, fondu, fps, totalFrames, vo
   if (iDeclic !== null) entrees.push("-i", declics.fichier);
   const iMusique = musique ? iSuivant++ : null;
   if (iMusique !== null) entrees.push("-stream_loop", "-1", "-i", musique);
+  const iTitre = titrePng ? iSuivant++ : null;
+  if (iTitre !== null) entrees.push("-loop", "1", "-i", titrePng);
 
   const duree = totalFrames / fps;
   const f = [];
@@ -166,7 +184,9 @@ export async function assembler({ clips, transition, fondu, fps, totalFrames, vo
       prec = out;
     });
   }
-  f.push(`[img]ass=${ass}:fontsdir=${polices},trim=end_frame=${totalFrames}[v]`);
+  // Titre fixe du hook v2 : image transparente superposée à toute la vidéo, sous les sous-titres
+  if (iTitre !== null) f.push(`[img][${iTitre}:v]overlay=0:0:format=auto:shortest=1${titreFin != null ? `:enable='lt(t,${titreFin.toFixed(3)})'` : ""}[imgt]`);
+  f.push(`[${iTitre !== null ? "imgt" : "img"}]ass=${ass}:fontsdir=${polices},trim=end_frame=${totalFrames}[v]`);
 
   // Audio : voix (+ déclics) (+ musique baissée sous la voix), complété en silence jusqu'à la fin
   f.push(`[${iVoix}:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur=${duree.toFixed(3)}[voixp]`);

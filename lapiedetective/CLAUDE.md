@@ -40,6 +40,19 @@ montage. Ce fichier suffit à reprendre la production sans l'historique des conv
   rendu (`ecrireAtomique`, `lib/montage.mjs`), depuis qu'un plantage ffmpeg (manque de RAM, 07/10) avait laissé
   des clips tronqués repris par le cache. Un `*.part.mp4` restant après un arrêt brutal est sans effet, supprimable.
 
+## Hook v2 (à partir de la vidéo 6, spec du 08/10/2026)
+
+Test en bloc, pas une règle démontrée (étude : `../moteur/docs/rapport-hooks-images-ia.md`). `config-pie.json` : `hook_v2: true` (réglages dans `hookV2`) ; `false` revient à l'ancien montage ; les vidéos 1 à 5 (sans `titre_ecran`) gardent l'ancien comportement ; `--hook v1|v2` force. `lib/hook.mjs` :
+
+- **script.md** : champ `titre_ecran : …` dans l'en-tête (8 mots au plus, question ou promesse, **sans chiffre**) ; 1re phrase de la voix ≤ 12 mots (cible 7 à 10, rien si plus courte) ; **scène 1 : la pie en situation, jamais [FOND UNI]**. Contrôle : `node controler-script.mjs --video <dossier>` (aussi lancé par `generer-images.mjs` et `monter.mjs` avant toute dépense) — erreurs : titre absent / trop long / chiffre, scène 1 en [FOND UNI] ; avertissements : 1re phrase > 12 mots, chiffre écrit dans une scène d'accroche.
+- **Règles** : retirée : « pas d'objet du quotidien nommé dans les 3 premières secondes » ; modifiée : un chiffre peut être **dit** dans le hook, jamais **écrit** à l'écran dans les 3 premières secondes (titre ni image).
+- **Montage** : titre fixe en haut de 0:00 à la fin, **dessiné en image** (`lib/titre.py`, Pillow, superposé par ffmpeg) : police display condensée (`titreEcran.police` : anton, bebas, barlow, montserrat), interligne resserré, capitales de 46 px, texte or #E8B84A à contour noir sans bandeau (`style: or`, retenu) ou blanc sur bandeau sombre semi-transparent à coins arrondis (`style: bandeau`) ; surcharge `--titre-police` / `--titre-style` ; sous-titres d'**un mot** (172 px sous libass = capitales 76 px + contour 2 × 10 = 96 px, 5 % de la hauteur, mesuré au pixel ; mots trop larges réduits ; à 75 % de la hauteur) ; 1re image tenue sans coupe jusqu'à la fin de la 1re phrase de la voix (horodatage ElevenLabs).
+- **Titre fixe sur les 3 premières images seulement** (`NB_IMAGES_TITRE`, 08/10) : style retenu = Anton or #E8B84A à contour noir, sans bandeau, sur **une ligne** si elle tient dans 960 px, sinon deux lignes centrées l'une sur l'autre. La consigne « place libre en haut » dans les prompts a été **testée puis retirée** (vidéo 6 : respectée par 9 images sur 29, et source de bandes bleu marine ; voir `blocs-communs.md`). Le défaut de vérif `haut_occupe` (visage ou objet principal dans la bande du titre, 8 à 20 % de la hauteur) ne s'applique plus qu'aux images 1 à 3 : mineur, bloquant seulement pour l'image 1.
+- **[DÉCOR JOUR]** (08/10, vidéo 6) : le bloc Décor est nocturne et fait apparaître un ciel ou un plafond bleu nuit au-dessus des murs des intérieurs vides (images 1, 2, 27, 29 refusées, malgré les consignes de plafond ou de mur plein cadre). Mode de fond `[DÉCOR JOUR]` (bloc « Décor jour » de `blocs-communs.md`, repli sur Décor s'il manque) : lumière du jour, murs jusqu'au bord haut, pas de ciel. Les scènes `[DÉCOR]` ne changent pas.
+- **Quota de voix** : `monter.mjs` refuse de générer si le quota ElevenLabs restant est inférieur à la longueur du script en caractères (message avec le reste et la date de remise à zéro) ; en pratique une vidéo décompte ~70 unités du compteur pour ~1 150 caractères de texte (mesuré sur les vidéos 1 à 5), donc la règle est très prudente.
+- **Variante sans toucher à une vidéo publiée** : `node monter.mjs --video <dossier> --variante hook-v2 --hook v2 [--yes]` monte `script-hook-v2.md` dans `sortie-hook-v2/` (voix et alignement à part) et copie `final-hook-v2.mp4`. Test fait sur la vidéo 5 (aucune image régénérée).
+- **Suivi** : `mes-posts.json` (moteur) porte `version_hook` (v1 : vidéos 1 à 5 ; v2 ensuite) et `restant_1s/2s/3s` ; `node suivi-hook.mjs` sort le tableau v1 / v2 (médianes des vues, des % restants à 1/2/3 s, du % regardé en moyenne) — à lancer après ~10 vidéos v2.
+
 ## Commandes
 
 ```bash
@@ -48,6 +61,8 @@ node generer-images.mjs --video <dossier> [--modele seedream-4.5|seedream-4.0|se
 node verifier-images.mjs --video <dossier>                   # vérif des images courantes, planche reconstruite
 node verifier-images.mjs --rejouer <dossier>                 # non-régression de la vérif (rien d'écrit)
 node retenir-essai.mjs --video <dossier> --essais 03:2,17:1  # choix de Romain sur la planche
-node monter.mjs --video <dossier> [--voix <id>] [--transition fondu|coupe] [--sfx] [--yes]   # --yes = payant (voix)
+node monter.mjs --video <dossier> [--voix <id>] [--transition fondu|coupe] [--sfx] [--hook v1|v2] [--variante <nom>] [--yes]   # --yes = payant (voix)
+node controler-script.mjs --video <dossier> [--script <fichier>]   # contrôles du hook v2 (gratuit)
+node suivi-hook.mjs                                          # tableau v1 / v2 du suivi des vidéos publiées
 node casting.mjs [--yes]                                     # casting de la voix
 ```

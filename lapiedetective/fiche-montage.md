@@ -85,3 +85,13 @@ Les réglages par défaut (voix, zoom, sous-titres, volume de la musique) sont d
 
 1. **STOP après le casting** (§1) : page `voix.html`.
 2. Après le choix de la voix : étapes B à D, puis **STOP** avec les 3 ou 4 vidéos produites, la planche de contrôle et le coût ElevenLabs. Retour en 10 lignes maximum.
+
+
+## 7. Hook v2 (vidéo 6 et suivantes, 08/10/2026)
+
+Amendement à §4 pour les vidéos qui portent un `titre_ecran` (ou, avec `hook_v2: true`, numérotées 6 et plus) ; les vidéos 1 à 5 gardent le montage ci-dessus.
+
+- **Sous-titres** : un mot à la fois (au lieu de 1 à 3), majuscules, ~5 % de la hauteur de l'image, mot clé en or conservé, centrés dans le tiers inférieur (75 % de la hauteur), sans chevaucher le titre.
+- **Titre fixe** : `titre_ecran` de l'en-tête du script, en haut dès 0:00 jusqu'à la fin, 2 lignes au plus, aucun chiffre écrit. Dessiné en image (`lib/titre.py`, Python + Pillow) puis superposé : police display condensée grasse (Anton, Bebas Neue, Barlow Condensed ExtraBold ou Montserrat, au choix dans `config-pie.json`), interligne resserré, texte blanc sur bandeau sombre semi-transparent à coins arrondis, ou texte or #E8B84A à contour sans bandeau (comparaison du 08/10, choix de Romain en attente).
+- **1re image** tenue sans coupe jusqu'à la fin de la 1re phrase de la voix ; un zoom lent reste permis.
+- Réglages : `config-pie.json` (`hook_v2`, `hookV2`). Détail et contrôles : `CLAUDE.md`, `lib/hook.mjs`.

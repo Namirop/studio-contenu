@@ -1,0 +1,1589 @@
+{
+  "modele": "seedream-4.0",
+  "images": {
+    "10": {
+      "fichier": "images/10.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "duree": 37.4,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 1
+      },
+      "version": 1,
+      "date": "2026-10-11T18:22:32.552Z",
+      "marche": 0,
+      "verification": {
+        "numero": 10,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "anatomie",
+            "niveau": "mineur",
+            "detail": "Les deux pieds ne sont pas pareils : celui du premier plan ressemble à une chaussure noire vue par la semelle, l'autre est une patte d'oiseau griffue.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "trench",
+            "niveau": "mineur",
+            "detail": "Sous la ceinture, les pans du manteau s'écartent avec la marche et laissent voir un peu de cuisse noire au centre. C'est l'effet attendu des « coat flaps moving » ; le manteau reste boutonné et fermé sur le ventre.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          }
+        ],
+        "commentaire": "Image propre et lisible : la pie détective avance vers nous, loupe à la main, et sa tenue est conforme. Il n'y a que deux petits écarts : les pieds ne se ressemblent pas, et les pans du manteau s'ouvrent un peu avec la marche.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible : les bras sont dans les manches du trench. Deux mains gantées bleu canard : la droite de l'image tient la loupe levée, la gauche de l'image pend le long du corps près de l'ourlet, pas sur la hanche. Le plastron blanc est bien visible dans le V du col, buste de face. Trench beige croisé et ceinturé avec une boucle dorée, pattes aux poignets. Fedora noir avec bande beige et plume grise. Bec gris foncé. Queue noir et blanc qui sort en bas à gauche.",
+          "bords": "Rien ne touche les quatre bords. La pie est entière, avec de l'espace au-dessus du chapeau et sous les pattes. Pas de cadre ni de bordure.",
+          "texte": "Aucune zone de texte : fond bleu nuit avec quelques étoiles dorées.",
+          "decor": "Fond uni bleu nuit avec quelques étincelles dorées et une ombre portée au sol. Rien ne flotte de façon gênante.",
+          "objets": "Une seule loupe, tenue correctement par le manche dans la main gantée. Pas de meuble. Aucun autre personnage.",
+          "action": "La pie marche vers le spectateur d'un pas assuré, loupe en main, les pans du manteau soulevés par le mouvement. Ça correspond à la scène et ça illustre bien « ça va plus loin »."
+        },
+        "modele": "opus",
+        "duree": 20.1,
+        "version": 1,
+        "date": "2026-10-11T18:22:55.760Z"
+      }
+    },
+    "11": {
+      "fichier": "images/11.png",
+      "type": "N",
+      "taille": "1584×2816",
+      "duree": 24.4,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 0
+      },
+      "version": 1,
+      "date": "2026-10-11T18:22:25.922Z",
+      "marche": 0,
+      "verification": {
+        "numero": 11,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "decor_flottant",
+            "niveau": "mineur",
+            "detail": "Le rouleau d'isolant, à droite au centre, est placé au-dessus du sol commun et paraît flotter, avec sa propre ombre. Le cordon du combiné semble aller vers lui.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Le rouleau d'isolant a un aspect de bûche de bois clair, et le combiné est debout au lieu d'être couché.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Il y a une croix rouge en X à la place de la simple diagonale demandée. L'effet « interdit » reste identique.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et se lit immédiatement : un téléphone, de l'isolant et un panneau solaire barrés d'une croix rouge, sans aucun texte. Les seuls écarts sont mineurs : le rouleau un peu en l'air et son aspect de bûche.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "sans objet : aucune pie ni mascotte.",
+          "bords": "Rien ne touche les bords : le groupe d'objets et la croix rouge restent à l'intérieur avec une marge. Il n'y a ni cadre, ni bordure, ni vignette. Fond bleu nuit uni avec quelques petites étoiles.",
+          "texte": "J'ai regardé le panneau solaire, le combiné et le rouleau : aucun texte, aucun chiffre, aucun logo.",
+          "decor": "Fond uni bleu, conforme. Le rouleau d'isolant est placé plus haut que le sol commun et semble posé en l'air avec sa propre ombre. Le combiné tient debout sur son écouteur. Les proportions entre les objets restent acceptables.",
+          "objets": "Un seul combiné de téléphone ancien, noir, avec un cordon spiralé. Le cordon semble partir vers l'arrière du rouleau d'isolant. Le rouleau ressemble un peu à une bûche de bois clair. Il y a un seul petit panneau solaire sur pied. Aucun objet en double, aucun personnage, aucun meuble.",
+          "action": "Le téléphone, l'isolant et le panneau solaire sont barrés par une grande croix rouge (au lieu d'une seule diagonale). Le message « démarchage téléphonique interdit pour la rénovation énergétique » passe clairement."
+        },
+        "modele": "opus",
+        "duree": 13.3,
+        "version": 1,
+        "date": "2026-10-11T18:22:42.078Z"
+      }
+    },
+    "12": {
+      "fichier": "images/12.png",
+      "type": "N",
+      "taille": "1584×2816",
+      "duree": 26.4,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 6
+      },
+      "version": 1,
+      "date": "2026-10-11T18:22:35.533Z",
+      "marche": 0,
+      "verification": {
+        "numero": 12,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "symboles_objet",
+            "niveau": "mineur",
+            "detail": "Les sacs devaient être unis, mais ils portent tous un gros symbole « $ » (en dollars alors qu'on parle d'euros). Ce n'est pas du texte.",
+            "remarquable": true,
+            "effectif": "mineur"
+          },
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Un écran d'ordinateur et un clavier apparaissent au bord droit, et un petit écran ou une imprimante au bord gauche, alors que la scène excluait les écrans. Ils sont en arrière-plan ou coupés.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Le bureau n'est pas visible en entier : il est coupé au bord droit, comme la chaise.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et lisible : le vendeur choqué devant une montagne de sacs d'argent passe bien. Seuls des défauts mineurs sont relevés : symboles $ sur les sacs, écrans en bord de cadre, bureau coupé. L'idée d'amende reste portée par la voix.",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "sans objet (scène N), aucune pie ni mascotte animale",
+          "bords": "Haut : plafond beige. Gauche : le bord d'un petit écran ou d'une imprimante sur un meuble gris est coupé. Droite : le bureau, un écran d'ordinateur, le clavier et une chaise de bureau noire sont coupés. Bas : moquette bleue. Le vendeur est entier, des cheveux aux chaussures. Pas de cadre ni de bordure.",
+          "texte": "Gros symboles « $ » bien visibles sur une dizaine de sacs. L'écran de droite est vu de biais, bleu clair et sans contenu. Aucun mot ni chiffre lisible.",
+          "decor": "Le décor remplit tout le fond : bureau avec plafond, mur beige et soubassement bleu, cloison vitrée à droite, moquette. Rien ne flotte. Le bureau est coupé à droite, donc il n'est pas visible en entier.",
+          "objets": "Le vendeur ne tient rien, ses deux mains pendent, ouvertes. Le tiroir est ouvert et plein de sacs, d'autres sacs s'empilent sur le plateau du bureau. Le bureau repose au sol. La chaise noire à droite est à moitié coupée et personne n'est assis dessus. Aucune autre personne.",
+          "action": "Le vendeur (cheveux gominés, costume gris brillant, casque-micro) regarde, bouche ouverte et en sueur, la pile de sacs d'argent qui déborde du tiroir et du bureau. L'idée d'une grosse somme d'argent se lit bien. L'idée d'amende dépend surtout de la voix."
+        },
+        "modele": "opus",
+        "duree": 18.3,
+        "version": 1,
+        "date": "2026-10-11T18:22:57.470Z"
+      }
+    },
+    "13": {
+      "fichier": "images/13.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "duree": 39,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 1
+      },
+      "version": 1,
+      "date": "2026-10-11T18:23:21.108Z",
+      "marche": 0,
+      "verification": {
+        "numero": 13,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "anatomie",
+            "niveau": "mineur",
+            "detail": "Les pattes de la pie apparaissent sous le bureau, de part et d'autre du piètement de la chaise et près des jambes de Lucas. Ça ne colle pas très bien avec un corps debout derrière la chaise.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Le téléphone semble posé écran visible (écran noir brillant) au lieu d'être retourné face contre le bureau.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et lisible : Lucas écrit dans son carnet, le téléphone est à côté, et la pie conforme approuve derrière lui, loupe en main. On note seulement deux écarts mineurs : la position des pattes de la pie sous le bureau et le téléphone apparemment pas retourné.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible : les manches du trench vont jusqu'aux gants. Deux mains gantées bleu canard, chacune reliée à une épaule : la gauche (côté image) fait un pouce levé, la droite tient la loupe. Plastron blanc visible dans le V du col sous le bec. Trench beige à pattes aux poignets, fedora noir avec bande beige et plume grise, bec gris foncé. Le bas du corps est caché par Lucas et le bureau. La queue noir et blanc sort à gauche derrière la chaise. Les pattes griffues sont visibles sous le bureau, près du piètement de la chaise.",
+          "bords": "Haut : mur et ombre, de l'espace au-dessus du chapeau. Gauche : encadrement de fenêtre et boiserie. Droite : le bureau et un meuble avec des livres sont rognés. Bas : pied du bureau, roulettes de la chaise et chaussure de Lucas légèrement rognées. Pas de cadre ni de bordure.",
+          "texte": "Les pages du carnet portent de fines lignes sans écriture. L'écran du téléphone est noir et vierge. Le dos des livres à droite ne porte aucun texte. Rien de lisible.",
+          "decor": "Bureau avec mur jaune, plancher et fenêtre à gauche : le lieu remplit le fond. Le ciel étoilé se voit seulement à travers la fenêtre. Rien ne flotte et les proportions sont correctes.",
+          "objets": "Lucas tient un stylo et écrit dans le carnet. La pie tient une loupe et n'en a qu'une. Le téléphone est posé à plat sur le bureau, mais on voit son écran noir brillant : il semble face visible, et non retourné. La chaise de bureau repose sur ses roulettes au sol. Le bureau a ses pieds au sol. Aucun autre personnage.",
+          "action": "Lucas, en sweat moutarde, écrit concentré dans un carnet, avec son téléphone à côté. La pie, debout derrière lui, regarde par-dessus son épaule, loupe en main, et fait un pouce levé en signe d'approbation. Ça correspond à la phrase (il note les appels)."
+        },
+        "modele": "opus",
+        "duree": 22.1,
+        "version": 1,
+        "date": "2026-10-11T18:23:46.415Z"
+      }
+    },
+    "14": {
+      "fichier": "images/14.png",
+      "type": "N",
+      "taille": "1584×2816",
+      "duree": 26.2,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 0
+      },
+      "version": 1,
+      "date": "2026-10-11T18:23:21.993Z",
+      "marche": 0,
+      "verification": {
+        "numero": 14,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Le personnage est vu de trois quarts dos ou de profil, tourné vers la droite, au lieu d'être de face comme demandé. Le regard reste dirigé vers le téléphone et l'action reste lisible.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Un petit écran bleu clair est visible sur le téléphone, alors que la scène demandait le dos de l'appareil vers nous et aucun écran visible. L'écran est vierge et ne montre aucun texte.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et utilisable : on voit un jeune homme entier qui tape sur son téléphone d'un air satisfait, sans texte ni élément parasite. Elle a deux écarts mineurs : il est vu de trois quarts dos au lieu de face, et un petit écran bleu vierge est visible sur son téléphone.",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "sans objet (aucune pie ni mascotte présente)",
+          "bords": "Rien ne touche les bords : le personnage est entier, centré, de la tête aux chaussures, et repose sur le sol beige arrondi en bas. Pas de cadre, de bordure ni de vignette.",
+          "texte": "Seule zone à risque : l'écran du téléphone, petit, bleu clair uni, sans lettres ni chiffres. Aucun texte nulle part.",
+          "decor": "Fond uni bleu nuit avec quelques étoiles et un sol beige arrondi, conforme au [FOND UNI]. Rien ne flotte, pas de mur ni de plafond attendu.",
+          "objets": "Un seul objet : un smartphone tenu à hauteur de poitrine dans les deux mains, de façon plausible. L'écran bleu est un peu tourné vers nous, alors que la scène demandait le dos du téléphone. Aucun siège ou meuble. Aucune autre personne.",
+          "action": "Le jeune homme au sweat moutarde, en pied, vu de trois quarts dos ou de profil, sourit en manipulant son téléphone. On lit l'idée qu'il fait une démarche sur son téléphone, mais rien n'indique le signalement en lui-même."
+        },
+        "modele": "opus",
+        "duree": 14.1,
+        "version": 1,
+        "date": "2026-10-11T18:23:38.920Z"
+      }
+    },
+    "15": {
+      "fichier": "images/15.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "duree": 32.1,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 1
+      },
+      "version": 1,
+      "date": "2026-10-11T18:23:29.566Z",
+      "marche": 0,
+      "verification": {
+        "numero": 15,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Le clin d'œil se lit moyennement : la tête est de trois-quarts, on voit surtout un œil jaunâtre entrouvert et la paupière fermée de l'autre œil est peu visible.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image n° 15 est propre et utilisable : la pie est entière et conforme, avec deux mains gantées, le plastron visible et le trench fermé. Le pouce levé passe bien. Seul défaut, mineur : le clin d'œil est un peu flou, mais ça ne gêne pas la lecture de la phrase.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible. Deux bras qui sortent des manches, deux mains gantées bleu canard : la gauche fait un pouce levé, la droite tient la loupe. Buste de trois-quarts avec un plastron blanc bien visible dans le V du col. Trench beige croisé, fermé et ceinturé par une boucle, avec pattes aux poignets. Fedora noir à bande beige avec une plume grise. Bec gris foncé. La queue noir et blanc sort sous le manteau.",
+          "bords": "Rien ne touche les quatre bords. La pie est entière, avec de l'espace au-dessus du chapeau et sous les pattes. Ni cadre, ni bordure, ni vignette.",
+          "texte": "Aucun texte, ni enseigne, ni papier.",
+          "decor": "Fond bleu nuit uni avec quelques petites étoiles dorées et une ombre au sol sous les pattes. Rien ne flotte.",
+          "objets": "Une seule loupe, tenue correctement dans la main droite, sans doublon. Aucun meuble. Aucune autre personne.",
+          "action": "La pie fait un pouce levé vers le spectateur en tenant la loupe dans l'autre main. Son visage est de trois-quarts : l'œil gauche est fermé (clin d'œil) et l'œil droit, jaunâtre, est entrouvert. Le clin d'œil se lit à peu près et le sourire complice colle à « C'est gratuit »."
+        },
+        "modele": "opus",
+        "duree": 12.4,
+        "version": 1,
+        "date": "2026-10-11T18:23:45.602Z"
+      }
+    },
+    "16": {
+      "fichier": "images/16.png",
+      "type": "N",
+      "taille": "1584×2816",
+      "duree": 19.1,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 0
+      },
+      "version": 1,
+      "date": "2026-10-11T18:23:57.985Z",
+      "marche": 0,
+      "verification": {
+        "numero": 16,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Le téléphone est montré de face, avec un écran vierge et l'encoche visibles, alors que la scène le demandait vu de dos. L'écran étant vide, la lecture n'est pas gênée.",
+            "remarquable": true,
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Le contour du téléphone est légèrement déformé : bord supérieur incliné et cadre droit plus épais que le gauche.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et utilisable : on voit un téléphone dont s'échappent trois bulles vides, sans aucun texte ni chiffre. Le téléphone est montré de face au lieu de dos, et l'idée de signaler un SMS indésirable au 33700 se devine mais n'est pas explicite.",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "sans objet",
+          "bords": "Rien ne touche les bords : le téléphone est centré, les bulles sont dans le tiers gauche et le sol bleu sombre occupe le bas. Aucun cadre, aucune bordure, aucune vignette.",
+          "texte": "J'ai vérifié l'écran du téléphone (dégradé gris-bleu uni, sans rien dessus) et les trois bulles (blanches et vides) : aucun texte, aucun chiffre.",
+          "decor": "Fond uni bleu nuit avec quelques petites étoiles dorées et un sol plus sombre en bas. Le téléphone flotte au-dessus de son ombre ovale, comme demandé. On le voit de face (écran visible, encoche en haut) et non de dos. Son contour est un peu déformé : bord supérieur incliné, côté droit plus épais.",
+          "objets": "Un seul téléphone, sans personne et sans main. Trois bulles blanches vides montent en diagonale vers le haut à gauche. Pas de meuble.",
+          "action": "Les bulles s'éloignent du téléphone, ce qui évoque des messages envoyés ou transférés. Le numéro 33700 n'apparaît pas, ce qui est normal puisque la scène l'exclut."
+        },
+        "modele": "opus",
+        "duree": 11.8,
+        "version": 1,
+        "date": "2026-10-11T18:24:12.470Z"
+      }
+    },
+    "17": {
+      "fichier": "images/17.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "duree": 37.9,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 1
+      },
+      "version": 2,
+      "date": "2026-10-11T18:25:16.128Z",
+      "marche": 1,
+      "verification": {
+        "numero": 17,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "La pie se tient droite au lieu de se pencher vers nous, et son regard part vers la droite au lieu de fixer le spectateur. La main levée a la paume assez visible, ce qui rapproche un peu le geste d'un salut, mais il reste près du bec et se lit comme une confidence.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "Image propre et utilisable : la pie est entière, conforme au design, et sa main levée près du bec ouvert évoque bien une confidence. Seul écart mineur : elle ne se penche pas et ne regarde pas franchement le spectateur.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible : les bras sont dans les manches. Deux mains gantées bleu canard : la main gauche de la pie (à droite de l'image) est levée, paume ouverte, à côté du bec ; la main droite (à gauche de l'image) pend le long du corps, près de l'ourlet. Plastron blanc bien visible dans le V du col. Trench beige croisé, ceinturé par une boucle dorée, fermé sur le ventre, avec des pattes aux poignets ; en bas, il s'ouvre normalement sur les jambes. Fedora noir à bande beige et plume grise, bec gris foncé. La longue queue noir et blanc sort sous le manteau à gauche.",
+          "bords": "Rien ne touche les quatre bords : la pie est entière, avec de l'espace au-dessus du chapeau, et la queue et les pattes restent dans le cadre. Pas de cadre, de bordure ni de vignette.",
+          "texte": "Aucune zone à risque : fond uni bleu nuit avec quelques petites étoiles dorées, aucun texte.",
+          "decor": "Fond uni bleu nuit avec des étincelles dorées discrètes et une ombre au sol sous les pattes. Rien ne flotte, pas d'écran.",
+          "objets": "Aucun objet tenu en main, aucun meuble. Aucune autre personne que la pie.",
+          "action": "La pie a une main levée à côté du bec ouvert et parle : on lit un geste de confidence ou d'aparté, ce qui convient à « Un dernier conseil ». Elle se tient droite au lieu de se pencher, et sa paume est assez tournée vers nous, ce qui peut rappeler un léger salut. Le regard est tourné vers la droite plutôt que franchement vers le spectateur."
+        },
+        "modele": "opus",
+        "duree": 15.5,
+        "version": 2,
+        "date": "2026-10-11T18:25:33.935Z"
+      }
+    },
+    "18": {
+      "fichier": "images/18.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "duree": 41.3,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 1
+      },
+      "version": 1,
+      "date": "2026-10-11T18:24:27.675Z",
+      "marche": 0,
+      "verification": {
+        "numero": 18,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "La loupe est levée près de la tête, à droite, au lieu d'être passée sur la feuille, et le regard n'est pas dirigé vers les cases. L'action d'examiner la feuille est donc moins directe que demandé.",
+            "remarquable": true,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et le design de la pie est conforme : deux mains, plastron visible, cases vides sans texte et sujet entier. Seul écart, mineur : la loupe n'est pas posée sur la feuille, donc l'idée de « lire bien » passe un peu moins directement.",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible ; seule la queue noir et blanc sort sous le manteau, à droite. Deux bras et deux mains gantées bleu canard : la main gauche de l'image tient le haut de la feuille (la manche beige se voit derrière le papier) et la main droite tient la loupe levée près du visage. Plastron blanc bien visible dans le V du col. Trench croisé fermé et ceinturé avec une boucle, fedora noir à bande beige et plume grise, bec gris foncé.",
+          "bords": "Rien ne touche les quatre bords : il y a de l'espace au-dessus du chapeau, les pattes et l'ombre restent au-dessus du bas, la feuille ne touche pas le bord gauche et la queue ne touche pas le bord droit. Aucun cadre, aucune bordure.",
+          "texte": "La feuille ne porte que des cases vides et des traits gris, sans lettres ni coches. Aucun autre support de texte.",
+          "decor": "Fond uni bleu nuit avec quelques petites étincelles dorées, rien qui flotte de gênant. Pas d'écran.",
+          "objets": "Main gauche : une longue feuille blanche avec des cases à cocher vides, tenue par le haut, cohérente et non dupliquée. Main droite : une loupe, tenue correctement. Pas de meuble, pas d'autre personnage.",
+          "action": "La pie tient une liste de cases à cocher et une loupe, l'air concentré et méfiant. Elle ne passe pas la loupe sur la feuille : la loupe est levée à côté de sa tête et son regard part plutôt de côté, vers la loupe, pas vers le papier. L'idée de lire attentivement avant de cocher reste évoquée."
+        },
+        "modele": "opus",
+        "duree": 18.6,
+        "version": 1,
+        "date": "2026-10-11T18:24:48.645Z"
+      }
+    },
+    "19": {
+      "fichier": "images/19.png",
+      "type": "N",
+      "taille": "1584×2816",
+      "duree": 19.6,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 0
+      },
+      "version": 1,
+      "date": "2026-10-11T18:24:32.030Z",
+      "marche": 0,
+      "verification": {
+        "numero": 19,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Le téléphone est posé devant le coin inférieur droit de la carte au lieu de se cacher derrière et de dépasser d'elle : l'effet « caché » est perdu, mais la phrase reste lisible.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "decor_flottant",
+            "niveau": "mineur",
+            "detail": "Le fil du téléphone part du combiné et ondule sur la surface blanche de la carte, comme s'il était dessiné dessus.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "proportions",
+            "niveau": "mineur",
+            "detail": "La case est petite et reléguée dans le coin supérieur gauche d'une carte immense et vide, ce qui affaiblit le sujet principal.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre, sans texte ni cadre. La case vide et le téléphone ancien évoquent assez l'accord pour être appelé. Le téléphone est devant la carte au lieu d'être caché derrière, et la case est petite par rapport à la carte, mais rien de bloquant.",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "sans objet : aucune pie ni mascotte.",
+          "bords": "Rien ne touche les bords. En haut, ciel étoilé bleu nuit ; en bas, une bande de sol sombre. Ni cadre ni bordure autour de l'image ; la carte blanche, au contour noir, est le sujet et ne fait pas office de vignette.",
+          "texte": "Carte, case et cadran du téléphone examinés : aucun texte. Le cadran n'a que des trous ronds, sans chiffres.",
+          "decor": "Fond uni étoilé avec un sol. La carte est posée au sol, son ombre est cohérente. Rien ne flotte.",
+          "objets": "Une grande carte blanche, avec une seule case vide en haut à gauche. Un téléphone ancien à cadran noir est posé devant le coin inférieur droit de la carte. Son fil ondule sur la surface de la carte. Aucun personnage.",
+          "action": "On voit la case vide à cocher et un téléphone ancien : l'idée « donner son accord pour être appelé » passe à peu près. Le téléphone est posé devant la carte : il ne se cache pas derrière et ne dépasse pas d'elle comme le demandait la scène."
+        },
+        "modele": "opus",
+        "duree": 13.4,
+        "version": 1,
+        "date": "2026-10-11T18:24:47.568Z"
+      }
+    },
+    "20": {
+      "fichier": "images/20.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "duree": 39.4,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 1
+      },
+      "version": 1,
+      "date": "2026-10-11T18:25:26.951Z",
+      "marche": 0,
+      "verification": {
+        "numero": 20,
+        "verdict": "ok",
+        "strict": true,
+        "defauts": [
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Un téléviseur à écran noir est coupé par le bord gauche, alors que la scène demandait « no screens ». Il n'y a rien dessus.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "On voit le plafond avec sa moulure en haut de l'image et une fenêtre lumineuse au bord droit, alors que la scène les excluait.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Les deux sourcils sont froncés au lieu d'un sourcil levé : l'expression paraît sévère plutôt qu'interrogative.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et la tenue de la pie est conforme. Le geste de la main ouverte vers le spectateur porte bien le « Et toi », mais l'expression froncée et le téléviseur au bord gauche sont des écarts mineurs : l'image reste utilisable.",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "Une seule pie, en pied, de face. Pas d'aile ni de plumes d'aile visibles aux épaules, aux côtés ou aux poignets. Deux mains gantées bleu canard : la droite (à gauche de l'image) tient la loupe, la gauche (à droite de l'image) est ouverte, paume vers le haut, tendue vers le spectateur. Plastron blanc bien visible dans le V du col. Trench beige croisé, fermé et ceinturé avec une boucle, pattes aux poignets. Fedora noir avec une bande beige et une plume grise. Bec gris foncé. La queue noir et blanc sort sous le manteau, à gauche. Les deux sourcils sont froncés : aucun n'est levé.",
+          "bords": "Haut : plafond et moulure d'angle visibles, avec un peu d'espace au-dessus du chapeau. Gauche : un cadre au mur, un téléviseur et un meuble TV, tous coupés par le bord. Droite : un canapé coupé et un pan de fenêtre lumineux. Bas : le parquet. Pas de bordure ni de vignette.",
+          "texte": "Écran du téléviseur sombre et vide, cadre au mur coupé sans texte lisible, dos des livres du meuble TV sans texte. Aucun texte lisible.",
+          "decor": "Le salon remplit tout le fond : mur crème, parquet, tapis, canapé, meuble TV. On voit un peu de plafond et une fenêtre en bordure droite, alors que la scène les excluait. Il n'y a ni ciel ni vide. Le téléviseur est vu de face, sombre, au bord gauche.",
+          "objets": "Une seule loupe, tenue correctement dans la main droite. Les pieds du canapé et du meuble TV touchent le sol. Aucune autre personne.",
+          "action": "La pie fait face au spectateur, la loupe dans une main et l'autre main ouverte vers lui en geste d'invitation. Cela correspond au « Et toi… ? ». Le sourcil levé manque : l'expression est plutôt sévère."
+        },
+        "modele": "opus",
+        "duree": 17.9,
+        "version": 1,
+        "date": "2026-10-11T18:25:47.580Z"
+      }
+    },
+    "03": {
+      "fichier": "images/03.png",
+      "type": "N",
+      "taille": "1584×2816",
+      "duree": 22.6,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 0
+      },
+      "version": 1,
+      "date": "2026-10-11T18:18:08.982Z",
+      "marche": 0,
+      "verification": {
+        "numero": 3,
+        "verdict": "ok",
+        "strict": true,
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Le personnage est montré de dos, de trois quarts, et non de face : la main sur le visage est vue par derrière, et on ne voit ni l'expression ni le désespoir sur le visage",
+            "remarquable": true,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et utilisable : le personnage est entier, sans texte ni élément parasite, et il tient son téléphone en se prenant la tête. Le seul défaut est mineur : comme il est vu de dos, le désespoir se lit moins bien.",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "sans objet (aucune pie ni mascotte présente)",
+          "bords": "Rien ne touche les quatre bords : le personnage est entier, des cheveux aux chaussures, avec une ombre ovale au sol ; ni cadre ni bordure ni vignette",
+          "texte": "Seule zone à risque : le téléphone, vu de dos (bloc photo visible), sans aucun texte ; nulle part ailleurs de lettres ou de chiffres",
+          "decor": "Fond uni bleu nuit semé de quelques petites étoiles, avec une ombre douce au sol ; rien ne flotte, les proportions sont cohérentes",
+          "objets": "Main gauche : un téléphone unique, dos tourné vers le spectateur, tenu de façon plausible. Main droite : plaquée contre le côté du visage et de la tête. Aucun meuble. Aucune autre personne",
+          "action": "Le jeune homme en sweat moutarde est vu de dos, de trois quarts. Il tient son téléphone d'une main et se prend le visage de l'autre : un geste d'abattement lisible, mais l'expression du visage reste invisible"
+        },
+        "modele": "opus",
+        "duree": 12.2,
+        "version": 1,
+        "date": "2026-10-11T18:18:23.829Z"
+      }
+    },
+    "02": {
+      "fichier": "images/02.png",
+      "type": "N",
+      "taille": "1584×2816",
+      "duree": 22.3,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 1
+      },
+      "version": 3,
+      "date": "2026-10-11T18:19:51.269Z",
+      "marche": 3,
+      "scene": "[DÉCOR] In a small cozy living room with plain beige walls, a lamp and a closed door filling the whole background, a tired middle-aged man in a cardigan sits on his sofa covering his ears with both hands, eyes shut in exasperation, while a landline phone rings and shakes on the coffee table in front of him. Full body, no windows, no frame or border, no text, no logos.",
+      "idee": "Le téléphone fixe qui sonne sans arrêt, l'homme excédé se bouche les oreilles",
+      "verification": {
+        "numero": 2,
+        "verdict": "ok",
+        "strict": true,
+        "defauts": [
+          {
+            "code": "objet_incoherent",
+            "niveau": "mineur",
+            "detail": "Le téléphone a deux combinés : l'un est posé sur la base, l'autre est dressé à côté avec des traits de vibration et un fil spiralé. Au premier coup d'œil, on comprend « le combiné saute parce que ça sonne ».",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          }
+        ],
+        "commentaire": "L'image est propre et se lit tout de suite : un homme excédé se bouche les oreilles pendant que le téléphone sonne dans un salon bien rempli. Le seul défaut, mineur, est un combiné en double sur le téléphone, qui passe pour un combiné qui saute.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "sans objet (aucune pie ni mascotte)",
+          "bords": "Bord haut : plafond et moulure. Bord gauche : mur, abat-jour du lampadaire proche du bord mais entier, table basse et fil du téléphone qui sortent du cadre. Bord droit : canapé et coussin coupés, sans gêne. Bord bas : tapis et pieds de la table. Ni cadre, ni bordure, ni vignette.",
+          "texte": "Écran du téléphone vide, touches du clavier sans chiffres visibles. Aucun texte, aucun logo.",
+          "decor": "Salon beige avec moulure, porte fermée, lampadaire allumé, canapé, table basse et tapis : le lieu remplit tout le fond. Pas de fenêtre, rien ne flotte, proportions correctes.",
+          "objets": "Aucun objet tenu en main : l'homme a les deux mains sur les oreilles. Sur la table, un téléphone fixe dont le combiné est posé sur la base, et un deuxième combiné dressé à côté, avec des traits de vibration et un fil spiralé relié à la base : le combiné est en double. Le canapé repose au sol et l'homme est bien assis dessus. Les pieds de la table touchent le sol. Une seule personne, celle qui est demandée.",
+          "action": "Un homme d'âge mûr, en cardigan, est assis sur le canapé. Il a les yeux fermés, l'air exaspéré, et se bouche les oreilles. Le téléphone fixe vibre sur la table basse. L'agacement face au démarchage téléphonique se lit bien."
+        },
+        "modele": "opus",
+        "duree": 18.1,
+        "version": 3,
+        "date": "2026-10-11T18:20:12.031Z"
+      }
+    },
+    "01": {
+      "fichier": "images/01.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "duree": 40.2,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 3
+      },
+      "version": 1,
+      "date": "2026-10-11T18:18:26.525Z",
+      "marche": 0,
+      "verification": {
+        "numero": 1,
+        "verdict": "ok",
+        "strict": true,
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Le jeune homme sourit calmement au lieu d'être exaspéré, et la pie regarde de côté vers le téléphone au lieu de regarder le spectateur.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "ecran_de_face",
+            "niveau": "mineur",
+            "detail": "Le combiné montre au spectateur son écran et son clavier au lieu de son dos. Aucun chiffre n'est lisible.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          },
+          {
+            "code": "queue_pattes",
+            "niveau": "mineur",
+            "detail": "Le bout de la queue de la pie touche le bord gauche de l'image.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Un fil de combiné pend du téléphone et sort par le bord droit, un peu étrange pour un téléphone tenu à bout de bras. On voit aussi un liseré vertical sur le mur latéral gauche et un peu de plafond en haut.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et utilisable comme accroche : la pie est conforme et entière, et la bande du titre ne contient que le mur. Le seul vrai écart est le jeune homme souriant, ce qui affaiblit l'idée d'appels de démarchage agaçants.",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible. Deux mains gantées bleu canard : la droite (côté spectateur) tient la loupe tournée vers le téléphone, la gauche est posée sur l'accoudoir du canapé. Plastron blanc visible dans le V du col. Trench beige croisé, fermé et ceinturé avec une boucle. Fedora noir avec bande beige et plume grise, bec gris foncé. Le regard part de côté vers le jeune homme ou le téléphone, pas vers le spectateur.",
+          "bords": "Haut : plafond et moulure, rien d'important. Gauche : la queue noir et blanc de la pie arrive jusqu'au bord, avec un liseré vertical sur le mur latéral (bord d'un cadre ou angle). Droite : le canapé, la main qui tient le téléphone et le fil du combiné sont coupés par le bord. Bas : tapis et chaussure du jeune homme, l'autre pied est coupé à droite. Aucun cadre ni bordure autour de l'image.",
+          "texte": "Le combiné montre un petit écran vierge et des touches de clavier sans chiffres lisibles. Aucun autre texte.",
+          "decor": "Salon d'intérieur : le mur clair remplit le fond, on voit un peu de plafond en haut, parquet et tapis. Pas de fenêtre, pas de ciel, pas de vide. La bande de titre (8 à 20 % de la hauteur) ne contient que le mur et le plafond.",
+          "objets": "La loupe est tenue correctement par la pie. Le téléphone est un combiné à touches tenu à bout de bras par le jeune homme, clavier tourné vers le spectateur, avec un fil qui pend et sort à droite. Le canapé a ses pieds en bois au sol. Seuls la pie et le jeune homme sont présents, comme demandé.",
+          "action": "Le jeune homme, assis sur le canapé, tend le téléphone qui sonne (traits de vibration). La pie l'inspecte à la loupe. Le jeune homme sourit au lieu de paraître exaspéré, et rien n'évoque le démarchage ni la répétition des appels."
+        },
+        "modele": "opus",
+        "duree": 24.2,
+        "version": 1,
+        "date": "2026-10-11T18:18:53.802Z"
+      }
+    },
+    "04": {
+      "fichier": "images/04.png",
+      "type": "N",
+      "taille": "1584×2816",
+      "duree": 23,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 0
+      },
+      "version": 1,
+      "date": "2026-10-11T18:18:46.834Z",
+      "marche": 0,
+      "verification": {
+        "numero": 4,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Le visage n'est pas complètement enfoui dans les bras : on voit le haut du visage sous la frange, posé sur les avant-bras. La capuche est relevée, ce que la scène ne précise pas.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et se comprend tout de suite : le personnage est seul, en entier, recroquevillé par terre, tête basse sur ses bras, ce qui exprime bien l'abattement. Le seul écart est mineur et ne se remarque pas sur un téléphone.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "sans objet (aucune pie ni mascotte)",
+          "bords": "Rien ne touche les bords : le personnage est centré dans le tiers inférieur, avec de la marge de chaque côté et sous les baskets. Il n'y a ni cadre, ni bordure, ni vignette.",
+          "texte": "Aucun texte, aucune enseigne, aucun écran, aucun papier. Les quelques étoiles du fond ne forment pas de lettres.",
+          "decor": "Fond uni bleu nuit avec quelques étoiles discrètes, conforme à [FOND UNI]. Un sol gris-bleu avec une ligne d'horizon nette, et une ombre portée sous le personnage qui l'ancre au sol. Aucun objet ne flotte.",
+          "objets": "Aucun objet tenu en main. Il n'y a pas de meuble : il est assis directement par terre, comme demandé. Il est seul, pas d'autre personne.",
+          "action": "Le jeune homme au sweat moutarde, capuche sur la tête, est assis par terre, genoux relevés. Ses bras sont croisés sur les genoux et sa tête est baissée dessus, yeux fermés. On voit les deux mains, une de chaque côté. La posture d'abattement correspond bien à « il pense qu'il n'y a rien à faire »."
+        },
+        "modele": "opus",
+        "duree": 12.2,
+        "version": 1,
+        "date": "2026-10-11T18:19:01.937Z"
+      }
+    },
+    "05": {
+      "fichier": "images/05.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "duree": 39.4,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 2
+      },
+      "version": 1,
+      "date": "2026-10-11T18:19:33.243Z",
+      "marche": 0,
+      "verification": {
+        "numero": 5,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "chapeau",
+            "niveau": "mineur",
+            "detail": "Le fedora porte deux plumes grises assez grandes qui dépassent de chaque côté de la calotte, au lieu d'une petite plume piquée dans la bande. Le chapeau reste un fedora noir à bande beige.",
+            "remarquable": true,
+            "effectif": "mineur",
+            "retrograde": "justification atténuée (« petite »)"
+          },
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "La pie est presque droite et se penche à peine vers le spectateur, alors que la scène demande une légère inclinaison.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "Image propre et utilisable : pie entière et conforme, index levé, loupe en main et sourire malin, sur fond uni. Seul défaut notable : les deux grandes plumes sur le chapeau au lieu d'une petite, sans conséquence pour la lecture de l'image.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible sur le dos, les épaules ou aux poignets. Deux bras dans les manches du trench, deux mains gantées bleu canard : la main gauche de l'image a l'index levé, la main droite tient la loupe. Plastron blanc bien visible dans le V du col, buste de face. Le trench beige croisé est ceinturé avec une boucle et fermé jusqu'aux genoux. Le bec est gris foncé et le sourire en coin. Le fedora noir a une bande beige, mais deux plumes grises assez grandes dépassent de chaque côté au lieu d'une petite plume.",
+          "bords": "Rien ne touche les bords. La queue noir et blanc s'arrête avant le bord gauche, les pattes et l'ombre au sol sont entières, et il y a de l'espace au-dessus du chapeau. Pas de cadre ni de bordure.",
+          "texte": "Aucun texte. Seule la boucle de ceinture en forme de « G/C » pourrait en faire office, mais ce n'est pas un texte.",
+          "decor": "Fond uni bleu nuit avec quelques petites étoiles dorées, ce qui convient à une scène [FOND UNI]. Rien ne flotte et aucun écran n'est visible.",
+          "objets": "Une seule loupe, tenue correctement dans la main droite. Aucun meuble. Aucune autre personne.",
+          "action": "La pie est en pied, l'index levé, la loupe dans l'autre main, avec un sourire malin : le « voilà ce que Lucas ne savait pas » est bien rendu. Elle se penche à peine vers le spectateur."
+        },
+        "modele": "opus",
+        "duree": 14.1,
+        "version": 1,
+        "date": "2026-10-11T18:19:50.657Z"
+      }
+    },
+    "06": {
+      "fichier": "images/06.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "duree": 32.2,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 0
+      },
+      "version": 1,
+      "date": "2026-10-11T18:19:34.110Z",
+      "marche": 0,
+      "verification": {
+        "numero": 6,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Planche de bois verticale isolée à gauche, non demandée, qui ne sert à rien dans la scène.",
+            "remarquable": true,
+            "effectif": "mineur"
+          },
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Le panneau est simplement tenu droit : aucun geste de retournement, alors que la scène demandait de le retourner tête en bas.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et utilisable : la pie est conforme et entière, et son panneau est bien vierge. Deux défauts mineurs : une planche parasite à gauche, et aucun geste ne montre que le panneau est retourné, donc l'idée d'inversion passe surtout par la voix.",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible ; la queue noir et blanc qui sort sous le manteau est normale. Deux mains gantées bleu canard : la gauche (manche avec patte au poignet) agrippe le bord gauche du panneau, la droite tient le bord supérieur et son bras passe derrière le panneau. Plastron blanc bien visible dans le V du col, trench croisé et ceinturé, fermé, fedora noir avec bande beige et plume grise, bec gris foncé.",
+          "bords": "Rien ne touche les quatre bords ; la pie est entière, avec de l'espace au-dessus du chapeau et sous les pattes. Ni cadre ni bordure.",
+          "texte": "Le panneau est vierge, à part quatre petits clous dans les coins. Aucun autre texte.",
+          "decor": "Fond uni bleu nuit avec quelques étoiles dorées, ombre au sol. Une planche de bois verticale isolée, non demandée, se dresse à gauche.",
+          "objets": "Un seul panneau en bois vierge, tenu à deux mains de façon crédible. Pas de siège. Pas d'autre personnage.",
+          "action": "La pie tient un grand panneau vierge face à nous, l'air sûr d'elle. On ne la voit pas retourner le panneau : l'idée d'inversion n'apparaît pas, mais une image fixe d'un panneau vierge peut difficilement la montrer."
+        },
+        "modele": "opus",
+        "duree": 21.4,
+        "version": 1,
+        "date": "2026-10-11T18:19:58.664Z"
+      }
+    },
+    "08": {
+      "fichier": "images/08.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "duree": 37,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 3
+      },
+      "version": 1,
+      "date": "2026-10-11T18:21:36.256Z",
+      "marche": 0,
+      "verification": {
+        "numero": 8,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "L'index est placé contre le dessous du bec, près de la gorge, et non bien centré devant le bec. Le geste « chut » reste lisible.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "Je n'ai trouvé aucun défaut bloquant : la pie est entière et en tenue conforme, avec deux mains gantées et le plastron blanc visible, et le geste « chut » avec la loupe se lit tout de suite. Le seul écart est mineur : le doigt est un peu bas sous le bec, et on ne le remarque pas en 1,5 s.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible : les bras sortent des manches du trench. Deux mains gantées bleu canard : main gauche (côté gauche de l'image) tenant la loupe, bras suivi jusqu'à l'épaule gauche ; main droite levée, index dressé sous le bec, bras plié venant de l'épaule droite (patte de poignet visible). Plastron blanc bien visible dans le V du col. Trench beige croisé, fermé, ceinturé avec boucle, jusqu'aux genoux. Fedora noir à bande beige avec plume grise. Bec gris foncé.",
+          "bords": "Rien ne touche les bords : chapeau avec bon espace au-dessus, pattes et ombre au sol entières, queue entière à droite. Aucun cadre ni bordure.",
+          "texte": "Aucun texte, enseigne ou papier dans l'image.",
+          "decor": "Fond uni bleu nuit avec quelques petites étincelles dorées, ombre au sol ovale. Pas d'objet flottant ni d'écran.",
+          "objets": "Une seule loupe, tenue correctement par le manche dans le poing gauche. Aucun meuble. Une seule pie, pas d'autre personnage.",
+          "action": "La pie fait le geste « chut », index levé devant le bas du bec fermé, loupe dans l'autre main, regard en coin entendu avec sourire en coin : cela colle à la phrase « Ton silence ne vaut plus accord »."
+        },
+        "modele": "opus",
+        "duree": 15.6,
+        "version": 1,
+        "date": "2026-10-11T18:21:55.092Z"
+      }
+    },
+    "07": {
+      "fichier": "images/07.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "duree": 40.3,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 3
+      },
+      "version": 1,
+      "date": "2026-10-11T18:21:39.451Z",
+      "marche": 0,
+      "verification": {
+        "numero": 7,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Le vendeur est assis, il téléphone tranquillement et regarde à droite, au lieu de se figer, la main sur le casque, comme pris en faute. Il ne réagit pas à la pie.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "objet_incoherent",
+            "niveau": "mineur",
+            "detail": "Le vendeur porte un casque-micro et tient en même temps un combiné filaire à l'oreille. Ça fait double emploi, mais ça ne gêne pas la lecture.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          },
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Un bout d'écran d'ordinateur apparaît au bord droit, vu de biais et sans texte, alors que la scène demandait aucun écran.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "chevauchement",
+            "niveau": "mineur",
+            "detail": "La main tendue de la pie passe devant le bras et le torse du vendeur.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et utilisable : la pie est conforme, vue en entier, et pointe un démarcheur au téléphone dans un centre d'appels. Les défauts sont tous mineurs : le vendeur ne réagit pas, il porte un casque en plus du combiné, et un bout d'écran dépasse au bord droit.",
+        "comprehensible": "oui",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible ; la queue noir et blanc sort sous le manteau (normal). Deux mains gantées bleu canard : le bras gauche (côté spectateur) est replié devant la poitrine, index pointé vers la droite ; le bras droit est tendu vers le vendeur, paume ouverte. Plastron blanc bien visible dans le V du col. Trench beige croisé, fermé, ceinturé avec une boucle, pattes aux poignets. Fedora noir à bande beige et plume grise, bec gris foncé. Elle est vue en entier, avec de l'espace au-dessus du chapeau.",
+          "bords": "En haut : le plafond et ses dalles lumineuses, coupés. À gauche : une porte vitrée, le mur et un caisson à tiroirs coupés. À droite : le bureau, un bout d'écran et une cloison coupés. En bas : le sol carrelé. Pas de cadre, pas de bordure.",
+          "texte": "J'ai regardé l'écran tout à droite (de biais, rien de lisible), le clavier, l'interrupteur au mur et les tiroirs : aucun texte, aucun logo.",
+          "decor": "Un open space de centre d'appels remplit le fond : murs beiges, carrelage brillant, bureau, cloisons. On voit un ciel nocturne étoilé, mais à travers une grande baie vitrée, ce qui n'est pas un défaut. Un écran apparaît en partie au bord droit, vu de biais, alors que la scène les excluait.",
+          "objets": "Le vendeur porte un casque-micro et tient en plus un combiné de téléphone filaire contre l'oreille : ça fait double emploi, mais ça se lit simplement comme « il est au téléphone ». Sa chaise de bureau à roulettes touche le sol. Il n'y a que les deux personnages demandés.",
+          "action": "La pie pointe le vendeur d'un air sévère. Le vendeur (cheveux plaqués, costume gris brillant, casque) est assis et téléphone calmement en regardant vers la droite : il ne se fige pas et ne réagit pas à la pie. On lit quand même la scène : la détective accuse un démarcheur en plein appel."
+        },
+        "modele": "opus",
+        "duree": 26.3,
+        "version": 1,
+        "date": "2026-10-11T18:22:09.127Z"
+      }
+    },
+    "09": {
+      "fichier": "images/09.png",
+      "type": "P",
+      "taille": "1584×2816",
+      "duree": 40.7,
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "ocr": {
+        "suspects": [],
+        "flous": 1
+      },
+      "version": 1,
+      "date": "2026-10-11T18:21:39.937Z",
+      "marche": 0,
+      "verification": {
+        "numero": 9,
+        "verdict": "ok",
+        "strict": false,
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Le dossier est tenu de biais sur le côté droit plutôt que tendu, ouvert, vers le spectateur. Les deux sourcils sont froncés au lieu d'un seul sourcil levé.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "L'objet ressemble à un porte-bloc à pince plutôt qu'à une chemise en carton ouverte, et un petit rectangle blanc dépasse sous la pince, en haut.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et la pie conforme : deux mains, plastron visible, pas d'ailes, en pied et sans texte. Le porte-bloc vierge tenu de biais évoque l'absence de preuve, mais moins clairement qu'un dossier ouvert tendu vers le spectateur.",
+        "comprehensible": "moyen",
+        "observations": {
+          "pie": "Aucune aile ni plume d'aile visible ; seule la longue queue noir et blanc sort sous le manteau, à gauche. Deux mains gantées bleu canard : la main du bras gauche de l'image tient le bord gauche de la planche, au centre ; l'autre bras passe derrière la planche et sa main la tient par le bord droit. Le plastron blanc se voit bien dans le V du col. Le trench est fermé, croisé et ceinturé, avec les pattes aux poignets. Le fedora noir a sa bande beige et sa plume grise. Le bec est gris foncé.",
+          "bords": "Rien ne touche les quatre bords. Il y a de l'espace au-dessus du chapeau, et les pattes et la queue sont entières. Pas de cadre ni de bordure.",
+          "texte": "La planche est vierge, sans aucun texte. On voit seulement un petit rectangle blanc sous la pince, en haut. Il n'y a pas d'autre zone à risque.",
+          "decor": "Fond bleu nuit uni avec quelques étoiles dorées, conforme à [FOND UNI]. Une ombre au sol, rien ne flotte.",
+          "objets": "Un seul objet tenu : une planche ou un dossier en carton beige, vierge, avec une pince en haut, une sorte de porte-bloc plutôt qu'une chemise ouverte. Elle est tenue à deux mains de façon plausible, sans doublon. Pas de meuble ni d'autre personnage.",
+          "action": "La pie, en pied, tient un porte-bloc vide légèrement de biais, à droite de son corps, et regarde le spectateur avec un air soupçonneux, les deux sourcils froncés. Le dossier vide passe pour une preuve absente, mais on ne voit pas vraiment un dossier ouvert tendu vers le spectateur."
+        },
+        "modele": "opus",
+        "duree": 18.1,
+        "version": 1,
+        "date": "2026-10-11T18:22:01.554Z"
+      }
+    }
+  },
+  "essais": [
+    {
+      "numero": 3,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 22.6,
+      "date": "2026-10-11T18:18:08.982Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "5426baeed2",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 2,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 32.3,
+      "date": "2026-10-11T18:18:18.690Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "80a53c0a7c",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 1,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 40.2,
+      "date": "2026-10-11T18:18:26.525Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "073ddbac38",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 4,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 23,
+      "date": "2026-10-11T18:18:46.834Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "c4614ae6e1",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 2,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 23.6,
+      "date": "2026-10-11T18:19:00.295Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "80a53c0a7c",
+      "marche": 1,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 5,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 39.4,
+      "date": "2026-10-11T18:19:33.243Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "ae62af487f",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 6,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 32.2,
+      "date": "2026-10-11T18:19:34.110Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "12959f3b00",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 2,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 22.3,
+      "date": "2026-10-11T18:19:51.269Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "75eac52e20",
+      "marche": 3,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 8,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 37,
+      "date": "2026-10-11T18:21:36.256Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "be5f3baacc",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 7,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 40.3,
+      "date": "2026-10-11T18:21:39.451Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "8d8922217e",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 9,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 40.7,
+      "date": "2026-10-11T18:21:39.937Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "36f2c7bd6a",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 11,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 24.4,
+      "date": "2026-10-11T18:22:25.922Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "a5cffdfe32",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 10,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 37.4,
+      "date": "2026-10-11T18:22:32.552Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "ced783018a",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 12,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 26.4,
+      "date": "2026-10-11T18:22:35.533Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "f3beac1002",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 13,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 39,
+      "date": "2026-10-11T18:23:21.108Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "5c2519d6a5",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 14,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 26.2,
+      "date": "2026-10-11T18:23:21.993Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "7f6e622b88",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 15,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 32.1,
+      "date": "2026-10-11T18:23:29.566Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "d83ca9d818",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 16,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 19.1,
+      "date": "2026-10-11T18:23:57.985Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "33fe46ad4d",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 17,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 36.2,
+      "date": "2026-10-11T18:24:21.837Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "9f5c0feee4",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 18,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 41.3,
+      "date": "2026-10-11T18:24:27.675Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "2084ca53fd",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 19,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 19.6,
+      "date": "2026-10-11T18:24:32.030Z",
+      "refs": [
+        "style-ref-porte.jpg"
+      ],
+      "promptSha": "3a1425f9c3",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 17,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 37.9,
+      "date": "2026-10-11T18:25:16.128Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "9f5c0feee4",
+      "marche": 1,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    },
+    {
+      "numero": 20,
+      "modele": "seedream-4.0",
+      "ok": true,
+      "duree": 39.4,
+      "date": "2026-10-11T18:25:26.951Z",
+      "refs": [
+        "ref-34.png",
+        "ref-34-gauche.png",
+        "ref-profil.png"
+      ],
+      "promptSha": "3e36165279",
+      "marche": 0,
+      "taille": "1584×2816",
+      "coutUsd": 0,
+      "usage": {
+        "generated_images": 1,
+        "output_tokens": 17424,
+        "total_tokens": 17424
+      },
+      "texteDetecte": []
+    }
+  ]
+}

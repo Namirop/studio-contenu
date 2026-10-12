@@ -44,6 +44,13 @@ Scene: {SCENE}
 The scene takes place in a real, simple environment (as described) that fills the whole background: floor, walls, furniture at a consistent scale. Night-time mood with a night-blue and warm gold color palette. No floating objects, no picture inside the picture, no empty starry space.
 ```
 
+**Décor jour** : fond des scènes marquées `[DÉCOR JOUR]` (intérieur vide ou clair où le bloc Décor, nocturne, fait
+apparaître un ciel ou un plafond bleu nuit au-dessus des murs : vidéo 6, 08/10/2026). Les scènes `[DÉCOR]` ne changent pas.
+
+```
+The scene takes place in a real, simple interior that fills the whole background: floor, walls and furniture at a consistent scale. Bright daytime mood with soft warm daylight, white or light walls. The walls reach the top edge of the image: no night sky, no stars, no window onto the night, no dark blue area anywhere. No floating objects, no picture inside the picture.
+```
+
 **Fond uni** : fond des scènes marquées `[FOND UNI]` (objet seul, concept, pose de la pie sans lieu).
 
 ```
@@ -57,6 +64,10 @@ montage fait un zoom lent vers le visage (`monter.mjs`, ~100 → 130 %).
 ```
 Framing: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.
 ```
+
+*Consigne « place libre en haut » : testée puis retirée (vidéo 6, 08/10/2026).* Demander un quart supérieur vide n'était
+respectée que par 9 images sur 29 et produisait des bandes bleu marine unies et du fond étoilé au-dessus des murs
+(images 1, 2, 27, 29 refusées). Le titre fixe ne couvre plus que les 3 premières images : on ne contraint plus le prompt.
 
 **Suffixe pour toutes les scènes**
 
@@ -82,6 +93,22 @@ Simple composition, few objects, realistic proportions between characters and ob
 9. **Aéroports** (et gares, halls) : ni écran d'affichage, ni panneau, ni banderole, ni logo ; chaque scène de ce type
    le dit (« No display screens, no signs, no logos »), avions compris (« plain fuselage with no logo and no lettering »).
 
+## Personnages et objets récurrents (descriptions de référence)
+
+Référence écrite (non lue par le code) : à reprendre mot pour mot dans les scènes pour garder le même rendu d'une vidéo à l'autre.
+Rassemblée le 08/10/2026 à partir des `script.md` des vidéos 2 à 6 ; chaque script peut la rappeler dans sa section
+« Personnages récurrents ».
+
+- le client (Lucas, dans la vidéo 6) : *a young man with short brown hair, a mustard-yellow hoodie and jeans*
+- le vendeur : *a salesman in a blue suit* ; le commerçant : *a shopkeeper with a grey apron*
+- l'agente : *an airline desk agent in a plain navy uniform with a light blue scarf* ; le personnel de la compagnie : *airline staff in plain navy uniforms*
+- **le propriétaire (ajouté le 08/10/2026, vidéo 6)** : *a middle-aged landlord with a grey moustache, round glasses, a beige cardigan over a white shirt and brown trousers*
+- calendrier : *a wall calendar grid of blank squares with no header row* (+ « no numbers » ; plusieurs : *blank wall calendars*)
+- sac d'argent : *a plain brown cloth money bag tied with string* (+ « No symbols on the bag »)
+- marteau de juge : *a wooden judge's gavel*
+- loupe : *a magnifying glass*
+- enveloppe : *a plain white envelope* (+ « Envelope blank »)
+
 ## Leçons de validation
 
 - Atelier pie (06/10) : la pie avait des bras gantés ET des ailes, soit quatre membres ; le modèle sortait les ailes par
@@ -98,3 +125,8 @@ Simple composition, few objects, realistic proportions between characters and ob
 - Les verdicts de chaque vidéo sont dans `<vidéo>/validation.json` (historique des versions, essais de l'escalade).
 - Avant l'atelier (vidéos 1 à 4, ancienne pie) : cadrage « medium-wide », lignes « matte teal-blue wings », « wings stay
   completely folded » ; ces blocs restent dans les `script.md` des vidéos 2 et 3.
+
+## Leçons de la vidéo 10 (12/10/2026)
+- **Billets** : jamais « green banknote » (le modèle dessine des dollars). Écrire : *a pale grey-blue euro-style banknote, pastel colours, no portrait, no numbers*.
+- **Boulangerie et petits commerces** : trois personnages dans un lieu clos = pie trop petite et objets incohérents. Deux personnages au plus, pie au premier plan (tête à hauteur de l'épaule de l'humain), comptoir vide (pas d'objet posé qui finit par flotter).
+- **Yeux de la pie** : des yeux jaunes vides, sans pupille, apparaissaient sans être relevés. Code de vérif `yeux` ajouté (bloquant, défaut de design) ; la consigne d'une scène où la pie lève les yeux peut préciser *yellow eyes with clearly visible round black pupils*.

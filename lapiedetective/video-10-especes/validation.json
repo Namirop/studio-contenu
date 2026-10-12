@@ -1,0 +1,1345 @@
+{
+  "video": "video-10-especes",
+  "modele": "seedream-4.0",
+  "images": [],
+  "historique": [],
+  "essais": [
+    {
+      "numero": 2,
+      "version": 1,
+      "marche": 0,
+      "type": "N",
+      "scene": "[FOND UNI] A small plain white sign on a little wooden easel, showing only a simple drawing of a bank card with a check mark and a banknote crossed out in red. No text, no numbers, no logos.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration, full frame. No magpie in this image: do NOT draw the magpie or any animal mascot. Same art style as the reference: 2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nScene: A small plain white sign on a little wooden easel, showing only a simple drawing of a bank card with a check mark and a banknote crossed out in red. No text, no numbers, no logos.\n\nPlain deep night-blue background with a few subtle gold sparkles, a soft floor shadow under the subject.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:11:59.856Z",
+      "verif": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "action_absente",
+            "niveau": "bloquant",
+            "detail": "La grande croix rouge barre la carte bancaire elle-même, au centre de l'affiche, et il n'y a pas de billet. L'image dit « pas de carte bancaire », le contraire de la phrase « carte bancaire uniquement ».",
+            "remarquable": true,
+            "effectif": "bloquant"
+          },
+          {
+            "code": "objet_incoherent",
+            "niveau": "mineur",
+            "detail": "La coche noire est dessinée à l'intérieur de la carte, qui est en même temps barrée. Les deux symboles se contredisent sur le même objet. Au premier coup d'œil, on retient surtout la croix rouge.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          }
+        ],
+        "commentaire": "L'image est propre, mais la croix rouge barre la carte bancaire au lieu d'un billet, absent de l'affiche. Elle dit donc l'inverse de « carte bancaire uniquement » : image à refaire, avec une carte cochée et un billet barré séparés."
+      },
+      "verdict": "refus",
+      "raison": "action_absente : La grande croix rouge barre la carte bancaire elle-même, au centre de l'affiche, et il n'y a pas de billet. L'image dit « pas de carte bancaire », le contraire de la phrase « carte bancaire uniquement ».",
+      "source": "verif"
+    },
+    {
+      "numero": 3,
+      "version": 1,
+      "marche": 0,
+      "type": "N",
+      "scene": "[DÉCOR JOUR] On a sunny street in front of a bakery shop window, the young man in the mustard-yellow hoodie walks away with his hands in his pockets and his head down, sad. Full body. Shop window without any sign, no text, no logos.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration, full frame. No magpie in this image: do NOT draw the magpie or any animal mascot. Same art style as the reference: 2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nScene: On a sunny street in front of a bakery shop window, the young man in the mustard-yellow hoodie walks away with his hands in his pockets and his head down, sad. Full body. Shop window without any sign, no text, no logos.\n\nThe scene takes place in a real, simple interior that fills the whole background: floor, walls and furniture at a consistent scale. Bright daytime mood with soft warm daylight, white or light walls. The walls reach the top edge of the image: no night sky, no stars, no window onto the night, no dark blue area anywhere. No floating objects, no picture inside the picture.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:12:11.513Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Affichettes, étiquettes et une affiche avec du pain à l'intérieur de la vitrine, sans texte lisible.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          },
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Il longe la vitrine vers la droite plutôt que de s'en éloigner nettement. Son visage n'est pas visible (vue de dos), mais la tristesse se lit quand même à la tête baissée.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et lisible : le jeune homme, tête basse et mains dans les poches, s'en va sans pain devant une vitrine bien garnie. Il est entier et il n'y a ni texte lisible ni défaut bloquant."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    },
+    {
+      "numero": 1,
+      "version": 1,
+      "marche": 0,
+      "type": "P",
+      "scene": "[DÉCOR JOUR] Inside a small bakery seen straight on: the plain back wall and wooden bread shelves fill the whole image from the top edge down to the counter, the ceiling is out of frame, no window and no sky anywhere. On the right, the young man with short brown hair, a mustard-yellow hoodie and jeans stands at the counter holding out a plain green banknote with no numbers, embarrassed; behind the counter, the baker in her fifties with a white apron and a white baker's cap shakes her head; on the left, the magpie stands next to Lucas, magnifying glass in one hand pointed at the banknote, the other hand raised in surprise, looking at the viewer. Same floor, full bodies of the magpie and Lucas visible. No text, no numbers, no screens.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration: one magpie, one scene, full frame. The reference images are only for the character's appearance. Do NOT make a character sheet: no multiple poses, no expression panels, no turnaround, no grid.\n\nCharacter (keep exactly identical to the reference images): a magpie detective, cartoon bird head on a slim upright cartoon body.\n- Head: glossy black head, strong dark grey beak (never yellow), yellow eyes with black pupils, sharp knowing look.\n- Hat: black fedora with a beige band and one small grey feather tucked in the band.\n- Coat: beige double-breasted trench coat, knee length, CLOSED and buttoned, belt tied at the waist. The white chest shows only in the V between the lapels, above the belt; below the belt the coat is closed and covers the body. Slim silhouette.\n- Arms: two arms fully inside the coat sleeves, ending in teal-blue gloves. Exactly two arms and two gloved hands. No feathers at the cuffs. NO wings anywhere: nothing sticks out of her back, sides or shoulders.\n- Tail: long black-and-white tail feathers coming out under the back of the coat.\n- Legs: thin dark grey bird legs with three-toed feet.\n2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nUse a NEW pose that fits the scene; do not copy the reference pose. Both gloved hands are always doing something visible (holding, pointing, gesturing). Never a hand on the hip. Exactly two hands.\n\nScene: Inside a small bakery seen straight on: the plain back wall and wooden bread shelves fill the whole image from the top edge down to the counter, the ceiling is out of frame, no window and no sky anywhere. On the right, the young man with short brown hair, a mustard-yellow hoodie and jeans stands at the counter holding out a plain green banknote with no numbers, embarrassed; behind the counter, the baker in her fifties with a white apron and a white baker's cap shakes her head; on the left, the magpie stands next to Lucas, magnifying glass in one hand pointed at the banknote, the other hand raised in surprise, looking at the viewer. Same floor, full bodies of the magpie and Lucas visible. No text, no numbers, no screens.\n\nThe scene takes place in a real, simple interior that fills the whole background: floor, walls and furniture at a consistent scale. Bright daytime mood with soft warm daylight, white or light walls. The walls reach the top edge of the image: no night sky, no stars, no window onto the night, no dark blue area anywhere. No floating objects, no picture inside the picture.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:12:21.336Z",
+      "verif": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "objet_incoherent",
+            "niveau": "bloquant",
+            "detail": "Le billet est en double : Lucas tend un billet, et la pie en tient un second dans sa main gauche gantée, sous la loupe. On ne sait plus quel billet est refusé.",
+            "remarquable": true,
+            "effectif": "bloquant"
+          },
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "La pie regarde le billet au lieu du spectateur, elle n'a pas de main levée de surprise, et elle se trouve au centre plutôt qu'à gauche. La boulangère se gratte la tête au lieu de faire non de la tête.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Le plafond et sa dalle lumineuse sont visibles en haut alors qu'ils devaient être hors cadre (pas de vide).",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "symboles_objet",
+            "niveau": "mineur",
+            "detail": "Les billets portent de minuscules motifs et symboles façon dollar au lieu d'être unis.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          },
+          {
+            "code": "chevauchement",
+            "niveau": "mineur",
+            "detail": "Le chapeau de la pie recouvre en partie la main de Lucas et son billet.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          }
+        ],
+        "commentaire": "Image propre et bien cadrée, mais la pie tient un second billet en plus de celui que tend Lucas : ce billet en double se voit au premier coup d'œil, ce qui est bloquant pour une image d'accroche. Le refus de la boulangère se lit moyennement, car elle semble plus surprise que refusant."
+      },
+      "verdict": "refus",
+      "raison": "objet_incoherent : Le billet est en double : Lucas tend un billet, et la pie en tient un second dans sa main gauche gantée, sous la loupe. On ne sait plus quel billet est refusé.",
+      "source": "verif"
+    },
+    {
+      "numero": 2,
+      "version": 2,
+      "marche": 1,
+      "type": "N",
+      "scene": "[FOND UNI] A small plain white sign on a little wooden easel, showing only a simple drawing of a bank card with a check mark and a banknote crossed out in red. No text, no numbers, no logos.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration, full frame. No magpie in this image: do NOT draw the magpie or any animal mascot. Same art style as the reference: 2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nScene: A small plain white sign on a little wooden easel, showing only a simple drawing of a bank card with a check mark and a banknote crossed out in red. No text, no numbers, no logos.\n\nPlain deep night-blue background with a few subtle gold sparkles, a soft floor shadow under the subject.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:12:46.128Z",
+      "verif": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "objet_incoherent",
+            "niveau": "bloquant",
+            "detail": "Pictogramme mal assemblé : le billet est dessiné à l'intérieur du contour de la carte bancaire, et la croix rouge part des coins de la carte, si bien que c'est toute la carte qui paraît barrée. Au lieu de deux pictogrammes séparés (carte cochée, billet barré), on lit « carte interdite », ce qui contredit la phrase.",
+            "remarquable": true,
+            "effectif": "bloquant"
+          },
+          {
+            "code": "symboles_objet",
+            "niveau": "mineur",
+            "detail": "Symbole « $ » sur le billet et petits traits gris façon champs de texte sur la carte, sans gravité.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          }
+        ],
+        "commentaire": "L'image est propre, sans texte ni cadre, mais la carte et le billet sont fusionnés en un seul pictogramme et la croix rouge barre toute la carte. Le spectateur comprend « carte refusée », l'inverse de la phrase : image à refaire avec une carte cochée et un billet barré, côte à côte."
+      },
+      "verdict": "refus",
+      "raison": "objet_incoherent : Pictogramme mal assemblé : le billet est dessiné à l'intérieur du contour de la carte bancaire, et la croix rouge part des coins de la carte, si bien que c'est toute la carte qui paraît barrée. Au lieu de deux pictogrammes séparés (carte cochée, billet barré), on lit « carte interdite », ce qui contredit la phrase.",
+      "source": "verif"
+    },
+    {
+      "numero": 4,
+      "version": 1,
+      "marche": 0,
+      "type": "N",
+      "scene": "[FOND UNI] The young man in the mustard-yellow hoodie shrugs with both palms up, resigned, eyebrows raised. Full body from head to feet, both shoes and a soft floor shadow visible.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration, full frame. No magpie in this image: do NOT draw the magpie or any animal mascot. Same art style as the reference: 2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nScene: The young man in the mustard-yellow hoodie shrugs with both palms up, resigned, eyebrows raised. Full body from head to feet, both shoes and a soft floor shadow visible.\n\nPlain deep night-blue background with a few subtle gold sparkles, a soft floor shadow under the subject.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:12:56.936Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "L'image est propre et fidèle à la scène : le haussement d'épaules résigné, paumes en l'air, se lit tout de suite sur un téléphone et ne présente aucun défaut. Sans la voix, on comprend une résignation, mais pas précisément l'idée que « la boulangère a le droit »."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    },
+    {
+      "numero": 1,
+      "version": 2,
+      "marche": 1,
+      "type": "P",
+      "scene": "[DÉCOR JOUR] Inside a small bakery seen straight on: the plain back wall and wooden bread shelves fill the whole image from the top edge down to the counter, the ceiling is out of frame, no window and no sky anywhere. On the right, the young man with short brown hair, a mustard-yellow hoodie and jeans stands at the counter holding out a plain green banknote with no numbers, embarrassed; behind the counter, the baker in her fifties with a white apron and a white baker's cap shakes her head; on the left, the magpie stands next to Lucas, magnifying glass in one hand pointed at the banknote, the other hand raised in surprise, looking at the viewer. Same floor, full bodies of the magpie and Lucas visible. No text, no numbers, no screens.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration: one magpie, one scene, full frame. The reference images are only for the character's appearance. Do NOT make a character sheet: no multiple poses, no expression panels, no turnaround, no grid.\n\nCharacter (keep exactly identical to the reference images): a magpie detective, cartoon bird head on a slim upright cartoon body.\n- Head: glossy black head, strong dark grey beak (never yellow), yellow eyes with black pupils, sharp knowing look.\n- Hat: black fedora with a beige band and one small grey feather tucked in the band.\n- Coat: beige double-breasted trench coat, knee length, CLOSED and buttoned, belt tied at the waist. The white chest shows only in the V between the lapels, above the belt; below the belt the coat is closed and covers the body. Slim silhouette.\n- Arms: two arms fully inside the coat sleeves, ending in teal-blue gloves. Exactly two arms and two gloved hands. No feathers at the cuffs. NO wings anywhere: nothing sticks out of her back, sides or shoulders.\n- Tail: long black-and-white tail feathers coming out under the back of the coat.\n- Legs: thin dark grey bird legs with three-toed feet.\n2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nUse a NEW pose that fits the scene; do not copy the reference pose. Both gloved hands are always doing something visible (holding, pointing, gesturing). Never a hand on the hip. Exactly two hands.\n\nScene: Inside a small bakery seen straight on: the plain back wall and wooden bread shelves fill the whole image from the top edge down to the counter, the ceiling is out of frame, no window and no sky anywhere. On the right, the young man with short brown hair, a mustard-yellow hoodie and jeans stands at the counter holding out a plain green banknote with no numbers, embarrassed; behind the counter, the baker in her fifties with a white apron and a white baker's cap shakes her head; on the left, the magpie stands next to Lucas, magnifying glass in one hand pointed at the banknote, the other hand raised in surprise, looking at the viewer. Same floor, full bodies of the magpie and Lucas visible. No text, no numbers, no screens.\n\nThe scene takes place in a real, simple interior that fills the whole background: floor, walls and furniture at a consistent scale. Bright daytime mood with soft warm daylight, white or light walls. The walls reach the top edge of the image: no night sky, no stars, no window onto the night, no dark blue area anywhere. No floating objects, no picture inside the picture.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:13:27.102Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "La boulangère se gratte la tête, la main sur la hanche, l'air perplexe, au lieu de secouer la tête pour refuser. Lucas et la pie sont inversés par rapport au prompt (pie à droite et non à gauche), et la pie regarde de côté plutôt que vers nous.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "symboles_objet",
+            "niveau": "mineur",
+            "detail": "Le billet vert ressemble à un dollar, avec un portrait et des micro-inscriptions, au lieu d'être un billet uni sans marque. Rien n'y est lisible sur téléphone.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          },
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Une enseigne coupée par le bord gauche, en haut, montre un fragment de lettre « S ». Elle est dans la bande du titre, qui la masquera.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          }
+        ],
+        "commentaire": "L'image est propre : la pie est conforme et entière, la boulangerie remplit le fond, rien d'important ne se trouve dans la bande du titre et aucun texte n'est lisible. L'image est utilisable comme accroche, mais le refus se lit moyennement, car la boulangère a l'air perplexe plutôt que de refuser nettement."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    },
+    {
+      "numero": 2,
+      "version": 3,
+      "marche": 3,
+      "type": "N",
+      "scene": "[DÉCOR] Inside a small bakery with bread on wooden shelves, a customer on the left stands holding out a banknote, puzzled, facing the baker on the right, one meter away behind a low wooden counter on the same floor; the baker points at a small sheet of paper taped to the front of the counter, which shows only one large drawing of a plain bank card with a small gold chip (no numbers, no logos, no letters, no symbols, nothing crossed out).",
+      "cadrage": null,
+      "idee": "Le boulanger montre une affiche avec seulement une carte bancaire au client qui tend un billet.",
+      "prompt": "Create ONE single illustration, full frame. No magpie in this image: do NOT draw the magpie or any animal mascot. Same art style as the reference: 2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nScene: Inside a small bakery with bread on wooden shelves, a customer on the left stands holding out a banknote, puzzled, facing the baker on the right, one meter away behind a low wooden counter on the same floor; the baker points at a small sheet of paper taped to the front of the counter, which shows only one large drawing of a plain bank card with a small gold chip (no numbers, no logos, no letters, no symbols, nothing crossed out).\n\nThe scene takes place in a real, simple environment (as described) that fills the whole background: floor, walls, furniture at a consistent scale. Night-time mood with a night-blue and warm gold color palette. No floating objects, no picture inside the picture, no empty starry space.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:13:41.639Z",
+      "verif": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "fond_vide",
+            "niveau": "bloquant",
+            "detail": "Dans le haut de l'image (environ 15 % de la hauteur), une zone bleu nuit étoilée remplace le plafond ou le mur de la boulangerie. La pièce paraît posée sous un ciel étoilé au lieu d'occuper tout le fond.",
+            "remarquable": true,
+            "effectif": "bloquant"
+          },
+          {
+            "code": "cadre_bordure",
+            "niveau": "mineur",
+            "detail": "Une fine bande verticale sombre longe le bord droit, du haut jusque près du sol, comme un début de cadre.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          },
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Le boulanger a les deux mains à plat sur le comptoir au lieu de pointer l'affiche. Le client regarde son billet sans le tendre.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "symboles_objet",
+            "niveau": "mineur",
+            "detail": "Sous la carte, l'affiche porte des lignes grises de pseudo-texte, et la carte a un rond doré en plus de la puce.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          },
+          {
+            "code": "texte_lisible",
+            "niveau": "mineur",
+            "detail": "Le billet de dollar montre de petits motifs et des pseudo-inscriptions, illisibles à taille de téléphone.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          }
+        ],
+        "commentaire": "La scène se comprend bien : un client perplexe tient un billet face au boulanger, et l'affiche montre une carte bancaire. En revanche, le ciel étoilé visible à découvert au-dessus de la boutique, là où devrait être le plafond, casse l'intérieur demandé : l'image est à refaire."
+      },
+      "verdict": "refus",
+      "raison": "fond_vide : Dans le haut de l'image (environ 15 % de la hauteur), une zone bleu nuit étoilée remplace le plafond ou le mur de la boulangerie. La pièce paraît posée sous un ciel étoilé au lieu d'occuper tout le fond.",
+      "source": "verif"
+    },
+    {
+      "numero": 5,
+      "version": 1,
+      "marche": 0,
+      "type": "P",
+      "scene": "[FOND UNI] The magpie leans slightly toward the viewer, one finger raised, magnifying glass in the other hand, sly smile. Full body.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration: one magpie, one scene, full frame. The reference images are only for the character's appearance. Do NOT make a character sheet: no multiple poses, no expression panels, no turnaround, no grid.\n\nCharacter (keep exactly identical to the reference images): a magpie detective, cartoon bird head on a slim upright cartoon body.\n- Head: glossy black head, strong dark grey beak (never yellow), yellow eyes with black pupils, sharp knowing look.\n- Hat: black fedora with a beige band and one small grey feather tucked in the band.\n- Coat: beige double-breasted trench coat, knee length, CLOSED and buttoned, belt tied at the waist. The white chest shows only in the V between the lapels, above the belt; below the belt the coat is closed and covers the body. Slim silhouette.\n- Arms: two arms fully inside the coat sleeves, ending in teal-blue gloves. Exactly two arms and two gloved hands. No feathers at the cuffs. NO wings anywhere: nothing sticks out of her back, sides or shoulders.\n- Tail: long black-and-white tail feathers coming out under the back of the coat.\n- Legs: thin dark grey bird legs with three-toed feet.\n2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nUse a NEW pose that fits the scene; do not copy the reference pose. Both gloved hands are always doing something visible (holding, pointing, gesturing). Never a hand on the hip. Exactly two hands.\n\nScene: The magpie leans slightly toward the viewer, one finger raised, magnifying glass in the other hand, sly smile. Full body.\n\nPlain deep night-blue background with a few subtle gold sparkles, a soft floor shadow under the subject.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:13:53.186Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "L'image est propre et conforme : on voit une seule pie en entier, avec la tenue v2 complète, deux mains gantées, l'index levé, la loupe en main et un sourire malicieux sur un fond uni. Je n'ai relevé aucun défaut, même mineur."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    },
+    {
+      "numero": 2,
+      "version": 4,
+      "marche": 5,
+      "type": "N",
+      "scene": "[DÉCOR] Inside a small bakery with bread on wooden shelves, a customer on the left stands holding out a banknote, puzzled, facing the baker on the right, one meter away behind a low wooden counter on the same floor; the baker points at a small sheet of paper taped to the front of the counter, which shows only one large drawing of a plain bank card with a small gold chip (no numbers, no logos, no letters, no symbols, nothing crossed out).",
+      "cadrage": null,
+      "idee": "Le boulanger montre une affiche avec seulement une carte bancaire au client qui tend un billet.",
+      "repriseDe": 3,
+      "prompt": null,
+      "date": "2026-10-12T15:14:17.950Z",
+      "verif": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "fond_vide",
+            "niveau": "bloquant",
+            "detail": "Dans le haut de l'image (environ 15 % de la hauteur), une zone bleu nuit étoilée remplace le plafond ou le mur de la boulangerie. La pièce paraît posée sous un ciel étoilé au lieu d'occuper tout le fond.",
+            "remarquable": true,
+            "effectif": "bloquant"
+          },
+          {
+            "code": "cadre_bordure",
+            "niveau": "mineur",
+            "detail": "Une fine bande verticale sombre longe le bord droit, du haut jusque près du sol, comme un début de cadre.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          },
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Le boulanger a les deux mains à plat sur le comptoir au lieu de pointer l'affiche. Le client regarde son billet sans le tendre.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "symboles_objet",
+            "niveau": "mineur",
+            "detail": "Sous la carte, l'affiche porte des lignes grises de pseudo-texte, et la carte a un rond doré en plus de la puce.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          },
+          {
+            "code": "texte_lisible",
+            "niveau": "mineur",
+            "detail": "Le billet de dollar montre de petits motifs et des pseudo-inscriptions, illisibles à taille de téléphone.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          }
+        ],
+        "commentaire": "La scène se comprend bien : un client perplexe tient un billet face au boulanger, et l'affiche montre une carte bancaire. En revanche, le ciel étoilé visible à découvert au-dessus de la boutique, là où devrait être le plafond, casse l'intérieur demandé : l'image est à refaire."
+      },
+      "verdict": "ok",
+      "raison": "repli : meilleur essai refusé — J'ai choisi la v3 : c'est la seule image qui montre vraiment une boulangerie, avec le boulanger, les pains et un client qui tient un billet. L'affiche du comptoir montre une carte bancaire qui n'est pas barrée, donc le sens « carte uniquement » est respecté. Le défaut reste visible mais ne change pas le sens : le haut de l'image est un ciel étoilé au lieu du plafond. Les v1 et v2 sont pires. Leur croix rouge barre la carte, ce qui veut dire « carte interdite », le contraire de la phrase. En plus, on n'y voit qu'un chevalet sur un fond entièrement étoilé, sans aucune boulangerie. Petite remarque sur la v3 : le billet ressemble à un dollar.",
+      "source": "verif"
+    },
+    {
+      "numero": 6,
+      "version": 1,
+      "marche": 0,
+      "type": "P",
+      "scene": "[FOND UNI] The magpie holds a plain green banknote with no numbers up to the light in one gloved hand and examines it through the magnifying glass held in the other hand, approving look. Full body. No text, no numbers.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration: one magpie, one scene, full frame. The reference images are only for the character's appearance. Do NOT make a character sheet: no multiple poses, no expression panels, no turnaround, no grid.\n\nCharacter (keep exactly identical to the reference images): a magpie detective, cartoon bird head on a slim upright cartoon body.\n- Head: glossy black head, strong dark grey beak (never yellow), yellow eyes with black pupils, sharp knowing look.\n- Hat: black fedora with a beige band and one small grey feather tucked in the band.\n- Coat: beige double-breasted trench coat, knee length, CLOSED and buttoned, belt tied at the waist. The white chest shows only in the V between the lapels, above the belt; below the belt the coat is closed and covers the body. Slim silhouette.\n- Arms: two arms fully inside the coat sleeves, ending in teal-blue gloves. Exactly two arms and two gloved hands. No feathers at the cuffs. NO wings anywhere: nothing sticks out of her back, sides or shoulders.\n- Tail: long black-and-white tail feathers coming out under the back of the coat.\n- Legs: thin dark grey bird legs with three-toed feet.\n2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nUse a NEW pose that fits the scene; do not copy the reference pose. Both gloved hands are always doing something visible (holding, pointing, gesturing). Never a hand on the hip. Exactly two hands.\n\nScene: The magpie holds a plain green banknote with no numbers up to the light in one gloved hand and examines it through the magnifying glass held in the other hand, approving look. Full body. No text, no numbers.\n\nPlain deep night-blue background with a few subtle gold sparkles, a soft floor shadow under the subject.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:14:46.399Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "symboles_objet",
+            "niveau": "mineur",
+            "detail": "Le billet, qui devait être vert uni, porte un portrait central, des rosaces et des ornements qui le font ressembler à un dollar américain, alors que la phrase parle d'euros.",
+            "remarquable": true,
+            "effectif": "mineur"
+          },
+          {
+            "code": "texte_lisible",
+            "niveau": "mineur",
+            "detail": "Pseudo-chiffres et motifs minuscules dans les coins du billet, impossibles à lire sur un téléphone.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "objet_incoherent",
+            "niveau": "mineur",
+            "detail": "Le billet semble posé sur le dessus du poing fermé plutôt que pincé entre les doigts gantés.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          },
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Sourcils froncés et regard méfiant au lieu de l'air approbateur demandé.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est utilisable : la pie est conforme et entière, et on la voit bien examiner un billet à la loupe. Seul petit bémol : le billet ressemble à un dollar avec portrait au lieu d'être un billet vert uni."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    },
+    {
+      "numero": 7,
+      "version": 1,
+      "marche": 0,
+      "type": "P",
+      "scene": "[DÉCOR JOUR] Inside the bakery seen straight on, the back wall and bread shelves filling the whole image up to the top edge, no window and no sky: on the left, the magpie points firmly at the baker (white apron, white baker's cap) on the right, behind her counter, who looks surprised, hands raised. Full body of the magpie visible. No text, no screens.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration: one magpie, one scene, full frame. The reference images are only for the character's appearance. Do NOT make a character sheet: no multiple poses, no expression panels, no turnaround, no grid.\n\nCharacter (keep exactly identical to the reference images): a magpie detective, cartoon bird head on a slim upright cartoon body.\n- Head: glossy black head, strong dark grey beak (never yellow), yellow eyes with black pupils, sharp knowing look.\n- Hat: black fedora with a beige band and one small grey feather tucked in the band.\n- Coat: beige double-breasted trench coat, knee length, CLOSED and buttoned, belt tied at the waist. The white chest shows only in the V between the lapels, above the belt; below the belt the coat is closed and covers the body. Slim silhouette.\n- Arms: two arms fully inside the coat sleeves, ending in teal-blue gloves. Exactly two arms and two gloved hands. No feathers at the cuffs. NO wings anywhere: nothing sticks out of her back, sides or shoulders.\n- Tail: long black-and-white tail feathers coming out under the back of the coat.\n- Legs: thin dark grey bird legs with three-toed feet.\n2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nUse a NEW pose that fits the scene; do not copy the reference pose. Both gloved hands are always doing something visible (holding, pointing, gesturing). Never a hand on the hip. Exactly two hands.\n\nScene: Inside the bakery seen straight on, the back wall and bread shelves filling the whole image up to the top edge, no window and no sky: on the left, the magpie points firmly at the baker (white apron, white baker's cap) on the right, behind her counter, who looks surprised, hands raised. Full body of the magpie visible. No text, no screens.\n\nThe scene takes place in a real, simple interior that fills the whole background: floor, walls and furniture at a consistent scale. Bright daytime mood with soft warm daylight, white or light walls. The walls reach the top edge of the image: no night sky, no stars, no window onto the night, no dark blue area anywhere. No floating objects, no picture inside the picture.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:14:56.214Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Une fenêtre lumineuse apparaît dans le fond à droite alors que la scène demandait « pas de fenêtre ». On n'y voit pas de ciel et elle ne gêne pas la lecture.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Le commerçant est un homme alors que la scène demandait une boulangère (« her counter »). Cela n'a aucun effet sur la lecture de la phrase.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Le haut de l'image montre le plafond et un néon au lieu des étagères de pain jusqu'au bord supérieur ; un pain flou coupé occupe le coin inférieur droit au premier plan.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et la pie est conforme et entière : elle désigne fermement le boulanger, qui lève les mains, surpris. Le refus d'un paiement n'est suggéré que par le petit objet tenu en main, et les écarts au prompt (fenêtre, boulanger homme) sont mineurs."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    },
+    {
+      "numero": 8,
+      "version": 1,
+      "marche": 0,
+      "type": "P",
+      "scene": "[FOND UNI] The magpie brings a wooden judge's gavel down onto a small round wooden block held in its other gloved palm, firm look. Full body.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration: one magpie, one scene, full frame. The reference images are only for the character's appearance. Do NOT make a character sheet: no multiple poses, no expression panels, no turnaround, no grid.\n\nCharacter (keep exactly identical to the reference images): a magpie detective, cartoon bird head on a slim upright cartoon body.\n- Head: glossy black head, strong dark grey beak (never yellow), yellow eyes with black pupils, sharp knowing look.\n- Hat: black fedora with a beige band and one small grey feather tucked in the band.\n- Coat: beige double-breasted trench coat, knee length, CLOSED and buttoned, belt tied at the waist. The white chest shows only in the V between the lapels, above the belt; below the belt the coat is closed and covers the body. Slim silhouette.\n- Arms: two arms fully inside the coat sleeves, ending in teal-blue gloves. Exactly two arms and two gloved hands. No feathers at the cuffs. NO wings anywhere: nothing sticks out of her back, sides or shoulders.\n- Tail: long black-and-white tail feathers coming out under the back of the coat.\n- Legs: thin dark grey bird legs with three-toed feet.\n2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nUse a NEW pose that fits the scene; do not copy the reference pose. Both gloved hands are always doing something visible (holding, pointing, gesturing). Never a hand on the hip. Exactly two hands.\n\nScene: The magpie brings a wooden judge's gavel down onto a small round wooden block held in its other gloved palm, firm look. Full body.\n\nPlain deep night-blue background with a few subtle gold sparkles, a soft floor shadow under the subject.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:15:04.091Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Le maillet est levé au-dessus du socle au lieu de le frapper, mais le geste reste clair.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et conforme : la pie est entière, a bien deux mains gantées et son plastron visible, et lève clairement le maillet au-dessus du socle. Le seul écart est mineur : le maillet est levé au lieu de frapper le socle."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    },
+    {
+      "numero": 9,
+      "version": 1,
+      "marche": 0,
+      "type": "N",
+      "scene": "[FOND UNI] The small plain white sign on its wooden easel lies knocked over flat on the floor. No text, no numbers, no logos.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration, full frame. No magpie in this image: do NOT draw the magpie or any animal mascot. Same art style as the reference: 2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nScene: The small plain white sign on its wooden easel lies knocked over flat on the floor. No text, no numbers, no logos.\n\nPlain deep night-blue background with a few subtle gold sparkles, a soft floor shadow under the subject.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:15:42.836Z",
+      "verif": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "action_absente",
+            "niveau": "bloquant",
+            "detail": "Le chevalet et le panneau blanc sont debout, bien installés devant la porte, au lieu d'être renversés à plat sur les pavés. Le signe visuel de l'échec (« l'affiche ne change rien ») manque : on croit voir une affiche qu'on vient de poser.",
+            "remarquable": true,
+            "effectif": "bloquant"
+          }
+        ],
+        "commentaire": "L'image est propre, sans texte ni cadre. Mais l'affiche est debout sur son chevalet au lieu d'être renversée au sol, donc on ne voit pas qu'elle « ne change rien ». L'image est à refaire avec le chevalet tombé à plat."
+      },
+      "verdict": "refus",
+      "raison": "action_absente : Le chevalet et le panneau blanc sont debout, bien installés devant la porte, au lieu d'être renversés à plat sur les pavés. Le signe visuel de l'échec (« l'affiche ne change rien ») manque : on croit voir une affiche qu'on vient de poser.",
+      "source": "verif"
+    },
+    {
+      "numero": 10,
+      "version": 1,
+      "marche": 0,
+      "type": "P",
+      "scene": "[FOND UNI] The magpie walks confidently toward the viewer, magnifying glass in one hand, coat flaps moving. Full body.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration: one magpie, one scene, full frame. The reference images are only for the character's appearance. Do NOT make a character sheet: no multiple poses, no expression panels, no turnaround, no grid.\n\nCharacter (keep exactly identical to the reference images): a magpie detective, cartoon bird head on a slim upright cartoon body.\n- Head: glossy black head, strong dark grey beak (never yellow), yellow eyes with black pupils, sharp knowing look.\n- Hat: black fedora with a beige band and one small grey feather tucked in the band.\n- Coat: beige double-breasted trench coat, knee length, CLOSED and buttoned, belt tied at the waist. The white chest shows only in the V between the lapels, above the belt; below the belt the coat is closed and covers the body. Slim silhouette.\n- Arms: two arms fully inside the coat sleeves, ending in teal-blue gloves. Exactly two arms and two gloved hands. No feathers at the cuffs. NO wings anywhere: nothing sticks out of her back, sides or shoulders.\n- Tail: long black-and-white tail feathers coming out under the back of the coat.\n- Legs: thin dark grey bird legs with three-toed feet.\n2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nUse a NEW pose that fits the scene; do not copy the reference pose. Both gloved hands are always doing something visible (holding, pointing, gesturing). Never a hand on the hip. Exactly two hands.\n\nScene: The magpie walks confidently toward the viewer, magnifying glass in one hand, coat flaps moving. Full body.\n\nPlain deep night-blue background with a few subtle gold sparkles, a soft floor shadow under the subject.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:16:01.856Z",
+      "verif": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "trench",
+            "niveau": "bloquant",
+            "detail": "Sous la ceinture, le trench est grand ouvert : les deux pans s'écartent et laissent voir les cuisses noires et les pattes sur toute la moitié basse du corps.",
+            "remarquable": true,
+            "effectif": "bloquant"
+          },
+          {
+            "code": "anatomie",
+            "niveau": "mineur",
+            "detail": "Les deux pieds ne vont pas ensemble : la patte gauche se termine en griffes d'oiseau, la droite par une sorte de chaussure noire arrondie.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et facile à lire : la pie avance vers nous avec sa loupe et rien n'est coupé par les bords. Elle est pourtant à refaire, parce que le trench s'ouvre largement sur les jambes sous la ceinture ; s'y ajoute un défaut mineur, la patte gauche en griffes et la droite en chaussure."
+      },
+      "verdict": "refus",
+      "raison": "trench : Sous la ceinture, le trench est grand ouvert : les deux pans s'écartent et laissent voir les cuisses noires et les pattes sur toute la moitié basse du corps.",
+      "source": "verif"
+    },
+    {
+      "numero": 11,
+      "version": 1,
+      "marche": 0,
+      "type": "P",
+      "scene": "[FOND UNI] The magpie holds up one gloved hand with three fingers raised, the magnifying glass in the other hand, serious look. Full body.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration: one magpie, one scene, full frame. The reference images are only for the character's appearance. Do NOT make a character sheet: no multiple poses, no expression panels, no turnaround, no grid.\n\nCharacter (keep exactly identical to the reference images): a magpie detective, cartoon bird head on a slim upright cartoon body.\n- Head: glossy black head, strong dark grey beak (never yellow), yellow eyes with black pupils, sharp knowing look.\n- Hat: black fedora with a beige band and one small grey feather tucked in the band.\n- Coat: beige double-breasted trench coat, knee length, CLOSED and buttoned, belt tied at the waist. The white chest shows only in the V between the lapels, above the belt; below the belt the coat is closed and covers the body. Slim silhouette.\n- Arms: two arms fully inside the coat sleeves, ending in teal-blue gloves. Exactly two arms and two gloved hands. No feathers at the cuffs. NO wings anywhere: nothing sticks out of her back, sides or shoulders.\n- Tail: long black-and-white tail feathers coming out under the back of the coat.\n- Legs: thin dark grey bird legs with three-toed feet.\n2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nUse a NEW pose that fits the scene; do not copy the reference pose. Both gloved hands are always doing something visible (holding, pointing, gesturing). Never a hand on the hip. Exactly two hands.\n\nScene: The magpie holds up one gloved hand with three fingers raised, the magnifying glass in the other hand, serious look. Full body.\n\nPlain deep night-blue background with a few subtle gold sparkles, a soft floor shadow under the subject.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:16:02.343Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "La main levée (à gauche de l'image) montre deux doigts en V au lieu des trois demandés. Le geste ressemble un peu à un signe de victoire plutôt qu'à un décompte.",
+            "remarquable": true,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "Image propre et conforme au design v2 : pas d'ailes, deux mains gantées, plastron visible, pie entière. Seul écart, mineur : la main lève deux doigts en V au lieu de trois, ce qui se lit un peu comme un signe de victoire."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    },
+    {
+      "numero": 9,
+      "version": 2,
+      "marche": 1,
+      "type": "N",
+      "scene": "[FOND UNI] The small plain white sign on its wooden easel lies knocked over flat on the floor. No text, no numbers, no logos.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration, full frame. No magpie in this image: do NOT draw the magpie or any animal mascot. Same art style as the reference: 2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nScene: The small plain white sign on its wooden easel lies knocked over flat on the floor. No text, no numbers, no logos.\n\nPlain deep night-blue background with a few subtle gold sparkles, a soft floor shadow under the subject.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:16:38.939Z",
+      "verif": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "action_absente",
+            "niveau": "bloquant",
+            "detail": "Le panneau devait être renversé à plat au sol, mais il est debout et droit sur son chevalet. C'est la chute qui traduisait « l'affiche ne change rien » : sans elle, l'image montre un simple panneau exposé, sans idée d'échec.",
+            "remarquable": true,
+            "effectif": "bloquant"
+          },
+          {
+            "code": "decor_flottant",
+            "niveau": "mineur",
+            "detail": "Il y a quelques petites étoiles dorées sur le fond bleu, qui est censé être uni.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et sans texte, mais le panneau est debout sur son chevalet au lieu d'être renversé au sol. L'idée que l'affiche ne sert à rien n'apparaît donc pas : image à refaire."
+      },
+      "verdict": "refus",
+      "raison": "action_absente : Le panneau devait être renversé à plat au sol, mais il est debout et droit sur son chevalet. C'est la chute qui traduisait « l'affiche ne change rien » : sans elle, l'image montre un simple panneau exposé, sans idée d'échec.",
+      "source": "verif"
+    },
+    {
+      "numero": 12,
+      "version": 1,
+      "marche": 0,
+      "type": "P",
+      "scene": "[FOND UNI] The magpie holds a plain grey banknote with a big question mark-shaped smudge on it, frowning suspiciously at it through the magnifying glass. Full body. No numbers, no text.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration: one magpie, one scene, full frame. The reference images are only for the character's appearance. Do NOT make a character sheet: no multiple poses, no expression panels, no turnaround, no grid.\n\nCharacter (keep exactly identical to the reference images): a magpie detective, cartoon bird head on a slim upright cartoon body.\n- Head: glossy black head, strong dark grey beak (never yellow), yellow eyes with black pupils, sharp knowing look.\n- Hat: black fedora with a beige band and one small grey feather tucked in the band.\n- Coat: beige double-breasted trench coat, knee length, CLOSED and buttoned, belt tied at the waist. The white chest shows only in the V between the lapels, above the belt; below the belt the coat is closed and covers the body. Slim silhouette.\n- Arms: two arms fully inside the coat sleeves, ending in teal-blue gloves. Exactly two arms and two gloved hands. No feathers at the cuffs. NO wings anywhere: nothing sticks out of her back, sides or shoulders.\n- Tail: long black-and-white tail feathers coming out under the back of the coat.\n- Legs: thin dark grey bird legs with three-toed feet.\n2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nUse a NEW pose that fits the scene; do not copy the reference pose. Both gloved hands are always doing something visible (holding, pointing, gesturing). Never a hand on the hip. Exactly two hands.\n\nScene: The magpie holds a plain grey banknote with a big question mark-shaped smudge on it, frowning suspiciously at it through the magnifying glass. Full body. No numbers, no text.\n\nPlain deep night-blue background with a few subtle gold sparkles, a soft floor shadow under the subject.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:17:04.173Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "La loupe est tenue devant la poitrine, à l'écart de la ligne de regard : la pie regarde le billet directement et non à travers la loupe comme le demande la scène.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et la tenue de la pie est conforme. Le billet au point d'interrogation, regardé d'un air méfiant, illustre bien un billet soupçonné d'être faux. Seul écart, mineur : la loupe n'est pas placée entre l'œil et le billet."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    },
+    {
+      "numero": 10,
+      "version": 2,
+      "marche": 2,
+      "type": "P",
+      "scene": "[FOND UNI] The magpie walks confidently toward the viewer, magnifying glass in one hand, coat flaps moving. Full body. No wings or feathers are visible anywhere. Both gloved hands are busy holding or pointing at something.",
+      "cadrage": "Framing: full-body shot, the character centered and a bit larger in the frame, seen in full from head to feet with clear space above the hat; simple uncluttered surroundings.",
+      "idee": null,
+      "prompt": "Create ONE single illustration: one magpie, one scene, full frame. The reference images are only for the character's appearance. Do NOT make a character sheet: no multiple poses, no expression panels, no turnaround, no grid.\n\nCharacter (keep exactly identical to the reference images): a magpie detective, cartoon bird head on a slim upright cartoon body.\n- Head: glossy black head, strong dark grey beak (never yellow), yellow eyes with black pupils, sharp knowing look.\n- Hat: black fedora with a beige band and one small grey feather tucked in the band.\n- Coat: beige double-breasted trench coat, knee length, CLOSED and buttoned, belt tied at the waist. The white chest shows only in the V between the lapels, above the belt; below the belt the coat is closed and covers the body. Slim silhouette.\n- Arms: two arms fully inside the coat sleeves, ending in teal-blue gloves. Exactly two arms and two gloved hands. No feathers at the cuffs. NO wings anywhere: nothing sticks out of her back, sides or shoulders.\n- Tail: long black-and-white tail feathers coming out under the back of the coat.\n- Legs: thin dark grey bird legs with three-toed feet.\n2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nUse a NEW pose that fits the scene; do not copy the reference pose. Both gloved hands are always doing something visible (holding, pointing, gesturing). Never a hand on the hip. Exactly two hands.\n\nScene: The magpie walks confidently toward the viewer, magnifying glass in one hand, coat flaps moving. Full body. No wings or feathers are visible anywhere. Both gloved hands are busy holding or pointing at something.\n\nPlain deep night-blue background with a few subtle gold sparkles, a soft floor shadow under the subject.\n\nFraming: full-body shot, the character centered and a bit larger in the frame, seen in full from head to feet with clear space above the hat; simple uncluttered surroundings.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:17:04.859Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "La main gauche (à droite de l'image) pend, poing vide, le long du corps, alors que la scène demandait les deux mains occupées.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "trench",
+            "niveau": "mineur",
+            "detail": "Sous la ceinture, le pan gauche du trench s'écarte avec la marche et laisse voir la cuisse noire. C'est un mouvement de pan demandé par la scène, le manteau reste boutonné et ceinturé.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          },
+          {
+            "code": "anatomie",
+            "niveau": "mineur",
+            "detail": "Les pattes se croisent un peu sous le manteau et les pieds ressemblent à des chaussures noires avec des griffes : la marche est un peu confuse au niveau des pieds.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et lisible : la pie détective avance loupe en main, en entier, sur un fond uni, avec un design conforme. Il n'y a que des écarts mineurs : une main inoccupée, le pan du manteau qui s'ouvre avec la marche et des pattes un peu confuses."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    },
+    {
+      "numero": 9,
+      "version": 3,
+      "marche": 3,
+      "type": "N",
+      "scene": "[DÉCOR] In a small empty shop, a lone shopkeeper sits behind the wooden counter with his chin resting in his hand, looking bored, next to a plain white poster pinned on the wall (completely blank, no letters, no symbols); the shop floor in front of him is completely empty, with no customers at all.",
+      "cadrage": null,
+      "idee": "Boutique vide malgré l'affiche : le commerçant attend seul, la tête dans la main",
+      "prompt": "Create ONE single illustration, full frame. No magpie in this image: do NOT draw the magpie or any animal mascot. Same art style as the reference: 2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nScene: In a small empty shop, a lone shopkeeper sits behind the wooden counter with his chin resting in his hand, looking bored, next to a plain white poster pinned on the wall (completely blank, no letters, no symbols); the shop floor in front of him is completely empty, with no customers at all.\n\nThe scene takes place in a real, simple environment (as described) that fills the whole background: floor, walls, furniture at a consistent scale. Night-time mood with a night-blue and warm gold color palette. No floating objects, no picture inside the picture, no empty starry space.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:17:37.622Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Le commerçant semble debout derrière le comptoir (pieds visibles au sol sous le comptoir) au lieu d'être assis comme demandé ; l'ennui reste lisible.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "La boutique est vue depuis la rue : la façade bleu nuit (linteau en haut, montants à gauche et à droite) et le trottoir en bas encadrent la scène. C'est un élément de décor, pas une bordure, mais cela éloigne et rapetisse un peu le personnage.",
+            "remarquable": true,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et lisible : le commerçant s'ennuie, l'affiche est vierge et la boutique vide, ce qui colle à la phrase. Il n'y a que de petits écarts (pose debout, vue depuis la rue), qui ne gênent pas."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    },
+    {
+      "numero": 13,
+      "version": 1,
+      "marche": 0,
+      "type": "N",
+      "scene": "[FOND UNI] An open hand holding a few gold coins counted out exactly, next to a single baguette lying on a plain wooden board. No symbols on the coins, no text.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration, full frame. No magpie in this image: do NOT draw the magpie or any animal mascot. Same art style as the reference: 2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nScene: An open hand holding a few gold coins counted out exactly, next to a single baguette lying on a plain wooden board. No symbols on the coins, no text.\n\nPlain deep night-blue background with a few subtle gold sparkles, a soft floor shadow under the subject.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:17:44.536Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "decor_flottant",
+            "niveau": "mineur",
+            "detail": "La planche et le pain flottent dans le vide, avec une ombre ovale isolée bien plus bas. Un petit taquet dépasse sous le centre de la planche.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "proportions",
+            "niveau": "mineur",
+            "detail": "Le pain est court et trapu, plus proche d'un bâtard que d'une baguette.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et lisible : une main tend quelques pièces d'or au-dessus d'un pain, sans texte ni symbole. Je n'ai relevé que deux défauts mineurs (planche qui flotte, pain trapu) ; l'idée de faire l'appoint reste seulement suggérée."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    },
+    {
+      "numero": 14,
+      "version": 1,
+      "marche": 0,
+      "type": "N",
+      "scene": "[DÉCOR JOUR] Inside the bakery seen straight on, the back wall and bread shelves filling the whole image up to the top edge, no window and no sky: the baker (white apron, white baker's cap) holds an almost empty cash drawer with only one coin inside, an apologetic smile, while the young man in the mustard-yellow hoodie holds a large plain banknote and a single baguette. No numbers, no text, no screens.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration, full frame. No magpie in this image: do NOT draw the magpie or any animal mascot. Same art style as the reference: 2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nScene: Inside the bakery seen straight on, the back wall and bread shelves filling the whole image up to the top edge, no window and no sky: the baker (white apron, white baker's cap) holds an almost empty cash drawer with only one coin inside, an apologetic smile, while the young man in the mustard-yellow hoodie holds a large plain banknote and a single baguette. No numbers, no text, no screens.\n\nThe scene takes place in a real, simple interior that fills the whole background: floor, walls and furniture at a consistent scale. Bright daytime mood with soft warm daylight, white or light walls. The walls reach the top edge of the image: no night sky, no stars, no window onto the night, no dark blue area anywhere. No floating objects, no picture inside the picture.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:17:53.124Z",
+      "verif": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "objet_incoherent",
+            "niveau": "bloquant",
+            "detail": "Le billet est dupliqué et incohérent. Le client tient au centre de l'image une grande feuille beige unie de la taille d'une affiche, qui ne ressemble pas à un billet, alors que le boulanger tient déjà un vrai billet. Le grand rectangle vierge en plein premier plan attire l'œil et n'a pas de sens.",
+            "remarquable": true,
+            "effectif": "bloquant"
+          },
+          {
+            "code": "texte_lisible",
+            "niveau": "mineur",
+            "detail": "Le billet de type dollar tenu par le boulanger porte des micro-inscriptions et un portrait, indistincts à taille de téléphone.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Le billet est un dollar américain et non un billet en euros, ce qui est incohérent avec une boulangerie française.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Une grande fenêtre lumineuse à droite alors que la scène demandait « no window » (aucun ciel visible).",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Les étagères ne montent pas jusqu'au bord haut : le tiers supérieur montre un mur nu et le plafond.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "Le décor et le tiroir-caisse avec une seule pièce fonctionnent, mais le client tient une grande feuille beige vierge au centre de l'image en plus du vrai billet tenu par le boulanger : le billet est en double et la lecture est brouillée. Image à refaire."
+      },
+      "verdict": "refus",
+      "raison": "objet_incoherent : Le billet est dupliqué et incohérent. Le client tient au centre de l'image une grande feuille beige unie de la taille d'une affiche, qui ne ressemble pas à un billet, alors que le boulanger tient déjà un vrai billet. Le grand rectangle vierge en plein premier plan attire l'œil et n'a pas de sens.",
+      "source": "verif"
+    },
+    {
+      "numero": 16,
+      "version": 1,
+      "marche": 0,
+      "type": "N",
+      "scene": "[FOND UNI] A thick stack of plain green banknotes with no numbers, held together by a paper band, with a thick red diagonal line crossing it. No text, no numbers.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration, full frame. No magpie in this image: do NOT draw the magpie or any animal mascot. Same art style as the reference: 2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nScene: A thick stack of plain green banknotes with no numbers, held together by a paper band, with a thick red diagonal line crossing it. No text, no numbers.\n\nPlain deep night-blue background with a few subtle gold sparkles, a soft floor shadow under the subject.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:18:34.061Z",
+      "verif": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "cadre_bordure",
+            "niveau": "bloquant",
+            "detail": "Une bordure noire épaisse aux coins arrondis fait tout le tour de l'image. On dirait une carte posée sur un fond noir, et cela se voit nettement dans les quatre coins.",
+            "remarquable": true,
+            "effectif": "bloquant"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "La liasse tient debout à la verticale sur le sol, ce qui n'est pas réaliste pour une pile de billets. La lecture n'en souffre pas.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "Image à refaire : la liasse barrée en rouge se comprend bien et ne porte aucun texte, mais une bordure noire aux coins arrondis, nettement visible, entoure toute l'image comme une carte."
+      },
+      "verdict": "refus",
+      "raison": "cadre_bordure : Une bordure noire épaisse aux coins arrondis fait tout le tour de l'image. On dirait une carte posée sur un fond noir, et cela se voit nettement dans les quatre coins.",
+      "source": "verif"
+    },
+    {
+      "numero": 15,
+      "version": 1,
+      "marche": 0,
+      "type": "P",
+      "scene": "[FOND UNI] The magpie stands next to a huge messy pile of gold coins on the floor, hand on its forehead, eyes rolling, the magnifying glass in the other hand. Full body. No symbols on the coins.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration: one magpie, one scene, full frame. The reference images are only for the character's appearance. Do NOT make a character sheet: no multiple poses, no expression panels, no turnaround, no grid.\n\nCharacter (keep exactly identical to the reference images): a magpie detective, cartoon bird head on a slim upright cartoon body.\n- Head: glossy black head, strong dark grey beak (never yellow), yellow eyes with black pupils, sharp knowing look.\n- Hat: black fedora with a beige band and one small grey feather tucked in the band.\n- Coat: beige double-breasted trench coat, knee length, CLOSED and buttoned, belt tied at the waist. The white chest shows only in the V between the lapels, above the belt; below the belt the coat is closed and covers the body. Slim silhouette.\n- Arms: two arms fully inside the coat sleeves, ending in teal-blue gloves. Exactly two arms and two gloved hands. No feathers at the cuffs. NO wings anywhere: nothing sticks out of her back, sides or shoulders.\n- Tail: long black-and-white tail feathers coming out under the back of the coat.\n- Legs: thin dark grey bird legs with three-toed feet.\n2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nUse a NEW pose that fits the scene; do not copy the reference pose. Both gloved hands are always doing something visible (holding, pointing, gesturing). Never a hand on the hip. Exactly two hands.\n\nScene: The magpie stands next to a huge messy pile of gold coins on the floor, hand on its forehead, eyes rolling, the magnifying glass in the other hand. Full body. No symbols on the coins.\n\nPlain deep night-blue background with a few subtle gold sparkles, a soft floor shadow under the subject.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:18:40.264Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "La main sur le front ressemble à un salut militaire (main à plat sous le bord du chapeau) et les yeux ne sont pas levés au ciel : l'exaspération demandée se lit moins bien.",
+            "remarquable": true,
+            "effectif": "mineur"
+          },
+          {
+            "code": "symboles_objet",
+            "niveau": "mineur",
+            "detail": "Motifs gravés très flous sur la plupart des pièces, alors que la scène les demandait sans symboles.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et peut être utilisée : la pie est conforme et entière à côté d'un gros tas de pièces, qui renvoie bien au paiement en trop de pièces. Seul le geste, plus proche d'un salut que d'un geste d'exaspération, affaiblit un peu la lecture."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    },
+    {
+      "numero": 14,
+      "version": 2,
+      "marche": 1,
+      "type": "N",
+      "scene": "[DÉCOR JOUR] Inside the bakery seen straight on, the back wall and bread shelves filling the whole image up to the top edge, no window and no sky: the baker (white apron, white baker's cap) holds an almost empty cash drawer with only one coin inside, an apologetic smile, while the young man in the mustard-yellow hoodie holds a large plain banknote and a single baguette. No numbers, no text, no screens.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration, full frame. No magpie in this image: do NOT draw the magpie or any animal mascot. Same art style as the reference: 2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nScene: Inside the bakery seen straight on, the back wall and bread shelves filling the whole image up to the top edge, no window and no sky: the baker (white apron, white baker's cap) holds an almost empty cash drawer with only one coin inside, an apologetic smile, while the young man in the mustard-yellow hoodie holds a large plain banknote and a single baguette. No numbers, no text, no screens.\n\nThe scene takes place in a real, simple interior that fills the whole background: floor, walls and furniture at a consistent scale. Bright daytime mood with soft warm daylight, white or light walls. The walls reach the top edge of the image: no night sky, no stars, no window onto the night, no dark blue area anywhere. No floating objects, no picture inside the picture.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:18:58.691Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Il y a une fenêtre à gauche alors que le prompt dit « no window ». On n'y voit qu'une lumière blanche, pas de ciel découvert.",
+            "remarquable": true,
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Le tiroir-caisse contient deux pièces au lieu d'une seule. L'impression de tiroir presque vide reste intacte.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Une caisse ou balance grise est coupée au bord gauche, sur le comptoir. Elle est sans texte et à l'arrière-plan.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Le boulanger a une expression neutre plutôt qu'un sourire d'excuse.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image n° 14 est propre et se lit bien : on voit le tiroir-caisse presque vide face au gros billet et à la baguette. Les seuls écarts sont mineurs (fenêtre non demandée, deux pièces au lieu d'une) ; l'image est utilisable."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    },
+    {
+      "numero": 16,
+      "version": 2,
+      "marche": 1,
+      "type": "N",
+      "scene": "[FOND UNI] A thick stack of plain green banknotes with no numbers, held together by a paper band, with a thick red diagonal line crossing it. No text, no numbers.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration, full frame. No magpie in this image: do NOT draw the magpie or any animal mascot. Same art style as the reference: 2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nScene: A thick stack of plain green banknotes with no numbers, held together by a paper band, with a thick red diagonal line crossing it. No text, no numbers.\n\nPlain deep night-blue background with a few subtle gold sparkles, a soft floor shadow under the subject.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:19:21.157Z",
+      "verif": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "action_absente",
+            "niveau": "bloquant",
+            "detail": "Le trait rouge diagonal reste dans la bande de papier (de son coin bas gauche à son coin haut droit) au lieu de barrer toute la liasse : il se lit comme une rayure décorative de la bande, et le sens « paiement en espèces interdit » disparaît.",
+            "remarquable": true,
+            "effectif": "bloquant"
+          },
+          {
+            "code": "decor_flottant",
+            "niveau": "mineur",
+            "detail": "Étoiles beiges éparpillées sur le fond bleu uni, sans gêne pour la lecture.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "Image propre et sans texte, avec une liasse de billets bien lisible. Mais le trait rouge est enfermé dans la bande de papier et ne barre pas les billets, donc l'interdiction de payer en espèces ne se lit pas : image à refaire avec une barre rouge qui traverse toute la liasse."
+      },
+      "verdict": "refus",
+      "raison": "action_absente : Le trait rouge diagonal reste dans la bande de papier (de son coin bas gauche à son coin haut droit) au lieu de barrer toute la liasse : il se lit comme une rayure décorative de la bande, et le sens « paiement en espèces interdit » disparaît.",
+      "source": "verif"
+    },
+    {
+      "numero": 17,
+      "version": 1,
+      "marche": 0,
+      "type": "P",
+      "scene": "[FOND UNI] The magpie leans in, one hand raised beside its beak as if whispering a secret, eyes looking at the viewer. Full body.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration: one magpie, one scene, full frame. The reference images are only for the character's appearance. Do NOT make a character sheet: no multiple poses, no expression panels, no turnaround, no grid.\n\nCharacter (keep exactly identical to the reference images): a magpie detective, cartoon bird head on a slim upright cartoon body.\n- Head: glossy black head, strong dark grey beak (never yellow), yellow eyes with black pupils, sharp knowing look.\n- Hat: black fedora with a beige band and one small grey feather tucked in the band.\n- Coat: beige double-breasted trench coat, knee length, CLOSED and buttoned, belt tied at the waist. The white chest shows only in the V between the lapels, above the belt; below the belt the coat is closed and covers the body. Slim silhouette.\n- Arms: two arms fully inside the coat sleeves, ending in teal-blue gloves. Exactly two arms and two gloved hands. No feathers at the cuffs. NO wings anywhere: nothing sticks out of her back, sides or shoulders.\n- Tail: long black-and-white tail feathers coming out under the back of the coat.\n- Legs: thin dark grey bird legs with three-toed feet.\n2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nUse a NEW pose that fits the scene; do not copy the reference pose. Both gloved hands are always doing something visible (holding, pointing, gesturing). Never a hand on the hip. Exactly two hands.\n\nScene: The magpie leans in, one hand raised beside its beak as if whispering a secret, eyes looking at the viewer. Full body.\n\nPlain deep night-blue background with a few subtle gold sparkles, a soft floor shadow under the subject.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:19:57.991Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "La pie se penche à peine vers l'avant. Sa main levée montre la paume au spectateur, sous le bec, au lieu de se placer en écran à côté du bec. L'autre bras est caché derrière le dos.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre : pie entière, tenue conforme, fond uni. Le geste de confidence, main près du bec et regard vers le spectateur, va bien avec « Un dernier conseil ». Seul défaut, mineur : la pie se penche peu en avant."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    },
+    {
+      "numero": 18,
+      "version": 1,
+      "marche": 0,
+      "type": "P",
+      "scene": "[FOND UNI] The magpie holds up a plain white envelope in one hand and points at it with the other, determined look. Full body. Envelope blank.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration: one magpie, one scene, full frame. The reference images are only for the character's appearance. Do NOT make a character sheet: no multiple poses, no expression panels, no turnaround, no grid.\n\nCharacter (keep exactly identical to the reference images): a magpie detective, cartoon bird head on a slim upright cartoon body.\n- Head: glossy black head, strong dark grey beak (never yellow), yellow eyes with black pupils, sharp knowing look.\n- Hat: black fedora with a beige band and one small grey feather tucked in the band.\n- Coat: beige double-breasted trench coat, knee length, CLOSED and buttoned, belt tied at the waist. The white chest shows only in the V between the lapels, above the belt; below the belt the coat is closed and covers the body. Slim silhouette.\n- Arms: two arms fully inside the coat sleeves, ending in teal-blue gloves. Exactly two arms and two gloved hands. No feathers at the cuffs. NO wings anywhere: nothing sticks out of her back, sides or shoulders.\n- Tail: long black-and-white tail feathers coming out under the back of the coat.\n- Legs: thin dark grey bird legs with three-toed feet.\n2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nUse a NEW pose that fits the scene; do not copy the reference pose. Both gloved hands are always doing something visible (holding, pointing, gesturing). Never a hand on the hip. Exactly two hands.\n\nScene: The magpie holds up a plain white envelope in one hand and points at it with the other, determined look. Full body. Envelope blank.\n\nPlain deep night-blue background with a few subtle gold sparkles, a soft floor shadow under the subject.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:20:10.948Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "L'image est propre et conforme : la pie est entière, a bien deux mains gantées et un plastron visible, et l'enveloppe est vierge. L'idée de signalement reste un peu abstraite sans la voix, mais l'image peut être utilisée telle quelle."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    },
+    {
+      "numero": 16,
+      "version": 3,
+      "marche": 3,
+      "type": "N",
+      "scene": "[DÉCOR] Inside a simple furniture shop with a plain sofa in the background, a customer standing on the left holds out a thick stack of plain green banknotes over a wooden counter, while the shopkeeper on the right, one step away behind the counter on the same floor, raises an open palm to refuse the cash and points with the other hand to a small card terminal on the counter whose screen shows only a soft glow. The banknotes are completely blank, no letters, no numbers, no symbols; no signs, no price tags, no text anywhere.",
+      "cadrage": null,
+      "idee": "Le vendeur refuse d'un geste la grosse liasse du client et montre le terminal de paiement par carte",
+      "prompt": "Create ONE single illustration, full frame. No magpie in this image: do NOT draw the magpie or any animal mascot. Same art style as the reference: 2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nScene: Inside a simple furniture shop with a plain sofa in the background, a customer standing on the left holds out a thick stack of plain green banknotes over a wooden counter, while the shopkeeper on the right, one step away behind the counter on the same floor, raises an open palm to refuse the cash and points with the other hand to a small card terminal on the counter whose screen shows only a soft glow. The banknotes are completely blank, no letters, no numbers, no symbols; no signs, no price tags, no text anywhere.\n\nThe scene takes place in a real, simple environment (as described) that fills the whole background: floor, walls, furniture at a consistent scale. Night-time mood with a night-blue and warm gold color palette. No floating objects, no picture inside the picture, no empty starry space.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:20:17.365Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "decor_flottant",
+            "niveau": "mineur",
+            "detail": "Mur du fond bleu nuit parsemé de quelques petites étoiles scintillantes en haut de l'image, peu cohérent pour un magasin de meubles, mais le mur reste lisible comme un mur.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "symboles_objet",
+            "niveau": "mineur",
+            "detail": "Billets ornés d'un ovale central et de motifs aux coins alors qu'ils devaient être vierges ; aucun chiffre ni lettre.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et lisible : le vendeur refuse la liasse de billets d'un geste de la paume et montre le terminal de carte, ce qui illustre bien l'interdiction de payer en espèces. Seules deux imperfections mineures : des étoiles sur le mur du fond et des motifs décoratifs sur les billets."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    },
+    {
+      "numero": 19,
+      "version": 1,
+      "marche": 0,
+      "type": "N",
+      "scene": "[FOND UNI] The young man in the mustard-yellow hoodie jingles a few gold coins in his open palm, happy smile. Full body from head to feet. No symbols on the coins.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration, full frame. No magpie in this image: do NOT draw the magpie or any animal mascot. Same art style as the reference: 2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nScene: The young man in the mustard-yellow hoodie jingles a few gold coins in his open palm, happy smile. Full body from head to feet. No symbols on the coins.\n\nPlain deep night-blue background with a few subtle gold sparkles, a soft floor shadow under the subject.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:20:44.215Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [],
+        "commentaire": "L'image est propre et lisible : un personnage entier et souriant montre quelques pièces d'or dans ses mains, sans texte ni élément parasite. Seul défaut mineur : les deux mains en coupe se distinguent mal l'une de l'autre, ce qui ne se remarque pas sur un téléphone."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    },
+    {
+      "numero": 20,
+      "version": 1,
+      "marche": 0,
+      "type": "P",
+      "scene": "[DÉCOR JOUR] Inside the bakery seen straight on: the back wall and bread shelves fill the whole image from the top edge down to the floor, the ceiling is out of frame, no window and no sky anywhere. The magpie faces the viewer, full body, magnifying glass in one hand, the other hand open toward the viewer as an invitation, one eyebrow raised. No text, no screens.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration: one magpie, one scene, full frame. The reference images are only for the character's appearance. Do NOT make a character sheet: no multiple poses, no expression panels, no turnaround, no grid.\n\nCharacter (keep exactly identical to the reference images): a magpie detective, cartoon bird head on a slim upright cartoon body.\n- Head: glossy black head, strong dark grey beak (never yellow), yellow eyes with black pupils, sharp knowing look.\n- Hat: black fedora with a beige band and one small grey feather tucked in the band.\n- Coat: beige double-breasted trench coat, knee length, CLOSED and buttoned, belt tied at the waist. The white chest shows only in the V between the lapels, above the belt; below the belt the coat is closed and covers the body. Slim silhouette.\n- Arms: two arms fully inside the coat sleeves, ending in teal-blue gloves. Exactly two arms and two gloved hands. No feathers at the cuffs. NO wings anywhere: nothing sticks out of her back, sides or shoulders.\n- Tail: long black-and-white tail feathers coming out under the back of the coat.\n- Legs: thin dark grey bird legs with three-toed feet.\n2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nUse a NEW pose that fits the scene; do not copy the reference pose. Both gloved hands are always doing something visible (holding, pointing, gesturing). Never a hand on the hip. Exactly two hands.\n\nScene: Inside the bakery seen straight on: the back wall and bread shelves fill the whole image from the top edge down to the floor, the ceiling is out of frame, no window and no sky anywhere. The magpie faces the viewer, full body, magnifying glass in one hand, the other hand open toward the viewer as an invitation, one eyebrow raised. No text, no screens.\n\nThe scene takes place in a real, simple interior that fills the whole background: floor, walls and furniture at a consistent scale. Bright daytime mood with soft warm daylight, white or light walls. The walls reach the top edge of the image: no night sky, no stars, no window onto the night, no dark blue area anywhere. No floating objects, no picture inside the picture.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T15:21:00.605Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Le plafond avec ses spots et la bouche d'aération est visible en haut de l'image, alors que le prompt le voulait hors cadre.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Panneau décoratif sombre avec un dessin de pains en haut à droite, sans texte lisible.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          },
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Les deux sourcils sont froncés : on n'a pas un seul sourcil levé.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et utilisable : la pie est conforme, entière, et fait un geste d'invitation clair dans une boulangerie qui remplit tout le fond. Les écarts sont mineurs (plafond visible, panneau décoratif, sourcils), mais l'idée d'argent refusé ne se lit pas sans la voix."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    },
+    {
+      "numero": 2,
+      "version": 5,
+      "marche": 0,
+      "refonte": "retours de Romain 12/10 : pie trop petite et bec bizarre (1), ciel et affiche peu claire (2), carnet qui flotte (7), scène ratée (9), billet et pain énormes (14), yeux sans pupilles (15)",
+      "type": "N",
+      "scene": "[DÉCOR JOUR] Close-up of a wooden bakery counter seen straight on, with a plain cream wall behind it filling the whole image up to the top edge, no window and no sky anywhere, a few loaves of bread on a shelf in the background. On the counter stands a small white card sign on a little wooden easel, showing only one big simple drawing of a blue bank card with a big green check mark next to it. Nothing crossed out. No person. No text, no numbers, no logos.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration, full frame. No magpie in this image: do NOT draw the magpie or any animal mascot. Same art style as the reference: 2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nScene: Close-up of a wooden bakery counter seen straight on, with a plain cream wall behind it filling the whole image up to the top edge, no window and no sky anywhere, a few loaves of bread on a shelf in the background. On the counter stands a small white card sign on a little wooden easel, showing only one big simple drawing of a blue bank card with a big green check mark next to it. Nothing crossed out. No person. No text, no numbers, no logos.\n\nThe scene takes place in a real, simple interior that fills the whole background: floor, walls and furniture at a consistent scale. Bright daytime mood with soft warm daylight, white or light walls. The walls reach the top edge of the image: no night sky, no stars, no window onto the night, no dark blue area anywhere. No floating objects, no picture inside the picture.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T16:28:16.125Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "Le sujet est décentré vers la droite : le panneau se trouve dans le tiers droit, et la moitié gauche de l'image n'est occupée que par le mur crème vide.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et sans texte : le panneau carte bancaire avec sa coche verte, posé sur le comptoir de la boulangerie, se lit tout de suite. Le seul défaut est un décentrage du sujet vers la droite, sans gravité, donc l'image est utilisable."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    },
+    {
+      "numero": 1,
+      "version": 3,
+      "marche": 0,
+      "refonte": "retours de Romain 12/10 : pie trop petite et bec bizarre (1), ciel et affiche peu claire (2), carnet qui flotte (7), scène ratée (9), billet et pain énormes (14), yeux sans pupilles (15)",
+      "type": "P",
+      "scene": "[DÉCOR JOUR] Inside a small bakery, medium shot, seen straight on: the plain cream back wall and two wooden bread shelves fill the whole image from the top edge down, the ceiling is out of frame, no window and no sky anywhere. Only two characters. In the foreground on the left, the magpie, large in the frame (its head at the same height as the young man's shoulders), holds its magnifying glass up to a small pale grey-blue euro-style banknote (European style, pastel colours, a simple arch drawing, no portrait, no numbers, not green) and looks at the viewer with its beak closed and a knowing look. On the right, the young man with short brown hair, a mustard-yellow hoodie and jeans stands at the wooden counter and holds out that banknote, embarrassed. Full bodies of both, same floor. No other person, no text, no numbers, no screens.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration: one magpie, one scene, full frame. The reference images are only for the character's appearance. Do NOT make a character sheet: no multiple poses, no expression panels, no turnaround, no grid.\n\nCharacter (keep exactly identical to the reference images): a magpie detective, cartoon bird head on a slim upright cartoon body.\n- Head: glossy black head, strong dark grey beak (never yellow), yellow eyes with black pupils, sharp knowing look.\n- Hat: black fedora with a beige band and one small grey feather tucked in the band.\n- Coat: beige double-breasted trench coat, knee length, CLOSED and buttoned, belt tied at the waist. The white chest shows only in the V between the lapels, above the belt; below the belt the coat is closed and covers the body. Slim silhouette.\n- Arms: two arms fully inside the coat sleeves, ending in teal-blue gloves. Exactly two arms and two gloved hands. No feathers at the cuffs. NO wings anywhere: nothing sticks out of her back, sides or shoulders.\n- Tail: long black-and-white tail feathers coming out under the back of the coat.\n- Legs: thin dark grey bird legs with three-toed feet.\n2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nUse a NEW pose that fits the scene; do not copy the reference pose. Both gloved hands are always doing something visible (holding, pointing, gesturing). Never a hand on the hip. Exactly two hands.\n\nScene: Inside a small bakery, medium shot, seen straight on: the plain cream back wall and two wooden bread shelves fill the whole image from the top edge down, the ceiling is out of frame, no window and no sky anywhere. Only two characters. In the foreground on the left, the magpie, large in the frame (its head at the same height as the young man's shoulders), holds its magnifying glass up to a small pale grey-blue euro-style banknote (European style, pastel colours, a simple arch drawing, no portrait, no numbers, not green) and looks at the viewer with its beak closed and a knowing look. On the right, the young man with short brown hair, a mustard-yellow hoodie and jeans stands at the wooden counter and holds out that banknote, embarrassed. Full bodies of both, same floor. No other person, no text, no numbers, no screens.\n\nThe scene takes place in a real, simple interior that fills the whole background: floor, walls and furniture at a consistent scale. Bright daytime mood with soft warm daylight, white or light walls. The walls reach the top edge of the image: no night sky, no stars, no window onto the night, no dark blue area anywhere. No floating objects, no picture inside the picture.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T16:28:36.278Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "La pie regarde le billet à travers la loupe au lieu de regarder le spectateur d'un air entendu. Le jeune homme sourit au lieu d'avoir l'air gêné.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "On voit le plafond avec ses spots et une fenêtre à droite, avec du ciel derrière la vitre, alors que la scène les excluait. Le ciel est vu à travers une fenêtre, donc ce n'est pas un fond vide.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "texte_lisible",
+            "niveau": "mineur",
+            "detail": "Pseudo-inscriptions minuscules et vague chiffre « 1 » dans le coin du billet, pas lisibles sur téléphone.",
+            "remarquable": false,
+            "effectif": "mineur",
+            "retrograde": "pas remarqué en 1,5 s"
+          }
+        ],
+        "commentaire": "L'image est propre et peut servir d'accroche : la tenue de la pie est conforme, la bande du titre est libre et il n'y a aucun texte lisible. Le refus du billet ne se voit pas : on comprend seulement que le billet est examiné, et le jeune homme sourit au lieu d'avoir l'air gêné."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    },
+    {
+      "numero": 7,
+      "version": 2,
+      "marche": 0,
+      "refonte": "retours de Romain 12/10 : pie trop petite et bec bizarre (1), ciel et affiche peu claire (2), carnet qui flotte (7), scène ratée (9), billet et pain énormes (14), yeux sans pupilles (15)",
+      "type": "P",
+      "scene": "[DÉCOR JOUR] Inside the bakery seen straight on, the cream back wall and bread shelves filling the whole image up to the top edge, no window and no sky. On the left, the magpie stands and points firmly with one gloved hand at the baker on the right, its other gloved hand holding its magnifying glass down by its side. On the right, behind a bare wooden counter with nothing on it, the baker in her fifties with a white apron and a white baker's cap raises both hands, surprised. Nothing on the counter, no floating objects. Full body of the magpie visible. No text, no screens.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration: one magpie, one scene, full frame. The reference images are only for the character's appearance. Do NOT make a character sheet: no multiple poses, no expression panels, no turnaround, no grid.\n\nCharacter (keep exactly identical to the reference images): a magpie detective, cartoon bird head on a slim upright cartoon body.\n- Head: glossy black head, strong dark grey beak (never yellow), yellow eyes with black pupils, sharp knowing look.\n- Hat: black fedora with a beige band and one small grey feather tucked in the band.\n- Coat: beige double-breasted trench coat, knee length, CLOSED and buttoned, belt tied at the waist. The white chest shows only in the V between the lapels, above the belt; below the belt the coat is closed and covers the body. Slim silhouette.\n- Arms: two arms fully inside the coat sleeves, ending in teal-blue gloves. Exactly two arms and two gloved hands. No feathers at the cuffs. NO wings anywhere: nothing sticks out of her back, sides or shoulders.\n- Tail: long black-and-white tail feathers coming out under the back of the coat.\n- Legs: thin dark grey bird legs with three-toed feet.\n2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nUse a NEW pose that fits the scene; do not copy the reference pose. Both gloved hands are always doing something visible (holding, pointing, gesturing). Never a hand on the hip. Exactly two hands.\n\nScene: Inside the bakery seen straight on, the cream back wall and bread shelves filling the whole image up to the top edge, no window and no sky. On the left, the magpie stands and points firmly with one gloved hand at the baker on the right, its other gloved hand holding its magnifying glass down by its side. On the right, behind a bare wooden counter with nothing on it, the baker in her fifties with a white apron and a white baker's cap raises both hands, surprised. Nothing on the counter, no floating objects. Full body of the magpie visible. No text, no screens.\n\nThe scene takes place in a real, simple interior that fills the whole background: floor, walls and furniture at a consistent scale. Bright daytime mood with soft warm daylight, white or light walls. The walls reach the top edge of the image: no night sky, no stars, no window onto the night, no dark blue area anywhere. No floating objects, no picture inside the picture.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T16:28:40.168Z",
+      "verif": {
+        "verdict": "refus",
+        "defauts": [
+          {
+            "code": "objet_incoherent",
+            "niveau": "bloquant",
+            "detail": "La loupe est en double : la pie en tient une dans la main droite levée qui pointe, et une seconde dans la main gauche en bas.",
+            "remarquable": true,
+            "effectif": "bloquant"
+          },
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "Le commerçant est un homme jeune au lieu d'une boulangère d'une cinquantaine d'années.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Une grande fenêtre lumineuse est visible en haut à droite alors que la scène n'en demandait pas.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "La scène se lit bien : la pie réprimande le boulanger surpris. Mais la pie tient deux loupes à la fois, une dans chaque main, et ce doublon visible oblige à refaire l'image."
+      },
+      "verdict": "refus",
+      "raison": "objet_incoherent : La loupe est en double : la pie en tient une dans la main droite levée qui pointe, et une seconde dans la main gauche en bas.",
+      "source": "verif"
+    },
+    {
+      "numero": 9,
+      "version": 4,
+      "marche": 0,
+      "refonte": "retours de Romain 12/10 : pie trop petite et bec bizarre (1), ciel et affiche peu claire (2), carnet qui flotte (7), scène ratée (9), billet et pain énormes (14), yeux sans pupilles (15)",
+      "type": "P",
+      "scene": "[FOND UNI] The magpie tears a small plain white card sign in two, one half in each gloved hand, a simple drawing of a bank card split between the two halves, dismissive look. Full body. No text, no numbers.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration: one magpie, one scene, full frame. The reference images are only for the character's appearance. Do NOT make a character sheet: no multiple poses, no expression panels, no turnaround, no grid.\n\nCharacter (keep exactly identical to the reference images): a magpie detective, cartoon bird head on a slim upright cartoon body.\n- Head: glossy black head, strong dark grey beak (never yellow), yellow eyes with black pupils, sharp knowing look.\n- Hat: black fedora with a beige band and one small grey feather tucked in the band.\n- Coat: beige double-breasted trench coat, knee length, CLOSED and buttoned, belt tied at the waist. The white chest shows only in the V between the lapels, above the belt; below the belt the coat is closed and covers the body. Slim silhouette.\n- Arms: two arms fully inside the coat sleeves, ending in teal-blue gloves. Exactly two arms and two gloved hands. No feathers at the cuffs. NO wings anywhere: nothing sticks out of her back, sides or shoulders.\n- Tail: long black-and-white tail feathers coming out under the back of the coat.\n- Legs: thin dark grey bird legs with three-toed feet.\n2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nUse a NEW pose that fits the scene; do not copy the reference pose. Both gloved hands are always doing something visible (holding, pointing, gesturing). Never a hand on the hip. Exactly two hands.\n\nScene: The magpie tears a small plain white card sign in two, one half in each gloved hand, a simple drawing of a bank card split between the two halves, dismissive look. Full body. No text, no numbers.\n\nPlain deep night-blue background with a few subtle gold sparkles, a soft floor shadow under the subject.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T16:29:11.757Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "texte_lisible",
+            "niveau": "mineur",
+            "detail": "Pseudo-lettres minuscules sur la moitié gauche de la carte, illisibles sur téléphone.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "Image propre : la pie est conforme et entière, et elle déchire nettement la carte avec un air dédaigneux. Seul défaut : des pseudo-inscriptions minuscules sur la carte, ce qui est mineur."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    },
+    {
+      "numero": 14,
+      "version": 3,
+      "marche": 0,
+      "refonte": "retours de Romain 12/10 : pie trop petite et bec bizarre (1), ciel et affiche peu claire (2), carnet qui flotte (7), scène ratée (9), billet et pain énormes (14), yeux sans pupilles (15)",
+      "type": "N",
+      "scene": "[FOND UNI] The baker in her fifties with a white apron and a white baker's cap stands alone, holding a small open metal cash box at waist height with both hands, the box almost empty with a single coin inside, apologetic smile and raised eyebrows. Realistic proportions. Full body from head to feet, both shoes and a soft floor shadow visible. No banknotes, no bread, no text, no numbers.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration, full frame. No magpie in this image: do NOT draw the magpie or any animal mascot. Same art style as the reference: 2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nScene: The baker in her fifties with a white apron and a white baker's cap stands alone, holding a small open metal cash box at waist height with both hands, the box almost empty with a single coin inside, apologetic smile and raised eyebrows. Realistic proportions. Full body from head to feet, both shoes and a soft floor shadow visible. No banknotes, no bread, no text, no numbers.\n\nPlain deep night-blue background with a few subtle gold sparkles, a soft floor shadow under the subject.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T16:29:28.500Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "symboles_objet",
+            "niveau": "mineur",
+            "detail": "Rond doré sur la face avant extérieure de la caisse : il ressemble à une pièce collée dehors ou à une serrure, et peut brouiller l'idée d'une seule pièce à l'intérieur.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "L'expression est un sourire calme plutôt qu'un air désolé avec les sourcils levés. La boulangère paraît plus âgée que la cinquantaine.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "proportions",
+            "niveau": "mineur",
+            "detail": "La pièce à l'intérieur de la caisse est très petite et sombre, donc peu visible sur un téléphone.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et le personnage est entier, avec une caisse presque vide tenue de façon cohérente. On comprend à peu près l'idée de ne pas avoir de monnaie à rendre, même si la pièce intérieure est peu visible et l'expression peu désolée."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    },
+    {
+      "numero": 7,
+      "version": 3,
+      "marche": 1,
+      "refonte": "retours de Romain 12/10 : pie trop petite et bec bizarre (1), ciel et affiche peu claire (2), carnet qui flotte (7), scène ratée (9), billet et pain énormes (14), yeux sans pupilles (15)",
+      "type": "P",
+      "scene": "[DÉCOR JOUR] Inside the bakery seen straight on, the cream back wall and bread shelves filling the whole image up to the top edge, no window and no sky. On the left, the magpie stands and points firmly with one gloved hand at the baker on the right, its other gloved hand holding its magnifying glass down by its side. On the right, behind a bare wooden counter with nothing on it, the baker in her fifties with a white apron and a white baker's cap raises both hands, surprised. Nothing on the counter, no floating objects. Full body of the magpie visible. No text, no screens.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration: one magpie, one scene, full frame. The reference images are only for the character's appearance. Do NOT make a character sheet: no multiple poses, no expression panels, no turnaround, no grid.\n\nCharacter (keep exactly identical to the reference images): a magpie detective, cartoon bird head on a slim upright cartoon body.\n- Head: glossy black head, strong dark grey beak (never yellow), yellow eyes with black pupils, sharp knowing look.\n- Hat: black fedora with a beige band and one small grey feather tucked in the band.\n- Coat: beige double-breasted trench coat, knee length, CLOSED and buttoned, belt tied at the waist. The white chest shows only in the V between the lapels, above the belt; below the belt the coat is closed and covers the body. Slim silhouette.\n- Arms: two arms fully inside the coat sleeves, ending in teal-blue gloves. Exactly two arms and two gloved hands. No feathers at the cuffs. NO wings anywhere: nothing sticks out of her back, sides or shoulders.\n- Tail: long black-and-white tail feathers coming out under the back of the coat.\n- Legs: thin dark grey bird legs with three-toed feet.\n2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nUse a NEW pose that fits the scene; do not copy the reference pose. Both gloved hands are always doing something visible (holding, pointing, gesturing). Never a hand on the hip. Exactly two hands.\n\nScene: Inside the bakery seen straight on, the cream back wall and bread shelves filling the whole image up to the top edge, no window and no sky. On the left, the magpie stands and points firmly with one gloved hand at the baker on the right, its other gloved hand holding its magnifying glass down by its side. On the right, behind a bare wooden counter with nothing on it, the baker in her fifties with a white apron and a white baker's cap raises both hands, surprised. Nothing on the counter, no floating objects. Full body of the magpie visible. No text, no screens.\n\nThe scene takes place in a real, simple interior that fills the whole background: floor, walls and furniture at a consistent scale. Bright daytime mood with soft warm daylight, white or light walls. The walls reach the top edge of the image: no night sky, no stars, no window onto the night, no dark blue area anywhere. No floating objects, no picture inside the picture.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T16:29:41.070Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "ecart_pose",
+            "niveau": "mineur",
+            "detail": "La loupe est tenue devant le ventre et non baissée le long du corps comme demandé.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "element_parasite",
+            "niveau": "mineur",
+            "detail": "Un bout de fenêtre lumineuse apparaît en haut à gauche alors que la scène demandait « no window ». On ne voit pas de ciel.",
+            "remarquable": false,
+            "effectif": "mineur"
+          },
+          {
+            "code": "autre",
+            "niveau": "mineur",
+            "detail": "La boulangère paraît plus âgée que la cinquantaine demandée.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et se lit tout de suite : la pie, conforme à son design, montre du doigt la boulangère surprise derrière un comptoir vide. Les seuls écarts sont mineurs (loupe levée, bout de fenêtre, âge de la boulangère)."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    },
+    {
+      "numero": 15,
+      "version": 2,
+      "marche": 0,
+      "refonte": "retours de Romain 12/10 : pie trop petite et bec bizarre (1), ciel et affiche peu claire (2), carnet qui flotte (7), scène ratée (9), billet et pain énormes (14), yeux sans pupilles (15)",
+      "type": "P",
+      "scene": "[FOND UNI] The magpie stands next to a huge messy pile of gold coins on the floor, one gloved hand on its forehead, exasperated, its yellow eyes with clearly visible round black pupils looking up at the sky, the magnifying glass in the other hand. Full body. No symbols on the coins.",
+      "cadrage": null,
+      "idee": null,
+      "prompt": "Create ONE single illustration: one magpie, one scene, full frame. The reference images are only for the character's appearance. Do NOT make a character sheet: no multiple poses, no expression panels, no turnaround, no grid.\n\nCharacter (keep exactly identical to the reference images): a magpie detective, cartoon bird head on a slim upright cartoon body.\n- Head: glossy black head, strong dark grey beak (never yellow), yellow eyes with black pupils, sharp knowing look.\n- Hat: black fedora with a beige band and one small grey feather tucked in the band.\n- Coat: beige double-breasted trench coat, knee length, CLOSED and buttoned, belt tied at the waist. The white chest shows only in the V between the lapels, above the belt; below the belt the coat is closed and covers the body. Slim silhouette.\n- Arms: two arms fully inside the coat sleeves, ending in teal-blue gloves. Exactly two arms and two gloved hands. No feathers at the cuffs. NO wings anywhere: nothing sticks out of her back, sides or shoulders.\n- Tail: long black-and-white tail feathers coming out under the back of the coat.\n- Legs: thin dark grey bird legs with three-toed feet.\n2D cartoon, clean thick black outlines, flat colors with simple shading, no texture, no glossy or rainbow effects.\n\nUse a NEW pose that fits the scene; do not copy the reference pose. Both gloved hands are always doing something visible (holding, pointing, gesturing). Never a hand on the hip. Exactly two hands.\n\nScene: The magpie stands next to a huge messy pile of gold coins on the floor, one gloved hand on its forehead, exasperated, its yellow eyes with clearly visible round black pupils looking up at the sky, the magnifying glass in the other hand. Full body. No symbols on the coins.\n\nPlain deep night-blue background with a few subtle gold sparkles, a soft floor shadow under the subject.\n\nFraming: wide shot, the characters are seen in full from head to feet with clear space above the hat; nothing important cut by the edges.\n\nSimple composition, few objects, realistic proportions between characters and objects. Vertical 9:16. No text, no letters, no numbers, no symbols of any alphabet anywhere: documents, screens, signs, calendars and cards are blank or show plain shapes and wavy lines only. No border, no frame, no vignette.",
+      "date": "2026-10-12T16:30:10.232Z",
+      "verif": {
+        "verdict": "ok",
+        "defauts": [
+          {
+            "code": "symboles_objet",
+            "niveau": "mineur",
+            "detail": "Les faces des pièces portent de vagues motifs en relief, alors que la scène les demandait sans symboles.",
+            "remarquable": false,
+            "effectif": "mineur"
+          }
+        ],
+        "commentaire": "L'image est propre et conforme : la pie est entière, la tenue correcte, l'exaspération se lit bien devant l'énorme tas de pièces. Seul défaut, mineur : de vagues motifs sur les pièces."
+      },
+      "verdict": "ok",
+      "raison": "",
+      "source": "verif"
+    }
+  ],
+  "modeVerif": "auto",
+  "essaisMax": 3
+}

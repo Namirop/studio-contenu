@@ -18,6 +18,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { lireBlocs, lireScenes, prompt } from "./lib/scenes.mjs";
+import { NB_IMAGES_TITRE, hookV2Actif } from "./lib/hook.mjs";
 import { DEFAUTS, MODELE_VERIF, bloquants, codesDepuisRaison, enParallele, verifierImage } from "./lib/verification.mjs";
 import { fichierVersion } from "./lib/reprise.mjs";
 import { ecrirePlanche } from "./lib/page-validation.mjs";
@@ -39,7 +40,8 @@ function chargerVideo(video) {
   const md = readFileSync(join(dossier, "script.md"), "utf8");
   const blocs = /^## Blocs communs/m.test(md) && /\*\*P = /.test(md) ? lireBlocs(md) : lireBlocs(readFileSync(join(ICI, "blocs-communs.md"), "utf8"));
   const journal = JSON.parse(readFileSync(join(dossier, "generation.json"), "utf8"));
-  return { dossier, scenes: lireScenes(md), blocs, journal };
+  const hookActif = hookV2Actif({ cfg: JSON.parse(readFileSync(join(ICI, "config-pie.json"), "utf8")), dossier: video, md });
+  return { dossier, scenes: lireScenes(md), blocs, journal, hookActif };
 }
 
 if (arg("rejouer")) await rejouer(arg("rejouer"));
@@ -48,14 +50,14 @@ else if (arg("video")) await verifierVideo(arg("video"));
 else throw new Error("Usage : --video <dossier> [--seulement 03,12] | --calibrer <video>,<video>");
 
 async function verifierVideo(video) {
-  const { dossier, scenes, journal } = chargerVideo(video);
+  const { dossier, scenes, journal, hookActif } = chargerVideo(video);
   const seulement = arg("seulement") ? new Set(arg("seulement").split(",").map(Number)) : null;
   const erreurs = [];
   const cibles = scenes.filter((s) => journal.images[n2(s.numero)] && (!seulement || seulement.has(s.numero)));
   console.log(`${video} : vérification de ${cibles.length} images (${modele}, ${parallele} en parallèle)`);
   await enParallele(cibles, parallele, async (s) => {
     const im = journal.images[n2(s.numero)];
-    const v = await verifierImage({ fichier: join(dossier, im.fichier), numero: s.numero, type: im.type ?? s.type, phrase: s.phrase, scene: im.scene ?? s.scene, strict: s.numero <= 3 || s.numero === scenes.length, modele });
+    const v = await verifierImage({ fichier: join(dossier, im.fichier), numero: s.numero, type: im.type ?? s.type, phrase: s.phrase, scene: im.scene ?? s.scene, strict: s.numero <= 3 || s.numero === scenes.length, titreFixe: hookActif && s.numero <= NB_IMAGES_TITRE, modele });
     im.verification = { ...v, version: im.version, date: new Date().toISOString() };
     if (v.erreur) erreurs.push(s.numero);
     console.log(`  ${n2(s.numero)} ${v.erreur ? `ERREUR ${v.erreur}` : `${v.verdict.toUpperCase()}${v.defauts.length ? " · " + v.defauts.map((d) => `${d.code}${d.niveau === "mineur" ? " (mineur)" : ""}`).join(", ") : ""}`}`);
@@ -70,7 +72,7 @@ async function verifierVideo(video) {
 }
 
 async function rejouer(video) {
-  const { dossier, scenes, journal } = chargerVideo(video);
+  const { dossier, scenes, journal, hookActif } = chargerVideo(video);
   const validation = JSON.parse(readFileSync(join(dossier, "validation.json"), "utf8"));
   const attendus = arg("attendus") ? JSON.parse(readFileSync(join(ICI, arg("attendus")), "utf8")) : { ok: [], refus: [] };
   const attenduDe = (cle) => (attendus.ok.includes(cle) ? "ok" : attendus.refus.includes(cle) ? "refus" : null);
@@ -80,12 +82,12 @@ async function rejouer(video) {
     .map((e) => {
       const s = scenes.find((x) => x.numero === e.numero);
       const cle = `${n2(e.numero)}-v${e.version}`;
-      return { cle, numero: e.numero, version: e.version, type: e.type ?? s.type, phrase: s.phrase, scene: e.scene ?? s.scene, strict: s.numero <= 3 || s.numero === scenes.length, fichier: fichierVersion(dossier, journal, e.numero, e.version), ancien: e.verif, attendu: attenduDe(cle) };
+      return { cle, numero: e.numero, version: e.version, type: e.type ?? s.type, phrase: s.phrase, scene: e.scene ?? s.scene, strict: s.numero <= 3 || s.numero === scenes.length, titreFixe: hookActif && s.numero <= NB_IMAGES_TITRE, fichier: fichierVersion(dossier, journal, e.numero, e.version), ancien: e.verif, attendu: attenduDe(cle) };
     })
     .filter((it) => existsSync(it.fichier) || (console.warn(`  ${it.cle} : fichier absent, ignoré`), false));
   console.log(`Rejeu ${video} : ${items.length} essais (${modele}, ${parallele} en parallèle)`);
   await enParallele(items, parallele, async (it) => {
-    it.nouveau = await verifierImage({ fichier: it.fichier, numero: it.numero, type: it.type, phrase: it.phrase, scene: it.scene, strict: it.strict, modele });
+    it.nouveau = await verifierImage({ fichier: it.fichier, numero: it.numero, type: it.type, phrase: it.phrase, scene: it.scene, strict: it.strict, titreFixe: it.titreFixe, modele });
     console.log(`  ${it.cle} ancien ${it.ancien?.verdict ?? "—"} · nouveau ${it.nouveau.erreur ? "ERREUR" : it.nouveau.verdict}${it.attendu ? ` · attendu ${it.attendu}` : ""}`);
   });
   const enErreur = items.filter((i) => i.nouveau.erreur);
@@ -119,7 +121,7 @@ ${items.map(ligne).join("\n")}
 async function calibrer(videos) {
   const items = [];
   for (const video of videos) {
-    const { dossier, scenes, blocs, journal } = chargerVideo(video);
+    const { dossier, scenes, blocs, journal, hookActif } = chargerVideo(video);
     const validation = JSON.parse(readFileSync(join(dossier, "validation.json"), "utf8"));
     // Sans verdict de Romain : images courantes, sans attendu
     const jugees = [...validation.images, ...(validation.historique ?? [])].filter((v) => v.statut);
@@ -138,12 +140,12 @@ async function calibrer(videos) {
       const sha = createHash("sha1").update(prompt(s, blocs)).digest("hex").slice(0, 10);
       const connue = essai && !essai.reutilisee && essai.promptSha === sha;
       const romain = attendu.statut === null ? null : attendu.statut === "ok" ? "ok" : "refus"; // « acceptée par défaut » : gardée malgré des défauts
-      items.push({ video, numero: s.numero, version: attendu.version, strict: s.numero <= 3 || s.numero === scenes.length, type: s.type, phrase: s.phrase, scene: connue ? s.scene : null, cadrage: connue ? s.cadrage : null, fichier, romain, statutRomain: attendu.statut, raison: attendu.raison ?? "", codesRomain: codesDepuisRaison(attendu.raison ?? "") });
+      items.push({ video, titreFixe: hookActif && s.numero <= NB_IMAGES_TITRE, numero: s.numero, version: attendu.version, strict: s.numero <= 3 || s.numero === scenes.length, type: s.type, phrase: s.phrase, scene: connue ? s.scene : null, cadrage: connue ? s.cadrage : null, fichier, romain, statutRomain: attendu.statut, raison: attendu.raison ?? "", codesRomain: codesDepuisRaison(attendu.raison ?? "") });
     }
   }
   console.log(`Calibration : ${items.length} images (${modele}, ${parallele} en parallèle)`);
   await enParallele(items, parallele, async (it) => {
-    it.verif = await verifierImage({ fichier: it.fichier, numero: it.numero, type: it.type, phrase: it.phrase, scene: it.scene, design, strict: it.strict, modele });
+    it.verif = await verifierImage({ fichier: it.fichier, numero: it.numero, type: it.type, phrase: it.phrase, scene: it.scene, design, strict: it.strict, titreFixe: it.titreFixe, modele });
     console.log(`  ${it.video.slice(0, 8)} ${n2(it.numero)} v${it.version} Romain ${it.romain} · vérif ${it.verif.erreur ? "ERREUR" : it.verif.verdict}${it.verif.defauts?.length ? " (" + it.verif.defauts.map((d) => d.code).join(", ") + ")" : ""}`);
   });
   // Robustesse : une vérification en échec arrête la calibration avec une erreur visible (taux faussés sinon)

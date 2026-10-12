@@ -95,3 +95,19 @@ test("calerImages : durée minimale — suites écartées d'abord, puis phrase t
   r.images.forEach((im, i) => r.images[i + 1] && assert.equal(im.debut + im.frames, r.images[i + 1].debut));
   assert.equal(r.images.at(-1).debut + r.images.at(-1).frames, r.totalFrames);
 });
+
+test("calerImages : tenirJusqua (hook v2) — 1re image tenue, suites écartées, la suivante commence après", () => {
+  const { texte, prompts } = lireScript(MD);
+  const al = aligner(texte);
+  const finVoix = texte.length * 0.05;
+  const tenir = 1.4; // la 1re image doit tenir 1,4 s au moins, au-delà du début de « qui dort » (0,9 s)
+  const r = calerImages({ al, prompts, finVoix, fps: 30, finTenue: 2.5, dureeMin: 0.8, dureeMax: 3.5, tenirJusqua: tenir });
+  assert.equal(r.images[0].debut, 0);
+  assert.ok(r.images[0].frames >= Math.round(tenir * 30));
+  assert.ok(r.images[1].debut >= Math.round(tenir * 30));
+  r.images.forEach((im, i) => r.images[i + 1] && assert.equal(im.debut + im.frames, r.images[i + 1].debut));
+  assert.equal(r.images.at(-1).debut + r.images.at(-1).frames, r.totalFrames);
+  // sans tenirJusqua : comportement inchangé
+  const avant = calerImages({ al, prompts, finVoix, fps: 30, finTenue: 2.5, dureeMin: 0.8, dureeMax: 3.5 });
+  assert.ok(avant.images[0].frames < Math.round(tenir * 30));
+});

@@ -1,0 +1,123 @@
+video-09-demarchage · seedream-4.0 (byteplus seedream-4-0-250828) · 20 scènes, 20 à générer · vérif auto · 3 essais max par image
+Quota gratuit : 72 / 200 restants (décompte local)
+Coût estimé : 0.000 $ (hors régénérations de l'escalade)
+Quota au pire (toutes les images au plafond) : 60 images
+  03 N v1 marche 0 1584×2816 22.6 s 0.000 $
+  02 N v1 marche 0 1584×2816 32.3 s 0.000 $
+  03 v1 vérif OK · ecart_pose (mineur)
+Image too small to scale!! (2x36 vs min width of 3)
+  01 P v1 marche 0 1584×2816 40.2 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+  02 vérif : decor_flottant rétrogradé en mineur (pas remarqué en 1,5 s)
+  02 vérif : element_parasite rétrogradé en mineur (pas remarqué en 1,5 s)
+  02 vérif : texte_lisible rétrogradé en mineur (pas remarqué en 1,5 s)
+  02 v1 vérif REFUS · fond_vide, decor_flottant (mineur), element_parasite (mineur), texte_lisible (mineur)
+  04 N v1 marche 0 1584×2816 23 s 0.000 $
+  01 vérif : ecran_de_face rétrogradé en mineur (pas remarqué en 1,5 s)
+  01 vérif : queue_pattes rétrogradé en mineur (pas remarqué en 1,5 s)
+  01 v1 vérif OK · ecart_pose (mineur), ecran_de_face (mineur), queue_pattes (mineur), autre (mineur)
+  02 N v2 marche 1 1584×2816 23.6 s 0.000 $
+  04 v1 vérif OK · ecart_pose (mineur)
+  02 vérif : element_parasite rétrogradé en mineur (pas remarqué en 1,5 s)
+  02 vérif : decor_flottant rétrogradé en mineur (pas remarqué en 1,5 s)
+  02 v2 vérif REFUS · cadre_bordure, fond_vide, element_parasite (mineur), decor_flottant (mineur), haut_occupe (mineur)
+  05 P v1 marche 0 1584×2816 39.4 s 0.000 $
+Image too small to scale!! (2x36 vs min width of 3)
+  06 P v1 marche 0 1584×2816 32.2 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+  05 vérif : chapeau rétrogradé en mineur (justification atténuée (« petite »))
+  05 v1 vérif OK · chapeau (mineur), ecart_pose (mineur)
+Image too small to scale!! (1x36 vs min width of 3)
+  02 N v3 marche 3 1584×2816 22.3 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (1x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (1x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (1x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (1x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (1x36 vs min width of 3)
+Line cannot be recognized!!
+  06 v1 vérif OK · element_parasite (mineur), ecart_pose (mineur)
+  02 vérif : objet_incoherent rétrogradé en mineur (pas remarqué en 1,5 s)
+  02 v3 vérif OK · objet_incoherent (mineur)
+file:///C:/Users/romai/Desktop/studio-contenu/lapiedetective/generer-images.mjs:336
+  const origine = candidatsDe(s, (e) => e.marche <= 2 && e.verif?.comprehensible);
+                  ^
+
+ReferenceError: Cannot access 'candidatsDe' before initialization
+    at garderOrigineSiPlusClaire (file:///C:/Users/romai/Desktop/studio-contenu/lapiedetective/generer-images.mjs:336:19)
+    at file:///C:/Users/romai/Desktop/studio-contenu/lapiedetective/generer-images.mjs:222:37
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///C:/Users/romai/Desktop/studio-contenu/lapiedetective/lib/verification.mjs:299:22
+    at async Promise.all (index 1)
+    at async enParallele (file:///C:/Users/romai/Desktop/studio-contenu/lapiedetective/lib/verification.mjs:295:3)
+    at async generer (file:///C:/Users/romai/Desktop/studio-contenu/lapiedetective/generer-images.mjs:193:3)
+    at async file:///C:/Users/romai/Desktop/studio-contenu/lapiedetective/generer-images.mjs:182:3
+
+Node.js v24.13.0
+video-09-demarchage · seedream-4.0 (byteplus seedream-4-0-250828) · 20 scènes, 14 à générer · vérif auto · 3 essais max par image
+Quota gratuit : 64 / 200 restants (décompte local)
+Coût estimé : 0.000 $ (hors régénérations de l'escalade)
+Quota au pire (toutes les images au plafond) : 42 images
+  08 P v1 marche 0 1584×2816 37 s 0.000 $
+  07 P v1 marche 0 1584×2816 40.3 s 0.000 $
+  09 P v1 marche 0 1584×2816 40.7 s 0.000 $
+  08 v1 vérif OK · ecart_pose (mineur)
+  09 v1 vérif OK · ecart_pose (mineur), autre (mineur)
+  07 vérif : objet_incoherent rétrogradé en mineur (pas remarqué en 1,5 s)
+  07 v1 vérif OK · ecart_pose (mineur), objet_incoherent (mineur), element_parasite (mineur), chevauchement (mineur)
+  11 N v1 marche 0 1584×2816 24.4 s 0.000 $
+  10 P v1 marche 0 1584×2816 37.4 s 0.000 $
+  12 N v1 marche 0 1584×2816 26.4 s 0.000 $
+  11 v1 vérif OK · decor_flottant (mineur), autre (mineur), autre (mineur)
+  10 vérif : trench rétrogradé en mineur (pas remarqué en 1,5 s)
+  10 v1 vérif OK · anatomie (mineur), trench (mineur)
+  12 v1 vérif OK · symboles_objet (mineur), element_parasite (mineur), autre (mineur)
+Image too small to scale!! (2x36 vs min width of 3)
+  13 P v1 marche 0 1584×2816 39 s 0.000 $
+  14 N v1 marche 0 1584×2816 26.2 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+  15 P v1 marche 0 1584×2816 32.1 s 0.000 $
+  14 v1 vérif OK · ecart_pose (mineur), autre (mineur)
+  15 v1 vérif OK · ecart_pose (mineur)
+  13 v1 vérif OK · anatomie (mineur), autre (mineur)
+Image too small to scale!! (1x36 vs min width of 3)
+  16 N v1 marche 0 1584×2816 19.1 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (1x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (1x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (1x36 vs min width of 3)
+Line cannot be recognized!!
+  16 v1 vérif OK · ecart_pose (mineur), autre (mineur)
+  17 P v1 marche 0 1584×2816 36.2 s 0.000 $
+Image too small to scale!! (2x36 vs min width of 3)
+  18 P v1 marche 0 1584×2816 41.3 s 0.000 $
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+  19 N v1 marche 0 1584×2816 19.6 s 0.000 $
+  17 v1 vérif REFUS · cadre_bordure, ecart_pose (mineur)
+  19 v1 vérif OK · ecart_pose (mineur), decor_flottant (mineur), proportions (mineur)
+  18 v1 vérif OK · ecart_pose (mineur)
+  17 P v2 marche 1 1584×2816 37.9 s 0.000 $
+  20 P v1 marche 0 1584×2816 39.4 s 0.000 $
+  17 v2 vérif OK · ecart_pose (mineur)
+  20 vérif : element_parasite rétrogradé en mineur (pas remarqué en 1,5 s)
+  20 v1 vérif OK · element_parasite (mineur), autre (mineur), ecart_pose (mineur)
+Quota gratuit restant : 49 / 200 (décompte local)
+→ C:\Users\romai\Desktop\studio-contenu\lapiedetective\video-09-demarchage\planche.html
