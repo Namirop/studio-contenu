@@ -35,12 +35,14 @@ export function planDuFondu(nbImages, { tenue, fondu }) {
  * Rend la couverture animée d'un carrousel science, au format TikTok.
  * @param images  chemins des images successives (la première = la couverture fixe ; elle est
  *                rajoutée à la fin pour boucler)
+ * @param tours   nombre de passages de l'animation avant l'arrêt sur la couverture fixe
  * @returns chemin du MP4 (tiktok/01-anime.mp4)
  */
-export async function rendreCouvertureAnimee(carrousel, { dossier, images, tenue = 0.4, fondu = 0.3 }) {
+export async function rendreCouvertureAnimee(carrousel, { dossier, images, tenue = 0.4, fondu = 0.3, tours = 2 }) {
   if (carrousel.gabarit !== "science") throw new Error("couverture animée : réservée au type science.");
   if (!images || images.length < 2) throw new Error("couverture animée : au moins deux images.");
-  const sequence = [...images, images[0]];
+  // La séquence part de la couverture fixe et y revient ; jouée `tours` fois d'affilée.
+  const sequence = [...Array.from({ length: tours }, () => images).flat(), images[0]];
   const langue = lireLangue(RACINE, carrousel.langue || "fr");
   const couverture = carrousel.slides[0];
   const travail = join(dossier, "tiktok", ".animation");

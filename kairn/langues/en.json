@@ -39,6 +39,7 @@
     "captures": {
       "depot": "mobile/depot-colle/cours-biologie.en.png",
       "question": "mobile/question/mcq-faux.en.png"
-    }
+    },
+    "lienCourt": "kairn.me/en/tt"
   }
 }

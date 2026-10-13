@@ -32,6 +32,7 @@ import { ecrireSortie, dossierSortie } from "./lib/sortie.mjs";
 import { slideEnTexte } from "./lib/util.mjs";
 import { rendreCouvertureAnimee } from "./lib/animation.mjs";
 import { readdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 
 const RACINE = dirname(fileURLToPath(import.meta.url));
 const AUJOURDHUI = new Date().toISOString().slice(0, 10);
@@ -364,9 +365,11 @@ async function cmdRemplacer(opts) {
   await rendreEtEcrire(carrousel, dossier, ctx, { description, formats });
 }
 
-// --- Commande : animer <dossier> [--irm [--nb 4]] [--images a.png,b.png] -------------------------
+// --- Commande : animer <dossier> [--irm [--nb 4] | --effacement | --images a.png,b.png] -----------
 // Couverture animée (TikTok, via Live Photo) : la couverture fixe, puis d'autres images en fondus.
 // --irm : enchaîne d'autres réseaux de la banque donnees/couvertures/irm (scripts/couvertures-irm.mjs).
+// --effacement : la même image s'efface puis revient (IRM : les zones actives virent au gris ;
+// gravure : l'encre pâlit vers le papier) — l'oubli, pour un sujet sur ce qui empêche de retenir.
 async function cmdAnimer(opts) {
   const dossier = opts._[0];
   if (!dossier) err("dossier requis : node carrousel.mjs animer <dossier> --irm");
@@ -376,6 +379,18 @@ async function cmdAnimer(opts) {
   let autres;
   if (opts.images && opts.images !== true) {
     autres = String(opts.images).split(",").map((s) => s.trim()).filter(Boolean);
+  } else if (opts.effacement) {
+    const sortie = join(dossier, "fonds", "effacement");
+    mkdirSync(sortie, { recursive: true });
+    // Couverture « scan » (IRM couleur) : le rouge vire au gris. Gravure : l'encre pâlit vers le papier.
+    const scan = carrousel.slides[0].image?.style === "scan";
+    autres = [1, 2, 3].map((k) => {
+      const chemin = join(sortie, `${k}.png`);
+      const f = [0.45, 0.75, 0.92][k - 1];
+      const filtre = scan ? `hue=s=${[0.55, 0.2, 0][k - 1]}` : `lutrgb=r='val+(255-val)*${f}':g='val+(255-val)*${f}':b='val+(255-val)*${f}'`;
+      execFileSync("ffmpeg", ["-v", "error", "-y", "-i", base, "-vf", filtre, chemin]);
+      return chemin;
+    });
   } else if (opts.irm) {
     const banque = join(RACINE, "donnees", "couvertures", "irm");
     if (!existsSync(banque)) err("banque IRM absente : lancer node scripts/couvertures-irm.mjs");
@@ -386,10 +401,12 @@ async function cmdAnimer(opts) {
     const nb = opts.nb ? Number(opts.nb) : 4;
     autres = Array.from({ length: Math.min(nb, fichiers.length) }, (_, k) => join(banque, fichiers[(decalage + k * 2) % fichiers.length]));
   } else {
-    err("préciser --irm ou --images a.png,b.png.");
+    err("préciser --irm, --effacement ou --images a.png,b.png.");
   }
   console.log(`Couverture animée : ${autres.length + 1} images…`);
-  const { mp4, duree } = await rendreCouvertureAnimee(carrousel, { dossier, images: [base, ...autres] });
+  // L'effacement se lit lentement : tenues et fondus plus longs que le défilement de réseaux.
+  const rythme = opts.effacement || opts.lent ? { tenue: 0.6, fondu: 0.65 } : {};
+  const { mp4, duree } = await rendreCouvertureAnimee(carrousel, { dossier, images: [base, ...autres], ...rythme });
   console.log(`OK → ${mp4} (${duree} s). À convertir en Live Photo sur l'iPhone, puis à poser en 1re image du carrousel TikTok.`);
 }
 
@@ -400,7 +417,7 @@ const AIDE = `carrousel.mjs — générateur de carrousels Kairn
   node carrousel.mjs images    <dossier>
   node carrousel.mjs generer   <fichier.json> [--sujet "..."] [--lang fr|en] [--type memo|science]
   node carrousel.mjs remplacer <dossier> --slide N (--candidate K | --requete "..." | --commons "...")
-  node carrousel.mjs animer    <dossier> (--irm [--nb 4] | --images a.png,b.png)   couverture animée (TikTok)
+  node carrousel.mjs animer    <dossier> (--irm [--nb 4] | --effacement | --images a.png,b.png) [--lent]   couverture animée (TikTok)
 
   Options : --formats tiktok,instagram   --dry-run   --forcer (passe outre le contrôle de rigueur science)
   Défauts : --lang fr, --type memo. Sorties dans sorties/<langue>/.

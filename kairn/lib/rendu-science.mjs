@@ -147,7 +147,7 @@ function blocFin(slide, { plateUrl, langue }) {
   return `<h2 class="tf fn-titre">${titreEquilibre(slide.titre)}</h2>
     <p class="fn-para">${souligner(slide.paragraphe)}</p>
     <div class="tf fn-lien">${echapper(langue.kairn.bio)}</div>
-    <p class="mono fn-domaine">${echapper(langue.lien)}</p>
+    <p class="mono fn-domaine">${echapper(langue.kairn.lienCourt)}</p>
     <div class="fn-image">${plateUrl ? `<img src="${plateUrl}">` : ""}</div>`;
 }
 

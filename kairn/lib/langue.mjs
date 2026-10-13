@@ -32,6 +32,7 @@ const Langue = z.object({
   kairn: z.object({
     etiquette: z.string().min(1),
     bio: z.string().min(1),
+    lienCourt: z.string().min(1), // lien court de la bio TikTok (redirige avec la source UTM)
     captures: z.object({ depot: z.string().nullable(), question: z.string().nullable() }),
   }),
 });
