@@ -3,7 +3,7 @@
 // Gabarit memo : un slide = une photo de fond + traitement (voile + dégradé) + un bloc de texte
 // ancré en bas. Gabarit science : HTML produit par rendu-science.mjs (page claire, photo en encart).
 
-import { readFileSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
@@ -66,6 +66,19 @@ export function capturesKairn(langue) {
     out[cle] = chemin && existsSync(chemin) ? imageDataUrl(chemin) : null;
   }
   return out;
+}
+
+/**
+ * Écrit un PNG en réessayant : sous Windows, un aperçu ouvert (visionneuse, volet de fichiers)
+ * verrouille brièvement le fichier et l'écriture échoue en « UNKNOWN ».
+ */
+async function ecrireAvecReessais(chemin, donnees, essais = 8) {
+  for (let i = 1; ; i++) {
+    try { writeFileSync(chemin, donnees); return; } catch (e) {
+      if (i >= essais) throw new Error(`écriture impossible (${chemin}) : fichier verrouillé ? ${e.message}`);
+      await new Promise((ok) => setTimeout(ok, 250 * i));
+    }
+  }
 }
 
 function imageDataUrl(chemin) {
@@ -186,7 +199,7 @@ export async function rendreCarrousel(carrousel, { formats = ["tiktok", "instagr
         await page.setContent(html, { waitUntil: "load" });
         await page.evaluate(() => document.fonts.ready);
         const chemin = join(sousDossier, `${String(i + 1).padStart(2, "0")}.png`);
-        await page.locator(".slide").screenshot({ path: chemin, type: "png" });
+        await ecrireAvecReessais(chemin, await page.locator(".slide").screenshot({ type: "png" }));
         fichiers.push({ format: nomFormat, index: i, chemin });
       }
       await page.close();

@@ -74,12 +74,19 @@ u{text-decoration:underline;text-decoration-color:${C.souligne};text-decoration-
 .kn-titre{${bloc(T.mecanisme.titre)}margin-top:30px;}
 /* Écrans entiers : la hauteur vient de la place restante, la largeur est posée au rendu par le
    script de la slide (proportion du viewport mobile 390 × 844 des captures). */
-.kn-ecrans{flex:1 1 auto;min-height:0;display:flex;justify-content:center;gap:48px;margin-top:36px;}
-.kn-ecran{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;}
-.kn-tel{flex:1 1 0;min-height:0;width:300px;border:6px solid ${C.encre};border-radius:38px;overflow:hidden;background:${C.ecran};}
-.kn-tel img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;}
-.kn-legende{${bloc(T.mecanisme.corps)}margin-top:16px;text-align:center;}
-.kn-legende .n{font-family:'${POLICES.mono}',monospace;font-size:24px;color:${C.gris};margin-right:10px;}
+.kn-ecrans{flex:1 1 auto;min-height:0;display:flex;justify-content:center;gap:40px;margin-top:36px;}
+/* Le numéro à gauche du téléphone, le téléphone, et sa légende dessous. */
+.kn-ecran{flex:0 0 auto;display:grid;grid-template-columns:auto auto;grid-template-rows:minmax(0,1fr) auto;column-gap:14px;}
+.kn-n{grid-row:1;grid-column:1;align-self:center;font-family:'${POLICES.mono}',monospace;font-size:26px;color:${C.gris};}
+.kn-tel{grid-row:1;grid-column:2;min-height:0;width:300px;border:6px solid ${C.encre};border-radius:38px;overflow:hidden;
+  background:${C.ecran};}
+.kn-vue{height:100%;overflow:hidden;}
+.kn-vue img{width:100%;display:block;}
+/* La question : remontée pour masquer l'étiquette du sujet et laisser voir le bas de l'écran. */
+.kn-tel.question .kn-vue img{margin-top:-6%;}
+/* Le dépôt : collé en bas, pour que la barre de navigation touche le bord du téléphone. */
+.kn-tel.depot .kn-vue img{height:100%;object-fit:cover;object-position:bottom;}
+.kn-legende{grid-row:2;grid-column:2;${bloc(T.mecanisme.corps)}margin-top:16px;text-align:center;}
 .kn-regles{margin-top:30px;display:flex;flex-direction:column;gap:12px;}
 .kn-regle{display:flex;align-items:center;gap:18px;${bloc(T.mecanisme.corps)}}
 .kn-point{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:3px solid ${C.encre};}
@@ -116,13 +123,14 @@ function blocMecanisme(slide, { plateUrl, langue, biblio }) {
 }
 
 function blocKairn(slide, { langue, captures = {} }) {
-  const ecran = (url, n, legende) => `<div class="kn-ecran">
-      <div class="kn-tel">${url ? `<img src="${url}">` : ""}</div>
-      <p class="kn-legende"><span class="n">${n}</span>${souligner(legende)}</p>
+  const ecran = (url, n, legende, classe) => `<div class="kn-ecran">
+      <span class="kn-n">${n}</span>
+      <div class="kn-tel ${classe}"><div class="kn-vue">${url ? `<img src="${url}">` : ""}</div></div>
+      <p class="kn-legende">${souligner(legende)}</p>
     </div>`;
   return `<div class="mono etiquette"><span class="pastille">${echapper(langue.kairn.etiquette)}</span></div>
     <h2 class="tf kn-titre">${titreEquilibre(slide.titre)}</h2>
-    <div class="kn-ecrans">${ecran(captures.depot, "01", slide.depot)}${ecran(captures.question, "02", slide.question)}</div>
+    <div class="kn-ecrans">${ecran(captures.depot, "01", slide.depot, "depot")}${ecran(captures.question, "02", slide.question, "question")}</div>
     <div class="kn-regles">
       <p class="kn-regle"><span class="kn-point"></span><span>${souligner(slide.rate)}</span></p>
       <p class="kn-regle"><span class="kn-point plein"></span><span>${souligner(slide.reussi)}</span></p>
