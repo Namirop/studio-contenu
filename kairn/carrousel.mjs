@@ -84,7 +84,7 @@ async function choisirImages(carrousel, ctx) {
   const dejaVues = chargerHistorique(RACINE, carrousel.langue);
   for (let i = 0; i < carrousel.slides.length; i++) {
     const slide = carrousel.slides[i];
-    if (slide.type === "kairn") continue; // captures de l'appli, pas de recherche d'image
+    if (["kairn", "tier"].includes(slide.type)) continue; // captures de l'app / grille : pas d'image
     const requetes = slide.image?.requetes || [];
     const commons = science ? slide.image?.commons || [] : [];
     if (requetes.length === 0 && commons.length === 0) { console.warn(`  ! slide ${i + 1} sans requêtes, sautée.`); continue; }
@@ -248,7 +248,7 @@ async function cmdRediger(opts) {
 // --- Sous-flux : consignes → images → fonds → rendu --------------------------------------------
 async function pipelineImages(carrousel, dossier, ctx, { description, formats }) {
   const aDesRequetes = (s) => s.image?.requetes?.length || s.image?.commons?.length;
-  if (carrousel.slides.some((s) => s.type !== "kairn" && !aDesRequetes(s))) {
+  if (carrousel.slides.some((s) => !["kairn", "tier"].includes(s.type) && !aDesRequetes(s))) {
     console.log("Consignes visuelles + requêtes…");
     await consignesImages(carrousel, ctx);
   }
@@ -272,7 +272,7 @@ async function cmdImages(opts) {
   if (dryRun) {
     const e = ctx.config.couts.estimationsUsd;
     const nbSlides = carrousel.slides.length;
-    const consignes = carrousel.slides.some((s) => s.type !== "kairn" && !(s.image?.requetes?.length || s.image?.commons?.length)) ? e.redaction : 0;
+    const consignes = carrousel.slides.some((s) => !["kairn", "tier"].includes(s.type) && !(s.image?.requetes?.length || s.image?.commons?.length)) ? e.redaction : 0;
     const total = consignes + e.classementParSlide * nbSlides;
     console.log(`[dry-run] ${consignes ? "consignes + " : ""}classement (${nbSlides} slides) ≈ ${usd(total)} (plafond ${usd(ctx.budget.plafond)}).`);
     console.log("[dry-run] aucune recherche, aucun rendu.");
@@ -299,7 +299,7 @@ async function cmdGenerer(opts) {
   mkdirSync(dossier, { recursive: true });
 
   const formats = formatsDe(opts, ctx.config);
-  const toutesImages = carrousel.slides.every((s) => s.type === "kairn" || (s.image?.chemin && existsSync(s.image.chemin)));
+  const toutesImages = carrousel.slides.every((s) => ["kairn", "tier"].includes(s.type) || (s.image?.chemin && existsSync(s.image.chemin)));
   if (toutesImages) {
     // Rendu direct : toutes les photos sont déjà fournies (chemins locaux).
     if (opts["dry-run"]) { console.log("[dry-run] rendu direct, aucun appel payant."); return; }
@@ -309,7 +309,7 @@ async function cmdGenerer(opts) {
   }
   if (opts["dry-run"]) {
     const e = ctx.config.couts.estimationsUsd;
-    const consignes = carrousel.slides.some((s) => s.type !== "kairn" && !(s.image?.requetes?.length || s.image?.commons?.length)) ? e.redaction : 0;
+    const consignes = carrousel.slides.some((s) => !["kairn", "tier"].includes(s.type) && !(s.image?.requetes?.length || s.image?.commons?.length)) ? e.redaction : 0;
     console.log(`[dry-run] ${consignes ? "consignes + " : ""}classement (${carrousel.slides.length} slides) ≈ ${usd(consignes + e.classementParSlide * carrousel.slides.length)}.`);
     return;
   }

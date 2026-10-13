@@ -33,7 +33,8 @@ const lignes = (v) => (Array.isArray(v) ? v.join(" ") : v || "");
 
 /** Texte affiché d'une slide science (pour les contrôles). */
 function texteAffiche(slide) {
-  return [lignes(slide.titre), slide.corps, slide.paragraphe, slide.depot, slide.question, slide.rate, slide.reussi]
+  const tier = slide.rangs ? [...slide.rangs.flatMap((r) => r.items), slide.case] : [];
+  return [lignes(slide.titre), ...tier, slide.corps, slide.paragraphe, slide.depot, slide.question, slide.rate, slide.reussi]
     .filter(Boolean).join(" ");
 }
 
@@ -82,6 +83,11 @@ export function controlerScience(carrousel, racine) {
     if (s.type === "fin" && !/kairn/i.test(s.paragraphe || "")) erreurs.push(`slide ${n} : la phrase Kairn manque.`);
     if (!["fin", "kairn"].includes(s.type) && /kairn/i.test(texte)) {
       erreurs.push(`slide ${n} : Kairn cité ailleurs que sur la slide Kairn et la dernière slide.`);
+    }
+    if (s.type === "tier") {
+      const inconnues = (s.refs || []).filter((r) => !biblio.has(r));
+      if (inconnues.length) erreurs.push(`slide ${n} : référence(s) hors bibliographie : ${inconnues.join(", ")}.`);
+      if (/\d/.test(texte)) erreurs.push(`slide ${n} : chiffre dans la tier list.`);
     }
     if (s.type === "kairn") {
       if (/\d/.test(texte.replace(/#\d/g, ""))) erreurs.push(`slide ${n} : chiffre sur la slide Kairn (aucune promesse chiffrée).`);

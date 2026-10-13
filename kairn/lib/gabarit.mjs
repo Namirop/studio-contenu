@@ -83,6 +83,21 @@ const KairnScience = z.object({
   image: Image.optional(),
 });
 
+// Tier list (type science) : un classement contestable, rang par rang, et une case laissée au lecteur
+// (« prouve-moi que j'ai tort » : c'est elle qui fait commenter). Les rangs sont justifiés sur les
+// slides suivantes ; `refs` liste les études qui fondent le classement (sources.md, légende).
+const TierScience = z.object({
+  type: z.literal("tier"),
+  titre: Lignes,
+  rangs: z
+    .array(z.object({ rang: z.string().min(1).max(3), items: z.array(z.string().min(1)).min(1).max(4) }))
+    .min(3)
+    .max(6),
+  case: z.string().min(1), // la case vide pour le lecteur (« Ta méthode ? »)
+  refs: z.array(z.string().min(1)).default([]),
+  image: Image.optional(),
+});
+
 const FinScience = z.object({
   type: z.literal("fin"),
   titre: Lignes,
@@ -93,7 +108,7 @@ const FinScience = z.object({
 
 const SLIDES = {
   memo: z.discriminatedUnion("type", [Couverture, Technique, Fin]),
-  science: z.discriminatedUnion("type", [CouvertureScience, Mecanisme, KairnScience, FinScience]),
+  science: z.discriminatedUnion("type", [CouvertureScience, Mecanisme, KairnScience, TierScience, FinScience]),
 };
 const MILIEU = { memo: "technique", science: "mecanisme" };
 const BORNES = { memo: [1, 99], science: [3, 5] }; // nombre de slides « milieu » (hors slide Kairn)
@@ -129,7 +144,7 @@ function schema(gabarit) {
         ctx.addIssue({ code: "custom", path: ["slides"], message: `${min} à ${max} slides « ${MILIEU[gabarit]} » attendues (${mecas.length})` });
       }
       for (let i = 0; i < milieu.length; i++) {
-        if (milieu[i].type !== MILIEU[gabarit] && milieu[i].type !== "kairn") {
+        if (milieu[i].type !== MILIEU[gabarit] && !["kairn", "tier"].includes(milieu[i].type)) {
           ctx.addIssue({ code: "custom", path: ["slides", i + 1], message: `les slides du milieu doivent être de type « ${MILIEU[gabarit]} »` });
         }
       }

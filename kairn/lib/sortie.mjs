@@ -71,6 +71,19 @@ export function texteSources(carrousel, racine) {
         "Accroche, pas d'affirmation à sourcer en propre : chaque mécanisme annoncé est sourcé sur sa slide.", "");
       return;
     }
+    if (s.type === "tier") {
+      out.push(`## Slide ${n} — tier list`, "", ...s.rangs.map((r) => `- **${r.rang}** : ${r.items.join(", ")}`), `- *${s.case}*`, "",
+        "Classement : un jugement appuyé sur les études ci-dessous et justifié rang par rang sur les slides",
+        "suivantes. Il se discute (c'est le but) ; il ne doit rien affirmer que ces études ne soutiennent pas.", "");
+      for (const id of s.refs || []) {
+        const r = biblio.get(id);
+        if (!r) { out.push(`- **Référence inconnue : ${id}**`); continue; }
+        citees.set(id, r);
+        out.push(`- **${r.court}** — ${r.etabli}`);
+      }
+      out.push("");
+      return;
+    }
     if (s.type === "kairn") {
       out.push(`## Slide ${n} — Kairn (reprend le #${s.renvoi})`, "",
         `> ${lignesTexte(s.titre)} ${sansMarques(s.depot)} / ${sansMarques(s.question)} / ${sansMarques(s.rate)} / ${sansMarques(s.reussi)}`, "",

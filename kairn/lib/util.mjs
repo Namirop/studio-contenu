@@ -30,6 +30,7 @@ const sansMarques = (s) => String(s || "").replace(/\*([^*]+)\*/g, "$1"); // ret
 
 /** Résumé texte d'une slide (pour les prompts de rédaction/classement). */
 export function slideEnTexte(slide) {
+  if (slide.type === "tier") return `TIER LIST — ${lignes(slide.titre)} : ${slide.rangs.map((r) => `${r.rang} = ${r.items.join(", ")}`).join(" ; ")}`;
   if (slide.type === "couverture") {
     return slide.nombre ? `COUVERTURE — ${slide.nombre} ${lignes(slide.titre)}. ${slide.sous_titre}` : `COUVERTURE — ${lignes(slide.titre)}`;
   }
@@ -41,6 +42,7 @@ export function slideEnTexte(slide) {
 
 /** Le texte concret de la slide (sans les métadonnées), pour juger le lien image/texte. */
 export function texteSlide(slide) {
+  if (slide.type === "tier") return `${lignes(slide.titre)} ${slide.rangs.flatMap((r) => r.items).join(", ")}`;
   if (slide.type === "couverture") return [lignes(slide.titre), slide.sous_titre].filter(Boolean).join(". ");
   if (slide.type === "mecanisme") return `${slide.nom}. ${lignes(slide.titre)}. ${sansMarques(slide.corps)}`;
   if (slide.type === "fin") return `${lignes(slide.titre)} ${slide.paragraphe}`;

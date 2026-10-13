@@ -53,6 +53,8 @@ u{text-decoration:underline;text-decoration-color:${C.souligne};text-decoration-
 .cv-image img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply;
   filter:grayscale(1) brightness(1.12) contrast(1.18);} /* niveaux de gris : le papier des planches (blanc, sépia, jaune) se fond dans la page */
 /* Couverture « scan » (IRM, radio sur fond noir) : affichée telle quelle, sans fondu, dans les marges de la page. */
+/* Couverture « couleur » (gravure colorée) : fondue dans la page mais sans passer en gris. */
+.cv-image.couleur img{filter:saturate(1.1) contrast(1.05);}
 .cv-image.scan img{width:100%;max-height:100%;mix-blend-mode:normal;filter:none;}
 .cv-mention{${bloc(T.couverture.mention)}color:${C.gris};text-align:center;}
 
@@ -93,6 +95,19 @@ u{text-decoration:underline;text-decoration-color:${C.souligne};text-decoration-
 .kn-point.plein{background:${C.maitrise};}
 .kn-bio{${bloc(T.fin.lien)}font-size:44px;margin-top:32px;align-self:flex-start;background:${C.cta};color:${C.ctaTexte};padding:12px 22px 14px;border-radius:14px;}
 
+/* Tier list : un rang par ligne, l'étiquette colorée à gauche, les méthodes en galets. */
+.tl-titre{${bloc(T.mecanisme.titre)}margin-top:30px;}
+.tl-grille{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:14px;margin-top:40px;}
+.tl-rang{display:flex;align-items:stretch;gap:14px;min-height:110px;}
+.tl-lettre{flex:0 0 110px;display:flex;align-items:center;justify-content:center;border-radius:18px;
+  font-family:'${POLICES.titre}',sans-serif;font-size:58px;font-weight:800;color:${C.encre};}
+.tl-items{flex:1 1 auto;display:flex;flex-wrap:wrap;align-content:center;gap:10px;padding:10px 14px;
+  background:rgba(13,34,54,0.05);border-radius:18px;}
+.tl-item{${bloc(T.mecanisme.corps)}font-size:30px;background:#fff;border-radius:999px;padding:8px 20px;white-space:nowrap;}
+.tl-rang.vide .tl-lettre{background:transparent;border:3px dashed ${C.gris};color:${C.gris};}
+.tl-rang.vide .tl-items{background:transparent;border:3px dashed ${C.gris};}
+.tl-rang.vide .tl-item{background:transparent;color:${C.gris};font-style:italic;}
+
 /* Fin */
 .fn-titre{${bloc(T.fin.titre)}}
 .fn-para{${bloc(T.fin.paragraphe)}margin-top:30px;max-width:880px;}
@@ -105,7 +120,7 @@ u{text-decoration:underline;text-decoration-color:${C.souligne};text-decoration-
 
 function blocCouverture(slide, { plateUrl, langue }) {
   return `<h1 class="tf cv-titre">${titreEquilibre(slide.titre)}</h1>
-    <div class="cv-image${slide.image?.style === "scan" ? " scan" : ""}">${plateUrl ? `<img src="${plateUrl}">` : ""}</div>
+    <div class="cv-image${slide.image?.style ? ` ${slide.image.style}` : ""}">${plateUrl ? `<img src="${plateUrl}">` : ""}</div>
     <p class="cv-mention">${echapper(langue.science.mention)}</p>`;
 }
 
@@ -143,6 +158,20 @@ function blocKairn(slide, { langue, captures = {} }) {
     });</script>`;
 }
 
+// Teintes des rangs, de la maîtrise (lichen) au bas du classement (papier le plus clair).
+const TEINTES = ["#9fc22e", "#86b7f0", "#b3cfda", "#cfe3ec", "#e4eff2", "#eef5f7"];
+
+function blocTier(slide) {
+  const rang = (r, i) => `<div class="tl-rang">
+      <div class="tl-lettre" style="background:${TEINTES[i] || TEINTES.at(-1)}">${echapper(r.rang)}</div>
+      <div class="tl-items">${r.items.map((x) => `<span class="tl-item">${echapper(x)}</span>`).join("")}</div>
+    </div>`;
+  return `<h2 class="tf tl-titre">${titreEquilibre(slide.titre)}</h2>
+    <div class="tl-grille">${slide.rangs.map(rang).join("")}
+      <div class="tl-rang vide"><div class="tl-lettre">?</div><div class="tl-items"><span class="tl-item">${echapper(slide.case)}</span></div></div>
+    </div>`;
+}
+
 function blocFin(slide, { plateUrl, langue }) {
   return `<h2 class="tf fn-titre">${titreEquilibre(slide.titre)}</h2>
     <p class="fn-para">${souligner(slide.paragraphe)}</p>
@@ -164,6 +193,7 @@ export function htmlSlideScience(slide, nomFormat, { plateUrl = null, langue, bi
     slide.type === "couverture" ? blocCouverture(slide, { plateUrl, langue }) :
     slide.type === "mecanisme" ? blocMecanisme(slide, { plateUrl, langue, biblio }) :
     slide.type === "kairn" ? blocKairn(slide, { langue, captures }) :
+    slide.type === "tier" ? blocTier(slide) :
     blocFin(slide, { plateUrl, langue });
   return `<!doctype html><html lang="${langue.code}"><head><meta charset="utf-8">
 <style>${polices}\n${feuilleStyle(format)}</style></head>
