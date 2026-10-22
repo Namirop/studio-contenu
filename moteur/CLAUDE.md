@@ -5,7 +5,7 @@ technique vit dans `README.md` ; ici : le pourquoi, les seuils, le calibrage et 
 
 > Emplacement : `studio-contenu/moteur` (ex `kairn/contenu/veille`, rangé le 07/10/2026). Dépôt git unique à
 > la racine `studio-contenu` (avec `kairn/`, `lapiedetective/` et `commun/`). L'app Kairn est séparée dans
-> `Desktop/kairn/code` (ne pas y toucher). Le moteur est un outil général multi-projets : toujours lancé
+> `Desktop/kairn` (ne pas y toucher). Le moteur est un outil général multi-projets : toujours lancé
 > avec `--projet <nom>` (`kairn` par défaut, `lapiedetective`).
 
 ## Objectif
@@ -115,15 +115,13 @@ commentaires/vidéo 0,004 $.
   défaut (`moteur/lib/projet.mjs`). Générateur de scripts propre à kairn (`projets/kairn/kairn.json`).
   La veille concurrentielle (Meta/TikTok : `config.json`, `donnees/`) reste mono-projet (kairn seul).
   Le générateur écrit les lots lisibles dans `../kairn/lots/lot-AAAA-MM-JJ.md` (lot 1 : `../kairn/lots/lot-1.md`).
-- **Vidéos téléchargées hors du moteur depuis le rangement du 07/10/2026** : `projets/kairn/donnees/videos/`
-  (5,7 Go) est dans `../_a_supprimer/veille/projets/kairn/donnees/videos/`, en attente de suppression par Romain.
-  Une commande qui relit les vidéos du pilote (niveaux, extraction, recollecte) doit d'abord les y reprendre,
-  sinon elles seront retéléchargées (payant).
+- **Vidéos du pilote supprimées (14/10/2026)** : `projets/kairn/donnees/videos/` n'existe plus. Une commande
+  qui relit ces vidéos (niveaux, extraction, recollecte) les retéléchargera (payant).
 - **Racine** = dossier du script (`import.meta.dirname` / `dirname(fileURLToPath(...))`) : tout
   est résolu relativement, le projet est déplaçable.
 - **Clés** : partagées dans **`../commun/.env`** (ANTHROPIC_API_KEY, APIFY_TOKEN, GROQ_API_KEY,
   META_ACCESS_TOKEN). Un `.env` local optionnel surcharge ; une variable d'environnement déjà
-  posée (tâche planifiée) prime sur tout. Voir `lib/config.mjs` (`chargerEnv`). L'app `kairn/code`
+  posée (tâche planifiée) prime sur tout. Voir `lib/config.mjs` (`chargerEnv`). L'app Kairn (`Desktop/kairn`)
   garde son propre `.env`.
 - **Chemins fiche/archive stockés en relatif** dans `donnees/historique.json` et
   `donnees/gagnants/*.json`, résolus en absolu à la lecture (`lib/historique.mjs`, `absoudre`) :
@@ -132,6 +130,11 @@ commentaires/vidéo 0,004 $.
   depuis ce dossier — `powershell -ExecutionPolicy Bypass -File scripts\installer-tache.ps1`
   (S4U, sans session). `scripts/planifie.cmd` fixe le `PATH` et écrit un journal dans
   `donnees/journaux/`. Le script recalcule ses chemins depuis son propre emplacement.
+- **Non fonctionnelle aujourd'hui, pas urgent** : la tâche installée pointe encore vers l'ancien
+  `Desktop\kairn-veille` (supprimé), chaque passage échoue (0x8007010B) et la veille ne tourne pas.
+  Mis de côté par Romain : réinstaller avec la commande ci-dessus le jour où la veille hebdo redevient
+  utile. Vérification : `(Get-ScheduledTask kairn-veille).Actions.Execute` doit pointer vers
+  `studio-contenu\moteur\`.
 
 ## État et à faire
 

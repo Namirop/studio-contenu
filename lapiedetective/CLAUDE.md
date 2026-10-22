@@ -23,7 +23,8 @@ montage. Ce fichier suffit à reprendre la production sans l'historique des conv
 
 ## Règles
 
-- **Un seul modèle d'image par vidéo**, jamais de mélange (4.5, 4.0 ou Flash).
+- **Un seul modèle d'image par vidéo**, jamais de mélange (4.5, 4.0 ou Flash). Si le quota d'un modèle ne
+  suffit pas pour toutes les images d'une vidéo, basculer toute la vidéo sur l'autre modèle (pas de complément).
 - Design **V2** : bras dans les manches, gants seuls, aucune aile, trench fermé, plastron blanc dans le V du col.
   Ailes pendantes = refus. Pas de gestes fins. Cadrage large.
 - Vérif à deux niveaux : bloquant = escalade (`--refaire`, marches 1-5) ; mineur = noté. **Test des 1,5 s** : un
