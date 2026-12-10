@@ -1,14 +1,13 @@
 // Transcription mot par mot (Groq whisper-large-v3, horodatage par mot) d'un fichier audio.
 //   node montage/transcrire.mjs <audio.mp3> <sortie.json> [--langue fr]
-// Clé : GROQ_API_KEY dans ../commun/.env. Le fichier doit faire moins de 25 Mo (mp3 16 kHz mono : ~50 min).
+// Clé : GROQ_API_KEY dans le .env partagé du studio (commun/.env). Le fichier doit faire moins de 25 Mo (mp3 16 kHz mono : ~50 min).
 
 import { readFileSync, writeFileSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { basename } from "node:path";
+import { ENV_PARTAGE } from "../../moteur/lib/chemins.mjs";
 
-const ICI = dirname(fileURLToPath(import.meta.url));
 const env = Object.fromEntries(
-  readFileSync(join(ICI, "..", "..", "commun", ".env"), "utf8")
+  readFileSync(ENV_PARTAGE, "utf8")
     .split(/\r?\n/)
     .filter((l) => l.includes("=") && !l.trim().startsWith("#"))
     .map((l) => [l.slice(0, l.indexOf("=")).trim(), l.slice(l.indexOf("=") + 1).trim()]),

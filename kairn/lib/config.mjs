@@ -4,6 +4,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
+import { ENV_PARTAGE } from "../../moteur/lib/chemins.mjs";
 
 const PrixModele = z.object({ entreeUsdParMTok: z.number().positive(), sortieUsdParMTok: z.number().positive() });
 
@@ -59,7 +60,7 @@ export function lireConfig(racine) {
  * `../commun/.env` (partagé avec la veille). Voir la même logique dans veille/lib/config.mjs.
  */
 export function chargerEnv(racine) {
-  for (const chemin of [join(racine, ".env"), join(racine, "..", "commun", ".env")]) {
+  for (const chemin of [join(racine, ".env"), ENV_PARTAGE]) {
     if (existsSync(chemin)) process.loadEnvFile(chemin);
   }
   const lire = (nom) => process.env[nom]?.trim() || null;

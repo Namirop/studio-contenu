@@ -4,6 +4,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
+import { ENV_PARTAGE } from "./chemins.mjs";
 
 const Pays = z.string().regex(/^[A-Z]{2}$/);
 const PrixActor = z.object({ parPub: z.number().positive(), parRun: z.number().min(0) });
@@ -184,7 +185,7 @@ export function lireConfig(racine) {
  */
 export function chargerEnv(racine) {
   const local = join(racine, ".env");
-  const partage = join(racine, "..", "commun", ".env");
+  const partage = ENV_PARTAGE;
   for (const chemin of [local, partage]) {
     if (existsSync(chemin)) process.loadEnvFile(chemin);
   }

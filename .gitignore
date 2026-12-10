@@ -5,6 +5,10 @@
 **/.env
 commun/.env
 
+# Données lourdes : hors git, sauvegardées par npm run sauvegarde. Seul le README est versionné.
+/donnees/*
+!/donnees/README.md
+
 # Dépendances (aussi couvert par moteur/.gitignore).
 **/node_modules/
 

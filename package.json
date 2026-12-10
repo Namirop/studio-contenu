@@ -1,0 +1,14 @@
+{
+  "name": "studio-contenu",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "description": "Studio de production de contenu : veille, analyse, carrousels, montage, multi-comptes.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "npm test --prefix moteur && npm test --prefix kairn"
+  }
+}

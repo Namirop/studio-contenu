@@ -42,7 +42,7 @@ const RACINE = dirname(fileURLToPath(import.meta.url));
 // Interceptée AVANT parseArgs (qui ne connaît que les options de la veille). Délègue au moteur.
 if (process.argv[2] === "scripts") {
   await lancerScripts(RACINE, process.argv.slice(3));
-  process.exit(0);
+  process.exit(process.exitCode ?? 0); // garde le code d'échec posé par lancerScripts
 }
 
 async function lancerScripts(racineVeille, args) {

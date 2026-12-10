@@ -13,6 +13,7 @@ import {
 import { htmlSlideScience } from "./rendu-science.mjs";
 import { lireLangue } from "./langue.mjs";
 import { chargerReferences } from "./references.mjs";
+import { ASSETS_KAIRN } from "../../moteur/lib/chemins.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..");
@@ -47,7 +48,7 @@ const enLignes = (v) => (Array.isArray(v) ? v : [v]);
 const brLignes = (v) => enLignes(v).map(echapper).join("<br>");
 
 // Banque de captures de l'appli (générée depuis le dépôt de l'app, hors de ce dépôt).
-const ASSETS = join(RACINE, "..", "commun", "assets");
+const ASSETS = ASSETS_KAIRN;
 
 /**
  * Captures de la slide Kairn (dépôt, question) en data URL, dans la langue du carrousel.
