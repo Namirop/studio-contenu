@@ -179,6 +179,7 @@ export async function consignesImages(carrousel, ctx) {
   const parse = extraireJson(texte);
   const slides = Array.isArray(parse) ? parse : parse.slides || [];
   carrousel.slides.forEach((s, i) => {
+    if (s.image?.chemin) return; // image déjà fournie : on n'y touche pas
     const info = slides[i] || {};
     s.image = {
       ...(s.image || {}),

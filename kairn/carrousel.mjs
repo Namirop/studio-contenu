@@ -73,6 +73,8 @@ const GENEREE = /\b(ai[- ]generated|generative ai|ai art|midjourney|stable diffu
 // Comptes de marques sur les banques (Unsplash+) : pubs produit, parfois d'un concurrent, parfois générées.
 const MARQUE = /\b(microsoft|windows|copilot|linkedin|google|deepmind|openai|adobe|meta|samsung|apple|getty|shutterstock|istock)\b/i;
 const exclue = (c) => GENEREE.test(c.alt) || MARQUE.test(c.auteur);
+// Image déjà fournie (chemin local existant, ex. figure de couverture faite à la main) : ni consigne ni recherche.
+const imageFournie = (s) => Boolean(s.image?.chemin && existsSync(s.image.chemin));
 
 // --- Recherche + classement + sélection des images d'un carrousel ------------------------------
 async function choisirImages(carrousel, ctx) {
@@ -85,6 +87,7 @@ async function choisirImages(carrousel, ctx) {
   for (let i = 0; i < carrousel.slides.length; i++) {
     const slide = carrousel.slides[i];
     if (["kairn", "tier"].includes(slide.type)) continue; // captures de l'app / grille : pas d'image
+    if (imageFournie(slide)) continue;
     const requetes = slide.image?.requetes || [];
     const commons = science ? slide.image?.commons || [] : [];
     if (requetes.length === 0 && commons.length === 0) { console.warn(`  ! slide ${i + 1} sans requêtes, sautée.`); continue; }
@@ -248,7 +251,7 @@ async function cmdRediger(opts) {
 // --- Sous-flux : consignes → images → fonds → rendu --------------------------------------------
 async function pipelineImages(carrousel, dossier, ctx, { description, formats }) {
   const aDesRequetes = (s) => s.image?.requetes?.length || s.image?.commons?.length;
-  if (carrousel.slides.some((s) => !["kairn", "tier"].includes(s.type) && !aDesRequetes(s))) {
+  if (carrousel.slides.some((s) => !["kairn", "tier"].includes(s.type) && !imageFournie(s) && !aDesRequetes(s))) {
     console.log("Consignes visuelles + requêtes…");
     await consignesImages(carrousel, ctx);
   }
