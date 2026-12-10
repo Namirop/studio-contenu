@@ -8,6 +8,7 @@
 //   relever  <id> --vues N [--likes N --commentaires N --partages N --enregistrements N --passage-slide 78,53]
 //            [--le <date ISO>]                                                       relevé manuel d'un post
 //   relever  [--dry-run]                                  relevé automatique des posts dus (sources/nos-posts.mjs)
+//   relever  --essai <url1,url2,url3> [--dry-run]          essai de l'actor sur des URL, rien d'écrit
 //   etat                                                  posts par canal et statut, relevés dus
 //
 // Options communes : --compte <nom> (défaut kairn), --a-blanc (valide et affiche, n'écrit rien).
@@ -115,7 +116,8 @@ export async function main(argv = process.argv.slice(2)) {
   if (commande === "relever") {
     const module = await import("../sources/nos-posts.mjs").catch(() => null);
     if (!module) throw new Error("relevé automatique pas encore branché (moteur/sources/nos-posts.mjs, tâche 1.8).");
-    return module.releverPostsDus({ compte, dryRun: Boolean(opts["dry-run"]) || aBlanc });
+    const urls = opts.essai && opts.essai !== true ? opts.essai.split(",").map((u) => u.trim()) : null;
+    return module.releverPostsDus({ compte, dryRun: Boolean(opts["dry-run"]) || aBlanc, urls });
   }
   if (commande === "etat") return cmdEtat(compte);
   throw new Error("commande attendue : prevoir | publier | relever | etat (voir l'en-tête de moteur/stats/posts.mjs)");

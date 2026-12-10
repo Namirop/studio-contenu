@@ -36,6 +36,7 @@ export const SchemaCompte = z
     cadres: z.record(Identifiant, z.string().min(1)),
     familles_hook: z.array(Identifiant).min(1),
     variantes: z.array(Identifiant),
+    apify: z.object({ ordre_cles: z.array(z.string().regex(/^[A-Z][A-Z0-9_]*$/)).min(1) }),
     plafonds: z.record(z.string(), z.number().positive()),
   })
   .superRefine((c, ctx) => {

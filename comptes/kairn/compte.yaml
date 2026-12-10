@@ -118,6 +118,10 @@ cadres:
 familles_hook: [question, promesse, contradiction, defi, etiquette, recit]
 variantes: [couverture-gravure, couverture-figure, couverture-photo, couverture-3d, couverture-animee]
 
+# Clés Apify des collectes du compte (noms de variables du .env), dans l'ordre d'usage.
+apify:
+  ordre_cles: [APIFY_TOKEN_5, APIFY_TOKEN_4, APIFY_TOKEN_3]
+
 # Plafonds des commandes du compte qui ne sont pas réglés ailleurs (docs/regles/couts.md).
 plafonds:
   releve_quotidien_usd: 0.15

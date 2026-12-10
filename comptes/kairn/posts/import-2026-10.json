@@ -1,0 +1,604 @@
+{
+ "source": "DIAGNOSTIC-2026-12.md §3.2, relevé du 19/10 (heure inconnue, notée 17:00), heures de publication françaises",
+ "statut": "à valider par Romain",
+ "posts": [
+  {
+   "canal": "tiktok-en",
+   "langue": "en",
+   "publie_le": "2026-10-13T18:41:00+02:00",
+   "titre_diagnostic": "4 things that stop you from remembering…",
+   "sortie": "en/2026-10-13-4-things-that-stop-you-from-remembering-what-you-study",
+   "hook_texte": "4 things that stop you from remembering what you study",
+   "sujet": "4 things that stop you from remembering what you study",
+   "cible": "etudiants",
+   "cadre": "4-erreurs",
+   "hook_famille": "contradiction",
+   "hook_fin": "Correction d'erreur ou idée reçue",
+   "regle": "« 4 … » : liste d'erreurs ou d'idées reçues",
+   "slides": 7,
+   "produit_position": 4,
+   "produit_slide": "kairn",
+   "variantes": [
+    "couverture-gravure",
+    "couverture-animee"
+   ],
+   "animee_rendue": true,
+   "releve_19_10": {
+    "vues": 5046,
+    "likes": 338,
+    "enregistrements": 107,
+    "commentaires": 0,
+    "passage_slide_2": 78
+   }
+  },
+  {
+   "canal": "tiktok-en",
+   "langue": "en",
+   "publie_le": "2026-10-11T21:16:00+02:00",
+   "titre_diagnostic": "4 memory myths that sound true",
+   "sortie": "en/2026-10-11-4-memory-myths-that-sound-true",
+   "hook_texte": "4 memory myths that sound true",
+   "sujet": "4 memory myths that sound true",
+   "cible": "etudiants",
+   "cadre": "4-erreurs",
+   "hook_famille": "contradiction",
+   "hook_fin": "Correction d'erreur ou idée reçue",
+   "regle": "« 4 … » : liste d'erreurs ou d'idées reçues",
+   "slides": 6,
+   "produit_position": 6,
+   "produit_slide": "fin",
+   "variantes": [
+    "couverture-gravure"
+   ],
+   "animee_rendue": false,
+   "releve_19_10": {
+    "vues": 4824,
+    "likes": 212,
+    "enregistrements": 63,
+    "commentaires": 0,
+    "passage_slide_2": 80
+   }
+  },
+  {
+   "canal": "tiktok-en",
+   "langue": "en",
+   "publie_le": "2026-10-09T17:05:00+02:00",
+   "titre_diagnostic": "Why studying that feels harder sticks better",
+   "sortie": "en/2026-10-09-why-studying-that-feels-harder-sticks-better",
+   "hook_texte": "Why studying that feels harder sticks better",
+   "sujet": "why studying that feels harder sticks better",
+   "cible": "etudiants",
+   "cadre": "mecanisme",
+   "hook_famille": "contradiction",
+   "hook_fin": "Affirmation choc ou fait surprenant",
+   "regle": "effet contre-intuitif",
+   "slides": 6,
+   "produit_position": 6,
+   "produit_slide": "fin",
+   "variantes": [
+    "couverture-gravure"
+   ],
+   "animee_rendue": false,
+   "releve_19_10": {
+    "vues": 1366,
+    "likes": 148,
+    "enregistrements": 55,
+    "commentaires": 0,
+    "passage_slide_2": 70
+   }
+  },
+  {
+   "canal": "tiktok-en",
+   "langue": "en",
+   "publie_le": "2026-10-13T00:18:00+02:00",
+   "titre_diagnostic": "What to do after class…",
+   "sortie": "en/2026-10-12-what-to-do-after-class-so-you-don-t-forget-it",
+   "hook_texte": "What to do after class so you don't forget it",
+   "sujet": "what to do after class so you don't forget it",
+   "cible": "etudiants",
+   "cadre": "methode",
+   "hook_famille": "question",
+   "hook_fin": "Question directe problème ou bénéfice",
+   "regle": "« quoi faire / combien de fois »",
+   "slides": 6,
+   "produit_position": 4,
+   "produit_slide": "kairn",
+   "variantes": [
+    "couverture-figure",
+    "couverture-animee"
+   ],
+   "animee_rendue": true,
+   "releve_19_10": {
+    "vues": 1173,
+    "likes": 118,
+    "enregistrements": 47,
+    "commentaires": 0,
+    "passage_slide_2": 70
+   }
+  },
+  {
+   "canal": "tiktok-en",
+   "langue": "en",
+   "publie_le": "2026-10-12T18:16:00+02:00",
+   "titre_diagnostic": "Why explaining it helps…",
+   "sortie": "en/2026-10-12-why-explaining-it-helps-you-remember-it",
+   "hook_texte": "Why explaining it helps you remember it",
+   "sujet": "why explaining it helps you remember it",
+   "cible": "etudiants",
+   "cadre": "mecanisme",
+   "hook_famille": "question",
+   "hook_fin": "Question intrigante de curiosité",
+   "regle": "« pourquoi / ce qui arrive »",
+   "slides": 6,
+   "produit_position": 6,
+   "produit_slide": "fin",
+   "variantes": [
+    "couverture-figure"
+   ],
+   "animee_rendue": false,
+   "releve_19_10": {
+    "vues": 1085,
+    "likes": 147,
+    "enregistrements": 34,
+    "commentaires": 0,
+    "passage_slide_2": 75
+   }
+  },
+  {
+   "canal": "tiktok-en",
+   "langue": "en",
+   "publie_le": "2026-10-09T14:56:00+02:00",
+   "titre_diagnostic": "Why you forget what you studied",
+   "sortie": "en/2026-10-09-why-you-forget-what-you-studied",
+   "hook_texte": "Why you forget what you studied, and what sticks instead",
+   "sujet": "why you forget what you studied",
+   "cible": "etudiants",
+   "cadre": "mecanisme",
+   "hook_famille": "question",
+   "hook_fin": "Question intrigante de curiosité",
+   "regle": "« pourquoi / ce qui arrive »",
+   "slides": 6,
+   "produit_position": 6,
+   "produit_slide": "fin",
+   "variantes": [
+    "couverture-gravure"
+   ],
+   "animee_rendue": false,
+   "releve_19_10": {
+    "vues": 962,
+    "likes": 39,
+    "enregistrements": 10,
+    "commentaires": 0,
+    "passage_slide_2": 61
+   }
+  },
+  {
+   "canal": "tiktok-en",
+   "langue": "en",
+   "publie_le": "2026-10-10T19:37:00+02:00",
+   "titre_diagnostic": "How many times do you need to review…",
+   "sortie": "en/2026-10-10-how-many-times-do-you-need-to-review-something",
+   "hook_texte": "How many times do you need to review something?",
+   "sujet": "how many times do you need to review something",
+   "cible": "etudiants",
+   "cadre": "methode",
+   "hook_famille": "question",
+   "hook_fin": "Question directe problème ou bénéfice",
+   "regle": "« quoi faire / combien de fois »",
+   "slides": 6,
+   "produit_position": 6,
+   "produit_slide": "fin",
+   "variantes": [
+    "couverture-gravure"
+   ],
+   "animee_rendue": false,
+   "releve_19_10": {
+    "vues": 953,
+    "likes": 33,
+    "enregistrements": 9,
+    "commentaires": 0,
+    "passage_slide_2": 60
+   }
+  },
+  {
+   "canal": "tiktok-en",
+   "langue": "en",
+   "publie_le": "2026-10-14T18:43:00+02:00",
+   "titre_diagnostic": "Study timing tier list",
+   "sortie": "en/2026-10-14-study-timing-tier-list",
+   "hook_texte": "Study timing tier list",
+   "sujet": "study timing tier list",
+   "cible": "etudiants",
+   "cadre": "tier-list",
+   "hook_famille": "etiquette",
+   "hook_fin": "Titre ou fiche pédagogique",
+   "regle": "tier list annoncée par son titre",
+   "slides": 7,
+   "produit_position": 4,
+   "produit_slide": "kairn",
+   "variantes": [
+    "couverture-photo",
+    "couverture-animee"
+   ],
+   "animee_rendue": true,
+   "releve_19_10": {
+    "vues": 824,
+    "likes": 17,
+    "enregistrements": 2,
+    "commentaires": 0,
+    "passage_slide_2": 25
+   }
+  },
+  {
+   "canal": "tiktok-en",
+   "langue": "en",
+   "publie_le": "2026-10-14T00:06:00+02:00",
+   "titre_diagnostic": "Study methods tier list",
+   "sortie": "en/2026-10-13-study-methods-tier-list",
+   "hook_texte": "Study methods tier list (prove me wrong)",
+   "sujet": "study methods tier list",
+   "cible": "etudiants",
+   "cadre": "tier-list",
+   "hook_famille": "defi",
+   "hook_fin": "Quiz ou défi interactif",
+   "regle": "tier list + « prove me wrong »",
+   "slides": 7,
+   "produit_position": 4,
+   "produit_slide": "kairn",
+   "variantes": [
+    "couverture-gravure",
+    "couverture-animee"
+   ],
+   "animee_rendue": true,
+   "releve_19_10": {
+    "vues": 545,
+    "likes": 39,
+    "enregistrements": 26,
+    "commentaires": 0,
+    "passage_slide_2": 62
+   }
+  },
+  {
+   "canal": "tiktok-en",
+   "langue": "en",
+   "publie_le": "2026-10-15T18:38:00+02:00",
+   "titre_diagnostic": "Researchers made a tier list of study methods",
+   "sortie": "en/2026-10-14-researchers-made-a-tier-list-of-study-methods",
+   "hook_texte": "Researchers made a tier list of study methods",
+   "sujet": "researchers made a tier list of study methods",
+   "cible": "etudiants",
+   "cadre": "tier-list",
+   "hook_famille": "etiquette",
+   "hook_fin": "Titre ou fiche pédagogique",
+   "regle": "tier list annoncée par son titre",
+   "slides": 7,
+   "produit_position": 4,
+   "produit_slide": "kairn",
+   "variantes": [
+    "couverture-figure",
+    "couverture-animee"
+   ],
+   "animee_rendue": true,
+   "releve_19_10": {
+    "vues": 530,
+    "likes": 29,
+    "enregistrements": 14,
+    "commentaires": 0,
+    "passage_slide_2": 46
+   }
+  },
+  {
+   "canal": "tiktok-en",
+   "langue": "en",
+   "publie_le": "2026-10-15T02:19:00+02:00",
+   "titre_diagnostic": "The forgetting curve",
+   "sortie": "en/2026-10-14-the-forgetting-curve",
+   "hook_texte": "The forgetting curve: what you lose, and when",
+   "sujet": "the forgetting curve",
+   "cible": "etudiants",
+   "cadre": "mecanisme",
+   "hook_famille": "etiquette",
+   "hook_fin": "Titre ou fiche pédagogique",
+   "regle": "nom de la notion",
+   "slides": 7,
+   "produit_position": 4,
+   "produit_slide": "kairn",
+   "variantes": [
+    "couverture-figure",
+    "couverture-animee"
+   ],
+   "animee_rendue": true,
+   "releve_19_10": {
+    "vues": 490,
+    "likes": 18,
+    "enregistrements": 4,
+    "commentaires": 0,
+    "passage_slide_2": 37
+   }
+  },
+  {
+   "canal": "tiktok-en",
+   "langue": "en",
+   "publie_le": "2026-10-10T10:20:00+02:00",
+   "titre_diagnostic": "What happens to a memory after…",
+   "sortie": "en/2026-10-09-what-happens-to-a-memory-after-you-close-the-book",
+   "hook_texte": "What happens to a memory after you close the book",
+   "sujet": "what happens to a memory after you close the book",
+   "cible": "etudiants",
+   "cadre": "mecanisme",
+   "hook_famille": "question",
+   "hook_fin": "Question intrigante de curiosité",
+   "regle": "« pourquoi / ce qui arrive »",
+   "slides": 6,
+   "produit_position": 6,
+   "produit_slide": "fin",
+   "variantes": [
+    "couverture-gravure"
+   ],
+   "animee_rendue": false,
+   "releve_19_10": {
+    "vues": 343,
+    "likes": 13,
+    "enregistrements": 7,
+    "commentaires": 0,
+    "passage_slide_2": 66
+   }
+  },
+  {
+   "canal": "tiktok-fr",
+   "langue": "fr",
+   "publie_le": "2026-10-13T15:25:00+02:00",
+   "titre_diagnostic": "Quoi faire après un cours pour ne pas l'oublier",
+   "sortie": "fr/2026-10-12-quoi-faire-apres-un-cours-pour-ne-pas-l-oublier",
+   "hook_texte": "Quoi faire après un cours pour ne pas l'oublier",
+   "sujet": "quoi faire après un cours pour ne pas l'oublier",
+   "cible": "etudiants",
+   "cadre": "methode",
+   "hook_famille": "question",
+   "hook_fin": "Question directe problème ou bénéfice",
+   "regle": "« quoi faire / combien de fois »",
+   "slides": 6,
+   "produit_position": 4,
+   "produit_slide": "kairn",
+   "variantes": [
+    "couverture-figure",
+    "couverture-animee"
+   ],
+   "animee_rendue": true,
+   "releve_19_10": {
+    "vues": 1688,
+    "likes": 155,
+    "enregistrements": 94,
+    "commentaires": null,
+    "passage_slide_2": 70
+   }
+  },
+  {
+   "canal": "tiktok-fr",
+   "langue": "fr",
+   "publie_le": "2026-10-09T14:06:00+02:00",
+   "titre_diagnostic": "Pourquoi tu oublies ce que tu as révisé",
+   "sortie": "fr/2026-10-09-pourquoi-tu-oublies-ce-que-tu-as-revise",
+   "hook_texte": "Pourquoi tu oublies ce que tu as révisé, et ce qui reste vraiment",
+   "sujet": "pourquoi tu oublies ce que tu as révisé",
+   "cible": "etudiants",
+   "cadre": "mecanisme",
+   "hook_famille": "question",
+   "hook_fin": "Question intrigante de curiosité",
+   "regle": "« pourquoi / ce qui arrive »",
+   "slides": 6,
+   "produit_position": 6,
+   "produit_slide": "fin",
+   "variantes": [
+    "couverture-gravure"
+   ],
+   "animee_rendue": false,
+   "releve_19_10": {
+    "vues": 1583,
+    "likes": 143,
+    "enregistrements": 67,
+    "commentaires": null,
+    "passage_slide_2": 74
+   }
+  },
+  {
+   "canal": "tiktok-fr",
+   "langue": "fr",
+   "publie_le": "2026-10-12T15:52:00+02:00",
+   "titre_diagnostic": "4 idées reçues sur la mémoire",
+   "sortie": "fr/2026-10-11-4-idees-recues-sur-la-memoire",
+   "hook_texte": "4 idées reçues sur la mémoire qui ont l'air vraies",
+   "sujet": "4 idées reçues sur la mémoire",
+   "cible": "etudiants",
+   "cadre": "4-erreurs",
+   "hook_famille": "contradiction",
+   "hook_fin": "Correction d'erreur ou idée reçue",
+   "regle": "« 4 … » : liste d'erreurs ou d'idées reçues",
+   "slides": 6,
+   "produit_position": 6,
+   "produit_slide": "fin",
+   "variantes": [
+    "couverture-gravure"
+   ],
+   "animee_rendue": false,
+   "releve_19_10": {
+    "vues": 1204,
+    "likes": 70,
+    "enregistrements": 23,
+    "commentaires": null,
+    "passage_slide_2": 76
+   }
+  },
+  {
+   "canal": "tiktok-fr",
+   "langue": "fr",
+   "publie_le": "2026-10-10T16:19:00+02:00",
+   "titre_diagnostic": "Ce qui arrive à un souvenir quand tu fermes le cours",
+   "sortie": "fr/2026-10-09-ce-qui-arrive-a-un-souvenir-quand-tu-fermes-le-cours",
+   "hook_texte": "Ce qui arrive à un souvenir quand tu fermes le cours",
+   "sujet": "ce qui arrive à un souvenir quand tu fermes le cours",
+   "cible": "etudiants",
+   "cadre": "mecanisme",
+   "hook_famille": "question",
+   "hook_fin": "Question intrigante de curiosité",
+   "regle": "« pourquoi / ce qui arrive »",
+   "slides": 6,
+   "produit_position": 6,
+   "produit_slide": "fin",
+   "variantes": [
+    "couverture-gravure"
+   ],
+   "animee_rendue": false,
+   "releve_19_10": {
+    "vues": 1131,
+    "likes": 80,
+    "enregistrements": 30,
+    "commentaires": null,
+    "passage_slide_2": 75
+   }
+  },
+  {
+   "canal": "tiktok-fr",
+   "langue": "fr",
+   "publie_le": "2026-10-15T18:29:00+02:00",
+   "titre_diagnostic": "La courbe de l'oubli",
+   "sortie": "fr/2026-10-14-la-courbe-de-l-oubli",
+   "hook_texte": "La courbe de l'oubli : ce que tu perds, et quand",
+   "sujet": "la courbe de l'oubli",
+   "cible": "etudiants",
+   "cadre": "mecanisme",
+   "hook_famille": "etiquette",
+   "hook_fin": "Titre ou fiche pédagogique",
+   "regle": "nom de la notion",
+   "slides": 7,
+   "produit_position": 4,
+   "produit_slide": "kairn",
+   "variantes": [
+    "couverture-figure",
+    "couverture-animee"
+   ],
+   "animee_rendue": true,
+   "releve_19_10": {
+    "vues": 959,
+    "likes": 54,
+    "enregistrements": 18,
+    "commentaires": null,
+    "passage_slide_2": 43
+   }
+  },
+  {
+   "canal": "tiktok-fr",
+   "langue": "fr",
+   "publie_le": "2026-10-14T21:40:00+02:00",
+   "titre_diagnostic": "Tier list des moments pour réviser",
+   "sortie": "fr/2026-10-14-tier-list-des-moments-pour-reviser",
+   "hook_texte": "Tier list des moments pour réviser",
+   "sujet": "tier list des moments pour réviser",
+   "cible": "etudiants",
+   "cadre": "tier-list",
+   "hook_famille": "etiquette",
+   "hook_fin": "Titre ou fiche pédagogique",
+   "regle": "tier list annoncée par son titre",
+   "slides": 7,
+   "produit_position": 4,
+   "produit_slide": "kairn",
+   "variantes": [
+    "couverture-photo",
+    "couverture-animee"
+   ],
+   "animee_rendue": true,
+   "releve_19_10": {
+    "vues": 870,
+    "likes": 10,
+    "enregistrements": 5,
+    "commentaires": null,
+    "passage_slide_2": 32
+   }
+  },
+  {
+   "canal": "tiktok-fr",
+   "langue": "fr",
+   "publie_le": "2026-10-12T19:21:00+02:00",
+   "titre_diagnostic": "Pourquoi l'expliquer t'aide à le retenir",
+   "sortie": "fr/2026-10-12-pourquoi-l-expliquer-t-aide-a-le-retenir",
+   "hook_texte": "Pourquoi l'expliquer t'aide à le retenir",
+   "sujet": "pourquoi l'expliquer t'aide à le retenir",
+   "cible": "etudiants",
+   "cadre": "mecanisme",
+   "hook_famille": "question",
+   "hook_fin": "Question intrigante de curiosité",
+   "regle": "« pourquoi / ce qui arrive »",
+   "slides": 6,
+   "produit_position": 6,
+   "produit_slide": "fin",
+   "variantes": [
+    "couverture-figure"
+   ],
+   "animee_rendue": false,
+   "releve_19_10": {
+    "vues": 767,
+    "likes": 66,
+    "enregistrements": 21,
+    "commentaires": null,
+    "passage_slide_2": 74
+   }
+  },
+  {
+   "canal": "tiktok-fr",
+   "langue": "fr",
+   "publie_le": "2026-10-14T14:00:00+02:00",
+   "titre_diagnostic": "Tier list des méthodes de révision",
+   "sortie": "fr/2026-10-13-tier-list-des-methodes-de-revision",
+   "hook_texte": "Tier list des méthodes de révision (prouve-moi que j'ai tort)",
+   "sujet": "tier list des méthodes de révision",
+   "cible": "etudiants",
+   "cadre": "tier-list",
+   "hook_famille": "defi",
+   "hook_fin": "Quiz ou défi interactif",
+   "regle": "tier list + « prove me wrong »",
+   "slides": 7,
+   "produit_position": 4,
+   "produit_slide": "kairn",
+   "variantes": [
+    "couverture-gravure",
+    "couverture-animee"
+   ],
+   "animee_rendue": true,
+   "releve_19_10": {
+    "vues": 569,
+    "likes": 29,
+    "enregistrements": 8,
+    "commentaires": null,
+    "passage_slide_2": 58
+   }
+  },
+  {
+   "canal": "tiktok-fr",
+   "langue": "fr",
+   "publie_le": "2026-10-09T19:46:00+02:00",
+   "titre_diagnostic": "Pourquoi tu retiens mieux quand tu galères",
+   "sortie": "fr/2026-10-09-pourquoi-tu-retiens-mieux-quand-tu-galeres",
+   "hook_texte": "Pourquoi tu retiens mieux quand tu galères",
+   "sujet": "pourquoi tu retiens mieux quand tu galères",
+   "cible": "etudiants",
+   "cadre": "mecanisme",
+   "hook_famille": "contradiction",
+   "hook_fin": "Affirmation choc ou fait surprenant",
+   "regle": "effet contre-intuitif",
+   "slides": 6,
+   "produit_position": 6,
+   "produit_slide": "fin",
+   "variantes": [
+    "couverture-gravure"
+   ],
+   "animee_rendue": false,
+   "releve_19_10": {
+    "vues": 364,
+    "likes": 33,
+    "enregistrements": 7,
+    "commentaires": null,
+    "passage_slide_2": 68
+   }
+  }
+ ]
+}

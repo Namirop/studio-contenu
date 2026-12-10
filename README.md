@@ -170,6 +170,11 @@ npm run posts -- relever --dry-run                # posts dus (J+1, J+2, J+7, J+
 npm run posts -- etat
 ```
 
+Les compteurs publics viennent de `moteur/sources/nos-posts.mjs` (actor Apify clockworks) : une requête
+par URL due, jamais une collecte de profil ; `relever --essai <urls>` vérifie ce que l'actor rend sans rien
+écrire. Un historique s'importe par `node stats/importer.mjs collecter --dry-run`, puis `ecrire <table>`
+une fois la table d'étiquettes validée (`comptes/kairn/posts/import-2026-10.json`).
+
 ## Montage
 
 `kairn/montage/` : dérush et transcription d'une vidéo face caméra (`transcrire.mjs`, Groq),
