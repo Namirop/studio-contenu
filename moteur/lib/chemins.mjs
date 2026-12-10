@@ -21,10 +21,11 @@ export const POLICES = join(RACINE_STUDIO, "kairn", "polices");
  * langues, voix, règles, DA, plans et historique sont suivis ; sorties, médias et photos perso ne le sont pas.
  */
 export function cheminsCompte(compte = "kairn") {
-  const k = join(RACINE_STUDIO, compte);
+  const k = join(RACINE_STUDIO, compte); // anciens emplacements, vidés au fil de l'étape E
+  const c = join(RACINE_STUDIO, "comptes", compte);
   return {
     /** langues/<code>.json : lien, étiquettes fixes du gabarit, hashtags, slide produit. */
-    langues: join(k, "langues"),
+    langues: join(c, "langues"),
     /** règles de rédaction par langue et règles du type science (Markdown). */
     voix: k,
     /** exemples validés du type memo (slides.json + images d'origine). */
