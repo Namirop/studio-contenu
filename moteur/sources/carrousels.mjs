@@ -116,15 +116,32 @@ export const SchemaLecture = z.object({
   slides: z.array(z.object({ n: z.number().int(), texte: z.string(), role: z.enum(ROLES), visuel: z.string() })),
   derniere_slide_cta: z.boolean(), cta_detail: z.string(), app_mentionnee: z.string(),
 });
-const CONSIGNE_VISION = `Tu lis un carrousel TikTok (photo mode), slides fournies dans l'ordre. Réponds en JSON.
+export const CONSIGNE_VISION = `Tu lis un carrousel TikTok (photo mode), slides fournies dans l'ordre. Réponds en JSON.
 - slides : une entrée par image, dans l'ordre (n = 1, 2, …). "texte" = le texte écrit sur la slide, recopié mot pour mot dans sa langue d'origine (retours à la ligne remplacés par " / "), sans rien inventer ; "" si aucun texte. "role" = rôle de la slide. "visuel" = 3 à 10 mots en français.
 - sujet : le sujet du carrousel en une phrase courte en français.
 - format : la mécanique du carrousel ; format_detail : 1 phrase en français qui précise.
 - style_visuel : 1 phrase en français sur la direction artistique d'ensemble.
-- note_da : la famille de direction artistique en quelques mots (ex. « page claire éditoriale, gravure en encart », « photo plein cadre, texte blanc », « capture d'app sur fond uni », « tableau tier list »), puis ce qui la distingue.
+- note_da : la direction artistique décrite avec tes propres mots, d'après ce que tu vois sur ce carrousel et sans formule toute faite : le fond (couleur, matière), la typographie, le type d'image et sa place dans la slide, puis ce qui distingue ce carrousel.
 - derniere_slide_cta : true si la dernière slide contient une question au lecteur ou un appel à l'action. cta_detail : ce CTA recopié ou résumé, "" sinon.
 - app_mentionnee : nom de toute app/produit mis en avant dans les slides, "" sinon.
 N'invente rien qui n'est pas visible.`;
+
+/** Au-delà de 10 % des lectures, un exemple de la consigne est recopié plutôt que constaté. */
+export const SEUIL_EXEMPLE_RECOPIE = 0.1;
+
+/** Exemples cités entre guillemets « » dans une consigne. */
+export function exemplesDeConsigne(consigne) {
+  return [...consigne.matchAll(/«\s*([^»]+?)\s*»/g)].map((m) => m[1]);
+}
+
+/** Part des lectures (0 à 1) qui recopient chaque exemple de la consigne ; seuls ceux au-dessus de `seuil` sont rendus. */
+export function exemplesRecopies(consigne, notes, seuil = SEUIL_EXEMPLE_RECOPIE) {
+  const n = notes.filter(Boolean).map((x) => x.toLowerCase());
+  if (!n.length) return [];
+  return exemplesDeConsigne(consigne)
+    .map((e) => ({ exemple: e, part: n.filter((x) => x.includes(e.toLowerCase())).length / n.length }))
+    .filter((r) => r.part > seuil);
+}
 
 async function telechargerSlides(bruts, dossier) {
   const taches = bruts.flatMap((p) => (p.slideshowImageLinks ?? []).map((l, i) => ({ u: l.downloadLink ?? l.tiktokLink, f: join(dossier, p.authorMeta.name, String(p.id), `${String(i + 1).padStart(2, "0")}.jpg`) })));
@@ -217,6 +234,8 @@ export async function rejouer({ compte = "kairn", dryRun = true, aujourdhui = ne
       p.texteCouverture = p.lecture?.slides?.[0]?.texte ?? null;
     }
   }));
+  for (const r of exemplesRecopies(CONSIGNE_VISION, posts.map((p) => p.lecture?.note_da)))
+    console.log(`  attention : « ${r.exemple} » recopié dans ${Math.round(100 * r.part)} % des lectures (consigne à revoir)`);
   const top = [...posts].filter((p) => p.rapport != null && p.metriques.commentaires > 0).sort((a, b) => b.rapport - a.rapport).slice(0, veille.commentaires.posts);
   const estC = top.length * veille.commentaires.par_post * PRIX.commentaire + PRIX.run;
   if (top.length && depense + estC <= plafond) {
