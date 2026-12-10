@@ -26,7 +26,7 @@ test("resoudreProjet : chemins de cheminsBanc ; projet absent ou nom invalide re
     const attendu = cheminsBanc("kairn", racine);
     mkdirSync(attendu.dir, { recursive: true });
     writeFileSync(join(attendu.dir, "config.json"), "{}");
-    mkdirSync(join(dossierBancs(racine), "brouillon"), { recursive: true }); // sans config.json : pas un projet
+    mkdirSync(cheminsBanc("brouillon", racine).dir, { recursive: true }); // sans config.json : pas un projet
     const p = resoudreProjet("kairn", racine);
     assert.deepEqual(p, { nom: "kairn", ...attendu });
     assert.deepEqual(listerProjets(racine), ["kairn"]);

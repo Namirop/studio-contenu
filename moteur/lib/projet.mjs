@@ -31,7 +31,7 @@ export function sansOptionProjet(argv) {
 export function listerProjets(racine = RACINE_STUDIO) {
   const dir = dossierBancs(racine);
   if (!existsSync(dir)) return [];
-  return readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(join(dir, d.name, "config.json"))).map((d) => d.name);
+  return readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(join(cheminsBanc(d.name, racine).dir, "config.json"))).map((d) => d.name);
 }
 
 /** Chemins d'un projet (voir cheminsBanc). Lève si le nom est invalide ou si son config.json manque. */

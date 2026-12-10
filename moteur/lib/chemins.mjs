@@ -47,7 +47,7 @@ export function cheminsCompte(compte = "kairn") {
     /** carrousels rendus, par langue : <langue>/<date>-<sujet>/, hors git. */
     sorties: join(RACINE_STUDIO, "donnees", "sorties", compte),
     /** voix et affirmations autorisées du produit (générateur de scripts). */
-    produit: join(RACINE_STUDIO, "moteur", "projets", compte, "kairn.json"),
+    produit: join(c, "regles", "kairn.json"),
   };
 }
 
@@ -62,13 +62,13 @@ export function dossierLots(compte = "kairn") {
  * `racine` ne sert qu'aux tests.
  */
 export function cheminsBanc(nom, racine = RACINE_STUDIO) {
-  const dir = join(racine, "moteur", "projets", nom);
-  return { dir, rapportsDir: join(dir, "rapports"), livrablesDir: join(dir, "donnees"), dataDir: join(dir, "donnees") };
+  const dir = join(racine, "comptes", nom, "banc");
+  return { dir, rapportsDir: join(dir, "rapports"), livrablesDir: join(dir, "livrables"), dataDir: join(racine, "donnees", "banc", nom) };
 }
 
-/** Dossier où chercher les bancs (un sous-dossier par compte, qui porte un config.json). */
+/** Dossier où chercher les bancs : un compte a un banc si cheminsBanc(compte).dir porte un config.json. */
 export function dossierBancs(racine = RACINE_STUDIO) {
-  return join(racine, "moteur", "projets");
+  return join(racine, "comptes");
 }
 
 /**
