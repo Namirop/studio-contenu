@@ -1,7 +1,7 @@
 # Carrousels TikTok : ce qui marche, ce qui fait commenter, ce qu'on en tire pour Kairn
 
 Analyse du 12/10/2026. Planches de chaque post gagnant ou pertinent : [`index.html`](index.html).
-Données brutes et scripts : `moteur/tmp/analyse-complete/`.
+Données brutes : `donnees/brut/carrousels/2026-10/` (hors git) ; scripts : `moteur/sources/carrousels/ancien/`.
 
 ## En bref
 
@@ -80,7 +80,7 @@ avec le texte des slides et la légende en contexte. Les pseudos sont retirés p
 | OpenRouter | classement des commentaires, 75 posts | 0,42 $ |
 | **OpenRouter total** | confirmé par l'usage du jour de la clé (1,10 $) | **1,10 $** (plafond 2 $) |
 
-Le compteur `moteur/tmp/analyse-commentaires/couts.json` est à jour (runs marqués
+Le compteur `donnees/brut/carrousels/2026-10/commentaires-amont/couts.json` est à jour (runs marqués
 `phase: analyse-complete`). Crédit Apify restant sur le cycle : 1,72 $.
 
 ## 2. Engagement par compte et par tranche de vues

@@ -33,5 +33,4 @@ export const A_SAUVEGARDER = [
   { dossier: "moteur/donnees", classe: "regenerable-payant" },
   { dossier: "moteur/fiches", classe: "regenerable-payant" },
   { dossier: "moteur/rapports", classe: "regenerable-payant" },
-  { dossier: "moteur/tmp/analyse-complete", classe: "regenerable-payant", exclure: ["images", "test-235b", "test-30b"] },
 ].map((s) => ({ ...s, chemin: join(RACINE_STUDIO, ...s.dossier.split("/")) }));
