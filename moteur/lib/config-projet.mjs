@@ -1,5 +1,5 @@
 // moteur/lib/config-projet.mjs
-// Config du moteur, propre à chaque projet (projets/<nom>/config.json), et clés dédiées (partagées). Réutilise chargerEnv de la veille (mêmes
+// Config du moteur, propre à chaque projet (comptes/<nom>/banc/config.json), et clés dédiées (partagées). Réutilise chargerEnv de la veille (mêmes
 // fichiers .env, même précédence), mais lit sa propre clé modèle : MOTEUR_OPENROUTER_API_KEY.
 // Tous les modèles du banc passent par OpenRouter ; jamais de repli sur une clé de l'app.
 
@@ -121,7 +121,7 @@ const Config = z.object({
   }),
 });
 
-/** Lit et valide `<dossier>/config.json` (dossier du projet : projets/<nom>/). */
+/** Lit et valide `<dossier>/config.json` (dossier du projet : comptes/<nom>/banc/). */
 // Projet « format » (ex. projets/lapiedetective) : un FORMAT définit le périmètre, pas une niche (pas de
 // filtre de niche ni de banc Phase 0). Pipeline : moteur/lib/format.mjs. `pilote` réutilise les
 // fonctions de Kairn (chargerPiloteCompte, enrichir…) : `pilote.createurs` = `comptes` (injecté).
@@ -192,7 +192,7 @@ const ENV = { openrouter: "MOTEUR_OPENROUTER_API_KEY", gemini: "MOTEUR_GEMINI_AP
 
 /**
  * Charge les clés utiles au banc. `chargerEnv` (partagé avec la veille) lit veille/.env puis
- * ../commun/.env sans écraser une variable déjà posée ; on lui passe la racine de la veille
+ * .env (racine du studio) sans écraser une variable déjà posée ; on lui passe la racine de la veille
  * (parent de moteur/) pour viser les bons fichiers. Apify et Groq sont partagés ; la seule clé
  * propre au moteur est MOTEUR_OPENROUTER_API_KEY (Gemini seulement si OpenRouter ne sert pas la
  * vidéo native). Le socle tourne sans aucune clé modèle : elles ne sont exigées qu'à l'émission.
@@ -214,7 +214,7 @@ export function exigerCle(cles, nom) {
   if (!valeur) {
     const env = ENV[nom] ?? nom;
     throw new Error(
-      `Clé ${env} absente. Ajoute-la dans ../commun/.env (clé OpenRouter dédiée, ` +
+      `Clé ${env} absente. Ajoute-la dans .env (racine du studio) (clé OpenRouter dédiée, ` +
         `limite de crédit 5 $). Aucun repli sur une clé de l'app.`,
     );
   }

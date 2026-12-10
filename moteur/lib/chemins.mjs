@@ -21,7 +21,6 @@ export const POLICES = join(RACINE_STUDIO, "kairn", "polices");
  * langues, voix, règles, DA, plans et historique sont suivis ; sorties, médias et photos perso ne le sont pas.
  */
 export function cheminsCompte(compte = "kairn") {
-  const k = join(RACINE_STUDIO, compte); // anciens emplacements, vidés au fil de l'étape E
   const c = join(RACINE_STUDIO, "comptes", compte);
   return {
     /** langues/<code>.json : lien, étiquettes fixes du gabarit, hashtags, slide produit. */
@@ -72,17 +71,13 @@ export function dossierBancs(racine = RACINE_STUDIO) {
 }
 
 /**
- * Ce que `npm run sauvegarde` copie hors du disque : l'irremplaçable et le régénérable en payant, là où ils vivent
- * aujourd'hui (ils rejoignent donnees/ au lot 1). `exclure` : sous-dossiers jetables ou régénérables gratuitement.
+ * Ce que `npm run sauvegarde` copie hors du disque : donnees/ selon la CLASSE de chaque sous-dossier, et ce
+ * qui n'a pas encore rejoint donnees/ (montage au lot 4, veille au lot 2).
  */
 export const A_SAUVEGARDER = [
   { dossier: "donnees", classe: "selon CLASSE" },
-  { dossier: "kairn/sorties", classe: "irremplacable" },
   { dossier: "kairn/videos", classe: "irremplacable" },
-  { dossier: "kairn/posts", classe: "irremplacable" },
   { dossier: "kairn/montage/inspirations", classe: "irremplacable" },
-  { dossier: "kairn/donnees", classe: "irremplacable" },
-  { dossier: "moteur/projets/kairn/donnees", classe: "regenerable-payant" },
   { dossier: "moteur/donnees", classe: "regenerable-payant" },
   { dossier: "moteur/fiches", classe: "regenerable-payant" },
   { dossier: "moteur/rapports", classe: "regenerable-payant" },

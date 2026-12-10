@@ -179,7 +179,7 @@ export function lireConfig(racine) {
 /**
  * Charge les clés dans process.env, sans écraser une variable déjà définie.
  * Deux fichiers, du plus prioritaire au moins prioritaire : le `.env` local de la veille
- * (surcharges propres au projet), puis `../commun/.env` (clés partagées avec le studio).
+ * (surcharges propres au projet), puis `.env (racine du studio)` (clés partagées avec le studio).
  * process.loadEnvFile n'écrase jamais une variable déjà posée, donc une variable de
  * l'environnement (ex. tâche planifiée) prime sur les deux, et le local prime sur le partagé.
  */

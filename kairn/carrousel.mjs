@@ -64,7 +64,7 @@ function contexte({ dryRun = false } = {}) {
   const budget = creerBudget(config.couts.plafondUsdParCarrousel);
   let client = null;
   if (!dryRun) {
-    if (!cles.anthropic) err("ANTHROPIC_API_KEY absente (commun/.env). Nécessaire hors --dry-run.");
+    if (!cles.anthropic) err("ANTHROPIC_API_KEY absente (.env (racine du studio)). Nécessaire hors --dry-run.");
     client = new Anthropic({ apiKey: cles.anthropic });
   }
   return { racine: RACINE, config, cles, prix, budget, client };
@@ -83,7 +83,7 @@ async function choisirImages(carrousel, ctx) {
   const { config, cles } = ctx;
   const science = carrousel.gabarit === "science";
   if (!cles.unsplash && !cles.pexels && !science) {
-    err("aucune clé d'images (UNSPLASH_ACCESS_KEY / PEXELS_API_KEY dans commun/.env).");
+    err("aucune clé d'images (UNSPLASH_ACCESS_KEY / PEXELS_API_KEY dans .env (racine du studio)).");
   }
   const dejaVues = chargerHistorique(RACINE, carrousel.langue);
   for (let i = 0; i < carrousel.slides.length; i++) {

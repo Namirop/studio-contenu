@@ -88,7 +88,7 @@ async function lancerScripts(racineVeille, args) {
   }
   if (!cles.openrouter) { console.error("MOTEUR_OPENROUTER_API_KEY absente. Arrêt."); process.exitCode = 1; return; }
   journaliserCouts(dataDir, { date, lignes: budget.lignes });
-  console.log(`Lot écrit : ${r.cheminMd} (+ registre projets/kairn/donnees/scripts/registre.json). À vérifier : ${r.aVerifier}.`);
+  console.log(`Lot écrit : ${r.cheminMd} (+ registre donnees/banc/kairn/scripts/registre.json). À vérifier : ${r.aVerifier}.`);
   console.log(`Coût réel : ${usd(budget.lignes.modeles)}. Journalisé.`);
   console.log("\n**STOP.** Lot rendu — relis-le avant qu'il tourne.");
 }

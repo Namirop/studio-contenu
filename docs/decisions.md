@@ -44,8 +44,11 @@ le message de commit ou le document cité.
 
 ## Lot 0
 
-- 2026-12-10 — Dépôt distant privé `Namirop/studio-contenu`.
+- 2026-12-10 — Dépôt distant `Namirop/studio-contenu`, laissé public par Romain.
 - 2026-12-10 — `LICENSE` gardé dans l'app (PR Namirop/kairn#67).
 - 2026-12-10 — Code de l'étude des hooks de La Pie archivé (`archive/2026-12/etude-hooks-la-pie/`).
 - 2026-12-10 — `moteur/moteur/` fusionné dans `moteur/` ; collisions renommées `-veille`, `-projet`, `-jeu`.
 - 2026-12-10 — `moteur/lib/chemins.mjs` seul module qui connaît la disposition du dépôt.
+- 2026-12-10 — Banc d'analyse coupé en deux : config, rapports et livrables suivis dans `comptes/<compte>/banc/`, le reste hors git dans `donnees/banc/<compte>/`.
+- 2026-12-10 — Historique des carrousels (images utilisées, sujets traités) suivi par git dans `comptes/kairn/historique/`.
+- 2026-12-10 — Banque d'assets de l'app classée irremplaçable jusqu'à la nouvelle banque d'après la refonte.

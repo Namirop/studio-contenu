@@ -5,7 +5,7 @@
 // code après la réponse : plagiat (8 mots), statistique inventée, promesse hors liste (mots interdits
 // + contrôle Luna oui/non), hook conforme à la catégorie de base (Luna), mention d'accès alternée
 // (essai / bio), phrase kairn variée d'un script à l'autre, longueur ±15 %. Sorties : kairn/lots/lot-AAAA-MM-JJ.md (lisible,
-// traçable) + projets/kairn/donnees/scripts/registre.json (base de la phase 5). Aucun Apify, aucun modèle d'analyse.
+// traçable) + donnees/banc/kairn/scripts/registre.json (base de la phase 5). Aucun Apify, aucun modèle d'analyse.
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -84,7 +84,7 @@ export function utilisable(p) {
 }
 
 const EXCLUS_BASE = new Set(["Recommandation ou offre"]); // ne pas recommander d'œuvres (§4c)
-const BASES_VECU = new Set(["Récit personnel", "Témoignage ou expérience personnelle"]); // vécu : seulement avec projets/kairn/vecu.md
+const BASES_VECU = new Set(["Récit personnel", "Témoignage ou expérience personnelle"]); // vécu : seulement avec comptes/kairn/banc/vecu.md
 const INGREDIENTS_OBLIGATOIRES = ["format:Face caméra gros plan", "promesse:facilite"]; // dans TOUS les scripts (§1)
 // Ingrédients tendance pour « remonter » une base non_concluant à bonne audience (§2 bis). On évite
 // « promesse:eviter_erreur » qui entre en conflit avec la promesse:facilite obligatoire.

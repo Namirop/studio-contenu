@@ -12,13 +12,13 @@ Dépôt privé de production de contenu (remote `Namirop/studio-contenu`). L'app
 | Tu touches… | Lis d'abord |
 |---|---|
 | la veille (`moteur/veille.mjs`, `moteur/lib/sources/`) | `README.md` § Moteur, `docs/regles/couts.md` |
-| l'analyse par projet (`moteur/banc.mjs`, `moteur/projets/`) | `README.md` § Moteur, `docs/regles/couts.md` |
+| l'analyse par projet (`moteur/banc.mjs`, `comptes/kairn/banc/`) | `README.md` § Moteur, `docs/regles/couts.md` |
 | les scripts face caméra (`veille.mjs scripts`, `moteur/lib/generateur.mjs`) | `README.md` § Moteur |
-| un carrousel (`kairn/carrousel.mjs`, `kairn/lib/`) | `README.md` § Carrousels, `kairn/regles-redaction.<langue>.md` |
-| un carrousel science | en plus : `kairn/regles-science.md`, `kairn/science/references.json` |
+| un carrousel (`kairn/carrousel.mjs`, `kairn/lib/`) | `README.md` § Carrousels, `comptes/kairn/voix/regles-redaction.<langue>.md` |
+| un carrousel science | en plus : `comptes/kairn/voix/regles-science.md`, `comptes/kairn/regles/references.json` |
 | le montage (`kairn/montage/`, `moteur/montage/a-integrer/`) | `moteur/montage/a-integrer/README.md` |
-| un chemin entre dossiers (`commun/`, `kairn/`, `moteur/`) | `moteur/lib/chemins.mjs` : seul endroit qui le connaît |
-| des clés API | `commun/.env.example` (noms et rôles) ; jamais le `.env` lui-même |
+| un chemin entre dossiers (`comptes/`, `donnees/`, `kairn/`, `moteur/`) | `moteur/lib/chemins.mjs` : seul endroit qui le connaît |
+| des clés API | `.env.example` (noms et rôles) ; jamais le `.env` lui-même |
 | des données lourdes, la sauvegarde | `docs/regles/donnees.md` |
 | un doc | `docs/regles/README.md`, puis `npm run docs:check` |
 | le plan en cours | `PLAN-2026-12.md` (validé), `CADRAGE-2026-12.md`, `DIAGNOSTIC-2026-12.md` |

@@ -20,11 +20,11 @@ export const CARTE = {
   "CLAUDE.md": ["moteur/lib/chemins.mjs", "package.json", ".gitignore"],
   "README.md": [
     "package.json", "moteur/package.json", "kairn/package.json", "moteur/veille.mjs", "moteur/banc.mjs",
-    "kairn/carrousel.mjs", "commun/.env.example", "moteur/lib/chemins.mjs", "moteur/lib/sources/",
+    "kairn/carrousel.mjs", ".env.example", "moteur/lib/chemins.mjs", "moteur/lib/sources/",
   ],
   "docs/regles/README.md": ["moteur/outils/docs-check.mjs", "moteur/outils/docs.mjs"],
   "docs/regles/couts.md": [
-    "moteur/config.json", "moteur/projets/*/config.json", "kairn/config.json", "moteur/lib/budget-veille.mjs",
+    "moteur/config.json", "comptes/*/banc/config.json", "kairn/config.json", "moteur/lib/budget-veille.mjs",
     "moteur/lib/budget-projet.mjs", "kairn/lib/budget.mjs",
   ],
   "docs/regles/donnees.md": [".gitignore", "donnees/README.md", "moteur/outils/sauvegarde.mjs", "moteur/outils/donnees-check.mjs"],

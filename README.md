@@ -14,7 +14,7 @@ Prérequis : Node 22 ou plus, Python 3.10 ou plus (bibliothèque standard), `ffm
 dans le `PATH`.
 
 ```bash
-cp commun/.env.example commun/.env       # puis renseigner les clés (noms et rôles dans le fichier)
+cp .env.example .env                     # puis renseigner les clés (noms et rôles dans le fichier)
 npm install --prefix moteur
 npm install --prefix kairn
 (cd kairn && npx playwright install chromium)
@@ -27,11 +27,10 @@ npm test                                     # tests du moteur et des carrousels
 | Dossier | Contenu | Git |
 |---|---|---|
 | `moteur/` | veille, analyse par projet, générateur de scripts, outils | suivi |
-| `kairn/` | carrousels Kairn (code et données de compte), montage, lots de scripts | suivi, sorties hors git |
-| `commun/` | `.env` partagé (hors git), `.env.example`, banque de captures de l'app | `.env.example` seul |
-| `comptes/` | données de compte (rempli au lot 1) | suivi |
+| `kairn/` | code des carrousels Kairn, montage, polices | suivi, polices et médias hors git |
+| `comptes/` | données de compte : langues, voix, règles, DA, plans, historique, banc | suivi, photos perso hors git |
 | `savoir/` | base de savoir partagée, écrite par script (lot 2) | suivi |
-| `donnees/` | données lourdes, classées (lot 1) | hors git |
+| `donnees/` | données lourdes classées : sorties, médias, banque d'assets, banc, collectes | hors git |
 | `docs/` | règles, journal des décisions, reste à faire | suivi |
 | `archive/` | docs de chantier clos et code retiré, par mois | suivi |
 
@@ -41,9 +40,9 @@ disposition.
 
 ## Clés
 
-Toutes dans `commun/.env`, documentées par nom, rôle et caractère obligatoire dans
-`commun/.env.example`. Ordre de chargement : variable d'environnement déjà posée, puis `.env` local du
-dossier lancé, puis `commun/.env`. L'app Kairn garde son propre `.env`.
+Toutes dans le `.env` de la racine (hors git), documentées par nom, rôle et caractère obligatoire
+dans `.env.example`. Ordre de chargement : variable d'environnement déjà posée, puis `.env` local du
+dossier lancé, puis le `.env` de la racine. L'app Kairn garde son propre `.env`.
 
 ## Moteur
 
@@ -75,9 +74,10 @@ dans `SOURCES` de `veille.mjs`.
 
 ### Analyse par projet
 
-`banc.mjs` travaille sur un projet, `projets/<nom>/` : `config.json` (niche, comptes suivis,
-plafonds), `donnees/` (grille validée, collecte, analyses, bibliothèque, coûts), `rapports/`.
-Le projet par défaut est `kairn`.
+`banc.mjs` travaille sur le banc d'un compte : `comptes/<nom>/banc/` porte `config.json` (niche,
+comptes suivis, plafonds), `rapports/` et `livrables/` (jeu figé, grille or, commentaires du jeu) ;
+le reste (collecte, analyses, cache, coûts) vit hors git dans `donnees/banc/<nom>/`. Le projet par
+défaut est `kairn`.
 
 ```bash
 node banc.mjs etat                      # état et budget du projet, sans appel
@@ -93,8 +93,8 @@ Un projet de type « format » (`"type": "format"`) passe par `node banc.mjs for
 node veille.mjs scripts --dry-run       # générateur de lots de scripts (projet kairn)
 ```
 
-Le générateur (`lib/generateur.mjs`, voix dans `projets/kairn/kairn.json`) écrit les lots lisibles dans
-`kairn/lots/`.
+Le générateur (`lib/generateur.mjs`, voix dans `comptes/kairn/regles/kairn.json`) écrit les lots
+lisibles dans `comptes/kairn/plans/lots/`.
 
 ### Tâche planifiée
 
@@ -116,10 +116,10 @@ Deux paramètres indépendants :
 
 ```bash
 node carrousel.mjs rediger --sujet "..." [--cible "..."] [--nb 4] [--lang en] [--type science]
-node carrousel.mjs images "sorties/<langue>/<dossier>"         # images + rendu du texte validé
+node carrousel.mjs images <dossier de sortie>                   # images + rendu du texte validé
 node carrousel.mjs generer mon-texte.json                       # texte fourni → images si besoin + rendu
-node carrousel.mjs remplacer "sorties/<langue>/<dossier>" --slide 3 --candidate 2
-node carrousel.mjs animer "sorties/<langue>/<dossier>" --irm     # couverture animée TikTok
+node carrousel.mjs remplacer <dossier de sortie> --slide 3 --candidate 2
+node carrousel.mjs animer <dossier de sortie> --irm             # couverture animée TikTok
 ```
 
 `rediger` s'arrête après le texte pour validation ; `--continuer` enchaîne. Si chaque slide a déjà
@@ -128,16 +128,16 @@ une image locale, `generer` rend sans appel payant. Options communes : `--format
 
 ### Sortie
 
-`kairn/sorties/<langue>/AAAA-MM-JJ-<sujet>/` : `tiktok/` et `instagram/` (les PNG), `slides.json`
-(état complet), `description.txt` (légende), `sources.md` (type science), `credits.txt`,
-`planche.html` (slides et candidates), `fonds/`. L'historique par langue
-(`kairn/donnees/<langue>/`) empêche de réutiliser une image et donne à la rédaction les sujets déjà
-traités.
+`donnees/sorties/kairn/<langue>/AAAA-MM-JJ-<sujet>/` (hors git) : `tiktok/` et `instagram/` (les
+PNG), `slides.json` (état complet, chemins absolus des fonds), `description.txt` (légende),
+`sources.md` (type science), `credits.txt`, `planche.html` (slides et candidates), `fonds/`.
+L'historique par langue (`comptes/kairn/historique/<langue>/`, suivi) empêche de réutiliser une
+image et donne à la rédaction les sujets déjà traités.
 
 ### Rigueur du type science
 
-- `science/references.json` est une bibliographie fermée : ce que chaque référence établit, ses
-  limites, ses seuls chiffres citables. `node scripts/verifier-references.mjs` vérifie les DOI
+- `comptes/kairn/regles/references.json` est une bibliographie fermée : ce que chaque référence
+  établit, ses limites, ses seuls chiffres citables. `node scripts/verifier-references.mjs` vérifie les DOI
   auprès de Crossref.
 - `lib/references.mjs` refuse une référence inconnue, un chiffre hors bibliographie, un neuromythe,
   et signale une slide produit mal placée. Une erreur relance la rédaction et bloque `images`.
@@ -148,11 +148,11 @@ traités.
 ### Direction artistique et rédaction
 
 - `lib/da.mjs` et `lib/da-science.mjs` font foi pour les couleurs, polices et tailles ;
-  `exemples/DA.md` les décrit.
-- `regles-redaction.fr.md`, `regles-redaction.en.md` : la voix par langue ; `regles-science.md` :
-  structure et rigueur du type science.
-- `langues/<langue>.json` : lien, étiquettes, hashtags, captures de la slide produit (lues dans
-  `commun/assets/`).
+  `comptes/kairn/da/DA.md` les décrit.
+- `comptes/kairn/voix/` : `regles-redaction.fr.md`, `regles-redaction.en.md` (la voix par langue),
+  `regles-science.md` (structure et rigueur du type science), `exemples/memo/` (exemples validés).
+- `comptes/kairn/langues/<langue>.json` : lien, étiquettes, hashtags, captures de la slide produit
+  (lues dans `donnees/assets/kairn/`).
 
 ## Montage
 

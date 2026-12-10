@@ -1,7 +1,7 @@
 // moteur/lib/media.mjs
 // Télécharge les fichiers du jeu : vidéos (URL résolue par la source via apidojo, secours
 // clockworks — appel Apify DANS lib/sources) et images de carrousels (store Apify, jeton requis).
-// Les fichiers vidéo sont conservés pour toute la phase (§3) sous projets/<nom>/donnees/{videos,images}/.
+// Les fichiers vidéo sont conservés pour toute la phase (§3) sous donnees/banc/<nom>/{videos,images}/.
 
 import { createWriteStream, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";

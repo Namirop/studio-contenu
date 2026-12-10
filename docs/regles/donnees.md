@@ -19,8 +19,8 @@ le régénérable payant restent hors git et partent en sauvegarde.
 ## Ce que git ne suit pas
 
 - les secrets : tout fichier `.env`, seuls les `.env.example` sont suivis ;
-- les médias : vidéos, images téléchargées, sorties rendues, banque de captures (`commun/assets/`,
-  manifeste excepté) ;
+- les médias de montage restés dans `kairn/` (vidéos, audio, inspirations) et les polices ;
+- les photos perso (`comptes/*/photos-perso/`, mode d'emploi excepté) ;
 - les dépendances et les caches ;
 - `donnees/`, sauf son `README.md`.
 
@@ -29,7 +29,9 @@ Le détail est dans `.gitignore`, rangé en blocs qui disent pourquoi. Aucun fic
 
 ## Dossier `donnees/`
 
-Destination des données lourdes à partir du lot 1. Chaque sous-dossier porte un fichier `CLASSE` qui
+Données lourdes : `sorties/` (carrousels rendus, par compte), `medias/` (couvertures préparées, clips
+sources), `assets/` (banque de captures de l'app), `banc/` (données du banc hors livrables), `brut/`
+(collectes et analyses). Chaque sous-dossier porte un fichier `CLASSE` qui
 contient un des quatre mots : `jetable`, `regenerable-gratuit`, `regenerable-payant`, `irremplacable`.
 `npm run donnees:check` refuse un sous-dossier sans classe valide (`moteur/outils/donnees-check.mjs`).
 

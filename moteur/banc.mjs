@@ -2,7 +2,7 @@
 // Banc coût/qualité (Phase 0). Point d'entrée. Par défaut --dry-run (aucun appel payant) ;
 // --emettre pour dépenser. Commandes : « etat » (défaut), « collecte ». Les tâches modèles
 // T1–T4 arrivent aux commits suivants. Voir archive/2026-10/moteur-docs/phase-0-benchmark.md.
-// --projet <nom> (« kairn » par défaut) : config, données et rapports de projets/<nom>/ (moteur/lib/projet.mjs).
+// --projet <nom> (« kairn » par défaut) : config, données et rapports de comptes/<nom>/banc/ (moteur/lib/projet.mjs).
 
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -36,7 +36,7 @@ import { clesApify, creditApify, creerGestionnaireCles } from "./lib/apify-cles.
 
 const racine = dirname(fileURLToPath(import.meta.url));
 const veilleRacine = racine;
-// Projet visé : tout ce qui est propre à la niche vit sous projets/<nom>/ ; les clés restent partagées.
+// Projet visé : tout ce qui est propre à la niche vit sous comptes/<nom>/banc/ ; les clés restent partagées.
 const projet = resoudreProjet(nomProjet(process.argv.slice(2)));
 const dataDir = projet.dataDir;
 const livrablesDir = projet.livrablesDir; // jeu figé, grille or, commentaires du jeu (suivis par git)
@@ -107,7 +107,7 @@ async function collecte({ config, cles, dryRun }) {
     return;
   }
   if (!cles.apify) {
-    console.error("APIFY_TOKEN absent de ../commun/.env : collecte impossible. Arrêt.");
+    console.error("APIFY_TOKEN absent de .env (racine du studio) : collecte impossible. Arrêt.");
     process.exitCode = 1;
     return;
   }
@@ -284,7 +284,7 @@ async function niveau1({ config, cles, dryRun }) {
 }
 
 /**
- * Arrêt A (fiche §10) : écrit projets/<nom>/rapports/arret-a-pilote.md (profils, collecte, niche/hors niche après
+ * Arrêt A (fiche §10) : écrit comptes/<nom>/banc/rapports/arret-a-pilote.md (profils, collecte, niche/hors niche après
  * Niveau 1, contrastés, écart pré-filtre/Niveau 1) et affiche le dry-run chiffré du reste + le point
  * budget Apify. Gratuit : ne fait que lire les données déjà produites.
  */
@@ -354,7 +354,7 @@ async function niveau4({ config, cles, dryRun }) {
   console.log(`Coût : Apify ${usd(budget.lignes.apify)}, modèles ${usd(budget.lignes.modeles)}. Journalisé.`);
 }
 
-/** Grille passe 1 (fiche §6, Arrêt B) : construit la grille (Sonnet 5.5) → projets/<nom>/rapports/grille-<version>.md. */
+/** Grille passe 1 (fiche §6, Arrêt B) : construit la grille (Sonnet 5.5) → comptes/<nom>/banc/rapports/grille-<version>.md. */
 async function grille({ config, cles, dryRun }) {
   const date = aujourdhui();
   const budget = creerBudget(config.plafonds, lireCumuls(dataDir, date));
@@ -403,9 +403,9 @@ async function passe2({ config, cles, dryRun }) {
   console.log(`\nCoût modèles : ${usd(budget.lignes.modeles)}. Sorties dans sorties/passe2.json. Journalisé.`);
 }
 
-/** Arrêt C (fiche §10) : écrit projets/<nom>/rapports/rapport-grosse-passe.md (classement, lifts, 30 vs 50, coût, projection). */
+/** Arrêt C (fiche §10) : écrit comptes/<nom>/banc/rapports/rapport-grosse-passe.md (classement, lifts, 30 vs 50, coût, projection). */
 /**
- * Collecte des métadonnées des comptes candidats (projets/<nom>/donnees/candidats.json) pour le filtre §4.2,
+ * Collecte des métadonnées des comptes candidats (donnees/banc/<nom>/candidats.json) pour le filtre §4.2,
  * en multi-clés (ordre config.apify.ordreCles), avec bascule sur quota épuisé. Crédit de chaque clé
  * affiché au dry-run. Coût journalisé par clé dans couts.json.
  */
@@ -460,7 +460,7 @@ async function chercherCandidats({ config, dryRun }) {
 /**
  * Filtre §4.2 des candidats déjà collectés (langue ≥ 70 % FR + part dans la niche 60/30), puis
  * sélection équilibrée de ~20 comptes retenus entre sous-niches. N'utilise que des modèles (Luna),
- * pas d'Apify (métadonnées déjà en cache). Écrit projets/<nom>/donnees/roster-grosse-passe.json.
+ * pas d'Apify (métadonnées déjà en cache). Écrit donnees/banc/<nom>/roster-grosse-passe.json.
  */
 async function filtreCandidats({ config, cles, dryRun }) {
   const dossier = join(dataDir, "candidats-collecte");
@@ -968,7 +968,7 @@ async function lancerFormat({ config, cles, dryRun }) {
     mkdirSync(projet.rapportsDir, { recursive: true });
     writeFileSync(join(projet.rapportsDir, `grille-${config.grille.version}.md`), F.rendreGrilleMd(g, config));
     console.log(`[grille] ${g.deja ? "déjà faite" : "écrite"} : ${g.nContenus} vidéos, coût ${usd(g.coutUsd ?? 0)}.`);
-    // Grille validée (gratuit) : corrections de Romain (projets/<nom>/corrections-grille-<version>.json)
+    // Grille validée (gratuit) : corrections de Romain (comptes/<nom>/banc/corrections-grille-<version>.json)
     // appliquées à la passe 1 → donnees/grille-validee.json, base de la passe 2.
     const fc = join(projet.dir, `corrections-grille-${config.grille.version}.json`);
     if (existsSync(fc)) {
@@ -986,7 +986,7 @@ async function lancerFormat({ config, cles, dryRun }) {
     const cj = JSON.parse(readFileSync(join(dataDir, "couts.json"), "utf8"));
     const couts = { apify: c.apify, openrouter: c.openrouter, modeles: cj.reduce((s, e) => s + (e.modeles ?? 0), 0), groq: cj.reduce((s, e) => s + (e.groq ?? 0), 0) };
     const chemin = join(projet.rapportsDir, "arret-1.md");
-    // Premières vidéos (métadonnées) et points à noter rédigés (projets/<nom>/notes-arret1.json, versionné).
+    // Premières vidéos (métadonnées) et points à noter rédigés (comptes/<nom>/banc/notes-arret1.json, versionné).
     const dirPrem = join(dataDir, "premieres");
     const premieresParCompte = existsSync(dirPrem) ? Object.fromEntries(readdirSync(dirPrem).filter((f) => f.endsWith(".json")).map((f) => { const o = JSON.parse(readFileSync(join(dirPrem, f), "utf8")); return [o.compte, o]; })) : {};
     const fNotes = join(projet.dir, "notes-arret1.json");

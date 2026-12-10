@@ -1,5 +1,5 @@
 // lib/config.mjs
-// Lecture/validation de config.json et chargement des clés (.env local puis ../commun/.env).
+// Lecture/validation de config.json et chargement des clés (.env local puis .env (racine du studio)).
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -57,7 +57,7 @@ export function lireConfig(racine) {
 /**
  * Charge les clés dans process.env sans écraser une variable déjà posée.
  * Ordre de priorité : variable d'environnement déjà définie > `.env` local du studio >
- * `../commun/.env` (partagé avec la veille). Voir la même logique dans veille/lib/config.mjs.
+ * `.env (racine du studio)` (partagé avec la veille). Voir la même logique dans veille/lib/config.mjs.
  */
 export function chargerEnv(racine) {
   for (const chemin of [join(racine, ".env"), ENV_PARTAGE]) {

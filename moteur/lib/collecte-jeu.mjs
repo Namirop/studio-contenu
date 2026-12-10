@@ -2,7 +2,7 @@
 // Collecte du jeu du banc, UNIQUEMENT via lib/sources (format commun depuisTiktok) — aucun appel
 // Apify direct ici, pour qu'on puisse changer d'outil de collecte sans toucher au moteur. Plafond
 // dur (config.collecte.plafondApifyUsd) tenu par le budget (reste passé en plafond de run) et par
-// le disjoncteur (+50 % sur une étape). Tout le brut est sauvé sous projets/<nom>/donnees/collecte/ pour
+// le disjoncteur (+50 % sur une étape). Tout le brut est sauvé sous donnees/banc/<nom>/collecte/ pour
 // relancer l'analyse sans repayer la collecte.
 
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -101,7 +101,7 @@ export function detecterEpinglees(bruts) {
 
 /**
  * Lance les appels du plan dans l'ordre, en tenant le budget et le disjoncteur. Sauve chaque
- * résultat (brut + format commun) sous projets/<nom>/donnees/collecte/. En dry-run, n'appelle rien et
+ * résultat (brut + format commun) sous donnees/banc/<nom>/collecte/. En dry-run, n'appelle rien et
  * rend seulement le journal estimé.
  */
 export async function executerCollecte({ dataDir, config, prixTiktok, cles, budget, disjoncteur, aujourdhui, dryRun }) {

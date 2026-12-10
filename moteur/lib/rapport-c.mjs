@@ -249,7 +249,7 @@ export function formaterRapportC(data, config, extra = {}) {
   return L.join("\n");
 }
 
-/** Écrit le rapport grosse passe (rapport-grosse-passe.md par défaut, dans projets/<nom>/rapports/). */
+/** Écrit le rapport grosse passe (rapport-grosse-passe.md par défaut, dans comptes/<nom>/banc/rapports/). */
 export function ecrireRapportC({ dataDir, config, docsDir, extra, fichier = "rapport-grosse-passe.md" }) {
   const data = rassembler(dataDir, config);
   const md = formaterRapportC(data, config, extra);
