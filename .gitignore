@@ -33,6 +33,7 @@ kairn/photos-perso/*
 # Config d'assistant IA propre à la machine (le CLAUDE.md de reprise reste, lui, versionné).
 .mcp.json
 .claude/
+CLAUDE.local.md
 
 # commun/assets : banque d'assets générée depuis kairn/code (scripts/assets/).
 # Les PNG et MP4 se régénèrent — hors dépôt. Seul le manifeste est versionné.
