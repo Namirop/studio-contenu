@@ -18,3 +18,20 @@ export function dossierLots(compte = "kairn") {
   return join(RACINE_STUDIO, compte, "lots");
 }
 
+/**
+ * Ce que `npm run sauvegarde` copie hors du disque : l'irremplaçable et le régénérable en payant, là où ils vivent
+ * aujourd'hui (ils rejoignent donnees/ au lot 1). `exclure` : sous-dossiers jetables ou régénérables gratuitement.
+ */
+export const A_SAUVEGARDER = [
+  { dossier: "donnees", classe: "selon CLASSE" },
+  { dossier: "kairn/sorties", classe: "irremplacable" },
+  { dossier: "kairn/videos", classe: "irremplacable" },
+  { dossier: "kairn/posts", classe: "irremplacable" },
+  { dossier: "kairn/montage/inspirations", classe: "irremplacable" },
+  { dossier: "kairn/donnees", classe: "irremplacable" },
+  { dossier: "moteur/projets/kairn/donnees", classe: "regenerable-payant" },
+  { dossier: "moteur/donnees", classe: "regenerable-payant" },
+  { dossier: "moteur/fiches", classe: "regenerable-payant" },
+  { dossier: "moteur/rapports", classe: "regenerable-payant" },
+  { dossier: "moteur/tmp/analyse-complete", classe: "regenerable-payant", exclure: ["images", "test-235b", "test-30b"] },
+].map((s) => ({ ...s, chemin: join(RACINE_STUDIO, ...s.dossier.split("/")) }));

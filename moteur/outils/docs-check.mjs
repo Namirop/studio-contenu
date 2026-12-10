@@ -27,7 +27,7 @@ export const CARTE = {
     "moteur/config.json", "moteur/projets/*/config.json", "kairn/config.json", "moteur/lib/budget-veille.mjs",
     "moteur/lib/budget-projet.mjs", "kairn/lib/budget.mjs",
   ],
-  "docs/regles/donnees.md": [".gitignore", "donnees/README.md"],
+  "docs/regles/donnees.md": [".gitignore", "donnees/README.md", "moteur/outils/sauvegarde.mjs", "moteur/outils/donnees-check.mjs"],
   "docs/decisions.md": [],
   "docs/a-faire.md": [],
   "PLAN-2026-12.md": [],

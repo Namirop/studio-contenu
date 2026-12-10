@@ -10,6 +10,8 @@
   },
   "scripts": {
     "test": "npm test --prefix moteur && npm test --prefix kairn",
-    "docs:check": "node moteur/outils/docs-check.mjs"
+    "docs:check": "node moteur/outils/docs-check.mjs",
+    "donnees:check": "node moteur/outils/donnees-check.mjs",
+    "sauvegarde": "node moteur/outils/sauvegarde.mjs"
   }
 }

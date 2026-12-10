@@ -31,3 +31,12 @@ Le détail est dans `.gitignore`, rangé en blocs qui disent pourquoi. Aucun fic
 
 Destination des données lourdes à partir du lot 1. Chaque sous-dossier porte un fichier `CLASSE` qui
 contient un des quatre mots : `jetable`, `regenerable-gratuit`, `regenerable-payant`, `irremplacable`.
+`npm run donnees:check` refuse un sous-dossier sans classe valide (`moteur/outils/donnees-check.mjs`).
+
+## Sauvegarde
+
+`npm run sauvegarde -- --vers <dossier>` copie hors du disque l'irremplaçable et le régénérable en
+payant ; `--a-blanc` liste ce qui partirait sans rien copier. La liste des dossiers est
+`A_SAUVEGARDER` dans `moteur/lib/chemins.mjs` ; dans `donnees/`, la classe de chaque sous-dossier
+décide. La copie se fait sans purge : un fichier supprimé dans le studio reste dans la sauvegarde.
+La destination est le disque dur externe de Romain.

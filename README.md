@@ -163,8 +163,10 @@ archivés attend son intégration dans `moteur/montage/a-integrer/`.
 ## Tests et contrôles
 
 ```bash
-npm test             # tests du moteur puis des carrousels
-npm run docs:check   # docs : en-tête role:, chemins cités, scripts npm cités, budgets de lignes
+npm test                                         # tests du moteur puis des carrousels
+npm run docs:check                               # docs : role:, chemins et scripts cités, budgets
+npm run donnees:check                            # chaque sous-dossier de donnees/ a sa CLASSE
+npm run sauvegarde -- --vers <dossier> --a-blanc # ce que la sauvegarde copierait ; sans --a-blanc, copie
 ```
 
 ## Docs
