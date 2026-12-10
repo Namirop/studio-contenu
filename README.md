@@ -122,6 +122,8 @@ node carrousel.mjs remplacer <dossier de sortie> --slide 3 --candidate 2
 node carrousel.mjs animer <dossier de sortie> --irm             # couverture animée TikTok
 ```
 
+Rédaction et classement passent par `claude -p` sur l'abonnement (0 $) ; l'API (`ANTHROPIC_API_KEY`) sert de
+secours si la CLI échoue. Réglage : `moteur` dans `moteur/carrousels/config.json` (`cli` ou `api`).
 `rediger` s'arrête après le texte pour validation ; `--continuer` enchaîne. Si chaque slide a déjà
 une image locale, `generer` rend sans appel payant. Options communes : `--formats tiktok,instagram`,
 `--dry-run`, `--forcer` (passe outre le contrôle de rigueur, à éviter).

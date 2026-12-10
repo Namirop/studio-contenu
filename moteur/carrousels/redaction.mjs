@@ -16,6 +16,7 @@ import { validerCarrousel } from "./gabarit.mjs";
 import { biblioPourPrompt, controlerScience, referencesCitees } from "./references.mjs";
 import { cheminsCompte } from "../lib/chemins.mjs";
 import { lireCompte } from "../lib/compte.mjs";
+import { appelCli, cliDisponible, conversationEnConsigne } from "../lib/claude-cli.mjs";
 import { slideProduit } from "../lib/produit.mjs";
 
 const C = cheminsCompte("kairn");
@@ -76,7 +77,24 @@ export function insererAvantHashtags(description, ligne) {
   return `${m[1].trimEnd()}\n\n${ligne}\n\n${m[2].trim()}`;
 }
 
-async function appelClaude({ systeme, messages }, { client, config, prix, budget }, quoi) {
+/**
+ * Un appel de rédaction : `claude -p` sur l'abonnement si config.moteur.redaction = cli, l'API en secours (ou si
+ * moteur = api). `ctx.appelCli` remplace la CLI dans les tests.
+ */
+async function appelClaude({ systeme, messages }, ctx, quoi) {
+  const { client, config, prix, budget } = ctx;
+  const cli = ctx.appelCli ?? (cliDisponible() ? appelCli : null);
+  if (config.moteur.redaction === "cli" && cli) {
+    try {
+      const r = await cli({ systeme, consigne: conversationEnConsigne(messages), modele: config.modeles.redaction });
+      console.log(`  ${quoi} : claude -p sur l'abonnement (${Math.round((r.duree ?? 0) / 1000)} s).`);
+      return r.resultat;
+    } catch (e) {
+      if (config.moteur.secours !== "api" || !client) throw new Error(`${quoi} : claude -p en échec, pas de secours par l'API (${e.message})`);
+      console.warn(`  ! ${quoi} : claude -p en échec (${e.message.slice(0, 160)}), secours par l'API.`);
+    }
+  }
+  if (!client) throw new Error(`${quoi} : ni claude -p ni clé API disponible`);
   budget.verifier(config.couts.estimationsUsd.redaction, quoi);
   const rep = await client.messages.create({
     model: config.modeles.redaction,

@@ -18,6 +18,8 @@ const Config = z
       resultatsParSourceParRequete: z.number().int().min(1).max(30),
       orientation: z.enum(["portrait", "paysage", "carre"]),
     }),
+    // cli = claude -p sur l'abonnement (0 $) ; api = clé ANTHROPIC_API_KEY, facturée. secours : si la CLI échoue.
+    moteur: z.object({ redaction: z.enum(["cli", "api"]), classement: z.enum(["cli", "api"]), secours: z.enum(["api", "aucun"]) }),
     modeles: z.object({ redaction: z.string().min(1), classement: z.string().min(1) }),
     redaction: z.object({
       effort: z.enum(["low", "medium", "high", "xhigh", "max"]),

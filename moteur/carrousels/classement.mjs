@@ -4,10 +4,13 @@
 // téléphone réelle (pas corporate), et une zone calme où poser le texte. Le gabarit science a ses
 // propres critères (photo en encart sur page claire ; couverture = illustration du cerveau).
 
-import { existsSync, readFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { extname, join } from "node:path";
 import { extraireJson, texteSlide } from "./util.mjs";
 import { coutClaude } from "./budget.mjs";
 import { USER_AGENT } from "./commons.mjs";
+import { appelCli, cliDisponible } from "../lib/claude-cli.mjs";
 
 const SYSTEME = `Tu classes des photos candidates pour une slide d'un carrousel Kairn (contenu FR sobre, fond photo sombre + texte).
 Critères, par ordre d'importance :
@@ -48,14 +51,72 @@ async function blocImage(candidate) {
   return { type: "image", source: { type: "url", url: candidate.apercu } };
 }
 
+const SCHEMA_CLASSEMENT = {
+  type: "object",
+  properties: { classement: { type: "array", items: { type: "object", properties: { id: { type: "string" }, note: { type: "number" }, raison: { type: "string" } }, required: ["id", "note", "raison"] } } },
+  required: ["classement"],
+};
+
+/** Aperçu d'une candidate écrit sur disque (pour l'outil Read de claude -p) ; rend le nom du fichier. */
+async function apercuSurDisque(candidate, dossier, n) {
+  const local = candidate.apercu && existsSync(candidate.apercu);
+  const ext = (local ? extname(candidate.apercu) : "").toLowerCase() || ".jpg";
+  const nom = `${String(n).padStart(2, "0")}${ext === ".png" ? ".png" : ".jpg"}`;
+  if (local) { copyFileSync(candidate.apercu, join(dossier, nom)); return nom; }
+  const r = await fetch(candidate.apercu, { headers: candidate.source === "commons" ? { "User-Agent": USER_AGENT } : {} });
+  if (!r.ok) throw new Error(`aperçu : HTTP ${r.status}`);
+  writeFileSync(join(dossier, nom), Buffer.from(await r.arrayBuffer()));
+  return nom;
+}
+
+/** Classement par claude -p (abonnement) : les aperçus sont posés dans un dossier temporaire et lus par Read. */
+async function classerParCli(slide, candidates, consigne, { config, gabarit, appel = appelCli }) {
+  const dossier = mkdtempSync(join(tmpdir(), "classement-"));
+  try {
+    const lignes = [];
+    for (const [i, c] of candidates.entries()) {
+      let nom;
+      try { nom = await apercuSurDisque(c, dossier, i + 1); } catch (e) { console.warn(`  ! ${c.id} écartée : ${e.message}`); continue; }
+      const infos = [c.perso ? "photo perso" : "", c.source === "commons" ? `Wikimedia Commons, ${c.licence} : ${c.alt.slice(0, 160)}` : ""].filter(Boolean).join(" ; ");
+      lignes.push(`Candidate ${i + 1} — id=${c.id} — fichier ${nom}${infos ? ` (${infos})` : ""}`);
+    }
+    const consigneCli = `TEXTE DE LA SLIDE : « ${texteSlide(slide)} »${consigne ? `\nCONSIGNE VISUELLE : ${consigne}` : ""}\n\nOuvre chaque fichier avec l'outil Read, dans le dossier courant, puis classe toutes les candidates.\n${lignes.join("\n")}`;
+    const r = await appel({ systeme: gabarit === "science" ? SYSTEME_SCIENCE : SYSTEME, consigne: consigneCli, modele: config.modeles.classement, schema: SCHEMA_CLASSEMENT, outils: ["Read"], cwd: dossier });
+    return r.resultat.classement ?? [];
+  } finally {
+    rmSync(dossier, { recursive: true, force: true });
+  }
+}
+
+/** Remet les candidates dans l'ordre du classement ; celles que le modèle n'a pas citées vont à la fin. */
+export function ordonner(candidates, classement) {
+  const notes = new Map();
+  for (const e of classement) if (e?.id) notes.set(e.id, { note: e.note ?? 0, raison: e.raison || "" });
+  const parId = new Map(candidates.map((c) => [c.id, c]));
+  const ordre = [];
+  for (const e of classement) if (parId.has(e.id) && !ordre.includes(parId.get(e.id))) ordre.push(parId.get(e.id));
+  for (const c of candidates) if (!ordre.includes(c)) ordre.push(c);
+  return { ordre, notes };
+}
+
 /**
  * Classe les candidates d'une slide. Rend { ordre: candidates triées, notes: Map<id,{note,raison}> }.
- * `consigne` = brief visuel de la slide (facultatif).
+ * `consigne` = brief visuel de la slide (facultatif). claude -p sur l'abonnement si config.moteur.classement = cli,
+ * l'API en secours ; `appelCli` remplace la CLI dans les tests.
  */
-export async function classerCandidates(slide, candidates, consigne, { client, config, prix, budget, gabarit = "memo" }) {
+export async function classerCandidates(slide, candidates, consigne, { client, config, prix, budget, gabarit = "memo", appelCli: appel }) {
   if (candidates.length === 0) return { ordre: [], notes: new Map() };
   if (candidates.length === 1) return { ordre: candidates, notes: new Map([[candidates[0].id, { note: 5, raison: "seule candidate" }]]) };
 
+  if (config.moteur.classement === "cli" && (appel || cliDisponible())) {
+    try {
+      return ordonner(candidates, await classerParCli(slide, candidates, consigne, { config, gabarit, ...(appel ? { appel } : {}) }));
+    } catch (e) {
+      if (config.moteur.secours !== "api" || !client) throw new Error(`classement : claude -p en échec, pas de secours par l'API (${e.message})`);
+      console.warn(`  ! classement : claude -p en échec (${e.message.slice(0, 160)}), secours par l'API.`);
+    }
+  }
+  if (!client) throw new Error("classement : ni claude -p ni clé API disponible");
   budget.verifier(config.couts.estimationsUsd.classementParSlide, `classement d'une slide (${candidates.length} images)`);
 
   const contenu = [
@@ -81,12 +142,5 @@ export async function classerCandidates(slide, candidates, consigne, { client, c
   const parse = extraireJson(texte);
   const classement = Array.isArray(parse) ? parse : parse.classement || [];
 
-  const notes = new Map();
-  for (const e of classement) if (e?.id) notes.set(e.id, { note: e.note ?? 0, raison: e.raison || "" });
-  const parId = new Map(candidates.map((c) => [c.id, c]));
-  const ordre = [];
-  for (const e of classement) if (parId.has(e.id)) ordre.push(parId.get(e.id));
-  // Candidates non citées par le modèle : ajoutées à la fin dans l'ordre d'origine.
-  for (const c of candidates) if (!ordre.includes(c)) ordre.push(c);
-  return { ordre, notes };
+  return ordonner(candidates, classement);
 }

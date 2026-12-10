@@ -19,6 +19,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { lireConfig, chargerEnv } from "./carrousels/config.mjs";
 import { creerBudget, usd } from "./carrousels/budget.mjs";
 import { sansImage, validerCarrousel } from "./carrousels/gabarit.mjs";
+import { cliDisponible } from "./lib/claude-cli.mjs";
 import { lireLangue, verifierType } from "./carrousels/langue.mjs";
 import { redigerCarrousel, consignesImages, insererAvantHashtags } from "./carrousels/redaction.mjs";
 import { chercherCandidates, declencherTelechargement, telechargerImage } from "./carrousels/images.mjs";
@@ -62,12 +63,16 @@ function contexte({ dryRun = false } = {}) {
   const cles = chargerEnv(RACINE);
   const prix = config.couts.claude;
   const budget = creerBudget(config.couts.plafondUsdParCarrousel);
+  // claude -p sur l'abonnement quand la config le demande et que la CLI est là ; l'API en secours, si la clé existe.
+  const cli = { redaction: config.moteur.redaction === "cli" && cliDisponible(), classement: config.moteur.classement === "cli" && cliDisponible() };
+  const e = config.couts.estimationsUsd;
+  const estimations = { redaction: cli.redaction ? 0 : e.redaction, classementParSlide: cli.classement ? 0 : e.classementParSlide };
   let client = null;
   if (!dryRun) {
-    if (!cles.anthropic) err("ANTHROPIC_API_KEY absente (.env (racine du studio)). Nécessaire hors --dry-run.");
-    client = new Anthropic({ apiKey: cles.anthropic });
+    if (cles.anthropic) client = new Anthropic({ apiKey: cles.anthropic });
+    else if (!(cli.redaction && cli.classement)) err("ANTHROPIC_API_KEY absente (.env (racine du studio)) et claude -p indisponible. Nécessaire hors --dry-run.");
   }
-  return { racine: RACINE, config, cles, prix, budget, client };
+  return { racine: RACINE, config, cles, prix, budget, client, cli, estimations };
 }
 
 // Images générées par IA : exclues des banques (règle du type science, appliquée partout).
@@ -213,7 +218,7 @@ async function cmdRediger(opts) {
   if (type === "science" && (nb < 3 || nb > 4)) err("type science : --nb 3 ou 4 (avec la slide Kairn : 6 ou 7 slides en tout).");
 
   if (dryRun) {
-    const e = ctx.config.couts.estimationsUsd;
+    const e = ctx.estimations; // 0 $ pour ce qui passe par claude -p (abonnement)
     const nbSlides = nb + 2;
     const total = e.redaction + e.redaction + e.classementParSlide * nbSlides;
     console.log(`[dry-run] ${type}/${langue.code} : rédaction + consignes + classement (${nbSlides} slides) ≈ ${usd(total)} (plafond ${usd(ctx.budget.plafond)}).`);
@@ -275,7 +280,7 @@ async function cmdImages(opts) {
   exigerRigueur(carrousel, opts);
 
   if (dryRun) {
-    const e = ctx.config.couts.estimationsUsd;
+    const e = ctx.estimations; // 0 $ pour ce qui passe par claude -p (abonnement)
     const nbSlides = carrousel.slides.length;
     const consignes = carrousel.slides.some((s) => !sansImage(s) && !(s.image?.requetes?.length || s.image?.commons?.length)) ? e.redaction : 0;
     const total = consignes + e.classementParSlide * nbSlides;
@@ -313,7 +318,7 @@ async function cmdGenerer(opts) {
     return;
   }
   if (opts["dry-run"]) {
-    const e = ctx.config.couts.estimationsUsd;
+    const e = ctx.estimations; // 0 $ pour ce qui passe par claude -p (abonnement)
     const consignes = carrousel.slides.some((s) => !sansImage(s) && !(s.image?.requetes?.length || s.image?.commons?.length)) ? e.redaction : 0;
     console.log(`[dry-run] ${consignes ? "consignes + " : ""}classement (${carrousel.slides.length} slides) ≈ ${usd(consignes + e.classementParSlide * carrousel.slides.length)}.`);
     return;
