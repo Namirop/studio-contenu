@@ -16,18 +16,17 @@ dans le `PATH`.
 ```bash
 cp .env.example .env                     # puis renseigner les clés (noms et rôles dans le fichier)
 npm install --prefix moteur
-npm install --prefix kairn
-(cd kairn && npx playwright install chromium)
-node kairn/scripts/telecharger-polices.mjs   # polices locales du rendu, une fois
-npm test                                     # tests du moteur et des carrousels
+(cd moteur && npx playwright install chromium)
+node moteur/carrousels/scripts/telecharger-polices.mjs   # polices locales du rendu, une fois
+npm test                                                 # tests du moteur et des carrousels
 ```
 
 ## Disposition
 
 | Dossier | Contenu | Git |
 |---|---|---|
-| `moteur/` | veille, analyse par projet, générateur de scripts, outils | suivi |
-| `kairn/` | code des carrousels Kairn, montage, polices | suivi, polices et médias hors git |
+| `moteur/` | veille, analyse par projet, générateur de scripts, carrousels, outils | suivi |
+| `kairn/` | montage, inspirations de carrousels, polices | suivi, polices et médias hors git |
 | `comptes/` | données de compte : langues, voix, règles, DA, plans, historique, banc | suivi, photos perso hors git |
 | `savoir/` | base de savoir partagée, écrite par script (lot 2) | suivi |
 | `donnees/` | données lourdes classées : sorties, médias, banque d'assets, banc, collectes | hors git |
@@ -104,7 +103,8 @@ installée aujourd'hui : elle revient au lot 2.
 
 ## Carrousels
 
-Toutes les commandes se lancent depuis `kairn/`. Rédaction par Claude Sonnet, images Unsplash, Pexels
+Toutes les commandes se lancent depuis `moteur/` ; le code est dans `moteur/carrousels/`, sa config
+(modèles, images, coûts) dans `moteur/carrousels/config.json`. Rédaction par Claude Sonnet, images Unsplash, Pexels
 ou Wikimedia Commons classées par Claude Haiku (vision), rendu HTML/CSS en PNG par Playwright.
 
 Deux paramètres indépendants :
@@ -137,9 +137,9 @@ image et donne à la rédaction les sujets déjà traités.
 ### Rigueur du type science
 
 - `comptes/kairn/regles/references.json` est une bibliographie fermée : ce que chaque référence
-  établit, ses limites, ses seuls chiffres citables. `node scripts/verifier-references.mjs` vérifie les DOI
+  établit, ses limites, ses seuls chiffres citables. `node carrousels/scripts/verifier-references.mjs` vérifie les DOI
   auprès de Crossref.
-- `lib/references.mjs` refuse une référence inconnue, un chiffre hors bibliographie, un neuromythe,
+- `carrousels/references.mjs` refuse une référence inconnue, un chiffre hors bibliographie, un neuromythe,
   et signale une slide produit mal placée. Une erreur relance la rédaction et bloque `images`.
 - Le contrôle est mécanique : la relecture de `sources.md` reste obligatoire avant publication.
 - Images de couverture : Wikimedia Commons (domaine public, CC0, CC BY ; CC BY-SA exclu), jamais
@@ -147,7 +147,7 @@ image et donne à la rédaction les sujets déjà traités.
 
 ### Direction artistique et rédaction
 
-- `lib/da.mjs` et `lib/da-science.mjs` font foi pour les couleurs, polices et tailles ;
+- `carrousels/da.mjs` et `carrousels/da-science.mjs` font foi pour les couleurs, polices et tailles ;
   `comptes/kairn/da/DA.md` les décrit.
 - `comptes/kairn/voix/` : `regles-redaction.fr.md`, `regles-redaction.en.md` (la voix par langue),
   `regles-science.md` (structure et rigueur du type science), `exemples/memo/` (exemples validés).

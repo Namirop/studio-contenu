@@ -12,7 +12,7 @@ Toute commande qui dépense a une option qui chiffre sans appeler, et elle passe
 |---|---|---|---|
 | `node veille.mjs` (dans `moteur/`) | `--dry-run` | 5 $ (Apify, Claude, Groq) | `moteur/config.json`, `couts.plafondUsdParExecution` |
 | `node banc.mjs <étape>` (dans `moteur/`) | par défaut ; `--emettre` dépense | 8 $ par exécution, 15 $ par jour, 25 $ pour la phase | `comptes/kairn/banc/config.json`, `plafonds` |
-| `node carrousel.mjs` (dans `kairn/`) | `--dry-run` | 0,75 $ par carrousel | `kairn/config.json`, `couts.plafondUsdParCarrousel` |
+| `node carrousel.mjs` (dans `moteur/`) | `--dry-run` | 0,75 $ par carrousel | `moteur/carrousels/config.json`, `couts.plafondUsdParCarrousel` |
 
 Un appel qui ferait passer le plafond n'est pas lancé : la commande s'arrête proprement et dit ce
 qui reste à faire. Le coût estimé vient de moyennes mesurées (`couts.estimationsUsd`).

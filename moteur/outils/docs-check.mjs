@@ -19,13 +19,13 @@ import { RACINE_STUDIO } from "../lib/chemins.mjs";
 export const CARTE = {
   "CLAUDE.md": ["moteur/lib/chemins.mjs", "package.json", ".gitignore"],
   "README.md": [
-    "package.json", "moteur/package.json", "kairn/package.json", "moteur/veille.mjs", "moteur/banc.mjs",
-    "kairn/carrousel.mjs", ".env.example", "moteur/lib/chemins.mjs", "moteur/lib/sources/",
+    "package.json", "moteur/package.json", "moteur/veille.mjs", "moteur/banc.mjs",
+    "moteur/carrousel.mjs", "moteur/carrousels/", ".env.example", "moteur/lib/chemins.mjs", "moteur/lib/sources/",
   ],
   "docs/regles/README.md": ["moteur/outils/docs-check.mjs", "moteur/outils/docs.mjs"],
   "docs/regles/couts.md": [
-    "moteur/config.json", "comptes/*/banc/config.json", "kairn/config.json", "moteur/lib/budget-veille.mjs",
-    "moteur/lib/budget-projet.mjs", "kairn/lib/budget.mjs",
+    "moteur/config.json", "comptes/*/banc/config.json", "moteur/carrousels/config.json", "moteur/lib/budget-veille.mjs",
+    "moteur/lib/budget-projet.mjs", "moteur/carrousels/budget.mjs",
   ],
   "docs/regles/donnees.md": [".gitignore", "donnees/README.md", "moteur/outils/sauvegarde.mjs", "moteur/outils/donnees-check.mjs"],
   "docs/decisions.md": [],
@@ -58,7 +58,7 @@ function docsActifs() {
 
 function scriptsNpm() {
   const noms = new Set();
-  for (const p of ["package.json", "moteur/package.json", "kairn/package.json"]) {
+  for (const p of ["package.json", "moteur/package.json"]) {
     if (existe(p)) for (const nom of Object.keys(JSON.parse(lire(p)).scripts ?? {})) noms.add(nom);
   }
   return noms;
