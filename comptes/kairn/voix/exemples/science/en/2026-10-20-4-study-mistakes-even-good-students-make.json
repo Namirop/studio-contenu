@@ -1,0 +1,88 @@
+{
+  "sujet": "4 study mistakes even good students make",
+  "gabarit": "science",
+  "langue": "en",
+  "cible": "US high school and college students who put in the hours and still blank on test day",
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": [
+        "4 study mistakes",
+        "even good students make"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 1,
+      "nom": "Explaining from memory",
+      "titre": [
+        "You explain it with",
+        "your notes in front of you."
+      ],
+      "corps": "Students who explained a lesson to a camera *without their notes* understood it better *a week later*. Students who explained it by reading a script got no such boost. The work is in pulling it out of your head: *put the notes away* first.",
+      "refs": [
+        "koh-2018"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 2,
+      "nom": "The spacing gap",
+      "titre": [
+        "You review it again",
+        "way too soon."
+      ],
+      "corps": "In a large study, the best gap between two study sessions *grew with how far away the test was*. And a gap that was too short cost much more than one that was a little too long. If your exam is weeks away, *don't review the very next morning* and call it done.",
+      "refs": [
+        "cepeda-2008"
+      ]
+    },
+    {
+      "type": "kairn",
+      "renvoi": 2,
+      "titre": [
+        "Kairn fixes #2 for you."
+      ],
+      "depot": "You paste your notes.",
+      "question": "It quizzes you on them.",
+      "rate": "Miss it: the question comes back *sooner*.",
+      "reussi": "Get it right: it comes back *later*."
+    },
+    {
+      "type": "mecanisme",
+      "numero": 3,
+      "nom": "Wakeful rest",
+      "titre": [
+        "You grab your phone",
+        "the second you’re done."
+      ],
+      "corps": "In a small study with adults, *10 minutes* of sitting quietly with eyes closed right after hearing a story helped them remember it, even *7 days* later, compared with 10 minutes spent on a spot-the-difference game. Before you scroll, *give it 10 minutes of nothing*.",
+      "refs": [
+        "dewar-2012"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 4,
+      "nom": "Sleep before learning",
+      "titre": [
+        "You pull an all-nighter,",
+        "then study the next day."
+      ],
+      "corps": "After a full night without sleep, young adults remembered new images they learned the next day *worse* than people who had slept. Their *hippocampus*, a key memory area, was less active while they learned. A sleepless brain is a bad place to *store anything new*.",
+      "refs": [
+        "yoo-2007"
+      ]
+    },
+    {
+      "type": "fin",
+      "titre": [
+        "You’re putting in the work.",
+        "Just not where it counts."
+      ],
+      "paragraphe": "Kairn handles #2: you paste your notes, it brings each question back at the right time.",
+      "lien": "kairn.me/en"
+    }
+  ],
+  "description": "Which one did you do this week?\n\nMe: #3. Every single time.\n\nStudies cited: Koh, Lee & Lim, 2018 ; Cepeda et al., 2008 ; Dewar et al., 2012 ; Yoo et al., 2007.\n\nIllustrations: Wellcome Collection (CC BY 4.0), via Wikimedia Commons.\n\n#studytok #studytips #memory #finalsweek"
+}

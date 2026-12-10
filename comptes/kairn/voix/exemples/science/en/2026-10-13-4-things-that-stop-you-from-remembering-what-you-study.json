@@ -1,0 +1,91 @@
+{
+  "sujet": "4 things that stop you from remembering what you study",
+  "gabarit": "science",
+  "langue": "en",
+  "cible": "US high school and college students who study hard and still blank on test day",
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": [
+        "4 things that stop you",
+        "from remembering",
+        "what you study"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 1,
+      "nom": "The testing effect",
+      "titre": [
+        "You reread instead",
+        "of testing yourself."
+      ],
+      "corps": "Rereading feels like it's working. But students who tried to recall a text remembered more of it *a week later* than students who reread it, and the rereaders were *more confident*. Close the page and say it back first.",
+      "refs": [
+        "roediger-karpicke-2006"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 2,
+      "nom": "The spacing effect",
+      "titre": [
+        "You do it all",
+        "the night before."
+      ],
+      "corps": "For the same total time, study split into *separate sessions* beats one long session for remembering it later. Cramming gets you through tomorrow morning, then *fades fast*. Start a few days early, even in short bits.",
+      "refs": [
+        "cepeda-2006"
+      ]
+    },
+    {
+      "type": "kairn",
+      "renvoi": 2,
+      "titre": [
+        "Kairn fixes #2 for you."
+      ],
+      "depot": "You paste your notes.",
+      "question": "It quizzes you on them.",
+      "rate": "Miss it: the question comes back *sooner*.",
+      "reussi": "Get it right: it comes back *later*."
+    },
+    {
+      "type": "mecanisme",
+      "numero": 3,
+      "nom": "Interference",
+      "titre": [
+        "You study two similar",
+        "subjects back to back."
+      ],
+      "corps": "What you learn next *competes with* what you just learned, and more so when the two are alike. Spanish then Italian vocab is the worst pairing. Put *something different* in between.",
+      "refs": [
+        "mcgeoch-1932",
+        "underwood-1957"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 4,
+      "nom": "Sleep",
+      "titre": [
+        "You trade your sleep",
+        "for more study time."
+      ],
+      "corps": "Sleep after learning seems to *stabilize new memories*. In one study, people who slept between two vocab sessions needed *about half* the practice to relearn the words. The all-nighter costs more than it gives.",
+      "refs": [
+        "diekelmann-born-2010",
+        "mazza-2016"
+      ]
+    },
+    {
+      "type": "fin",
+      "titre": [
+        "It's not your memory.",
+        "It's how you study."
+      ],
+      "paragraphe": "Kairn handles the coming back: you paste what you learn, it asks you again at the right time.",
+      "lien": "kairn.me/en"
+    }
+  ],
+  "description": "How many of these do you do? Be honest.\n\nMe: all four, the week of my last final.\n\nStudies cited: Roediger & Karpicke, 2006 ; Cepeda et al., 2006 ; McGeoch, 1932 ; Underwood, 1957 ; Diekelmann & Born, 2010 ; Mazza et al., 2016.\n\nIllustrations: Wellcome Collection (CC BY 4.0), via Wikimedia Commons.\n\n#studytok #studytips #memory #finalsweek"
+}

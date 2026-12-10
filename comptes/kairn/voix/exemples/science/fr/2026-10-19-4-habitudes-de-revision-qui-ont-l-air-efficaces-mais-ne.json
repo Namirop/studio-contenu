@@ -1,0 +1,91 @@
+{
+  "sujet": "4 habitudes de révision qui ont l'air efficaces mais ne marchent pas",
+  "gabarit": "science",
+  "langue": "fr",
+  "cible": "lycéens et étudiants qui passent des heures à réviser et sèchent quand même le jour du contrôle",
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": [
+        "4 habitudes de révision",
+        "qui ont l’air efficaces,",
+        "mais ne le sont pas"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 1,
+      "nom": "L'illusion de savoir",
+      "titre": [
+        "Tu relis tes fiches",
+        "jusqu’à ce qu’elles te parlent."
+      ],
+      "corps": "Relire gagne si le test a lieu *5 minutes* après. Mais des étudiants qui essayaient de se rappeler un texte en retenaient plus *une semaine après*, et ceux qui relisaient se sentaient *plus sûrs d'eux*. Familier ne veut pas dire retenu : ferme la fiche et récite-la.",
+      "refs": [
+        "roediger-karpicke-2006"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 2,
+      "nom": "La récupération répétée",
+      "titre": [
+        "Tu sors une flashcard",
+        "dès que tu l’as bonne."
+      ],
+      "corps": "Des étudiants qui continuaient à se tester sur des mots de swahili déjà sus s'en souvenaient bien mieux *une semaine après* que ceux qui les laissaient tomber, sans l'avoir prévu. Ramène les cartes faciles *sur plusieurs jours*, pas en boucle le même soir.",
+      "refs": [
+        "karpicke-roediger-2008",
+        "rawson-dunlosky-2011"
+      ]
+    },
+    {
+      "type": "kairn",
+      "renvoi": 2,
+      "titre": [
+        "Kairn règle le #2 à ta place."
+      ],
+      "depot": "Tu colles ton cours.",
+      "question": "Il t'interroge dessus.",
+      "rate": "Tu te trompes : la question revient *plus tôt*.",
+      "reussi": "Tu as juste : elle revient *plus tard*."
+    },
+    {
+      "type": "mecanisme",
+      "numero": 3,
+      "nom": "L'effet de génération",
+      "titre": [
+        "Tu recopies tes définitions",
+        "au propre."
+      ],
+      "corps": "En laboratoire, un mot qu'on *produit soi-même* à partir d'un indice est mieux retenu que le même mot simplement lu. Recopier donne l'impression de bosser, mais tu ne fais que relire. Cache la définition, regarde le terme, et *réécris-la de mémoire*.",
+      "refs": [
+        "slamecka-graf-1978"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 4,
+      "nom": "L'entrelacement",
+      "titre": [
+        "Tu enchaînes le même type",
+        "d’exercice jusqu’à ce que ça rentre."
+      ],
+      "corps": "Des élèves qui mélangeaient plusieurs types de problèmes de maths réussissaient mieux *une semaine après* que ceux qui les faisaient type par type, alors que leur entraînement paraissait plus dur. Dans une étude proche, la plupart pariaient sur le regroupement. *Mélange tes exercices.*",
+      "refs": [
+        "rohrer-taylor-2007",
+        "kornell-bjork-2008"
+      ]
+    },
+    {
+      "type": "fin",
+      "titre": [
+        "Ce qui a l’air efficace",
+        "n’est pas ce qui reste."
+      ],
+      "paragraphe": "Kairn s'occupe du #2 : tu colles ce que tu apprends, il te le redemande au bon moment.",
+      "lien": "kairn.me"
+    }
+  ],
+  "description": "Tu en fais combien, toi ? Sois honnête.\n\nMoi : le #3. Des fiches magnifiques, et rien dans la tête le jour du partiel.\n\nÉtudes citées : Roediger & Karpicke, 2006 ; Karpicke & Roediger, 2008 ; Rawson & Dunlosky, 2011 ; Slamecka & Graf, 1978 ; Rohrer & Taylor, 2007 ; Kornell & Bjork, 2008.\n\n#apprendre #revisions #memoire"
+}

@@ -152,7 +152,8 @@ image et donne à la rédaction les sujets déjà traités.
 - `carrousels/da.mjs` et `carrousels/da-science.mjs` font foi pour les couleurs, polices et tailles ;
   `comptes/kairn/da/DA.md` les décrit.
 - `comptes/kairn/voix/` : `regles-redaction.fr.md`, `regles-redaction.en.md` (la voix par langue),
-  `regles-science.md` (structure et rigueur du type science), `exemples/memo/` (exemples validés).
+  `regles-science.md` (structure et rigueur du type science), `exemples/memo/` et `exemples/science/`
+  (exemples validés ; pour le type science, `index.json` dit lesquels, deux par langue, vont au modèle).
 - `comptes/kairn/langues/<langue>.json` : lien, étiquettes, hashtags.
 - Slide produit (type `produit`, `kairn` accepté en alias) : position, étiquette, appel à l'action, lien
   court et captures (lues dans `donnees/assets/kairn/`) dans `comptes/kairn/regles/produit.yaml`,

@@ -1,0 +1,89 @@
+{
+  "sujet": "4 reasons you go blank on test day",
+  "gabarit": "science",
+  "langue": "en",
+  "cible": "US high school and college students who put in the hours and still blank on test day",
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": [
+        "4 reasons you go blank",
+        "on test day"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 1,
+      "nom": "Writing from memory",
+      "titre": [
+        "You make a mind map",
+        "with the textbook open."
+      ],
+      "corps": "Students who read a science text, then wrote down *from memory* everything they could recall, did better *a week later* than students who built a mind map with the text in front of them. Even on *reasoning questions*. They had predicted the opposite. Keep the map, but *draw it with the book closed*.",
+      "refs": [
+        "karpicke-blunt-2011"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 2,
+      "nom": "The forgetting curve",
+      "titre": [
+        "You learned it once,",
+        "weeks ago."
+      ],
+      "corps": "What you learn slips away *fastest in the first hours*, then forgetting slows down. Ebbinghaus measured it on himself over a century ago, and a replication found the same shape with the same method. The good news: *relearning is faster* than learning it the first time. One pass isn't enough: it has to *come back* before the test.",
+      "refs": [
+        "ebbinghaus-1885",
+        "murre-dros-2015"
+      ]
+    },
+    {
+      "type": "kairn",
+      "renvoi": 2,
+      "titre": [
+        "Kairn fixes #2 for you."
+      ],
+      "depot": "You paste your notes.",
+      "question": "It quizzes you on them.",
+      "rate": "Miss it: the question comes back *sooner*.",
+      "reussi": "Get it right: it comes back *later*."
+    },
+    {
+      "type": "mecanisme",
+      "numero": 3,
+      "nom": "Self-explanation",
+      "titre": [
+        "You read your notes",
+        "without explaining them."
+      ],
+      "corps": "In a small study, middle schoolers who had to *explain each sentence to themselves* in a text about blood circulation improved more than students who just *read it again*. The ones who explained the most all ended up with the right picture of how the system works. After each line, ask yourself *why it's true*.",
+      "refs": [
+        "chi-1994"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 4,
+      "nom": "Sleep after studying",
+      "titre": [
+        "You study, then stay up",
+        "for hours doing other stuff."
+      ],
+      "corps": "In a tiny, very old study, syllables learned *right before sleep* were remembered better after sleeping than after the *same time spent awake*. The researchers thought everything that happens during waking hours *muddles* what you just learned. Go over what matters most *last thing before bed*.",
+      "refs": [
+        "jenkins-dallenbach-1924"
+      ]
+    },
+    {
+      "type": "fin",
+      "titre": [
+        "Going blank",
+        "isn’t random."
+      ],
+      "paragraphe": "Kairn handles #2: you paste your notes, it brings each question back before it fades.",
+      "lien": "kairn.me/en"
+    }
+  ],
+  "description": "Which one is yours?\n\nMe: #2, every finals week.\n\nStudies cited: Karpicke & Blunt, 2011 ; Ebbinghaus, 1885 ; Murre & Dros, 2015 ; Chi et al., 1994 ; Jenkins & Dallenbach, 1924.\n\nIllustrations: Wellcome Collection (CC BY 4.0), via Wikimedia Commons.\n\n#studytok #studytips #memory #finalsweek"
+}

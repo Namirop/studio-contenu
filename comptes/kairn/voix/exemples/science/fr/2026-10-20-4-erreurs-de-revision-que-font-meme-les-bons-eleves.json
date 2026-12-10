@@ -1,0 +1,88 @@
+{
+  "sujet": "4 erreurs de révision que font même les bons élèves",
+  "gabarit": "science",
+  "langue": "fr",
+  "cible": "lycéens et étudiants français qui révisent beaucoup et sèchent quand même le jour du contrôle",
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": [
+        "4 erreurs de révision",
+        "que font même les bons élèves"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 1,
+      "nom": "Expliquer de mémoire",
+      "titre": [
+        "Tu expliques ton cours",
+        "avec tes notes sous les yeux."
+      ],
+      "corps": "Des étudiants qui expliquaient une leçon face caméra *sans leurs notes* la comprenaient mieux *une semaine après*. Ceux qui l'expliquaient en lisant un texte préparé n'en tiraient pas cet avantage. Le travail, c'est d'aller le chercher dans ta tête : *range tes notes* d'abord.",
+      "refs": [
+        "koh-2018"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 2,
+      "nom": "L'écart entre deux révisions",
+      "titre": [
+        "Tu revois ton cours",
+        "beaucoup trop tôt."
+      ],
+      "corps": "Dans une grande étude, le meilleur écart entre deux séances *grandissait avec la date de l'examen*. Et un écart trop court coûtait bien plus cher qu'un écart un peu trop long. Si ton partiel est dans plusieurs semaines, *ne revois pas tout le lendemain matin* pour t'arrêter là.",
+      "refs": [
+        "cepeda-2008"
+      ]
+    },
+    {
+      "type": "kairn",
+      "renvoi": 2,
+      "titre": [
+        "Kairn règle le #2 à ta place."
+      ],
+      "depot": "Tu colles ton cours.",
+      "question": "Il t'interroge dessus.",
+      "rate": "Tu te trompes : la question revient *plus tôt*.",
+      "reussi": "Tu as juste : elle revient *plus tard*."
+    },
+    {
+      "type": "mecanisme",
+      "numero": 3,
+      "nom": "Le repos éveillé",
+      "titre": [
+        "Tu prends ton téléphone",
+        "dès que tu as fini."
+      ],
+      "corps": "Dans une petite étude chez des adultes, rester *10 minutes* au calme, les yeux fermés, juste après avoir écouté une histoire aidait à s'en souvenir, encore *7 jours* plus tard, par rapport à 10 minutes passées sur un jeu des différences. Avant de scroller, *accorde-toi 10 minutes de rien*.",
+      "refs": [
+        "dewar-2012"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 4,
+      "nom": "Dormir avant d’apprendre",
+      "titre": [
+        "Tu fais une nuit blanche,",
+        "puis tu révises le lendemain."
+      ],
+      "corps": "Après une nuit entière sans dormir, de jeunes adultes retenaient *moins bien* les images apprises le lendemain que ceux qui avaient dormi. Leur *hippocampe*, une zone clé de la mémoire, s'activait moins pendant l'apprentissage. Un cerveau qui n'a pas dormi *retient mal le nouveau*.",
+      "refs": [
+        "yoo-2007"
+      ]
+    },
+    {
+      "type": "fin",
+      "titre": [
+        "Tu bosses.",
+        "Juste pas au bon endroit."
+      ],
+      "paragraphe": "Kairn s'occupe du #2 : tu colles ton cours, il te repose chaque question au bon moment.",
+      "lien": "kairn.me"
+    }
+  ],
+  "description": "Laquelle tu as faite cette semaine ?\n\nMoi : le #3. À chaque fois.\n\nÉtudes citées : Koh, Lee & Lim, 2018 ; Cepeda et al., 2008 ; Dewar et al., 2012 ; Yoo et al., 2007.\n\nIllustrations : Wellcome Collection (CC BY 4.0), via Wikimedia Commons.\n\n#apprendre #revisions #memoire"
+}

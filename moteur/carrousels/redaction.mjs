@@ -30,6 +30,13 @@ function exemplesMemo(racine) {
   return exemples;
 }
 
+/** Les exemples science fournis au modèle pour une langue (index.json, au_modele) : texte JSON de chacun. */
+export function exemplesScience(codeLangue) {
+  const d = C.exemplesScience;
+  const index = JSON.parse(readFileSync(join(d, "index.json"), "utf8"))[codeLangue];
+  return (index?.au_modele ?? []).map((f) => readFileSync(join(d, codeLangue, f), "utf8"));
+}
+
 const lireVoix = (fichier) => (existsSync(join(C.voix, fichier)) ? readFileSync(join(C.voix, fichier), "utf8") : "");
 
 const gabaritMemo = (langue, nb) => `Structure imposée (${nb + 2} slides) :
@@ -140,6 +147,10 @@ export async function redigerCarrousel(
     ? `\nSUJETS DÉJÀ TRAITÉS DANS CETTE LANGUE (trouve un angle neuf, ne recopie ni leurs titres ni leurs exemples) :\n${sujetsDeja.map((s) => `- ${s}`).join("\n")}\n`
     : "";
   let contenu = `SUJET : ${sujet}\nCIBLE : ${cibleTexte || "(non précisée)"}\nNOMBRE DE ${science ? "MÉCANISMES" : "TECHNIQUES"} : ${nb}\n${deja}`;
+  if (science) {
+    contenu += `\nExemples validés de carrousels science dans cette langue (ton, niveau d'exigence, structure ; ne les copie pas, ne reprends ni leurs titres ni leurs exemples). Leur slide produit porte l'ancien type « kairn » : écris « produit ».\n` +
+      exemplesScience(langue.code).map((e, i) => `--- exemple ${i + 1} ---\n${e}`).join("\n\n");
+  }
   if (!science) {
     const note = langue.code === "fr" ? "" : " Ils sont en français : ne t'en sers que pour la structure et le niveau d'exigence, n'en traduis rien.";
     contenu += `\nExemples de carrousels déjà publiés (pour le ton et la structure, ne les copie pas).${note}\n` +

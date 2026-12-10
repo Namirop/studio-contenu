@@ -31,6 +31,8 @@ export function cheminsCompte(compte = "kairn") {
     voix: join(c, "voix"),
     /** exemples validés du type memo (slides.json + images d'origine). */
     exemplesMemo: join(c, "voix", "exemples", "memo"),
+    /** exemples validés du type science : index.json (au_modele, tous) et <langue>/<dossier>.json. */
+    exemplesScience: join(c, "voix", "exemples", "science"),
     /** bibliographie fermée du type science. */
     references: join(c, "regles", "references.json"),
     /** contours vectoriels des illustrations (couverture animée). */

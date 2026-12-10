@@ -1,0 +1,90 @@
+{
+  "sujet": "4 good study tips everyone keeps giving you",
+  "gabarit": "science",
+  "langue": "en",
+  "cible": "US high school and college students who follow the usual study advice and wonder why it does not stick",
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": [
+        "4 good study tips",
+        "everyone keeps giving you"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 1,
+      "nom": "Learning styles",
+      "titre": [
+        "“You’re a visual learner,",
+        "so draw diagrams.”"
+      ],
+      "corps": "Adults who called themselves *visual* or *auditory* learned the same content as an audiobook or as text. Their “style” predicted *nothing*: no better score when the format matched it, right away or later. A review found *no solid evidence* for learning styles, yet *many teachers* still believe in them. Draw diagrams when the topic calls for it, *not because of your “style”*.",
+      "refs": [
+        "rogowsky-2015",
+        "pashler-2008",
+        "dekker-2012"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 2,
+      "nom": "The spacing effect",
+      "titre": [
+        "“Do the whole chapter",
+        "in one big session.”"
+      ],
+      "corps": "A synthesis of *hundreds of experiments* shows it: for the same total time, *splitting* your studying into several sessions beats doing it all at once for long-term memory. And the longer you need to remember it, the *wider the gaps* should be. Same hours, *spread over several days*.",
+      "refs": [
+        "cepeda-2006"
+      ]
+    },
+    {
+      "type": "kairn",
+      "renvoi": 2,
+      "titre": [
+        "Kairn fixes #2 for you."
+      ],
+      "depot": "You paste your notes.",
+      "question": "It quizzes you on them.",
+      "rate": "Miss it: the question comes back *sooner*.",
+      "reussi": "Get it right: it comes back *later*."
+    },
+    {
+      "type": "mecanisme",
+      "numero": 3,
+      "nom": "Pretesting",
+      "titre": [
+        "“Read the lesson before",
+        "you try the questions.”"
+      ],
+      "corps": "Students who answered questions on a science text *before reading it*, even getting them wrong, then did better on those questions than students who *only read it*, even for longer. Before a chapter, *guess the answers* to the end-of-chapter questions.",
+      "refs": [
+        "richland-kornell-kao-2009"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 4,
+      "nom": "Desirable difficulties",
+      "titre": [
+        "“Keep studying until",
+        "it feels easy.”"
+      ],
+      "corps": "What makes studying *harder in the moment* (spacing it out, mixing it up, testing yourself) often leads to *better memory* later. Feeling that it’s easy while you study is a *poor sign* of what you’ll keep. If you have to dig for the answer, *that’s often the work paying off*.",
+      "refs": [
+        "bjork-1994"
+      ]
+    },
+    {
+      "type": "fin",
+      "titre": [
+        "Sounds like good advice.",
+        "Doesn’t make it true."
+      ],
+      "paragraphe": "Kairn handles #2: you paste your notes, it spreads your reviews over several days and quizzes you each time.",
+      "lien": "kairn.me/en"
+    }
+  ],
+  "description": "Which one were you told?\n\nMe: #1, all through middle school.\n\nStudies cited: Rogowsky, Calhoun & Tallal, 2015 ; Pashler et al., 2008 ; Dekker et al., 2012 ; Cepeda et al., 2006 ; Richland, Kornell & Kao, 2009 ; Bjork, 1994.\n\nIllustrations: Wellcome Collection (CC BY 4.0), via Wikimedia Commons.\n\n#studytok #studytips #memory #studymyths"
+}

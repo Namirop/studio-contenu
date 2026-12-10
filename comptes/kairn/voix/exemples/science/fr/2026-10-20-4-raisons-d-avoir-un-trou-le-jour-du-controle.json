@@ -1,0 +1,89 @@
+{
+  "sujet": "4 raisons d'avoir un trou le jour du contrôle",
+  "gabarit": "science",
+  "langue": "fr",
+  "cible": "lycéens et étudiants français qui révisent beaucoup et sèchent quand même le jour du contrôle",
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": [
+        "4 raisons d'avoir un trou",
+        "le jour du contrôle"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 1,
+      "nom": "Écrire de mémoire",
+      "titre": [
+        "Tu fais une carte mentale",
+        "avec le cours ouvert."
+      ],
+      "corps": "Des étudiants qui lisaient un texte de sciences puis écrivaient *de mémoire* tout ce qu'ils en retenaient s'en sortaient mieux *une semaine plus tard* que ceux qui en faisaient une carte mentale, texte sous les yeux. Même sur les *questions de raisonnement*. Et ils pensaient l'inverse. Garde ta carte, mais *fais-la cours fermé*.",
+      "refs": [
+        "karpicke-blunt-2011"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 2,
+      "nom": "La courbe de l'oubli",
+      "titre": [
+        "Tu l'as appris une fois,",
+        "il y a des semaines."
+      ],
+      "corps": "Ce qu'on apprend se perd surtout *dans les premières heures*, puis l'oubli ralentit. Ebbinghaus l'a mesuré sur lui-même au XIXe siècle, et une réplication a retrouvé la même courbe avec la même méthode. Bonne nouvelle : *réapprendre va plus vite* que la première fois. Un seul passage ne suffit pas : il faut que ça *revienne* avant le contrôle.",
+      "refs": [
+        "ebbinghaus-1885",
+        "murre-dros-2015"
+      ]
+    },
+    {
+      "type": "kairn",
+      "renvoi": 2,
+      "titre": [
+        "Kairn règle le #2 à ta place."
+      ],
+      "depot": "Tu colles ton cours.",
+      "question": "Il t'interroge dessus.",
+      "rate": "Tu te trompes : la question revient *plus tôt*.",
+      "reussi": "Tu as juste : elle revient *plus tard*."
+    },
+    {
+      "type": "mecanisme",
+      "numero": 3,
+      "nom": "L'auto-explication",
+      "titre": [
+        "Tu lis ton cours",
+        "sans te l’expliquer."
+      ],
+      "corps": "Dans une petite étude, des collégiens qui devaient *s'expliquer chaque phrase* d'un texte sur la circulation du sang progressaient plus que ceux qui se contentaient de *le relire*. Ceux qui s'expliquaient le plus avaient tous compris comment le système fonctionne. Après chaque ligne, demande-toi *pourquoi c'est vrai*.",
+      "refs": [
+        "chi-1994"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 4,
+      "nom": "Dormir après avoir révisé",
+      "titre": [
+        "Tu révises, puis tu restes",
+        "debout des heures."
+      ],
+      "corps": "Dans une toute petite étude, très ancienne, des syllabes apprises *juste avant de dormir* étaient mieux rappelées après le sommeil qu'après le *même temps passé éveillé*. Les chercheurs pensaient que tout ce qui se passe en journée *brouille* ce qu'on vient d'apprendre. Revois ce qui compte le plus *en dernier, avant de dormir*.",
+      "refs": [
+        "jenkins-dallenbach-1924"
+      ]
+    },
+    {
+      "type": "fin",
+      "titre": [
+        "Le trou ne vient",
+        "pas de nulle part."
+      ],
+      "paragraphe": "Kairn s'occupe du #2 : tu colles ton cours, il te repose chaque question avant qu'elle s'efface.",
+      "lien": "kairn.me"
+    }
+  ],
+  "description": "C'est laquelle, ta raison ?\n\nMoi : le #2, à chaque partiel.\n\nÉtudes citées : Karpicke & Blunt, 2011 ; Ebbinghaus, 1885 ; Murre & Dros, 2015 ; Chi et al., 1994 ; Jenkins & Dallenbach, 1924.\n\nIllustrations : Wellcome Collection (CC BY 4.0), via Wikimedia Commons.\n\n#apprendre #revisions #memoire"
+}

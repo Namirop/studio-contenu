@@ -1,0 +1,90 @@
+{
+  "sujet": "4 bons conseils de révision qu'on t'a toujours répétés",
+  "gabarit": "science",
+  "langue": "fr",
+  "cible": "lycéens et étudiants français qui suivent les conseils de révision habituels et ne comprennent pas pourquoi ça ne rentre pas",
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": [
+        "4 bons conseils de révision",
+        "qu'on t'a toujours répétés"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 1,
+      "nom": "Les styles d'apprentissage",
+      "titre": [
+        "« Toi, t’es visuel,",
+        "fais des schémas. »"
+      ],
+      "corps": "Des adultes qui se disaient *visuels* ou *auditifs* ont appris le même contenu en livre audio ou en texte. Leur « style » ne prédisait *rien* : pas de meilleur résultat quand le format lui correspondait, ni tout de suite ni plus tard. Une revue n'a trouvé *aucune preuve solide* des styles d'apprentissage, et pourtant *beaucoup d'enseignants* y croient encore. Fais des schémas quand le cours s'y prête, *pas à cause de ton « style »*.",
+      "refs": [
+        "rogowsky-2015",
+        "pashler-2008",
+        "dekker-2012"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 2,
+      "nom": "L'effet d'espacement",
+      "titre": [
+        "« Fais tout le chapitre",
+        "en une grosse séance. »"
+      ],
+      "corps": "Une synthèse de *centaines d'expériences* le montre : à temps de travail égal, *répartir* tes révisions en plusieurs séances fait mieux retenir à long terme que tout faire d'un coup. Et plus tu dois t'en souvenir longtemps, plus il faut *espacer*. Même nombre d'heures, *étalé sur plusieurs jours*.",
+      "refs": [
+        "cepeda-2006"
+      ]
+    },
+    {
+      "type": "kairn",
+      "renvoi": 2,
+      "titre": [
+        "Kairn règle le #2 à ta place."
+      ],
+      "depot": "Tu colles ton cours.",
+      "question": "Il t'interroge dessus.",
+      "rate": "Tu te trompes : la question revient *plus tôt*.",
+      "reussi": "Tu as juste : elle revient *plus tard*."
+    },
+    {
+      "type": "mecanisme",
+      "numero": 3,
+      "nom": "Le prétest",
+      "titre": [
+        "« Lis le cours avant",
+        "de faire les questions. »"
+      ],
+      "corps": "Des étudiants qui répondaient à des questions sur un texte de sciences *avant de le lire*, même en se trompant, réussissaient ensuite mieux ces questions que ceux qui *le lisaient seulement*, même plus longtemps. Avant un chapitre, *devine les réponses* aux questions de fin.",
+      "refs": [
+        "richland-kornell-kao-2009"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 4,
+      "nom": "Les difficultés désirables",
+      "titre": [
+        "« Révise jusqu’à ce que",
+        "ça devienne facile. »"
+      ],
+      "corps": "Ce qui rend la révision *plus dure sur le moment* (espacer, varier, se tester) mène souvent à *mieux retenir* sur la durée. Trouver ça facile pendant qu'on révise est *un mauvais indicateur* de ce qui restera. Si tu dois chercher la réponse, *c'est souvent que ça travaille*.",
+      "refs": [
+        "bjork-1994"
+      ]
+    },
+    {
+      "type": "fin",
+      "titre": [
+        "Un conseil qui sonne bien",
+        "n’est pas forcément vrai."
+      ],
+      "paragraphe": "Kairn s'occupe du #2 : tu colles ton cours, il étale tes révisions sur plusieurs jours et t'interroge à chaque fois.",
+      "lien": "kairn.me"
+    }
+  ],
+  "description": "Lequel on t'a déjà sorti ?\n\nMoi : le #1, pendant tout le collège.\n\nÉtudes citées : Rogowsky, Calhoun & Tallal, 2015 ; Pashler et al., 2008 ; Dekker et al., 2012 ; Cepeda et al., 2006 ; Richland, Kornell & Kao, 2009 ; Bjork, 1994.\n\nIllustrations : Wellcome Collection (CC BY 4.0), via Wikimedia Commons.\n\n#apprendre #revisions #memoire"
+}

@@ -1,0 +1,79 @@
+{
+  "sujet": "4 memory myths that sound true",
+  "gabarit": "science",
+  "langue": "en",
+  "cible": "US high school and college students who study the way that feels right",
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": [
+        "4 memory myths",
+        "that sound true"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 1,
+      "nom": "The illusion of knowing",
+      "titre": [
+        "“It looks familiar,",
+        "so I know it.”"
+      ],
+      "corps": "Students who reread a text felt *more confident* than students who tried to recall it. A week later, the ones who recalled remembered more. Recognizing it isn't the same as *being able to pull it out*: close the page and try to say it.",
+      "refs": [
+        "roediger-karpicke-2006",
+        "karpicke-butler-roediger-2009"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 2,
+      "nom": "Learning styles",
+      "titre": [
+        "“I'm a visual learner.”"
+      ],
+      "corps": "Adults who called themselves visual or auditory learners studied the same content as an audiobook or as text. Matching the format to their style *made no difference*. Use whatever format you like: your style isn't *what decides* how much sticks.",
+      "refs": [
+        "rogowsky-2015",
+        "pashler-2008"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 3,
+      "nom": "Interleaving",
+      "titre": [
+        "“Master one type",
+        "before moving on.”"
+      ],
+      "corps": "Most people learning to recognize painters believed grouping the paintings by artist worked best. Mixing them *worked better*. Same in math: mixed problem sets beat one type at a time *a week later*. Shuffle your practice.",
+      "refs": [
+        "kornell-bjork-2008",
+        "rohrer-taylor-2007"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 4,
+      "nom": "Learning from errors",
+      "titre": [
+        "“If you don't know,",
+        "don't guess.”"
+      ],
+      "corps": "Trying to answer before seeing the answer, *even wrongly*, helped people remember it better than just reading it. A wrong guess isn't wasted, as long as you *check the answer right after*.",
+      "refs": [
+        "kornell-hays-bjork-2009"
+      ]
+    },
+    {
+      "type": "fin",
+      "titre": [
+        "Feeling like you're learning",
+        "isn't the same as learning."
+      ],
+      "paragraphe": "Kairn does #1 for you: you paste what you learn, it asks you again at the right time.",
+      "lien": "kairn.me/en"
+    }
+  ],
+  "description": "Which study belief did you hold on to the longest?\n\nMine was \"I'm a visual learner.\" I used it as an excuse to skip anything without a diagram.\n\nStudies cited: Roediger & Karpicke, 2006 ; Karpicke, Butler & Roediger, 2009 ; Rogowsky, Calhoun & Tallal, 2015 ; Pashler et al., 2008 ; Kornell & Bjork, 2008 ; Rohrer & Taylor, 2007 ; Kornell, Hays & Bjork, 2009.\n\nIllustrations: Wellcome Collection (CC BY 4.0), via Wikimedia Commons.\n\n#studytok #studytips #memory #psychology"
+}

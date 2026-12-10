@@ -1,0 +1,79 @@
+{
+  "sujet": "4 idées reçues sur la mémoire",
+  "gabarit": "science",
+  "langue": "fr",
+  "cible": "lycéens et étudiants qui révisent de la façon qui leur paraît la bonne",
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": [
+        "4 idées reçues sur la mémoire",
+        "qui ont l'air vraies"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 1,
+      "nom": "L'illusion de savoir",
+      "titre": [
+        "« Ça me dit quelque chose,",
+        "donc je le sais. »"
+      ],
+      "corps": "Des étudiants qui relisaient un texte se sentaient *plus sûrs d'eux* que ceux qui essayaient de s'en souvenir. Une semaine après, c'étaient les seconds qui en retenaient le plus. Reconnaître, ce n'est pas *savoir le ressortir* : ferme la page et essaie de le dire.",
+      "refs": [
+        "roediger-karpicke-2006",
+        "karpicke-butler-roediger-2009"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 2,
+      "nom": "Les styles d'apprentissage",
+      "titre": [
+        "« Moi, je suis visuel. »"
+      ],
+      "corps": "Des adultes qui se disaient visuels ou auditifs ont appris le même contenu en livre audio ou en texte. Adapter le format à leur style *n'a rien changé*. Prends le format que tu préfères : ce n'est pas *ton style* qui décide de ce que tu retiens.",
+      "refs": [
+        "rogowsky-2015",
+        "pashler-2008"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 3,
+      "nom": "L'entrelacement",
+      "titre": [
+        "« Maîtrise un type d'exercice",
+        "avant de passer au suivant. »"
+      ],
+      "corps": "La plupart des gens qui apprenaient à reconnaître des peintres pensaient que regrouper les tableaux par artiste était plus efficace. En réalité, les mélanger *marchait mieux*. Pareil en maths : des exercices mélangés battaient le type par type *une semaine après*. Mélange tes exercices.",
+      "refs": [
+        "kornell-bjork-2008",
+        "rohrer-taylor-2007"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 4,
+      "nom": "Apprendre de ses erreurs",
+      "titre": [
+        "« Si tu ne sais pas,",
+        "ne devine pas. »"
+      ],
+      "corps": "Essayer de répondre avant de voir la réponse, *même en se trompant*, aidait à mieux la retenir que de la lire directement. Une mauvaise réponse n'est pas perdue, tant que tu *vérifies juste après*.",
+      "refs": [
+        "kornell-hays-bjork-2009"
+      ]
+    },
+    {
+      "type": "fin",
+      "titre": [
+        "Avoir l'impression d'apprendre",
+        "ne veut pas dire apprendre."
+      ],
+      "paragraphe": "Kairn fait le #1 à ta place : tu colles ce que tu apprends, il te le redemande au bon moment.",
+      "lien": "kairn.me"
+    }
+  ],
+  "description": "C'est quoi l'idée reçue sur les révisions à laquelle tu as cru le plus longtemps ?\n\nMoi, c'était « je suis visuel ». Je m'en servais comme excuse pour zapper tout ce qui n'avait pas de schéma.\n\nÉtudes citées : Roediger & Karpicke, 2006 ; Karpicke, Butler & Roediger, 2009 ; Rogowsky, Calhoun & Tallal, 2015 ; Pashler et al., 2008 ; Kornell & Bjork, 2008 ; Rohrer & Taylor, 2007 ; Kornell, Hays & Bjork, 2009.\n\nIllustrations : Wellcome Collection (CC BY 4.0), via Wikimedia Commons.\n\n#apprendre #revisions #memoire"
+}

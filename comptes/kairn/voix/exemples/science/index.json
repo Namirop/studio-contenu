@@ -1,0 +1,30 @@
+{
+  "role": "Exemples validés du type science : les deux carrousels EN à ~5 000 vues, « 4 idées reçues » FR, et ceux des 19, 20 et 21/10 réécrits à la main. au_modele = les deux fournis au modèle à la rédaction, par langue.",
+  "en": {
+    "au_modele": [
+      "2026-10-13-4-things-that-stop-you-from-remembering-what-you-study.json",
+      "2026-10-11-4-memory-myths-that-sound-true.json"
+    ],
+    "tous": [
+      "2026-10-13-4-things-that-stop-you-from-remembering-what-you-study.json",
+      "2026-10-11-4-memory-myths-that-sound-true.json",
+      "2026-10-19-4-study-habits-that-feel-productive-but-don-t-work.json",
+      "2026-10-20-4-reasons-you-go-blank-on-test-day.json",
+      "2026-10-20-4-study-mistakes-even-good-students-make.json",
+      "2026-10-21-4-good-study-tips-everyone-keeps-giving-you.json"
+    ]
+  },
+  "fr": {
+    "au_modele": [
+      "2026-10-11-4-idees-recues-sur-la-memoire.json",
+      "2026-10-20-4-erreurs-de-revision-que-font-meme-les-bons-eleves.json"
+    ],
+    "tous": [
+      "2026-10-11-4-idees-recues-sur-la-memoire.json",
+      "2026-10-20-4-erreurs-de-revision-que-font-meme-les-bons-eleves.json",
+      "2026-10-19-4-habitudes-de-revision-qui-ont-l-air-efficaces-mais-ne.json",
+      "2026-10-20-4-raisons-d-avoir-un-trou-le-jour-du-controle.json",
+      "2026-10-21-4-bons-conseils-de-revision-qu-on-t-a-toujours-repetes.json"
+    ]
+  }
+}

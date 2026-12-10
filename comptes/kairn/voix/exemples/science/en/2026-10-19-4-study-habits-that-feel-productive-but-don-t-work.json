@@ -1,0 +1,91 @@
+{
+  "sujet": "4 study habits that feel productive but don't work",
+  "gabarit": "science",
+  "langue": "en",
+  "cible": "US high school and college students who put in the hours and still blank on test day",
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": [
+        "4 study habits",
+        "that feel productive",
+        "but don’t work"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 1,
+      "nom": "The illusion of knowing",
+      "titre": [
+        "You reread your notes",
+        "until they look familiar."
+      ],
+      "corps": "Rereading wins if the test is *5 minutes later*. But students who tried to recall a text remembered more of it *a week later*, and the rereaders felt *more confident*. Familiar isn't remembered: close the page and say it back.",
+      "refs": [
+        "roediger-karpicke-2006"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 2,
+      "nom": "Repeated retrieval",
+      "titre": [
+        "You drop a flashcard",
+        "once you get it right."
+      ],
+      "corps": "Students who kept testing themselves on Swahili words they already knew remembered much more *a week later* than those who dropped them, and didn't see it coming. Bring the easy cards back *over several days*, not over and over the same night.",
+      "refs": [
+        "karpicke-roediger-2008",
+        "rawson-dunlosky-2011"
+      ]
+    },
+    {
+      "type": "kairn",
+      "renvoi": 2,
+      "titre": [
+        "Kairn fixes #2 for you."
+      ],
+      "depot": "You paste your notes.",
+      "question": "It quizzes you on them.",
+      "rate": "Miss it: the question comes back *sooner*.",
+      "reussi": "Get it right: it comes back *later*."
+    },
+    {
+      "type": "mecanisme",
+      "numero": 3,
+      "nom": "The generation effect",
+      "titre": [
+        "You copy definitions",
+        "into neat notes."
+      ],
+      "corps": "In lab studies, a word you *produce yourself* from a cue is remembered better than the same word you just read. Copying feels like work, but you're only reading it twice. Cover the definition, look at the term, and *write it from memory*.",
+      "refs": [
+        "slamecka-graf-1978"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 4,
+      "nom": "Interleaving",
+      "titre": [
+        "You drill one problem type",
+        "until it clicks."
+      ],
+      "corps": "Students who mixed different types of math problems scored higher *a week later* than students who did one type at a time, even though their practice felt harder. In a similar study, most people bet on grouping. *Shuffle your problem sets.*",
+      "refs": [
+        "rohrer-taylor-2007",
+        "kornell-bjork-2008"
+      ]
+    },
+    {
+      "type": "fin",
+      "titre": [
+        "What feels productive",
+        "isn’t what sticks."
+      ],
+      "paragraphe": "Kairn handles #2: you paste what you learn, it asks you again at the right time.",
+      "lien": "kairn.me/en"
+    }
+  ],
+  "description": "How many of these do you do? Be honest.\n\nMe: #3. Beautiful notes, nothing in my head on test day.\n\nStudies cited: Roediger & Karpicke, 2006 ; Karpicke & Roediger, 2008 ; Rawson & Dunlosky, 2011 ; Slamecka & Graf, 1978 ; Rohrer & Taylor, 2007 ; Kornell & Bjork, 2008.\n\nIllustrations: Wellcome Collection (CC BY 4.0), via Wikimedia Commons.\n\n#studytok #studytips #memory #finalsweek"
+}
