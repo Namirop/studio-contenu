@@ -187,6 +187,11 @@ npm run posts -- relever --dry-run                # posts dus (J+1, J+2, J+7, J+
 npm run posts -- etat
 ```
 
+Les captures de TikTok Studio se déposent dans `donnees/captures/kairn/a-lire/` (un post par dossier ; les
+fichiers posés à la racine forment un post) ; `node stats/lire-captures.mjs [--a-blanc] [--creer]` les lit par
+`claude -p` (abonnement), rapproche le post (date de publication, puis titre de couverture), contrôle les
+valeurs et écrit un relevé « capture » avec son audience ; une capture douteuse part dans `a-verifier/`.
+
 Les compteurs publics viennent de `moteur/sources/nos-posts.mjs` (actor Apify clockworks) : une requête
 par URL due, jamais une collecte de profil ; `relever --essai <urls>` vérifie ce que l'actor rend sans rien
 écrire. Un historique s'importe par `node stats/importer.mjs collecter --dry-run`, puis `ecrire <table>`

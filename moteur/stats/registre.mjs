@@ -18,6 +18,7 @@ export const ECHEANCES_J = [1, 2, 7, 30];
 const DateIso = z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?([+-]\d{2}:\d{2}|Z)$/, "date ISO avec fuseau");
 const Entier = z.number().int().min(0);
 const Texte = z.string().min(1);
+const Pct = z.number().min(0).max(100);
 
 function schemas(compte) {
   const l = listesFermees(lireCompte(compte));
@@ -62,11 +63,40 @@ function schemas(compte) {
     commentaires: Entier.nullable(),
     partages: Entier.nullable(),
     enregistrements: Entier.nullable(),
-    // passage_slide[i] : part (en %) des spectateurs arrivés à la slide i + 2 ; seulement des captures ou d'un relevé manuel.
-    prive: z.object({ passage_slide: z.array(z.number().min(0).max(100)).nullable(), temps_moyen_s: z.number().min(0).nullable(), sources: z.record(z.string(), z.number()).nullable() }),
+    // Champs privés : seulement des captures de TikTok Studio ou d'un relevé manuel. passage_slide[i] : part (en %) des
+    // spectateurs arrivés à la slide i + 2 ; retention et likes_par_photo : valeurs lues sous le curseur, photo → %.
+    prive: z.object({
+      passage_slide: z.array(Pct).nullable(),
+      temps_moyen_s: z.number().min(0).nullable(),
+      sources: z.record(z.string(), Pct).nullable(),
+      temps_total_s: z.number().min(0).nullable().optional(),
+      photos_vues: z.number().min(0).nullable().optional(),
+      nouveaux_abonnes: Entier.nullable().optional(),
+      retention: z.record(z.string().regex(/^\d+$/), Pct).nullable().optional(),
+      likes_par_photo: z.record(z.string().regex(/^\d+$/), Pct).nullable().optional(),
+      recherches: z.record(z.string(), Pct).nullable().optional(),
+    }).strict(),
+    // Audience (captures seulement) : spectateurs uniques, nouveaux/récurrents, abonnés, genre, âge, pays ; parts en %.
+    audience: z.object({
+      spectateurs: Entier.nullable().optional(),
+      nouveaux: Pct.nullable().optional(), recurrents: Pct.nullable().optional(),
+      non_abonnes: Pct.nullable().optional(), abonnes: Pct.nullable().optional(),
+      genre: z.record(z.string(), Pct).nullable().optional(),
+      age: z.record(z.string(), Pct).nullable().optional(),
+      pays: z.record(z.string(), Pct).nullable().optional(),
+    }).strict().nullable().optional(),
   }).strict().superRefine((r, ctx) => {
     const p = r.prive.passage_slide;
     if (p && p.some((v, i) => i > 0 && v > p[i - 1])) ctx.addIssue({ code: "custom", path: ["prive", "passage_slide"], message: "le passage de slide en slide décroît" });
+    const ret = Object.entries(r.prive.retention ?? {}).sort((a, b) => Number(a[0]) - Number(b[0])).map(([, v]) => v);
+    if (ret.some((v, i) => i > 0 && v > ret[i - 1])) ctx.addIssue({ code: "custom", path: ["prive", "retention"], message: "la rétention décroît de photo en photo" });
+    const somme = (o, quoi) => { const t = Object.values(o ?? {}).reduce((s, v) => s + v, 0); if (o && Object.keys(o).length > 1 && Math.abs(t - 100) > 2) ctx.addIssue({ code: "custom", path: [quoi], message: `${quoi} : la somme fait ${t.toFixed(1)} %, pas 100` }); };
+    somme(r.prive.sources, "sources");
+    somme(r.audience?.genre, "genre");
+    somme(r.audience?.age, "age");
+    const a = r.audience ?? {};
+    if (a.nouveaux != null && a.recurrents != null && Math.abs(a.nouveaux + a.recurrents - 100) > 1) ctx.addIssue({ code: "custom", path: ["audience"], message: "nouveaux + récurrents ≠ 100" });
+    if (a.abonnes != null && a.non_abonnes != null && Math.abs(a.abonnes + a.non_abonnes - 100) > 1) ctx.addIssue({ code: "custom", path: ["audience"], message: "abonnés + non-abonnés ≠ 100" });
   });
   const arrivees = [...Object.values(lireCompte(compte).canaux).map((c) => c.arrivee), "direct"];
   const Entonnoir = z.object({

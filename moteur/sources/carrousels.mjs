@@ -159,14 +159,14 @@ async function lireParVision(post, dossierImages, { cle, modele }) {
  * Rejeu complet sur les comptes suivis. dryRun : coût par poste et crédit des clés, rien d'autre.
  * Sorties hors git dans donnees/brut/carrousels/<AAAA-MM>/ (posts.json, images/, vision/, commentaires.json).
  */
-export async function rejouer({ compte = "kairn", dryRun = true, aujourdhui = new Date() } = {}) {
+export async function rejouer({ compte = "kairn", dryRun = true, aujourdhui = new Date(), plafondUsd = null } = {}) {
   const veille = lireVeille(compte);
-  const plafond = lireCompte(compte).plafonds.rejeu_carrousels_usd;
+  const plafond = Math.min(plafondUsd ?? Infinity, lireCompte(compte).plafonds.rejeu_carrousels_usd);
   const { recherches, postes, total } = estimerRejeu(veille);
   console.log(`Rejeu des carrousels : ${recherches.map((r) => `@${r.valeur}`).join(", ")} ; ${veille.fenetre_jours} derniers jours.`);
   for (const p of postes) console.log(`  ${p.poste.padEnd(58)} ${p.usd.toFixed(3).padStart(6)} $  (${p.detail})`);
   console.log(`  ${"total maximal".padEnd(58)} ${total.toFixed(3).padStart(6)} $  (plafond ${plafond.toFixed(2)} $)`);
-  if (total > plafond) throw new Error(`coût maximal ${total.toFixed(3)} $ au-dessus du plafond ${plafond} $ : baisser max_par_compte ou commentaires`);
+  if (Math.round(total * 1000) > Math.round(plafond * 1000)) throw new Error(`coût maximal ${total.toFixed(3)} $ au-dessus du plafond ${plafond} $ : baisser max_par_compte ou commentaires`);
   chargerEnv(join(RACINE_STUDIO, "moteur"));
   const cles = clesApify(process.env, lireCompte(compte).apify.ordre_cles);
   const credits = await Promise.all(cles.map(async (c) => ({ nom: c.nom, ...(await creditApify(c.token)) })));
@@ -194,20 +194,29 @@ export async function rejouer({ compte = "kairn", dryRun = true, aujourdhui = ne
   const images = await telechargerSlides(bruts.filter((b) => b.isSlideshow), join(dossier, "images"));
   console.log(`  slides : ${images.total} images, ${images.echecs} échecs`);
   const cle = process.env.MOTEUR_OPENROUTER_API_KEY?.trim();
-  for (const p of posts.filter((x) => x.format === "carrousel")) {
-    if (depense + PRIX.visionParCarrousel > plafond) { console.log("  plafond atteint : lecture arrêtée"); break; }
-    const f = join(dossier, "vision", `${p.id}.json`);
-    if (existsSync(f)) { p.lecture = JSON.parse(readFileSync(f, "utf8")); continue; }
-    try {
-      const r = await lireParVision(p, join(dossier, "images"), { cle, modele: veille.modele_vision });
-      if (!r) continue;
-      depense += r.coutUsd ?? PRIX.visionParCarrousel;
-      p.lecture = { modele: r.modele, coutUsd: r.coutUsd, ...r.valeur };
-      mkdirSync(join(dossier, "vision"), { recursive: true });
-      writeFileSync(f, JSON.stringify(p.lecture, null, 1));
-    } catch (e) { console.log(`  vision en échec ${p.id} : ${e.message.slice(0, 120)}`); }
-    p.texteCouverture = p.lecture?.slides?.[0]?.texte ?? null;
-  }
+  const file = posts.filter((x) => x.format === "carrousel");
+  let lus = 0;
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    while (file.length) {
+      const p = file.shift();
+      const f = join(dossier, "vision", `${p.id}.json`);
+      if (existsSync(f)) { p.lecture = JSON.parse(readFileSync(f, "utf8")); }
+      else {
+        if (depense + PRIX.visionParCarrousel > plafond) { console.log("  plafond atteint : lecture arrêtée"); file.length = 0; return; }
+        try {
+          const r = await lireParVision(p, join(dossier, "images"), { cle, modele: veille.modele_vision });
+          if (r) {
+            depense += r.coutUsd ?? PRIX.visionParCarrousel;
+            p.lecture = { modele: r.modele, coutUsd: r.coutUsd, ...r.valeur };
+            mkdirSync(join(dossier, "vision"), { recursive: true });
+            writeFileSync(f, JSON.stringify(p.lecture, null, 1));
+            if (++lus % 25 === 0) console.log(`  vision : ${lus} lus (cumul ${depense.toFixed(3)} $)`);
+          }
+        } catch (e) { console.log(`  vision en échec ${p.id} : ${e.message.slice(0, 120)}`); }
+      }
+      p.texteCouverture = p.lecture?.slides?.[0]?.texte ?? null;
+    }
+  }));
   const top = [...posts].filter((p) => p.rapport != null && p.metriques.commentaires > 0).sort((a, b) => b.rapport - a.rapport).slice(0, veille.commentaires.posts);
   const estC = top.length * veille.commentaires.par_post * PRIX.commentaire + PRIX.run;
   if (top.length && depense + estC <= plafond) {
@@ -223,7 +232,8 @@ export async function rejouer({ compte = "kairn", dryRun = true, aujourdhui = ne
 
 if (process.argv[1]?.endsWith("carrousels.mjs")) {
   const args = process.argv.slice(2);
-  if (args[0] !== "rejeu") { console.error("usage : node sources/carrousels.mjs rejeu [--dry-run] [--compte kairn]"); process.exit(1); }
+  if (args[0] !== "rejeu") { console.error("usage : node sources/carrousels.mjs rejeu [--dry-run] [--plafond <usd>] [--compte kairn]"); process.exit(1); }
   const i = args.indexOf("--compte");
-  rejouer({ compte: i < 0 ? "kairn" : args[i + 1], dryRun: args.includes("--dry-run") }).catch((e) => { console.error(e.message); process.exit(1); });
+  const k = args.indexOf("--plafond");
+  rejouer({ compte: i < 0 ? "kairn" : args[i + 1], dryRun: args.includes("--dry-run"), plafondUsd: k < 0 ? null : Number(args[k + 1]) }).catch((e) => { console.error(e.message); process.exit(1); });
 }
