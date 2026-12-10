@@ -1,4 +1,4 @@
-# Dépôt studio-contenu : moteur/ (veille et analyse) + kairn/ (production Kairn) + lapiedetective/ (chaîne La Pie Détective) + commun/.
+# Dépôt studio-contenu : moteur/ (veille et analyse) + kairn/ (production Kairn) + commun/.
 # (L'app vit ailleurs, dans kairn/code, hors de ce dépôt.)
 
 # Secrets : jamais versionnés. Seuls les .env.example le sont.
