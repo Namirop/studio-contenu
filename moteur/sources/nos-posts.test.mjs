@@ -24,3 +24,11 @@ test("rapprocher : même post à 5 minutes près, sinon rien ; relevé de collec
   assert.deepEqual([r.vues, r.likes, r.enregistrements, r.partages, r.origine], [6100, 400, 120, 9, "collecte"]);
   assert.equal(r.age_h, Math.round((Date.parse("2026-12-10T12:00:00+01:00") - Date.parse(ligne.publie_le)) / 36e5));
 });
+
+test("clesValides : une clé dont Apify ne reconnaît pas le compte est écartée, l'ordre est gardé", async () => {
+  const { clesValides } = await import("./nos-posts.mjs");
+  const lire = async (t) => (t === "mauvaise" ? { compte: null, reste: null } : { compte: `c-${t}`, reste: 5 });
+  const r = await clesValides([{ nom: "K5", token: "mauvaise" }, { nom: "K4", token: "a" }, { nom: "K3", token: "b" }], lire);
+  assert.deepEqual(r.valides.map((c) => c.nom), ["K4", "K3"]);
+  assert.deepEqual(r.ecartees, ["K5"]);
+});

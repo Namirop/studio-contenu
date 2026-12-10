@@ -30,17 +30,32 @@ export const estimer = (items, runs = 1, prix = prixClockworks()) => items * pri
 
 const usd = (n) => `${n.toFixed(3)} $`;
 
-function gestionnaire(compte) {
+function clesDuCompte(compte) {
   chargerEnv(join(RACINE_STUDIO, "moteur"));
   const cles = clesApify(process.env, lireCompte(compte).apify.ordre_cles);
   if (!cles.length) throw new Error("aucune clé Apify dans le .env (noms attendus : compte.yaml, apify.ordre_cles)");
-  return creerGestionnaireCles(cles);
+  return cles;
+}
+
+/**
+ * Clés dont l'API Apify reconnaît le compte, dans l'ordre (une clé invalide ou révoquée fait refuser le run en 401,
+ * ce que la rotation, prévue pour un quota épuisé, ne rattrape pas). Rend aussi les clés écartées.
+ */
+export async function clesValides(cles, lire = creditApify) {
+  const lus = await Promise.all(cles.map(async (c) => ({ c, credit: await lire(c.token) })));
+  return { valides: lus.filter((x) => x.credit?.compte).map((x) => x.c), ecartees: lus.filter((x) => !x.credit?.compte).map((x) => x.c.nom) };
+}
+
+async function gestionnaire(compte) {
+  const { valides, ecartees } = await clesValides(clesDuCompte(compte));
+  if (ecartees.length) console.log(`Clés Apify écartées (compte introuvable) : ${ecartees.join(", ")}.`);
+  if (!valides.length) throw new Error("aucune clé Apify valide");
+  return creerGestionnaireCles(valides);
 }
 
 /** Crédit restant de chaque clé (lecture gratuite de l'API Apify). */
 export async function credits(compte) {
-  const g = gestionnaire(compte);
-  return Promise.all(g.cles.map(async (c) => ({ nom: c.nom, ...(await creditApify(c.token)) })));
+  return Promise.all(clesDuCompte(compte).map(async (c) => ({ nom: c.nom, ...(await creditApify(c.token)) })));
 }
 
 const afficherCredits = (liste) => console.log(`Crédit Apify : ${liste.map((c) => `${c.nom} ${c.reste == null ? "illisible" : usd(c.reste)}`).join(" ; ")}.`);
@@ -66,7 +81,7 @@ export async function collecterProfils({ compte = "kairn", nombre = 40, dryRun =
   if (cout > plafond) throw new Error(`coût maximal ${usd(cout)} au-dessus du plafond ${usd(plafond)} : baisser --nombre`);
   afficherCredits(await credits(compte));
   if (dryRun) { console.log("[dry-run] aucun run lancé."); return null; }
-  const g = gestionnaire(compte);
+  const g = await gestionnaire(compte);
   const resultat = {};
   let total = 0;
   for (const [id, x] of canaux) {
@@ -119,7 +134,7 @@ export async function releverPostsDus({ compte = "kairn", dryRun = true, mainten
   if (!liste.length) return { releves: [], cout: 0 };
   afficherCredits(await credits(compte));
   if (dryRun) { console.log("[dry-run] aucun run lancé, rien d'écrit."); return null; }
-  const g = gestionnaire(compte);
+  const g = await gestionnaire(compte);
   const run = await lancerRun({
     token: g.courante().token, gestionnaire: g, actor: ACTOR, maxItems: liste.length, plafondUsd: Math.max(PLAFOND_MIN_RUN, cout * 1.5),
     garder: (i) => Boolean(i.id), delaiMaxMs: 10 * 60_000,

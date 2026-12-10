@@ -1,6 +1,6 @@
 {
  "source": "DIAGNOSTIC-2026-12.md §3.2, relevé du 19/10 (heure inconnue, notée 17:00), heures de publication françaises",
- "statut": "à valider par Romain",
+ "statut": "validé",
  "posts": [
   {
    "canal": "tiktok-en",
@@ -347,7 +347,7 @@
   {
    "canal": "tiktok-fr",
    "langue": "fr",
-   "publie_le": "2026-10-13T15:25:00+02:00",
+   "publie_le": "2026-10-13T15:52:00+02:00",
    "titre_diagnostic": "Quoi faire après un cours pour ne pas l'oublier",
    "sortie": "fr/2026-10-12-quoi-faire-apres-un-cours-pour-ne-pas-l-oublier",
    "hook_texte": "Quoi faire après un cours pour ne pas l'oublier",
@@ -371,7 +371,8 @@
     "enregistrements": 94,
     "commentaires": null,
     "passage_slide_2": 70
-   }
+   },
+   "note": "heure corrigée : 15:52 d après la collecte du 10/12 (le diagnostic note 15:25, chiffres inversés)"
   },
   {
    "canal": "tiktok-fr",
@@ -600,5 +601,7 @@
     "passage_slide_2": 68
    }
   }
- ]
+ ],
+ "valide_le": "2026-12-10",
+ "regles_validation": "cible etudiants partout ; « 4 choses / mythes / erreurs / idées reçues » = 4-erreurs ; tier lists = tier-list ; courbe de l oubli et « pourquoi / ce qui arrive » = mecanisme (cadre distinct de 4-erreurs). Les marches à suivre (« quoi faire après… », « combien de fois… ») restent en methode."
 }

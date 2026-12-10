@@ -23,6 +23,7 @@ import { coutRun, lancerRun } from "../lib/apify.mjs";
 import { chargerEnv } from "../lib/config-veille.mjs";
 import { appelerModele } from "../lib/openrouter.mjs";
 import { depuisTiktok, mediane } from "../lib/sources/tiktok.mjs";
+import { clesValides } from "./nos-posts.mjs";
 
 /** Prix mesurés à l'analyse du 12/10 (couts.json et couts-openrouter.json de donnees/brut/carrousels/2026-10). */
 export const PRIX = {
@@ -172,7 +173,10 @@ export async function rejouer({ compte = "kairn", dryRun = true, aujourdhui = ne
   console.log(`Crédit Apify : ${credits.map((c) => `${c.nom} ${c.reste == null ? "illisible" : `${c.reste.toFixed(3)} $`}`).join(" ; ")}. Clé OpenRouter : ${process.env.MOTEUR_OPENROUTER_API_KEY ? "présente" : "absente"}.`);
   if (dryRun) { console.log("[dry-run] aucun appel payant."); return null; }
 
-  const g = creerGestionnaireCles(cles);
+  const { valides, ecartees } = await clesValides(cles);
+  if (ecartees.length) console.log(`Clés Apify écartées (compte introuvable) : ${ecartees.join(", ")}.`);
+  if (!valides.length) throw new Error("aucune clé Apify valide");
+  const g = creerGestionnaireCles(valides);
   const dossier = join(RACINE_STUDIO, "donnees", "brut", "carrousels", aujourdhui.toISOString().slice(0, 7));
   let depense = 0;
   const bruts = [];
