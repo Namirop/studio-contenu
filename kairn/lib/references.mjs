@@ -3,14 +3,14 @@
 // texte : références inconnues, chiffres hors bibliographie, pourcentages, neuromythes.
 
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { cheminsCompte } from "../../moteur/lib/chemins.mjs";
 
 let _biblio = null;
 
 /** Map id → entrée de science/references.json. */
 export function chargerReferences(racine) {
   if (_biblio) return _biblio;
-  const { references } = JSON.parse(readFileSync(join(racine, "science", "references.json"), "utf8"));
+  const { references } = JSON.parse(readFileSync(cheminsCompte("kairn").references, "utf8"));
   _biblio = new Map(references.map((r) => [r.id, r]));
   return _biblio;
 }

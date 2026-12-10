@@ -14,6 +14,7 @@ import { licenceAcceptee, versCandidate } from "./commons.mjs";
 import { ajouterEtudes } from "./redaction.mjs";
 import { souligner, htmlSlideScience } from "./rendu-science.mjs";
 import { slug, dossierSortie } from "./sortie.mjs";
+import { cheminsCompte } from "../../moteur/lib/chemins.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -45,7 +46,7 @@ test("langues : fr et en se chargent, avec leurs liens et règles", () => {
 
 test("gabarit memo inchangé : les exemples de référence restent valides (fr par défaut)", () => {
   for (const nom of ["séries", "lecture", "vocabulaire-anglais"]) {
-    const c = validerCarrousel(JSON.parse(readFileSync(join(RACINE, "exemples", `${nom}.json`), "utf8")));
+    const c = validerCarrousel(JSON.parse(readFileSync(join(cheminsCompte("kairn").exemplesMemo, `${nom}.json`), "utf8")));
     assert.equal(c.gabarit, "memo");
     assert.equal(c.langue, "fr");
   }
@@ -196,7 +197,7 @@ test("sorties : rangées par langue, slug sans accents", () => {
   assert.equal(slug("Réviser à l'été"), "reviser-a-l-ete");
   assert.equal(slug("ce qui arrive à un souvenir quand tu fermes le cours"), "ce-qui-arrive-a-un-souvenir-quand-tu-fermes-le-cours");
   assert.equal(slug("un sujet vraiment très long qui dépasse largement la limite des soixante caractères"), "un-sujet-vraiment-tres-long-qui-depasse-largement-la-limite");
-  assert.match(dossierSortie(RACINE, "en", "2026-10-09", "Why you forget").replace(/\\/g, "/"), /sorties\/en\/2026-10-09-why-you-forget$/);
+  assert.equal(dossierSortie(RACINE, "en", "2026-10-09", "Why you forget"), join(cheminsCompte("kairn").sorties, "en", "2026-10-09-why-you-forget"));
 });
 
 test("couverture animée : plan des fondus (offsets cumulés, boucle comprise)", async () => {

@@ -3,11 +3,11 @@
 // Bricolage Grotesque et Geist Mono (SIL OFL, dépôt google/fonts), Satoshi (Fontshare).
 import { mkdir, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
+import { POLICES } from "../../moteur/lib/chemins.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const racine = join(dirname(fileURLToPath(import.meta.url)), "..");
-const dossier = join(racine, "polices");
+const dossier = POLICES;
 await mkdir(dossier, { recursive: true });
 
 const UA =

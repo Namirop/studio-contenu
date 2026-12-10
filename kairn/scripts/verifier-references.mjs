@@ -4,11 +4,11 @@
 //   node scripts/verifier-references.mjs
 
 import { readFileSync } from "node:fs";
+import { cheminsCompte } from "../../moteur/lib/chemins.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..");
-const { references } = JSON.parse(readFileSync(join(RACINE, "science", "references.json"), "utf8"));
+const { references } = JSON.parse(readFileSync(cheminsCompte("kairn").references, "utf8"));
 
 const normaliser = (s) => String(s).toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, " ").trim();
 

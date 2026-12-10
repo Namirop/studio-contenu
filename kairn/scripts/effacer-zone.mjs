@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 const K = join(dirname(fileURLToPath(import.meta.url)), "..");
 const { chromium } = createRequire(K + "/package.json")("playwright");
 
-const d = resolve(K, process.argv[2]);
+const d = resolve(process.argv[2]); // relatif au dossier courant
 const base = join(d, "fonds", "01.jpg");
 const sortie = join(d, "fonds", "effacement");
 mkdirSync(sortie, { recursive: true });

@@ -27,8 +27,8 @@ const bucket = (sousNicheOr) => (sousNicheOr ?? "").split(/[\s(]/)[0].normalize(
  * (exact). T2 : visage (exact) + texte incrusté principal (rappel) + invention de visage (dit oui là
  * où l'or dit non). Rend, par tâche → colonne, des compteurs.
  */
-export function scoreOr(dataDir) {
-  const or = chargerOr(join(dataDir, "or-a-remplir.md"));
+export function scoreOr(dataDir, livrablesDir = dataDir) {
+  const or = chargerOr(join(livrablesDir, "or-a-remplir.md"));
   const res = { t1: {}, t2: {} };
 
   const t1 = lireSorties(dataDir, "t1");

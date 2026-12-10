@@ -1,6 +1,6 @@
 // moteur/lib/chemins.mjs
 // Seul module qui connaît la disposition du dépôt studio-contenu. Tout chemin qui traverse les dossiers
-// de premier niveau (commun/, kairn/, moteur/) passe par ici : un déplacement ne change que ce fichier.
+// de premier niveau (comptes/, donnees/, kairn/, moteur/) passe par ici : un déplacement ne change que ce fichier.
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -13,9 +13,61 @@ export const ENV_PARTAGE = join(RACINE_STUDIO, "commun", ".env");
 /** Banque de captures de l'app Kairn, générée depuis le dépôt de l'app, hors git. */
 export const ASSETS_KAIRN = join(RACINE_STUDIO, "commun", "assets");
 
+/** Polices des gabarits (téléchargées par un script, hors git), partagées par les carrousels et le montage. */
+export const POLICES = join(RACINE_STUDIO, "kairn", "polices");
+
+/**
+ * Données d'un compte, par rôle. Le suivi par git ou non dépend du dossier (docs/regles/donnees.md) :
+ * langues, voix, règles, DA, plans et historique sont suivis ; sorties, médias et photos perso ne le sont pas.
+ */
+export function cheminsCompte(compte = "kairn") {
+  const k = join(RACINE_STUDIO, compte);
+  return {
+    /** langues/<code>.json : lien, étiquettes fixes du gabarit, hashtags, slide produit. */
+    langues: join(k, "langues"),
+    /** règles de rédaction par langue et règles du type science (Markdown). */
+    voix: k,
+    /** exemples validés du type memo (slides.json + images d'origine). */
+    exemplesMemo: join(k, "exemples"),
+    /** bibliographie fermée du type science. */
+    references: join(k, "science", "references.json"),
+    /** contours vectoriels des illustrations (couverture animée). */
+    contours: join(k, "science", "contours"),
+    /** charte décrite pour un humain (DA.md). */
+    da: join(k, "exemples"),
+    /** lots de scripts face caméra (Markdown). */
+    lots: join(k, "lots"),
+    /** historique par langue : <langue>/images-utilisees.json, <langue>/sujets.json. */
+    historique: join(k, "donnees"),
+    /** banque de couvertures préparées (ex. irm/), hors git. */
+    couvertures: join(k, "donnees", "couvertures"),
+    /** photos personnelles taguées (index.json + images), hors git sauf le mode d'emploi. */
+    photosPerso: join(k, "photos-perso"),
+    /** carrousels rendus, par langue : <langue>/<date>-<sujet>/, hors git. */
+    sorties: join(k, "sorties"),
+    /** voix et affirmations autorisées du produit (générateur de scripts). */
+    produit: join(RACINE_STUDIO, "moteur", "projets", compte, "kairn.json"),
+  };
+}
+
 /** Lots de scripts lisibles (markdown) d'un compte. */
 export function dossierLots(compte = "kairn") {
-  return join(RACINE_STUDIO, compte, "lots");
+  return cheminsCompte(compte).lots;
+}
+
+/**
+ * Banc d'analyse d'un compte. `dir` : config.json du banc ; `rapportsDir` : rapports rédigés par le code ;
+ * `livrablesDir` : jeu figé, grille or, commentaires du jeu (suivis par git) ; `dataDir` : le reste, hors git.
+ * `racine` ne sert qu'aux tests.
+ */
+export function cheminsBanc(nom, racine = RACINE_STUDIO) {
+  const dir = join(racine, "moteur", "projets", nom);
+  return { dir, rapportsDir: join(dir, "rapports"), livrablesDir: join(dir, "donnees"), dataDir: join(dir, "donnees") };
+}
+
+/** Dossier où chercher les bancs (un sous-dossier par compte, qui porte un config.json). */
+export function dossierBancs(racine = RACINE_STUDIO) {
+  return join(racine, "moteur", "projets");
 }
 
 /**

@@ -14,17 +14,20 @@ import { extraireJson, slideEnTexte } from "./util.mjs";
 import { coutClaude } from "./budget.mjs";
 import { validerCarrousel } from "./gabarit.mjs";
 import { biblioPourPrompt, controlerScience, referencesCitees } from "./references.mjs";
+import { cheminsCompte } from "../../moteur/lib/chemins.mjs";
+
+const C = cheminsCompte("kairn");
 
 function exemplesMemo(racine) {
   const exemples = [];
   for (const nom of ["séries", "lecture", "vocabulaire-anglais"]) {
-    const c = join(racine, "exemples", `${nom}.json`);
+    const c = join(C.exemplesMemo, `${nom}.json`);
     if (existsSync(c)) exemples.push(readFileSync(c, "utf8"));
   }
   return exemples;
 }
 
-const lire = (racine, fichier) => (existsSync(join(racine, fichier)) ? readFileSync(join(racine, fichier), "utf8") : "");
+const lireVoix = (fichier) => (existsSync(join(C.voix, fichier)) ? readFileSync(join(C.voix, fichier), "utf8") : "");
 
 const gabaritMemo = (langue, nb) => `Structure imposée (${nb + 2} slides) :
 - slide 1 "couverture" : { "type":"couverture", "nombre":"${nb}", "titre":[<2-3 lignes>], "sous_titre":"<une ligne>" }
@@ -92,7 +95,7 @@ export async function redigerCarrousel(
     `Suis STRICTEMENT ces règles de voix :\n${langue.texteRegles || "(règles absentes — reste sobre : aucun point d'exclamation, aucun emoji.)"}`,
   ];
   if (science) {
-    blocs.push(`Règles du type « science » (prioritaires sur la structure memo) :\n${lire(racine, "regles-science.md")}`);
+    blocs.push(`Règles du type « science » (prioritaires sur la structure memo) :\n${lireVoix("regles-science.md")}`);
     blocs.push(`BIBLIOGRAPHIE (les seules références citables, par leur id) :\n${biblioPourPrompt(racine)}`);
   }
   blocs.push(science ? gabaritScience(langue, nb) : gabaritMemo(langue, nb));

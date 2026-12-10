@@ -1,13 +1,14 @@
 // moteur/lib/projet.mjs
-// Multi-projets : un dossier par projet, projets/<nom>/, qui porte TOUT ce qui est propre à une niche :
-//   config.json  config du moteur (niche, langue, pays, comptes, pilote, plafonds…) ;
-//   donnees/     grille validée, roster, cache, collecte, analyses, bibliothèque, compteur de coût… ;
-//   rapports/    sorties rédigées par le code (grille-vN.md, arret-a-pilote.md, rapport-grosse-passe.md,
-//                bibliotheque-patterns.md).
-// Les clés API restent partagées (../commun/.env). Projet par défaut : « kairn ».
+// Multi-projets : un banc par compte, dont chemins.mjs (cheminsBanc) donne les dossiers :
+//   dir           config.json du moteur (niche, langue, pays, comptes, pilote, plafonds…) ;
+//   livrablesDir  jeu figé, grille or, commentaires du jeu (suivis par git) ;
+//   dataDir       grille validée, roster, cache, collecte, analyses, compteur de coût… (hors git) ;
+//   rapportsDir   sorties rédigées par le code (grille-vN.md, arret-a-pilote.md, rapport-grosse-passe.md…).
+// Les clés API restent partagées (.env du studio). Projet par défaut : « kairn ».
 
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { cheminsBanc, dossierBancs, RACINE_STUDIO } from "./chemins.mjs";
 
 export const PROJET_DEFAUT = "kairn";
 const NOM_VALIDE = /^[a-z0-9][a-z0-9_-]*$/;
@@ -27,19 +28,20 @@ export function sansOptionProjet(argv) {
   return i < 0 ? argv : [...argv.slice(0, i), ...argv.slice(i + 2)];
 }
 
-export function listerProjets(racineVeille) {
-  const dir = join(racineVeille, "projets");
+export function listerProjets(racine = RACINE_STUDIO) {
+  const dir = dossierBancs(racine);
   if (!existsSync(dir)) return [];
   return readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(join(dir, d.name, "config.json"))).map((d) => d.name);
 }
 
-/** Chemins d'un projet. Lève si le nom est invalide ou si projets/<nom>/config.json manque. */
-export function resoudreProjet(racineVeille, nom = PROJET_DEFAUT) {
+/** Chemins d'un projet (voir cheminsBanc). Lève si le nom est invalide ou si son config.json manque. */
+export function resoudreProjet(nom = PROJET_DEFAUT, racine = RACINE_STUDIO) {
   if (!NOM_VALIDE.test(nom)) throw new Error(`nom de projet invalide : « ${nom} » (minuscules, chiffres, - ou _).`);
-  const dir = join(racineVeille, "projets", nom);
+  const chemins = cheminsBanc(nom, racine);
+  const { dir } = chemins;
   if (!existsSync(join(dir, "config.json"))) {
-    const dispo = listerProjets(racineVeille);
+    const dispo = listerProjets(racine);
     throw new Error(`projet « ${nom} » introuvable (${join(dir, "config.json")} absent). Projets : ${dispo.join(", ") || "aucun"}.`);
   }
-  return { nom, dir, dataDir: join(dir, "donnees"), rapportsDir: join(dir, "rapports") };
+  return { nom, ...chemins };
 }

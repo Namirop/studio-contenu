@@ -37,8 +37,9 @@ import { clesApify, creditApify, creerGestionnaireCles } from "./lib/apify-cles.
 const racine = dirname(fileURLToPath(import.meta.url));
 const veilleRacine = racine;
 // Projet visé : tout ce qui est propre à la niche vit sous projets/<nom>/ ; les clés restent partagées.
-const projet = resoudreProjet(veilleRacine, nomProjet(process.argv.slice(2)));
+const projet = resoudreProjet(nomProjet(process.argv.slice(2)));
 const dataDir = projet.dataDir;
+const livrablesDir = projet.livrablesDir; // jeu figé, grille or, commentaires du jeu (suivis par git)
 const DONNEES = relative(veilleRacine, dataDir).replace(/\\/g, "/"); // pour les messages
 
 const aujourdhui = () => new Date().toISOString().slice(0, 10);
@@ -46,7 +47,7 @@ const aujourdhui = () => new Date().toISOString().slice(0, 10);
 /** Charge le jeu figé et enrichit chaque entrée du compte de commentaires (depuis la collecte),
  * nécessaire à la sélection T4 (les entrées de jeu-banc.json ne portent pas cette métrique). */
 function chargerJeu() {
-  const jeuFige = JSON.parse(readFileSync(join(dataDir, "jeu-banc.json"), "utf8")).jeu;
+  const jeuFige = JSON.parse(readFileSync(join(livrablesDir, "jeu-banc.json"), "utf8")).jeu;
   const parId = chargerContenusParId(dataDir);
   for (const e of jeuFige) e.commentaires = parId.get(e.id)?.metriques?.commentaires ?? 0;
   return jeuFige;
@@ -588,7 +589,7 @@ function arretA({ config }) {
 function jeu({ config }) {
   const { profils, romain } = chargerCollectes(dataDir, config);
   const { jeu: entrees, notes } = composerJeu({ config, profils, romain });
-  const chemin = join(dataDir, "jeu-banc.json");
+  const chemin = join(livrablesDir, "jeu-banc.json");
   mkdirSync(dataDir, { recursive: true });
   writeFileSync(chemin, JSON.stringify({ figeLe: aujourdhui(), config: config.jeu, jeu: entrees }, null, 1));
   console.log(`Jeu composé : ${entrees.length} contenus → ${chemin}`);
@@ -625,7 +626,7 @@ async function medias({ config, cles, dryRun }) {
 async function extraire() {
   // Extraction locale (ffmpeg), gratuite, sans Groq : plans sur 0–3 s et coupes/min par la
   // détection de plans, jamais par un modèle. Met à jour la couverture du jeu.
-  const jeuChemin = join(dataDir, "jeu-banc.json");
+  const jeuChemin = join(livrablesDir, "jeu-banc.json");
   const doc = JSON.parse(readFileSync(jeuChemin, "utf8"));
   const videosDir = join(dataDir, "videos");
   for (const e of doc.jeu) {
@@ -687,7 +688,7 @@ async function commentaires({ config, cles, dryRun }) {
   for (const c of videos) {
     sortie[c.id] = { createur: c.annonceur, lien: c.lien, commentaires: (parPost.get(c.id) ?? []).map((x) => ({ texte: x.text, likes: x.diggCount ?? 0 })) };
   }
-  writeFileSync(join(dataDir, "commentaires.json"), JSON.stringify(sortie, null, 1));
+  writeFileSync(join(livrablesDir, "commentaires.json"), JSON.stringify(sortie, null, 1));
   journaliserCouts(dataDir, { date, lignes: budget.lignes });
   const total = Object.values(sortie).reduce((s, v) => s + v.commentaires.length, 0);
   console.log(`${total} commentaires collectés → commentaires.json. Coût Apify : ${usd(budget.lignes.apify)}.`);
@@ -744,7 +745,7 @@ async function preparer({ config, cles }) {
   for (const e of sel.t3.filter((x) => x.format === "video")) console.log(`  ${e.id} : ${framesT3(dataDir, e, veilleRacine).length} frames`);
 
   console.log("Commentaires (T4)…");
-  const cheminC = join(dataDir, "commentaires.json");
+  const cheminC = join(livrablesDir, "commentaires.json");
   const existant = existsSync(cheminC) ? JSON.parse(readFileSync(cheminC, "utf8")) : {};
   const manquants = sel.t4.filter((e) => !existant[e.id]).map((e) => parId.get(e.id)).filter(Boolean);
   if (manquants.length && cles.apify) {
@@ -770,7 +771,7 @@ async function lancerEmission({ config, cles }) {
     const p = join(dataDir, "analyse", `${e.id}.json`);
     if (existsSync(p)) analyses[e.id] = JSON.parse(readFileSync(p, "utf8"));
   }
-  const cheminC = join(dataDir, "commentaires.json");
+  const cheminC = join(livrablesDir, "commentaires.json");
   const commentaires = existsSync(cheminC) ? JSON.parse(readFileSync(cheminC, "utf8")) : {};
   const ctx = { dataDir, racineVideo: veilleRacine, python: "python", niche: config.niche, analyses, commentaires };
   const date = aujourdhui();
@@ -847,7 +848,7 @@ async function testApi({ cles }) {
 }
 
 function arretB() {
-  const scores = scoreOr(dataDir);
+  const scores = scoreOr(dataDir, livrablesDir);
   const couts = coutParColonne(dataDir, ["t1", "t2", "t3", "t4"]);
   // Complétude par colonne : appels réels vs attendus (une colonne incomplète = échec de schéma
   // ou indisponibilité — voir le journal si présent).

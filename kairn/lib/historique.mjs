@@ -5,8 +5,10 @@
 
 import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { cheminsCompte } from "../../moteur/lib/chemins.mjs";
 
-const DOSSIER = (racine, langue) => join(racine, "donnees", langue);
+const C = cheminsCompte("kairn");
+const DOSSIER = (racine, langue) => join(C.historique, langue);
 const CHEMIN = (racine, langue) => join(DOSSIER(racine, langue), "images-utilisees.json");
 const CHEMIN_SUJETS = (racine, langue) => join(DOSSIER(racine, langue), "sujets.json");
 
@@ -55,7 +57,7 @@ export function enregistrerSujet(racine, langue, entree) {
  * Chemin local dans `rendu`/`apercu` (le rendu sait charger un fichier local comme un URL).
  */
 export function candidatesPerso(racine, requetes) {
-  const dossier = join(racine, "photos-perso");
+  const dossier = C.photosPerso;
   const index = join(dossier, "index.json");
   if (!existsSync(index)) return [];
   let entrees;

@@ -1,11 +1,11 @@
 // moteur/lib/scoring.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
+import { cheminsBanc } from "./chemins.mjs";
 import { chargerOr, normaliser, recouvrement, verdictTexte, principalSeul } from "./scoring.mjs";
 
-const or = join(dirname(fileURLToPath(import.meta.url)), "..", "projets", "kairn", "donnees", "or-a-remplir.md");
+const or = join(cheminsBanc("kairn").livrablesDir, "or-a-remplir.md");
 
 test("chargerOr lit les 14 lignes de la grille et un id connu", () => {
   const g = chargerOr(or);

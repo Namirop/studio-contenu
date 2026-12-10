@@ -18,7 +18,7 @@ const opt = (nom) => { const i = args.indexOf(nom); return i === -1 ? null : arg
 const [dossier, titre] = args;
 if (!dossier || !titre) { console.error("usage : poser-couverture.mjs <dossier> \"<titre Commons>\" [--filtre …] [--scan]"); process.exit(1); }
 
-const d = resolve(RACINE, dossier);
+const d = resolve(dossier); // relatif au dossier courant
 const j = JSON.parse(readFileSync(join(d, "slides.json"), "utf8"));
 
 const url = new URL("https://commons.wikimedia.org/w/api.php");

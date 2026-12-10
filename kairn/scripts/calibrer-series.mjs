@@ -8,14 +8,16 @@ import { fileURLToPath } from "node:url";
 import { PNG } from "pngjs";
 import { validerCarrousel } from "../lib/gabarit.mjs";
 import { rendreCarrousel } from "../lib/rendu.mjs";
+import { cheminsCompte } from "../../moteur/lib/chemins.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..");
-const ORIG = join(RACINE, "exemples", "séries", "tiktok");
+const EXEMPLES = cheminsCompte("kairn").exemplesMemo;
+const ORIG = join(EXEMPLES, "séries", "tiktok");
 const SORTIE = process.argv[2] || join(process.env.TEMP || "/tmp", "cal-series");
 mkdirSync(SORTIE, { recursive: true });
 
-const carrousel = validerCarrousel(JSON.parse(readFileSync(join(RACINE, "exemples", "séries.json"), "utf8")));
+const carrousel = validerCarrousel(JSON.parse(readFileSync(join(EXEMPLES, "séries.json"), "utf8")));
 const origs = [1, 2, 3, 4, 5, 6].map((n) => join(ORIG, `tiktok-0${n}-1080x1440.png`));
 
 // Calage : on rend le texte sur fond plat sombre (pas de plaque) pour comparer proprement la

@@ -1,6 +1,8 @@
 // scripts/echantillon-couleurs.mjs — mesure les couleurs des PNG d'origine (calibrage DA).
 import { readFileSync } from "node:fs";
 import { PNG } from "pngjs";
+import { join } from "node:path";
+import { cheminsCompte } from "../../moteur/lib/chemins.mjs";
 
 function charger(chemin) {
   return PNG.sync.read(readFileSync(chemin));
@@ -47,5 +49,5 @@ function analyser(chemin) {
   console.log(`coin bas-gauche rgb(${data[iBL]},${data[iBL + 1]},${data[iBL + 2]})`);
 }
 
-const base = process.argv[2] || "exemples/séries/tiktok";
+const base = process.argv[2] || join(cheminsCompte("kairn").exemplesMemo, "séries", "tiktok");
 for (const n of ["01", "02", "04", "06"]) analyser(`${base}/tiktok-${n}-1080x1440.png`);

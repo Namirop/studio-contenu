@@ -6,6 +6,9 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
+import { cheminsCompte } from "../../moteur/lib/chemins.mjs";
+
+const C = cheminsCompte("kairn");
 
 export const LANGUES = ["fr", "en"];
 export const TYPES = ["memo", "science"];
@@ -28,7 +31,7 @@ const Langue = z.object({
     etudesCitees: z.string().min(1),
     illustrations: z.string().min(1),
   }),
-  // Slide Kairn du type science. Captures : chemins relatifs à commun/assets (banque générée depuis
+  // Slide Kairn du type science. Captures : chemins relatifs à la banque d'assets (ASSETS_KAIRN, générée depuis
   // l'app) ; null = pas encore de capture dans cette langue (repli sur le français, signalé).
   kairn: z.object({
     etiquette: z.string().min(1),
@@ -46,12 +49,12 @@ export function lireLangue(racine, code = "fr") {
   if (!LANGUES.includes(c)) throw new Error(`langue inconnue : ${code} (attendu : ${LANGUES.join(" | ")})`);
   const cle = `${racine}|${c}`;
   if (cache.has(cle)) return cache.get(cle);
-  const r = Langue.safeParse(JSON.parse(readFileSync(join(racine, "langues", `${c}.json`), "utf8")));
+  const r = Langue.safeParse(JSON.parse(readFileSync(join(C.langues, `${c}.json`), "utf8")));
   if (!r.success) {
     const details = r.error.issues.map((i) => `  - ${i.path.join(".")} : ${i.message}`).join("\n");
     throw new Error(`langues/${c}.json invalide :\n${details}`);
   }
-  const fichierRegles = join(racine, r.data.regles);
+  const fichierRegles = join(C.voix, r.data.regles);
   const langue = { ...r.data, texteRegles: existsSync(fichierRegles) ? readFileSync(fichierRegles, "utf8") : "" };
   cache.set(cle, langue);
   return langue;

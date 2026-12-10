@@ -13,9 +13,9 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { USER_AGENT } from "../lib/commons.mjs";
+import { cheminsCompte } from "../../moteur/lib/chemins.mjs";
 
-const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SORTIE = join(RACINE, "donnees", "couvertures", "irm");
+const SORTIE = join(cheminsCompte("kairn").couvertures, "irm");
 const ORIGINAL = join(SORTIE, "heine-2012-original.png");
 const URL_ORIGINAL = "https://upload.wikimedia.org/wikipedia/commons/3/36/Heine2012x3010.png";
 

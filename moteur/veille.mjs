@@ -50,7 +50,7 @@ async function lancerScripts(racineVeille, args) {
   const { nomProjet, resoudreProjet } = await import("./lib/projet.mjs");
   const { creerBudget, lireCumuls, journaliserCouts, usd } = await import("./lib/budget-projet.mjs");
   const { executerGenerateur, marquerScript, regenererUnScript } = await import("./lib/generateur.mjs");
-  const projet = resoudreProjet(racineVeille, nomProjet(args));
+  const projet = resoudreProjet(nomProjet(args));
   // Le générateur (voix, affirmations autorisées, registre) est propre à kairn.
   if (projet.nom !== "kairn") throw new Error(`le générateur de scripts est propre au projet kairn (demandé : « ${projet.nom} »).`);
   const config = lireConfig(projet.dir);

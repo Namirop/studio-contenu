@@ -15,7 +15,7 @@ import { appelerModele } from "./openrouter.mjs";
 import { creerCache } from "./cache.mjs";
 import { usd } from "./budget-projet.mjs";
 import { mediane } from "./performance.mjs";
-import { dossierLots } from "./chemins.mjs";
+import { cheminsCompte, dossierLots } from "./chemins.mjs";
 
 const SONNET = "anthropic/claude-sonnet-5.5";
 const LUNA = "openai/gpt-5.6-luna";
@@ -33,8 +33,8 @@ const parClePatterns = (patterns) => Object.fromEntries(patterns.map((p) => [cle
 /** Tout ce qu'on peut affirmer sur kairn : le mécanisme (`fait`) + les mentions d'accès (essai, bio). */
 const faitsAutorises = (kairn) => [kairn.fait, ...Object.values(kairn.acces ?? {})].join(" ; ");
 
-/** Voix et affirmations autorisées : projets/kairn/kairn.json (le générateur est propre à kairn). */
-export const chargerKairn = (projetDir) => JSON.parse(readFileSync(join(projetDir, "kairn.json"), "utf8"));
+/** Voix et affirmations autorisées du produit (le générateur est propre à kairn ; chemin dans chemins.mjs). */
+export const chargerKairn = () => JSON.parse(readFileSync(cheminsCompte("kairn").produit, "utf8"));
 
 export function chargerBibliotheque(dataDir) {
   const dir = join(dataDir, "bibliotheque");
@@ -467,7 +467,7 @@ export function marquerScript(dataDir, id, statut, url) {
  */
 export async function executerGenerateur({ dataDir, racineVeille, projetDir, config, cles, budget, dryRun, sousNiche, forcePattern, taille = 5, cibleCategorie, basesExclues, sousNichesVoulues, ajustements = {} }) {
   const { patterns } = chargerBibliotheque(dataDir);
-  const kairn = chargerKairn(projetDir);
+  const kairn = chargerKairn();
   const registre = chargerRegistre(dataDir);
 
   const avecVecu = existsSync(join(projetDir, "vecu.md"));
@@ -556,7 +556,7 @@ export async function regenererUnScript({ dataDir, racineVeille, projetDir, conf
   return async (id) => {
     const { patterns } = chargerBibliotheque(dataDir);
     const pp = parClePatterns(patterns);
-    const kairn = chargerKairn(projetDir);
+    const kairn = chargerKairn();
     const registre = chargerRegistre(dataDir);
     const entry = registre.find((r) => r.id === id);
     if (!entry) throw new Error(`script ${id} introuvable`);

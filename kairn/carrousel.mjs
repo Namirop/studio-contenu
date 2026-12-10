@@ -32,6 +32,8 @@ import { ecrireSortie, dossierSortie } from "./lib/sortie.mjs";
 import { slideEnTexte } from "./lib/util.mjs";
 import { rendreCouvertureAnimee } from "./lib/animation.mjs";
 import { readdirSync } from "node:fs";
+import { relative } from "node:path";
+import { cheminsCompte } from "../moteur/lib/chemins.mjs";
 import { execFileSync } from "node:child_process";
 
 const RACINE = dirname(fileURLToPath(import.meta.url));
@@ -175,7 +177,7 @@ async function rendreEtEcrire(carrousel, dossier, ctx, { description, formats })
     sujet: carrousel.sujet,
     type: carrousel.gabarit,
     date: AUJOURDHUI,
-    dossier: dossier.replace(RACINE, "").replace(/^[\\/]+/, "").split("\\").join("/"),
+    dossier: `sorties/${relative(cheminsCompte("kairn").sorties, dossier).split("\\").join("/")}`,
     ...(carrousel.gabarit === "science" ? { refs: [...new Set(carrousel.slides.flatMap((s) => s.refs || []))] } : {}),
   });
   console.log(`\nOK → ${dossier}`);
@@ -395,7 +397,7 @@ async function cmdAnimer(opts) {
       return chemin;
     });
   } else if (opts.irm) {
-    const banque = join(RACINE, "donnees", "couvertures", "irm");
+    const banque = join(cheminsCompte("kairn").couvertures, "irm");
     if (!existsSync(banque)) err("banque IRM absente : lancer node scripts/couvertures-irm.mjs");
     const reseau = carrousel.slides[0].image?.choisie?.split("#")[1];
     const fichiers = readdirSync(banque).filter((f) => /^\d\d-.+\.png$/.test(f) && !(reseau && f.includes(reseau)));
