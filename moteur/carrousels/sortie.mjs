@@ -4,7 +4,7 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { chargerReferences, controlerScience } from "./references.mjs";
-import { cheminsCompte } from "../../moteur/lib/chemins.mjs";
+import { cheminsCompte } from "../lib/chemins.mjs";
 
 /** Slug de sujet pour un nom de dossier : minuscules, sans accents, tirets. */
 export function slug(sujet) {

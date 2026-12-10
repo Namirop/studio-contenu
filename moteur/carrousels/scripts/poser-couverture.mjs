@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
-import { USER_AGENT, versCandidate, telechargerCommons } from "../lib/commons.mjs";
+import { USER_AGENT, versCandidate, telechargerCommons } from "../commons.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);

@@ -3,7 +3,7 @@
 // Bricolage Grotesque et Geist Mono (SIL OFL, dépôt google/fonts), Satoshi (Fontshare).
 import { mkdir, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
-import { POLICES } from "../../moteur/lib/chemins.mjs";
+import { POLICES } from "../../lib/chemins.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 

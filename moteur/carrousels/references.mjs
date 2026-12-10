@@ -3,7 +3,7 @@
 // texte : références inconnues, chiffres hors bibliographie, pourcentages, neuromythes.
 
 import { readFileSync } from "node:fs";
-import { cheminsCompte } from "../../moteur/lib/chemins.mjs";
+import { cheminsCompte } from "../lib/chemins.mjs";
 
 let _biblio = null;
 

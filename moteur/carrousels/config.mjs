@@ -4,7 +4,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
-import { ENV_PARTAGE } from "../../moteur/lib/chemins.mjs";
+import { ENV_PARTAGE } from "../lib/chemins.mjs";
 
 const PrixModele = z.object({ entreeUsdParMTok: z.number().positive(), sortieUsdParMTok: z.number().positive() });
 

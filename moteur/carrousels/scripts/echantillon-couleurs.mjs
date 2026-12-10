@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { PNG } from "pngjs";
 import { join } from "node:path";
-import { cheminsCompte } from "../../moteur/lib/chemins.mjs";
+import { cheminsCompte } from "../../lib/chemins.mjs";
 
 function charger(chemin) {
   return PNG.sync.read(readFileSync(chemin));

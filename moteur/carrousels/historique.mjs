@@ -5,7 +5,7 @@
 
 import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { cheminsCompte } from "../../moteur/lib/chemins.mjs";
+import { cheminsCompte } from "../lib/chemins.mjs";
 
 const C = cheminsCompte("kairn");
 const DOSSIER = (racine, langue) => join(C.historique, langue);

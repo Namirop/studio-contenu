@@ -14,7 +14,7 @@ import { licenceAcceptee, versCandidate } from "./commons.mjs";
 import { ajouterEtudes } from "./redaction.mjs";
 import { souligner, htmlSlideScience } from "./rendu-science.mjs";
 import { slug, dossierSortie } from "./sortie.mjs";
-import { cheminsCompte } from "../../moteur/lib/chemins.mjs";
+import { cheminsCompte } from "../lib/chemins.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..");
 

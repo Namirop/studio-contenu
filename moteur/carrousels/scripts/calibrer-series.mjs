@@ -6,9 +6,9 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PNG } from "pngjs";
-import { validerCarrousel } from "../lib/gabarit.mjs";
-import { rendreCarrousel } from "../lib/rendu.mjs";
-import { cheminsCompte } from "../../moteur/lib/chemins.mjs";
+import { validerCarrousel } from "../gabarit.mjs";
+import { rendreCarrousel } from "../rendu.mjs";
+import { cheminsCompte } from "../../lib/chemins.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..");

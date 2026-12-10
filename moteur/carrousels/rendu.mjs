@@ -13,7 +13,7 @@ import {
 import { htmlSlideScience } from "./rendu-science.mjs";
 import { lireLangue } from "./langue.mjs";
 import { chargerReferences } from "./references.mjs";
-import { ASSETS_KAIRN, POLICES as DOSSIER_POLICES } from "../../moteur/lib/chemins.mjs";
+import { ASSETS_KAIRN, POLICES as DOSSIER_POLICES } from "../lib/chemins.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..");

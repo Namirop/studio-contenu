@@ -14,7 +14,7 @@ import { extraireJson, slideEnTexte } from "./util.mjs";
 import { coutClaude } from "./budget.mjs";
 import { validerCarrousel } from "./gabarit.mjs";
 import { biblioPourPrompt, controlerScience, referencesCitees } from "./references.mjs";
-import { cheminsCompte } from "../../moteur/lib/chemins.mjs";
+import { cheminsCompte } from "../lib/chemins.mjs";
 
 const C = cheminsCompte("kairn");
 

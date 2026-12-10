@@ -4,7 +4,7 @@
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
-  "description": "Moteur du studio : veille (pubs Meta, TikTok organique), analyse de contenus gagnants par projet, générateur de scripts.",
+  "description": "Moteur du studio : veille, analyse de contenus gagnants par compte, générateur de scripts, carrousels TikTok et Instagram.",
   "engines": {
     "node": ">=22"
   },
@@ -13,10 +13,19 @@
     "dry-run": "node veille.mjs --dry-run",
     "banc": "node banc.mjs",
     "banc:emettre": "node banc.mjs --emettre",
-    "test": "node --test \"lib/**/*.test.mjs\" \"outils/*.test.mjs\""
+    "test": "node --test \"lib/**/*.test.mjs\" \"outils/*.test.mjs\" \"carrousels/*.test.mjs\"",
+    "carrousel": "node carrousel.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.128.0",
+    "playwright": "^1.63.0",
     "zod": "^4.6.5"
+  },
+  "bin": {
+    "carrousel": "carrousel.mjs"
+  },
+  "devDependencies": {
+    "pixelmatch": "^6.0.0",
+    "pngjs": "^7.0.0"
   }
 }

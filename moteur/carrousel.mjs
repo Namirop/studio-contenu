@@ -16,24 +16,24 @@ import { join, dirname, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
 
-import { lireConfig, chargerEnv } from "./lib/config.mjs";
-import { creerBudget, usd } from "./lib/budget.mjs";
-import { validerCarrousel } from "./lib/gabarit.mjs";
-import { lireLangue, verifierType } from "./lib/langue.mjs";
-import { redigerCarrousel, consignesImages, insererAvantHashtags } from "./lib/redaction.mjs";
-import { chercherCandidates, declencherTelechargement, telechargerImage } from "./lib/images.mjs";
-import { chercherCommons, telechargerCommons } from "./lib/commons.mjs";
-import { classerCandidates } from "./lib/classement.mjs";
-import { chargerHistorique, enregistrerUtilisees, candidatesPerso, chargerSujets, enregistrerSujet } from "./lib/historique.mjs";
-import { controlerScience } from "./lib/references.mjs";
-import { rendreCarrousel } from "./lib/rendu.mjs";
-import { ecrirePlanche } from "./lib/planche.mjs";
-import { ecrireSortie, dossierSortie } from "./lib/sortie.mjs";
-import { slideEnTexte } from "./lib/util.mjs";
-import { rendreCouvertureAnimee } from "./lib/animation.mjs";
+import { lireConfig, chargerEnv } from "./carrousels/config.mjs";
+import { creerBudget, usd } from "./carrousels/budget.mjs";
+import { validerCarrousel } from "./carrousels/gabarit.mjs";
+import { lireLangue, verifierType } from "./carrousels/langue.mjs";
+import { redigerCarrousel, consignesImages, insererAvantHashtags } from "./carrousels/redaction.mjs";
+import { chercherCandidates, declencherTelechargement, telechargerImage } from "./carrousels/images.mjs";
+import { chercherCommons, telechargerCommons } from "./carrousels/commons.mjs";
+import { classerCandidates } from "./carrousels/classement.mjs";
+import { chargerHistorique, enregistrerUtilisees, candidatesPerso, chargerSujets, enregistrerSujet } from "./carrousels/historique.mjs";
+import { controlerScience } from "./carrousels/references.mjs";
+import { rendreCarrousel } from "./carrousels/rendu.mjs";
+import { ecrirePlanche } from "./carrousels/planche.mjs";
+import { ecrireSortie, dossierSortie } from "./carrousels/sortie.mjs";
+import { slideEnTexte } from "./carrousels/util.mjs";
+import { rendreCouvertureAnimee } from "./carrousels/animation.mjs";
 import { readdirSync } from "node:fs";
 import { relative } from "node:path";
-import { cheminsCompte } from "../moteur/lib/chemins.mjs";
+import { cheminsCompte } from "./lib/chemins.mjs";
 import { execFileSync } from "node:child_process";
 
 const RACINE = dirname(fileURLToPath(import.meta.url));
@@ -58,7 +58,7 @@ const err = (msg) => { console.error(`Erreur : ${msg}`); process.exit(1); };
 
 // --- Contexte partagé (clés, client, budget) ---------------------------------------------------
 function contexte({ dryRun = false } = {}) {
-  const config = lireConfig(RACINE);
+  const config = lireConfig(join(RACINE, "carrousels")); // config.json des carrousels (modèles, images, coûts)
   const cles = chargerEnv(RACINE);
   const prix = config.couts.claude;
   const budget = creerBudget(config.couts.plafondUsdParCarrousel);

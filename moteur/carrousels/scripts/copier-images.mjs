@@ -8,7 +8,7 @@
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from "node:fs";
 import { resolve, join, basename, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { dossierSortie } from "../lib/sortie.mjs";
+import { dossierSortie } from "../sortie.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), ".."); // dossiers relatifs : au dossier courant
 const [source, cible, date] = process.argv.slice(2);

@@ -4,7 +4,7 @@
 //   node scripts/verifier-references.mjs
 
 import { readFileSync } from "node:fs";
-import { cheminsCompte } from "../../moteur/lib/chemins.mjs";
+import { cheminsCompte } from "../../lib/chemins.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 

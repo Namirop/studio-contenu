@@ -12,8 +12,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
-import { USER_AGENT } from "../lib/commons.mjs";
-import { cheminsCompte } from "../../moteur/lib/chemins.mjs";
+import { USER_AGENT } from "../commons.mjs";
+import { cheminsCompte } from "../../lib/chemins.mjs";
 
 const SORTIE = join(cheminsCompte("kairn").couvertures, "irm");
 const ORIGINAL = join(SORTIE, "heine-2012-original.png");
