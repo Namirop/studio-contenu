@@ -45,7 +45,7 @@ export function cheminsCompte(compte = "kairn") {
     /** photos personnelles taguées (index.json + images), hors git sauf le mode d'emploi. */
     photosPerso: join(c, "photos-perso"),
     /** carrousels rendus, par langue : <langue>/<date>-<sujet>/, hors git. */
-    sorties: join(k, "sorties"),
+    sorties: join(RACINE_STUDIO, "donnees", "sorties", compte),
     /** voix et affirmations autorisées du produit (générateur de scripts). */
     produit: join(RACINE_STUDIO, "moteur", "projets", compte, "kairn.json"),
   };

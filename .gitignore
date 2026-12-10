@@ -19,7 +19,6 @@ kairn/**/*.webm
 # kairn (ex studio) : polices téléchargées (script scripts/telecharger-polices.mjs), carrousels générés,
 # historique et fonds téléchargés — régénérables, hors dépôt.
 kairn/polices/
-kairn/sorties/
 
 # kairn (ex studio) : photos perso (images de Romain) — hors dépôt ; le mode d'emploi et l'exemple d'index
 # restent versionnés.
