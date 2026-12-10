@@ -29,13 +29,13 @@ export function cheminsCompte(compte = "kairn") {
     /** règles de rédaction par langue et règles du type science (Markdown). */
     voix: join(c, "voix"),
     /** exemples validés du type memo (slides.json + images d'origine). */
-    exemplesMemo: join(k, "exemples"),
+    exemplesMemo: join(c, "voix", "exemples", "memo"),
     /** bibliographie fermée du type science. */
     references: join(c, "regles", "references.json"),
     /** contours vectoriels des illustrations (couverture animée). */
     contours: join(c, "da", "contours"),
     /** charte décrite pour un humain (DA.md). */
-    da: join(k, "exemples"),
+    da: join(c, "da"),
     /** lots de scripts face caméra (Markdown). */
     lots: join(k, "lots"),
     /** historique par langue : <langue>/images-utilisees.json, <langue>/sujets.json. */
