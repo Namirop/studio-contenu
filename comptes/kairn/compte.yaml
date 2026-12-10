@@ -176,7 +176,8 @@ cadres:
   techniques: liste de techniques à essayer (carrousels memo de septembre)
   face-camera: vidéo face caméra
 familles_hook: [question, promesse, contradiction, defi, etiquette, recit]
-variantes: [couverture-gravure, couverture-figure, couverture-photo, couverture-3d, couverture-animee]
+# couverture-promesse / couverture-scene : type du texte de couverture (docs/regles/redaction.md), comparé au bilan.
+variantes: [couverture-gravure, couverture-figure, couverture-photo, couverture-3d, couverture-animee, couverture-promesse, couverture-scene]
 
 # Clés Apify des collectes du compte (noms de variables du .env), dans l'ordre d'usage.
 apify:

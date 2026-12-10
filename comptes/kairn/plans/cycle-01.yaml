@@ -1,0 +1,187 @@
+# Cycle 1 des carrousels Kairn : du 14 au 27 décembre 2026, validé par Romain.
+# Sujets, couvertures et points : comptes/kairn/plans/sujets-2026-12.md. Règles du carré latin et seuils de
+# décision : PLAN-2026-12.md §5.5. Chaque ligne de `posts` devient un post « prevu » du registre sur chacun de
+# ses canaux.
+
+cycle: "1"
+compte: kairn
+du: 2026-12-14
+au: 2026-12-27
+sujets: comptes/kairn/plans/sujets-2026-12.md
+cadre: 4-erreurs
+type: science
+
+# Une cible par langue et par bloc. Les cibles tournent d'un bloc à l'autre.
+blocs:
+  "1": { du: 2026-12-14, au: 2026-12-18, fr: langues, en: lecteurs }
+  "2": { du: 2026-12-19, au: 2026-12-23, fr: lecteurs, en: enregistreurs }
+  "3": { du: 2026-12-24, au: 2026-12-27, fr: enregistreurs, en: langues }
+
+# Chaque compte Instagram republie le carrousel du compte TikTok de sa langue, le même jour, aux mêmes heures.
+miroir:
+  instagram-fr: tiktok-fr
+  instagram-en: tiktok-en
+
+# Variante testée : la position de la slide produit alterne d'un jour à l'autre. La slide 2 (le point 1) est la
+# même dans les deux cas. Minimum pour juger : 8 posts par variante et par canal, sur au moins 2 blocs.
+produit:
+  A: 4
+  B: 3
+
+# Second axe comparé : le type de couverture de chaque sujet (promesse ou scène), noté au registre par la
+# variante couverture-promesse ou couverture-scene.
+
+# Un post « etudiants » par bloc et par langue, le 3e jour, au premier créneau : même poids dans chaque bloc.
+temoin: [T1, T2, T3]
+reserve: [T4]
+
+# R9 prolonge R2 : il ne part que si R2 dépasse la médiane de son canal à J+2. Sinon le créneau reçoit T4.
+conditions:
+  R9: R2 au-dessus de la médiane du canal à J+2
+
+mesure:
+  - Avec Instagram en miroir, les deux canaux d'une langue portent la même cible au même moment. Le carré latin
+    tourne sur deux lignes (fr, en), pas quatre.
+  - TikTok et Instagram d'une même langue ne sont pas deux essais indépendants. La règle « même classement des
+    cibles sur 3 canaux sur 4 » du plan se lit donc par langue, pas par canal.
+  - En échange, les deux plateformes se comparent à contenu et date identiques.
+  - Noël tombe dans le bloc 3. La rotation suivante compense.
+  - Aucune décision sur une cible avant 2 blocs par cible et par canal (deux cycles).
+
+# Pour chaque post : rédiger, faire relire, rendre les images, puis inscrire au registre sur chaque canal.
+# Le texte rédigé est aligné sur la couverture et les points validés du sujet avant `images`.
+commandes:
+  rediger: node moteur/carrousel.mjs rediger --type science --lang <langue> --cible <cible> --produit <position> --sujet "<couverture>"
+  images: node moteur/carrousel.mjs images <dossier>
+  prevoir: >-
+    npm run posts -- prevoir --canal <canal> --cible <cible> --cadre 4-erreurs --hook-famille <hook>
+    --hook "<couverture>" --sujet "<couverture>" --le <date>T<heure> --variantes couverture-<couverture_type>
+    --sortie <langue>/<dossier> --cycle 1 --bloc <bloc>
+
+jours:
+  - date: 2026-12-14 # lundi
+    bloc: "1"
+    variante: A
+    produit: 4
+    posts:
+      - { langue: fr, heure: "14:00", sujet: L1, cible: langues, couverture_type: scene, hook: question, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: fr, heure: "18:30", sujet: L2, cible: langues, couverture_type: promesse, hook: promesse, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: en, heure: "18:30", sujet: R1, cible: lecteurs, couverture_type: scene, hook: question, canaux: [tiktok-en, instagram-en] }
+      - { langue: en, heure: "21:15", sujet: R2, cible: lecteurs, couverture_type: scene, hook: contradiction, canaux: [tiktok-en, instagram-en] }
+  - date: 2026-12-15 # mardi
+    bloc: "1"
+    variante: B
+    produit: 3
+    posts:
+      - { langue: fr, heure: "14:00", sujet: L3, cible: langues, couverture_type: scene, hook: question, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: fr, heure: "18:30", sujet: L4, cible: langues, couverture_type: promesse, hook: promesse, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: en, heure: "18:30", sujet: R3, cible: lecteurs, couverture_type: scene, hook: defi, canaux: [tiktok-en, instagram-en] }
+      - { langue: en, heure: "21:15", sujet: R4, cible: lecteurs, couverture_type: promesse, hook: promesse, canaux: [tiktok-en, instagram-en] }
+  - date: 2026-12-16 # mercredi
+    bloc: "1"
+    variante: A
+    produit: 4
+    posts:
+      - { langue: fr, heure: "14:00", sujet: T1, cible: etudiants, couverture_type: scene, hook: question, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: fr, heure: "18:30", sujet: L5, cible: langues, couverture_type: scene, hook: question, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: en, heure: "18:30", sujet: T1, cible: etudiants, couverture_type: scene, hook: defi, canaux: [tiktok-en, instagram-en] }
+      - { langue: en, heure: "21:15", sujet: R5, cible: lecteurs, couverture_type: promesse, hook: promesse, canaux: [tiktok-en, instagram-en] }
+  - date: 2026-12-17 # jeudi
+    bloc: "1"
+    variante: B
+    produit: 3
+    posts:
+      - { langue: fr, heure: "14:00", sujet: L6, cible: langues, couverture_type: scene, hook: question, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: fr, heure: "18:30", sujet: L10, cible: langues, couverture_type: scene, hook: question, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: en, heure: "18:30", sujet: R6, cible: lecteurs, couverture_type: scene, hook: defi, canaux: [tiktok-en, instagram-en] }
+      - { langue: en, heure: "21:15", sujet: R7, cible: lecteurs, couverture_type: scene, hook: defi, canaux: [tiktok-en, instagram-en] }
+  - date: 2026-12-18 # vendredi
+    bloc: "1"
+    variante: A
+    produit: 4
+    posts:
+      - { langue: fr, heure: "14:00", sujet: L8, cible: langues, couverture_type: promesse, hook: promesse, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: fr, heure: "18:30", sujet: L9, cible: langues, couverture_type: promesse, hook: promesse, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: en, heure: "18:30", sujet: R8, cible: lecteurs, couverture_type: scene, hook: question, canaux: [tiktok-en, instagram-en] }
+      - { langue: en, heure: "21:15", sujet: R9, cible: lecteurs, couverture_type: scene, hook: contradiction, canaux: [tiktok-en, instagram-en], si: "R2 au-dessus de la médiane du canal à J+2, sinon T4" }
+  - date: 2026-12-19 # samedi
+    bloc: "2"
+    variante: B
+    produit: 3
+    posts:
+      - { langue: fr, heure: "14:00", sujet: R1, cible: lecteurs, couverture_type: scene, hook: question, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: fr, heure: "18:30", sujet: R2, cible: lecteurs, couverture_type: scene, hook: contradiction, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: en, heure: "18:30", sujet: E1, cible: enregistreurs, couverture_type: scene, hook: defi, canaux: [tiktok-en, instagram-en] }
+      - { langue: en, heure: "21:15", sujet: E2, cible: enregistreurs, couverture_type: scene, hook: defi, canaux: [tiktok-en, instagram-en] }
+  - date: 2026-12-20 # dimanche
+    bloc: "2"
+    variante: A
+    produit: 4
+    posts:
+      - { langue: fr, heure: "14:00", sujet: R3, cible: lecteurs, couverture_type: promesse, hook: promesse, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: fr, heure: "18:30", sujet: R4, cible: lecteurs, couverture_type: scene, hook: question, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: en, heure: "18:30", sujet: E3, cible: enregistreurs, couverture_type: scene, hook: defi, canaux: [tiktok-en, instagram-en] }
+      - { langue: en, heure: "21:15", sujet: E4, cible: enregistreurs, couverture_type: scene, hook: contradiction, canaux: [tiktok-en, instagram-en] }
+  - date: 2026-12-21 # lundi
+    bloc: "2"
+    variante: B
+    produit: 3
+    posts:
+      - { langue: fr, heure: "14:00", sujet: T2, cible: etudiants, couverture_type: scene, hook: contradiction, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: fr, heure: "18:30", sujet: R5, cible: lecteurs, couverture_type: promesse, hook: promesse, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: en, heure: "18:30", sujet: T2, cible: etudiants, couverture_type: scene, hook: contradiction, canaux: [tiktok-en, instagram-en] }
+      - { langue: en, heure: "21:15", sujet: E5, cible: enregistreurs, couverture_type: promesse, hook: promesse, canaux: [tiktok-en, instagram-en] }
+  - date: 2026-12-22 # mardi
+    bloc: "2"
+    variante: A
+    produit: 4
+    posts:
+      - { langue: fr, heure: "14:00", sujet: R6, cible: lecteurs, couverture_type: promesse, hook: promesse, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: fr, heure: "18:30", sujet: R7, cible: lecteurs, couverture_type: scene, hook: question, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: en, heure: "18:30", sujet: E6, cible: enregistreurs, couverture_type: promesse, hook: promesse, canaux: [tiktok-en, instagram-en] }
+      - { langue: en, heure: "21:15", sujet: E7, cible: enregistreurs, couverture_type: scene, hook: defi, canaux: [tiktok-en, instagram-en] }
+  - date: 2026-12-23 # mercredi
+    bloc: "2"
+    variante: B
+    produit: 3
+    posts:
+      - { langue: fr, heure: "14:00", sujet: R8, cible: lecteurs, couverture_type: scene, hook: question, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: fr, heure: "18:30", sujet: R9, cible: lecteurs, couverture_type: scene, hook: contradiction, canaux: [tiktok-fr, instagram-fr], si: "R2 au-dessus de la médiane du canal à J+2, sinon T4" }
+      - { langue: en, heure: "18:30", sujet: E8, cible: enregistreurs, couverture_type: scene, hook: defi, canaux: [tiktok-en, instagram-en] }
+      - { langue: en, heure: "21:15", sujet: E9, cible: enregistreurs, couverture_type: scene, hook: contradiction, canaux: [tiktok-en, instagram-en] }
+  - date: 2026-12-24 # jeudi
+    bloc: "3"
+    variante: A
+    produit: 4
+    posts:
+      - { langue: fr, heure: "14:00", sujet: E1, cible: enregistreurs, couverture_type: scene, hook: question, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: fr, heure: "18:30", sujet: E2, cible: enregistreurs, couverture_type: promesse, hook: promesse, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: en, heure: "18:30", sujet: L1, cible: langues, couverture_type: promesse, hook: promesse, canaux: [tiktok-en, instagram-en] }
+      - { langue: en, heure: "21:15", sujet: L2, cible: langues, couverture_type: promesse, hook: promesse, canaux: [tiktok-en, instagram-en] }
+  - date: 2026-12-25 # vendredi
+    bloc: "3"
+    variante: B
+    produit: 3
+    posts:
+      - { langue: fr, heure: "14:00", sujet: E3, cible: enregistreurs, couverture_type: promesse, hook: promesse, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: fr, heure: "18:30", sujet: E4, cible: enregistreurs, couverture_type: scene, hook: question, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: en, heure: "18:30", sujet: L3, cible: langues, couverture_type: scene, hook: question, canaux: [tiktok-en, instagram-en] }
+      - { langue: en, heure: "21:15", sujet: L4, cible: langues, couverture_type: promesse, hook: promesse, canaux: [tiktok-en, instagram-en] }
+  - date: 2026-12-26 # samedi
+    bloc: "3"
+    variante: A
+    produit: 4
+    posts:
+      - { langue: fr, heure: "14:00", sujet: T3, cible: etudiants, couverture_type: scene, hook: question, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: fr, heure: "18:30", sujet: E5, cible: enregistreurs, couverture_type: scene, hook: question, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: en, heure: "18:30", sujet: T3, cible: etudiants, couverture_type: scene, hook: defi, canaux: [tiktok-en, instagram-en] }
+      - { langue: en, heure: "21:15", sujet: L5, cible: langues, couverture_type: scene, hook: defi, canaux: [tiktok-en, instagram-en] }
+  - date: 2026-12-27 # dimanche
+    bloc: "3"
+    variante: B
+    produit: 3
+    posts:
+      - { langue: fr, heure: "14:00", sujet: E6, cible: enregistreurs, couverture_type: scene, hook: question, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: fr, heure: "18:30", sujet: E7, cible: enregistreurs, couverture_type: promesse, hook: promesse, canaux: [tiktok-fr, instagram-fr] }
+      - { langue: en, heure: "18:30", sujet: L6, cible: langues, couverture_type: scene, hook: defi, canaux: [tiktok-en, instagram-en] }
+      - { langue: en, heure: "21:15", sujet: L10, cible: langues, couverture_type: promesse, hook: promesse, canaux: [tiktok-en, instagram-en] }
