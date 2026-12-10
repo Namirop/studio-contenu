@@ -1,0 +1,89 @@
+# Ce qu'on a le droit d'affirmer sur l'app, par langue (ex kairn.json). Lu par moteur/lib/produit.mjs ; le
+# générateur de scripts s'en sert pour cadrer le texte et refuser un mot interdit. Source : PRODUCT-kairn.md
+# (copie locale de la fiche produit de l'app). Rien sur le prix ni l'offre : pas en production.
+
+domaine: kairn.me
+
+# Ce que chaque cible colle dans kairn (clés = cibles de compte.yaml).
+depots:
+  fr:
+    langues: une liste de vocabulaire, des phrases vues dans une série
+    lecteurs: un passage de livre, un article, des notes de lecture ou de podcast
+    enregistreurs: un post enregistré, un tuto, une réponse d'IA
+    etudiants: un cours, une fiche de révision
+  en:
+    langues: a vocab list, phrases from a show
+    lecteurs: a passage from a book, an article, reading or podcast notes
+    enregistreurs: a saved post, a tutorial, an AI answer
+    etudiants: class notes, a study guide
+
+fr:
+  fait: "tu colles un texte, un cours ou une capture d'écran ; kairn en tire les concepts, te pose des questions dessus, et te les repose au bon moment (répétition espacée) ; quelques minutes par jour"
+  acces:
+    essai: essai sans compte sur kairn.me
+    bio: lien dans la bio
+  nest_pas:
+    - une app où l'on crée ses propres cartes
+    - un outil de prise de notes
+    - un chatbot
+  interdits:
+    - pas d'app native (web uniquement, installable sur le téléphone)
+    - aucun chiffre d'utilisateurs
+    - aucun témoignage
+    - aucun prix ni offre
+  voix:
+    adresse: tutoiement
+    phrases_simples: true
+    pas_emoji: true
+    pas_exclamation_texte_ecran: true
+  mots_interdits:
+    - chatbot
+    - prise de notes
+    - prendre des notes
+    - crée tes cartes
+    - créer tes cartes
+    - créer ses cartes
+    - créer des cartes
+    - fais tes cartes
+    - app native
+    - application native
+    - appli native
+    - utilisateurs
+    - témoignage
+    - avis clients
+    - gratuit
+    - abonnement
+
+en:
+  fait: "you paste a text, your notes or a screenshot; kairn pulls out the concepts, asks you questions about them, and asks again at the right time (spaced repetition); a few minutes a day"
+  acces:
+    essai: try it without an account on kairn.me/en
+    bio: link in bio
+  nest_pas:
+    - an app where you make your own flashcards
+    - a note-taking tool
+    - a chatbot
+  interdits:
+    - no native app (web only, can be installed on your phone)
+    - no user numbers
+    - no testimonials
+    - no prices or offers
+  voix:
+    adresse: you
+    phrases_simples: true
+    pas_emoji: true
+    pas_exclamation_texte_ecran: true
+  mots_interdits:
+    - chatbot
+    - note-taking
+    - take notes
+    - make your own flashcards
+    - make your flashcards
+    - create your cards
+    - create flashcards
+    - native app
+    - users
+    - testimonial
+    - reviews from users
+    - free
+    - subscription

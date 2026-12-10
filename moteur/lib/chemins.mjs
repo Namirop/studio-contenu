@@ -47,8 +47,8 @@ export function cheminsCompte(compte = "kairn") {
     photosPerso: join(c, "photos-perso"),
     /** carrousels rendus, par langue : <langue>/<date>-<sujet>/, hors git. */
     sorties: join(RACINE_STUDIO, "donnees", "sorties", compte),
-    /** voix et affirmations autorisées du produit (générateur de scripts). */
-    produit: join(c, "regles", "kairn.json"),
+    /** ce qu'on a le droit d'affirmer sur l'app, par langue (lu par lib/produit.mjs). */
+    produit: join(c, "regles", "produit.yaml"),
   };
 }
 

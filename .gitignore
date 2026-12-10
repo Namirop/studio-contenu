@@ -36,7 +36,7 @@ comptes/*/photos-perso/*
 .claude/
 CLAUDE.local.md
 
-# Copie locale de la fiche produit de l'app (modèle économique) : source de comptes/kairn/regles/produit.yaml au lot 1, pas encore versionnée.
+# Copie locale de la fiche produit de l'app : source de comptes/kairn/regles/produit.yaml, reste hors git.
 PRODUCT-kairn.md
 
 # kairn montage : audio de travail et analyses des vidéos d'inspiration (contenus de tiers, jamais versionnés).

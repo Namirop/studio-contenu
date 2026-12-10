@@ -92,7 +92,7 @@ Un projet de type « format » (`"type": "format"`) passe par `node banc.mjs for
 node veille.mjs scripts --dry-run       # générateur de lots de scripts (projet kairn)
 ```
 
-Le générateur (`lib/generateur.mjs`, voix dans `comptes/kairn/regles/kairn.json`) écrit les lots
+Le générateur (`lib/generateur.mjs`, affirmations autorisées dans `comptes/kairn/regles/produit.yaml`) écrit les lots
 lisibles dans `comptes/kairn/plans/lots/`.
 
 ### Tâche planifiée

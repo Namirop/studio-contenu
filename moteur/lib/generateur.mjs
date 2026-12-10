@@ -15,7 +15,8 @@ import { appelerModele } from "./openrouter.mjs";
 import { creerCache } from "./cache.mjs";
 import { usd } from "./budget-projet.mjs";
 import { mediane } from "./performance.mjs";
-import { cheminsCompte, dossierLots } from "./chemins.mjs";
+import { dossierLots } from "./chemins.mjs";
+import { produitPourLangue } from "./produit.mjs";
 
 const SONNET = "anthropic/claude-sonnet-5.5";
 const LUNA = "openai/gpt-5.6-luna";
@@ -33,8 +34,8 @@ const parClePatterns = (patterns) => Object.fromEntries(patterns.map((p) => [cle
 /** Tout ce qu'on peut affirmer sur kairn : le mécanisme (`fait`) + les mentions d'accès (essai, bio). */
 const faitsAutorises = (kairn) => [kairn.fait, ...Object.values(kairn.acces ?? {})].join(" ; ");
 
-/** Voix et affirmations autorisées du produit (le générateur est propre à kairn ; chemin dans chemins.mjs). */
-export const chargerKairn = () => JSON.parse(readFileSync(cheminsCompte("kairn").produit, "utf8"));
+/** Affirmations autorisées du produit, version française (le générateur écrit des scripts FR pour kairn). */
+export const chargerKairn = () => produitPourLangue("kairn", "fr");
 
 export function chargerBibliotheque(dataDir) {
   const dir = join(dataDir, "bibliotheque");
