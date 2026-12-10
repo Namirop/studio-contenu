@@ -46,3 +46,15 @@ test("validerCompte refuse un hashtag réservé repris par une autre cible, et u
   delete d.cibles.lecteurs.voix.fr.lecteur;
   assert.throws(() => validerCompte(d), /cibles\.lecteurs\.voix\.fr\.lecteur/);
 });
+
+test("cibles : images_a_eviter lue par cible, et une clé inconnue est refusée", () => {
+  const c = lireCompte("kairn");
+  assert.deepEqual(c.cibles.etudiants.images_a_eviter, []);
+  assert.ok(c.cibles.langues.images_a_eviter.includes("cartes de vocabulaire"));
+  const d = structuredClone(c);
+  d.cibles.langues.image_a_eviter = ["salle de classe"];
+  assert.throws(() => validerCompte(d), /cibles\.langues.*image_a_eviter/);
+  const e = structuredClone(c);
+  delete e.cibles.lecteurs.images_a_eviter;
+  assert.deepEqual(validerCompte(e).cibles.lecteurs.images_a_eviter, []);
+});

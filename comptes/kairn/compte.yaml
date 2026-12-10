@@ -51,7 +51,8 @@ canaux:
 # d'octobre et comme témoin. La promesse est le texte de la slide produit pour cette cible. `voix` et `hashtags`
 # (par langue) sont donnés à la rédaction (validation 1.13 du 10/12) : lecteur, scènes, mots à employer et à
 # éviter, question de la légende ; hashtags « toujours » + pioche, et `reserves` : ceux qu'aucune autre cible
-# ne peut prendre.
+# ne peut prendre. `images_a_eviter` : photos que le classement écarte et que les requêtes d'images évitent pour
+# cette cible (rendu de test L1 du 10/12 : salle de classe, carte qui ressemble à une carte de vocabulaire).
 cibles:
   langues:
     statut: test
@@ -82,6 +83,7 @@ cibles:
     hashtags:
       fr: { toujours: ["#apprendreunelangue"], suggestions: ["#apprendrelanglais", "#vocabulaire", "#anglais", "#espagnol", "#languesetrangeres", "#polyglotte"] }
       en: { toujours: ["#languagelearning"], suggestions: ["#langtok", "#learnspanish", "#vocabulary", "#polyglot", "#learnfrench", "#languagetips"] }
+    images_a_eviter: [salle de classe, cartes de vocabulaire, fiches]
   lecteurs:
     statut: test
     geste:
@@ -111,6 +113,7 @@ cibles:
     hashtags:
       fr: { toujours: ["#lecture"], suggestions: ["#livres", "#booktokfrance", "#podcast", "#developpementpersonnel", "#conseillecture"] }
       en: { toujours: ["#booktok"], suggestions: ["#reading", "#nonfiction", "#podcast", "#readingtips", "#selfimprovement"] }
+    images_a_eviter: [salle de classe, élèves]
   enregistreurs:
     statut: test
     geste:
@@ -142,6 +145,7 @@ cibles:
     hashtags:
       fr: { toujours: ["#autoformation"], suggestions: ["#productivite", "#apprendre", "#intelligenceartificielle", "#developpementpersonnel", "#astuces"] }
       en: { toujours: ["#productivity"], suggestions: ["#selfimprovement", "#learnontiktok", "#ai", "#selfeducation", "#lifelonglearning"] }
+    images_a_eviter: [salle de classe, élèves]
   etudiants:
     statut: historique
     geste:
@@ -167,6 +171,7 @@ cibles:
     hashtags:
       fr: { toujours: [], suggestions: ["#apprendre", "#memoire", "#etudiant", "#revisions", "#methodedetravail", "#neurosciences", "#culturegenerale"], reserves: ["#etudiant", "#revisions"] }
       en: { toujours: ["#studytok"], suggestions: ["#studytips", "#memory", "#learnontiktok", "#studying", "#psychology", "#neuroscience", "#finalsweek", "#collegelife"], reserves: ["#studytok", "#studytips", "#finalsweek", "#collegelife"] }
+    images_a_eviter: []
 formats: [carrousel, video]
 cadres:
   4-erreurs: liste de 4 erreurs, mythes ou idées reçues ; couverture = promesse sans la réponse

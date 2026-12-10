@@ -16,7 +16,7 @@ import { coutClaude } from "./budget.mjs";
 import { validerCarrousel } from "./gabarit.mjs";
 import { biblioPourPrompt, controlerScience, referencesCitees } from "./references.mjs";
 import { cheminsCompte } from "../lib/chemins.mjs";
-import { cibleDuCompte, hashtagsCible } from "../lib/compte.mjs";
+import { cibleDuCompte, hashtagsCible, imagesAEviter } from "../lib/compte.mjs";
 import { appelCli, cliDisponible, conversationEnConsigne } from "../lib/claude-cli.mjs";
 import { slideProduit } from "../lib/produit.mjs";
 
@@ -246,6 +246,18 @@ const SYS_IMAGES_SCIENCE = `Pour chaque slide d'un carrousel Kairn de type « sc
 Réponds UNIQUEMENT en JSON : {"slides":[{"consigne":"...","requetes":[...],"commons":[...]}, ...]} dans l'ordre des slides.`;
 
 /**
+ * Message des consignes visuelles : les slides, et les images à éviter pour la cible du carrousel
+ * (`images_a_eviter` de compte.yaml), pour que ni la consigne ni les requêtes ne les appellent.
+ */
+export function messageImages(carrousel, liste) {
+  const eviter = imagesAEviter("kairn", carrousel.cible);
+  const note = eviter.length
+    ? `\n\nIMAGES À ÉVITER pour ce public : ${eviter.join(" ; ")}. Aucune consigne ne les décrit, aucune requête ne les cherche (ni leurs équivalents anglais).`
+    : "";
+  return `Carrousel « ${carrousel.sujet} » :\n${liste}${note}`;
+}
+
+/**
  * Écrit consigne visuelle + requêtes par slide et les attache à carrousel.slides[i].image.
  * Rend le carrousel modifié (mute aussi les slides en place).
  */
@@ -253,7 +265,7 @@ export async function consignesImages(carrousel, ctx) {
   const science = carrousel.gabarit === "science";
   const liste = carrousel.slides.map((s, i) => `Slide ${i + 1} (${s.type}) : ${slideEnTexte(s)}`).join("\n");
   const texte = await appelClaude(
-    { systeme: science ? SYS_IMAGES_SCIENCE : SYS_IMAGES_MEMO, messages: [{ role: "user", content: `Carrousel « ${carrousel.sujet} » :\n${liste}` }] },
+    { systeme: science ? SYS_IMAGES_SCIENCE : SYS_IMAGES_MEMO, messages: [{ role: "user", content: messageImages(carrousel, liste) }] },
     ctx,
     "consignes visuelles",
   );

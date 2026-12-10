@@ -21,7 +21,7 @@ import { lireConfig, chargerEnv } from "./carrousels/config.mjs";
 import { creerBudget, usd } from "./carrousels/budget.mjs";
 import { sansImage, validerCarrousel } from "./carrousels/gabarit.mjs";
 import { cliDisponible } from "./lib/claude-cli.mjs";
-import { cibleDuCompte } from "./lib/compte.mjs";
+import { cibleDuCompte, imagesAEviter } from "./lib/compte.mjs";
 import { lireLangue, verifierType } from "./carrousels/langue.mjs";
 import { redigerCarrousel, consignesImages, insererAvantHashtags, nombreSlides, POSITIONS_PRODUIT } from "./carrousels/redaction.mjs";
 import { chercherCandidates, declencherTelechargement, telechargerImage } from "./carrousels/images.mjs";
@@ -108,7 +108,7 @@ async function choisirImages(carrousel, ctx) {
     if (pool.length < config.images.candidatesMin) {
       console.warn(`\n  ! slide ${i + 1} : ${pool.length} candidate(s) seulement (min ${config.images.candidatesMin}).`);
     }
-    const { ordre, notes } = await classerCandidates(slide, pool, slide.image?.consigne, { ...ctx, gabarit: carrousel.gabarit });
+    const { ordre, notes } = await classerCandidates(slide, pool, slide.image?.consigne, { ...ctx, gabarit: carrousel.gabarit, eviter: imagesAEviter("kairn", carrousel.cible) });
     const choix = ordre[0];
     slide.image = {
       ...slide.image,
@@ -365,7 +365,7 @@ async function cmdRemplacer(opts) {
       pool = [...perso, ...stock.filter((c) => !exclue(c))].slice(0, ctx.config.images.candidatesParSlide);
     }
     if (pool.length === 0) err("aucune image trouvée pour cette requête.");
-    const { ordre, notes } = await classerCandidates(slide, pool, slide.image?.consigne, { ...ctx, gabarit: carrousel.gabarit });
+    const { ordre, notes } = await classerCandidates(slide, pool, slide.image?.consigne, { ...ctx, gabarit: carrousel.gabarit, eviter: imagesAEviter("kairn", carrousel.cible) });
     slide.image = slide.image || {};
     slide.image.candidates = ordre.map((c) => ({ ...c, note: notes.get(c.id)?.note ?? null, raison: notes.get(c.id)?.raison || "" }));
     slide.image.choisie = ordre[0]?.id || null;

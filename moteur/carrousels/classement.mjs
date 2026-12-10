@@ -57,6 +57,19 @@ const SCHEMA_CLASSEMENT = {
   required: ["classement"],
 };
 
+/**
+ * En-tête de la consigne d'une slide : son texte, le brief visuel, et les photos à écarter pour la cible
+ * (`images_a_eviter` de compte.yaml). Sans liste, l'en-tête est inchangé.
+ */
+export function enTete(slide, consigne, eviter = []) {
+  const lignes = [`TEXTE DE LA SLIDE : « ${texteSlide(slide)} »`];
+  if (consigne) lignes.push(`CONSIGNE VISUELLE : ${consigne}`);
+  if (eviter.length) {
+    lignes.push(`IMAGES À ÉCARTER pour ce public : ${eviter.join(" ; ")}. Une candidate qui montre l'une d'elles, ou qui pourrait être prise pour l'une d'elles, prend la note 0 et va en fin de classement, même si elle colle au texte.`);
+  }
+  return lignes.join("\n");
+}
+
 /** Aperçu d'une candidate écrit sur disque (pour l'outil Read de claude -p) ; rend le nom du fichier. */
 async function apercuSurDisque(candidate, dossier, n) {
   const local = candidate.apercu && existsSync(candidate.apercu);
@@ -70,7 +83,7 @@ async function apercuSurDisque(candidate, dossier, n) {
 }
 
 /** Classement par claude -p (abonnement) : les aperçus sont posés dans un dossier temporaire et lus par Read. */
-async function classerParCli(slide, candidates, consigne, { config, gabarit, appel = appelCli }) {
+async function classerParCli(slide, candidates, consigne, { config, gabarit, eviter, appel = appelCli }) {
   const dossier = mkdtempSync(join(tmpdir(), "classement-"));
   try {
     const lignes = [];
@@ -80,7 +93,7 @@ async function classerParCli(slide, candidates, consigne, { config, gabarit, app
       const infos = [c.perso ? "photo perso" : "", c.source === "commons" ? `Wikimedia Commons, ${c.licence} : ${c.alt.slice(0, 160)}` : ""].filter(Boolean).join(" ; ");
       lignes.push(`Candidate ${i + 1} — id=${c.id} — fichier ${nom}${infos ? ` (${infos})` : ""}`);
     }
-    const consigneCli = `TEXTE DE LA SLIDE : « ${texteSlide(slide)} »${consigne ? `\nCONSIGNE VISUELLE : ${consigne}` : ""}\n\nOuvre chaque fichier avec l'outil Read, dans le dossier courant, puis classe toutes les candidates.\n${lignes.join("\n")}`;
+    const consigneCli = `${enTete(slide, consigne, eviter)}\n\nOuvre chaque fichier avec l'outil Read, dans le dossier courant, puis classe toutes les candidates.\n${lignes.join("\n")}`;
     const r = await appel({ systeme: gabarit === "science" ? SYSTEME_SCIENCE : SYSTEME, consigne: consigneCli, modele: config.modeles.classement, schema: SCHEMA_CLASSEMENT, outils: ["Read"], cwd: dossier });
     return r.resultat.classement ?? [];
   } finally {
@@ -101,16 +114,16 @@ export function ordonner(candidates, classement) {
 
 /**
  * Classe les candidates d'une slide. Rend { ordre: candidates triées, notes: Map<id,{note,raison}> }.
- * `consigne` = brief visuel de la slide (facultatif). claude -p sur l'abonnement si config.moteur.classement = cli,
+ * `consigne` = brief visuel de la slide (facultatif) ; `eviter` = images_a_eviter de la cible du carrousel. claude -p sur l'abonnement si config.moteur.classement = cli,
  * l'API en secours ; `appelCli` remplace la CLI dans les tests.
  */
-export async function classerCandidates(slide, candidates, consigne, { client, config, prix, budget, gabarit = "memo", appelCli: appel }) {
+export async function classerCandidates(slide, candidates, consigne, { client, config, prix, budget, gabarit = "memo", eviter = [], appelCli: appel }) {
   if (candidates.length === 0) return { ordre: [], notes: new Map() };
   if (candidates.length === 1) return { ordre: candidates, notes: new Map([[candidates[0].id, { note: 5, raison: "seule candidate" }]]) };
 
   if (config.moteur.classement === "cli" && (appel || cliDisponible())) {
     try {
-      return ordonner(candidates, await classerParCli(slide, candidates, consigne, { config, gabarit, ...(appel ? { appel } : {}) }));
+      return ordonner(candidates, await classerParCli(slide, candidates, consigne, { config, gabarit, eviter, ...(appel ? { appel } : {}) }));
     } catch (e) {
       if (config.moteur.secours !== "api" || !client) throw new Error(`classement : claude -p en échec, pas de secours par l'API (${e.message})`);
       console.warn(`  ! classement : claude -p en échec (${e.message.slice(0, 160)}), secours par l'API.`);
@@ -120,7 +133,7 @@ export async function classerCandidates(slide, candidates, consigne, { client, c
   budget.verifier(config.couts.estimationsUsd.classementParSlide, `classement d'une slide (${candidates.length} images)`);
 
   const contenu = [
-    { type: "text", text: `TEXTE DE LA SLIDE : « ${texteSlide(slide)} »${consigne ? `\nCONSIGNE VISUELLE : ${consigne}` : ""}\n\nVoici les ${candidates.length} candidates :` },
+    { type: "text", text: `${enTete(slide, consigne, eviter)}\n\nVoici les ${candidates.length} candidates :` },
   ];
   for (const [i, c] of candidates.entries()) {
     let bloc;

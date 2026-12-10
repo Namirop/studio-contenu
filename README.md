@@ -170,6 +170,9 @@ image et donne à la rédaction les sujets déjà traités.
   de la cible (lecteur, scènes, mots à employer et à éviter, question de la légende) et ses hashtags. Le
   nombre de hashtags vient des canaux de la langue ; les hashtags `reserves` d'une cible (ceux du témoin
   `etudiants`, dont `#studytok`) ne peuvent pas apparaître chez une autre.
+- `images_a_eviter` (par cible, dans `compte.yaml`) : photos que le classement écarte (note 0, fin de
+  classement) et que les consignes visuelles et requêtes d'images ne demandent pas, pour la cible lue dans
+  `slides.json`. Liste vide ou cible absente : consigne inchangée. Le schéma de la cible refuse une clé inconnue.
 - Slide produit (type `produit`, `kairn` accepté en alias) : position, étiquette, appel à l'action, lien
   court et captures (lues dans `donnees/assets/kairn/`) dans `comptes/kairn/regles/produit.yaml`,
   `slide_produit`, par langue et remplaçables par cible. `--produit 3|4` (type science) choisit la position

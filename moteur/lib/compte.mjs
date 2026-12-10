@@ -36,14 +36,18 @@ const Voix = z.object({
   reponse: z.string().min(1).optional(),
 });
 
-const Cible = z.object({
-  statut: z.enum(["test", "historique"]),
-  geste: ParLangue,
-  public: ParLangue,
-  promesse: ParLangue,
-  voix: z.object({ fr: Voix, en: Voix }),
-  hashtags: z.object({ fr: Hashtags, en: Hashtags }),
-});
+// Stricte : une clé mal orthographiée (ex. `image_a_eviter`) est refusée au lieu d'être ignorée en silence.
+const Cible = z
+  .object({
+    statut: z.enum(["test", "historique"]),
+    geste: ParLangue,
+    public: ParLangue,
+    promesse: ParLangue,
+    voix: z.object({ fr: Voix, en: Voix }),
+    hashtags: z.object({ fr: Hashtags, en: Hashtags }),
+    images_a_eviter: z.array(z.string().min(1)).default([]), // donnée au classement et aux requêtes d'images
+  })
+  .strict();
 
 export const SchemaCompte = z
   .object({
@@ -113,6 +117,11 @@ export function cibleDuCompte(compte, cible) {
   const c = lireCompte(compte).cibles;
   if (!cible || !c[cible]) throw new Error(`cible inconnue : ${cible || "(aucune)"} (attendu : ${Object.keys(c).join(" | ")}, dans comptes/${compte}/compte.yaml)`);
   return c[cible];
+}
+
+/** Photos à écarter pour une cible (classement, requêtes d'images). Cible absente ou inconnue : liste vide. */
+export function imagesAEviter(compte, cible) {
+  return (cible && lireCompte(compte).cibles[cible]?.images_a_eviter) || [];
 }
 
 /** Hashtags de la légende d'une cible dans une langue : { nombre (celui des canaux de la langue), toujours, suggestions }. */
