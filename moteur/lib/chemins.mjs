@@ -43,7 +43,7 @@ export function cheminsCompte(compte = "kairn") {
     /** banque de couvertures préparées (ex. irm/), hors git. */
     couvertures: join(k, "donnees", "couvertures"),
     /** photos personnelles taguées (index.json + images), hors git sauf le mode d'emploi. */
-    photosPerso: join(k, "photos-perso"),
+    photosPerso: join(c, "photos-perso"),
     /** carrousels rendus, par langue : <langue>/<date>-<sujet>/, hors git. */
     sorties: join(k, "sorties"),
     /** voix et affirmations autorisées du produit (générateur de scripts). */

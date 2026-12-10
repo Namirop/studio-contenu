@@ -24,9 +24,9 @@ kairn/donnees/
 
 # kairn (ex studio) : photos perso (images de Romain) — hors dépôt ; le mode d'emploi et l'exemple d'index
 # restent versionnés.
-kairn/photos-perso/*
-!kairn/photos-perso/README.md
-!kairn/photos-perso/index.exemple.json
+comptes/*/photos-perso/*
+!comptes/*/photos-perso/README.md
+!comptes/*/photos-perso/index.exemple.json
 
 # Archives de sauvegarde locales (ex. veille.rar) — jamais versionnées.
 *.rar
