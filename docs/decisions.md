@@ -52,3 +52,5 @@ le message de commit ou le document cité.
 - 2026-12-10 — Banc d'analyse coupé en deux : config, rapports et livrables suivis dans `comptes/<compte>/banc/`, le reste hors git dans `donnees/banc/<compte>/`.
 - 2026-12-10 — Historique des carrousels (images utilisées, sujets traités) suivi par git dans `comptes/kairn/historique/`.
 - 2026-12-10 — Banque d'assets de l'app classée irremplaçable jusqu'à la nouvelle banque d'après la refonte.
+- 2026-12-10 — Relevé des compteurs par URL : l'actor rend les posts « photo » (essai sur 3 URL /photo/, 3 sur 3) ; pas de repli sur la collecte de profil.
+- 2026-12-10 — Lien court de la dernière slide selon le canal (/ig, /en/ig sur Instagram) ; « gratuit » retiré des mots interdits.
