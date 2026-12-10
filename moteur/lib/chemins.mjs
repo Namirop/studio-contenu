@@ -37,7 +37,7 @@ export function cheminsCompte(compte = "kairn") {
     /** charte décrite pour un humain (DA.md). */
     da: join(c, "da"),
     /** lots de scripts face caméra (Markdown). */
-    lots: join(k, "lots"),
+    lots: join(c, "plans", "lots"),
     /** historique par langue : <langue>/images-utilisees.json, <langue>/sujets.json. */
     historique: join(k, "donnees"),
     /** banque de couvertures préparées (ex. irm/), hors git. */
