@@ -1,0 +1,22 @@
+# Veille du compte Kairn. Cette version ne porte que la source « carrousels » (tâche 1.10) ; mots-clés,
+# annonceurs et pertinence rejoignent ce fichier à l'étape G (lot 2). Lu par moteur/sources/carrousels.mjs.
+
+carrousels:
+  # Les 8 comptes de l'analyse du 12/10/2026 (kairn/inspirations/carrousels/analyse-2026-10/rapport.md).
+  comptes:
+    - slowinternetclub
+    - amayareading
+    - mentalapp
+    - bdnf.milly
+    - dorian.frog
+    - veydra.cs
+    - uselockedinapp
+    - polytay
+  fenetre_jours: 60
+  max_par_compte: 40
+  # Gagnant : vues au moins `seuil` fois la médiane des vues du compte sur la fenêtre.
+  seuil_gagnant: 2
+  # Commentaires (les plus likés) des posts au meilleur rapport vues ÷ médiane.
+  commentaires: { posts: 20, par_post: 30 }
+  # Même modèle de lecture qu'au 12/10, pour que le rejeu se compare à la référence.
+  modele_vision: qwen/qwen3-vl-235b-a22b-instruct

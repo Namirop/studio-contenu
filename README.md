@@ -71,6 +71,17 @@ Options : `--pays FR,US`, `--sources meta_ads,tiktok_organique`, `--forcer`, `--
 `--sans-video`. Une source s'ajoute par un module au contrat de `lib/sources/meta-ads.mjs`, déclaré
 dans `SOURCES` de `veille.mjs`.
 
+### Source « carrousels »
+
+`sources/carrousels.mjs` suit les comptes de carrousels de `comptes/kairn/veille.yaml` (fenêtre, maximum
+par compte, seuil « gagnant » = vues ÷ médiane du compte, commentaires, modèle de lecture). Elle
+collecte, télécharge les slides, les lit par vision (texte de couverture, nombre de slides, note de DA)
+et garde les commentaires des meilleurs posts, sous `donnees/brut/carrousels/<AAAA-MM>/`.
+
+```bash
+node sources/carrousels.mjs rejeu --dry-run   # coût par poste et crédit des clés, aucun appel payant
+```
+
 ### Analyse par projet
 
 `banc.mjs` travaille sur le banc d'un compte : `comptes/<nom>/banc/` porte `config.json` (niche,

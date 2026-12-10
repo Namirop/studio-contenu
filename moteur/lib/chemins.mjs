@@ -25,6 +25,8 @@ export function cheminsCompte(compte = "kairn") {
   return {
     /** compte.yaml : marque, canaux, cibles, listes fermées, plafonds (lu par lib/compte.mjs). */
     compte: join(c, "compte.yaml"),
+    /** veille.yaml : comptes suivis et réglages des sources de veille (section carrousels au lot 1). */
+    veille: join(c, "veille.yaml"),
     /** langues/<code>.json : lien, étiquettes fixes du gabarit, hashtags, slide produit. */
     langues: join(c, "langues"),
     /** règles de rédaction par langue et règles du type science (Markdown). */

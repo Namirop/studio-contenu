@@ -14,6 +14,7 @@ Toute commande qui dépense a une option qui chiffre sans appeler, et elle passe
 | `node banc.mjs <étape>` (dans `moteur/`) | par défaut ; `--emettre` dépense | 8 $ par exécution, 15 $ par jour, 25 $ pour la phase | `comptes/kairn/banc/config.json`, `plafonds` |
 | `npm run posts -- relever` | `--dry-run` | 0,15 $ par jour | `comptes/<compte>/compte.yaml`, `plafonds.releve_quotidien_usd` |
 | `node stats/importer.mjs collecter` (dans `moteur/`) | `--dry-run` | 0,50 $ | `comptes/<compte>/compte.yaml`, `plafonds.collecte_profils_usd` |
+| `node sources/carrousels.mjs rejeu` (dans `moteur/`) | `--dry-run` (coût par poste) | 3 $ | `comptes/<compte>/compte.yaml`, `plafonds.rejeu_carrousels_usd` |
 | `node carrousel.mjs` (dans `moteur/`) | `--dry-run` (0 $ pour ce qui passe par `claude -p`) | 0,75 $ par carrousel, appels à l'API seulement | `moteur/carrousels/config.json`, `couts.plafondUsdParCarrousel` |
 
 Un appel qui ferait passer le plafond n'est pas lancé : la commande s'arrête proprement et dit ce
