@@ -111,8 +111,8 @@ commentaires/vidéo 0,004 $.
 
 - **Multi-projets (moteur)** : tout ce qui est propre à une niche vit sous `projets/<nom>/` (`config.json`
   = ex-`moteur/config.json`, `donnees/` = ex-`donnees/moteur/`, `rapports/` = grilles, arrêt A, grosse
-  passe, bibliothèque). `--projet <nom>` sur `moteur/banc.mjs` et `veille.mjs scripts`, « kairn » par
-  défaut (`moteur/lib/projet.mjs`). Générateur de scripts propre à kairn (`projets/kairn/kairn.json`).
+  passe, bibliothèque). `--projet <nom>` sur `banc.mjs` et `veille.mjs scripts`, « kairn » par
+  défaut (`lib/projet.mjs`). Générateur de scripts propre à kairn (`projets/kairn/kairn.json`).
   La veille concurrentielle (Meta/TikTok : `config.json`, `donnees/`) reste mono-projet (kairn seul).
   Le générateur écrit les lots lisibles dans `../kairn/lots/lot-AAAA-MM-JJ.md` (lot 1 : `../kairn/lots/lot-1.md`).
 - **Vidéos du pilote supprimées (14/10/2026)** : `projets/kairn/donnees/videos/` n'existe plus. Une commande
@@ -121,7 +121,7 @@ commentaires/vidéo 0,004 $.
   est résolu relativement, le projet est déplaçable.
 - **Clés** : partagées dans **`../commun/.env`** (ANTHROPIC_API_KEY, APIFY_TOKEN, GROQ_API_KEY,
   META_ACCESS_TOKEN). Un `.env` local optionnel surcharge ; une variable d'environnement déjà
-  posée (tâche planifiée) prime sur tout. Voir `lib/config.mjs` (`chargerEnv`). L'app Kairn (`Desktop/kairn`)
+  posée (tâche planifiée) prime sur tout. Voir `lib/config-veille.mjs` (`chargerEnv`). L'app Kairn (`Desktop/kairn`)
   garde son propre `.env`.
 - **Chemins fiche/archive stockés en relatif** dans `donnees/historique.json` et
   `donnees/gagnants/*.json`, résolus en absolu à la lecture (`lib/historique.mjs`, `absoudre`) :
@@ -139,7 +139,7 @@ commentaires/vidéo 0,004 $.
 ## État et à faire
 
 - **Moteur de hooks — Phase 0 (benchmark) CLOSE** (voir `docs/rapport-benchmark.md`). Code du banc
-  dans `moteur/` (réutilisable au pilote). Gagnants par tâche : **T1 luna**, **T2 qwen-vl images (a)**,
+  dans `banc.mjs` et `lib/` (réutilisable au pilote). Gagnants par tâche : **T1 luna**, **T2 qwen-vl images (a)**,
   **T3 qwen-omni** (verbatim réinjecté du Groq au pilote), **T4 gemini-flash Flex** ; secours T2 gemini-flash,
   T3 sonnet. Sonnet 5.5 réservé au pilote (grille passe 1 + synthèse). Banc réel **3,95 $** ; grosse passe
   projetée **~15–18 $** (coût dominé par Apify/Groq, pas les modèles). Correctifs déjà en place (framesT3,
@@ -152,7 +152,7 @@ commentaires/vidéo 0,004 $.
   multi-étiquettes), passe 2 (classement 5 axes, **gemini-flash retenu** vs Luna 124/79 face à Sonnet),
   calcul des lifts par créateur/axe/**trait intra-créateur**, hook×sujet, déclinabilité, 30 vs 50 (→ 50).
   **Coût Phase 1 : 3,95 $** (Apify 1,83 / Groq 0,34 / modèles 1,78), ~0,03 $/contenu. Code pilote dans
-  `moteur/lib/` (`filtre`, `performance`, `niveau0`, `classement`, `reinjection`, `grille`, `passe2`,
+  `lib/` (`filtre`, `performance`, `niveau0`, `classement`, `reinjection`, `grille`, `passe2`,
   `calcul`, `rapport-c`, `arret-a`, `pilote`) + commandes banc `filtre`/`collecte-pilote`/`niveau1..4`/
   `grille`/`passe2`/`arret-a`/`arret-c`. Grille validée locale : `projets/kairn/donnees/grille-validee.json`.
   Correctifs en route : disqualification format (banc→pilote), reinjection T3 (`_video`), Sonnet 5.5 reasoning
@@ -189,7 +189,7 @@ commentaires/vidéo 0,004 $.
 Analyse des 12 comptes du format, qui a servi à lancer la chaîne La Pie Détective. La **production** de la
 chaîne (images, vérif, voix, montage) vit à part dans `../lapiedetective/` (son propre `CLAUDE.md`).
 
-- Fiche : `projets/lapiedetective/fiche.md`. Pipeline `node moteur/banc.mjs format --projet lapiedetective`.
+- Fiche : `projets/lapiedetective/fiche.md`. Pipeline `node banc.mjs format --projet lapiedetective`.
 - **Arrêt 1 passé et grille validée le 04/10/2026** (`projets/lapiedetective/rapports/arret-1.md`,
   `grille-validee.md`). Coût cumulé ~3,3 $ (Apify 2,04 / OpenRouter ~1,3),
   plafonds 8 $ / 9 $. Clé Apify dédiée `APIFY_TOKEN_IMAGES_IA` (pas de repli sur celle de la veille ; nom de
@@ -202,7 +202,7 @@ chaîne (images, vérif, voix, montage) vit à part dans `../lapiedetective/` (s
   10 premières vidéos ≥ médiane des 30 dernières) → **toujours 12/12** : ces comptes ont démarré au
   niveau de leur médiane actuelle ou au-dessus (plusieurs ont décliné depuis).
 - **Arrêt 2 passé et rapport validé le 04/10/2026** (`rapports/rapport.md`, lignes rédigées dans
-  `notes-arret2.json` ; code `moteur/lib/format-suite.mjs` + `format-rapport.mjs`). Coût total ~6,3 $
+  `notes-arret2.json` ; code `lib/format-suite.mjs` + `format-rapport.mjs`). Coût total ~6,3 $
   (Apify 2,98 / OpenRouter 3,33). Rythme : comptages manuels = référence (pas de passe Luna). Vidéos
   supprimées (dérivés gardés). Référence scripts : `rapports/reussites-transcriptions.md` (20 plus forts lifts).
 - **Renommé `images-ia` → `lapiedetective` le 07/10/2026** : les clés du cache de l'étalonnage du rythme

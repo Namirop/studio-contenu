@@ -8,7 +8,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { tiktok, depuisTiktok } from "../../lib/sources/tiktok.mjs";
+import { tiktok, depuisTiktok } from "./sources/tiktok.mjs";
 import { appelerModele } from "./openrouter.mjs";
 import { MODELES } from "./taches.mjs";
 import { schemaClassement, promptClassement, promptDeuxiemeRegard, texteContenus, schemaNiveau1, promptNiveau1 } from "./classement.mjs";
@@ -17,7 +17,7 @@ import { telechargerMedias } from "./media.mjs";
 import { transcrire, emettreTache } from "./runner.mjs";
 import { construireMessages } from "./entrees.mjs";
 import { creerCache } from "./cache.mjs";
-import { usd } from "./budget.mjs";
+import { usd } from "./budget-projet.mjs";
 import { enrichir, contrastesInNiche, enNicheN1 } from "./arret-a.mjs";
 import { reinjecterVerbatim } from "./reinjection.mjs";
 import { partFrancais } from "./langue.mjs";

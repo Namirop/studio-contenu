@@ -38,8 +38,8 @@ test("resoudreProjet : chemins sous projets/<nom>/ ; projet absent ou nom invali
 });
 
 test("le projet kairn du dépôt se résout et sa config se valide", async () => {
-  const { lireConfig } = await import("./config.mjs");
-  const racineVeille = join(import.meta.dirname, "..", "..");
+  const { lireConfig } = await import("./config-projet.mjs");
+  const racineVeille = join(import.meta.dirname, "..");
   const p = resoudreProjet(racineVeille, "kairn");
   const c = lireConfig(p.dir);
   assert.equal(c.niche.langue, "fr");

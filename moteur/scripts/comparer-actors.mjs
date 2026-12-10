@@ -13,7 +13,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { collecterApify, urlBibliotheque } from "../lib/apify.mjs";
-import { chargerEnv, lireConfig } from "../lib/config.mjs";
+import { chargerEnv, lireConfig } from "../lib/config-veille.mjs";
 import { depuisApify, estGagnante, normaliserTexte, regrouper } from "../lib/pubs.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..");

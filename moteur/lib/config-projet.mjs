@@ -1,4 +1,4 @@
-// moteur/lib/config.mjs
+// moteur/lib/config-projet.mjs
 // Config du moteur, propre à chaque projet (projets/<nom>/config.json), et clés dédiées (partagées). Réutilise chargerEnv de la veille (mêmes
 // fichiers .env, même précédence), mais lit sa propre clé modèle : MOTEUR_OPENROUTER_API_KEY.
 // Tous les modèles du banc passent par OpenRouter ; jamais de repli sur une clé de l'app.
@@ -6,7 +6,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
-import { chargerEnv } from "../../lib/config.mjs";
+import { chargerEnv } from "./config-veille.mjs";
 
 // Identifiant de compte TikTok, sans @ ni espace.
 const compte = z.string().regex(/^[^@\s]+$/, "compte sans @ ni espace");
@@ -197,8 +197,8 @@ const ENV = { openrouter: "MOTEUR_OPENROUTER_API_KEY", gemini: "MOTEUR_GEMINI_AP
  * propre au moteur est MOTEUR_OPENROUTER_API_KEY (Gemini seulement si OpenRouter ne sert pas la
  * vidéo native). Le socle tourne sans aucune clé modèle : elles ne sont exigées qu'à l'émission.
  */
-export function chargerCles(racineMoteur) {
-  const partagees = chargerEnv(join(racineMoteur, ".."));
+export function chargerCles(racineVeille) {
+  const partagees = chargerEnv(racineVeille);
   const lire = (nom) => process.env[nom]?.trim() || null;
   return {
     apify: partagees.apify,

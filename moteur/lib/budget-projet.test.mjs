@@ -1,10 +1,10 @@
-// moteur/lib/budget.test.mjs
+// moteur/lib/budget-projet.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { creerBudget, lireCumuls, journaliserCouts } from "./budget.mjs";
+import { creerBudget, lireCumuls, journaliserCouts } from "./budget-projet.mjs";
 
 const plafonds = { plafondBancUsd: 5, usdParExecution: 2, usdParJour: 3 };
 

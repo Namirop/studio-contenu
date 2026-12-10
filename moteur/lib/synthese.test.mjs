@@ -8,7 +8,7 @@ import {
   niveauNormalise, choisirExemples, verifierFiche, estARediger, redigerPatterns,
   rendreMarkdown, parOuCommencer,
 } from "./synthese.mjs";
-import { creerBudget } from "./budget.mjs";
+import { creerBudget } from "./budget-projet.mjs";
 import { creerDisjoncteur } from "./disjoncteur.mjs";
 
 const ID = "7683497412253453601";

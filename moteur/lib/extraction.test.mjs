@@ -51,7 +51,7 @@ const dispo = (cmd, args) => {
   }
 };
 const outils = dispo("ffmpeg", ["-version"]) && dispo("python", ["--version"]);
-const veille = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const veille = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 test(
   "analyser : 9 images de hook aux bons instants + mosaïque construite",

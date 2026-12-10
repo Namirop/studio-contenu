@@ -12,7 +12,7 @@
 // Une recherche : { pays, type: "annonceur" | "motcle" | "sonde", pageId?, motCle?, nom?, limite }.
 
 import { collecterApify, coutMaxRecherche, urlBibliotheque } from "../apify.mjs";
-import { PAYS_UE } from "../config.mjs";
+import { PAYS_UE } from "../config-veille.mjs";
 import { chercherMeta } from "../meta.mjs";
 import { classer, depuisApify, depuisMeta, estGagnante, estSignalFaible, fusionnerCreations } from "../pubs.mjs";
 

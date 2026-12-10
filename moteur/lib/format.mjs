@@ -17,15 +17,15 @@ import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { z } from "zod";
 
-import { tiktok, depuisTiktok } from "../../lib/sources/tiktok.mjs";
-import { creerGestionnaireCles } from "../../lib/apify-cles.mjs";
+import { tiktok, depuisTiktok } from "./sources/tiktok.mjs";
+import { creerGestionnaireCles } from "./apify-cles.mjs";
 import { appelerModele } from "./openrouter.mjs";
 import { MODELES } from "./taches.mjs";
 import { construireMessages, partImage } from "./entrees.mjs";
 import { creerCache } from "./cache.mjs";
 import { transcrire } from "./runner.mjs";
 import { enrichir } from "./arret-a.mjs";
-import { usd } from "./budget.mjs";
+import { usd } from "./budget-projet.mjs";
 import { planCompte, periodeFormat, versionsDa, premierDecollage, demarrageRapide } from "./format-regles.mjs";
 
 const RENDU = "Réponds UNIQUEMENT par un objet JSON conforme au schéma, sans texte autour ni Markdown.";

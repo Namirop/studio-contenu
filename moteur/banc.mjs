@@ -7,18 +7,18 @@
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { lireConfig, chargerCles } from "./lib/config.mjs";
+import { lireConfig, chargerCles } from "./lib/config-projet.mjs";
 import { nomProjet, resoudreProjet, sansOptionProjet } from "./lib/projet.mjs";
-import { lireConfig as lireConfigVeille } from "../lib/config.mjs";
-import { creerBudget, lireCumuls, journaliserCouts, usd } from "./lib/budget.mjs";
+import { lireConfig as lireConfigVeille } from "./lib/config-veille.mjs";
+import { creerBudget, lireCumuls, journaliserCouts, usd } from "./lib/budget-projet.mjs";
 import { creerDisjoncteur, ErreurDisjoncteur } from "./lib/disjoncteur.mjs";
-import { planifierCollecte, estimerTotal, executerCollecte } from "./lib/collecte.mjs";
+import { planifierCollecte, estimerTotal, executerCollecte } from "./lib/collecte-jeu.mjs";
 import { planifierFiltre, estimerFiltreApify, executerFiltre, proposerCreateur2, assemblerDataset, collecterMediasPilote, chargerPiloteCompte, executerNiveau1, chargerNiveau1, tousLesContenus, idsContrastes, executerNiveau2, executerNiveau3, executerNiveau4 } from "./lib/pilote.mjs";
 import { enNicheN1 } from "./lib/arret-a.mjs";
 import { composerJeu, chargerCollectes } from "./lib/jeu.mjs";
 import { telechargerMedias, chargerContenusParId } from "./lib/media.mjs";
 import { analyser } from "./lib/extraction.mjs";
-import { tiktok } from "../lib/sources/tiktok.mjs";
+import { tiktok } from "./lib/sources/tiktok.mjs";
 import { planAsec, contenusParTache } from "./lib/emission.mjs";
 import { appelerModele } from "./lib/openrouter.mjs";
 import { construireMessages, decouperVideo } from "./lib/entrees.mjs";
@@ -32,10 +32,10 @@ import { executerPasse2, digestPasse2 } from "./lib/passe2.mjs";
 import { ecrireRapportC } from "./lib/rapport-c.mjs";
 import { executerSynthese } from "./lib/synthese.mjs";
 import { executerCollecteCandidats, extraireCandidats, filtrerCandidatsCollectes, selectionnerEquilibre } from "./lib/pilote.mjs";
-import { clesApify, creditApify, creerGestionnaireCles } from "../lib/apify-cles.mjs";
+import { clesApify, creditApify, creerGestionnaireCles } from "./lib/apify-cles.mjs";
 
 const racine = dirname(fileURLToPath(import.meta.url));
-const veilleRacine = join(racine, "..");
+const veilleRacine = racine;
 // Projet visé : tout ce qui est propre à la niche vit sous projets/<nom>/ ; les clés restent partagées.
 const projet = resoudreProjet(veilleRacine, nomProjet(process.argv.slice(2)));
 const dataDir = projet.dataDir;
@@ -453,7 +453,7 @@ async function chercherCandidats({ config, dryRun }) {
   const total = Object.values(parCle).reduce((s, v) => s + v, 0);
   journaliserCouts(dataDir, { date: aujourdhui(), lignes: { apify: total, groq: 0, modeles: 0 }, extra: { apifyParCle: parCle }, fichier: "couts-candidats.json" });
   console.log(`\n+${nouveaux.length} candidats → candidats.json (total ${actuel.candidats.length}). Coût Apify ${usd(total)} — par clé ${JSON.stringify(Object.fromEntries(Object.entries(parCle).map(([k, v]) => [k, Number(v.toFixed(3))])))}. Journalisé.`);
-  console.log("Lance ensuite : node moteur/banc.mjs collecte-candidats --emettre (collecte les nouveaux, idempotent).");
+  console.log("Lance ensuite : node banc.mjs collecte-candidats --emettre (collecte les nouveaux, idempotent).");
 }
 
 /**

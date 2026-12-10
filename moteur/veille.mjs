@@ -18,9 +18,9 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
 import { analyserPub } from "./lib/analyse.mjs";
-import { coutClaude, creerBudget, estimerAnalyse, journaliserCouts, usd } from "./lib/budget.mjs";
-import { collecter } from "./lib/collecte.mjs";
-import { chargerEnv, lireConfig } from "./lib/config.mjs";
+import { coutClaude, creerBudget, estimerAnalyse, journaliserCouts, usd } from "./lib/budget-veille.mjs";
+import { collecter } from "./lib/collecte-veille.mjs";
+import { chargerEnv, lireConfig } from "./lib/config-veille.mjs";
 import { ecrireFiche, produirePlanche } from "./lib/fiche.mjs";
 import { absoudre, estDue, ouvrirHistorique } from "./lib/historique.mjs";
 import { lireMesTests } from "./lib/mestests.mjs";
@@ -46,16 +46,15 @@ if (process.argv[2] === "scripts") {
 }
 
 async function lancerScripts(racineVeille, args) {
-  const { lireConfig, chargerCles } = await import("./moteur/lib/config.mjs");
-  const { nomProjet, resoudreProjet } = await import("./moteur/lib/projet.mjs");
-  const { creerBudget, lireCumuls, journaliserCouts, usd } = await import("./moteur/lib/budget.mjs");
-  const { executerGenerateur, marquerScript, regenererUnScript } = await import("./moteur/lib/generateur.mjs");
-  const racineMoteur = join(racineVeille, "moteur");
+  const { lireConfig, chargerCles } = await import("./lib/config-projet.mjs");
+  const { nomProjet, resoudreProjet } = await import("./lib/projet.mjs");
+  const { creerBudget, lireCumuls, journaliserCouts, usd } = await import("./lib/budget-projet.mjs");
+  const { executerGenerateur, marquerScript, regenererUnScript } = await import("./lib/generateur.mjs");
   const projet = resoudreProjet(racineVeille, nomProjet(args));
   // Le générateur (voix, affirmations autorisées, registre) est propre à kairn.
   if (projet.nom !== "kairn") throw new Error(`le générateur de scripts est propre au projet kairn (demandé : « ${projet.nom} »).`);
   const config = lireConfig(projet.dir);
-  const cles = chargerCles(racineMoteur);
+  const cles = chargerCles(racineVeille);
   const dataDir = projet.dataDir;
   const projetDir = projet.dir;
   const opt = (nom) => { const i = args.indexOf(nom); return i >= 0 ? args[i + 1] : null; };
@@ -109,7 +108,7 @@ const { values: options } = parseArgs({
 });
 // La veille concurrentielle (Meta / TikTok, config.json + donnees/ à la racine) n'existe que pour kairn.
 if (options.projet !== "kairn") {
-  console.error(`La veille concurrentielle n'existe que pour le projet kairn (demandé : « ${options.projet} »). Le moteur, lui, est multi-projets : node moteur/banc.mjs --projet <nom>.`);
+  console.error(`La veille concurrentielle n'existe que pour le projet kairn (demandé : « ${options.projet} »). Le moteur, lui, est multi-projets : node banc.mjs --projet <nom>.`);
   process.exit(1);
 }
 const dryRun = options["dry-run"];

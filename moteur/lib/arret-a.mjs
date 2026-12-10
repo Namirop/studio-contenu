@@ -9,7 +9,7 @@ import { join } from "node:path";
 
 import { medianeGlissante, lift, statutAge, contrastes, mediane } from "./performance.mjs";
 import { typeCategorie } from "./filtre.mjs";
-import { auditChamps } from "./collecte.mjs";
+import { auditChamps } from "./collecte-jeu.mjs";
 
 /** Un contenu est « dans la niche » au sens niveau 1 si dans_niche vaut oui ou partiel (pas « non »). */
 export const enNicheN1 = (r) => Boolean(r) && r.dans_niche !== "non";

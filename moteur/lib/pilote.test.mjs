@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { planifierFiltre, estimerFiltreApify, proposerCreateur2, selectionnerEquilibre, collecterMediasPilote, collecterCommentairesReprenable } from "./pilote.mjs";
-import { creerBudget } from "./budget.mjs";
+import { creerBudget } from "./budget-projet.mjs";
 import { creerDisjoncteur, ErreurDisjoncteur } from "./disjoncteur.mjs";
 
 const PRIX = { clockworks: { parRun: 0.001, parVideo: 0.0037 } };

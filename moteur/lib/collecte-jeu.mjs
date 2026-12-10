@@ -1,4 +1,4 @@
-// moteur/lib/collecte.mjs
+// moteur/lib/collecte-jeu.mjs
 // Collecte du jeu du banc, UNIQUEMENT via lib/sources (format commun depuisTiktok) — aucun appel
 // Apify direct ici, pour qu'on puisse changer d'outil de collecte sans toucher au moteur. Plafond
 // dur (config.collecte.plafondApifyUsd) tenu par le budget (reste passé en plafond de run) et par
@@ -7,7 +7,7 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { tiktok } from "../../lib/sources/tiktok.mjs";
+import { tiktok } from "./sources/tiktok.mjs";
 
 // clockworks refuse un plafond de run sous 0,50 $ : c'est une borne du cap, pas un coût minimum
 // (maxItems borne la charge réelle bien en deçà : ~0,19 $ pour 50 contenus).

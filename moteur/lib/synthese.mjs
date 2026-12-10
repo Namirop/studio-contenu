@@ -20,7 +20,7 @@ import {
 } from "./rapport-c.mjs";
 import { appelerModele } from "./openrouter.mjs";
 import { creerCache } from "./cache.mjs";
-import { usd } from "./budget.mjs";
+import { usd } from "./budget-projet.mjs";
 import { ErreurDisjoncteur } from "./disjoncteur.mjs";
 
 const TRAITS = ["public", "promesse", "ouverture", "chiffre_hook", "mot_transgressif", "adresse_tu"];

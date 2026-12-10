@@ -13,7 +13,7 @@ import { z } from "zod";
 
 import { appelerModele } from "./openrouter.mjs";
 import { creerCache } from "./cache.mjs";
-import { usd } from "./budget.mjs";
+import { usd } from "./budget-projet.mjs";
 import { mediane } from "./performance.mjs";
 
 const SONNET = "anthropic/claude-sonnet-5.5";

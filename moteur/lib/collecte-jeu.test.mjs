@@ -1,7 +1,7 @@
-// moteur/lib/collecte.test.mjs
+// moteur/lib/collecte-jeu.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { planifierCollecte, estimerTotal, auditChamps, detecterEpinglees } from "./collecte.mjs";
+import { planifierCollecte, estimerTotal, auditChamps, detecterEpinglees } from "./collecte-jeu.mjs";
 
 const prix = { clockworks: { parRun: 0.001, parVideo: 0.0037 }, apidojo: { parVideo: 0.0003, parRun: 0 } };
 const config = {

@@ -7,7 +7,7 @@ import { writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
 import { ANGLES, FORMATS_TIKTOK, FORMATS_VIDEO } from "./analyse.mjs";
-import { usd } from "./budget.mjs";
+import { usd } from "./budget-veille.mjs";
 
 const cellule = (v) => String(v ?? "—").replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ").trim() || "—";
 const court = (v, n = 160) => {

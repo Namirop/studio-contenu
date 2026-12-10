@@ -238,7 +238,7 @@ cp ../commun/.env.example ../commun/.env   # puis renseigner les clés
 
 Les clés sont **partagées** dans `../commun/.env` (avec le studio). Un `.env` local à la veille
 peut les surcharger, et une variable d'environnement déjà posée (tâche planifiée) prime sur les
-deux ; ordre géré par `lib/config.mjs` (`chargerEnv`).
+deux ; ordre géré par `lib/config-veille.mjs` (`chargerEnv`).
 
 | Variable | Rôle | Obligatoire |
 |---|---|---|
@@ -281,7 +281,7 @@ passeront à la prochaine exécution.
 
 ## Moteur de hooks (multi-projets)
 
-`moteur/banc.mjs` (collecte, niveaux d'analyse, grille, classement, synthèse) travaille sur un
+`banc.mjs` (collecte, niveaux d'analyse, grille, classement, synthèse) travaille sur un
 **projet** : un dossier `projets/<nom>/` qui porte tout ce qui est propre à une niche.
 
 ```
@@ -291,27 +291,27 @@ projets/<nom>/rapports/     rapports écrits par le code (grille-vN.md, arret-a-
 ```
 
 ```bash
-node moteur/banc.mjs etat                       # projet « kairn » par défaut
-node moteur/banc.mjs grille --projet <nom>      # dry-run ; --emettre pour dépenser
+node banc.mjs etat                       # projet « kairn » par défaut
+node banc.mjs grille --projet <nom>      # dry-run ; --emettre pour dépenser
 node veille.mjs scripts --dry-run               # générateur de scripts (projet kairn uniquement)
-node moteur/banc.mjs format --projet <nom>      # projet de type « format » : dry-run, estimation par poste
-node moteur/banc.mjs format --projet <nom> --emettre [--jusqua <étape>]
+node banc.mjs format --projet <nom>      # projet de type « format » : dry-run, estimation par poste
+node banc.mjs format --projet <nom> --emettre [--jusqua <étape>]
 ```
 
 Un projet de type « format » (`"type": "format"` dans sa config, ex. `projets/lapiedetective/`) étudie un
-format plutôt qu'une niche : pipeline `moteur/lib/format.mjs` (sonde, collecte, premières vidéos, niveau 1
-de conformité, règles par compte, grille), règles pures `moteur/lib/format-regles.mjs`, plafonds par
-famille (Apify / OpenRouter) dans `moteur/lib/budget-postes.mjs`, et ses propres clés Apify (sans repli
+format plutôt qu'une niche : pipeline `lib/format.mjs` (sonde, collecte, premières vidéos, niveau 1
+de conformité, règles par compte, grille), règles pures `lib/format-regles.mjs`, plafonds par
+famille (Apify / OpenRouter) dans `lib/budget-postes.mjs`, et ses propres clés Apify (sans repli
 sur `APIFY_TOKEN`). Une fois la grille validée (`donnees/grille-validee.json`), la même commande va
-jusqu'au rapport final : `moteur/lib/format-suite.mjs` (niveau 2 sous-titres/logos, passe 2, niveau 3
+jusqu'au rapport final : `lib/format-suite.mjs` (niveau 2 sous-titres/logos, passe 2, niveau 3
 des contrastés, commentaires et sujets demandés, fiches d'identité, monétisation, sujets communs,
-rythme), `moteur/lib/rythme.mjs` (changements d'image : hash perceptuel, ou planches numérotées jugées
-par un modèle vision) et `moteur/lib/format-rapport.mjs` (rapport `rapports/rapport.md`, sans appel
+rythme), `lib/rythme.mjs` (changements d'image : hash perceptuel, ou planches numérotées jugées
+par un modèle vision) et `lib/format-rapport.mjs` (rapport `rapports/rapport.md`, sans appel
 payant). Étapes de `--jusqua` : `niveau2`, `passe2`, `niveau3`, `commentaires`, `fiches`,
 `monetisation`, `communs`, `decollage`, `rythme`, `rapport`.
 
 Les clés API restent partagées (`../commun/.env`). Le générateur de scripts
-(`moteur/lib/generateur.mjs`, voix dans `projets/kairn/kairn.json`) est propre au projet kairn.
+(`lib/generateur.mjs`, voix dans `projets/kairn/kairn.json`) est propre au projet kairn.
 La veille concurrentielle (`node veille.mjs`, `config.json` et `donnees/` à la racine) n'existe
 que pour kairn : `--projet` y est accepté mais seul `kairn` est valide.
 
@@ -325,18 +325,18 @@ lib/paroles.mjs              citations des commentaires, vérifiées mot pour mo
 lib/fiche.mjs                fiches de décomposition et planches contact
 lib/apify.mjs                deux actors Apify, secours de l'économique vers l'officiel
 lib/meta.mjs                 API ads_archive (pagination, limites de débit, reprise)
-lib/collecte.mjs             cache par recherche, journal des recherches fructueuses
+lib/collecte-veille.mjs      cache par recherche, journal des recherches fructueuses
 lib/pubs.mjs                 format commun, regroupements, sélection, classement
 lib/pertinence.mjs           tri pertinence et langue
 lib/analyse.mjs              analyse d'un gagnant, schéma imposé, angles
 lib/motscles.mjs             exploration des mots-clés
 lib/mestests.mjs             lecture de tests.csv
-lib/budget.mjs               plafond, estimation, journal des coûts
+lib/budget-veille.mjs        plafond, estimation, journal des coûts
 lib/historique.mjs           mémoire entre exécutions
 lib/rapport.mjs              Markdown et CSV
-lib/config.mjs               validation (Zod) de config.json, lecture du .env
-moteur/banc.mjs              moteur de hooks, par projet (projets/<nom>/)
-moteur/lib/projet.mjs        résolution de --projet (config, données, rapports)
+lib/config-veille.mjs        validation (Zod) de config.json, lecture du .env
+banc.mjs                     moteur de hooks, par projet (projets/<nom>/)
+lib/projet.mjs               résolution de --projet (config, données, rapports)
 video/analyser_video.py      mesures vidéo sans LLM
 video/planche.py             planche contact d'une vidéo ou d'un carrousel
 video/vendor/claude-video/   frames.py, whisper.py, transcribe.py

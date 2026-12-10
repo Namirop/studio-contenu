@@ -7,7 +7,7 @@ import { createWriteStream, mkdirSync, readFileSync, readdirSync } from "node:fs
 import { join } from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
-import { tiktok } from "../../lib/sources/tiktok.mjs";
+import { tiktok } from "./sources/tiktok.mjs";
 
 /** Contenus collectés (format commun) indexés par id, tous fichiers de collecte confondus. */
 export function chargerContenusParId(dataDir) {

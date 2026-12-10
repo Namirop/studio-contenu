@@ -1,4 +1,4 @@
-// moteur/lib/budget.mjs
+// moteur/lib/budget-projet.mjs
 // Compteur de coûts du banc et plafonds. Même structure que lib/budget.mjs de la veille, mais
 // AUCUN calcul de coût modèle : le coût réel est fourni par l'appelant (usage accounting
 // d'OpenRouter par appel, Groq à la durée, Apify au coût du run). couts.json est propre au banc,
