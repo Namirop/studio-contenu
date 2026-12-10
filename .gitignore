@@ -35,6 +35,9 @@ kairn/photos-perso/*
 .claude/
 CLAUDE.local.md
 
+# Copie locale de la fiche produit de l'app (modèle économique) : source de comptes/kairn/regles/produit.yaml au lot 1, pas encore versionnée.
+PRODUCT-kairn.md
+
 # commun/assets : banque d'assets générée depuis kairn/code (scripts/assets/).
 # Les PNG et MP4 se régénèrent — hors dépôt. Seul le manifeste est versionné.
 commun/assets/**/*.png
