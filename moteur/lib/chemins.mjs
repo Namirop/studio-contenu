@@ -8,10 +8,10 @@ import { fileURLToPath } from "node:url";
 export const RACINE_STUDIO = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 /** Fichier .env partagé par tout le studio (clés API), hors git. */
-export const ENV_PARTAGE = join(RACINE_STUDIO, "commun", ".env");
+export const ENV_PARTAGE = join(RACINE_STUDIO, ".env");
 
-/** Banque de captures de l'app Kairn, générée depuis le dépôt de l'app, hors git. */
-export const ASSETS_KAIRN = join(RACINE_STUDIO, "commun", "assets");
+/** Banque de captures de l'app Kairn, générée depuis le dépôt de l'app, hors git (manifest.json compris). */
+export const ASSETS_KAIRN = join(RACINE_STUDIO, "donnees", "assets", "kairn");
 
 /** Polices des gabarits (téléchargées par un script, hors git), partagées par les carrousels et le montage. */
 export const POLICES = join(RACINE_STUDIO, "kairn", "polices");

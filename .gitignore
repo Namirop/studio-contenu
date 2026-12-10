@@ -1,9 +1,8 @@
-# Dépôt studio-contenu : moteur/ (veille et analyse) + kairn/ (production Kairn) + commun/.
+# Dépôt studio-contenu : moteur/ (code), comptes/ (données de compte suivies), kairn/ (montage), donnees/ (hors git).
 # (L'app vit ailleurs, dans kairn/code, hors de ce dépôt.)
 
 # Secrets : jamais versionnés. Seuls les .env.example le sont.
 **/.env
-commun/.env
 
 # Données lourdes : hors git, sauvegardées par npm run sauvegarde. Seul le README est versionné.
 /donnees/*
@@ -41,12 +40,6 @@ CLAUDE.local.md
 
 # Copie locale de la fiche produit de l'app (modèle économique) : source de comptes/kairn/regles/produit.yaml au lot 1, pas encore versionnée.
 PRODUCT-kairn.md
-
-# commun/assets : banque d'assets générée depuis kairn/code (scripts/assets/).
-# Les PNG et MP4 se régénèrent — hors dépôt. Seul le manifeste est versionné.
-commun/assets/**/*.png
-commun/assets/**/*.mp4
-!commun/assets/manifest.json
 
 # kairn montage : audio de travail et analyses des vidéos d'inspiration (contenus de tiers, jamais versionnés).
 kairn/**/*.mp3
