@@ -31,9 +31,9 @@ export function cheminsCompte(compte = "kairn") {
     /** exemples validés du type memo (slides.json + images d'origine). */
     exemplesMemo: join(k, "exemples"),
     /** bibliographie fermée du type science. */
-    references: join(k, "science", "references.json"),
+    references: join(c, "regles", "references.json"),
     /** contours vectoriels des illustrations (couverture animée). */
-    contours: join(k, "science", "contours"),
+    contours: join(c, "da", "contours"),
     /** charte décrite pour un humain (DA.md). */
     da: join(k, "exemples"),
     /** lots de scripts face caméra (Markdown). */
