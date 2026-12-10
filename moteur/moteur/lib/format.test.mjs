@@ -32,7 +32,7 @@ test("corrigerGrille : une catégorie citée absente lève (jamais appliquée en
 });
 
 test("le fichier de corrections du projet lapiedetective est bien formé", () => {
-  const f = join(import.meta.dirname, "..", "..", "projets", "lapiedetective", "corrections-grille-v1.json");
+  const f = join(import.meta.dirname, "..", "..", "lib", "fixtures", "corrections-grille-v1.json");
   const { corrections } = JSON.parse(readFileSync(f, "utf8"));
   assert.ok(corrections.length >= 8);
   for (const c of corrections) assert.ok(["fusion", "renommer"].includes(c.type) && c.axe && c.vers);
