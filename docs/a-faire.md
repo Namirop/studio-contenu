@@ -11,5 +11,9 @@ role: Une ligne par reste à faire hors du plan de décembre ; une ligne supprim
   sur disque. À reprendre ou à archiver le jour où un projet « format » revient.
 - `Desktop/kairn/CLAUDE.md` (local, hors git de l'app) : à réécrire depuis une session lancée dans
   l'app (Next 16, cible alignée sur le cadrage, commits selon le CONTRIBUTING de l'app).
+- Lot 2 : ajouter une source « comptes de carrousels français », 8 à 10 comptes repérés par la découverte
+  sur les cibles `langues`, `lecteurs` et `enregistreurs`. Aujourd'hui toute l'inspiration carrousels est
+  américaine : la rédaction française n'a aucun modèle. Les couvertures de ces comptes alimenteront
+  les hooks de la base de savoir (dossier savoir/hooks, créé au lot 2) en français.
 - `kairn/polices/` reste dans `kairn/` : `montage/planche-rendu.py` le lit en dur. Il rejoint
   `donnees/medias/` avec le montage (étape H, lot 4).
