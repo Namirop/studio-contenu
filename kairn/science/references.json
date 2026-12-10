@@ -195,6 +195,16 @@
       ]
     },
     {
+      "id": "yoo-2007",
+      "mecanisme": "privation de sommeil et apprentissage",
+      "court": "Yoo et al., 2007",
+      "citation": "Yoo, S.-S., Hu, P. T., Gujar, N., Jolesz, F. A., & Walker, M. P. (2007). A deficit in the ability to form new human memories without sleep. Nature Neuroscience, 10(3), 385–392.",
+      "doi": "10.1038/nn1851",
+      "etabli": "Après une nuit entière sans dormir, de jeunes adultes retenaient moins bien des images apprises le lendemain que ceux qui avaient dormi normalement ; pendant cet apprentissage, leur hippocampe s'activait moins.",
+      "limites": "Une trentaine de participants, images en laboratoire, privation totale d'environ 35 heures. L'étude porte sur ce qu'on apprend APRÈS la nuit blanche, pas sur ce qu'on a révisé pendant. Ne pas citer de pourcentage.",
+      "chiffres": []
+    },
+    {
       "id": "dewar-2012",
       "mecanisme": "repos éveillé après l'apprentissage",
       "court": "Dewar et al., 2012",
@@ -257,7 +267,7 @@
       "court": "Dunlosky et al., 2013",
       "citation": "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques: Promising directions from cognitive and educational psychology. Psychological Science in the Public Interest, 14(1), 4–58.",
       "doi": "10.1177/1529100612453266",
-      "etabli": "Revue de dix techniques : se tester et répartir ses révisions dans le temps sont jugées les plus utiles ; surligner et relire font partie des moins utiles.",
+      "etabli": "Revue de dix techniques, chacune notée d'utilité élevée, modérée ou faible. Élevée : se tester (practice testing), répartir ses révisions dans le temps (distributed practice). Modérée : se demander pourquoi (elaborative interrogation), s'expliquer à soi-même (self-explanation), mélanger les types d'exercices (interleaved practice). Faible : résumer, surligner, les mots-clés mnémotechniques, les images mentales sur un texte, relire.",
       "limites": "Jugement d'utilité par les auteurs à partir de la littérature, pas une expérience unique.",
       "chiffres": [
         "dix techniques",
