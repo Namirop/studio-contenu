@@ -27,7 +27,7 @@ export function cheminsCompte(compte = "kairn") {
     /** langues/<code>.json : lien, étiquettes fixes du gabarit, hashtags, slide produit. */
     langues: join(c, "langues"),
     /** règles de rédaction par langue et règles du type science (Markdown). */
-    voix: k,
+    voix: join(c, "voix"),
     /** exemples validés du type memo (slides.json + images d'origine). */
     exemplesMemo: join(k, "exemples"),
     /** bibliographie fermée du type science. */
