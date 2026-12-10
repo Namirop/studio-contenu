@@ -11,7 +11,8 @@
   "science": {
     "mention": "(with the studies behind it)",
     "source": "SOURCE",
-    "sources": "SOURCES"
+    "sources": "SOURCES",
+    "tableau": ["Tier", "Utility", "Technique"]
   },
   "description": {
     "hashtags": {

@@ -56,6 +56,8 @@ u{text-decoration:underline;text-decoration-color:${C.souligne};text-decoration-
 /* Couverture « couleur » (gravure colorée) : fondue dans la page mais sans passer en gris. */
 .cv-image.couleur img{filter:saturate(1.1) contrast(1.05);}
 .cv-image.scan img{width:100%;max-height:100%;mix-blend-mode:normal;filter:none;}
+/* Flèche « glisse » après le dernier mot du titre (validée le 14/10/2026) : indique qu'on peut swiper. */
+.cv-fleche{display:inline-block;width:1.5em;height:0.55em;vertical-align:0.02em;margin-left:0.16em;color:${C.souligne};overflow:visible;}
 .cv-mention{${bloc(T.couverture.mention)}color:${C.gris};text-align:center;}
 
 /* Mécanisme */
@@ -107,6 +109,19 @@ u{text-decoration:underline;text-decoration-color:${C.souligne};text-decoration-
 .tl-rang.vide .tl-lettre{background:transparent;border:3px dashed ${C.gris};color:${C.gris};}
 .tl-rang.vide .tl-items{background:transparent;border:3px dashed ${C.gris};}
 .tl-rang.vide .tl-item{background:transparent;color:${C.gris};font-style:italic;}
+/* Tier list « revue » : le classement en tableau de revue (filets, serif), comme la figure de couverture. */
+.tr-table{width:100%;border-collapse:collapse;margin-top:56px;font-family:'Times New Roman',Times,serif;color:#111;font-size:40px;line-height:1.24;}
+.tr-table th{font-weight:400;font-variant:small-caps;letter-spacing:.06em;text-align:left;font-size:31px;padding:12px 0;
+  border-top:2.4px solid #111;border-bottom:1.2px solid #111;}
+.tr-table td{vertical-align:top;padding:16px 0;}
+.tr-table tbody tr+tr td{border-top:1px solid #111;}
+.tr-table tbody tr:last-child td{border-bottom:2.4px solid #111;}
+.tr-table td.r{width:120px;font-weight:700;font-size:46px;line-height:1.08;}
+.tr-table td.n{width:200px;font-style:italic;}
+.tr-table .it{padding:2px 0;}
+.tr-table tr.vide td{color:${C.gris};font-style:italic;}
+.tr-source{${bloc(T.mecanisme.source)}color:${C.gris};margin-top:18px;text-align:right;}
+.tr-source b{font-weight:600;color:${C.encre};white-space:nowrap;}
 
 /* Fin */
 .fn-titre{${bloc(T.fin.titre)}}
@@ -118,8 +133,19 @@ u{text-decoration:underline;text-decoration-color:${C.souligne};text-decoration-
 `;
 }
 
+// Flèche éditoriale (14/10/2026) : trait fin et long, pointe ouverte et nette.
+const FLECHE = '<svg class="cv-fleche" viewBox="0 0 44 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="butt" stroke-linejoin="miter"><path d="M1 8H42.5M34.5 1.2L42.5 8L34.5 14.8"/></svg>';
+
+/** Titre de couverture suivi de la flèche, collée au dernier mot (jamais seule sur sa ligne). */
+function titreAvecFleche(v) {
+  const t = titreEquilibre(v);
+  if (t.endsWith("</span>")) return t.replace(/<\/span>$/, `${FLECHE}</span>`);
+  return t.replace(/(\S+)$/,`<span style="white-space:nowrap">$1${FLECHE}</span>`);
+}
+
 function blocCouverture(slide, { plateUrl, langue }) {
-  return `<h1 class="tf cv-titre">${titreEquilibre(slide.titre)}</h1>
+  const titre = slide.fleche === false ? titreEquilibre(slide.titre) : titreAvecFleche(slide.titre);
+  return `<h1 class="tf cv-titre">${titre}</h1>
     <div class="cv-image${slide.image?.style ? ` ${slide.image.style}` : ""}">${plateUrl ? `<img src="${plateUrl}">` : ""}</div>
     <p class="cv-mention">${echapper(langue.science.mention)}</p>`;
 }
@@ -161,6 +187,17 @@ function blocKairn(slide, { langue, captures = {} }) {
 // Teintes des rangs, de la maîtrise (lichen) au bas du classement (papier le plus clair).
 const TEINTES = ["#9fc22e", "#86b7f0", "#b3cfda", "#cfe3ec", "#e4eff2", "#eef5f7"];
 
+function blocTierRevue(slide, { langue, biblio }) {
+  const cols = langue.science.tableau;
+  const ligne = (r) => `<tr><td class="r">${echapper(r.rang)}</td><td class="n">${r.note ? echapper(r.note) : ""}</td>
+      <td>${r.items.map((x) => `<div class="it">${echapper(x)}</div>`).join("")}</td></tr>`;
+  const refs = (slide.refs || []).slice(0, 1).map((id) => biblio?.get(id)?.court || id);
+  return `<h2 class="tf tl-titre">${titreEquilibre(slide.titre)}</h2>
+    <table class="tr-table"><thead><tr>${cols.map((c) => `<th>${echapper(c)}</th>`).join("")}</tr></thead>
+      <tbody>${slide.rangs.map(ligne).join("")}<tr class="vide"><td class="r">?</td><td class="n"></td><td>${echapper(slide.case)}</td></tr></tbody></table>
+    ${refs.length ? `<p class="mono tr-source">${echapper(langue.science.source)} · ${refs.map((r) => `<b>${echapper(r)}</b>`).join(" · ")}</p>` : ""}`;
+}
+
 function blocTier(slide) {
   const rang = (r, i) => `<div class="tl-rang">
       <div class="tl-lettre" style="background:${TEINTES[i] || TEINTES.at(-1)}">${echapper(r.rang)}</div>
@@ -193,7 +230,7 @@ export function htmlSlideScience(slide, nomFormat, { plateUrl = null, langue, bi
     slide.type === "couverture" ? blocCouverture(slide, { plateUrl, langue }) :
     slide.type === "mecanisme" ? blocMecanisme(slide, { plateUrl, langue, biblio }) :
     slide.type === "kairn" ? blocKairn(slide, { langue, captures }) :
-    slide.type === "tier" ? blocTier(slide) :
+    slide.type === "tier" ? (slide.style === "revue" ? blocTierRevue(slide, { langue, biblio }) : blocTier(slide)) :
     blocFin(slide, { plateUrl, langue });
   return `<!doctype html><html lang="${langue.code}"><head><meta charset="utf-8">
 <style>${polices}\n${feuilleStyle(format)}</style></head>

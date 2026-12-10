@@ -11,7 +11,8 @@
   "science": {
     "mention": "(études à l'appui)",
     "source": "SOURCE",
-    "sources": "SOURCES"
+    "sources": "SOURCES",
+    "tableau": ["Rang", "Utilité", "Technique"]
   },
   "description": {
     "hashtags": {
