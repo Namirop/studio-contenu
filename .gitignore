@@ -40,9 +40,6 @@ commun/assets/**/*.png
 commun/assets/**/*.mp4
 !commun/assets/manifest.json
 
-# Éléments écartés lors du rangement du 07/10/2026, en attente de suppression manuelle par Romain.
-_a_supprimer/
-
 # kairn montage : audio de travail et analyses des vidéos d'inspiration (contenus de tiers, jamais versionnés).
 kairn/**/*.mp3
 kairn/montage/inspirations/
