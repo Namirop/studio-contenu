@@ -4,7 +4,8 @@
 // visuelles + requêtes de recherche d'images par slide. La rédaction s'arrête AVANT les images
 // pour validation humaine.
 //
-// Langue (fr | en) : voix = regles-redaction.<langue>.md, lien et hashtags = langues/<langue>.json.
+// Langue (fr | en) : voix commune = regles-redaction.<langue>.md, lien = langues/<langue>.json.
+// Cible (compte.yaml) : lecteur, scènes, mots, question de la légende et hashtags propres à la cible.
 // Le texte s'écrit directement dans la langue, jamais traduit.
 // Type (memo | science) : science ajoute regles-science.md et la bibliographie fermée.
 
@@ -15,7 +16,7 @@ import { coutClaude } from "./budget.mjs";
 import { validerCarrousel } from "./gabarit.mjs";
 import { biblioPourPrompt, controlerScience, referencesCitees } from "./references.mjs";
 import { cheminsCompte } from "../lib/chemins.mjs";
-import { lireCompte } from "../lib/compte.mjs";
+import { cibleDuCompte, hashtagsCible } from "../lib/compte.mjs";
 import { appelCli, cliDisponible, conversationEnConsigne } from "../lib/claude-cli.mjs";
 import { slideProduit } from "../lib/produit.mjs";
 
@@ -52,7 +53,7 @@ Les tableaux = retours à la ligne voulus (coupe les lignes comme un designer, p
  * Structure du type science. La slide produit se place à `produit.position` (produit.yaml), juste après le
  * mécanisme qu'elle reprend ; sa légende de dépôt et sa promesse viennent de la cible quand elle est connue.
  */
-function gabaritScience(langue, nb, produit) {
+export function gabaritScience(langue, nb, produit) {
   const p = Math.min(Math.max(produit.position, 3), nb + 2);
   const r = p - 2;
   const avant = r === 1 ? `- slide 2 "mecanisme" #1` : `- slides 2 à ${p - 1} "mecanisme" #1 à #${r}`;
@@ -66,10 +67,34 @@ ${avant} : { "type":"mecanisme", "numero":<n>, "nom":"<nom court du mécanisme>"
 - slide ${nombreSlides("science", nb)} "fin" : { "type":"fin", "titre":[<1-3 lignes>], "paragraphe":"<rappel Kairn en une phrase>", "lien":"${langue.lien}" }${promesse}`;
 }
 
-function consigneDescription(langue) {
-  const h = langue.description.hashtags;
+/** Positions possibles de la slide produit choisie par post (`--produit`), à tester comme variante. */
+export const POSITIONS_PRODUIT = [3, 4];
+
+/** Réglages de la slide produit avec la position choisie pour ce post (sinon celle de produit.yaml). */
+export function avecPosition(produit, position = null) {
+  if (position == null) return produit;
+  if (!POSITIONS_PRODUIT.includes(position)) throw new Error(`position de la slide produit : ${POSITIONS_PRODUIT.join(" ou ")} (reçu ${position})`);
+  return { ...produit, position, renvoi: position - 2 };
+}
+
+/** Voix propre à la cible dans une langue (compte.yaml, cibles.<id>.voix.<langue>), en bloc de consigne. */
+export function consigneVoixCible(voix) {
+  const liste = (titre, xs) => (xs?.length ? `\n- ${titre} : ${xs.join(" ; ")}` : "");
+  return `VOIX DE LA CIBLE (s'ajoute aux règles ci-dessus) :\n- Lecteur : ${voix.lecteur}` +
+    liste("Scènes où il se reconnaît (prends-y tes exemples)", voix.scenes) +
+    liste("Mots à employer", voix.mots) +
+    liste("À ne jamais écrire", voix.eviter) +
+    (voix.ton ? `\n- Ton : ${voix.ton}` : "");
+}
+
+/** Consigne de la légende : question de la cible (sinon une question ouverte), réponse type, hashtags de la cible. */
+export function consigneDescription(langue, hashtags, voix) {
+  const h = hashtags;
   const toujours = h.toujours.length ? `toujours ${h.toujours.join(" ")}, puis ` : "";
-  return `"description" = la légende du post, écrite en ${langue.nom} : une question à laquelle chacun a sa propre réponse, un exemple de réponse en première personne, puis exactement ${h.nombre} hashtags en minuscules (${toujours}les plus pertinents pour CE sujet parmi : ${h.suggestions.join(" ")}).`;
+  const question = voix.question
+    ? `la question « ${voix.question} » (garde-la, ou une variante proche liée au sujet), suivie d'un exemple de réponse en première personne dans l'esprit de « ${voix.reponse ?? "…"} »`
+    : "une question à laquelle chacun a sa propre réponse, un exemple de réponse en première personne";
+  return `"description" = la légende du post, écrite en ${langue.nom} : ${question}, puis exactement ${h.nombre} hashtags en minuscules (${toujours}les plus pertinents pour CE sujet parmi : ${h.suggestions.join(" ")} ; aucun autre).`;
 }
 
 /** Insère la ligne « études citées » avant les hashtags de la description (type science). */
@@ -123,33 +148,36 @@ async function appelClaude({ systeme, messages }, ctx, quoi) {
  * @param sujetsDeja  sujets déjà traités dans cette langue (pour ne pas se répéter)
  */
 export async function redigerCarrousel(
-  { sujet, cible, nbTechniques = 4, langue, type = "memo", sujetsDeja = [] },
+  { sujet, cible, nbTechniques = 4, langue, type = "memo", sujetsDeja = [], positionProduit = null },
   ctx,
 ) {
   const { racine } = ctx;
   const science = type === "science";
   const nb = nbTechniques;
-  // `cible` : un identifiant de cible de compte.yaml (son public, sa promesse, sa slide produit) ou un texte libre.
-  const produit = slideProduit("kairn", langue.code, cible);
-  const cibleTexte = produit.cible ? lireCompte("kairn").cibles[produit.cible].public[langue.code] : cible;
+  // `cible` : un identifiant de cible de compte.yaml (public, voix, hashtags, promesse de la slide produit).
+  const fiche = cibleDuCompte("kairn", cible);
+  const voix = fiche.voix[langue.code];
+  const produit = avecPosition(slideProduit("kairn", langue.code, cible), positionProduit);
+  const cibleTexte = fiche.public[langue.code];
 
   const blocs = [
-    `Tu rédiges le texte d'un carrousel Kairn (app d'apprentissage et de mémorisation) pour un public ${langue.public}.`,
+    `Tu rédiges le texte d'un carrousel Kairn (app d'apprentissage et de mémorisation) pour ce public : ${cibleTexte}.`,
     `LANGUE DU CARROUSEL : ${langue.nom}. Écris directement dans cette langue, avec les tournures, références et exemples de ce public. Ne traduis jamais depuis une autre langue.`,
     `Suis STRICTEMENT ces règles de voix :\n${langue.texteRegles || "(règles absentes — reste sobre : aucun point d'exclamation, aucun emoji.)"}`,
+    consigneVoixCible(voix),
   ];
   if (science) {
     blocs.push(`Règles du type « science » (prioritaires sur la structure memo) :\n${lireVoix("regles-science.md")}`);
     blocs.push(`BIBLIOGRAPHIE (les seules références citables, par leur id) :\n${biblioPourPrompt(racine)}`);
   }
   blocs.push(science ? gabaritScience(langue, nb, produit) : gabaritMemo(langue, nb));
-  blocs.push(`Rends UNIQUEMENT un JSON : { "sujet":"...", "cible":"...", "slides":[...], "description":"..." }.\n${consigneDescription(langue)} Rien d'autre que le JSON.`);
+  blocs.push(`Rends UNIQUEMENT un JSON : { "sujet":"...", "cible":"...", "slides":[...], "description":"..." }.\n${consigneDescription(langue, hashtagsCible("kairn", cible, langue.code), voix)} Rien d'autre que le JSON.`);
   const systeme = blocs.join("\n\n");
 
   const deja = sujetsDeja.length
     ? `\nSUJETS DÉJÀ TRAITÉS DANS CETTE LANGUE (trouve un angle neuf, ne recopie ni leurs titres ni leurs exemples) :\n${sujetsDeja.map((s) => `- ${s}`).join("\n")}\n`
     : "";
-  let contenu = `SUJET : ${sujet}\nCIBLE : ${cibleTexte || "(non précisée)"}\nNOMBRE DE ${science ? "MÉCANISMES" : "TECHNIQUES"} : ${nb}\n${deja}`;
+  let contenu = `SUJET : ${sujet}\nCIBLE : ${cibleTexte}\nNOMBRE DE ${science ? "MÉCANISMES" : "TECHNIQUES"} : ${nb}\n${deja}`;
   if (science) {
     contenu += `\nExemples validés de carrousels science dans cette langue (ton, niveau d'exigence, structure ; ne les copie pas, ne reprends ni leurs titres ni leurs exemples). Leur slide produit porte l'ancien type « kairn » : écris « produit ».\n` +
       exemplesScience(langue.code).map((e, i) => `--- exemple ${i + 1} ---\n${e}`).join("\n\n");

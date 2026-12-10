@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { ajouterEntonnoir, ajouterPosts, ajouterReleves, idDepuisUrl, lireRegistre, modifierPost, prochainId, relevesDus } from "./registre.mjs";
+import { ajouterEntonnoir, ajouterPosts, ajouterReleves, idDepuisUrl, infosSortie, lireRegistre, modifierPost, prochainId, relevesDus } from "./registre.mjs";
+import { cheminsCompte } from "../lib/chemins.mjs";
 import { isoParis, versIso } from "./posts.mjs";
 
 const post = (extra = {}) => ({
@@ -75,4 +76,10 @@ test("dates : heure de Paris sans fuseau, décalage d'été et d'hiver", () => {
   assert.equal(versIso("2026-12-14T09:05:00+01:00"), "2026-12-14T09:05:00+01:00");
   assert.equal(isoParis(new Date("2026-12-10T12:00:00Z")), "2026-12-10T13:00:00+01:00");
   assert.equal(idDepuisUrl("https://www.instagram.com/p/Cx1_ab-2/"), "Cx1_ab-2");
+});
+
+const SORTIE_20_10 = "fr/2026-10-20-4-erreurs-de-revision-que-font-meme-les-bons-eleves";
+test("infosSortie : nombre de slides et position du produit lus dans slides.json", { skip: !existsSync(join(cheminsCompte("kairn").sorties, SORTIE_20_10)) && "sorties hors git absentes" }, () => {
+  assert.deepEqual(infosSortie("kairn", SORTIE_20_10), { slides: 7, position: 4 });
+  assert.equal(infosSortie("kairn", "fr/n-existe-pas"), null);
 });

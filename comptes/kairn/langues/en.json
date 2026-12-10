@@ -1,7 +1,6 @@
 {
   "code": "en",
   "nom": "English (US)",
-  "public": "American high school and college students, and adults who study on their own",
   "regles": "regles-redaction.en.md",
   "lien": "kairn.me/en",
   "etiquettes": {
@@ -17,22 +16,6 @@
     ]
   },
   "description": {
-    "hashtags": {
-      "nombre": 4,
-      "toujours": [
-        "#studytok"
-      ],
-      "suggestions": [
-        "#studytips",
-        "#memory",
-        "#learnontiktok",
-        "#studying",
-        "#psychology",
-        "#neuroscience",
-        "#finalsweek",
-        "#collegelife"
-      ]
-    },
     "etudesCitees": "Studies cited:",
     "illustrations": "Illustrations:"
   }

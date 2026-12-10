@@ -1,13 +1,12 @@
 # Writing rules — Kairn carousels (English, US)
 
 These rules cover the slide text and the post caption for the English account. The audience is
-American: high school and college students, plus adults who study on their own. The writing
-model gets this whole file before it writes.
+American; who exactly they are (the reader, their situations, the words to use and avoid, the
+caption question) comes from the target block given with these rules. The writing model gets this
+whole file before it writes.
 
 **Write in English from the start. Never translate from French.** Think in American references
-and situations: finals week, midterms, AP and SAT prep, a 9 a.m. lecture, flashcards the night
-before, a dorm desk, a textbook chapter you read twice and still can't explain. If a sentence
-sounds like a translation, rewrite it.
+and situations, taken from the target's scenes. If a sentence sounds like a translation, rewrite it.
 
 ## Voice (non-negotiable)
 

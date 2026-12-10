@@ -1,7 +1,7 @@
 // lib/langue.mjs
 // La langue est un paramètre (--lang fr | en), pas une copie du projet. Tout ce qui change d'une
-// langue à l'autre vit dans langues/<code>.json (lien, étiquettes fixes du gabarit, hashtags…) et
-// dans regles-redaction.<code>.md (voix). Historique et sorties sont séparés par langue.
+// langue à l'autre vit dans langues/<code>.json (lien, étiquettes fixes du gabarit…) et dans
+// regles-redaction.<code>.md (voix commune). Public, voix et hashtags propres à une cible : compte.yaml. Historique et sorties sont séparés par langue.
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -16,18 +16,12 @@ export const TYPES = ["memo", "science"];
 const Langue = z.object({
   code: z.enum(LANGUES),
   nom: z.string().min(1),
-  public: z.string().min(1),
   regles: z.string().min(1),
   lien: z.string().min(1),
   etiquettes: z.object({ technique: z.string().min(1), reflexe: z.string().min(1) }),
   science: z.object({ mention: z.string().min(1),
     tableau: z.array(z.string().min(1)).length(3) }), // en-tête de la tier list « revue »
   description: z.object({
-    hashtags: z.object({
-      nombre: z.number().int().min(1).max(8),
-      toujours: z.array(z.string()),
-      suggestions: z.array(z.string()),
-    }),
     etudesCitees: z.string().min(1),
     illustrations: z.string().min(1),
   }),

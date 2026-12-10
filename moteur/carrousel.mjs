@@ -2,8 +2,9 @@
 // carrousel.mjs — générateur de carrousels TikTok/Instagram Kairn.
 //
 // Commandes :
-//   rediger   --sujet "..." [--cible "..."] [--nb 4] [--lang fr|en] [--type memo|science]
-//             Sonnet rédige le texte, PUIS S'ARRÊTE (validation humaine)
+//   rediger   --sujet "..." --cible <id> [--nb 4] [--lang fr|en] [--type memo|science] [--produit 3|4]
+//             Sonnet rédige le texte, PUIS S'ARRÊTE (validation humaine). --cible : une cible de compte.yaml
+//             (voix et hashtags) ; --produit : position de la slide produit (science), sinon celle de produit.yaml
 //   images    <dossier>                                 images + rendu à partir d'un texte validé
 //   generer   <fichier.json> [--sujet "..."] [--lang …] [--type …]   texte fourni → images (si besoin) + rendu
 //   remplacer <dossier> --slide N (--candidate K | --requete "...")   change une image, re-rend
@@ -20,8 +21,9 @@ import { lireConfig, chargerEnv } from "./carrousels/config.mjs";
 import { creerBudget, usd } from "./carrousels/budget.mjs";
 import { sansImage, validerCarrousel } from "./carrousels/gabarit.mjs";
 import { cliDisponible } from "./lib/claude-cli.mjs";
+import { cibleDuCompte } from "./lib/compte.mjs";
 import { lireLangue, verifierType } from "./carrousels/langue.mjs";
-import { redigerCarrousel, consignesImages, insererAvantHashtags, nombreSlides } from "./carrousels/redaction.mjs";
+import { redigerCarrousel, consignesImages, insererAvantHashtags, nombreSlides, POSITIONS_PRODUIT } from "./carrousels/redaction.mjs";
 import { chercherCandidates, declencherTelechargement, telechargerImage } from "./carrousels/images.mjs";
 import { chercherCommons, telechargerCommons } from "./carrousels/commons.mjs";
 import { classerCandidates } from "./carrousels/classement.mjs";
@@ -216,12 +218,16 @@ async function cmdRediger(opts) {
   const type = typeDe(opts);
   const nb = opts.nb ? Number(opts.nb) : 4;
   if (type === "science" && (nb < 3 || nb > 4)) err("type science : --nb 3 ou 4 (avec la slide Kairn : 6 ou 7 slides en tout).");
+  const positionProduit = opts.produit === undefined ? null : Number(opts.produit);
+  try { cibleDuCompte("kairn", opts.cible === true ? "" : opts.cible); } catch (e) { err(`--cible : ${e.message}`); }
+  if (positionProduit != null && type !== "science") err("--produit ne vaut que pour --type science (le memo n'a pas de slide produit).");
+  if (positionProduit != null && !POSITIONS_PRODUIT.includes(positionProduit)) err(`--produit ${POSITIONS_PRODUIT.join(" ou ")}.`);
 
   if (dryRun) {
     const e = ctx.estimations; // 0 $ pour ce qui passe par claude -p (abonnement)
     const nbSlides = nombreSlides(type, nb);
     const total = e.redaction + e.redaction + e.classementParSlide * nbSlides;
-    console.log(`[dry-run] ${type}/${langue.code} : rédaction + consignes + classement (${nbSlides} slides) ≈ ${usd(total)} (plafond ${usd(ctx.budget.plafond)}).`);
+    console.log(`[dry-run] ${type}/${langue.code} : rédaction + consignes + classement (${nbSlides} slides${positionProduit ? `, produit en ${positionProduit}` : ""}) ≈ ${usd(total)} (plafond ${usd(ctx.budget.plafond)}).`);
     console.log("[dry-run] aucun appel effectué.");
     return;
   }
@@ -229,7 +235,7 @@ async function cmdRediger(opts) {
   const sujetsDeja = chargerSujets(RACINE, langue.code).map((s) => `${s.sujet}${s.type ? ` (${s.type})` : ""}`);
   console.log(`Rédaction « ${opts.sujet} » — type ${type}, langue ${langue.code}…`);
   const { carrousel, description, controle } = await redigerCarrousel(
-    { sujet: opts.sujet, cible: opts.cible === true ? "" : opts.cible, nbTechniques: nb, langue, type, sujetsDeja },
+    { sujet: opts.sujet, cible: opts.cible === true ? "" : opts.cible, nbTechniques: nb, langue, type, sujetsDeja, positionProduit },
     ctx,
   );
 

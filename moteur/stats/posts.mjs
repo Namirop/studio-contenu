@@ -12,7 +12,7 @@
 //   etat                                                  posts par canal et statut, relevés dus
 //
 // Options communes : --compte <nom> (défaut kairn), --a-blanc (valide et affiche, n'écrit rien).
-import { ajouterPosts, ajouterReleves, idDepuisUrl, lireRegistre, lireReleves, modifierPost, prochainId, relevesDus } from "./registre.mjs";
+import { ajouterPosts, ajouterReleves, idDepuisUrl, infosSortie, lireRegistre, lireReleves, modifierPost, prochainId, relevesDus } from "./registre.mjs";
 import { lireCompte } from "../lib/compte.mjs";
 
 /** Date ISO locale avec le décalage de Paris, à la minute (ex. 2026-12-14T18:30:00+01:00). */
@@ -55,16 +55,21 @@ function cmdPrevoir(compte, opts, aBlanc) {
   const canal = lireCompte(compte).canaux[opts.canal];
   if (!canal) throw new Error(`canal inconnu : ${opts.canal}`);
   const le = versIso(opts.le && opts.le !== true ? opts.le : isoParis());
+  // Avec --sortie, le nombre de slides et la position du produit (choisie par `carrousel.mjs rediger --produit`)
+  // sont lus dans le slides.json du carrousel rendu ; --slides et --position-produit les remplacent.
+  const sortie = opts.sortie && opts.sortie !== true ? opts.sortie : null;
+  const infos = sortie ? infosSortie(compte, sortie) : null;
+  if (sortie && !infos) throw new Error(`sortie introuvable : ${sortie} (attendu : <langue>/<dossier> sous donnees/sorties/${compte})`);
   const post = {
     id: prochainId(compte, opts.canal, le.slice(0, 10)), canal: opts.canal, plateforme: canal.plateforme, langue: canal.langue,
     statut: "prevu", prevu_le: le, publie_le: null, url: null, id_plateforme: null,
     format: opts.format && opts.format !== true ? opts.format : "carrousel", cadre: opts.cadre, cible: opts.cible,
     hook: { famille: opts["hook-famille"], fin: opts["hook-fin"] && opts["hook-fin"] !== true ? opts["hook-fin"] : null, texte: opts.hook },
     angle: opts.angle && opts.angle !== true ? opts.angle : null, sujet: opts.sujet,
-    slides: entier(opts.slides), produit: { position: entier(opts["position-produit"]) },
+    slides: entier(opts.slides) ?? infos?.slides ?? null, produit: { position: entier(opts["position-produit"]) ?? infos?.position ?? null },
     variantes: opts.variantes && opts.variantes !== true ? opts.variantes.split(",").map((s) => s.trim()) : [],
     cycle: opts.cycle && opts.cycle !== true ? opts.cycle : null, bloc: opts.bloc && opts.bloc !== true ? opts.bloc : null,
-    sortie: opts.sortie && opts.sortie !== true ? opts.sortie : null, script: null,
+    sortie, script: null,
   };
   const [p] = ajouterPosts(compte, [post], { aBlanc });
   console.log(`${aBlanc ? "[à blanc] " : ""}prévu : ${p.id} (${p.canal}, ${p.cible}, ${p.cadre}) le ${p.prevu_le}`);

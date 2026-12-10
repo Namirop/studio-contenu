@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { listesFermees, lireCompte, validerCompte } from "./compte.mjs";
+import { hashtagsCible, listesFermees, lireCompte, validerCompte } from "./compte.mjs";
 
 test("compte kairn : 4 canaux, 3 cibles en test + etudiants pour l'historique", () => {
   const c = lireCompte("kairn");
@@ -24,4 +24,25 @@ test("validerCompte refuse une langue de canal absente de la marque et deux arri
   const d = structuredClone(lireCompte("kairn"));
   d.canaux["instagram-fr"].arrivee = "tt-fr";
   assert.throws(() => validerCompte(d), /même arrivée/);
+});
+
+test("hashtags par cible : #studytok réservé au témoin etudiants, nombre pris aux canaux de la langue", () => {
+  const c = lireCompte("kairn");
+  for (const [id, cible] of Object.entries(c.cibles)) {
+    const tous = [...cible.hashtags.en.toujours, ...cible.hashtags.en.suggestions];
+    assert.equal(tous.includes("#studytok"), id === "etudiants", id);
+  }
+  assert.deepEqual(hashtagsCible("kairn", "langues", "en").toujours, ["#languagelearning"]);
+  assert.equal(hashtagsCible("kairn", "langues", "en").nombre, 4);
+  assert.equal(hashtagsCible("kairn", "lecteurs", "fr").nombre, 3);
+  assert.throws(() => hashtagsCible("kairn", "inconnue", "fr"), /cible inconnue.*langues/);
+});
+
+test("validerCompte refuse un hashtag réservé repris par une autre cible, et une voix sans lecteur", () => {
+  const c = structuredClone(lireCompte("kairn"));
+  c.cibles.langues.hashtags.en.suggestions.push("#studytok");
+  assert.throws(() => validerCompte(c), /#studytok est réservé à la cible etudiants/);
+  const d = structuredClone(lireCompte("kairn"));
+  delete d.cibles.lecteurs.voix.fr.lecteur;
+  assert.throws(() => validerCompte(d), /cibles\.lecteurs\.voix\.fr\.lecteur/);
 });

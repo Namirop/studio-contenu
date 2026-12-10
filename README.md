@@ -120,13 +120,13 @@ ou Wikimedia Commons classées par Claude Haiku (vision), rendu HTML/CSS en PNG 
 
 Deux paramètres indépendants :
 
-- `--lang fr|en` (défaut `fr`) : voix, lien, hashtags, historique et dossier de sortie par langue ;
+- `--lang fr|en` (défaut `fr`) : voix commune, lien, historique et dossier de sortie par langue ;
   le texte s'écrit dans la langue, jamais traduit ;
 - `--type memo|science` (défaut `memo`) : `memo` = photo plein cadre ; `science` = page claire, un
   mécanisme de la mémoire par slide, chaque affirmation adossée à une bibliographie fermée.
 
 ```bash
-node carrousel.mjs rediger --sujet "..." [--cible "..."] [--nb 4] [--lang en] [--type science]
+node carrousel.mjs rediger --sujet "..." --cible langues [--nb 4] [--lang en] [--type science] [--produit 3]
 node carrousel.mjs images <dossier de sortie>                   # images + rendu du texte validé
 node carrousel.mjs generer mon-texte.json                       # texte fourni → images si besoin + rendu
 node carrousel.mjs remplacer <dossier de sortie> --slide 3 --candidate 2
@@ -165,11 +165,16 @@ image et donne à la rédaction les sujets déjà traités.
 - `comptes/kairn/voix/` : `regles-redaction.fr.md`, `regles-redaction.en.md` (la voix par langue),
   `regles-science.md` (structure et rigueur du type science), `exemples/memo/` et `exemples/science/`
   (exemples validés ; pour le type science, `index.json` dit lesquels, deux par langue, vont au modèle).
-- `comptes/kairn/langues/<langue>.json` : lien, étiquettes, hashtags.
+- `comptes/kairn/langues/<langue>.json` : lien, étiquettes.
+- `--cible <id>` (obligatoire, une cible de `comptes/kairn/compte.yaml`) donne au modèle le public, la voix
+  de la cible (lecteur, scènes, mots à employer et à éviter, question de la légende) et ses hashtags. Le
+  nombre de hashtags vient des canaux de la langue ; les hashtags `reserves` d'une cible (ceux du témoin
+  `etudiants`, dont `#studytok`) ne peuvent pas apparaître chez une autre.
 - Slide produit (type `produit`, `kairn` accepté en alias) : position, étiquette, appel à l'action, lien
   court et captures (lues dans `donnees/assets/kairn/`) dans `comptes/kairn/regles/produit.yaml`,
-  `slide_produit`, par langue et remplaçables par cible. `--cible <id>` (une cible de `compte.yaml`)
-  donne au modèle le public, la promesse et ce que la cible colle ; un texte libre reste accepté.
+  `slide_produit`, par langue et remplaçables par cible. `--produit 3|4` (type science) choisit la position
+  pour ce carrousel. Les références d'un carrousel science sont dans `slides.json` et dans la légende,
+  pas sur les slides.
 
 ## Registre des posts
 
@@ -180,12 +185,15 @@ cadre, famille de hook, variantes), écriture atomique, option `--a-blanc`.
 
 ```bash
 npm run posts -- prevoir --canal tiktok-fr --cible langues --cadre 4-erreurs --hook-famille contradiction \
-  --hook "…" --sujet "…" [--le 2026-12-14T18:30] [--slides 7] [--position-produit 4]
+  --hook "…" --sujet "…" [--le 2026-12-14T18:30] [--sortie fr/<dossier>] [--slides 7] [--position-produit 4]
 npm run posts -- publier <id> <url>               # le post passe à « publie »
 npm run posts -- relever <id> --vues N [--likes N …] # relevé manuel
 npm run posts -- relever --dry-run                # posts dus (J+1, J+2, J+7, J+30) et coût du relevé
 npm run posts -- etat
 ```
+
+Avec `--sortie`, le nombre de slides et la position du produit sont lus dans le `slides.json` du carrousel
+rendu ; `--slides` et `--position-produit` les remplacent.
 
 Les captures de TikTok Studio se déposent dans `donnees/captures/kairn/a-lire/` (un post par dossier ; les
 fichiers posés à la racine forment un post) ; `node stats/lire-captures.mjs [--a-blanc] [--creer]` les lit par

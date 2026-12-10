@@ -1,7 +1,6 @@
 {
   "code": "fr",
   "nom": "français",
-  "public": "francophone (France), étudiants et adultes qui apprennent",
   "regles": "regles-redaction.fr.md",
   "lien": "kairn.me",
   "etiquettes": {
@@ -17,19 +16,6 @@
     ]
   },
   "description": {
-    "hashtags": {
-      "nombre": 3,
-      "toujours": [],
-      "suggestions": [
-        "#apprendre",
-        "#memoire",
-        "#etudiant",
-        "#revisions",
-        "#methodedetravail",
-        "#neurosciences",
-        "#culturegenerale"
-      ]
-    },
     "etudesCitees": "Études citées :",
     "illustrations": "Illustrations :"
   }

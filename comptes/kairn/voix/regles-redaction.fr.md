@@ -72,8 +72,8 @@ slide Kairn et la dernière slide.
 
 Trois éléments, dans cet ordre :
 
-1. une **question** à laquelle chacun a sa propre réponse (ouvre les commentaires) ;
+1. une **question** à laquelle chacun a sa propre réponse (ouvre les commentaires) ; la cible en donne une ;
 2. un **exemple de réponse en première personne** (« Moi, je… ») qui montre le ton attendu ;
-3. **trois hashtags**, en minuscules, liés au thème.
+3. les **hashtags** donnés dans la consigne (ceux de la cible), en minuscules, et rien après.
 
 Pas d'emoji, pas d'appel à s'abonner. (« Lien en bio » vit sur les slides, pas dans la légende.)

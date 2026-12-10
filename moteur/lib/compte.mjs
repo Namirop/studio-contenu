@@ -17,7 +17,23 @@ const Canal = z.object({
   lien_court: z.string().min(1),
   arrivee: Identifiant,
   heures: z.array(z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/)).min(1),
-  hashtags: z.object({ nombre: z.number().int().min(1).max(8), toujours: z.array(z.string()), suggestions: z.array(z.string()) }),
+  hashtags: z.object({ nombre: z.number().int().min(1).max(8) }), // leur choix vient de la cible
+});
+
+const Hashtag = z.string().regex(/^#[\p{Ll}\p{N}_]+$/u, "hashtag en minuscules, sans espace");
+const Hashtags = z.object({
+  toujours: z.array(Hashtag),
+  suggestions: z.array(Hashtag).min(1),
+  reserves: z.array(Hashtag).default([]), // aucune autre cible ne peut les prendre (ex. #studytok pour le témoin)
+});
+const Voix = z.object({
+  lecteur: z.string().min(1),
+  scenes: z.array(z.string().min(1)).default([]),
+  mots: z.array(z.string().min(1)).default([]),
+  eviter: z.array(z.string().min(1)).default([]),
+  ton: z.string().min(1).optional(),
+  question: z.string().min(1).optional(), // question de la légende, et l'exemple de réponse qui la suit
+  reponse: z.string().min(1).optional(),
 });
 
 const Cible = z.object({
@@ -25,6 +41,8 @@ const Cible = z.object({
   geste: ParLangue,
   public: ParLangue,
   promesse: ParLangue,
+  voix: z.object({ fr: Voix, en: Voix }),
+  hashtags: z.object({ fr: Hashtags, en: Hashtags }),
 });
 
 export const SchemaCompte = z
@@ -46,6 +64,23 @@ export const SchemaCompte = z
     const arrivees = Object.values(c.canaux).map((x) => x.arrivee);
     if (new Set(arrivees).size !== arrivees.length) ctx.addIssue({ code: "custom", path: ["canaux"], message: "deux canaux ont la même arrivée" });
     if (!Object.values(c.cibles).some((x) => x.statut === "test")) ctx.addIssue({ code: "custom", path: ["cibles"], message: "aucune cible en test" });
+    // Une légende par carrousel et par langue : tous les canaux d'une langue demandent le même nombre de hashtags.
+    for (const l of c.marque.langues) {
+      const n = new Set(Object.values(c.canaux).filter((x) => x.langue === l).map((x) => x.hashtags.nombre));
+      if (n.size > 1) ctx.addIssue({ code: "custom", path: ["canaux"], message: `canaux ${l} : nombres de hashtags différents` });
+    }
+    for (const [id, cible] of Object.entries(c.cibles)) {
+      for (const l of ["fr", "en"]) {
+        const h = cible.hashtags[l];
+        for (const r of h.reserves) if (![...h.toujours, ...h.suggestions].includes(r)) ctx.addIssue({ code: "custom", path: ["cibles", id, "hashtags", l, "reserves"], message: `${r} réservé mais absent de ses hashtags` });
+        for (const [autre, c2] of Object.entries(c.cibles)) {
+          if (autre === id) continue;
+          for (const t of [...h.toujours, ...h.suggestions]) {
+            if (c2.hashtags[l].reserves.includes(t)) ctx.addIssue({ code: "custom", path: ["cibles", id, "hashtags", l], message: `${t} est réservé à la cible ${autre}` });
+          }
+        }
+      }
+    }
   });
 
 /** Valide un objet compte (déjà parsé) ; lève avec la liste des écarts. */
@@ -71,6 +106,21 @@ export function lienCourt(compte, plateforme, langue) {
   const canal = Object.values(lireCompte(compte).canaux).find((c) => c.plateforme === plateforme && c.langue === langue);
   if (!canal) throw new Error(`aucun canal ${plateforme} en ${langue} dans comptes/${compte}/compte.yaml`);
   return canal.lien_court;
+}
+
+/** Cible connue du compte, sinon erreur qui liste les cibles possibles. */
+export function cibleDuCompte(compte, cible) {
+  const c = lireCompte(compte).cibles;
+  if (!cible || !c[cible]) throw new Error(`cible inconnue : ${cible || "(aucune)"} (attendu : ${Object.keys(c).join(" | ")}, dans comptes/${compte}/compte.yaml)`);
+  return c[cible];
+}
+
+/** Hashtags de la légende d'une cible dans une langue : { nombre (celui des canaux de la langue), toujours, suggestions }. */
+export function hashtagsCible(compte, cible, langue) {
+  const canal = Object.values(lireCompte(compte).canaux).find((x) => x.langue === langue);
+  if (!canal) throw new Error(`aucun canal en ${langue} dans comptes/${compte}/compte.yaml`);
+  const { toujours, suggestions } = cibleDuCompte(compte, cible).hashtags[langue];
+  return { nombre: canal.hashtags.nombre, toujours, suggestions };
 }
 
 /** Listes fermées du registre : une valeur hors liste fait échouer l'écriture d'un post. */

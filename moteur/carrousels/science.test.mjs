@@ -11,7 +11,9 @@ import { lireLangue, verifierType } from "./langue.mjs";
 import { validerCarrousel } from "./gabarit.mjs";
 import { controlerScience, chargerReferences } from "./references.mjs";
 import { licenceAcceptee, versCandidate } from "./commons.mjs";
-import { ajouterEtudes, nombreSlides } from "./redaction.mjs";
+import { ajouterEtudes, avecPosition, consigneDescription, consigneVoixCible, gabaritScience, nombreSlides } from "./redaction.mjs";
+import { slideProduit } from "../lib/produit.mjs";
+import { cibleDuCompte, hashtagsCible } from "../lib/compte.mjs";
 import { spawnSync } from "node:child_process";
 import { souligner, htmlSlideScience } from "./rendu-science.mjs";
 import { slug, dossierSortie } from "./sortie.mjs";
@@ -39,7 +41,7 @@ test("langues : fr et en se chargent, avec leurs liens et règles", () => {
   assert.equal(en.lien, "kairn.me/en");
   assert.match(fr.texteRegles, /Tutoiement/);
   assert.match(en.texteRegles, /Never translate from French/);
-  assert.ok(en.description.hashtags.toujours.includes("#studytok"));
+  assert.equal(en.description.hashtags, undefined, "les hashtags viennent de la cible (compte.yaml)");
   assert.throws(() => lireLangue(RACINE, "de"), /langue inconnue/);
   assert.equal(verifierType("SCIENCE"), "science");
   assert.throws(() => verifierType("dopamine"), /type inconnu/);
@@ -215,7 +217,44 @@ test("nombre de slides : science = points + couverture + produit + fin ; memo = 
 });
 
 test("dry-run de rediger : 7 slides annoncées pour un carrousel science de 4 points", () => {
-  const r = spawnSync(process.execPath, [fileURLToPath(new URL("../carrousel.mjs", import.meta.url)), "rediger", "--sujet", "test", "--type", "science", "--nb", "4", "--dry-run"], { encoding: "utf8" });
+  const r = spawnSync(process.execPath, [fileURLToPath(new URL("../carrousel.mjs", import.meta.url)), "rediger", "--sujet", "test", "--cible", "langues", "--type", "science", "--nb", "4", "--dry-run"], { encoding: "utf8" });
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /\(7 slides\)/);
+});
+
+const rediger = (...args) => spawnSync(process.execPath, [fileURLToPath(new URL("../carrousel.mjs", import.meta.url)), "rediger", "--sujet", "test", "--dry-run", ...args], { encoding: "utf8" });
+
+test("--produit : position 3 ou 4 en science, refusée en memo et hors liste ; --cible exigée parmi celles du compte", () => {
+  const ok = rediger("--cible", "langues", "--type", "science", "--produit", "3");
+  assert.equal(ok.status, 0, ok.stderr);
+  assert.match(ok.stdout, /produit en 3/);
+  assert.notEqual(rediger("--cible", "langues", "--type", "memo", "--produit", "3").status, 0);
+  assert.notEqual(rediger("--cible", "langues", "--type", "science", "--produit", "5").status, 0);
+  const sans = rediger("--type", "science");
+  assert.notEqual(sans.status, 0);
+  assert.match(sans.stderr, /cible inconnue/);
+});
+
+test("slide produit en position 3 : elle suit le mécanisme 1 dans la structure imposée", () => {
+  const fr = lireLangue(RACINE, "fr");
+  const p = avecPosition(slideProduit("kairn", "fr", "langues"), 3);
+  assert.equal(p.renvoi, 1);
+  const g = gabaritScience(fr, 4, p);
+  assert.match(g, /- slide 2 "mecanisme" #1/);
+  assert.match(g, /- slide 3 "produit" : \{ "type":"produit", "renvoi":1/);
+  assert.match(g, /- slides 4 à 6 "mecanisme" #2 à #4/);
+  assert.throws(() => avecPosition(p, 5), /3 ou 4/);
+});
+
+test("voix de la cible : scènes, mots à éviter, question et hashtags de la cible dans la consigne", () => {
+  const en = lireLangue(RACINE, "en");
+  const voix = cibleDuCompte("kairn", "langues").voix.en;
+  const v = consigneVoixCible(voix);
+  assert.match(v, /high school Spanish/);
+  assert.match(v, /À ne jamais écrire : .*flashcards/);
+  const d = consigneDescription(en, hashtagsCible("kairn", "langues", "en"), voix);
+  assert.match(d, /What's the one word you've learned ten times/);
+  assert.match(d, /exactement 4 hashtags .*toujours #languagelearning/);
+  assert.doesNotMatch(d, /#studytok/);
+  assert.match(consigneDescription(en, hashtagsCible("kairn", "etudiants", "en"), cibleDuCompte("kairn", "etudiants").voix.en), /#studytok/);
 });

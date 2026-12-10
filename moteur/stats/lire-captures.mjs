@@ -17,7 +17,7 @@ import { basename, join } from "node:path";
 import { RACINE_STUDIO, cheminsCompte } from "../lib/chemins.mjs";
 import { appelCli } from "../lib/claude-cli.mjs";
 import { lireCompte } from "../lib/compte.mjs";
-import { ajouterPosts, ajouterReleves, idDepuisUrl, lireRegistre, lireReleves, prochainId } from "./registre.mjs";
+import { ajouterPosts, ajouterReleves, idDepuisUrl, infosSortie, lireRegistre, lireReleves, prochainId } from "./registre.mjs";
 import { isoParis, versIso } from "./posts.mjs";
 
 const MODELE = "opus";
@@ -158,8 +158,7 @@ export function sortieParTitre(compte, langue, titre) {
     if (!existsSync(f)) continue;
     const c = JSON.parse(readFileSync(f, "utf8"));
     if (normal([].concat(c.slides?.[0]?.titre ?? "").join(" ").replace(/\*/g, "")) !== normal(titre)) continue;
-    const k = c.slides.findIndex((x) => ["kairn", "produit"].includes(x.type));
-    return { sortie: `${langue}/${dossier}`, slides: c.slides.length, position: k >= 0 ? k + 1 : c.slides.length };
+    return { sortie: `${langue}/${dossier}`, ...infosSortie(compte, `${langue}/${dossier}`) };
   }
   return null;
 }

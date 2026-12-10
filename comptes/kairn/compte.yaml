@@ -11,7 +11,8 @@ marque:
 # Un canal = un compte de plateforme. `arrivee` est la source que l'app enregistre pour le lien court
 # (PLAN-2026-12 §5.2) ; les liens /ig et /en/ig n'existent qu'une fois l'attribution en ligne (tâche 1.5).
 # Heures de publication en heure française : celles des posts d'octobre les mieux placés, sans conclusion
-# possible sur l'effet de l'heure (DIAGNOSTIC-2026-12 §3.2). Les hashtags par cible arrivent avec 1.13.
+# possible sur l'effet de l'heure (DIAGNOSTIC-2026-12 §3.2). Le canal fixe le nombre de hashtags de la légende
+# (le même pour tous les canaux d'une langue : une légende par carrousel) ; leur choix vient de la cible.
 canaux:
   tiktok-fr:
     plateforme: tiktok
@@ -20,10 +21,7 @@ canaux:
     lien_court: kairn.me/tt
     arrivee: tt-fr
     heures: ["14:00", "18:30"]
-    hashtags:
-      nombre: 3
-      toujours: []
-      suggestions: ["#apprendre", "#memoire", "#etudiant", "#revisions", "#methodedetravail", "#neurosciences", "#culturegenerale"]
+    hashtags: { nombre: 3 }
   tiktok-en:
     plateforme: tiktok
     langue: en
@@ -31,10 +29,7 @@ canaux:
     lien_court: kairn.me/en/tt
     arrivee: tt-en
     heures: ["18:30", "21:15"]
-    hashtags:
-      nombre: 4
-      toujours: ["#studytok"]
-      suggestions: ["#studytips", "#memory", "#learnontiktok", "#studying", "#psychology", "#neuroscience", "#finalsweek", "#collegelife"]
+    hashtags: { nombre: 4 }
   instagram-fr:
     plateforme: instagram
     langue: fr
@@ -42,10 +37,7 @@ canaux:
     lien_court: kairn.me/ig
     arrivee: ig-fr
     heures: ["14:00", "18:30"]
-    hashtags:
-      nombre: 3
-      toujours: []
-      suggestions: ["#apprendre", "#memoire", "#etudiant", "#revisions", "#methodedetravail", "#neurosciences", "#culturegenerale"]
+    hashtags: { nombre: 3 }
   instagram-en:
     plateforme: instagram
     langue: en
@@ -53,13 +45,13 @@ canaux:
     lien_court: kairn.me/en/ig
     arrivee: ig-en
     heures: ["18:30", "21:15"]
-    hashtags:
-      nombre: 4
-      toujours: ["#studytok"]
-      suggestions: ["#studytips", "#memory", "#learnontiktok", "#studying", "#psychology", "#neuroscience", "#finalsweek", "#collegelife"]
+    hashtags: { nombre: 4 }
 
 # Cibles définies par un geste (CADRAGE-2026-12 §3). `etudiants` n'est plus testée : gardée pour les posts
-# d'octobre et comme témoin. La promesse est le texte de la slide produit pour cette cible.
+# d'octobre et comme témoin. La promesse est le texte de la slide produit pour cette cible. `voix` et `hashtags`
+# (par langue) sont donnés à la rédaction (validation 1.13 du 10/12) : lecteur, scènes, mots à employer et à
+# éviter, question de la légende ; hashtags « toujours » + pioche, et `reserves` : ceux qu'aucune autre cible
+# ne peut prendre.
 cibles:
   langues:
     statut: test
@@ -72,6 +64,24 @@ cibles:
     promesse:
       fr: Colle tes listes de vocabulaire. kairn te les repose juste avant que tu les oublies.
       en: Paste your vocab lists. kairn asks you again right before you forget them.
+    voix:
+      fr:
+        lecteur: adulte qui apprend une langue seul (appli, cours du soir, séries en VO, voyage ou départ prévu)
+        scenes: [le mot que tu as appris trois fois, "tu comprends la série avec sous-titres, plus rien sans", le mot qui ne sort pas à l'oral, ton espagnol du lycée]
+        mots: [mots, vocabulaire, liste, phrase, appli, VO, sous-titres, à l'oral, sur le bout de la langue]
+        eviter: [élève, cours, contrôle, réviser, bachoter, partiels, cartes de vocabulaire, paquets de cartes, tout nom d'appli de langues, « bilingue en N jours »]
+        question: Quel mot tu as appris dix fois et qui ne veut pas rester ?
+        reponse: Moi, c'est…
+      en:
+        lecteur: "American adult learning on their own: an app streak, a night class, shows in the original, a trip coming up"
+        scenes: [the word you've learned three times, "you follow the show with subtitles, not without", the word that won't come out when you talk, your high school Spanish]
+        mots: [words, vocab, list, phrase, app, subtitles, out loud, on the tip of your tongue]
+        eviter: [class, test, finals, studying, cramming for an exam, flashcards, decks, any language-app brand name, '"fluent in N days"']
+        question: What's the one word you've learned ten times and still lose?
+        reponse: Mine is…
+    hashtags:
+      fr: { toujours: ["#apprendreunelangue"], suggestions: ["#apprendrelanglais", "#vocabulaire", "#anglais", "#espagnol", "#languesetrangeres", "#polyglotte"] }
+      en: { toujours: ["#languagelearning"], suggestions: ["#langtok", "#learnspanish", "#vocabulary", "#polyglot", "#learnfrench", "#languagetips"] }
   lecteurs:
     statut: test
     geste:
@@ -83,6 +93,24 @@ cibles:
     promesse:
       fr: Colle un passage ou tes notes de lecture. kairn en tire les idées et te les repose.
       en: Paste a passage or your reading notes. kairn pulls out the ideas and asks you about them.
+    voix:
+      fr:
+        lecteur: lecteur d'essais, de développement personnel, d'articles et de newsletters ; auditeur de podcasts et de livres audio, souvent en trajet
+        scenes: [un livre génial dont tu ne sais plus dire trois idées, « il parle de quoi ? » et tu bloques, la moitié du livre surlignée, le podcast en accéléré dans le métro]
+        mots: [livre, chapitre, passage, idée, épisode, surligner, raconter, en parler]
+        eviter: [prendre des notes, prise de notes (dire « tes notes de lecture » ou « ce que tu as surligné »)]
+        question: "Le dernier livre que tu as adoré : tu en retiens quoi ?"
+        reponse: Moi, une seule idée…
+      en:
+        lecteur: "nonfiction and self-improvement reader, article and newsletter reader; podcast and audiobook listener, often on a commute"
+        scenes: [a book you loved and can't name three ideas from, "\"what's it about?\" and you stall", half the book highlighted, the podcast at 2x on the subway]
+        mots: [book, chapter, passage, idea, episode, highlight, tell someone about it]
+        eviter: [take notes, note-taking (say "your reading notes" or "what you highlighted")]
+        question: "The last book you loved: what do you actually remember from it?"
+        reponse: Honestly, one idea…
+    hashtags:
+      fr: { toujours: ["#lecture"], suggestions: ["#livres", "#booktokfrance", "#podcast", "#developpementpersonnel", "#conseillecture"] }
+      en: { toujours: ["#booktok"], suggestions: ["#reading", "#nonfiction", "#podcast", "#readingtips", "#selfimprovement"] }
   enregistreurs:
     statut: test
     geste:
@@ -94,6 +122,26 @@ cibles:
     promesse:
       fr: Colle ce que tu as enregistré. kairn le transforme en questions, quelques minutes par jour.
       en: Paste what you saved. kairn turns it into questions, a few minutes a day.
+    voix:
+      fr:
+        lecteur: celui qui sauvegarde des posts « pour plus tard », fait des captures, garde des onglets ouverts, achète des formations, apprend la tech ou l'IA seul
+        scenes: [ton dossier « enregistrés » que tu n'ouvres jamais, la capture que tu ne retrouves pas, le tuto vu trois fois et tu bloques à l'étape un, la même question posée à l'IA le mois dernier]
+        mots: [enregistrer, sauvegarder, capture, tuto, formation, onglet, plus tard, IA]
+        eviter: [toute culpabilisation]
+        ton: constat partagé, légère autodérision, jamais de culpabilisation (« on fait tous ça »)
+        question: Combien de posts enregistrés tu n'as jamais rouverts ?
+        reponse: Moi, je n'ose même pas compter.
+      en:
+        lecteur: someone who saves posts "for later", screenshots everything, keeps tabs open, buys online courses, teaches themselves tech or AI
+        scenes: [your saved folder you never open, the screenshot you can't find, "the tutorial you've watched three times and you're stuck on step one", the AI question you already asked last month]
+        mots: [save, screenshot, tutorial, course, tab, for later, AI]
+        eviter: [any guilt-tripping]
+        ton: shared confession, a little self-deprecating, never guilt-tripping
+        question: How many saved posts have you never opened again?
+        reponse: I'm scared to check.
+    hashtags:
+      fr: { toujours: ["#autoformation"], suggestions: ["#productivite", "#apprendre", "#intelligenceartificielle", "#developpementpersonnel", "#astuces"] }
+      en: { toujours: ["#productivity"], suggestions: ["#selfimprovement", "#learnontiktok", "#ai", "#selfeducation", "#lifelonglearning"] }
   etudiants:
     statut: historique
     geste:
@@ -107,6 +155,18 @@ cibles:
       en: Paste your notes. kairn turns them into questions and asks you at the right time.
 
 # Listes fermées du registre des posts (PLAN-2026-12 §5.3). Familles de hook : regroupement du §6.4.
+    voix:
+      fr:
+        lecteur: élève ou étudiant qui révise un cours pour un contrôle, ou adulte qui apprend
+        mots: [cours, contrôle, réviser, fiche, chapitre]
+      en:
+        lecteur: American high school or college student studying for a test, or an adult who studies on their own
+        scenes: [finals week, midterms, AP and SAT prep, a 9 a.m. lecture, flashcards the night before, a dorm desk, a textbook chapter you read twice and still can't explain]
+        mots: [class, test, finals, studying, notes]
+    # Témoin : les seuls à pouvoir employer les hashtags « étudiants » (`reserves`), et ceux d'octobre inchangés.
+    hashtags:
+      fr: { toujours: [], suggestions: ["#apprendre", "#memoire", "#etudiant", "#revisions", "#methodedetravail", "#neurosciences", "#culturegenerale"], reserves: ["#etudiant", "#revisions"] }
+      en: { toujours: ["#studytok"], suggestions: ["#studytips", "#memory", "#learnontiktok", "#studying", "#psychology", "#neuroscience", "#finalsweek", "#collegelife"], reserves: ["#studytok", "#studytips", "#finalsweek", "#collegelife"] }
 formats: [carrousel, video]
 cadres:
   4-erreurs: liste de 4 erreurs, mythes ou idées reçues ; couverture = promesse sans la réponse

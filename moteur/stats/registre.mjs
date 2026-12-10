@@ -12,6 +12,18 @@ import { z } from "zod";
 import { cheminsCompte } from "../lib/chemins.mjs";
 import { lireCompte, listesFermees } from "../lib/compte.mjs";
 
+/**
+ * Nombre de slides et position de la slide produit d'un carrousel rendu (`sortie` = « fr/2026-12-14-… »), lus dans
+ * son slides.json ; null si la sortie n'existe pas. Sans slide produit (type memo), la fin porte Kairn : sa position.
+ */
+export function infosSortie(compte, sortie) {
+  const f = join(cheminsCompte(compte).sorties, sortie, "slides.json");
+  if (!existsSync(f)) return null;
+  const { slides } = JSON.parse(readFileSync(f, "utf8"));
+  const k = slides.findIndex((x) => ["kairn", "produit"].includes(x.type));
+  return { slides: slides.length, position: k >= 0 ? k + 1 : slides.length };
+}
+
 /** Âges (en jours après publication) auxquels un relevé de compteurs est dû. */
 export const ECHEANCES_J = [1, 2, 7, 30];
 
