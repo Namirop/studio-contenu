@@ -36,7 +36,7 @@ export function slideEnTexte(slide) {
   }
   if (slide.type === "fin") return `FIN — ${[lignes(slide.titre), slide.ligne, slide.paragraphe, slide.lien].filter(Boolean).join(" / ")}`;
   if (slide.type === "mecanisme") return `#${slide.numero} ${slide.nom} — ${lignes(slide.titre)}. ${sansMarques(slide.corps)}`;
-  if (slide.type === "kairn") return `KAIRN (renvoie au #${slide.renvoi}) — ${lignes(slide.titre)} ${slide.depot} / ${slide.question} / ${slide.rate} / ${slide.reussi}`;
+  if (slide.type === "kairn" || slide.type === "produit") return `PRODUIT (renvoie au #${slide.renvoi}) — ${lignes(slide.titre)} ${slide.depot} / ${slide.question} / ${slide.rate} / ${slide.reussi}`;
   return `#${slide.numero} — ${lignes(slide.instruction)} → ${lignes(slide.reflexe)}. ${slide.corps}`;
 }
 

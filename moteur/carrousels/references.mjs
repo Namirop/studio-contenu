@@ -4,6 +4,8 @@
 
 import { readFileSync } from "node:fs";
 import { cheminsCompte } from "../lib/chemins.mjs";
+import { slideProduit } from "../lib/produit.mjs";
+import { estSlideProduit } from "./gabarit.mjs";
 
 let _biblio = null;
 
@@ -46,6 +48,7 @@ export function controlerScience(carrousel, racine) {
   const biblio = chargerReferences(racine);
   const erreurs = [];
   const alertes = [];
+  const produit = slideProduit("kairn", carrousel.langue || "fr", carrousel.cible);
   carrousel.slides.forEach((s, i) => {
     const n = i + 1;
     const texte = texteAffiche(s);
@@ -81,7 +84,7 @@ export function controlerScience(carrousel, racine) {
       erreurs.push(`slide ${n} : pourcentage.`);
     }
     if (s.type === "fin" && !/kairn/i.test(s.paragraphe || "")) erreurs.push(`slide ${n} : la phrase Kairn manque.`);
-    if (!["fin", "kairn"].includes(s.type) && /kairn/i.test(texte)) {
+    if (s.type !== "fin" && !estSlideProduit(s) && /kairn/i.test(texte)) {
       erreurs.push(`slide ${n} : Kairn cité ailleurs que sur la slide Kairn et la dernière slide.`);
     }
     if (s.type === "tier") {
@@ -89,13 +92,13 @@ export function controlerScience(carrousel, racine) {
       if (inconnues.length) erreurs.push(`slide ${n} : référence(s) hors bibliographie : ${inconnues.join(", ")}.`);
       if (/\d/.test(texte)) erreurs.push(`slide ${n} : chiffre dans la tier list.`);
     }
-    if (s.type === "kairn") {
+    if (estSlideProduit(s)) {
       if (/\d/.test(texte.replace(/#\d/g, ""))) erreurs.push(`slide ${n} : chiffre sur la slide Kairn (aucune promesse chiffrée).`);
-      if (i !== 3) alertes.push(`slide ${n} : la slide Kairn est prévue en 4e position (couverture, deux mécanismes, Kairn).`);
+      if (i !== produit.position - 1) alertes.push(`slide ${n} : la slide Kairn est prévue en ${produit.position}e position (produit.yaml, slide_produit).`);
     }
   });
-  if (!carrousel.slides.some((s) => s.type === "kairn")) {
-    alertes.push("pas de slide Kairn (prévue en 4e position, juste après le mécanisme qu'elle reprend).");
+  if (!carrousel.slides.some(estSlideProduit)) {
+    alertes.push(`pas de slide Kairn (prévue en ${produit.position}e position, juste après le mécanisme qu'elle reprend).`);
   }
   return { erreurs, alertes };
 }

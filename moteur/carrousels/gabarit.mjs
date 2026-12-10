@@ -8,6 +8,12 @@
 import { z } from "zod";
 import { LANGUES, TYPES } from "./langue.mjs";
 
+/** Types de la slide produit : « produit », et « kairn » gardé en alias (carrousels d'octobre). */
+export const TYPES_PRODUIT = ["produit", "kairn"];
+export const estSlideProduit = (s) => TYPES_PRODUIT.includes(s?.type);
+/** Slides sans photo à chercher : slide produit (captures de l'app) et tier list (grille). */
+export const sansImage = (s) => estSlideProduit(s) || s?.type === "tier";
+
 // Une chaîne OU un tableau de lignes → toujours normalisé en tableau de lignes.
 const Lignes = z
   .union([z.string().min(1), z.array(z.string().min(1)).min(1)])
@@ -73,7 +79,7 @@ const Mecanisme = z.object({
 // Slide produit, placée juste après le mécanisme que Kairn fait à la place de l'utilisateur.
 // Deux captures de l'appli (dépôt, question) + la règle de planification en deux lignes.
 const KairnScience = z.object({
-  type: z.literal("kairn"),
+  type: z.enum(TYPES_PRODUIT),
   renvoi: z.number().int().min(1).max(9), // numéro du mécanisme que Kairn fait à ta place
   titre: Lignes, // « Kairn fait le #2 à ta place. »
   depot: z.string().min(1), // légende de la capture de dépôt
@@ -142,24 +148,24 @@ function schema(gabarit) {
         ctx.addIssue({ code: "custom", path: ["slides"], message: `${SLIDES_MAX[gabarit]} slides au maximum (${s.length})` });
       }
       const milieu = s.slice(1, -1);
-      const kairn = milieu.filter((x) => x.type === "kairn");
-      const mecas = milieu.filter((x) => x.type !== "kairn");
+      const kairn = milieu.filter(estSlideProduit);
+      const mecas = milieu.filter((x) => !estSlideProduit(x));
       const [min, max] = BORNES[gabarit];
       if (mecas.length < min || mecas.length > max) {
         ctx.addIssue({ code: "custom", path: ["slides"], message: `${min} à ${max} slides « ${MILIEU[gabarit]} » attendues (${mecas.length})` });
       }
       for (let i = 0; i < milieu.length; i++) {
-        if (milieu[i].type !== MILIEU[gabarit] && !["kairn", "tier"].includes(milieu[i].type)) {
+        if (milieu[i].type !== MILIEU[gabarit] && !sansImage(milieu[i])) {
           ctx.addIssue({ code: "custom", path: ["slides", i + 1], message: `les slides du milieu doivent être de type « ${MILIEU[gabarit]} »` });
         }
       }
-      // Slide Kairn : une seule, juste après le mécanisme auquel elle renvoie.
-      if (kairn.length > 1) ctx.addIssue({ code: "custom", path: ["slides"], message: "une seule slide « kairn »" });
-      const ik = s.findIndex((x) => x.type === "kairn");
+      // Slide produit : une seule, juste après le mécanisme auquel elle renvoie.
+      if (kairn.length > 1) ctx.addIssue({ code: "custom", path: ["slides"], message: "une seule slide produit" });
+      const ik = s.findIndex(estSlideProduit);
       if (ik !== -1) {
         const avant = s[ik - 1];
         if (avant?.type !== "mecanisme" || avant.numero !== s[ik].renvoi) {
-          ctx.addIssue({ code: "custom", path: ["slides", ik], message: `la slide « kairn » doit suivre directement le mécanisme #${s[ik].renvoi}` });
+          ctx.addIssue({ code: "custom", path: ["slides", ik], message: `la slide produit doit suivre directement le mécanisme #${s[ik].renvoi}` });
         }
       }
     });

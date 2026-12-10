@@ -15,6 +15,8 @@ import { coutClaude } from "./budget.mjs";
 import { validerCarrousel } from "./gabarit.mjs";
 import { biblioPourPrompt, controlerScience, referencesCitees } from "./references.mjs";
 import { cheminsCompte } from "../lib/chemins.mjs";
+import { lireCompte } from "../lib/compte.mjs";
+import { slideProduit } from "../lib/produit.mjs";
 
 const C = cheminsCompte("kairn");
 
@@ -35,12 +37,23 @@ const gabaritMemo = (langue, nb) => `Structure imposée (${nb + 2} slides) :
 - slide ${nb + 2} "fin" : { "type":"fin", "titre":[<3-4 lignes>], "ligne":"<une ligne>", "paragraphe":"<phrase sur Kairn>", "lien":"${langue.lien}" }
 Les tableaux = retours à la ligne voulus (coupe les lignes comme un designer, propre et lisible).`;
 
-const gabaritScience = (langue, nb) => `Structure imposée (${nb + 3} slides, dans cet ordre) :
+/**
+ * Structure du type science. La slide produit se place à `produit.position` (produit.yaml), juste après le
+ * mécanisme qu'elle reprend ; sa légende de dépôt et sa promesse viennent de la cible quand elle est connue.
+ */
+function gabaritScience(langue, nb, produit) {
+  const p = Math.min(Math.max(produit.position, 3), nb + 2);
+  const r = p - 2;
+  const avant = r === 1 ? `- slide 2 "mecanisme" #1` : `- slides 2 à ${p - 1} "mecanisme" #1 à #${r}`;
+  const apres = r < nb ? `\n- slides ${p + 1} à ${nb + 2} "mecanisme" #${r + 1} à #${nb} (même forme).` : "";
+  const depot = produit.depot ? `tu colles ${produit.depot}` : "tu colles ton cours";
+  const promesse = produit.promesse ? `\nPromesse de la slide produit pour cette cible (garde l'idée, écrite dans la langue du carrousel) : « ${produit.promesse} »` : "";
+  return `Structure imposée (${nb + 3} slides, dans cet ordre) :
 - slide 1 "couverture" : { "type":"couverture", "titre":[<1-3 lignes courtes>] }
-- slides 2 et 3 "mecanisme" #1 et #2 : { "type":"mecanisme", "numero":<1|2>, "nom":"<nom court du mécanisme>", "titre":[<1-2 lignes>], "corps":"<2-3 phrases, 2 à 4 *mots soulignés*>", "refs":["<id de la bibliographie>", ...] } — le #2 est le mécanisme que Kairn fait à ta place (se tester, revenir dessus au bon moment).
-- slide 4 "kairn" : { "type":"kairn", "renvoi":2, "titre":[<« Kairn fait le #2 à ta place. »>], "depot":"<légende courte : tu colles ton cours>", "question":"<légende courte : il t'interroge dessus>", "rate":"<tu te trompes : la question revient plus tôt>", "reussi":"<tu as juste : elle revient plus tard>" }
-- slides 5 à ${nb + 2} "mecanisme" #3 à #${nb} (même forme).
-- slide ${nb + 3} "fin" : { "type":"fin", "titre":[<1-3 lignes>], "paragraphe":"<rappel Kairn en une phrase>", "lien":"${langue.lien}" }`;
+${avant} : { "type":"mecanisme", "numero":<n>, "nom":"<nom court du mécanisme>", "titre":[<1-2 lignes>], "corps":"<2-3 phrases, 2 à 4 *mots soulignés*>", "refs":["<id de la bibliographie>", ...] } — le #${r} est le mécanisme que Kairn fait à ta place (se tester, revenir dessus au bon moment).
+- slide ${p} "produit" : { "type":"produit", "renvoi":${r}, "titre":[<« Kairn fait le #${r} à ta place. »>], "depot":"<légende courte : ${depot}>", "question":"<légende courte : il t'interroge dessus>", "rate":"<tu te trompes : la question revient plus tôt>", "reussi":"<tu as juste : elle revient plus tard>" }${apres}
+- slide ${nb + 3} "fin" : { "type":"fin", "titre":[<1-3 lignes>], "paragraphe":"<rappel Kairn en une phrase>", "lien":"${langue.lien}" }${promesse}`;
+}
 
 function consigneDescription(langue) {
   const h = langue.description.hashtags;
@@ -88,6 +101,9 @@ export async function redigerCarrousel(
   const { racine } = ctx;
   const science = type === "science";
   const nb = nbTechniques;
+  // `cible` : un identifiant de cible de compte.yaml (son public, sa promesse, sa slide produit) ou un texte libre.
+  const produit = slideProduit("kairn", langue.code, cible);
+  const cibleTexte = produit.cible ? lireCompte("kairn").cibles[produit.cible].public[langue.code] : cible;
 
   const blocs = [
     `Tu rédiges le texte d'un carrousel Kairn (app d'apprentissage et de mémorisation) pour un public ${langue.public}.`,
@@ -98,14 +114,14 @@ export async function redigerCarrousel(
     blocs.push(`Règles du type « science » (prioritaires sur la structure memo) :\n${lireVoix("regles-science.md")}`);
     blocs.push(`BIBLIOGRAPHIE (les seules références citables, par leur id) :\n${biblioPourPrompt(racine)}`);
   }
-  blocs.push(science ? gabaritScience(langue, nb) : gabaritMemo(langue, nb));
+  blocs.push(science ? gabaritScience(langue, nb, produit) : gabaritMemo(langue, nb));
   blocs.push(`Rends UNIQUEMENT un JSON : { "sujet":"...", "cible":"...", "slides":[...], "description":"..." }.\n${consigneDescription(langue)} Rien d'autre que le JSON.`);
   const systeme = blocs.join("\n\n");
 
   const deja = sujetsDeja.length
     ? `\nSUJETS DÉJÀ TRAITÉS DANS CETTE LANGUE (trouve un angle neuf, ne recopie ni leurs titres ni leurs exemples) :\n${sujetsDeja.map((s) => `- ${s}`).join("\n")}\n`
     : "";
-  let contenu = `SUJET : ${sujet}\nCIBLE : ${cible || "(non précisée)"}\nNOMBRE DE ${science ? "MÉCANISMES" : "TECHNIQUES"} : ${nb}\n${deja}`;
+  let contenu = `SUJET : ${sujet}\nCIBLE : ${cibleTexte || "(non précisée)"}\nNOMBRE DE ${science ? "MÉCANISMES" : "TECHNIQUES"} : ${nb}\n${deja}`;
   if (!science) {
     const note = langue.code === "fr" ? "" : " Ils sont en français : ne t'en sers que pour la structure et le niveau d'exigence, n'en traduis rien.";
     contenu += `\nExemples de carrousels déjà publiés (pour le ton et la structure, ne les copie pas).${note}\n` +
@@ -119,7 +135,7 @@ export async function redigerCarrousel(
     let resultat = null;
     let erreurs;
     try {
-      resultat = analyser(texte, { langue, type, racine });
+      resultat = analyser(texte, { langue, type, racine, cible: produit.cible });
       erreurs = resultat.controle.erreurs;
     } catch (e) {
       erreurs = [e.message];
@@ -137,10 +153,11 @@ export async function redigerCarrousel(
   }
 }
 
-function analyser(texte, { langue, type, racine }) {
+function analyser(texte, { langue, type, racine, cible = null }) {
   const parse = extraireJson(texte);
   parse.gabarit = type;
   parse.langue = langue.code;
+  if (cible) parse.cible = cible; // identifiant de compte.yaml : relu au rendu et au contrôle (slide produit)
   const carrousel = validerCarrousel(parse);
   const fin = carrousel.slides.at(-1);
   if (fin?.type === "fin") fin.lien = langue.lien; // le lien vient de la langue, jamais du modèle

@@ -12,7 +12,11 @@
     "mention": "(with the studies behind it)",
     "source": "SOURCE",
     "sources": "SOURCES",
-    "tableau": ["Tier", "Utility", "Technique"]
+    "tableau": [
+      "Tier",
+      "Utility",
+      "Technique"
+    ]
   },
   "description": {
     "hashtags": {
@@ -33,14 +37,5 @@
     },
     "etudesCitees": "Studies cited:",
     "illustrations": "Illustrations:"
-  },
-  "kairn": {
-    "etiquette": "KAIRN",
-    "bio": "Link in bio",
-    "captures": {
-      "depot": "mobile/depot-colle/cours-biologie.en.png",
-      "question": "mobile/question/mcq-faux.en.png"
-    },
-    "lienCourt": "kairn.me/en/tt"
   }
 }

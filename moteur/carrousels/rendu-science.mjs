@@ -6,6 +6,8 @@ import { POLICES } from "./da.mjs";
 import {
   COULEURS_SCIENCE as C, FORMATS_SCIENCE, MARGE_SCIENCE, PHOTO, TYPO_SCIENCE as T, SOULIGNE,
 } from "./da-science.mjs";
+import { slideProduit } from "../lib/produit.mjs";
+import { estSlideProduit } from "./gabarit.mjs";
 
 // Typographie : apostrophe courbe (fr et en) ; en français, espace insécable avant : ; ? ! » et
 // après «, pour qu'aucun signe ne parte seul en début de ligne.
@@ -163,20 +165,20 @@ function blocMecanisme(slide, { plateUrl, langue, biblio }) {
     </div>`;
 }
 
-function blocKairn(slide, { langue, captures = {} }) {
+function blocProduit(slide, { produit, captures = {} }) {
   const ecran = (url, n, legende, classe) => `<div class="kn-ecran">
       <span class="kn-n">${n}</span>
       <div class="kn-tel ${classe}"><div class="kn-vue">${url ? `<img src="${url}">` : ""}</div></div>
       <p class="kn-legende">${souligner(legende)}</p>
     </div>`;
-  return `<div class="mono etiquette"><span class="pastille">${echapper(langue.kairn.etiquette)}</span></div>
+  return `<div class="mono etiquette"><span class="pastille">${echapper(produit.etiquette)}</span></div>
     <h2 class="tf kn-titre">${titreEquilibre(slide.titre)}</h2>
     <div class="kn-ecrans">${ecran(captures.depot, "01", slide.depot, "depot")}${ecran(captures.question, "02", slide.question, "question")}</div>
     <div class="kn-regles">
       <p class="kn-regle"><span class="kn-point"></span><span>${souligner(slide.rate)}</span></p>
       <p class="kn-regle"><span class="kn-point plein"></span><span>${souligner(slide.reussi)}</span></p>
     </div>
-    <div class="tf kn-bio">${echapper(langue.kairn.bio)}</div>
+    <div class="tf kn-bio">${echapper(produit.appel)}</div>
     <script>document.fonts.ready.then(() => {
       for (const t of document.querySelectorAll(".kn-tel")) {
         t.style.width = Math.round(t.getBoundingClientRect().height * 390 / 844) + "px";
@@ -209,11 +211,11 @@ function blocTier(slide) {
     </div>`;
 }
 
-function blocFin(slide, { plateUrl, langue }) {
+function blocFin(slide, { plateUrl, produit }) {
   return `<h2 class="tf fn-titre">${titreEquilibre(slide.titre)}</h2>
     <p class="fn-para">${souligner(slide.paragraphe)}</p>
-    <div class="tf fn-lien">${echapper(langue.kairn.bio)}</div>
-    <p class="mono fn-domaine">${echapper(langue.kairn.lienCourt)}</p>
+    <div class="tf fn-lien">${echapper(produit.appel)}</div>
+    <p class="mono fn-domaine">${echapper(produit.lien_court)}</p>
     <div class="fn-image">${plateUrl ? `<img src="${plateUrl}">` : ""}</div>`;
 }
 
@@ -221,17 +223,18 @@ function blocFin(slide, { plateUrl, langue }) {
  * HTML complet d'une slide science.
  * @param polices  CSS @font-face (fourni par rendu.mjs, polices embarquées en base64)
  * @param biblio   Map id → référence (pour la source courte affichée)
+ * @param produit  réglages de la slide produit (lib/produit.mjs, slideProduit) ; par défaut ceux de la langue
  */
-export function htmlSlideScience(slide, nomFormat, { plateUrl = null, langue, biblio, polices = "", captures = {} } = {}) {
+export function htmlSlideScience(slide, nomFormat, { plateUrl = null, langue, biblio, polices = "", captures = {}, produit = slideProduit("kairn", langue.code) } = {}) {
   const format = FORMATS_SCIENCE[nomFormat];
   if (!format) throw new Error(`format inconnu : ${nomFormat}`);
   LANG = langue.code;
   const corps =
     slide.type === "couverture" ? blocCouverture(slide, { plateUrl, langue }) :
     slide.type === "mecanisme" ? blocMecanisme(slide, { plateUrl, langue, biblio }) :
-    slide.type === "kairn" ? blocKairn(slide, { langue, captures }) :
+    estSlideProduit(slide) ? blocProduit(slide, { produit, captures }) :
     slide.type === "tier" ? (slide.style === "revue" ? blocTierRevue(slide, { langue, biblio }) : blocTier(slide)) :
-    blocFin(slide, { plateUrl, langue });
+    blocFin(slide, { plateUrl, produit });
   return `<!doctype html><html lang="${langue.code}"><head><meta charset="utf-8">
 <style>${polices}\n${feuilleStyle(format)}</style></head>
 <body><div class="slide">${corps}</div></body></html>`;

@@ -87,3 +87,27 @@ en:
     - reviews from users
     - free
     - subscription
+
+# Slide produit des carrousels science (lue au rendu, à la rédaction et au contrôle) : position (rang de la
+# slide dans le carrousel), et par langue l'étiquette, l'appel à l'action, le lien court de la dernière slide
+# et les captures (chemins relatifs à la banque d'assets, donnees/assets/kairn/). Une cible de compte.yaml peut
+# remplacer chacune de ces valeurs dans `cibles`. Le texte de la slide est rédigé par le modèle à partir de la
+# promesse de la cible (compte.yaml) et de ce qu'elle colle (`depots`). Captures de l'ancienne UI : à refaire
+# après la refonte.
+slide_produit:
+  position: 4
+  fr:
+    etiquette: KAIRN
+    appel: Lien en bio
+    lien_court: kairn.me/tt
+    captures:
+      depot: mobile/depot-colle/cours-histoire.png
+      question: mobile/question/mcq-faux.png
+  en:
+    etiquette: KAIRN
+    appel: Link in bio
+    lien_court: kairn.me/en/tt
+    captures:
+      depot: mobile/depot-colle/cours-biologie.en.png
+      question: mobile/question/mcq-faux.en.png
+  cibles: {}

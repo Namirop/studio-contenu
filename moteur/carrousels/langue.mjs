@@ -31,15 +31,8 @@ const Langue = z.object({
     etudesCitees: z.string().min(1),
     illustrations: z.string().min(1),
   }),
-  // Slide Kairn du type science. Captures : chemins relatifs à la banque d'assets (ASSETS_KAIRN, générée depuis
-  // l'app) ; null = pas encore de capture dans cette langue (repli sur le français, signalé).
-  kairn: z.object({
-    etiquette: z.string().min(1),
-    bio: z.string().min(1),
-    lienCourt: z.string().min(1), // lien court de la bio TikTok (redirige avec la source UTM)
-    captures: z.object({ depot: z.string().nullable(), question: z.string().nullable() }),
-  }),
-});
+  // La slide produit (étiquette, appel, lien court, captures) est réglée dans produit.yaml (lib/produit.mjs).
+}).strict();
 
 const cache = new Map();
 

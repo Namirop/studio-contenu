@@ -151,8 +151,11 @@ image et donne à la rédaction les sujets déjà traités.
   `comptes/kairn/da/DA.md` les décrit.
 - `comptes/kairn/voix/` : `regles-redaction.fr.md`, `regles-redaction.en.md` (la voix par langue),
   `regles-science.md` (structure et rigueur du type science), `exemples/memo/` (exemples validés).
-- `comptes/kairn/langues/<langue>.json` : lien, étiquettes, hashtags, captures de la slide produit
-  (lues dans `donnees/assets/kairn/`).
+- `comptes/kairn/langues/<langue>.json` : lien, étiquettes, hashtags.
+- Slide produit (type `produit`, `kairn` accepté en alias) : position, étiquette, appel à l'action, lien
+  court et captures (lues dans `donnees/assets/kairn/`) dans `comptes/kairn/regles/produit.yaml`,
+  `slide_produit`, par langue et remplaçables par cible. `--cible <id>` (une cible de `compte.yaml`)
+  donne au modèle le public, la promesse et ce que la cible colle ; un texte libre reste accepté.
 
 ## Registre des posts
 

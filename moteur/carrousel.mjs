@@ -18,7 +18,7 @@ import Anthropic from "@anthropic-ai/sdk";
 
 import { lireConfig, chargerEnv } from "./carrousels/config.mjs";
 import { creerBudget, usd } from "./carrousels/budget.mjs";
-import { validerCarrousel } from "./carrousels/gabarit.mjs";
+import { sansImage, validerCarrousel } from "./carrousels/gabarit.mjs";
 import { lireLangue, verifierType } from "./carrousels/langue.mjs";
 import { redigerCarrousel, consignesImages, insererAvantHashtags } from "./carrousels/redaction.mjs";
 import { chercherCandidates, declencherTelechargement, telechargerImage } from "./carrousels/images.mjs";
@@ -88,7 +88,7 @@ async function choisirImages(carrousel, ctx) {
   const dejaVues = chargerHistorique(RACINE, carrousel.langue);
   for (let i = 0; i < carrousel.slides.length; i++) {
     const slide = carrousel.slides[i];
-    if (["kairn", "tier"].includes(slide.type)) continue; // captures de l'app / grille : pas d'image
+    if (sansImage(slide)) continue; // captures de l'app / grille : pas d'image
     if (imageFournie(slide)) continue;
     const requetes = slide.image?.requetes || [];
     const commons = science ? slide.image?.commons || [] : [];
@@ -253,7 +253,7 @@ async function cmdRediger(opts) {
 // --- Sous-flux : consignes → images → fonds → rendu --------------------------------------------
 async function pipelineImages(carrousel, dossier, ctx, { description, formats }) {
   const aDesRequetes = (s) => s.image?.requetes?.length || s.image?.commons?.length;
-  if (carrousel.slides.some((s) => !["kairn", "tier"].includes(s.type) && !imageFournie(s) && !aDesRequetes(s))) {
+  if (carrousel.slides.some((s) => !sansImage(s) && !imageFournie(s) && !aDesRequetes(s))) {
     console.log("Consignes visuelles + requêtes…");
     await consignesImages(carrousel, ctx);
   }
@@ -277,7 +277,7 @@ async function cmdImages(opts) {
   if (dryRun) {
     const e = ctx.config.couts.estimationsUsd;
     const nbSlides = carrousel.slides.length;
-    const consignes = carrousel.slides.some((s) => !["kairn", "tier"].includes(s.type) && !(s.image?.requetes?.length || s.image?.commons?.length)) ? e.redaction : 0;
+    const consignes = carrousel.slides.some((s) => !sansImage(s) && !(s.image?.requetes?.length || s.image?.commons?.length)) ? e.redaction : 0;
     const total = consignes + e.classementParSlide * nbSlides;
     console.log(`[dry-run] ${consignes ? "consignes + " : ""}classement (${nbSlides} slides) ≈ ${usd(total)} (plafond ${usd(ctx.budget.plafond)}).`);
     console.log("[dry-run] aucune recherche, aucun rendu.");
@@ -304,7 +304,7 @@ async function cmdGenerer(opts) {
   mkdirSync(dossier, { recursive: true });
 
   const formats = formatsDe(opts, ctx.config);
-  const toutesImages = carrousel.slides.every((s) => ["kairn", "tier"].includes(s.type) || (s.image?.chemin && existsSync(s.image.chemin)));
+  const toutesImages = carrousel.slides.every((s) => sansImage(s) || (s.image?.chemin && existsSync(s.image.chemin)));
   if (toutesImages) {
     // Rendu direct : toutes les photos sont déjà fournies (chemins locaux).
     if (opts["dry-run"]) { console.log("[dry-run] rendu direct, aucun appel payant."); return; }
@@ -314,7 +314,7 @@ async function cmdGenerer(opts) {
   }
   if (opts["dry-run"]) {
     const e = ctx.config.couts.estimationsUsd;
-    const consignes = carrousel.slides.some((s) => !["kairn", "tier"].includes(s.type) && !(s.image?.requetes?.length || s.image?.commons?.length)) ? e.redaction : 0;
+    const consignes = carrousel.slides.some((s) => !sansImage(s) && !(s.image?.requetes?.length || s.image?.commons?.length)) ? e.redaction : 0;
     console.log(`[dry-run] ${consignes ? "consignes + " : ""}classement (${carrousel.slides.length} slides) ≈ ${usd(consignes + e.classementParSlide * carrousel.slides.length)}.`);
     return;
   }

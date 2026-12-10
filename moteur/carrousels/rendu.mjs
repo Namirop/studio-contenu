@@ -14,6 +14,8 @@ import { htmlSlideScience } from "./rendu-science.mjs";
 import { lireLangue } from "./langue.mjs";
 import { chargerReferences } from "./references.mjs";
 import { ASSETS_KAIRN, POLICES as DOSSIER_POLICES } from "../lib/chemins.mjs";
+import { slideProduit } from "../lib/produit.mjs";
+import { estSlideProduit } from "./gabarit.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..");
@@ -50,16 +52,16 @@ const brLignes = (v) => enLignes(v).map(echapper).join("<br>");
 const ASSETS = ASSETS_KAIRN;
 
 /**
- * Captures de la slide Kairn (dépôt, question) en data URL, dans la langue du carrousel.
- * Capture absente dans cette langue → repli sur le français, signalé (à ne pas publier tel quel).
+ * Captures de la slide produit (dépôt, question) en data URL, réglées par produit.yaml pour la langue et la cible.
+ * Capture absente → repli sur la capture française par défaut, signalé (à ne pas publier tel quel).
  */
-export function capturesKairn(langue) {
-  const fr = lireLangue(RACINE, "fr").kairn.captures;
+export function capturesProduit(produit, codeLangue) {
+  const fr = slideProduit("kairn", "fr").captures;
   const out = {};
   for (const cle of ["depot", "question"]) {
-    let rel = langue.kairn.captures[cle];
+    let rel = produit.captures[cle];
     if (!rel || !existsSync(join(ASSETS, rel))) {
-      console.warn(`  ! slide Kairn : capture « ${cle} » absente en ${langue.code}${rel ? ` (${rel})` : ""} — repli sur la capture française, à remplacer avant publication.`);
+      console.warn(`  ! slide produit : capture « ${cle} » absente en ${codeLangue}${rel ? ` (${rel})` : ""} — repli sur la capture française, à remplacer avant publication.`);
       rel = fr[cle];
     }
     const chemin = rel && join(ASSETS, rel);
@@ -179,7 +181,8 @@ export async function rendreCarrousel(carrousel, { formats = ["tiktok", "instagr
   const langue = lireLangue(RACINE, carrousel.langue || "fr");
   const science = carrousel.gabarit === "science";
   const biblio = science ? chargerReferences(RACINE) : null;
-  const captures = science && carrousel.slides.some((s) => s.type === "kairn") ? capturesKairn(langue) : {};
+  const produit = slideProduit("kairn", langue.code, carrousel.cible);
+  const captures = science && carrousel.slides.some(estSlideProduit) ? capturesProduit(produit, langue.code) : {};
   const fichiers = [];
   const navigateur = await chromium.launch();
   try {
@@ -194,7 +197,7 @@ export async function rendreCarrousel(carrousel, { formats = ["tiktok", "instagr
         const platePath = plaques[nomFormat]?.[i] ?? plaques.tous?.[i] ?? slide.image?.chemin ?? null;
         const plateUrl = platePath && existsSync(platePath) ? imageDataUrl(platePath) : null;
         const html = science
-          ? htmlSlideScience(slide, nomFormat, { plateUrl, langue, biblio, polices: policesCss(), captures })
+          ? htmlSlideScience(slide, nomFormat, { plateUrl, langue, biblio, polices: policesCss(), captures, produit })
           : htmlSlide(slide, format, { plateUrl, traitement: trait, etiquettes: langue.etiquettes, lang: langue.code });
         await page.setContent(html, { waitUntil: "load" });
         await page.evaluate(() => document.fonts.ready);
