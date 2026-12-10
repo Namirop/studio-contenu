@@ -73,9 +73,6 @@ u{text-decoration:underline;text-decoration-color:${C.souligne};text-decoration-
 .encart.gauche{align-items:flex-start;}
 .encart img{width:${PHOTO.largeur}px;flex:1 1 auto;min-height:0;max-height:${PHOTO.hauteurMax}px;object-fit:cover;
   display:block;outline:1px solid ${C.filet};outline-offset:-1px;}
-.source{${bloc(T.mecanisme.source)}color:${C.gris};margin-top:16px;width:${PHOTO.largeur}px;}
-.encart.droite .source{text-align:right;}
-.source b{font-weight:600;color:${C.encre};white-space:nowrap;} /* une référence ne se coupe jamais */
 
 /* Kairn : deux écrans de l'appli côte à côte, leurs légendes, la règle raté / réussi, le lien en bio. */
 .kn-titre{${bloc(T.mecanisme.titre)}margin-top:30px;}
@@ -123,8 +120,6 @@ u{text-decoration:underline;text-decoration-color:${C.souligne};text-decoration-
 .tr-table td.n{width:200px;font-style:italic;}
 .tr-table .it{padding:2px 0;}
 .tr-table tr.vide td{color:${C.gris};font-style:italic;}
-.tr-source{${bloc(T.mecanisme.source)}color:${C.gris};margin-top:18px;text-align:right;}
-.tr-source b{font-weight:600;color:${C.encre};white-space:nowrap;}
 
 /* Fin */
 .fn-titre{${bloc(T.fin.titre)}}
@@ -153,16 +148,15 @@ function blocCouverture(slide, { plateUrl, langue }) {
     <p class="cv-mention">${echapper(langue.science.mention)}</p>`;
 }
 
-function blocMecanisme(slide, { plateUrl, langue, biblio }) {
+// Les références restent dans slides.json (slide.refs) et dans la légende du post ; elles ne s'affichent plus sur
+// les slides : l'étiquette « études à l'appui » de la couverture suffit (rapport du rejeu du 10/12).
+function blocMecanisme(slide, { plateUrl }) {
   const cote = slide.numero % 2 === 1 ? "droite" : "gauche";
-  const refs = (slide.refs || []).map((id) => biblio?.get(id)?.court || id);
-  const libelle = refs.length > 1 ? langue.science.sources : langue.science.source;
   return `<div class="mono etiquette"><span class="pastille">${String(slide.numero).padStart(2, "0")}</span><span>${echapper(slide.nom)}</span></div>
     <h2 class="tf mc-titre">${titreEquilibre(slide.titre)}</h2>
     <p class="mc-corps">${souligner(slide.corps)}</p>
     <div class="encart ${cote}">
       ${plateUrl ? `<img src="${plateUrl}">` : ""}
-      <p class="mono source">${echapper(libelle)} · ${refs.map((r) => `<b>${echapper(r)}</b>`).join(" · ")}</p>
     </div>`;
 }
 
@@ -190,15 +184,13 @@ function blocProduit(slide, { produit, captures = {} }) {
 // Teintes des rangs, de la maîtrise (lichen) au bas du classement (papier le plus clair).
 const TEINTES = ["#9fc22e", "#86b7f0", "#b3cfda", "#cfe3ec", "#e4eff2", "#eef5f7"];
 
-function blocTierRevue(slide, { langue, biblio }) {
+function blocTierRevue(slide, { langue }) {
   const cols = langue.science.tableau;
   const ligne = (r) => `<tr><td class="r">${echapper(r.rang)}</td><td class="n">${r.note ? echapper(r.note) : ""}</td>
       <td>${r.items.map((x) => `<div class="it">${echapper(x)}</div>`).join("")}</td></tr>`;
-  const refs = (slide.refs || []).slice(0, 1).map((id) => biblio?.get(id)?.court || id);
   return `<h2 class="tf tl-titre">${titreEquilibre(slide.titre)}</h2>
     <table class="tr-table"><thead><tr>${cols.map((c) => `<th>${echapper(c)}</th>`).join("")}</tr></thead>
-      <tbody>${slide.rangs.map(ligne).join("")}<tr class="vide"><td class="r">?</td><td class="n"></td><td>${echapper(slide.case)}</td></tr></tbody></table>
-    ${refs.length ? `<p class="mono tr-source">${echapper(langue.science.source)} · ${refs.map((r) => `<b>${echapper(r)}</b>`).join(" · ")}</p>` : ""}`;
+      <tbody>${slide.rangs.map(ligne).join("")}<tr class="vide"><td class="r">?</td><td class="n"></td><td>${echapper(slide.case)}</td></tr></tbody></table>`;
 }
 
 function blocTier(slide) {
@@ -223,19 +215,18 @@ function blocFin(slide, { plateUrl, produit, lien }) {
 /**
  * HTML complet d'une slide science.
  * @param polices  CSS @font-face (fourni par rendu.mjs, polices embarquées en base64)
- * @param biblio   Map id → référence (pour la source courte affichée)
  * @param produit  réglages de la slide produit (lib/produit.mjs, slideProduit) ; par défaut ceux de la langue
  * Le lien court de la dernière slide est celui du canal du format (tiktok → /tt, instagram → /ig).
  */
-export function htmlSlideScience(slide, nomFormat, { plateUrl = null, langue, biblio, polices = "", captures = {}, produit = slideProduit("kairn", langue.code) } = {}) {
+export function htmlSlideScience(slide, nomFormat, { plateUrl = null, langue, polices = "", captures = {}, produit = slideProduit("kairn", langue.code) } = {}) {
   const format = FORMATS_SCIENCE[nomFormat];
   if (!format) throw new Error(`format inconnu : ${nomFormat}`);
   LANG = langue.code;
   const corps =
     slide.type === "couverture" ? blocCouverture(slide, { plateUrl, langue }) :
-    slide.type === "mecanisme" ? blocMecanisme(slide, { plateUrl, langue, biblio }) :
+    slide.type === "mecanisme" ? blocMecanisme(slide, { plateUrl }) :
     estSlideProduit(slide) ? blocProduit(slide, { produit, captures }) :
-    slide.type === "tier" ? (slide.style === "revue" ? blocTierRevue(slide, { langue, biblio }) : blocTier(slide)) :
+    slide.type === "tier" ? (slide.style === "revue" ? blocTierRevue(slide, { langue }) : blocTier(slide)) :
     blocFin(slide, { plateUrl, produit, lien: lienCourt("kairn", nomFormat, langue.code) });
   return `<!doctype html><html lang="${langue.code}"><head><meta charset="utf-8">
 <style>${polices}\n${feuilleStyle(format)}</style></head>

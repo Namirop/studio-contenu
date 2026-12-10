@@ -20,7 +20,7 @@ soulignés, une photo en encart (jamais en fond), un cerveau en couverture.
 
 Adapté à Kairn (`lib/da-science.mjs`, qui fait foi) : papier bleu-blanc, encre bleu nuit,
 soulignement et pastille en bleu clair de l'accent Kairn, polices Kairn (Bricolage / Satoshi / Geist Mono),
-gravure anatomique ancienne fondue dans la page plutôt qu'une IRM en vignette, et **la source
-de chaque slide affichée en pied de photo** (là où les inspirations se contentent de « neuroscience
-backed »). Titres en sentence case (règle Kairn) plutôt qu'en minuscules. Pas de chiffres
+gravure anatomique ancienne fondue dans la page plutôt qu'une IRM en vignette. Comme les
+inspirations, une étiquette « études à l'appui » sur la couverture et aucune source sur les slides
+(décision du 10/12, après le rejeu) ; les références sont citées dans la légende du post. Titres en sentence case (règle Kairn) plutôt qu'en minuscules. Pas de chiffres
 « in one study, more than doubled » sans source : seuls les chiffres de la bibliographie passent.

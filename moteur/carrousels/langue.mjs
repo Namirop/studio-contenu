@@ -20,7 +20,7 @@ const Langue = z.object({
   regles: z.string().min(1),
   lien: z.string().min(1),
   etiquettes: z.object({ technique: z.string().min(1), reflexe: z.string().min(1) }),
-  science: z.object({ mention: z.string().min(1), source: z.string().min(1), sources: z.string().min(1),
+  science: z.object({ mention: z.string().min(1),
     tableau: z.array(z.string().min(1)).length(3) }), // en-tête de la tier list « revue »
   description: z.object({
     hashtags: z.object({

@@ -180,18 +180,19 @@ test("description : la ligne des études s'insère avant les hashtags", () => {
   assert.equal(enLigne, "Question? Mine is X.\n\nStudies cited: A, 2006.\n\n#studytok #memory");
 });
 
-test("rendu science : soulignés échappés, lien et mention de la langue", () => {
+test("rendu science : soulignés échappés, lien et mention de la langue, aucune référence sur les slides", () => {
   assert.equal(souligner("a *b & c* d <x>"), "a <u>b &amp; c</u> d &lt;x&gt;");
   assert.equal(souligner("demande-toi *bien*"), '<span style="white-space:nowrap">demande-toi</span> <u>bien</u>');
   const en = lireLangue(RACINE, "en");
   const c = validerCarrousel(science([meca(1), meca(2), meca(3)]));
-  const fin = htmlSlideScience(c.slides.at(-1), "tiktok", { langue: en, biblio: chargerReferences(RACINE) });
+  const fin = htmlSlideScience(c.slides.at(-1), "tiktok", { langue: en });
   assert.match(fin, /kairn\.me\/en/);
   assert.match(fin, /lang="en"/);
   const cover = htmlSlideScience(c.slides[0], "instagram", { langue: en });
   assert.match(cover, /with the studies behind it/);
-  const m = htmlSlideScience(c.slides[1], "tiktok", { langue: en, biblio: chargerReferences(RACINE) });
-  assert.match(m, /Roediger &amp; Karpicke, 2006/);
+  const m = htmlSlideScience(c.slides[1], "tiktok", { langue: en });
+  assert.ok(c.slides[1].refs.length, "les références restent dans le JSON");
+  assert.doesNotMatch(m, /Roediger|Karpicke|2006|SOURCE/);
 });
 
 test("sorties : rangées par langue, slug sans accents", () => {

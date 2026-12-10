@@ -12,7 +12,6 @@ import {
 } from "./da.mjs";
 import { htmlSlideScience } from "./rendu-science.mjs";
 import { lireLangue } from "./langue.mjs";
-import { chargerReferences } from "./references.mjs";
 import { ASSETS_KAIRN, POLICES as DOSSIER_POLICES } from "../lib/chemins.mjs";
 import { slideProduit } from "../lib/produit.mjs";
 import { estSlideProduit } from "./gabarit.mjs";
@@ -180,7 +179,6 @@ export async function rendreCarrousel(carrousel, { formats = ["tiktok", "instagr
   const trait = traitementDe(traitement);
   const langue = lireLangue(RACINE, carrousel.langue || "fr");
   const science = carrousel.gabarit === "science";
-  const biblio = science ? chargerReferences(RACINE) : null;
   const produit = slideProduit("kairn", langue.code, carrousel.cible);
   const captures = science && carrousel.slides.some(estSlideProduit) ? capturesProduit(produit, langue.code) : {};
   const fichiers = [];
@@ -197,7 +195,7 @@ export async function rendreCarrousel(carrousel, { formats = ["tiktok", "instagr
         const platePath = plaques[nomFormat]?.[i] ?? plaques.tous?.[i] ?? slide.image?.chemin ?? null;
         const plateUrl = platePath && existsSync(platePath) ? imageDataUrl(platePath) : null;
         const html = science
-          ? htmlSlideScience(slide, nomFormat, { plateUrl, langue, biblio, polices: policesCss(), captures, produit })
+          ? htmlSlideScience(slide, nomFormat, { plateUrl, langue, polices: policesCss(), captures, produit })
           : htmlSlide(slide, format, { plateUrl, traitement: trait, etiquettes: langue.etiquettes, lang: langue.code });
         await page.setContent(html, { waitUntil: "load" });
         await page.evaluate(() => document.fonts.ready);

@@ -117,8 +117,8 @@ Gabarit à part, tiré de la famille « science-editorial » des inspirations
   puis la mention de la langue (« (études à l'appui) ») en Satoshi 30 px gris.
 - **Mécanisme** : pastille « 01 » + nom du mécanisme en Geist Mono 23 px capitales → titre
   Bricolage 66 px / 600 → corps Satoshi 36 px, mots `*soulignés*` d'un trait lime de 0.22 em →
-  photo en encart de 700 px de large (alternée droite / gauche, hauteur 300 à 700 px) → source en
-  Geist Mono 21 px sous la photo (« SOURCE · Roediger & Karpicke, 2006 »).
+  photo en encart de 700 px de large (alternée droite / gauche, hauteur 300 à 700 px). Pas de
+  source sur la slide : les références restent dans `slides.json` et dans la légende du post.
 - **Fin** : titre 66 px, phrase Kairn 36 px, lien en Bricolage 54 px / 800 sur un bandeau lime,
   photo en encart.
 - Titres : les lignes du JSON sont jointes et la coupe est équilibrée par le navigateur
