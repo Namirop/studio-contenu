@@ -21,7 +21,7 @@ import { creerBudget, usd } from "./carrousels/budget.mjs";
 import { sansImage, validerCarrousel } from "./carrousels/gabarit.mjs";
 import { cliDisponible } from "./lib/claude-cli.mjs";
 import { lireLangue, verifierType } from "./carrousels/langue.mjs";
-import { redigerCarrousel, consignesImages, insererAvantHashtags } from "./carrousels/redaction.mjs";
+import { redigerCarrousel, consignesImages, insererAvantHashtags, nombreSlides } from "./carrousels/redaction.mjs";
 import { chercherCandidates, declencherTelechargement, telechargerImage } from "./carrousels/images.mjs";
 import { chercherCommons, telechargerCommons } from "./carrousels/commons.mjs";
 import { classerCandidates } from "./carrousels/classement.mjs";
@@ -219,7 +219,7 @@ async function cmdRediger(opts) {
 
   if (dryRun) {
     const e = ctx.estimations; // 0 $ pour ce qui passe par claude -p (abonnement)
-    const nbSlides = nb + 2;
+    const nbSlides = nombreSlides(type, nb);
     const total = e.redaction + e.redaction + e.classementParSlide * nbSlides;
     console.log(`[dry-run] ${type}/${langue.code} : rédaction + consignes + classement (${nbSlides} slides) ≈ ${usd(total)} (plafond ${usd(ctx.budget.plafond)}).`);
     console.log("[dry-run] aucun appel effectué.");

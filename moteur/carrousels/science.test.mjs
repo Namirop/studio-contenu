@@ -11,7 +11,8 @@ import { lireLangue, verifierType } from "./langue.mjs";
 import { validerCarrousel } from "./gabarit.mjs";
 import { controlerScience, chargerReferences } from "./references.mjs";
 import { licenceAcceptee, versCandidate } from "./commons.mjs";
-import { ajouterEtudes } from "./redaction.mjs";
+import { ajouterEtudes, nombreSlides } from "./redaction.mjs";
+import { spawnSync } from "node:child_process";
 import { souligner, htmlSlideScience } from "./rendu-science.mjs";
 import { slug, dossierSortie } from "./sortie.mjs";
 import { cheminsCompte } from "../lib/chemins.mjs";
@@ -204,4 +205,16 @@ test("couverture animée : plan des fondus (offsets cumulés, boucle comprise)",
   const { planDuFondu } = await import("./animation.mjs");
   assert.deepEqual(planDuFondu(3, { tenue: 0.4, fondu: 0.3 }), { offsets: [0.4, 1.1], duree: 1.8 });
   assert.equal(planDuFondu(6, { tenue: 0.4, fondu: 0.3 }).duree, 3.9);
+});
+
+test("nombre de slides : science = points + couverture + produit + fin ; memo = points + couverture + fin", () => {
+  assert.equal(nombreSlides("science", 4), 7);
+  assert.equal(nombreSlides("science", 3), 6);
+  assert.equal(nombreSlides("memo", 4), 6);
+});
+
+test("dry-run de rediger : 7 slides annoncées pour un carrousel science de 4 points", () => {
+  const r = spawnSync(process.execPath, [fileURLToPath(new URL("../carrousel.mjs", import.meta.url)), "rediger", "--sujet", "test", "--type", "science", "--nb", "4", "--dry-run"], { encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /\(7 slides\)/);
 });

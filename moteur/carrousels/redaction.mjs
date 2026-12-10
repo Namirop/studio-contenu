@@ -39,10 +39,13 @@ export function exemplesScience(codeLangue) {
 
 const lireVoix = (fichier) => (existsSync(join(C.voix, fichier)) ? readFileSync(join(C.voix, fichier), "utf8") : "");
 
-const gabaritMemo = (langue, nb) => `Structure imposée (${nb + 2} slides) :
+/** Nombre de slides d'un carrousel de `nb` points : couverture + points + fin, plus la slide produit en science. */
+export const nombreSlides = (type, nb) => nb + (type === "science" ? 3 : 2);
+
+const gabaritMemo = (langue, nb) => `Structure imposée (${nombreSlides("memo", nb)} slides) :
 - slide 1 "couverture" : { "type":"couverture", "nombre":"${nb}", "titre":[<2-3 lignes>], "sous_titre":"<une ligne>" }
 - slides 2 à ${nb + 1} "technique" : { "type":"technique", "numero":<1..${nb}>, "instruction":[<1-2 lignes>], "reflexe":[<1-3 lignes>], "corps":"<2-3 phrases>" }
-- slide ${nb + 2} "fin" : { "type":"fin", "titre":[<3-4 lignes>], "ligne":"<une ligne>", "paragraphe":"<phrase sur Kairn>", "lien":"${langue.lien}" }
+- slide ${nombreSlides("memo", nb)} "fin" : { "type":"fin", "titre":[<3-4 lignes>], "ligne":"<une ligne>", "paragraphe":"<phrase sur Kairn>", "lien":"${langue.lien}" }
 Les tableaux = retours à la ligne voulus (coupe les lignes comme un designer, propre et lisible).`;
 
 /**
@@ -56,11 +59,11 @@ function gabaritScience(langue, nb, produit) {
   const apres = r < nb ? `\n- slides ${p + 1} à ${nb + 2} "mecanisme" #${r + 1} à #${nb} (même forme).` : "";
   const depot = produit.depot ? `tu colles ${produit.depot}` : "tu colles ton cours";
   const promesse = produit.promesse ? `\nPromesse de la slide produit pour cette cible (garde l'idée, écrite dans la langue du carrousel) : « ${produit.promesse} »` : "";
-  return `Structure imposée (${nb + 3} slides, dans cet ordre) :
+  return `Structure imposée (${nombreSlides("science", nb)} slides, dans cet ordre) :
 - slide 1 "couverture" : { "type":"couverture", "titre":[<1-3 lignes courtes>] }
 ${avant} : { "type":"mecanisme", "numero":<n>, "nom":"<nom court du mécanisme>", "titre":[<1-2 lignes>], "corps":"<2-3 phrases, 2 à 4 *mots soulignés*>", "refs":["<id de la bibliographie>", ...] } — le #${r} est le mécanisme que Kairn fait à ta place (se tester, revenir dessus au bon moment).
 - slide ${p} "produit" : { "type":"produit", "renvoi":${r}, "titre":[<« Kairn fait le #${r} à ta place. »>], "depot":"<légende courte : ${depot}>", "question":"<légende courte : il t'interroge dessus>", "rate":"<tu te trompes : la question revient plus tôt>", "reussi":"<tu as juste : elle revient plus tard>" }${apres}
-- slide ${nb + 3} "fin" : { "type":"fin", "titre":[<1-3 lignes>], "paragraphe":"<rappel Kairn en une phrase>", "lien":"${langue.lien}" }${promesse}`;
+- slide ${nombreSlides("science", nb)} "fin" : { "type":"fin", "titre":[<1-3 lignes>], "paragraphe":"<rappel Kairn en une phrase>", "lien":"${langue.lien}" }${promesse}`;
 }
 
 function consigneDescription(langue) {
