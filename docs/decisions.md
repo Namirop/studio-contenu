@@ -54,3 +54,9 @@ le message de commit ou le document cité.
 - 2026-12-10 — Banque d'assets de l'app classée irremplaçable jusqu'à la nouvelle banque d'après la refonte.
 - 2026-12-10 — Relevé des compteurs par URL : l'actor rend les posts « photo » (essai sur 3 URL /photo/, 3 sur 3) ; pas de repli sur la collecte de profil.
 - 2026-12-10 — Lien court de la dernière slide selon le canal (/ig, /en/ig sur Instagram) ; « gratuit » retiré des mots interdits.
+- 2026-12-10 — Bibliographie portée de 32 à 66 références pour couvrir les cibles langues, lecteurs et enregistreurs ; chaque DOI résolu par Crossref. Écartées : Sparrow et al. (2011), non reproduite ; Mueller & Oppenheimer (2014), réplications mitigées et thème « notes ».
+- 2026-12-10 — Cycle 1 : chaque compte Instagram republie le carrousel du compte TikTok de sa langue, le même jour. Le carré latin tourne donc sur deux lignes (fr, en) ; la règle « 3 canaux sur 4 » se lit par langue.
+- 2026-12-10 — Position de la slide produit testée en 3 contre 4, en alternance par jour ; le point 1 est toujours le geste que Kairn fait à la place du lecteur, pour que la slide 2 soit la même dans les deux cas.
+- 2026-12-10 — Type de couverture (promesse ou scène) porté au registre par les variantes `couverture-promesse` et `couverture-scene`, sans nouveau champ. Les « idées reçues… qui ont l'air vraies » sont rangées en scène.
+- 2026-12-10 — Sujet L7 (cartes de vocabulaire) retiré : il apprenait à mieux utiliser l'outil de concurrents. Aucun contenu de la cible langues ne parle de cartes ni de paquets.
+- 2026-12-10 — Couvertures françaises réécrites sans limite de 9 mots : la limite produisait des calques de l'anglais, d'où `docs/regles/redaction.md`.

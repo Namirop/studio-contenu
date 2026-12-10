@@ -8,6 +8,10 @@ whole file before it writes.
 **Write in English from the start. Never translate from French.** Think in American references
 and situations, taken from the target's scenes. If a sentence sounds like a translation, rewrite it.
 
+**The cover makes sense on its own, in two seconds**, to someone who has never seen the account:
+it names what it's about (your Spanish, a book, a tutorial, your saved posts). Write what a creator
+would actually say out loud.
+
 ## Voice (non-negotiable)
 
 - Talk to **one person**: "you". Not "students", not "everyone", not "we".

@@ -28,6 +28,7 @@ export const CARTE = {
     "moteur/lib/budget-projet.mjs", "moteur/carrousels/budget.mjs",
   ],
   "docs/regles/donnees.md": [".gitignore", "donnees/README.md", "moteur/outils/sauvegarde.mjs", "moteur/outils/donnees-check.mjs"],
+  "docs/regles/redaction.md": ["comptes/*/voix/", "moteur/carrousels/redaction.mjs"],
   "docs/decisions.md": [],
   "docs/a-faire.md": [],
   "PLAN-2026-12.md": [],
@@ -42,6 +43,7 @@ export const DOCS_TENUS = {
   "docs/regles/README.md": { maxLignes: 200, maxCaracteres: 120, auPresent: true },
   "docs/regles/couts.md": { maxLignes: 200, maxCaracteres: 120, auPresent: true },
   "docs/regles/donnees.md": { maxLignes: 200, maxCaracteres: 120, auPresent: true },
+  "docs/regles/redaction.md": { maxLignes: 200, maxCaracteres: 120, auPresent: true },
   "docs/a-faire.md": { maxLignes: 200, maxCaracteres: 120 },
 };
 

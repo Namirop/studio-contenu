@@ -4,6 +4,17 @@ Ces règles valent pour le texte des slides et pour la description. Elles sont t
 carrousels de référence (`exemples/séries.json`, `lecture.json`, `vocabulaire-anglais.json`).
 Le modèle de rédaction (Sonnet) les reçoit en entier avant d'écrire.
 
+## Langue (non négociable)
+
+- **Écris directement en français. Ne traduis jamais de l'anglais, ne calque aucune tournure
+  anglaise.** Si une phrase sonne comme une traduction, réécris-la.
+- Écris ce qu'un créateur français dirait à voix haute. Si la phrase ne se dit pas, elle ne s'écrit
+  pas (« c'est ce qui fait que ça reste », pas « cela pèse sur le long terme »).
+- **La couverture se comprend seule, en deux secondes**, par quelqu'un qui ne connaît pas le compte :
+  le sujet est nommé dans la phrase (l'anglais, un livre, un tuto, des vidéos enregistrées). C'est une
+  phrase entière ou une question, pas deux morceaux collés par deux-points. L'oral léger y est admis
+  (« t'as », « il sort pas »).
+
 ## Ton (non négociable)
 
 - **Tutoiement** partout. Tu parles à une personne, pas à une audience.
