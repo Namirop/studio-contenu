@@ -1,0 +1,192 @@
+---
+role: Démarrage, disposition du dépôt, commandes du moteur et des carrousels, index des docs.
+---
+
+# studio-contenu
+
+Outils locaux de production de contenu : veille sur les contenus qui marchent, analyse par projet,
+générateur de scripts, générateur de carrousels TikTok et Instagram, montage. Le système est pensé
+multi-comptes ; le seul compte en production aujourd'hui est Kairn.
+
+## Démarrage
+
+Prérequis : Node 22 ou plus, Python 3.10 ou plus (bibliothèque standard), `ffmpeg` et `ffprobe`
+dans le `PATH`.
+
+```bash
+cp commun/.env.example commun/.env       # puis renseigner les clés (noms et rôles dans le fichier)
+npm install --prefix moteur
+npm install --prefix kairn
+(cd kairn && npx playwright install chromium)
+node kairn/scripts/telecharger-polices.mjs   # polices locales du rendu, une fois
+npm test                                     # tests du moteur et des carrousels
+```
+
+## Disposition
+
+| Dossier | Contenu | Git |
+|---|---|---|
+| `moteur/` | veille, analyse par projet, générateur de scripts, outils | suivi |
+| `kairn/` | carrousels Kairn (code et données de compte), montage, lots de scripts | suivi, sorties hors git |
+| `commun/` | `.env` partagé (hors git), `.env.example`, banque de captures de l'app | `.env.example` seul |
+| `comptes/` | données de compte (rempli au lot 1) | suivi |
+| `savoir/` | base de savoir partagée, écrite par script (lot 2) | suivi |
+| `donnees/` | données lourdes, classées (lot 1) | hors git |
+| `docs/` | règles, journal des décisions, reste à faire | suivi |
+| `archive/` | docs de chantier clos et code retiré, par mois | suivi |
+
+Les scripts résolvent leurs chemins depuis leur propre emplacement. Un chemin qui traverse les
+dossiers de premier niveau passe par `moteur/lib/chemins.mjs`, seul module qui connaît cette
+disposition.
+
+## Clés
+
+Toutes dans `commun/.env`, documentées par nom, rôle et caractère obligatoire dans
+`commun/.env.example`. Ordre de chargement : variable d'environnement déjà posée, puis `.env` local du
+dossier lancé, puis `commun/.env`. L'app Kairn garde son propre `.env`.
+
+## Moteur
+
+Toutes les commandes se lancent depuis `moteur/`.
+
+### Veille
+
+Collecte les contenus d'acteurs proches et garde ceux qui réussissent ; n'écrit aucun contenu.
+
+- **Publicités Meta** (`lib/sources/meta-ads.mjs`) : gagnante si diffusée 60 jours ou plus, ou 30 jours
+  avec 3 variantes ou plus. Deux actors Apify, l'économique en principal, l'officiel en secours.
+- **TikTok organique** (`lib/sources/tiktok.mjs`) : gagnante si ses likes font 10 fois la moyenne du
+  créateur, ou ses vues 5 fois la médiane de ses 10 dernières vidéos.
+
+Chaîne : collecte (cache 3 jours) → tri pertinence et langue (Haiku) → regroupement par création →
+sélection → analyse des gagnants (Sonnet, vidéo mesurée par `video/analyser_video.py`) → rapport
+Markdown et CSV dans `rapports/`. Seuils, comptes, annonceurs et mots-clés : `config.json`.
+
+```bash
+node veille.mjs --dry-run          # aucun appel payant : volumes et coûts estimés
+node veille.mjs --collecte-seule   # collecte (payante), sélection, estimation, arrêt
+node veille.mjs                    # collecte, tri, analyse, rapport
+node veille.mjs --sans-analyse     # rapport sur la collecte, sans appel à Claude
+```
+
+Options : `--pays FR,US`, `--sources meta_ads,tiktok_organique`, `--forcer`, `--recollecter`,
+`--sans-video`. Une source s'ajoute par un module au contrat de `lib/sources/meta-ads.mjs`, déclaré
+dans `SOURCES` de `veille.mjs`.
+
+### Analyse par projet
+
+`banc.mjs` travaille sur un projet, `projets/<nom>/` : `config.json` (niche, comptes suivis,
+plafonds), `donnees/` (grille validée, collecte, analyses, bibliothèque, coûts), `rapports/`.
+Le projet par défaut est `kairn`.
+
+```bash
+node banc.mjs etat                      # état et budget du projet, sans appel
+node banc.mjs grille --projet <nom>     # dry-run ; --emettre pour dépenser
+```
+
+Un projet de type « format » (`"type": "format"`) passe par `node banc.mjs format --projet <nom>`
+(`lib/format.mjs`, `lib/format-suite.mjs`, `lib/format-rapport.mjs`).
+
+### Scripts face caméra
+
+```bash
+node veille.mjs scripts --dry-run       # générateur de lots de scripts (projet kairn)
+```
+
+Le générateur (`lib/generateur.mjs`, voix dans `projets/kairn/kairn.json`) écrit les lots lisibles dans
+`kairn/lots/`.
+
+### Tâche planifiée
+
+`scripts/installer-tache.ps1`, en PowerShell administrateur, installe la veille planifiée ;
+`scripts/planifie.cmd` fixe le `PATH` et journalise dans `donnees/journaux/`. Aucune tâche n'est
+installée aujourd'hui : elle revient au lot 2.
+
+## Carrousels
+
+Toutes les commandes se lancent depuis `kairn/`. Rédaction par Claude Sonnet, images Unsplash, Pexels
+ou Wikimedia Commons classées par Claude Haiku (vision), rendu HTML/CSS en PNG par Playwright.
+
+Deux paramètres indépendants :
+
+- `--lang fr|en` (défaut `fr`) : voix, lien, hashtags, historique et dossier de sortie par langue ;
+  le texte s'écrit dans la langue, jamais traduit ;
+- `--type memo|science` (défaut `memo`) : `memo` = photo plein cadre ; `science` = page claire, un
+  mécanisme de la mémoire par slide, chaque affirmation adossée à une bibliographie fermée.
+
+```bash
+node carrousel.mjs rediger --sujet "..." [--cible "..."] [--nb 4] [--lang en] [--type science]
+node carrousel.mjs images "sorties/<langue>/<dossier>"         # images + rendu du texte validé
+node carrousel.mjs generer mon-texte.json                       # texte fourni → images si besoin + rendu
+node carrousel.mjs remplacer "sorties/<langue>/<dossier>" --slide 3 --candidate 2
+node carrousel.mjs animer "sorties/<langue>/<dossier>" --irm     # couverture animée TikTok
+```
+
+`rediger` s'arrête après le texte pour validation ; `--continuer` enchaîne. Si chaque slide a déjà
+une image locale, `generer` rend sans appel payant. Options communes : `--formats tiktok,instagram`,
+`--dry-run`, `--forcer` (passe outre le contrôle de rigueur, à éviter).
+
+### Sortie
+
+`kairn/sorties/<langue>/AAAA-MM-JJ-<sujet>/` : `tiktok/` et `instagram/` (les PNG), `slides.json`
+(état complet), `description.txt` (légende), `sources.md` (type science), `credits.txt`,
+`planche.html` (slides et candidates), `fonds/`. L'historique par langue
+(`kairn/donnees/<langue>/`) empêche de réutiliser une image et donne à la rédaction les sujets déjà
+traités.
+
+### Rigueur du type science
+
+- `science/references.json` est une bibliographie fermée : ce que chaque référence établit, ses
+  limites, ses seuls chiffres citables. `node scripts/verifier-references.mjs` vérifie les DOI
+  auprès de Crossref.
+- `lib/references.mjs` refuse une référence inconnue, un chiffre hors bibliographie, un neuromythe,
+  et signale une slide produit mal placée. Une erreur relance la rédaction et bloque `images`.
+- Le contrôle est mécanique : la relecture de `sources.md` reste obligatoire avant publication.
+- Images de couverture : Wikimedia Commons (domaine public, CC0, CC BY ; CC BY-SA exclu), jamais
+  d'image générée.
+
+### Direction artistique et rédaction
+
+- `lib/da.mjs` et `lib/da-science.mjs` font foi pour les couleurs, polices et tailles ;
+  `exemples/DA.md` les décrit.
+- `regles-redaction.fr.md`, `regles-redaction.en.md` : la voix par langue ; `regles-science.md` :
+  structure et rigueur du type science.
+- `langues/<langue>.json` : lien, étiquettes, hashtags, captures de la slide produit (lues dans
+  `commun/assets/`).
+
+## Montage
+
+`kairn/montage/` : dérush et transcription d'une vidéo face caméra (`transcrire.mjs`, Groq),
+composition Remotion (`montage/remotion/`). Le code de montage images + voix repris de projets
+archivés attend son intégration dans `moteur/montage/a-integrer/`.
+
+## Tests et contrôles
+
+```bash
+npm test             # tests du moteur puis des carrousels
+npm run docs:check   # docs : en-tête role:, chemins cités, scripts npm cités, budgets de lignes
+```
+
+## Docs
+
+| Doc | Rôle |
+|---|---|
+| `CLAUDE.md` | aiguillage des sessions Claude |
+| `docs/regles/README.md` | comment tenir les règles, et leur index |
+| `docs/regles/couts.md` | plafonds de coût et dry-run |
+| `docs/regles/donnees.md` | classes de données, ce qui est suivi ou non |
+| `docs/decisions.md` | une ligne datée par décision |
+| `docs/a-faire.md` | une ligne par reste à faire |
+| `PLAN-2026-12.md` | plan d'exécution en cours, validé |
+| `CADRAGE-2026-12.md`, `DIAGNOSTIC-2026-12.md` | décisions et état des lieux de décembre |
+
+### Code tiers
+
+`moteur/video/vendor/claude-video/` reprend sans modification trois fichiers de
+[bradautomates/claude-video](https://github.com/bradautomates/claude-video) sous licence MIT, dont le
+fichier `LICENSE` est conservé à côté.
+
+## Licence
+
+Code propriétaire, `UNLICENSED`. Toute réutilisation est soumise à autorisation préalable de
+l'auteur. Le code tiers ci-dessus garde sa propre licence.

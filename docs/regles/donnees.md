@@ -1,0 +1,33 @@
+---
+role: Classes de données du studio, ce que git suit, ce qui part en sauvegarde.
+---
+
+# Données
+
+## Quatre classes
+
+| Classe | Règle | Exemples |
+|---|---|---|
+| jetable | supprimable sans préavis | rendus intermédiaires, journaux d'essai |
+| régénérable gratuitement | une commande locale la refait | `node_modules`, polices, modèles téléchargés |
+| régénérable en payant | la refaire coûte des appels | collectes brutes, caches des modèles |
+| irremplaçable | aucune commande ne la refait | rushs, sorties publiées, registre des posts |
+
+L'irremplaçable léger (registres, relevés, sujets, bilans) est suivi par git. L'irremplaçable lourd et
+le régénérable payant restent hors git et partent en sauvegarde.
+
+## Ce que git ne suit pas
+
+- les secrets : tout fichier `.env`, seuls les `.env.example` sont suivis ;
+- les médias : vidéos, images téléchargées, sorties rendues, banque de captures (`commun/assets/`,
+  manifeste excepté) ;
+- les dépendances et les caches ;
+- `donnees/`, sauf son `README.md`.
+
+Le détail est dans `.gitignore`, rangé en blocs qui disent pourquoi. Aucun fichier suivi ne dépasse
+5 Mo.
+
+## Dossier `donnees/`
+
+Destination des données lourdes à partir du lot 1. Chaque sous-dossier porte un fichier `CLASSE` qui
+contient un des quatre mots : `jetable`, `regenerable-gratuit`, `regenerable-payant`, `irremplacable`.

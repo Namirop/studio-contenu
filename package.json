@@ -9,6 +9,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "npm test --prefix moteur && npm test --prefix kairn"
+    "test": "npm test --prefix moteur && npm test --prefix kairn",
+    "docs:check": "node moteur/outils/docs-check.mjs"
   }
 }

@@ -1,14 +1,60 @@
-# studio-contenu
+---
+role: Aiguillage des sessions Claude dans studio-contenu — où lire avant de toucher quoi, et les règles qui valent partout.
+---
 
-Dépôt privé de production de contenu (ex `Desktop/kairn/contenu`, rangé le 07/10/2026). L'app Kairn est
-un dépôt séparé dans `Desktop/kairn` : ne pas y toucher depuis ici.
+# studio-contenu — aiguillage
 
-| Dossier | Rôle | Lancer Claude Code ici pour… |
-|---|---|---|
-| `moteur/` | Veille (Meta Ads, TikTok) et moteur d'analyse multi-projets, toujours avec `--projet <nom>` (`kairn`, `lapiedetective`). Tâche planifiée `kairn-veille`. | la veille hebdo, une analyse de format, les scripts Kairn |
-| `kairn/` | Production Kairn : carrousels (`carrousel.mjs`, `--lang fr|en`, `--type memo|science`), lots de scripts tournés (`lots/`). | un carrousel, un lot de scripts |
-| `lapiedetective/` | Production de la chaîne La Pie Détective : images, vérif, voix, montage. | une nouvelle vidéo de la pie |
-| `commun/` | `.env` partagé (clés API) et assets. Jamais versionné, seul `.env.example` l'est. | — |
+Dépôt privé de production de contenu (remote `Namirop/studio-contenu`). L'app Kairn est un dépôt séparé,
+`Desktop/kairn` : ne pas y toucher depuis ici. Démarrage, commandes et disposition : `README.md`.
 
-Chaque dossier a son `CLAUDE.md` (sauf `commun/`) et son `package.json` ; `npm install` dans chacun.
-Les scripts résolvent leurs chemins depuis leur propre emplacement et lisent les clés dans `../commun/.env`.
+## Tu touches… lis d'abord
+
+| Tu touches… | Lis d'abord |
+|---|---|
+| la veille (`moteur/veille.mjs`, `moteur/lib/sources/`) | `README.md` § Moteur, `docs/regles/couts.md` |
+| l'analyse par projet (`moteur/banc.mjs`, `moteur/projets/`) | `README.md` § Moteur, `docs/regles/couts.md` |
+| les scripts face caméra (`veille.mjs scripts`, `moteur/lib/generateur.mjs`) | `README.md` § Moteur |
+| un carrousel (`kairn/carrousel.mjs`, `kairn/lib/`) | `README.md` § Carrousels, `kairn/regles-redaction.<langue>.md` |
+| un carrousel science | en plus : `kairn/regles-science.md`, `kairn/science/references.json` |
+| le montage (`kairn/montage/`, `moteur/montage/a-integrer/`) | `moteur/montage/a-integrer/README.md` |
+| un chemin entre dossiers (`commun/`, `kairn/`, `moteur/`) | `moteur/lib/chemins.mjs` : seul endroit qui le connaît |
+| des clés API | `commun/.env.example` (noms et rôles) ; jamais le `.env` lui-même |
+| des données lourdes, la sauvegarde | `docs/regles/donnees.md` |
+| un doc | `docs/regles/README.md`, puis `npm run docs:check` |
+| le plan en cours | `PLAN-2026-12.md` (validé), `CADRAGE-2026-12.md`, `DIAGNOSTIC-2026-12.md` |
+
+L'histoire des décisions est dans `docs/decisions.md` ; ce qui reste à faire, dans `docs/a-faire.md`.
+Les anciens mémos (`moteur/`, `kairn/`, La Pie) sont dans `archive/2026-10/claude/` : à lire pour retrouver un
+pourquoi, jamais pour une règle en vigueur.
+
+## Règles qui valent partout
+
+1. Aucune valeur de secret affichée, copiée ni commitée. Pour savoir si une clé existe, lire son **nom** seulement.
+2. Tout appel payant passe d'abord par son `--dry-run` chiffré, sous le plafond de `docs/regles/couts.md`.
+3. Rien de destructif (suppression, déplacement de gros dossier, réécriture d'historique) sans accord écrit de
+   Romain dans la session.
+4. Médias, sorties, caches et données lourdes restent hors git (`docs/regles/donnees.md`).
+5. Rien de nouveau codé en dur pour Kairn : niche, cibles, DA, voix, liens et mots-clés sont des données de compte.
+6. Un déplacement de fichier suivi se fait par `git mv`, un commit par déplacement.
+7. Le premier mois, Romain valide chaque lot de contenus avant publication.
+
+## Carrousels : lire une demande
+
+| Romain dit… | Option |
+|---|---|
+| « les carrousels anglais », « en », « US », « le compte anglais » | `--lang en` |
+| « fr », « français », rien sur la langue | `--lang fr` (défaut) |
+| « science », « avec les études » | `--type science` |
+| rien sur le type | `--type memo` (défaut) |
+
+Flux : `rediger` → relecture de Romain (texte, et `sources.md` pour le type science) → `images` → revue de
+`planche.html` → `remplacer` si besoin. Le texte anglais s'écrit en anglais, jamais traduit du français.
+La slide produit montre des captures de l'app : la banque d'assets est à refaire après la refonte de l'UI
+(rappel dans `CLAUDE.local.md`).
+
+## Git
+
+- Commits directs sur `main`, en français, au format `type(portée): message`. Une branche seulement pour un
+  déplacement risqué.
+- Pousser sur `origin` à la fin de chaque étape.
+- Avant de commiter : `npm test` à la racine (moteur et carrousels), `npm run docs:check` si un doc a bougé.

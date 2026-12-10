@@ -1,0 +1,51 @@
+---
+role: Journal des décisions du studio et des options écartées, une ligne datée par entrée, la plus récente en bas.
+---
+
+# Décisions
+
+Une ligne par décision ou option écartée : date, décision, raison en quelques mots. Le détail va dans
+le message de commit ou le document cité.
+
+## Cible et angles (reconstitué par `DIAGNOSTIC-2026-12.md` §3.3)
+
+- 2026-08-11 — Angle « développeurs » abandonné : Kairn est généraliste, « pour retenir n'importe quoi ».
+- 2026-09-25 — Veille : langues validées par deux sources ; lecteurs non tranché ; étudiants gardés.
+- 2026-09-29 — Niche large : retenir ce qu'on apprend, segmentée par le geste (révision, langues, lecture,
+  autoformation, culture générale).
+- 2026-10-01 — Grosse passe (582 contenus) : culture générale écartée du générateur (public de divertissement).
+- 2026-10-03 — Générateur de scripts réglé sur 2 révision, 2 langues, 1 mémoire ; format face caméra.
+- 2026-10-09 — Compte TikTok anglais (cible États-Unis) et type de carrousel « science ».
+- 2026-10-12 — Slide produit déplacée en 4ᵉ position : à 5 000 vues, aucune inscription avec Kairn en fin.
+- 2026-10-14 — Couvertures « figure de revue », plus de 3D : les posts 3D ont moins pris.
+- 2026-10-15 — Un sujet se recycle après quelques jours, avec une autre structure ou un autre visuel.
+- 2026-10-19 — Retour au cadre « 4 erreurs / mythes », couverture = promesse sans la réponse.
+
+## Cadrage de décembre (`CADRAGE-2026-12.md`)
+
+- 2026-12-09 — Étudiants mis de côté ; trois sous-cibles en test : langues, lecteurs, enregistreurs.
+- 2026-12-09 — Critère de jugement : visites et inscriptions pour 1 000 vues ; les vues seules ne décident rien.
+- 2026-12-09 — TikTok FR et EN gardés en compte non Business ; comptes Instagram créés en plus.
+- 2026-12-09 — La Pie Détective, `voix-off-bd` et `x-radar` hors périmètre ; La Pie archivée après extraction.
+- 2026-12-09 — Architecture cible en trois zones : `moteur/`, `savoir/`, `comptes/`, plus `donnees/` hors git.
+
+## Plan de décembre (`PLAN-2026-12.md`, validé le 2026-12-10)
+
+- 2026-12-10 — Le dossier garde le nom `studio-contenu` : le renommer casse mémoires et scripts sans gain.
+- 2026-12-10 — `moteur/lib/` reste à plat : redistribuer 92 fichiers d'un coup n'apporte rien.
+- 2026-12-10 — Calendrier en carré latin sur 4 canaux ; aucune décision sur la cible avant 2 rotations.
+- 2026-12-10 — Attribution par compteurs quotidiens agrégés seulement, sans colonne par session ni utilisateur.
+- 2026-12-10 — Comptes Instagram en compte professionnel de type Créateur.
+- 2026-12-10 — Témoin « étudiants » : 2 posts par bloc sur `tiktok-en`.
+- 2026-12-10 — Plancher de vues 10 000 en français, 25 000 en anglais ; découverte plafonnée à 0,60 $ par jour.
+- 2026-12-10 — Apify reste sur la rotation des jetons gratuits.
+- 2026-12-10 — `PRODUCT.md` reste dans l'historique public de l'app : pas de réécriture.
+- 2026-12-10 — Commits du studio en français, directs sur `main`.
+
+## Lot 0
+
+- 2026-12-10 — Dépôt distant privé `Namirop/studio-contenu`.
+- 2026-12-10 — `LICENSE` gardé dans l'app (PR Namirop/kairn#67).
+- 2026-12-10 — Code de l'étude des hooks de La Pie archivé (`archive/2026-12/etude-hooks-la-pie/`).
+- 2026-12-10 — `moteur/moteur/` fusionné dans `moteur/` ; collisions renommées `-veille`, `-projet`, `-jeu`.
+- 2026-12-10 — `moteur/lib/chemins.mjs` seul module qui connaît la disposition du dépôt.

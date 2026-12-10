@@ -11,7 +11,7 @@
 //     schéma d'entrée identique à clockworks ; clockworks/tiktok-comments-scraper (0,00125 $) en
 //     secours automatique (échec ou vide inattendu). Comparaison du catalogue le 29/09/2026 :
 //     apidojo/epctex plafonnent à 10 commentaires par vidéo, novi/xtdata exigent un plafond de
-//     run ≥ 3 $ qu'un compte Apify gratuit ne peut pas réserver (voir docs/arret-a-commentaires.md).
+//     run ≥ 3 $ qu'un compte Apify gratuit ne peut pas réserver (voir archive/2026-10/moteur-docs/arret-a-commentaires.md).
 // La comparaison du 24/09/2026 sur 3 hashtags a écarté apidojo pour la découverte : 4 % de
 // vidéos en commun avec clockworks, et aucune stat de créateur.
 //

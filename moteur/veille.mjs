@@ -38,7 +38,7 @@ const SOURCES = [metaAds, tiktok];
 
 const RACINE = dirname(fileURLToPath(import.meta.url));
 
-// Sous-commande « scripts » (phase 4, docs/phase-4-generateur.md) : générateur de lots de scripts.
+// Sous-commande « scripts » (phase 4, archive/2026-10/moteur-docs/phase-4-generateur.md) : générateur de lots de scripts.
 // Interceptée AVANT parseArgs (qui ne connaît que les options de la veille). Délègue au moteur.
 if (process.argv[2] === "scripts") {
   await lancerScripts(RACINE, process.argv.slice(3));

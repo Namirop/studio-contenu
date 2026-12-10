@@ -1,3 +1,7 @@
+---
+role: Décisions de Romain du 9 décembre 2026 pour la reprise du contenu Kairn et le studio multi-comptes ; source du plan de décembre.
+---
+
 # Cadrage — reprise du contenu Kairn et studio multi-comptes
 
 Date : 9 décembre 2026. À lire avec `DIAGNOSTIC-2026-12.md`, qui fait foi sur l'état des lieux.

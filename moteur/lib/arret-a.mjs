@@ -165,7 +165,7 @@ export function estimerReste(data) {
 export function formaterRapport(data, config, budget) {
   const L = [];
   L.push("# Arrêt A — pilote du moteur de hooks", "");
-  L.push(`Rendu de l'Arrêt A (fiche \`docs/phase-1-pilote.md\` §10). **STOP** : rien n'est émis au-delà du Niveau 1 avant ton go.`, "");
+  L.push(`Rendu de l'Arrêt A (fiche \`archive/2026-10/moteur-docs/phase-1-pilote.md\` §10). **STOP** : rien n'est émis au-delà du Niveau 1 avant ton go.`, "");
   L.push(`Créateurs retenus : **${config.pilote.createurs.join(", ")}** (robin.stud = créateur 1 ; mrmalalenglish pour la variété ; tresor.english pour le contraste ; les deux « langues » = premier test de réplication, non concluant).`, "");
 
   L.push("## 1. Profil des comptes passés au filtre (§4.2)", "");

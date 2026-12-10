@@ -1,5 +1,5 @@
 // moteur/lib/synthese.mjs
-// Phase 3 (docs/phase-3-synthese.md) : la bibliothèque de patterns. Deux parties STRICTEMENT séparées.
+// Phase 3 (archive/2026-10/moteur-docs/phase-3-synthese.md) : la bibliothèque de patterns. Deux parties STRICTEMENT séparées.
 //  - Calcul (ici, pur, gratuit, déterministe) : tous les chiffres d'un pattern viennent du code.
 //  - Rédaction (Sonnet 5.5) : UNIQUEMENT la prose (description, mécanisme, gabarit, déclinaisons),
 //    jamais un chiffre. Garde-fous en code : chaque id cité existe parmi les exemples fournis, et

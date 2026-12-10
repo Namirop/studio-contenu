@@ -1,7 +1,7 @@
 // moteur/banc.mjs
 // Banc coût/qualité (Phase 0). Point d'entrée. Par défaut --dry-run (aucun appel payant) ;
 // --emettre pour dépenser. Commandes : « etat » (défaut), « collecte ». Les tâches modèles
-// T1–T4 arrivent aux commits suivants. Voir docs/phase-0-benchmark.md.
+// T1–T4 arrivent aux commits suivants. Voir archive/2026-10/moteur-docs/phase-0-benchmark.md.
 // --projet <nom> (« kairn » par défaut) : config, données et rapports de projets/<nom>/ (moteur/lib/projet.mjs).
 
 import { dirname, join, relative } from "node:path";
@@ -542,7 +542,7 @@ function arretC({ config }) {
   console.log("\n**STOP.** Rapport grosse passe rendu — décisions (patterns qui répliquent, sous-niche) à toi.");
 }
 
-/** Phase 3 (docs/phase-3-synthese.md) : bibliothèque de patterns. Calcul gratuit + rédaction Sonnet 5.5. */
+/** Phase 3 (archive/2026-10/moteur-docs/phase-3-synthese.md) : bibliothèque de patterns. Calcul gratuit + rédaction Sonnet 5.5. */
 async function synthese({ config, cles, dryRun }) {
   const date = aujourdhui();
   const plafondSynthese = config.pilote.synthese?.plafondUsd ?? 6; // plafond dur §6

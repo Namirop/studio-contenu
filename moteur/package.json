@@ -1,10 +1,10 @@
 {
-  "name": "kairn-veille",
+  "name": "moteur",
   "version": "0.1.0",
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
-  "description": "Veille sur la bibliothèque publicitaire de Meta : repère les pubs qui tournent longtemps et en extrait hooks et angles.",
+  "description": "Moteur du studio : veille (pubs Meta, TikTok organique), analyse de contenus gagnants par projet, générateur de scripts.",
   "engines": {
     "node": ">=22"
   },
@@ -13,7 +13,7 @@
     "dry-run": "node veille.mjs --dry-run",
     "banc": "node banc.mjs",
     "banc:emettre": "node banc.mjs --emettre",
-    "test": "node --test \"lib/**/*.test.mjs\""
+    "test": "node --test \"lib/**/*.test.mjs\" \"outils/*.test.mjs\""
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.128.0",

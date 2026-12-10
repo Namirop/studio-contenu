@@ -1,5 +1,5 @@
 // moteur/lib/generateur.mjs
-// Phase 4 (docs/phase-4-generateur.md) : générateur de scripts par lots de 5. La COMPOSITION du lot
+// Phase 4 (archive/2026-10/moteur-docs/phase-4-generateur.md) : générateur de scripts par lots de 5. La COMPOSITION du lot
 // (quels patterns, quelle sous-niche, quelle catégorie) est déterministe et faite en code AVANT tout
 // appel modèle. La RÉDACTION (Sonnet 5.5, un appel par script) ne fait que le texte. Garde-fous en
 // code après la réponse : plagiat (8 mots), statistique inventée, promesse hors liste (mots interdits

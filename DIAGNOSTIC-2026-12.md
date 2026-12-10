@@ -1,3 +1,7 @@
+---
+role: État des lieux du 9 décembre 2026 (contenu Kairn, studio, veille, montage) ; fait foi sur l'état d'avant le plan de décembre.
+---
+
 # Diagnostic contenu Kairn — 9 décembre 2026
 
 ## 0. Méthode et limites

@@ -1,1 +1,18 @@
-Règles du studio, une par sujet, au présent ; l'index vit dans le `README.md` racine.
+---
+role: Comment tenir les règles du studio, et leur index.
+---
+
+# Règles du studio
+
+Une règle par sujet, une seule version, au présent. Pas de date, pas de récit de ce qui a changé :
+l'histoire va dans le message de commit, les options écartées dans `docs/decisions.md`.
+
+Chaque fichier commence par un frontmatter `role:` d'une ligne, tient en 200 lignes et cite le code
+qui porte la règle. `npm run docs:check` vérifie l'en-tête, les chemins cités et les budgets.
+
+| Règle | Sujet |
+|---|---|
+| `docs/regles/couts.md` | plafonds de coût, dry-run, étiquetage des coûts |
+| `docs/regles/donnees.md` | classes de données, ce qui est suivi par git, sauvegarde |
+
+Les règles `veille`, `gagnants`, `carrousels` et `savoir` s'écrivent avec les lots 1 et 2.
