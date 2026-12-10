@@ -1,0 +1,205 @@
+{
+  "role": "Jetons de la direction artistique des carrousels Kairn (couleurs, polices, tailles, formats). Lus par moteur/carrousels/da.mjs et da-science.mjs. Valeurs de la palette « lavis » de l app au 12/10/2026, à réaligner après la refonte de l UI.",
+  "polices": {
+    "titre": "Bricolage",
+    "corps": "Satoshi",
+    "mono": "GeistMono"
+  },
+  "memo": {
+    "couleurs": {
+      "accent": "#86b7f0",
+      "blanc": "#eef5f7",
+      "gris": "#8fb2c4",
+      "noir": "11, 28, 44"
+    },
+    "formats": {
+      "tiktok": {
+        "largeur": 1080,
+        "hauteur": 1440,
+        "bas": 210,
+        "degrade": {
+          "debut": 0.4,
+          "milieu": 0.68,
+          "opaciteMilieu": 0.5,
+          "opaciteBas": 0.94
+        }
+      },
+      "instagram": {
+        "largeur": 1080,
+        "hauteur": 1350,
+        "bas": 132,
+        "degrade": {
+          "debut": 0.38,
+          "milieu": 0.66,
+          "opaciteMilieu": 0.5,
+          "opaciteBas": 0.94
+        }
+      }
+    },
+    "marge": 94,
+    "largeur_corps": 610,
+    "voile": 0.14,
+    "typo": {
+      "cover": {
+        "titre": {
+          "taille": 74,
+          "graisse": 800,
+          "interligne": 1.04
+        },
+        "sousTitre": {
+          "taille": 34,
+          "graisse": 700,
+          "interligne": 1.28
+        }
+      },
+      "technique": {
+        "numero": {
+          "taille": 90,
+          "graisse": 800,
+          "interligne": 1
+        },
+        "instruction": {
+          "taille": 58,
+          "graisse": 700,
+          "interligne": 1.12
+        },
+        "reflexe": {
+          "taille": 56,
+          "graisse": 700,
+          "interligne": 1.14
+        },
+        "corps": {
+          "taille": 32,
+          "graisse": 400,
+          "interligne": 1.45
+        }
+      },
+      "fin": {
+        "titre": {
+          "taille": 72,
+          "graisse": 800,
+          "interligne": 1.1
+        },
+        "ligne": {
+          "taille": 35,
+          "graisse": 700,
+          "interligne": 1.3
+        },
+        "paragraphe": {
+          "taille": 31,
+          "graisse": 400,
+          "interligne": 1.45
+        },
+        "lien": {
+          "taille": 48,
+          "graisse": 800,
+          "interligne": 1
+        }
+      },
+      "etiquette": {
+        "taille": 22,
+        "graisse": 500,
+        "interligne": 1,
+        "interlettrage": 0.2
+      }
+    }
+  },
+  "science": {
+    "couleurs": {
+      "papier": "#eef5f7",
+      "encre": "#0d2236",
+      "gris": "#345770",
+      "souligne": "#86b7f0",
+      "pastille": "#86b7f0",
+      "cta": "#1b4fc4",
+      "ctaTexte": "#eef5f7",
+      "maitrise": "#9fc22e",
+      "ecran": "#eef5f7",
+      "filet": "rgba(13, 34, 54, 0.14)"
+    },
+    "formats": {
+      "tiktok": {
+        "largeur": 1080,
+        "hauteur": 1440,
+        "haut": 120,
+        "bas": 140,
+        "droiteBas": 170
+      },
+      "instagram": {
+        "largeur": 1080,
+        "hauteur": 1350,
+        "haut": 80,
+        "bas": 80,
+        "droiteBas": 88
+      }
+    },
+    "marge": 88,
+    "photo": {
+      "largeur": 700,
+      "hauteurMax": 700,
+      "hauteurMin": 300
+    },
+    "typo": {
+      "couverture": {
+        "titre": {
+          "taille": 92,
+          "graisse": 600,
+          "interligne": 1,
+          "interlettrage": -0.028
+        },
+        "mention": {
+          "taille": 30,
+          "graisse": 400,
+          "interligne": 1.3
+        }
+      },
+      "mecanisme": {
+        "etiquette": {
+          "taille": 23,
+          "graisse": 500,
+          "interligne": 1,
+          "interlettrage": 0.16
+        },
+        "titre": {
+          "taille": 66,
+          "graisse": 600,
+          "interligne": 1.06,
+          "interlettrage": -0.022
+        },
+        "corps": {
+          "taille": 36,
+          "graisse": 400,
+          "interligne": 1.42
+        },
+        "source": {
+          "taille": 21,
+          "graisse": 400,
+          "interligne": 1.3,
+          "interlettrage": 0.04
+        }
+      },
+      "fin": {
+        "titre": {
+          "taille": 66,
+          "graisse": 600,
+          "interligne": 1.06,
+          "interlettrage": -0.022
+        },
+        "paragraphe": {
+          "taille": 36,
+          "graisse": 400,
+          "interligne": 1.42
+        },
+        "lien": {
+          "taille": 54,
+          "graisse": 800,
+          "interligne": 1
+        }
+      }
+    },
+    "souligne": {
+      "epaisseur": "0.22em",
+      "decalage": "0.1em"
+    }
+  }
+}
