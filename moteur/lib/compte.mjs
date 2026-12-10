@@ -66,6 +66,13 @@ export function lireCompte(compte = "kairn") {
   return cache.get(compte);
 }
 
+/** Lien court du canal d'une plateforme dans une langue (ex. instagram + en → kairn.me/en/ig). */
+export function lienCourt(compte, plateforme, langue) {
+  const canal = Object.values(lireCompte(compte).canaux).find((c) => c.plateforme === plateforme && c.langue === langue);
+  if (!canal) throw new Error(`aucun canal ${plateforme} en ${langue} dans comptes/${compte}/compte.yaml`);
+  return canal.lien_court;
+}
+
 /** Listes fermées du registre : une valeur hors liste fait échouer l'écriture d'un post. */
 export function listesFermees(c) {
   return {

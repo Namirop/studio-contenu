@@ -7,6 +7,7 @@ import {
   COULEURS_SCIENCE as C, FORMATS_SCIENCE, MARGE_SCIENCE, PHOTO, TYPO_SCIENCE as T, SOULIGNE,
 } from "./da-science.mjs";
 import { slideProduit } from "../lib/produit.mjs";
+import { lienCourt } from "../lib/compte.mjs";
 import { estSlideProduit } from "./gabarit.mjs";
 
 // Typographie : apostrophe courbe (fr et en) ; en français, espace insécable avant : ; ? ! » et
@@ -211,11 +212,11 @@ function blocTier(slide) {
     </div>`;
 }
 
-function blocFin(slide, { plateUrl, produit }) {
+function blocFin(slide, { plateUrl, produit, lien }) {
   return `<h2 class="tf fn-titre">${titreEquilibre(slide.titre)}</h2>
     <p class="fn-para">${souligner(slide.paragraphe)}</p>
     <div class="tf fn-lien">${echapper(produit.appel)}</div>
-    <p class="mono fn-domaine">${echapper(produit.lien_court)}</p>
+    <p class="mono fn-domaine">${echapper(lien)}</p>
     <div class="fn-image">${plateUrl ? `<img src="${plateUrl}">` : ""}</div>`;
 }
 
@@ -224,6 +225,7 @@ function blocFin(slide, { plateUrl, produit }) {
  * @param polices  CSS @font-face (fourni par rendu.mjs, polices embarquées en base64)
  * @param biblio   Map id → référence (pour la source courte affichée)
  * @param produit  réglages de la slide produit (lib/produit.mjs, slideProduit) ; par défaut ceux de la langue
+ * Le lien court de la dernière slide est celui du canal du format (tiktok → /tt, instagram → /ig).
  */
 export function htmlSlideScience(slide, nomFormat, { plateUrl = null, langue, biblio, polices = "", captures = {}, produit = slideProduit("kairn", langue.code) } = {}) {
   const format = FORMATS_SCIENCE[nomFormat];
@@ -234,7 +236,7 @@ export function htmlSlideScience(slide, nomFormat, { plateUrl = null, langue, bi
     slide.type === "mecanisme" ? blocMecanisme(slide, { plateUrl, langue, biblio }) :
     estSlideProduit(slide) ? blocProduit(slide, { produit, captures }) :
     slide.type === "tier" ? (slide.style === "revue" ? blocTierRevue(slide, { langue, biblio }) : blocTier(slide)) :
-    blocFin(slide, { plateUrl, produit });
+    blocFin(slide, { plateUrl, produit, lien: lienCourt("kairn", nomFormat, langue.code) });
   return `<!doctype html><html lang="${langue.code}"><head><meta charset="utf-8">
 <style>${polices}\n${feuilleStyle(format)}</style></head>
 <body><div class="slide">${corps}</div></body></html>`;

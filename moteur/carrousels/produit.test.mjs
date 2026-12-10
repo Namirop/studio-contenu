@@ -34,3 +34,12 @@ test("slideProduit : réglages par langue, remplacés par cible (position, appel
   assert.match(langues.promesse, /vocab/);
   assert.match(langues.depot, /vocab list/);
 });
+
+test("dernière slide : le lien court suit le canal du format (tiktok /tt, instagram /ig), dans chaque langue", () => {
+  const fin = { type: "fin", titre: ["f"], paragraphe: "Kairn." };
+  const lien = (format, code) => htmlSlideScience(fin, format, { langue: lireLangue("x", code) }).match(/fn-domaine">([^<]+)</)[1];
+  assert.equal(lien("tiktok", "fr"), "kairn.me/tt");
+  assert.equal(lien("instagram", "fr"), "kairn.me/ig");
+  assert.equal(lien("tiktok", "en"), "kairn.me/en/tt");
+  assert.equal(lien("instagram", "en"), "kairn.me/en/ig");
+});

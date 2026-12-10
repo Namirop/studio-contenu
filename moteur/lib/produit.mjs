@@ -18,7 +18,7 @@ const ParLangue = z.object({
 });
 
 const Captures = z.object({ depot: Texte.nullable(), question: Texte.nullable() });
-const SlideLangue = z.object({ etiquette: Texte, appel: Texte, lien_court: Texte, captures: Captures });
+const SlideLangue = z.object({ etiquette: Texte, appel: Texte, captures: Captures });
 const Position = z.number().int().min(3).max(6);
 const SlideProduit = z.object({
   position: Position,
@@ -74,8 +74,8 @@ export function produitPourLangue(compte = "kairn", langue = "fr") {
 }
 
 /**
- * Réglages de la slide produit pour une langue et une cible : { position, renvoi, etiquette, appel, lien_court,
- * captures, depot, promesse }. `cible` absente ou inconnue du compte : réglages par défaut de la langue, sans
+ * Réglages de la slide produit pour une langue et une cible : { position, renvoi, etiquette, appel, captures,
+ * depot, promesse }. Le lien court de la dernière slide dépend du canal : lienCourt() de compte.mjs. `cible` absente ou inconnue du compte : réglages par défaut de la langue, sans
  * promesse ni dépôt propres. `renvoi` = numéro du mécanisme qui précède la slide (position − 2).
  */
 export function slideProduit(compte = "kairn", langue = "fr", cible = null) {
@@ -90,7 +90,7 @@ export function slideProduit(compte = "kairn", langue = "fr", cible = null) {
   const position = r.position ?? s.position;
   return {
     position, renvoi: position - 2, cible: connue,
-    etiquette: propre.etiquette ?? base.etiquette, appel: propre.appel ?? base.appel, lien_court: propre.lien_court ?? base.lien_court,
+    etiquette: propre.etiquette ?? base.etiquette, appel: propre.appel ?? base.appel,
     captures: { ...base.captures, ...(propre.captures ?? {}) },
     depot: connue ? p.depots[langue][connue] : null,
     promesse: connue ? cibles[connue].promesse[langue] : null,
