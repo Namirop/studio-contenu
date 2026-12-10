@@ -154,6 +154,22 @@ image et donne à la rédaction les sujets déjà traités.
 - `comptes/kairn/langues/<langue>.json` : lien, étiquettes, hashtags, captures de la slide produit
   (lues dans `donnees/assets/kairn/`).
 
+## Registre des posts
+
+`comptes/<compte>/posts/` (suivi) : `registre.jsonl` (un post, ses étiquettes), `releves.jsonl` (un relevé de
+compteurs, jamais réécrit), `entonnoir.jsonl` (visites, essais, inscriptions par jour et par source).
+Seul `moteur/stats/registre.mjs` les écrit : schéma Zod, listes fermées de `compte.yaml` (canal, cible,
+cadre, famille de hook, variantes), écriture atomique, option `--a-blanc`.
+
+```bash
+npm run posts -- prevoir --canal tiktok-fr --cible langues --cadre 4-erreurs --hook-famille contradiction \
+  --hook "…" --sujet "…" [--le 2026-12-14T18:30] [--slides 7] [--position-produit 4]
+npm run posts -- publier <id> <url>               # le post passe à « publie »
+npm run posts -- relever <id> --vues N [--likes N …] # relevé manuel
+npm run posts -- relever --dry-run                # posts dus (J+1, J+2, J+7, J+30) et coût du relevé
+npm run posts -- etat
+```
+
 ## Montage
 
 `kairn/montage/` : dérush et transcription d'une vidéo face caméra (`transcrire.mjs`, Groq),

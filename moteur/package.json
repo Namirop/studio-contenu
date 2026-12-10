@@ -13,7 +13,7 @@
     "dry-run": "node veille.mjs --dry-run",
     "banc": "node banc.mjs",
     "banc:emettre": "node banc.mjs --emettre",
-    "test": "node --test \"lib/**/*.test.mjs\" \"outils/*.test.mjs\" \"carrousels/*.test.mjs\"",
+    "test": "node --test \"lib/**/*.test.mjs\" \"outils/*.test.mjs\" \"carrousels/*.test.mjs\" \"stats/*.test.mjs\" \"sources/*.test.mjs\"",
     "carrousel": "node carrousel.mjs"
   },
   "dependencies": {

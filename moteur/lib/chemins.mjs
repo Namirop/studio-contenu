@@ -39,6 +39,8 @@ export function cheminsCompte(compte = "kairn") {
     da: join(c, "da"),
     /** lots de scripts face caméra (Markdown). */
     lots: join(c, "plans", "lots"),
+    /** registre des posts : registre.jsonl, releves.jsonl, entonnoir.jsonl (écrits par stats/registre.mjs). */
+    posts: join(c, "posts"),
     /** historique par langue : <langue>/images-utilisees.json, <langue>/sujets.json. */
     historique: join(c, "historique"),
     /** banque de couvertures préparées (ex. irm/), hors git. */
