@@ -367,6 +367,349 @@
       "etabli": "Des collégiens à qui l'on demandait de s'expliquer à eux-mêmes chaque phrase d'un texte sur la circulation sanguine progressaient davantage entre le test avant et le test après la lecture que ceux qui lisaient le texte deux fois. Ceux qui s'expliquaient le plus construisaient tous le bon modèle du système.",
       "limites": "Très petits effectifs (une vingtaine d'élèves de 4e), un seul texte de biologie. Formuler prudemment (« dans une petite étude »).",
       "chiffres": []
+    },
+    {
+      "id": "bahrick-1984",
+      "mecanisme": "oubli à très long terme d'une langue",
+      "court": "Bahrick, 1984",
+      "citation": "Bahrick, H. P. (1984). Semantic memory content in permastore: Fifty years of memory for Spanish learned in school. Journal of Experimental Psychology: General, 113(1), 1–29.",
+      "doi": "10.1037/0096-3445.113.1.1",
+      "etabli": "L'espagnol appris à l'école se perd surtout dans les premières années qui suivent ; ce qui reste ensuite se maintient pendant des décennies, jusqu'à 50 ans après. Ce qui reste dépend surtout du niveau atteint au départ, très peu de ce qu'on a pratiqué depuis.",
+      "limites": "Étude transversale : 733 personnes testées une seule fois, pas suivies dans le temps ; la pratique depuis l'école est déclarée par les participants. Ne pas dire qu'on « n'oublie jamais » une langue.",
+      "chiffres": ["50 ans", "cinquante ans", "50 years", "fifty years"]
+    },
+    {
+      "id": "bahrick-1993",
+      "mecanisme": "effet d'espacement (vocabulaire étranger, long terme)",
+      "court": "Bahrick et al., 1993",
+      "citation": "Bahrick, H. P., Bahrick, L. E., Bahrick, A. S., & Bahrick, P. E. (1993). Maintenance of Foreign Language Vocabulary and the Spacing Effect. Psychological Science, 4(5), 316–321.",
+      "doi": "10.1111/j.1467-9280.1993.tb00571.x",
+      "etabli": "Des séances de réapprentissage de mots étrangers espacées de 56 jours ralentissent un peu l'apprentissage, mais gardent nettement mieux les mots, jusqu'à 5 ans après, que des séances espacées de 14 jours. 13 séances espacées de 56 jours valent 26 séances espacées de 14 jours.",
+      "limites": "4 participants seulement (les auteurs et leur famille), 300 paires de mots. Ne pas en tirer un calendrier universel.",
+      "chiffres": ["5 ans", "cinq ans", "5 years", "five years"]
+    },
+    {
+      "id": "kornell-2009",
+      "mecanisme": "effet d'espacement (vocabulaire)",
+      "court": "Kornell, 2009",
+      "citation": "Kornell, N. (2009). Optimising learning using flashcards: Spacing is more effective than cramming. Applied Cognitive Psychology, 23(9), 1297–1317.",
+      "doi": "10.1002/acp.1537",
+      "etabli": "En apprenant des paires de mots, travailler la liste entière d'une traite (les répétitions d'un même mot sont alors espacées) donne un meilleur souvenir que la découper en quatre petits groupes, et que tout faire la veille du test. L'espacement a mieux marché pour 90 % des participants, alors que 72 % pensaient, après la première séance, que regrouper était plus efficace.",
+      "limites": "Paires de mots anglais rares (type GRE), programme en ligne, étudiants. L'étude porte sur des cartes de vocabulaire : dans les contenus Kairn, parler de « liste » et de « mots », pas de cartes ni de paquets.",
+      "chiffres": ["90 %", "90%", "72 %", "72%"]
+    },
+    {
+      "id": "nakata-2015",
+      "mecanisme": "effet d'espacement (vocabulaire étranger)",
+      "court": "Nakata, 2015",
+      "citation": "Nakata, T. (2015). Effects of expanding and equal spacing on second language vocabulary learning: Does gradually increasing spacing increase vocabulary learning? Studies in Second Language Acquisition, 37(4), 677–711.",
+      "doi": "10.1017/S0272263114000825",
+      "etabli": "Pour des mots d'une langue étrangère, laisser du temps entre les répétitions pèse beaucoup sur le souvenir. Augmenter l'écart à chaque fois n'apporte qu'un petit avantage par rapport à un écart régulier.",
+      "limites": "128 étudiants japonais, 20 paires de mots anglais-japonais. Les autres travaux sur écart croissant ou régulier sont mitigés : ne pas affirmer qu'un rythme précis est « le bon ».",
+      "chiffres": []
+    },
+    {
+      "id": "pyc-rawson-2009",
+      "mecanisme": "effort de récupération",
+      "court": "Pyc & Rawson, 2009",
+      "citation": "Pyc, M. A., & Rawson, K. A. (2009). Testing the retrieval effort hypothesis: Does greater difficulty correctly recalling information lead to higher levels of memory? Journal of Memory and Language, 60(4), 437–447.",
+      "doi": "10.1016/j.jml.2009.01.004",
+      "etabli": "Avec des paires de mots swahili-anglais, un rappel réussi mais difficile (après un intervalle plus long) renforce davantage le souvenir qu'un rappel réussi facilement.",
+      "limites": "Paires de mots, étudiants. Le rappel doit réussir : un rappel raté sans correction n'apporte pas ce bénéfice.",
+      "chiffres": []
+    },
+    {
+      "id": "mitterer-mcqueen-2009",
+      "mecanisme": "sous-titres et perception d'une langue étrangère",
+      "court": "Mitterer & McQueen, 2009",
+      "citation": "Mitterer, H., & McQueen, J. M. (2009). Foreign Subtitles Help but Native-Language Subtitles Harm Foreign Speech Perception. PLoS ONE, 4(11), e7785.",
+      "doi": "10.1371/journal.pone.0007785",
+      "etabli": "Des Néerlandais ont regardé des vidéos en anglais avec un accent écossais ou australien. Avec des sous-titres en anglais, ils reconnaissaient mieux ensuite de nouveaux extraits du même accent ; avec des sous-titres en néerlandais, moins bien.",
+      "limites": "Mesure la perception d'un accent (répéter des extraits entendus), pas l'apprentissage de vocabulaire. Ne pas dire que les sous-titres dans sa langue « empêchent d'apprendre des mots ».",
+      "chiffres": []
+    },
+    {
+      "id": "peters-webb-2018",
+      "mecanisme": "apprentissage de mots en regardant la télévision",
+      "court": "Peters & Webb, 2018",
+      "citation": "Peters, E., & Webb, S. (2018). Incidental vocabulary acquisition through viewing L2 television and factors that affect learning. Studies in Second Language Acquisition, 40(3), 551–577.",
+      "doi": "10.1017/S0272263117000407",
+      "etabli": "Regarder un programme de télévision entier dans une langue étrangère fait apprendre des mots sans chercher à les apprendre. Les mots qui reviennent souvent, ceux qui ressemblent à un mot de sa langue, et un vocabulaire de départ plus large favorisent cet apprentissage.",
+      "limites": "Un seul programme (un documentaire), apprenants néerlandophones d'anglais. Les gains restent modestes : ne pas promettre d'apprendre une langue « en regardant des séries ».",
+      "chiffres": []
+    },
+    {
+      "id": "tinkham-1993",
+      "mecanisme": "interférence entre mots de sens proche",
+      "court": "Tinkham, 1993",
+      "citation": "Tinkham, T. (1993). The effect of semantic clustering on the learning of second language vocabulary. System, 21(3), 371–380.",
+      "doi": "10.1016/0346-251X(93)90027-E",
+      "etabli": "Des mots nouveaux présentés par groupes de même thème (des vêtements, des fruits) sont plus difficiles à apprendre que des mots sans lien entre eux.",
+      "limites": "Mots inventés associés à des mots anglais, petits effectifs. Porte sur le premier apprentissage, pas sur des mots déjà connus.",
+      "chiffres": []
+    },
+    {
+      "id": "waring-1997",
+      "mecanisme": "interférence entre mots de sens proche",
+      "court": "Waring, 1997",
+      "citation": "Waring, R. (1997). The negative effects of learning words in semantic sets: A replication. System, 25(2), 261–274.",
+      "doi": "10.1016/S0346-251X(97)00013-4",
+      "etabli": "Réplication de Tinkham (1993) avec d'autres participants : apprendre des mots nouveaux par groupes de même thème est plus difficile que par groupes de mots sans lien.",
+      "limites": "Mêmes limites que Tinkham (1993) : mots inventés, petits effectifs. À citer avec `tinkham-1993`.",
+      "chiffres": []
+    },
+    {
+      "id": "carpenter-olson-2012",
+      "mecanisme": "images et excès de confiance",
+      "court": "Carpenter & Olson, 2012",
+      "citation": "Carpenter, S. K., & Olson, K. M. (2012). Are pictures good for learning new vocabulary in a foreign language? Only if you think they are not. Journal of Experimental Psychology: Learning, Memory, and Cognition, 38(1), 92–101.",
+      "doi": "10.1037/a0024828",
+      "etabli": "Apprendre un mot étranger à partir d'une image n'aide pas plus qu'à partir de sa traduction, parce que l'image rend trop sûr de soi : on croit le mot acquis. Quand on réduit cet excès de confiance, l'image aide.",
+      "limites": "Mots swahili, étudiants. Ne pas dire que les images « ne servent à rien ».",
+      "chiffres": []
+    },
+    {
+      "id": "barcroft-2004",
+      "mecanisme": "écrire une phrase avec un mot nouveau",
+      "court": "Barcroft, 2004",
+      "citation": "Barcroft, J. (2004). Effects of sentence writing in second language lexical acquisition. Second Language Research, 20(4), 303–334.",
+      "doi": "10.1191/0267658304sr233oa",
+      "etabli": "Chez des apprenants d'espagnol, écrire une phrase avec chaque mot nouveau pendant qu'on l'apprend réduit nettement le souvenir de la forme du mot, par rapport au fait de simplement voir le mot plusieurs fois avec son image.",
+      "limites": "24 mots, toute première phase d'apprentissage. Ne dit rien de l'écriture de phrases une fois le mot connu.",
+      "chiffres": []
+    },
+    {
+      "id": "atkinson-raugh-1975",
+      "mecanisme": "méthode du mot-clé",
+      "court": "Atkinson & Raugh, 1975",
+      "citation": "Atkinson, R. C., & Raugh, M. R. (1975). An application of the mnemonic keyword method to the acquisition of a Russian vocabulary. Journal of Experimental Psychology: Human Learning and Memory, 1(2), 126–133.",
+      "doi": "10.1037/0278-7393.1.2.126",
+      "etabli": "Associer un mot russe à un mot de sa langue qui sonne pareil, puis relier les deux par une image mentale, améliore le rappel du sens des mots russes.",
+      "limites": "Étude de laboratoire sur du vocabulaire russe. La synthèse de Dunlosky (2013) juge cette technique peu utile en général : la présenter comme un coup de pouce pour des mots concrets, jamais comme une méthode.",
+      "chiffres": []
+    },
+    {
+      "id": "macedonia-knosche-2011",
+      "mecanisme": "geste et mémoire des mots",
+      "court": "Macedonia & Knösche, 2011",
+      "citation": "Macedonia, M., & Knösche, T. R. (2011). Body in Mind: How Gestures Empower Foreign Language Learning. Mind, Brain, and Education, 5(4), 196–211.",
+      "doi": "10.1111/j.1751-228X.2011.01129.x",
+      "etabli": "Des mots d'une langue inventée appris en faisant un geste associé sont mieux retenus que les mêmes mots appris sans geste, et sont plus souvent réutilisés pour former de nouvelles phrases.",
+      "limites": "Langue artificielle, petit groupe, 6 jours d'entraînement. Ne pas citer de taille d'effet.",
+      "chiffres": []
+    },
+    {
+      "id": "macleod-2010",
+      "mecanisme": "effet de production (dire à voix haute)",
+      "court": "MacLeod et al., 2010",
+      "citation": "MacLeod, C. M., Gopie, N., Hourihan, K. L., Neary, K. R., & Ozubko, J. D. (2010). The production effect: Delineation of a phenomenon. Journal of Experimental Psychology: Learning, Memory, and Cognition, 36(3), 671–685.",
+      "doi": "10.1037/a0018785",
+      "etabli": "Un mot lu à voix haute est mieux retenu que le même mot lu en silence.",
+      "limites": "Listes de mots en laboratoire. L'effet est surtout net quand certains mots sont dits et d'autres lus en silence dans la même liste : ne pas promettre que tout dire à voix haute fait tout retenir.",
+      "chiffres": []
+    },
+    {
+      "id": "callender-mcdaniel-2009",
+      "mecanisme": "relecture",
+      "court": "Callender & McDaniel, 2009",
+      "citation": "Callender, A. A., & McDaniel, M. A. (2009). The limited benefits of rereading educational texts. Contemporary Educational Psychology, 34(1), 30–41.",
+      "doi": "10.1016/j.cedpsych.2008.07.001",
+      "etabli": "Relire un texte juste après l'avoir lu améliore très peu ce qu'on en comprend et ce qu'on en retient, sur plusieurs types de tests.",
+      "limites": "Textes éducatifs, étudiants, relecture immédiate. Ne dit rien d'une relecture faite longtemps après.",
+      "chiffres": []
+    },
+    {
+      "id": "rawson-kintsch-2005",
+      "mecanisme": "relecture espacée",
+      "court": "Rawson & Kintsch, 2005",
+      "citation": "Rawson, K. A., & Kintsch, W. (2005). Rereading Effects Depend on Time of Test. Journal of Educational Psychology, 97(1), 70–80.",
+      "doi": "10.1037/0022-0663.97.1.70",
+      "etabli": "Relire un texte tout de suite aide à un test passé juste après, mais plus à un test passé quelques jours plus tard. Relire le texte plus tard, à distance de la première lecture, aide à ce test différé.",
+      "limites": "Un texte expositif, étudiants. Ne pas en tirer un délai idéal.",
+      "chiffres": []
+    },
+    {
+      "id": "smallwood-2008",
+      "mecanisme": "esprit qui décroche pendant la lecture",
+      "court": "Smallwood et al., 2008",
+      "citation": "Smallwood, J., McSpadden, M., & Schooler, J. W. (2008). When attention matters: The curious incident of the wandering mind. Memory & Cognition, 36(6), 1144–1150.",
+      "doi": "10.3758/MC.36.6.1144",
+      "etabli": "Pendant la lecture d'un roman policier, les lecteurs dont l'esprit décrochait à des moments clés comprenaient moins bien l'intrigue et trouvaient moins souvent le coupable.",
+      "limites": "Un seul texte (une nouvelle de Sherlock Holmes), lecture en laboratoire. Porte sur la lecture, pas sur l'écoute.",
+      "chiffres": []
+    },
+    {
+      "id": "delgado-2018",
+      "mecanisme": "lecture sur écran ou sur papier",
+      "court": "Delgado et al., 2018",
+      "citation": "Delgado, P., Vargas, C., Ackerman, R., & Salmerón, L. (2018). Don't throw away your printed books: A meta-analysis on the effects of reading media on reading comprehension. Educational Research Review, 25, 23–38.",
+      "doi": "10.1016/j.edurev.2018.09.003",
+      "etabli": "Méta-analyse : pour des textes informatifs, on comprend un peu mieux sur papier que sur écran, et l'écart grandit quand le temps de lecture est limité. Pour des récits, pas d'écart.",
+      "limites": "L'écart est petit. Ne pas dire que l'écran « empêche de comprendre » ni citer de taille d'effet.",
+      "chiffres": []
+    },
+    {
+      "id": "murphy-2022",
+      "mecanisme": "vitesse de lecture d'une vidéo",
+      "court": "Murphy et al., 2022",
+      "citation": "Murphy, D. H., Hoover, K. M., Agadzhanyan, K., Kuehn, J. C., & Castel, A. D. (2022). Learning in double time: The effect of lecture video speed on immediate and delayed comprehension. Applied Cognitive Psychology, 36(1), 69–82.",
+      "doi": "10.1002/acp.3899",
+      "etabli": "Regarder un cours en vidéo en vitesse x1,5 ou x2 coûte très peu en compréhension, tout de suite comme une semaine après. Au-delà de x2, la compréhension baisse.",
+      "limites": "Vidéos de cours, étudiants. Les auteurs préviennent que le résultat peut changer selon le débit de parole et la difficulté du contenu. À étendre aux podcasts avec prudence.",
+      "chiffres": ["x2", "2x", "deux fois la vitesse", "twice the speed", "une semaine", "a week", "one week"]
+    },
+    {
+      "id": "glenberg-1982",
+      "mecanisme": "illusion de compréhension",
+      "court": "Glenberg et al., 1982",
+      "citation": "Glenberg, A. M., Wilkinson, A. C., & Epstein, W. (1982). The illusion of knowing: Failure in the self-assessment of comprehension. Memory & Cognition, 10(6), 597–602.",
+      "doi": "10.3758/BF03202442",
+      "etabli": "Des lecteurs se disent sûrs d'avoir compris des textes qui contenaient une contradiction qu'ils n'ont pas remarquée.",
+      "limites": "Paragraphes courts en laboratoire, étudiants.",
+      "chiffres": []
+    },
+    {
+      "id": "rayner-2016",
+      "mecanisme": "lecture rapide",
+      "court": "Rayner et al., 2016",
+      "citation": "Rayner, K., Schotter, E. R., Masson, M. E. J., Potter, M. C., & Treiman, R. (2016). So Much to Read, So Little Time: How Do We Read, and Can Speed Reading Help? Psychological Science in the Public Interest, 17(1), 4–34.",
+      "doi": "10.1177/1529100615623267",
+      "etabli": "Synthèse : lire plus vite se paie en compréhension. Il est peu probable de doubler ou tripler sa vitesse de lecture en comprenant aussi bien ; pour lire plus vite en comprenant, il faut surtout lire davantage et enrichir son vocabulaire.",
+      "limites": "Article de synthèse, pas une expérience. Ne pas citer de nombre de mots par minute.",
+      "chiffres": [],
+      "appui": true
+    },
+    {
+      "id": "henkel-2014",
+      "mecanisme": "effet de la photo sur la mémoire",
+      "court": "Henkel, 2014",
+      "citation": "Henkel, L. A. (2014). Point-and-Shoot Memories: The Influence of Taking Photos on Memory for a Museum Tour. Psychological Science, 25(2), 396–402.",
+      "doi": "10.1177/0956797613504438",
+      "etabli": "Pendant une visite de musée, les objets photographiés en entier sont moins bien retenus que les objets simplement regardés : moins d'objets reconnus, moins de détails. Quand on zoome pour photographier un détail, cet effet disparaît.",
+      "limites": "Une visite guidée, étudiants. Photos d'objets, pas captures d'écran : formuler « quand on prend une chose en photo ».",
+      "chiffres": []
+    },
+    {
+      "id": "soares-storm-2018",
+      "mecanisme": "effet de la photo sur la mémoire",
+      "court": "Soares & Storm, 2018",
+      "citation": "Soares, J. S., & Storm, B. C. (2018). Forget in a flash: A further investigation of the photo-taking-impairment effect. Journal of Applied Research in Memory and Cognition, 7(1), 154–160.",
+      "doi": "10.1016/j.jarmac.2017.10.004",
+      "etabli": "L'effet de la photo sur la mémoire se retrouve même quand la photo n'est pas gardée : il ne s'explique donc pas seulement par le fait de compter sur l'appareil pour s'en souvenir.",
+      "limites": "Tableaux présentés en laboratoire, étudiants. Les auteurs évoquent un désengagement de l'attention, sans le démontrer.",
+      "chiffres": []
+    },
+    {
+      "id": "eskritt-ma-2014",
+      "mecanisme": "oubli volontaire de ce qu'on a noté",
+      "court": "Eskritt & Ma, 2014",
+      "citation": "Eskritt, M., & Ma, S. (2014). Intentional forgetting: Note-taking as a naturalistic example. Memory & Cognition, 42(2), 237–246.",
+      "doi": "10.3758/s13421-013-0362-1",
+      "etabli": "Dans un jeu de mémoire, les personnes qui avaient pu noter l'emplacement des cartes s'en souvenaient moins bien, une fois leurs notes retirées, que celles qui n'avaient rien noté : quand on compte sur une trace écrite, on retient moins.",
+      "limites": "Jeu de cartes en laboratoire, étudiants. Formuler « quand on sait qu'on l'a gardé quelque part ». Ne jamais écrire « prendre des notes » (mot interdit du produit).",
+      "chiffres": []
+    },
+    {
+      "id": "storm-stone-2015",
+      "mecanisme": "sauvegarder libère la mémoire",
+      "court": "Storm & Stone, 2015",
+      "citation": "Storm, B. C., & Stone, S. M. (2015). Saving-Enhanced Memory: The Benefits of Saving on the Learning and Remembering of New Information. Psychological Science, 26(2), 182–188.",
+      "doi": "10.1177/0956797614559285",
+      "etabli": "Sauvegarder un fichier avant d'en étudier un second aide à mieux retenir le second. L'effet disparaît quand la sauvegarde n'est pas fiable.",
+      "limites": "Listes de mots dans des fichiers, laboratoire. Montre un bénéfice pour ce qu'on apprend ensuite, pas pour ce qu'on a sauvegardé.",
+      "chiffres": []
+    },
+    {
+      "id": "kardas-obrien-2018",
+      "mecanisme": "illusion de compétence en regardant",
+      "court": "Kardas & O'Brien, 2018",
+      "citation": "Kardas, M., & O'Brien, E. (2018). Easier Seen Than Done: Merely Watching Others Perform Can Foster an Illusion of Skill Acquisition. Psychological Science, 29(4), 521–536.",
+      "doi": "10.1177/0956797617740646",
+      "etabli": "Plus on regarde quelqu'un réaliser un geste en vidéo, plus on se croit capable de le refaire, alors que la performance réelle ne progresse pas. Essayer un peu soi-même réduit cette illusion.",
+      "limites": "Gestes simples (lancer de fléchettes, moonwalk, jeu en ligne). Ne pas dire que regarder « n'apprend rien » : on retient les étapes, pas le geste.",
+      "chiffres": []
+    },
+    {
+      "id": "rozenblit-keil-2002",
+      "mecanisme": "illusion de profondeur explicative",
+      "court": "Rozenblit & Keil, 2002",
+      "citation": "Rozenblit, L., & Keil, F. (2002). The misunderstood limits of folk science: an illusion of explanatory depth. Cognitive Science, 26(5), 521–562.",
+      "doi": "10.1207/s15516709cog2605_1",
+      "etabli": "On croit comprendre le fonctionnement des objets du quotidien bien mieux qu'en réalité ; l'écart apparaît au moment où il faut l'expliquer en détail.",
+      "limites": "Objets et mécanismes (fermeture éclair, chasse d'eau). L'illusion est plus faible pour les faits, les procédures et les récits.",
+      "chiffres": []
+    },
+    {
+      "id": "fisher-2015",
+      "mecanisme": "chercher en ligne et impression de savoir",
+      "court": "Fisher et al., 2015",
+      "citation": "Fisher, M., Goddu, M. K., & Keil, F. C. (2015). Searching for explanations: How the Internet inflates estimates of internal knowledge. Journal of Experimental Psychology: General, 144(3), 674–687.",
+      "doi": "10.1037/xge0000070",
+      "etabli": "Après avoir cherché des explications sur internet, on se juge plus capable d'expliquer d'autres sujets, sans rapport avec ce qu'on a cherché.",
+      "limites": "Mesure l'opinion qu'on a de son propre savoir, pas le savoir réel.",
+      "chiffres": []
+    },
+    {
+      "id": "storm-2017",
+      "mecanisme": "dépendance à la recherche en ligne",
+      "court": "Storm et al., 2017",
+      "citation": "Storm, B. C., Stone, S. M., & Benjamin, A. S. (2017). Using the Internet to access information inflates future use of the Internet to access other information. Memory, 25(6), 717–723.",
+      "doi": "10.1080/09658211.2016.1210171",
+      "etabli": "Après avoir utilisé internet pour répondre à des questions difficiles, on y retourne plus souvent et plus vite pour des questions faciles, auxquelles on aurait pu répondre de mémoire.",
+      "limites": "Questions de culture générale en laboratoire, étudiants. Porte sur la recherche en ligne, pas sur l'IA.",
+      "chiffres": []
+    },
+    {
+      "id": "szpunar-2013",
+      "mecanisme": "questions intercalées dans un cours en vidéo",
+      "court": "Szpunar et al., 2013",
+      "citation": "Szpunar, K. K., Khan, N. Y., & Schacter, D. L. (2013). Interpolated memory tests reduce mind wandering and improve learning of online lectures. Proceedings of the National Academy of Sciences, 110(16), 6313–6317.",
+      "doi": "10.1073/pnas.1221764110",
+      "etabli": "De courtes questions posées entre les parties d'un cours en vidéo réduisent les moments où l'esprit décroche et améliorent le résultat au test final.",
+      "limites": "Un cours de statistiques en ligne, étudiants, une seule séance.",
+      "chiffres": []
+    },
+    {
+      "id": "johnson-mayer-2009",
+      "mecanisme": "effet de test (leçon en vidéo)",
+      "court": "Johnson & Mayer, 2009",
+      "citation": "Johnson, C. I., & Mayer, R. E. (2009). A testing effect with multimedia learning. Journal of Educational Psychology, 101(3), 621–629.",
+      "doi": "10.1037/a0015183",
+      "etabli": "Après une leçon animée et commentée, répondre à des questions dessus donne de meilleurs résultats à un test passé plus tard que revoir la leçon.",
+      "limites": "Une seule leçon (la formation des éclairs), étudiants.",
+      "chiffres": []
+    },
+    {
+      "id": "bastani-2025",
+      "mecanisme": "IA et apprentissage",
+      "court": "Bastani et al., 2025",
+      "citation": "Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., & Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. Proceedings of the National Academy of Sciences, 122(26), e2422633122.",
+      "doi": "10.1073/pnas.2422633122",
+      "etabli": "Des lycéens qui s'entraînaient en maths avec une IA de type ChatGPT réussissaient mieux leurs exercices. Mais une fois l'IA retirée, ils avaient de moins bons résultats que ceux qui ne l'avaient jamais eue. Une IA conçue pour guider sans donner la réponse évitait l'essentiel de cette baisse.",
+      "limites": "Mathématiques, lycée en Turquie, essai de terrain sur près de mille élèves. Rester qualitatif : aucun pourcentage. Ne pas dire que l'IA « rend bête ».",
+      "chiffres": []
+    },
+    {
+      "id": "risko-gilbert-2016",
+      "mecanisme": "délestage cognitif",
+      "court": "Risko & Gilbert, 2016",
+      "citation": "Risko, E. F., & Gilbert, S. J. (2016). Cognitive Offloading. Trends in Cognitive Sciences, 20(9), 676–688.",
+      "doi": "10.1016/j.tics.2016.07.002",
+      "etabli": "Synthèse : on confie volontiers à un support extérieur (téléphone, papier) ce qu'on pourrait garder en mémoire, avec des effets sur ce qu'on retient ensuite.",
+      "limites": "Article de synthèse, pas une expérience.",
+      "chiffres": [],
+      "appui": true
+    },
+    {
+      "id": "bjork-dunlosky-kornell-2013",
+      "mecanisme": "illusion de maîtrise",
+      "court": "Bjork et al., 2013",
+      "citation": "Bjork, R. A., Dunlosky, J., & Kornell, N. (2013). Self-Regulated Learning: Beliefs, Techniques, and Illusions. Annual Review of Psychology, 64(1), 417–444.",
+      "doi": "10.1146/annurev-psych-113011-143823",
+      "etabli": "Synthèse : on se fait souvent une idée fausse de sa propre façon d'apprendre, trompé par l'impression de facilité du moment.",
+      "limites": "Article de synthèse, pas une expérience.",
+      "chiffres": [],
+      "appui": true
     }
   ]
 }
