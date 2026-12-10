@@ -1,0 +1,125 @@
+# Compte Kairn : marque, canaux, cibles, listes fermées du registre des posts, plafonds.
+# Lu par un seul module, moteur/lib/compte.mjs (schéma Zod). Une valeur hors des listes fermées fait échouer
+# l'écriture d'un post au registre.
+
+marque:
+  nom: kairn
+  domaine: kairn.me
+  domaine_savoir: apprentissage
+  langues: [fr, en]
+
+# Un canal = un compte de plateforme. `arrivee` est la source que l'app enregistre pour le lien court
+# (PLAN-2026-12 §5.2) ; les liens /ig et /en/ig n'existent qu'une fois l'attribution en ligne (tâche 1.5).
+# Heures de publication en heure française : celles des posts d'octobre les mieux placés, sans conclusion
+# possible sur l'effet de l'heure (DIAGNOSTIC-2026-12 §3.2). Les hashtags par cible arrivent avec 1.13.
+canaux:
+  tiktok-fr:
+    plateforme: tiktok
+    langue: fr
+    compte: "@jretiensrien"
+    lien_court: kairn.me/tt
+    arrivee: tt-fr
+    heures: ["14:00", "18:30"]
+    hashtags:
+      nombre: 3
+      toujours: []
+      suggestions: ["#apprendre", "#memoire", "#etudiant", "#revisions", "#methodedetravail", "#neurosciences", "#culturegenerale"]
+  tiktok-en:
+    plateforme: tiktok
+    langue: en
+    compte: "@inonear.outtheother"
+    lien_court: kairn.me/en/tt
+    arrivee: tt-en
+    heures: ["18:30", "21:15"]
+    hashtags:
+      nombre: 4
+      toujours: ["#studytok"]
+      suggestions: ["#studytips", "#memory", "#learnontiktok", "#studying", "#psychology", "#neuroscience", "#finalsweek", "#collegelife"]
+  instagram-fr:
+    plateforme: instagram
+    langue: fr
+    compte: null
+    lien_court: kairn.me/ig
+    arrivee: ig-fr
+    heures: ["14:00", "18:30"]
+    hashtags:
+      nombre: 3
+      toujours: []
+      suggestions: ["#apprendre", "#memoire", "#etudiant", "#revisions", "#methodedetravail", "#neurosciences", "#culturegenerale"]
+  instagram-en:
+    plateforme: instagram
+    langue: en
+    compte: null
+    lien_court: kairn.me/en/ig
+    arrivee: ig-en
+    heures: ["18:30", "21:15"]
+    hashtags:
+      nombre: 4
+      toujours: ["#studytok"]
+      suggestions: ["#studytips", "#memory", "#learnontiktok", "#studying", "#psychology", "#neuroscience", "#finalsweek", "#collegelife"]
+
+# Cibles définies par un geste (CADRAGE-2026-12 §3). `etudiants` n'est plus testée : gardée pour les posts
+# d'octobre et comme témoin. La promesse est le texte de la slide produit pour cette cible.
+cibles:
+  langues:
+    statut: test
+    geste:
+      fr: le vocabulaire qu'on apprend et qu'on reperd
+      en: the words you learn and then lose again
+    public:
+      fr: adultes et étudiants qui apprennent une langue étrangère en autonomie (appli, cours, séries en VO)
+      en: Americans learning a second language on their own (apps, classes, shows in the original)
+    promesse:
+      fr: Colle tes listes de vocabulaire. kairn te les repose juste avant que tu les oublies.
+      en: Paste your vocab lists. kairn asks you again right before you forget them.
+  lecteurs:
+    statut: test
+    geste:
+      fr: tu lis, tu comprends, tu oublies (livres, articles, podcasts)
+      en: you read it, you get it, you forget it (books, articles, podcasts)
+    public:
+      fr: lecteurs et auditeurs de podcasts qui veulent garder ce qu'ils lisent ou écoutent
+      en: readers and podcast listeners who want to keep what they read or hear
+    promesse:
+      fr: Colle un passage ou tes notes de lecture. kairn en tire les idées et te les repose.
+      en: Paste a passage or your reading notes. kairn pulls out the ideas and asks you about them.
+  enregistreurs:
+    statut: test
+    geste:
+      fr: tu enregistres, tu ne revois jamais (posts sauvegardés, tutos, autoformation, IA et tech)
+      en: you save it and never look at it again (saved posts, tutorials, self-learning, AI and tech)
+    public:
+      fr: ceux qui sauvegardent des posts, des tutos et des réponses d'IA pour plus tard, et n'y reviennent pas
+      en: people who save posts, tutorials and AI answers for later and never go back to them
+    promesse:
+      fr: Colle ce que tu as enregistré. kairn le transforme en questions, quelques minutes par jour.
+      en: Paste what you saved. kairn turns it into questions, a few minutes a day.
+  etudiants:
+    statut: historique
+    geste:
+      fr: réviser un cours pour un contrôle
+      en: studying a class for a test
+    public:
+      fr: élèves et étudiants qui révisent, et adultes qui apprennent
+      en: American high school and college students, and adults who study on their own
+    promesse:
+      fr: Colle ton cours. kairn en tire les questions et te les repose au bon moment.
+      en: Paste your notes. kairn turns them into questions and asks you at the right time.
+
+# Listes fermées du registre des posts (PLAN-2026-12 §5.3). Familles de hook : regroupement du §6.4.
+formats: [carrousel, video]
+cadres:
+  4-erreurs: liste de 4 erreurs, mythes ou idées reçues ; couverture = promesse sans la réponse
+  mecanisme: un mécanisme de la mémoire expliqué (pourquoi…, ce qui arrive quand…)
+  methode: une marche à suivre (quoi faire après…, combien de fois…)
+  tier-list: classement de méthodes ou de moments
+  techniques: liste de techniques à essayer (carrousels memo de septembre)
+  face-camera: vidéo face caméra
+familles_hook: [question, promesse, contradiction, defi, etiquette, recit]
+variantes: [couverture-gravure, couverture-figure, couverture-photo, couverture-3d, couverture-animee]
+
+# Plafonds des commandes du compte qui ne sont pas réglés ailleurs (docs/regles/couts.md).
+plafonds:
+  releve_quotidien_usd: 0.15
+  collecte_profils_usd: 0.50
+  rejeu_carrousels_usd: 3.00

@@ -23,6 +23,8 @@ export const POLICES = join(RACINE_STUDIO, "kairn", "polices");
 export function cheminsCompte(compte = "kairn") {
   const c = join(RACINE_STUDIO, "comptes", compte);
   return {
+    /** compte.yaml : marque, canaux, cibles, listes fermées, plafonds (lu par lib/compte.mjs). */
+    compte: join(c, "compte.yaml"),
     /** langues/<code>.json : lien, étiquettes fixes du gabarit, hashtags, slide produit. */
     langues: join(c, "langues"),
     /** règles de rédaction par langue et règles du type science (Markdown). */
