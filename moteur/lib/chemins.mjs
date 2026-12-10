@@ -41,6 +41,8 @@ export function cheminsCompte(compte = "kairn") {
     contours: join(c, "da", "contours"),
     /** charte décrite pour un humain (DA.md). */
     da: join(c, "da"),
+    /** plans des carrousels : cycle-NN.yaml (calendrier) et le fichier de sujets validés qu'il cite. */
+    plans: join(c, "plans"),
     /** lots de scripts face caméra (Markdown). */
     lots: join(c, "plans", "lots"),
     /** registre des posts : registre.jsonl, releves.jsonl, entonnoir.jsonl (écrits par stats/registre.mjs). */

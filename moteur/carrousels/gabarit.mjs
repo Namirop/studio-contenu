@@ -134,6 +134,8 @@ function schema(gabarit) {
       // Métadonnées facultatives (rédaction, cible…), tolérées et ignorées au rendu.
       cible: z.string().optional(),
       produit_position: z.number().int().min(3).optional(), // position choisie pour ce post (rediger --produit)
+      plan: z.string().optional(), // sujet du plan d'où vient le texte (rediger --plan)
+      couverture_type: z.enum(["promesse", "scene"]).optional(), // type de couverture du sujet, noté au registre
       description: z.string().optional(),
       slides: z.array(SLIDES[gabarit]).min(3),
     })

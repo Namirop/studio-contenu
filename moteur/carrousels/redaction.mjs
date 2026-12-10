@@ -19,6 +19,7 @@ import { cheminsCompte } from "../lib/chemins.mjs";
 import { cibleDuCompte, hashtagsCible, imagesAEviter } from "../lib/compte.mjs";
 import { appelCli, cliDisponible, conversationEnConsigne } from "../lib/claude-cli.mjs";
 import { slideProduit } from "../lib/produit.mjs";
+import { consignePlan, controlerPlan } from "./plan.mjs";
 
 const C = cheminsCompte("kairn");
 
@@ -146,14 +147,17 @@ async function appelClaude({ systeme, messages }, ctx, quoi) {
  * Rédige un carrousel à partir d'un sujet et d'une cible. Rend { carrousel, description, controle }.
  * N'appelle PAS la recherche d'images : à valider avant.
  * @param sujetsDeja  sujets déjà traités dans cette langue (pour ne pas se répéter)
+ * @param plan  sujet validé (plan.mjs, lireSujet) : couverture recopiée mot pour mot et points développés dans
+ *              l'ordre, avec leurs références ; un écart persistant après la relance fait échouer la rédaction.
  */
 export async function redigerCarrousel(
-  { sujet, cible, nbTechniques = 4, langue, type = "memo", sujetsDeja = [], positionProduit = null },
+  { sujet, cible, nbTechniques = 4, langue, type = "memo", sujetsDeja = [], positionProduit = null, plan = null },
   ctx,
 ) {
   const { racine } = ctx;
   const science = type === "science";
-  const nb = nbTechniques;
+  if (plan && !science) throw new Error(`plan ${plan.id} : type science attendu`);
+  const nb = plan ? plan.points.length : nbTechniques;
   // `cible` : un identifiant de cible de compte.yaml (public, voix, hashtags, promesse de la slide produit).
   const fiche = cibleDuCompte("kairn", cible);
   const voix = fiche.voix[langue.code];
@@ -174,10 +178,11 @@ export async function redigerCarrousel(
   blocs.push(`Rends UNIQUEMENT un JSON : { "sujet":"...", "cible":"...", "slides":[...], "description":"..." }.\n${consigneDescription(langue, hashtagsCible("kairn", cible, langue.code), voix)} Rien d'autre que le JSON.`);
   const systeme = blocs.join("\n\n");
 
-  const deja = sujetsDeja.length
+  const deja = sujetsDeja.length && !plan
     ? `\nSUJETS DÉJÀ TRAITÉS DANS CETTE LANGUE (trouve un angle neuf, ne recopie ni leurs titres ni leurs exemples) :\n${sujetsDeja.map((s) => `- ${s}`).join("\n")}\n`
     : "";
   let contenu = `SUJET : ${sujet}\nCIBLE : ${cibleTexte}\nNOMBRE DE ${science ? "MÉCANISMES" : "TECHNIQUES"} : ${nb}\n${deja}`;
+  if (plan) contenu += `\n${consignePlan(plan, langue.code)}\n`;
   if (science) {
     contenu += `\nExemples validés de carrousels science dans cette langue (ton, niveau d'exigence, structure ; ne les copie pas, ne reprends ni leurs titres ni leurs exemples). Leur slide produit porte l'ancien type « kairn » : écris « produit ».\n` +
       exemplesScience(langue.code).map((e, i) => `--- exemple ${i + 1} ---\n${e}`).join("\n\n");
@@ -195,13 +200,15 @@ export async function redigerCarrousel(
     let resultat = null;
     let erreurs;
     try {
-      resultat = analyser(texte, { langue, type, racine, cible: produit.cible, positionProduit });
+      resultat = analyser(texte, { langue, type, racine, cible: produit.cible, positionProduit, plan });
       erreurs = resultat.controle.erreurs;
     } catch (e) {
+      resultat = null;
       erreurs = [e.message];
     }
     if (!erreurs.length || essai === 2) {
       if (!resultat) throw new Error(`rédaction invalide après relance :\n${erreurs.join("\n")}`);
+      if (plan && resultat.controle.plan.length) throw new Error(`rédaction non conforme au plan ${plan.id} après relance :\n${resultat.controle.plan.join("\n")}`);
       return resultat;
     }
     console.log(`${erreurs.length} erreur(s) au contrôle, relance corrective…`);
@@ -213,10 +220,11 @@ export async function redigerCarrousel(
   }
 }
 
-function analyser(texte, { langue, type, racine, cible = null, positionProduit = null }) {
+function analyser(texte, { langue, type, racine, cible = null, positionProduit = null, plan = null }) {
   const parse = extraireJson(texte);
   parse.gabarit = type;
   parse.langue = langue.code;
+  if (plan) { parse.plan = plan.id; parse.couverture_type = plan.couvertures[langue.code].type; }
   if (positionProduit) parse.produit_position = positionProduit; // relue par le contrôle et le registre
   if (cible) parse.cible = cible; // identifiant de compte.yaml : relu au rendu et au contrôle (slide produit)
   const carrousel = validerCarrousel(parse);
@@ -228,6 +236,9 @@ function analyser(texte, { langue, type, racine, cible = null, positionProduit =
     controle = controlerScience(carrousel, racine);
     description = ajouterEtudes(description, referencesCitees(carrousel, racine), langue);
   }
+  // Rédigé depuis le plan : couverture mot pour mot, points dans l'ordre avec leurs références.
+  controle.plan = plan ? controlerPlan(carrousel, plan, langue.code) : [];
+  controle.erreurs = [...controle.erreurs, ...controle.plan];
   delete carrousel.description;
   return { carrousel, description, controle };
 }

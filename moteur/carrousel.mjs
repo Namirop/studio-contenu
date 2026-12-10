@@ -5,6 +5,8 @@
 //   rediger   --sujet "..." --cible <id> [--nb 4] [--lang fr|en] [--type memo|science] [--produit 3|4]
 //             Sonnet rédige le texte, PUIS S'ARRÊTE (validation humaine). --cible : une cible de compte.yaml
 //             (voix et hashtags) ; --produit : position de la slide produit (science), sinon celle de produit.yaml
+//   rediger   --plan <id> [--lang fr|en] [--cycle 1] [--date AAAA-MM-JJ --canal <canal>]
+//             part du sujet validé du plan : couverture mot pour mot, points et références imposés, contrôlés
 //   images    <dossier>                                 images + rendu à partir d'un texte validé
 //   generer   <fichier.json> [--sujet "..."] [--lang …] [--type …]   texte fourni → images (si besoin) + rendu
 //   remplacer <dossier> --slide N (--candidate K | --requete "...")   change une image, re-rend
@@ -35,6 +37,7 @@ import { ecrireSortie, dossierSortie } from "./carrousels/sortie.mjs";
 import { slideEnTexte } from "./carrousels/util.mjs";
 import { rendreCouvertureAnimee } from "./carrousels/animation.mjs";
 import { readdirSync } from "node:fs";
+import { lireCycle, lireSujet, postDuCycle, reglagesDuPlan } from "./carrousels/plan.mjs";
 import { relative } from "node:path";
 import { cheminsCompte } from "./lib/chemins.mjs";
 import { execFileSync } from "node:child_process";
@@ -210,8 +213,39 @@ function exigerRigueur(carrousel, opts) {
 }
 
 // --- Commande : rediger ------------------------------------------------------------------------
+/**
+ * --plan <id> [--cycle 1] [--date AAAA-MM-JJ --canal <canal>] : le sujet validé du plan (couverture mot pour mot,
+ * points et références). Avec date et canal, langue, cible et position produit viennent du calendrier du cycle.
+ * Rend null sans --plan ; sinon { sujet, reglages }.
+ */
+function planDe(opts) {
+  if (!opts.plan) return null;
+  const val = (k) => (opts[k] === undefined || opts[k] === true ? undefined : String(opts[k]));
+  if (opts.plan === true) err("--plan <id> (ex. --plan L1).");
+  if (Boolean(val("date")) !== Boolean(val("canal"))) err("--date et --canal vont ensemble (le post du calendrier).");
+  try {
+    const cycle = val("cycle") ?? "1";
+    const sujet = lireSujet(val("plan"), { cycle });
+    const post = val("date") ? postDuCycle(lireCycle(cycle), { id: sujet.id, date: val("date"), canal: val("canal") }) : null;
+    const reglages = reglagesDuPlan(sujet, { lang: val("lang"), cible: val("cible"), produit: val("produit"), type: val("type") }, post);
+    return { sujet, reglages, post };
+  } catch (e) {
+    err(`--plan : ${e.message}`);
+  }
+}
+
 async function cmdRediger(opts) {
-  if (!opts.sujet) err("--sujet requis.");
+  const plan = planDe(opts);
+  if (plan) {
+    const r = plan.reglages;
+    Object.assign(opts, { lang: r.langue, cible: r.cible, type: "science", produit: r.positionProduit ?? undefined, nb: String(plan.sujet.points.length) });
+    if (!opts.sujet || opts.sujet === true) opts.sujet = r.couverture;
+    const d = plan.post ? ` (calendrier : ${opts.date}, ${opts.canal}, bloc ${plan.post.bloc})` : "";
+    console.log(`Plan ${plan.sujet.id}${d} : cible ${r.cible}, ${r.langue}, couverture ${r.couvertureType}, produit en ${r.positionProduit ?? "position par défaut"}.`);
+    console.log(`  Couverture imposée : « ${r.couverture} »`);
+    for (const [i, p] of plan.sujet.points.entries()) console.log(`  Point ${i + 1} : ${p[r.langue]} [${p.refs.join(", ")}]`);
+  }
+  if (!opts.sujet) err("--sujet requis (ou --plan <id>).");
   const dryRun = !!opts["dry-run"];
   const ctx = contexte({ dryRun });
   const langue = langueDe(opts);
@@ -235,7 +269,7 @@ async function cmdRediger(opts) {
   const sujetsDeja = chargerSujets(RACINE, langue.code).map((s) => `${s.sujet}${s.type ? ` (${s.type})` : ""}`);
   console.log(`Rédaction « ${opts.sujet} » — type ${type}, langue ${langue.code}…`);
   const { carrousel, description, controle } = await redigerCarrousel(
-    { sujet: opts.sujet, cible: opts.cible === true ? "" : opts.cible, nbTechniques: nb, langue, type, sujetsDeja, positionProduit },
+    { sujet: opts.sujet, cible: opts.cible === true ? "" : opts.cible, nbTechniques: nb, langue, type, sujetsDeja, positionProduit, plan: plan?.sujet ?? null },
     ctx,
   );
 
@@ -430,6 +464,7 @@ async function cmdAnimer(opts) {
 const AIDE = `carrousel.mjs — générateur de carrousels Kairn
 
   node carrousel.mjs rediger   --sujet "..." [--cible "..."] [--nb 4] [--lang fr|en] [--type memo|science] [--continuer]
+  node carrousel.mjs rediger   --plan L1 [--lang fr|en] [--cycle 1] [--date 2026-12-14 --canal tiktok-fr] [--continuer]
   node carrousel.mjs images    <dossier>
   node carrousel.mjs generer   <fichier.json> [--sujet "..."] [--lang fr|en] [--type memo|science]
   node carrousel.mjs remplacer <dossier> --slide N (--candidate K | --requete "..." | --commons "...")

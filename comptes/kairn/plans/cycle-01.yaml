@@ -49,9 +49,10 @@ mesure:
   - Aucune décision sur une cible avant 2 blocs par cible et par canal (deux cycles).
 
 # Pour chaque post : rédiger, faire relire, rendre les images, puis inscrire au registre sur chaque canal.
-# Le texte rédigé est aligné sur la couverture et les points validés du sujet avant `images`.
+# `rediger --plan` part de la couverture et des points validés du sujet ; langue, cible et position produit
+# viennent de ce calendrier par la date et le canal.
 commandes:
-  rediger: node moteur/carrousel.mjs rediger --type science --lang <langue> --cible <cible> --produit <position> --sujet "<couverture>"
+  rediger: node moteur/carrousel.mjs rediger --plan <sujet> --date <date> --canal <canal>
   images: node moteur/carrousel.mjs images <dossier>
   prevoir: >-
     npm run posts -- prevoir --canal <canal> --cible <cible> --cadre 4-erreurs --hook-famille <hook>

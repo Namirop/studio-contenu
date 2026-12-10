@@ -127,6 +127,7 @@ Deux paramètres indépendants :
 
 ```bash
 node carrousel.mjs rediger --sujet "..." --cible langues [--nb 4] [--lang en] [--type science] [--produit 3]
+node carrousel.mjs rediger --plan L1 [--lang en] [--date 2026-12-14 --canal tiktok-fr]   # sujet validé du plan
 node carrousel.mjs images <dossier de sortie>                   # images + rendu du texte validé
 node carrousel.mjs generer mon-texte.json                       # texte fourni → images si besoin + rendu
 node carrousel.mjs remplacer <dossier de sortie> --slide 3 --candidate 2
@@ -135,7 +136,15 @@ node carrousel.mjs animer <dossier de sortie> --irm             # couverture ani
 
 Rédaction et classement passent par `claude -p` sur l'abonnement (0 $) ; l'API (`ANTHROPIC_API_KEY`) sert de
 secours si la CLI échoue. Réglage : `moteur` dans `moteur/carrousels/config.json` (`cli` ou `api`).
-`rediger` s'arrête après le texte pour validation ; `--continuer` enchaîne. Si chaque slide a déjà
+`rediger` s'arrête après le texte pour validation ; `--continuer` enchaîne.
+`--plan <id>` part d'un sujet validé : le calendrier `comptes/kairn/plans/cycle-01.yaml` (`--cycle`, 1 par
+défaut) cite le fichier de sujets, d'où viennent la couverture, recopiée mot pour mot, et les 4 points avec
+leurs références, dans l'ordre (type science imposé). Le modèle développe chaque point et écrit la slide
+produit et la légende. Après la rédaction, un contrôle en code compare la couverture au plan (seuls les retours
+à la ligne sont libres) et les références de chaque mécanisme à celles de son point : un écart qui reste après
+la relance fait échouer `rediger`, sans rien écrire. Avec `--date` et `--canal`, langue, cible, type de
+couverture et position produit viennent du calendrier ; sinon `--lang`, `--produit` et la cible du sujet. Une
+option qui les contredit est refusée. `slides.json` garde `plan` et `couverture_type`. Si chaque slide a déjà
 une image locale, `generer` rend sans appel payant. Options communes : `--formats tiktok,instagram`,
 `--dry-run`, `--forcer` (passe outre le contrôle de rigueur, à éviter).
 
