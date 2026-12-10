@@ -1,0 +1,233 @@
+[
+ {
+  "sujet": "why you forget what you studied",
+  "type": "science",
+  "date": "2026-10-09",
+  "dossier": "sorties/en/2026-10-09-why-you-forget-what-you-studied",
+  "refs": [
+   "ebbinghaus-1885",
+   "murre-dros-2015",
+   "roediger-karpicke-2006",
+   "cepeda-2006",
+   "diekelmann-born-2010",
+   "mazza-2016"
+  ]
+ },
+ {
+  "sujet": "why studying that feels harder sticks better",
+  "type": "science",
+  "date": "2026-10-09",
+  "dossier": "sorties/en/2026-10-09-why-studying-that-feels-harder-sticks-better",
+  "refs": [
+   "kornell-hays-bjork-2009",
+   "richland-kornell-kao-2009",
+   "slamecka-graf-1978",
+   "rohrer-taylor-2007",
+   "kornell-bjork-2008",
+   "bjork-1994",
+   "karpicke-blunt-2011"
+  ]
+ },
+ {
+  "sujet": "what happens to a memory after you close the book",
+  "type": "science",
+  "date": "2026-10-09",
+  "dossier": "sorties/en/2026-10-09-what-happens-to-a-memory-after-you-close-the-book",
+  "refs": [
+   "scoville-milner-1957",
+   "diekelmann-born-2010",
+   "dewar-2012",
+   "mcgeoch-1932",
+   "underwood-1957",
+   "jenkins-dallenbach-1924"
+  ]
+ },
+ {
+  "sujet": "how many times do you need to review something",
+  "type": "science",
+  "date": "2026-10-10",
+  "dossier": "sorties/en/2026-10-10-how-many-times-do-you-need-to-review-something",
+  "refs": [
+   "karpicke-roediger-2008",
+   "rawson-dunlosky-2011",
+   "karpicke-roediger-2007",
+   "cepeda-2008",
+   "cepeda-2006"
+  ]
+ },
+ {
+  "sujet": "4 memory myths that sound true",
+  "type": "science",
+  "date": "2026-10-11",
+  "dossier": "sorties/en/2026-10-11-4-memory-myths-that-sound-true",
+  "refs": [
+   "roediger-karpicke-2006",
+   "karpicke-butler-roediger-2009",
+   "rogowsky-2015",
+   "pashler-2008",
+   "kornell-bjork-2008",
+   "rohrer-taylor-2007",
+   "kornell-hays-bjork-2009"
+  ]
+ },
+ {
+  "sujet": "what to do after class so you don't forget it",
+  "type": "science",
+  "date": "2026-10-12",
+  "dossier": "sorties/en/2026-10-12-what-to-do-after-class-so-you-don-t-forget-it",
+  "refs": [
+   "ebbinghaus-1885",
+   "murre-dros-2015",
+   "karpicke-roediger-2008",
+   "rawson-dunlosky-2011",
+   "mazza-2016"
+  ]
+ },
+ {
+  "sujet": "why explaining it helps you remember it",
+  "type": "science",
+  "date": "2026-10-12",
+  "dossier": "sorties/en/2026-10-12-why-explaining-it-helps-you-remember-it",
+  "refs": [
+   "nestojko-2014",
+   "fiorella-mayer-2013",
+   "koh-2018",
+   "chi-1994"
+  ]
+ },
+ {
+  "sujet": "4 things that stop you from remembering what you study",
+  "type": "science",
+  "date": "2026-10-13",
+  "dossier": "sorties/en/2026-10-13-4-things-that-stop-you-from-remembering-what-you-study",
+  "refs": [
+   "roediger-karpicke-2006",
+   "cepeda-2006",
+   "mcgeoch-1932",
+   "underwood-1957",
+   "diekelmann-born-2010",
+   "mazza-2016"
+  ]
+ },
+ {
+  "sujet": "study methods tier list",
+  "type": "science",
+  "date": "2026-10-13",
+  "dossier": "sorties/en/2026-10-13-study-methods-tier-list",
+  "refs": [
+   "roediger-karpicke-2006",
+   "cepeda-2006",
+   "rohrer-taylor-2007",
+   "fiorella-mayer-2013",
+   "diekelmann-born-2010",
+   "karpicke-blunt-2011",
+   "chi-1994",
+   "dunlosky-2013",
+   "rogowsky-2015"
+  ]
+ },
+ {
+  "sujet": "study timing tier list",
+  "type": "science",
+  "date": "2026-10-14",
+  "dossier": "sorties/en/2026-10-14-study-timing-tier-list",
+  "refs": [
+   "cepeda-2006",
+   "cepeda-2008",
+   "diekelmann-born-2010",
+   "jenkins-dallenbach-1924",
+   "mazza-2016",
+   "dewar-2012",
+   "yoo-2007"
+  ]
+ },
+ {
+  "sujet": "researchers made a tier list of study methods",
+  "type": "science",
+  "date": "2026-10-14",
+  "dossier": "sorties/en/2026-10-14-researchers-made-a-tier-list-of-study-methods",
+  "refs": [
+   "dunlosky-2013",
+   "roediger-karpicke-2006",
+   "cepeda-2006",
+   "rohrer-taylor-2007"
+  ]
+ },
+ {
+  "sujet": "the forgetting curve",
+  "type": "science",
+  "date": "2026-10-14",
+  "dossier": "sorties/en/2026-10-14-the-forgetting-curve",
+  "refs": [
+   "ebbinghaus-1885",
+   "murre-dros-2015",
+   "cepeda-2006",
+   "roediger-karpicke-2006",
+   "jenkins-dallenbach-1924"
+  ]
+ },
+ {
+  "sujet": "getting it wrong before class helps you remember it",
+  "type": "science",
+  "date": "2026-10-15",
+  "dossier": "sorties/en/2026-10-15-getting-it-wrong-before-class-helps-you-remember-it",
+  "refs": [
+   "kornell-hays-bjork-2009",
+   "richland-kornell-kao-2009",
+   "slamecka-graf-1978"
+  ]
+ },
+ {
+  "sujet": "4 study habits that feel productive but don't work",
+  "type": "science",
+  "date": "2026-10-19",
+  "dossier": "sorties/en/2026-10-19-4-study-habits-that-feel-productive-but-don-t-work",
+  "refs": [
+   "roediger-karpicke-2006",
+   "karpicke-roediger-2008",
+   "rawson-dunlosky-2011",
+   "slamecka-graf-1978",
+   "rohrer-taylor-2007",
+   "kornell-bjork-2008"
+  ]
+ },
+ {
+  "sujet": "4 study mistakes even good students make",
+  "type": "science",
+  "date": "2026-10-20",
+  "dossier": "sorties/en/2026-10-20-4-study-mistakes-even-good-students-make",
+  "refs": [
+   "koh-2018",
+   "cepeda-2008",
+   "dewar-2012",
+   "yoo-2007"
+  ]
+ },
+ {
+  "sujet": "4 reasons you go blank on test day",
+  "type": "science",
+  "date": "2026-10-20",
+  "dossier": "sorties/en/2026-10-20-4-reasons-you-go-blank-on-test-day",
+  "refs": [
+   "karpicke-blunt-2011",
+   "ebbinghaus-1885",
+   "murre-dros-2015",
+   "chi-1994",
+   "jenkins-dallenbach-1924"
+  ]
+ },
+ {
+  "sujet": "4 good study tips everyone keeps giving you",
+  "type": "science",
+  "date": "2026-10-21",
+  "dossier": "sorties/en/2026-10-21-4-good-study-tips-everyone-keeps-giving-you",
+  "refs": [
+   "rogowsky-2015",
+   "pashler-2008",
+   "dekker-2012",
+   "cepeda-2006",
+   "richland-kornell-kao-2009",
+   "bjork-1994"
+  ]
+ }
+]

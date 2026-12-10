@@ -1,0 +1,257 @@
+[
+ {
+  "sujet": "séries",
+  "type": "memo",
+  "date": null,
+  "dossier": "exemples/séries.json"
+ },
+ {
+  "sujet": "lecture",
+  "type": "memo",
+  "date": null,
+  "dossier": "exemples/lecture.json"
+ },
+ {
+  "sujet": "vocabulaire anglais",
+  "type": "memo",
+  "date": null,
+  "dossier": "exemples/vocabulaire-anglais.json"
+ },
+ {
+  "sujet": "retenir la culture générale",
+  "type": "memo",
+  "date": "2026-09-30",
+  "dossier": "sorties/fr/2026-09-30-retenir-la-culture-generale"
+ },
+ {
+  "sujet": "pourquoi tu oublies ce que tu as révisé",
+  "type": "science",
+  "date": "2026-10-09",
+  "dossier": "sorties/fr/2026-10-09-pourquoi-tu-oublies-ce-que-tu-as-revise",
+  "refs": [
+   "ebbinghaus-1885",
+   "murre-dros-2015",
+   "roediger-karpicke-2006",
+   "cepeda-2006",
+   "diekelmann-born-2010",
+   "mazza-2016"
+  ]
+ },
+ {
+  "sujet": "pourquoi tu retiens mieux quand tu galères",
+  "type": "science",
+  "date": "2026-10-09",
+  "dossier": "sorties/fr/2026-10-09-pourquoi-tu-retiens-mieux-quand-tu-galeres",
+  "refs": [
+   "kornell-hays-bjork-2009",
+   "richland-kornell-kao-2009",
+   "slamecka-graf-1978",
+   "rohrer-taylor-2007",
+   "kornell-bjork-2008",
+   "bjork-1994",
+   "karpicke-blunt-2011"
+  ]
+ },
+ {
+  "sujet": "ce qui arrive à un souvenir quand tu fermes le cours",
+  "type": "science",
+  "date": "2026-10-09",
+  "dossier": "sorties/fr/2026-10-09-ce-qui-arrive-a-un-souvenir-quand-tu-fermes-le-cours",
+  "refs": [
+   "scoville-milner-1957",
+   "diekelmann-born-2010",
+   "dewar-2012",
+   "mcgeoch-1932",
+   "underwood-1957",
+   "jenkins-dallenbach-1924"
+  ]
+ },
+ {
+  "sujet": "combien de fois faut-il revoir un cours",
+  "type": "science",
+  "date": "2026-10-10",
+  "dossier": "sorties/fr/2026-10-10-combien-de-fois-faut-il-revoir-un-cours",
+  "refs": [
+   "karpicke-roediger-2008",
+   "rawson-dunlosky-2011",
+   "karpicke-roediger-2007",
+   "cepeda-2008",
+   "cepeda-2006"
+  ]
+ },
+ {
+  "sujet": "4 idées reçues sur la mémoire",
+  "type": "science",
+  "date": "2026-10-11",
+  "dossier": "sorties/fr/2026-10-11-4-idees-recues-sur-la-memoire",
+  "refs": [
+   "roediger-karpicke-2006",
+   "karpicke-butler-roediger-2009",
+   "rogowsky-2015",
+   "pashler-2008",
+   "kornell-bjork-2008",
+   "rohrer-taylor-2007",
+   "kornell-hays-bjork-2009"
+  ]
+ },
+ {
+  "sujet": "pourquoi l'expliquer t'aide à le retenir",
+  "type": "science",
+  "date": "2026-10-12",
+  "dossier": "sorties/fr/2026-10-12-pourquoi-l-expliquer-t-aide-a-le-retenir",
+  "refs": [
+   "nestojko-2014",
+   "fiorella-mayer-2013",
+   "koh-2018",
+   "chi-1994"
+  ]
+ },
+ {
+  "sujet": "quoi faire après un cours pour ne pas l'oublier",
+  "type": "science",
+  "date": "2026-10-13",
+  "dossier": "sorties/fr/2026-10-12-quoi-faire-apres-un-cours-pour-ne-pas-l-oublier",
+  "refs": [
+   "ebbinghaus-1885",
+   "murre-dros-2015",
+   "karpicke-roediger-2008",
+   "rawson-dunlosky-2011",
+   "mazza-2016"
+  ]
+ },
+ {
+  "sujet": "4 choses qui t'empêchent de retenir ce que tu révises",
+  "type": "science",
+  "date": "2026-10-13",
+  "dossier": "sorties/fr/2026-10-13-4-choses-qui-t-empechent-de-retenir-ce-que-tu-revises",
+  "refs": [
+   "roediger-karpicke-2006",
+   "cepeda-2006",
+   "mcgeoch-1932",
+   "underwood-1957",
+   "diekelmann-born-2010",
+   "mazza-2016"
+  ]
+ },
+ {
+  "sujet": "tier list des méthodes de révision",
+  "type": "science",
+  "date": "2026-10-13",
+  "dossier": "sorties/fr/2026-10-13-tier-list-des-methodes-de-revision",
+  "refs": [
+   "roediger-karpicke-2006",
+   "cepeda-2006",
+   "rohrer-taylor-2007",
+   "fiorella-mayer-2013",
+   "diekelmann-born-2010",
+   "karpicke-blunt-2011",
+   "chi-1994",
+   "dunlosky-2013",
+   "rogowsky-2015"
+  ]
+ },
+ {
+  "sujet": "tier list des moments pour réviser",
+  "type": "science",
+  "date": "2026-10-14",
+  "dossier": "sorties/fr/2026-10-14-tier-list-des-moments-pour-reviser",
+  "refs": [
+   "cepeda-2006",
+   "cepeda-2008",
+   "diekelmann-born-2010",
+   "jenkins-dallenbach-1924",
+   "mazza-2016",
+   "dewar-2012",
+   "yoo-2007"
+  ]
+ },
+ {
+  "sujet": "la tier list des méthodes de révision faite par des chercheurs",
+  "type": "science",
+  "date": "2026-10-14",
+  "dossier": "sorties/fr/2026-10-14-la-tier-list-des-methodes-de-revision-faite-par-des",
+  "refs": [
+   "dunlosky-2013",
+   "roediger-karpicke-2006",
+   "cepeda-2006",
+   "rohrer-taylor-2007"
+  ]
+ },
+ {
+  "sujet": "la courbe de l'oubli",
+  "type": "science",
+  "date": "2026-10-14",
+  "dossier": "sorties/fr/2026-10-14-la-courbe-de-l-oubli",
+  "refs": [
+   "ebbinghaus-1885",
+   "murre-dros-2015",
+   "cepeda-2006",
+   "roediger-karpicke-2006",
+   "jenkins-dallenbach-1924"
+  ]
+ },
+ {
+  "sujet": "te tromper avant le cours t'aide a le retenir",
+  "type": "science",
+  "date": "2026-10-15",
+  "dossier": "sorties/fr/2026-10-15-te-tromper-avant-le-cours-t-aide-a-le-retenir",
+  "refs": [
+   "kornell-hays-bjork-2009",
+   "richland-kornell-kao-2009",
+   "slamecka-graf-1978"
+  ]
+ },
+ {
+  "sujet": "4 habitudes de révision qui ont l'air efficaces mais ne marchent pas",
+  "type": "science",
+  "date": "2026-10-19",
+  "dossier": "sorties/fr/2026-10-19-4-habitudes-de-revision-qui-ont-l-air-efficaces-mais-ne",
+  "refs": [
+   "roediger-karpicke-2006",
+   "karpicke-roediger-2008",
+   "rawson-dunlosky-2011",
+   "slamecka-graf-1978",
+   "rohrer-taylor-2007",
+   "kornell-bjork-2008"
+  ]
+ },
+ {
+  "sujet": "4 erreurs de révision que font même les bons élèves",
+  "type": "science",
+  "date": "2026-10-20",
+  "dossier": "sorties/fr/2026-10-20-4-erreurs-de-revision-que-font-meme-les-bons-eleves",
+  "refs": [
+   "koh-2018",
+   "cepeda-2008",
+   "dewar-2012",
+   "yoo-2007"
+  ]
+ },
+ {
+  "sujet": "4 raisons d'avoir un trou le jour du contrôle",
+  "type": "science",
+  "date": "2026-10-20",
+  "dossier": "sorties/fr/2026-10-20-4-raisons-d-avoir-un-trou-le-jour-du-controle",
+  "refs": [
+   "karpicke-blunt-2011",
+   "ebbinghaus-1885",
+   "murre-dros-2015",
+   "chi-1994",
+   "jenkins-dallenbach-1924"
+  ]
+ },
+ {
+  "sujet": "4 bons conseils de révision qu'on t'a toujours répétés",
+  "type": "science",
+  "date": "2026-10-21",
+  "dossier": "sorties/fr/2026-10-21-4-bons-conseils-de-revision-qu-on-t-a-toujours-repetes",
+  "refs": [
+   "rogowsky-2015",
+   "pashler-2008",
+   "dekker-2012",
+   "cepeda-2006",
+   "richland-kornell-kao-2009",
+   "bjork-1994"
+  ]
+ }
+]

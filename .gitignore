@@ -20,7 +20,6 @@ kairn/**/*.webm
 # historique et fonds téléchargés — régénérables, hors dépôt.
 kairn/polices/
 kairn/sorties/
-kairn/donnees/
 
 # kairn (ex studio) : photos perso (images de Romain) — hors dépôt ; le mode d'emploi et l'exemple d'index
 # restent versionnés.

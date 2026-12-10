@@ -39,9 +39,9 @@ export function cheminsCompte(compte = "kairn") {
     /** lots de scripts face caméra (Markdown). */
     lots: join(c, "plans", "lots"),
     /** historique par langue : <langue>/images-utilisees.json, <langue>/sujets.json. */
-    historique: join(k, "donnees"),
+    historique: join(c, "historique"),
     /** banque de couvertures préparées (ex. irm/), hors git. */
-    couvertures: join(k, "donnees", "couvertures"),
+    couvertures: join(RACINE_STUDIO, "donnees", "medias", compte, "couvertures"),
     /** photos personnelles taguées (index.json + images), hors git sauf le mode d'emploi. */
     photosPerso: join(c, "photos-perso"),
     /** carrousels rendus, par langue : <langue>/<date>-<sujet>/, hors git. */
