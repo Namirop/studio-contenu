@@ -49,6 +49,8 @@ export function controlerScience(carrousel, racine) {
   const erreurs = [];
   const alertes = [];
   const produit = slideProduit("kairn", carrousel.langue || "fr", carrousel.cible);
+  const attendue = carrousel.produit_position ?? produit.position;
+  const origine = carrousel.produit_position ? "choisie pour ce post, --produit" : "produit.yaml, slide_produit";
   carrousel.slides.forEach((s, i) => {
     const n = i + 1;
     const texte = texteAffiche(s);
@@ -94,11 +96,11 @@ export function controlerScience(carrousel, racine) {
     }
     if (estSlideProduit(s)) {
       if (/\d/.test(texte.replace(/#\d/g, ""))) erreurs.push(`slide ${n} : chiffre sur la slide Kairn (aucune promesse chiffrée).`);
-      if (i !== produit.position - 1) alertes.push(`slide ${n} : la slide Kairn est prévue en ${produit.position}e position (produit.yaml, slide_produit).`);
+      if (i !== attendue - 1) alertes.push(`slide ${n} : la slide Kairn est prévue en ${attendue}e position (${origine}).`);
     }
   });
   if (!carrousel.slides.some(estSlideProduit)) {
-    alertes.push(`pas de slide Kairn (prévue en ${produit.position}e position, juste après le mécanisme qu'elle reprend).`);
+    alertes.push(`pas de slide Kairn (prévue en ${attendue}e position, juste après le mécanisme qu'elle reprend).`);
   }
   return { erreurs, alertes };
 }

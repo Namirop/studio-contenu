@@ -195,7 +195,7 @@ export async function redigerCarrousel(
     let resultat = null;
     let erreurs;
     try {
-      resultat = analyser(texte, { langue, type, racine, cible: produit.cible });
+      resultat = analyser(texte, { langue, type, racine, cible: produit.cible, positionProduit });
       erreurs = resultat.controle.erreurs;
     } catch (e) {
       erreurs = [e.message];
@@ -213,10 +213,11 @@ export async function redigerCarrousel(
   }
 }
 
-function analyser(texte, { langue, type, racine, cible = null }) {
+function analyser(texte, { langue, type, racine, cible = null, positionProduit = null }) {
   const parse = extraireJson(texte);
   parse.gabarit = type;
   parse.langue = langue.code;
+  if (positionProduit) parse.produit_position = positionProduit; // relue par le contrôle et le registre
   if (cible) parse.cible = cible; // identifiant de compte.yaml : relu au rendu et au contrôle (slide produit)
   const carrousel = validerCarrousel(parse);
   const fin = carrousel.slides.at(-1);

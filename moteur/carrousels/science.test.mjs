@@ -258,3 +258,17 @@ test("voix de la cible : scènes, mots à éviter, question et hashtags de la ci
   assert.doesNotMatch(d, /#studytok/);
   assert.match(consigneDescription(en, hashtagsCible("kairn", "etudiants", "en"), cibleDuCompte("kairn", "etudiants").voix.en), /#studytok/);
 });
+
+test("contrôle : la slide produit est attendue à la position choisie pour le post (produit_position), sinon à celle de produit.yaml", () => {
+  const avecProduitEn = (k) => { const m = [meca(1), meca(2), meca(3)]; m.splice(k - 2, 0, kairnSlide(k - 2)); return science(m); };
+  const alerte = (c) => controlerScience(validerCarrousel(c), RACINE).alertes.filter((a) => /prévue en/.test(a));
+  assert.equal(alerte({ ...avecProduitEn(3), produit_position: 3 }).length, 0);
+  assert.match(alerte(avecProduitEn(3))[0], /4e position \(produit\.yaml/);
+});
+
+test("slide produit : la légende suit la largeur du téléphone (une légende longue passe à la ligne)", () => {
+  const en = lireLangue(RACINE, "en");
+  const html = htmlSlideScience(kairnSlide(1, { depot: "You paste a vocab list, or lines from a show you watch in the original." }), "tiktok", { langue: en });
+  assert.match(html, /\.kn-legende\{[^}]*width:0;min-width:100%/);
+  assert.match(html, /lines from a show you watch in the original/);
+});

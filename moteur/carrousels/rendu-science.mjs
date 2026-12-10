@@ -90,7 +90,8 @@ u{text-decoration:underline;text-decoration-color:${C.souligne};text-decoration-
 .kn-tel.question .kn-vue img{margin-top:-6%;}
 /* Le dépôt : collé en bas, pour que la barre de navigation touche le bord du téléphone. */
 .kn-tel.depot .kn-vue img{height:100%;object-fit:cover;object-position:bottom;}
-.kn-legende{grid-row:2;grid-column:2;${bloc(T.mecanisme.corps)}margin-top:16px;text-align:center;}
+/* La légende prend la largeur du téléphone et passe à la ligne, sans élargir la colonne (légendes longues par cible). */
+.kn-legende{grid-row:2;grid-column:2;width:0;min-width:100%;${bloc(T.mecanisme.corps)}margin-top:16px;text-align:center;text-wrap:balance;}
 .kn-regles{margin-top:30px;display:flex;flex-direction:column;gap:12px;}
 .kn-regle{display:flex;align-items:center;gap:18px;${bloc(T.mecanisme.corps)}}
 .kn-point{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:3px solid ${C.encre};}

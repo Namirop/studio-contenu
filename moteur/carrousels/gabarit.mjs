@@ -133,6 +133,7 @@ function schema(gabarit) {
       langue: z.enum(LANGUES).default("fr"),
       // Métadonnées facultatives (rédaction, cible…), tolérées et ignorées au rendu.
       cible: z.string().optional(),
+      produit_position: z.number().int().min(3).optional(), // position choisie pour ce post (rediger --produit)
       description: z.string().optional(),
       slides: z.array(SLIDES[gabarit]).min(3),
     })
