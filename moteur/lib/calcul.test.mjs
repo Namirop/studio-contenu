@@ -90,7 +90,7 @@ test("replication : un pattern tenu dans les deux moitiés réplique ; son inver
   const Y = rep.find((r) => r.valeur === "Y"); // ratio 0.25 partout (4 créateurs, 100 % ↓)
   assert.deepEqual([Y.moitieA.nSup, Y.moitieA.nInf], [0, 2]); // tous < 1
   assert.equal(Y.replique, false);
-  assert.equal(Y.niveau, "a_eviter"); // ≥ 4 créateurs, ≥ 60 % ↓
+  assert.equal(Y.niveau, "sous_moyenne"); // ≥ 4 créateurs, ≥ 60 % ↓
   assert.equal(rep[0].valeur, "X"); // les répliquants d'abord
 });
 
@@ -98,13 +98,13 @@ test("replication : un pattern tenu dans les deux moitiés réplique ; son inver
 const mk = (spec) => Object.fromEntries(Object.entries(spec).map(([nom, r]) => [nom, blocR(r, 1)]));
 
 test("niveau (règle corrigée) : réplique exige ≥2 ↑ ET ↑>↓ dans CHAQUE moitié + lift global > 1", () => {
-  // adresse_tu-like : 4 ↑ / 7 ↓, lift global ≤ 1 → PAS réplique ; majorité ↓ → a_eviter.
-  const aEviter = replication(mk({ a: 2, b: 0.5, c: 2, d: 0.5, e: 2, f: 0.5, g: 2, h: 0.5, i: 0.5, j: 0.5, k: 0.5 }), "hook", { minEffectif: 5 }).find((r) => r.valeur === "X");
-  assert.deepEqual([aEviter.totalSup, aEviter.totalInf], [4, 7]);
-  assert.equal(aEviter.replique, false);
-  assert.equal(aEviter.niveau, "a_eviter");
+  // adresse_tu-like : 4 ↑ / 7 ↓, lift global ≤ 1 → PAS réplique ; majorité ↓ → sous_moyenne.
+  const sousMoyenne = replication(mk({ a: 2, b: 0.5, c: 2, d: 0.5, e: 2, f: 0.5, g: 2, h: 0.5, i: 0.5, j: 0.5, k: 0.5 }), "hook", { minEffectif: 5 }).find((r) => r.valeur === "X");
+  assert.deepEqual([sousMoyenne.totalSup, sousMoyenne.totalInf], [4, 7]);
+  assert.equal(sousMoyenne.replique, false);
+  assert.equal(sousMoyenne.niveau, "sous_moyenne");
 
-  // 7 ↑ / 7 ↓, une moitié avec ↑ ≤ ↓ → PAS réplique ; 50 % ↑ → ni tendance ni a_eviter → non concluant.
+  // 7 ↑ / 7 ↓, une moitié avec ↑ ≤ ↓ → PAS réplique ; 50 % ↑ → ni tendance ni sous_moyenne → non concluant.
   const nc = replication(mk({ a: 2, c: 2, e: 2, g: 2, i: 0.5, k: 0.5, m: 0.5, b: 2, d: 2, f: 2, h: 0.5, j: 0.5, l: 0.5, n: 0.5 }), "hook", { minEffectif: 5 }).find((r) => r.valeur === "X");
   assert.deepEqual([nc.totalSup, nc.totalInf], [7, 7]);
   assert.equal(nc.replique, false);
@@ -202,7 +202,7 @@ test("replication : un écart de taux (neutre 0) suit les mêmes règles de nive
   const q = replication(par, "hook", { ecart, neutre: 0, fort: 0.2 }).find((r) => r.valeur === "q");
   assert.equal(q.niveau, "réplique");
   const x = replication(par, "hook", { ecart, neutre: 0, fort: 0.2 }).find((r) => r.valeur === "x");
-  assert.equal(x.niveau, "a_eviter");
+  assert.equal(x.niveau, "sous_moyenne");
 });
 
 test("familleDe et tenueCategorie", () => {

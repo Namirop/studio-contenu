@@ -76,7 +76,7 @@ export function replication(parCreateur, champ, { minEffectif = 5, ecart = ratio
     nInf: arr.filter((o) => o.ratio < neutre).length, // créateurs où il SOUSperforme
     median: mediane(arr.map((o) => o.ratio)),
   });
-  const RANG = { réplique: 4, tendance: 3, signature: 2, "non concluant": 1, a_eviter: 0 };
+  const RANG = { réplique: 4, tendance: 3, signature: 2, "non concluant": 1, sous_moyenne: 0 };
   const out = [];
   for (const [valeur, obs] of parValeur) {
     const a = resume(obs.filter((o) => o.moitie === "A"));
@@ -92,7 +92,7 @@ export function replication(parCreateur, champ, { minEffectif = 5, ecart = ratio
     let niveau;
     if (replique) niveau = "réplique";
     else if (nCreateurs >= 4 && totalSup / nCreateurs >= 0.6 && liftOk) niveau = "tendance";
-    else if (nCreateurs >= 4 && totalInf / nCreateurs >= 0.6) niveau = "a_eviter"; // majorité ↓
+    else if (nCreateurs >= 4 && totalInf / nCreateurs >= 0.6) niveau = "sous_moyenne"; // majorité ↓
     else if (nCreateurs === 1 && (ratioMedian ?? neutre) >= fort) niveau = "signature"; // un seul créateur, fort
     else niveau = "non concluant";
     out.push({ valeur, nCreateurs, ratioMedian, totalSup, totalInf, moitieA: a, moitieB: b, replique, niveau, observations: obs });

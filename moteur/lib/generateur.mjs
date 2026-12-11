@@ -76,10 +76,10 @@ export function inferSousNiche(texte) {
   return { sousNiche: "revision", sujet: t.trim() };
 }
 
-/** Un pattern est-il utilisable comme base/ingrédient (face caméra, pas à éviter, pas usé sauf signature) ? */
+/** Un pattern est-il utilisable comme base/ingrédient (face caméra, pas sous la moyenne du créateur, pas usé sauf signature) ? */
 export function utilisable(p) {
   if (p.pertinence_kairn?.tournable !== "oui") return false;
-  if (p.niveau === "a_eviter") return false;
+  if (p.niveau === "sous_moyenne") return false;
   if (["declinant", "saturé"].includes(p.fraicheur?.etiquette) && p.niveau !== "signature") return false;
   return true;
 }
@@ -97,13 +97,13 @@ const CIBLE_CATEGORIE = { tendance: 3, signature: 2 }; // composition par défau
 const niveauQuota = (base) => (base.niveau === "signature" ? "signature" : "tendance");
 /** Catégorie AFFICHÉE d'un script : une base non_concluant devient « tendance (par ingrédients) ». */
 const categorieAffichee = (base) => (base.niveau === "non_concluant" ? "tendance (par ingrédients)" : base.niveau);
-const rangNiveau = { replique: 4, tendance: 3, signature: 2, non_concluant: 1, a_eviter: -1 };
+const rangNiveau = { replique: 4, tendance: 3, signature: 2, non_concluant: 1, sous_moyenne: -1 };
 
 /**
  * Compose un lot de `taille` scripts. CATÉGORIE affichée = niveau de la BASE (hook/structure), sauf
- * une base `non_concluant` à forte audience (coms niche ≥ 45 %, hors a_eviter) qui est admise et
+ * une base `non_concluant` à forte audience (coms niche ≥ 45 %, hors sous_moyenne) qui est admise et
  * devient « tendance (par ingrédients) » : elle reçoit alors ≥ 2 ingrédients tendance. Face caméra +
- * promesse:facilite sont OBLIGATOIRES partout. Exclut : a_eviter, déclinant/saturé (sauf signature),
+ * promesse:facilite sont OBLIGATOIRES partout. Exclut : sous_moyenne, déclinant/saturé (sauf signature),
  * divertissement (coms niche < 15 %), « Recommandation ou offre », le vécu sans config/vecu.md, les
  * bases de `basesExclues`, et les SUJETS déjà au registre (la réutilisation d'un pattern sur un sujet
  * neuf est autorisée). Une formule de hook par lot. Cible `cibleCategorie` ; rend la compo RÉELLE.

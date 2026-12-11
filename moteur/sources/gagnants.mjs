@@ -1,32 +1,64 @@
 // moteur/sources/gagnants.mjs
-// Critères « gagnant » v3 (PLAN-2026-12 §6.2), PURS : aucun fichier, aucune horloge, aucun réseau.
+// Critères « gagnant » v3 (PLAN-2026-12 §6.2), PURS : aucune horloge, aucun réseau ; seul lireCriteres lit un fichier.
 // Un contenu organique se juge contre la base de son créateur (médiane des vues de ses contenus les plus
 // proches dans le temps) et contre un plancher de vues par langue ; une pub Meta se juge sur sa durée de
-// diffusion et ses variantes. Les seuils sont des paramètres : le rejeu (outils/rejouer-criteres.mjs)
-// les fait varier, et les valeurs retenues par Romain iront dans comptes/<compte>/veille.yaml.
+// diffusion et ses variantes. Les seuils sont des données de compte : section `gagnants` de
+// comptes/<compte>/veille.yaml (docs/regles/gagnants.md). Le rejeu (outils/rejouer-criteres.mjs) les fait varier.
 
+import { readFileSync } from "node:fs";
+import { parse } from "yaml";
+import { z } from "zod";
+
+import { cheminsCompte } from "../lib/chemins.mjs";
 import { mediane } from "../lib/performance.mjs";
 import { valeurPortee } from "../lib/pubs.mjs";
 
-/** Seuils proposés au §6.2, point de départ du rejeu ; aucune valeur n'est encore validée. */
-export const CRITERES_PROPOSES = Object.freeze({
-  base: { taille: 30, min: 12, ageMinJours: 7 },
-  ageConfirmeJours: 7,
-  portee: { ratio: 5 },
-  percee: { ratio: 3, partPlancher: 0.5 },
-  utilite: { ratioMin: 1, partPlancher: 0.5, enregMin: 0.045, partagesMin: 0.014, multipleCreateur: 2 },
-  flop: { ratioMax: 0.5 },
-  planchers: { fr: 10_000, en: 25_000 },
+const positif = z.number().positive();
+const entier = z.number().int().positive();
+const part = z.number().gt(0).lte(1);
+
+/** Section `gagnants` de veille.yaml : stricte, une clé mal orthographiée est refusée plutôt qu'ignorée. */
+export const SchemaCriteres = z.strictObject({
+  base: z.strictObject({ taille: entier, min: entier, age_min_jours: z.number().int().min(0) }),
+  age_confirme_jours: z.number().int().min(0),
+  portee: z.strictObject({ ratio: positif }),
+  percee: z.strictObject({ ratio: positif, part_plancher: part }),
+  utilite: z.strictObject({ ratio_min: positif, part_plancher: part, enreg_min: part, partages_min: part, multiple_createur: positif }),
+  flop: z.strictObject({ ratio_max: positif }),
+  planchers: z.record(z.string().regex(/^[a-z]{2}$/), entier),
+  pubs: z.strictObject({
+    jours_active: entier, jours_avec_variantes: entier, variantes_min: entier, jours_passee: entier,
+    jours_permanente: entier, portee_forte: entier,
+  }),
 });
 
-export const CRITERES_PUBS_PROPOSES = Object.freeze({
-  joursActive: 60,
-  joursAvecVariantes: 30,
-  variantesMin: 3,
-  joursPassee: 60,
-  joursPermanente: 365,
-  porteeForte: 100_000,
-});
+/** Critères au format du calcul, depuis la section `gagnants` validée. */
+export function versCriteres(g) {
+  return {
+    base: { taille: g.base.taille, min: g.base.min, ageMinJours: g.base.age_min_jours },
+    ageConfirmeJours: g.age_confirme_jours,
+    portee: { ratio: g.portee.ratio },
+    percee: { ratio: g.percee.ratio, partPlancher: g.percee.part_plancher },
+    utilite: {
+      ratioMin: g.utilite.ratio_min, partPlancher: g.utilite.part_plancher, enregMin: g.utilite.enreg_min,
+      partagesMin: g.utilite.partages_min, multipleCreateur: g.utilite.multiple_createur,
+    },
+    flop: { ratioMax: g.flop.ratio_max },
+    planchers: { ...g.planchers },
+    pubs: {
+      joursActive: g.pubs.jours_active, joursAvecVariantes: g.pubs.jours_avec_variantes, variantesMin: g.pubs.variantes_min,
+      joursPassee: g.pubs.jours_passee, joursPermanente: g.pubs.jours_permanente, porteeForte: g.pubs.portee_forte,
+    },
+  };
+}
+
+/** Critères d'un compte, lus dans sa veille.yaml ; une section absente ou invalide est une erreur, pas un défaut. */
+export function lireCriteres(compte = "kairn", chemin = cheminsCompte(compte).veille) {
+  const veille = parse(readFileSync(chemin, "utf8")) ?? {};
+  const r = SchemaCriteres.safeParse(veille.gagnants);
+  if (!r.success) throw new Error(`${chemin}, section gagnants invalide :\n${r.error.issues.map((i) => `  - ${i.path.join(".")} : ${i.message}`).join("\n")}`);
+  return versCriteres(r.data);
+}
 
 export const STATUTS = Object.freeze({
   PORTEE: "gagnant_portee",
@@ -42,7 +74,7 @@ export const STATUTS = Object.freeze({
 export const STATUTS_GAGNANTS = new Set([STATUTS.PORTEE, STATUTS.UTILITE]);
 
 /** Plancher de vues pour une langue ; une langue sans plancher déclaré est une erreur de config, pas un 0. */
-export function plancherDe(langue, criteres = CRITERES_PROPOSES) {
+export function plancherDe(langue, criteres) {
   const p = criteres.planchers[langue];
   if (p == null) throw new Error(`aucun plancher de vues pour la langue « ${langue} »`);
   return p;
@@ -80,7 +112,7 @@ export function baseCreateur(cible, contenus, { taille, min, ageMinJours }) {
  * `aussiUtilite`), puis flop, sinon neutre.
  * Rend { statut, ratio, enreg, partages, aussiUtilite }.
  */
-export function statutContenu(contenu, base, plancher, criteres = CRITERES_PROPOSES) {
+export function statutContenu(contenu, base, plancher, criteres) {
   const ratio = base.mediane ? contenu.vues / base.mediane : null;
   const enreg = tauxDe(contenu, "enregistrements");
   const partages = tauxDe(contenu, "partages");
@@ -109,7 +141,7 @@ export function statutContenu(contenu, base, plancher, criteres = CRITERES_PROPO
  * (`base`, `nBase`) et son statut. Les contenus non jugés (hors niche…) servent quand même de base :
  * l'appelant passe tout ce qui a été collecté.
  */
-export function statutsCreateur(contenus, { langue, criteres = CRITERES_PROPOSES }) {
+export function statutsCreateur(contenus, { langue, criteres }) {
   const plancher = plancherDe(langue, criteres);
   return contenus.map((c) => {
     const base = baseCreateur(c, contenus, criteres.base);
@@ -122,9 +154,9 @@ export function statutsCreateur(contenus, { langue, criteres = CRITERES_PROPOSES
  * ou ≥ `joursAvecVariantes` avec ≥ `variantesMin` variantes actives. Gagnante passée : arrêtée après
  * ≥ `joursPassee`. `signalFaible` (plus d'un an, peu de variantes, portée faible) se lit à côté, sans
  * retirer le statut : il sert au classement, comme avant.
- * Groupe attendu : { jours, actif, variantesActives, variantes, portee }.
+ * Groupe attendu : { jours, actif, variantesActives, variantes, portee } ; `criteres` = lireCriteres(…).pubs.
  */
-export function statutPub(groupe, criteres = CRITERES_PUBS_PROPOSES) {
+export function statutPub(groupe, criteres) {
   const variantesActives = groupe.variantesActives ?? (groupe.actif ? groupe.variantes ?? 1 : 0);
   let statut = "non_gagnante";
   if (groupe.actif && (groupe.jours >= criteres.joursActive
@@ -137,7 +169,7 @@ export function statutPub(groupe, criteres = CRITERES_PUBS_PROPOSES) {
 }
 
 /** Ordre d'affichage des pubs : actives fortes, actives faibles, passées fortes, passées faibles. */
-export function classerPubs(groupes, criteres = CRITERES_PUBS_PROPOSES) {
+export function classerPubs(groupes, criteres) {
   const rang = (g) => {
     const { statut, signalFaible } = statutPub(g, criteres);
     return ({ gagnante_active: 0, gagnante_passee: 2, non_gagnante: 4 }[statut]) + (signalFaible ? 1 : 0);

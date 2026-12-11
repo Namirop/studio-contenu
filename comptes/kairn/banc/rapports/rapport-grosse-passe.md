@@ -17,7 +17,7 @@ Chaîne complète sur **14 créateurs retenus** (robin.stud, mrmalalenglish, tre
 
 Les créateurs sont coupés en deux moitiés déterministes (tri par nom, un sur deux). **Moitié A** : coachenrusse, docteuremiazk, learnwithlanto, mister_dura, robin.stud, tattis.study, tulaura.b. **Moitié B** : divinenks, florian_richrd, lucasmaths4, mrmalalenglish, sekoum33, tresor.english, zebroloss_yt. Par moitié : **↑** = créateurs où le pattern surperforme (lift > 1), **↓** = où il sousperforme (< 1), puis le lift médian de la moitié (effectif ≥ 5 des deux côtés chez chaque créateur compté).
 
-Niveau par pattern : **réplique** = dans **chacune** des deux moitiés, ≥ 2 créateurs ↑ ET plus de ↑ que de ↓, avec un lift médian global > 1 ; **tendance** = ≥ 4 créateurs, ≥ 60 % de ↑ et lift > 1 ; **à éviter** = ≥ 4 créateurs dont ≥ 60 % de ↓ ; **signature** = un seul créateur mais lift ≥ ×2 ; **non concluant** sinon.
+Niveau par pattern : **réplique** = dans **chacune** des deux moitiés, ≥ 2 créateurs ↑ ET plus de ↑ que de ↓, avec un lift médian global > 1 ; **tendance** = ≥ 4 créateurs, ≥ 60 % de ↑ et lift > 1 ; **sous la moyenne du créateur** = ≥ 4 créateurs dont ≥ 60 % de ↓ ; **signature** = un seul créateur mais lift ≥ ×2 ; **non concluant** sinon.
 
 **Patterns qui répliquent (1)** : format « Face caméra gros plan ».
 
@@ -37,8 +37,8 @@ Niveau par pattern : **réplique** = dans **chacune** des deux moitiés, ≥ 2 c
 | Quiz ou défi interactif | 3 | ×0.8 | 1/3 | 0↑ 1↓, ×0.8 | 1↑ 1↓, ×2.4 | non concluant |
 | Interpellation d'un public ciblé et urgence | 3 | ×0.5 | 1/3 | 0↑ 2↓, ×0.5 | 1↑ 0↓, ×3.6 | non concluant |
 | Mise en scène humoristique | 2 | ×0.5 | 0/2 | 0↑ 2↓, ×0.5 | 0↑ 0↓, — | non concluant |
-| Affirmation choc ou fait surprenant | 6 | ×0.8 | 2/6 | 2↑ 0↓, ×3.1 | 0↑ 4↓, ×0.6 | a_eviter |
-| Titre ou fiche pédagogique | 6 | ×0.7 | 2/6 | 1↑ 2↓, ×0.8 | 1↑ 2↓, ×0.4 | a_eviter |
+| Affirmation choc ou fait surprenant | 6 | ×0.8 | 2/6 | 2↑ 0↓, ×3.1 | 0↑ 4↓, ×0.6 | sous la moyenne du créateur |
+| Titre ou fiche pédagogique | 6 | ×0.7 | 2/6 | 1↑ 2↓, ×0.8 | 1↑ 2↓, ×0.4 | sous la moyenne du créateur |
 
 **sujet**
 
@@ -74,7 +74,7 @@ Niveau par pattern : **réplique** = dans **chacune** des deux moitiés, ≥ 2 c
 | Problème puis solution avec outil | 3 | ×0.7 | 1/3 | 1↑ 2↓, ×0.7 | 0↑ 0↓, — | non concluant |
 | autre | 1 | ×0.7 | 0/1 | 0↑ 1↓, ×0.7 | 0↑ 0↓, — | non concluant |
 | Sketch humoristique court | 1 | ×0.3 | 0/1 | 0↑ 1↓, ×0.3 | 0↑ 0↓, — | non concluant |
-| Fiche expression : traduction puis exemple | 4 | ×0.5 | 1/4 | 0↑ 2↓, ×0.4 | 1↑ 1↓, ×2.2 | a_eviter |
+| Fiche expression : traduction puis exemple | 4 | ×0.5 | 1/4 | 0↑ 2↓, ×0.4 | 1↑ 1↓, ×2.2 | sous la moyenne du créateur |
 
 **format**
 

@@ -329,7 +329,7 @@ export async function redigerPatterns({ dataDir, config, cle, budget, disjoncteu
 // Rendu Markdown (RÉGÉNÉRÉ depuis le JSON ; tous les chiffres viennent du JSON)
 // ---------------------------------------------------------------------------------------------
 
-const RANG_NIVEAU = { replique: 3, tendance: 2, signature: 1, non_concluant: 0, a_eviter: -1 };
+const RANG_NIVEAU = { replique: 3, tendance: 2, signature: 1, non_concluant: 0, sous_moyenne: -1 };
 const RANG_PUBLIC = { cible: 2, mixte: 1, divertissement: 0 };
 const x1 = (r) => (r == null ? "—" : "×" + r.toFixed(1));
 const pc = (p) => (p == null ? "—" : `${(p * 100).toFixed(0)} %`);
@@ -362,7 +362,7 @@ const ligneChiffres = (p) =>
 export function rendreMarkdown({ patterns, sousNiches, carrousels, nContenus }, config) {
   const L = [];
   const rédigés = patterns.filter((p) => p.redaction);
-  const aEviter = patterns.filter((p) => p.niveau === "a_eviter");
+  const sousMoyenne = patterns.filter((p) => p.niveau === "sous_moyenne");
   const aVerifier = patterns.filter((p) => p.redaction?.statut === "a_verifier");
 
   L.push("# Bibliothèque de patterns — moteur de hooks (grosse passe)", "");
@@ -402,7 +402,7 @@ export function rendreMarkdown({ patterns, sousNiches, carrousels, nContenus }, 
   // Patterns non rédigés (ligne chiffrée seule), par axe
   L.push("## Autres patterns (ligne chiffrée seule)", "");
   for (const axe of CHAMPS) {
-    const liste = patterns.filter((p) => p.axe === axe && !p.redaction && p.niveau !== "a_eviter");
+    const liste = patterns.filter((p) => p.axe === axe && !p.redaction && p.niveau !== "sous_moyenne");
     if (!liste.length) continue;
     L.push(`**${axe}**`, "");
     for (const p of liste.sort((a, b) => (b.lift_median ?? 0) - (a.lift_median ?? 0))) L.push(`- « ${p.valeur} » — ${ligneChiffres(p)}`);
@@ -418,10 +418,10 @@ export function rendreMarkdown({ patterns, sousNiches, carrousels, nContenus }, 
     L.push("");
   }
 
-  // À éviter
-  L.push("## À éviter", "");
-  if (!aEviter.length) L.push("_Aucun pattern classé « à éviter »._", "");
-  else { L.push("| Pattern | créat. | ↑/↓ | lift | coms niche |", "|---|---|---|---|---|"); for (const p of aEviter.sort((a, b) => (a.lift_median ?? 0) - (b.lift_median ?? 0))) L.push(`| ${p.axe} « ${p.valeur} » | ${p.n_createurs} | ↑${p.haut_bas.total_haut}/↓${p.haut_bas.total_bas} | ${x1(p.lift_median)} | ${pc(p.qualite.coms_niche)} |`); L.push(""); }
+  // Sous la moyenne du créateur
+  L.push("## Sous la moyenne du créateur", "");
+  if (!sousMoyenne.length) L.push("_Aucun pattern classé « sous la moyenne du créateur »._", "");
+  else { L.push("| Pattern | créat. | ↑/↓ | lift | coms niche |", "|---|---|---|---|---|"); for (const p of sousMoyenne.sort((a, b) => (a.lift_median ?? 0) - (b.lift_median ?? 0))) L.push(`| ${p.axe} « ${p.valeur} » | ${p.n_createurs} | ↑${p.haut_bas.total_haut}/↓${p.haut_bas.total_bas} | ${x1(p.lift_median)} | ${pc(p.qualite.coms_niche)} |`); L.push(""); }
 
   // Comparatif des sous-niches (repris du rapport)
   L.push("## Comparatif des sous-niches (niveau vidéo)", "");

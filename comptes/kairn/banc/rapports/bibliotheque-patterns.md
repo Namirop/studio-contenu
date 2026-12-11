@@ -603,7 +603,7 @@ Exemples réussis : [7682760664972102945](https://www.tiktok.com/@tattis.study/v
 | [7683825737878654240](https://www.tiktok.com/@mrmalalenglish/video/7683825737878654240) | @mrmalalenglish | langues | ×0.4 |
 | [7681375107620572448](https://www.tiktok.com/@lucasmaths4/video/7681375107620572448) | @lucasmaths4 | revision | ×0.6 |
 
-## À éviter
+## Sous la moyenne du créateur
 
 | Pattern | créat. | ↑/↓ | lift | coms niche |
 |---|---|---|---|---|

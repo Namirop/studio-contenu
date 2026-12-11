@@ -25,10 +25,10 @@ test("inferSousNiche : tag explicite sinon mots-clés (mémoire > langues > rév
   assert.equal(inferSousNiche("retenir du vocabulaire anglais").sousNiche, "memoire"); // mémoire prioritaire
 });
 
-test("utilisable : face caméra, pas à éviter, pas déclinant/saturé sauf signature", () => {
+test("utilisable : face caméra, pas sous la moyenne du créateur, pas déclinant/saturé sauf signature", () => {
   assert.equal(utilisable(base("hook", "A", "tendance")), true);
   assert.equal(utilisable(base("hook", "B", "tendance", { tournable: "non" })), false);
-  assert.equal(utilisable(base("hook", "C", "a_eviter")), false);
+  assert.equal(utilisable(base("hook", "C", "sous_moyenne")), false);
   assert.equal(utilisable(base("hook", "D", "tendance", { fraicheur: "saturé" })), false);
   assert.equal(utilisable(base("hook", "E", "signature", { fraicheur: "saturé" })), true); // signature exempté
 });
@@ -39,7 +39,7 @@ test("composerLot : catégorie = niveau de la base, exclusions, formules distinc
     base("hook", "H1", "signature", { decl: ["fiches de révision", "liste de verbes anglais", "retenir des dates"] }),
     base("hook", "Hdiv", "tendance", { public: "divertissement", decl: ["un fait sur l'espace"] }),
     base("hook", "Hbad", "tendance", { tournable: "non", decl: ["x"] }),
-    base("hook", "Hev", "a_eviter", { decl: ["y"] }),
+    base("hook", "Hev", "sous_moyenne", { decl: ["y"] }),
     base("hook", "Recommandation ou offre", "signature", { decl: ["un film à voir"] }), // exclu (§4c)
     base("structure", "Récit personnel", "signature", { decl: ["mon parcours de révision"] }), // exclu sans vecu.md
     ing("format", "Face caméra gros plan", "replique"),

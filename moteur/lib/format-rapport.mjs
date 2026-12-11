@@ -62,7 +62,7 @@ export function rassemblerFormat(dataDir, config) {
 // Tableaux de patterns (sujets, hooks, traits, structures, fins)
 // ---------------------------------------------------------------------------------------------
 
-const NIVEAU_LIB = { réplique: "**réplique**", tendance: "tendance", signature: "signature", a_eviter: "**à éviter**", "non concluant": "non concluant" };
+const NIVEAU_LIB = { réplique: "**réplique**", tendance: "tendance", signature: "signature", sous_moyenne: "**sous la moyenne du créateur**", "non concluant": "non concluant" };
 
 /** Lignes d'un axe : une par valeur, niveau de réplication, lift, ↑/↓, utilité, 3 exemples. */
 export function lignesAxe(parCreateur, champ, { valeurs = null } = {}) {
@@ -80,7 +80,7 @@ export function lignesAxe(parCreateur, champ, { valeurs = null } = {}) {
       exemples: [...arr].sort((a, b) => b.lift - a.lift).slice(0, 3),
     };
   });
-  const RANG = { réplique: 5, tendance: 4, signature: 3, "non concluant": 2, "trop peu": 1, a_eviter: 0, "—": -1 };
+  const RANG = { réplique: 5, tendance: 4, signature: 3, "non concluant": 2, "trop peu": 1, sous_moyenne: 0, "—": -1 };
   return base.sort((a, b) => RANG[b.niveau] - RANG[a.niveau] || (b.ratio ?? 0) - (a.ratio ?? 0) || b.n - a.n);
 }
 
@@ -107,7 +107,7 @@ export function rapportFinal({ dataDir, config, projetDir, aujourdhui = new Date
   const L = [`# Projet « ${config.niche.nom} » — rapport final (Arrêt 2)`, ""];
   const nVideos = projet.comptes.reduce((s, x) => s + x.contenus.length, 0);
   L.push(`${projet.comptes.length} comptes, ${nVideos} vidéos au format (${tousClasses.length} dans le calcul de lift : ${Object.keys(parCreateur).length} comptes, ${[...exclus].join(", ") || "aucun"} exclu). Lift = vues / médiane glissante des ${config.pilote.medianeGlissanteN} vidéos voisines du même compte ; réplication en deux moitiés de comptes (tri alphabétique), lift intra-créateur compté seulement si ≥ ${MIN_EFFECTIF} vidéos des deux côtés. Rédigé le ${aujourdhui.toISOString().slice(0, 10)}.`, "");
-  L.push("**Niveaux** : *réplique* = dans chaque moitié, ≥ 2 comptes où la catégorie surperforme et plus de ↑ que de ↓, lift médian > 1 ; *tendance* = ≥ 4 comptes, ≥ 60 % ↑ ; *à éviter* = ≥ 4 comptes, ≥ 60 % ↓ ; *signature* = un seul compte, lift ≥ ×2 ; *non concluant* sinon ; *trop peu* = aucun compte n'a 5 vidéos de chaque côté.", "");
+  L.push("**Niveaux** : *réplique* = dans chaque moitié, ≥ 2 comptes où la catégorie surperforme et plus de ↑ que de ↓, lift médian > 1 ; *tendance* = ≥ 4 comptes, ≥ 60 % ↑ ; *sous la moyenne du créateur* = ≥ 4 comptes, ≥ 60 % ↓ ; *signature* = un seul compte, lift ≥ ×2 ; *non concluant* sinon ; *trop peu* = aucun compte n'a 5 vidéos de chaque côté.", "");
   const etendues = projet.comptes.map((x) => { const t = x.contenus.map((c) => c.dateMs).sort((a, b) => a - b); return (t.at(-1) - t[0]) / 86_400_000; });
   L.push(`**Fraîcheur non mesurable** : les ${config.collecte.contenusParCompte} dernières vidéos d'un compte couvrent ${n1d(mediane(etendues), 0)} jours en médiane (de ${n1d(Math.min(...etendues), 0)} à ${n1d(Math.max(...etendues), 0)}), alors que les fenêtres de fraîcheur de Kairn sont 0–30, 30–90 et 90–365 jours. Colonne retirée plutôt que publiée vide de sens. Le lift médian brut d'ensemble est sous ×1 (${fx(global.lift)}) : les vidéos de moins de 7 jours, encore en croissance, tirent la médiane vers le bas ; c'est pourquoi on lit le lift intra-créateur (catégorie contre reste du même compte), pas le lift brut.`, "");
 

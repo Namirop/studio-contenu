@@ -1,5 +1,5 @@
-# Veille du compte Kairn. Cette version ne porte que la source « carrousels » (tâche 1.10) ; mots-clés,
-# annonceurs et pertinence rejoignent ce fichier à l'étape G (lot 2). Lu par moteur/sources/carrousels.mjs.
+# Veille du compte Kairn : source « carrousels » (lue par moteur/sources/carrousels.mjs) et critères « gagnant »
+# (lus par moteur/sources/gagnants.mjs). Mots-clés, annonceurs et pertinence rejoignent ce fichier à l'étape G (lot 2).
 
 carrousels:
   # Les 8 comptes de l'analyse du 12/10/2026 (kairn/inspirations/carrousels/analyse-2026-10/rapport.md).
@@ -20,3 +20,17 @@ carrousels:
   commentaires: { posts: 20, par_post: 30 }
   # Même modèle de lecture qu'au 12/10, pour que le rejeu se compare à la référence.
   modele_vision: qwen/qwen3-vl-235b-a22b-instruct
+
+# Critères « gagnant » v3, validés par Romain sur le rejeu (comptes/kairn/banc/rapports/rejeu-criteres.md).
+# Lus par moteur/sources/gagnants.mjs (lireCriteres) ; la règle est décrite dans docs/regles/gagnants.md.
+gagnants:
+  # Base du créateur : médiane des vues de ses `taille` contenus les plus proches dans le temps, hors épinglés
+  # et hors contenus de moins de `age_min_jours` ; sous `min` voisins, base faible, jamais gagnant.
+  base: { taille: 30, min: 12, age_min_jours: 7 }
+  age_confirme_jours: 7
+  portee: { ratio: 5 }
+  percee: { ratio: 3, part_plancher: 0.5 }
+  utilite: { ratio_min: 1, part_plancher: 0.5, enreg_min: 0.035, partages_min: 0.01, multiple_createur: 1.5 }
+  flop: { ratio_max: 0.5 }
+  planchers: { fr: 10000, en: 25000 }
+  pubs: { jours_active: 60, jours_avec_variantes: 30, variantes_min: 3, jours_passee: 60, jours_permanente: 365, portee_forte: 100000 }

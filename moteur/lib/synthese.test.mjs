@@ -27,7 +27,7 @@ test("niveauNormalise : forme fichier (sans accent ni espace ; la RÈGLE vit dan
   assert.equal(niveauNormalise("non concluant"), "non_concluant");
   assert.equal(niveauNormalise("tendance"), "tendance");
   assert.equal(niveauNormalise("signature"), "signature");
-  assert.equal(niveauNormalise("a_eviter"), "a_eviter");
+  assert.equal(niveauNormalise("sous_moyenne"), "sous_moyenne");
 });
 
 test("choisirExemples : au plus 2 par créateur, triés par lift", () => {
@@ -64,7 +64,7 @@ test("estARediger : niveaux forts, ou hook à forte intention de niche", () => {
   assert.equal(estARediger({ niveau: "replique", axe: "format", qualite: {} }), true);
   assert.equal(estARediger({ niveau: "non_concluant", axe: "hook", qualite: { coms_niche: 0.6 } }), true);
   assert.equal(estARediger({ niveau: "non_concluant", axe: "sujet", qualite: { coms_niche: 0.9 } }), false);
-  assert.equal(estARediger({ niveau: "a_eviter", axe: "hook", qualite: { coms_niche: 0.1 } }), false);
+  assert.equal(estARediger({ niveau: "sous_moyenne", axe: "hook", qualite: { coms_niche: 0.1 } }), false);
 });
 
 const patternRedigeable = () => ({
