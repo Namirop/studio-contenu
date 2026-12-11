@@ -28,7 +28,7 @@ export function ratioLift(dans, hors) {
  * Lifts d'un créateur sur un champ (axe ou trait) : pour chaque valeur, effectif, lift médian dans
  * la catégorie, hors catégorie, et leur ratio. `contenus` = ceux d'UN créateur, avec `lift`.
  */
-export function liftsCreateurChamp(contenus, champ) {
+export function liftsCreateurChamp(contenus, champ, { ecart = ratioLift } = {}) {
   const avecLift = contenus.filter((c) => c.lift != null);
   const valeurs = [...new Set(avecLift.map((c) => valeurDe(c, champ)).filter((v) => v != null))];
   return valeurs
@@ -36,7 +36,7 @@ export function liftsCreateurChamp(contenus, champ) {
       const dans = avecLift.filter((c) => valeurDe(c, champ) === val);
       const hors = avecLift.filter((c) => valeurDe(c, champ) !== val);
       // `n` = effectif de la catégorie ; `nHors` = effectif du complément (pour exiger un minimum des DEUX côtés).
-      return { valeur: val, n: dans.length, nHors: hors.length, liftDans: mediane(dans.map((c) => c.lift)), ratio: ratioLift(dans, hors) };
+      return { valeur: val, n: dans.length, nHors: hors.length, liftDans: mediane(dans.map((c) => c.lift)), ratio: ecart(dans, hors) };
     })
     .sort((a, b) => (b.ratio ?? 0) - (a.ratio ?? 0));
 }
@@ -53,15 +53,18 @@ export function deuxMoities(createurs) {
  * lift intra-créateur (catégorie vs reste), en n'acceptant un créateur que si les DEUX côtés ont au
  * moins `minEffectif` contenus. Un pattern « réplique » si, dans chaque moitié, ≥ 2 créateurs le
  * portent ET leur lift médian y est > 1. `parCreateur` : map compte → contenus classés + enrichis.
+ * `ecart` mesure la catégorie contre son complément chez un créateur (par défaut le ratio de lifts
+ * médians) ; `neutre` est la valeur « sans effet » de cette mesure et `fort` le seuil d'une signature.
+ * Le rejeu des critères (outils/rejouer-criteres.mjs) passe un écart de taux de gagnants (neutre 0).
  */
-export function replication(parCreateur, champ, { minEffectif = 5 } = {}) {
+export function replication(parCreateur, champ, { minEffectif = 5, ecart = ratioLift, neutre = 1, fort = 2 } = {}) {
   const createurs = Object.keys(parCreateur);
   const [moitieA, moitieB] = deuxMoities(createurs);
   const moitieDe = (c) => (moitieA.includes(c) ? "A" : "B");
   // Ratio intra-créateur par (créateur, valeur), seulement si les deux côtés ont ≥ minEffectif.
   const parValeur = new Map();
   for (const c of createurs) {
-    for (const l of liftsCreateurChamp(parCreateur[c], champ)) {
+    for (const l of liftsCreateurChamp(parCreateur[c], champ, { ecart })) {
       if (l.ratio == null || l.n < minEffectif || l.nHors < minEffectif) continue;
       if (!parValeur.has(l.valeur)) parValeur.set(l.valeur, []);
       parValeur.get(l.valeur).push({ createur: c, moitie: moitieDe(c), ratio: l.ratio, n: l.n });
@@ -69,8 +72,8 @@ export function replication(parCreateur, champ, { minEffectif = 5 } = {}) {
   }
   const resume = (arr) => ({
     n: arr.length,
-    nSup: arr.filter((o) => o.ratio > 1).length, // créateurs où le pattern SURperforme (lift > 1)
-    nInf: arr.filter((o) => o.ratio < 1).length, // créateurs où il SOUSperforme (lift < 1)
+    nSup: arr.filter((o) => o.ratio > neutre).length, // créateurs où le pattern SURperforme
+    nInf: arr.filter((o) => o.ratio < neutre).length, // créateurs où il SOUSperforme
     median: mediane(arr.map((o) => o.ratio)),
   });
   const RANG = { réplique: 4, tendance: 3, signature: 2, "non concluant": 1, a_eviter: 0 };
@@ -82,7 +85,7 @@ export function replication(parCreateur, champ, { minEffectif = 5 } = {}) {
     const totalSup = a.nSup + b.nSup;
     const totalInf = a.nInf + b.nInf;
     const ratioMedian = mediane(obs.map((o) => o.ratio));
-    const liftOk = (ratioMedian ?? 0) > 1;
+    const liftOk = (ratioMedian ?? neutre) > neutre;
     // réplique (fiche §4.4) : dans CHAQUE moitié, ≥ 2 créateurs ↑ ET plus de ↑ que de ↓, et lift
     // médian global > 1 (un pattern à lift global ≤ 1 ne « réplique » pas, même avec 2 ↑ par moitié).
     const replique = a.nSup >= 2 && a.nSup > a.nInf && b.nSup >= 2 && b.nSup > b.nInf && liftOk;
@@ -90,7 +93,7 @@ export function replication(parCreateur, champ, { minEffectif = 5 } = {}) {
     if (replique) niveau = "réplique";
     else if (nCreateurs >= 4 && totalSup / nCreateurs >= 0.6 && liftOk) niveau = "tendance";
     else if (nCreateurs >= 4 && totalInf / nCreateurs >= 0.6) niveau = "a_eviter"; // majorité ↓
-    else if (nCreateurs === 1 && (ratioMedian ?? 0) >= 2) niveau = "signature"; // un seul créateur, fort
+    else if (nCreateurs === 1 && (ratioMedian ?? neutre) >= fort) niveau = "signature"; // un seul créateur, fort
     else niveau = "non concluant";
     out.push({ valeur, nCreateurs, ratioMedian, totalSup, totalInf, moitieA: a, moitieB: b, replique, niveau, observations: obs });
   }
@@ -197,4 +200,32 @@ export function calculerParCreateur(contenusParCreateur) {
     for (const ch of champs) out[createur][ch] = liftsCreateurChamp(contenus, ch);
   }
   return out;
+}
+
+/**
+ * Famille d'une étiquette fine selon la grille regroupée d'un domaine (savoir/domaines/<domaine>/grille.yaml,
+ * clé `axes`). null si l'étiquette n'a pas de famille (« autre », étiquette inconnue) : elle sort du calcul.
+ */
+export function familleDe(axesGrille, axe, etiquette) {
+  for (const [famille, etiquettes] of Object.entries(axesGrille[axe] ?? {})) if (etiquettes.includes(etiquette)) return famille;
+  return null;
+}
+
+/**
+ * Règle de tenue d'une catégorie (PLAN §6.4) : assez de contenus, chez assez de créateurs, dont assez sont
+ * mesurables (au moins `effectif_cote` contenus dans la catégorie ET hors d'elle). Seuls les contenus à lift
+ * non nul comptent : ce sont ceux qui entrent dans le calcul. Rend les effectifs et `tient`.
+ */
+export function tenueCategorie(parCreateur, champ, valeur, regle) {
+  let contenus = 0, createurs = 0, mesurables = 0;
+  for (const cs of Object.values(parCreateur)) {
+    const eval_ = cs.filter((c) => c.lift != null);
+    const dans = eval_.filter((c) => valeurDe(c, champ) === valeur).length;
+    if (!dans) continue;
+    contenus += dans;
+    createurs++;
+    if (dans >= regle.effectif_cote && eval_.length - dans >= regle.effectif_cote) mesurables++;
+  }
+  const tient = contenus >= regle.contenus_min && createurs >= regle.createurs_min && mesurables >= regle.createurs_mesurables_min;
+  return { contenus, createurs, mesurables, tient };
 }

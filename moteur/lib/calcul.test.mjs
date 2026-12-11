@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { ratioLift, liftsCreateurChamp, hookParSujet, declinabilite, hookDominant, liftsTraitStratifie, deuxMoities, replication, liftParFenetre, etiquetteFraicheur } from "./calcul.mjs";
+import { ratioLift, liftsCreateurChamp, hookParSujet, declinabilite, hookDominant, liftsTraitStratifie, deuxMoities, replication, liftParFenetre, etiquetteFraicheur, familleDe, tenueCategorie } from "./calcul.mjs";
 
 const c = (id, lift, hook, sujet, adresse_tu) => ({ id, lift, hook, sujet, traits: { adresse_tu } });
 
@@ -189,4 +189,29 @@ test("etiquetteFraicheur : montant / stable / déclinant / saturé (brief §4.6)
   assert.equal(etiquetteFraicheur(fen(0.7, 0.7, 0.5), { repanduRecent: true }), "saturé");
   // récent retombé sous la médiane, peu répandu → déclinant
   assert.equal(etiquetteFraicheur(fen(0.6, 0.9, 1.2), { repanduRecent: false }), "déclinant");
+});
+
+test("replication : un écart de taux (neutre 0) suit les mêmes règles de niveau", () => {
+  const mk = (createur, n, dansGagnants, horsGagnants) => [
+    ...Array.from({ length: n }, (_, i) => ({ id: `${createur}d${i}`, hook: "q", lift: 1, g: i < dansGagnants })),
+    ...Array.from({ length: n }, (_, i) => ({ id: `${createur}h${i}`, hook: "x", lift: 1, g: i < horsGagnants })),
+  ];
+  const taux = (cs) => cs.filter((c) => c.g).length / cs.length;
+  const ecart = (dans, hors) => taux(dans) - taux(hors);
+  const par = Object.fromEntries(["a", "b", "c", "d"].map((c) => [c, mk(c, 5, 3, 1)]));
+  const q = replication(par, "hook", { ecart, neutre: 0, fort: 0.2 }).find((r) => r.valeur === "q");
+  assert.equal(q.niveau, "réplique");
+  const x = replication(par, "hook", { ecart, neutre: 0, fort: 0.2 }).find((r) => r.valeur === "x");
+  assert.equal(x.niveau, "a_eviter");
+});
+
+test("familleDe et tenueCategorie", () => {
+  const axes = { hook: { question: ["Question intrigante", "Question directe"], recit: ["Témoignage"] } };
+  assert.equal(familleDe(axes, "hook", "Question directe"), "question");
+  assert.equal(familleDe(axes, "hook", "autre"), null);
+  const regle = { contenus_min: 10, createurs_min: 2, createurs_mesurables_min: 2, effectif_cote: 5 };
+  const cree = (n, nDans) => Array.from({ length: n }, (_, i) => ({ hook: i < nDans ? "question" : "recit", lift: 1 }));
+  const par = { a: cree(10, 5), b: cree(10, 5), c: [...cree(3, 3), { hook: "question", lift: null }] };
+  assert.deepEqual(tenueCategorie(par, "hook", "question", regle), { contenus: 13, createurs: 3, mesurables: 2, tient: true });
+  assert.equal(tenueCategorie(par, "hook", "question", { ...regle, createurs_mesurables_min: 3 }).tient, false);
 });

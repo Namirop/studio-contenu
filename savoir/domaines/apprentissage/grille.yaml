@@ -1,0 +1,76 @@
+# Grille regroupée du domaine « apprentissage » (PLAN-2026-12 §6.4) — PROPOSITION, à valider par Romain
+# sur le tableau du rejeu (comptes/kairn/banc/rapports/rejeu-criteres.md).
+# Les familles servent au calcul des niveaux ; les étiquettes fines (grille v3 de la grosse passe) restent
+# sur chaque contenu comme description. Une étiquette absente d'ici (dont « autre ») n'a pas de famille.
+# Lu par moteur/outils/rejouer-criteres.mjs (familleDe, tenueFamille dans moteur/lib/calcul.mjs).
+
+regle_tenue:
+  contenus_min: 40
+  createurs_min: 6
+  createurs_mesurables_min: 4   # créateurs avec au moins effectif_cote contenus dans la famille ET hors
+  effectif_cote: 5
+
+axes:
+  hook:
+    question:
+      - Question directe problème ou bénéfice
+      - Question intrigante de curiosité
+      - Expression répétée puis question de sens
+    promesse:
+      - Promesse, secret ou résultat rapide
+      - Techniques illégales
+      - Liste numérotée annoncée
+      - Recommandation ou offre
+    contradiction:
+      - Affirmation choc ou fait surprenant
+      - Correction d'erreur ou idée reçue
+    defi:
+      - Interpellation d'un public ciblé et urgence
+      - Quiz ou défi interactif
+    etiquette:
+      - Titre ou fiche pédagogique
+    recit:
+      - Témoignage ou expérience personnelle
+      - Mise en scène humoristique
+  structure:
+    liste:
+      - Liste numérotée de techniques ou conseils
+      - Paires de vocabulaire rapides
+      - Classement ou comparatif
+    explication:
+      - Explication vulgarisée d'un fait
+      - Question puis explication vulgarisée
+      - Correction d'erreur puis règle
+    fiche:
+      - "Fiche expression : traduction puis exemple"
+      - Dialogue ou mise en situation bilingue
+    probleme-solution:
+      - Problème puis solution avec outil
+      - Promotion ou offre
+    recit-jeu:
+      - Quiz ou jeu à indices
+      - Récit personnel
+      - Sketch humoristique court
+      - Témoignage ou interview
+  format:
+    face-camera:
+      - Face caméra gros plan
+      - Interview ou duo
+      - Cours au tableau
+    ecran:
+      - Split-screen
+      - Screen-recording
+    voix-sur-images:
+      - Texte à l'écran avec voix off
+      - Voix off sur images ou vidéos
+      - Mise en scène ou sketch
+    carrousel:
+      - Carrousel
+
+# Traits : chiffre_hook et adresse_tu restent binaires ; mot_transgressif sort du calcul (un seul créateur) ;
+# public passe à deux valeurs.
+traits:
+  retires: [mot_transgressif]
+  public:
+    large: [large]
+    cible: [cible, tres_etroit]
