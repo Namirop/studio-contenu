@@ -72,7 +72,7 @@ axes:
       - Carrousel
 
 # Cible d'un contenu (clé `cibles` des compte.yaml) selon sa sous-niche (jugement niveau 1 de la grosse passe).
-# culture_g et autre_niche n'ont pas de cible : leurs contenus n'entrent pas dans la base (moteur/savoir/importer.mjs).
+# culture-g est une cible en observation (veille et savoir, jamais publiée) ; autre_niche la rejoint faute de mieux.
 cibles_par_sous_niche:
   langues: langues
   lecture: lecteurs
@@ -80,6 +80,8 @@ cibles_par_sous_niche:
   memoire: etudiants
   autoformation: enregistreurs
   adjacent_productivite: enregistreurs
+  culture_g: culture-g
+  autre_niche: culture-g
 
 # Traits : chiffre_hook et adresse_tu restent binaires ; mot_transgressif sort du calcul (un seul créateur) ;
 # public passe à deux valeurs.

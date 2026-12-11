@@ -3,7 +3,7 @@
 //   1. un frontmatter qui ne passe pas le schéma de son type ;
 //   2. un nom de fichier différent de l'id ;
 //   3. une famille absente de la grille du domaine, ou une cible absente de tout compte.yaml ;
-//   4. une section obligatoire manquante ou vide ;
+//   4. une section obligatoire manquante ou vide (« Non collecté » compte comme remplie : la donnée manque, la section le dit) ;
 //   5. un champ interdit (stats de nos posts, coûts, champs du registre) ;
 //   6. un lien interne mort ;
 //   7. un index qui diffère de celui qu'on régénère ;

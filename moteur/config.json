@@ -107,7 +107,7 @@
       "commentairesParVideo": 0.004
     },
     "apifyTiktok": {
-      "clockworks": { "parVideo": 0.0037, "parRun": 0.001 },
+      "clockworks": { "parVideo": 0.005, "parRun": 0.001 },
       "apidojo": { "parVideo": 0.0003, "parRun": 0 },
       "commentaire": 0.0005,
       "commentaireSecours": 0.00125,

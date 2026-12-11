@@ -11,11 +11,13 @@ depots:
     lecteurs: un passage de livre, un article, des notes de lecture ou de podcast
     enregistreurs: un post enregistré, un tuto, une réponse d'IA
     etudiants: un cours, une fiche de révision
+    culture-g: un fait ou une anecdote qu'on veut retenir
   en:
     langues: a vocab list, phrases from a show
     lecteurs: a passage from a book, an article, reading or podcast notes
     enregistreurs: a saved post, a tutorial, an AI answer
     etudiants: class notes, a study guide
+    culture-g: a fact or a piece of trivia you want to remember
 
 fr:
   fait: "tu colles un texte, un cours ou une capture d'écran ; kairn en tire les concepts, te pose des questions dessus, et te les repose au bon moment (répétition espacée) ; quelques minutes par jour"

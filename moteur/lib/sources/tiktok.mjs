@@ -517,7 +517,7 @@ export const tiktok = {
         const run = await lancerRun({
           token, gestionnaire, actor: ACTORS.clockworks, garder: estUneVideo,
           entree, maxItems: nombre, delaiMaxMs: 10 * 60_000,
-          plafondUsd: Math.max(PLAFOND_MIN_CLOCKWORKS, nombre * 0.0037 + 0.001),
+          plafondUsd: Math.max(PLAFOND_MIN_CLOCKWORKS, nombre * 0.005 + 0.001),
         });
         const gardes = run.items
           .map((i) => ({ ...depuisTiktok(i, pays, aujourdhui), _terme: t.valeur }))

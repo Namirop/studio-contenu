@@ -39,7 +39,8 @@ const Voix = z.object({
 // Stricte : une clé mal orthographiée (ex. `image_a_eviter`) est refusée au lieu d'être ignorée en silence.
 const Cible = z
   .object({
-    statut: z.enum(["test", "historique"]),
+    // observation : la cible sert à la veille et à la base de savoir, jamais au calendrier ni au registre des posts.
+    statut: z.enum(["test", "historique", "observation"]),
     geste: ParLangue,
     public: ParLangue,
     promesse: ParLangue,
@@ -136,7 +137,8 @@ export function hashtagsCible(compte, cible, langue) {
 export function listesFermees(c) {
   return {
     canaux: Object.keys(c.canaux),
-    cibles: Object.keys(c.cibles),
+    // Une cible en observation ne se publie pas : elle n'entre pas dans les listes du registre des posts.
+    cibles: Object.entries(c.cibles).filter(([, x]) => x.statut !== "observation").map(([id]) => id),
     formats: c.formats,
     cadres: Object.keys(c.cadres),
     familles_hook: c.familles_hook,

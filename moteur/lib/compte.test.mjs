@@ -58,3 +58,11 @@ test("cibles : images_a_eviter lue par cible, et une clé inconnue est refusée"
   delete e.cibles.lecteurs.images_a_eviter;
   assert.deepEqual(validerCompte(e).cibles.lecteurs.images_a_eviter, []);
 });
+
+test("cible en observation : lue par le compte, absente des listes du registre des posts", async () => {
+  const { lireCompte: lire, listesFermees: listes } = await import("./compte.mjs");
+  const c = lire("kairn");
+  assert.equal(c.cibles["culture-g"].statut, "observation");
+  assert.ok(!listes(c).cibles.includes("culture-g"));
+  assert.ok(listes(c).cibles.includes("langues"));
+});

@@ -172,6 +172,27 @@ cibles:
       fr: { toujours: [], suggestions: ["#apprendre", "#memoire", "#etudiant", "#revisions", "#methodedetravail", "#neurosciences", "#culturegenerale"], reserves: ["#etudiant", "#revisions"] }
       en: { toujours: ["#studytok"], suggestions: ["#studytips", "#memory", "#learnontiktok", "#studying", "#psychology", "#neuroscience", "#finalsweek", "#collegelife"], reserves: ["#studytok", "#studytips", "#finalsweek", "#collegelife"] }
     images_a_eviter: []
+  # Observation : culture générale (« le saviez-vous », anecdotes, faits). Sert à la veille et à la base de savoir,
+  # jamais au calendrier de publication ni au registre des posts (lib/compte.mjs, listesFermees).
+  culture-g:
+    statut: observation
+    geste:
+      fr: apprendre un fait étonnant et l'oublier la semaine suivante
+      en: learning a surprising fact and forgetting it the next week
+    public:
+      fr: curieux qui aiment apprendre des faits et des anecdotes de culture générale
+      en: curious people who like learning facts and trivia
+    promesse:
+      fr: Ce que tu apprends par curiosité, kairn te le repose avant que tu l'oublies.
+      en: What you learn out of curiosity, kairn asks you again before you forget it.
+    voix:
+      fr:
+        lecteur: curieux qui regarde des vidéos de culture générale et aime retenir des faits
+      en:
+        lecteur: curious viewer who watches trivia videos and likes to remember facts
+    hashtags:
+      fr: { toujours: [], suggestions: ["#culturegenerale", "#lesaviezvous", "#anecdote"] }
+      en: { toujours: [], suggestions: ["#didyouknow", "#funfacts", "#trivia"] }
 formats: [carrousel, video]
 cadres:
   4-erreurs: liste de 4 erreurs, mythes ou idées reçues ; couverture = promesse sans la réponse

@@ -6,7 +6,10 @@
 // écrites en code depuis les données déjà payées : chiffres du rejeu, décomposition plan par plan (niveau 3)
 // quand elle existe, hook transcrit, commentaires les plus aimés.
 //
-//   node savoir/importer.mjs [--echantillon 10] [--graine 2026] [--donnees <banc>]
+//   node savoir/importer.mjs [--echantillon 10 | --ids <id,id>] [--enrichir] [--graine 2026] [--donnees <banc>]
+//
+// --enrichir : le déroulé est écrit par `claude -p` (abonnement, 0 $) depuis la transcription (savoir/enrichir.mjs).
+// Une section sans donnée porte « non collecté », jamais un vide.
 
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -19,6 +22,7 @@ import { aleatoire, chargerJeuClasse, regrouper, statuerTous, tableauFamilles, t
 import { ecrireContenu } from "./ecrire.mjs";
 import { ecrireIndex } from "./index.mjs";
 import { rendreCorps } from "./fiche.mjs";
+import { enrichirDeroule } from "./enrichir.mjs";
 
 const DOMAINE = "apprentissage";
 const NIVEAUX = { "réplique": "réplique", tendance: "tendance", signature: "signature", "non concluant": "non concluant", sous_moyenne: "sous la moyenne du créateur", "non mesurable": "non mesurable", absent: "non mesurable" };
@@ -42,7 +46,9 @@ export function parolesACiter(commentaires, n = 3) {
 }
 
 /** Sections d'une fiche de contenu, écrites depuis les données. Pur. */
-export function sectionsContenu({ c, brut, niveau3, familles, paroles }) {
+export const NON_COLLECTE = "Non collecté";
+
+export function sectionsContenu({ c, brut, niveau3, familles, paroles, derouleEnrichi = null }) {
   const m = brut.metriques;
   const pourquoi = [
     `${nb(m.vues)} vues à ${brut.jours} jours, soit ×${c.ratio.toFixed(1).replace(".", ",")} la base de ${c.createur} (médiane de ${nb(c.base)} vues sur ses ${c.nBase} contenus voisins).`,
@@ -52,9 +58,10 @@ export function sectionsContenu({ c, brut, niveau3, familles, paroles }) {
   }
   if (niveau3?.hypothese) pourquoi.push(`Lecture de la vidéo (grosse passe) : ${niveau3.hypothese.trim()}`);
 
-  const deroule = niveau3?.gabarit?.length
-    ? niveau3.gabarit.map((g) => `- ${String(g.seconde).replace(".", ",")} s : ${humain(g.role)}`).join("\n")
-    : `Structure « ${c.structureFine} »${m.duree ? `, ${Math.round(m.duree)} s` : ""}. Pas de décomposition plan par plan pour ce contenu : la grosse passe ne l'a faite que pour les contenus les plus contrastés.`;
+  const deroule = derouleEnrichi
+    ?? (niveau3?.gabarit?.length
+      ? niveau3.gabarit.map((g) => `- ${String(g.seconde).replace(".", ",")} s : ${humain(g.role)}`).join("\n")
+      : `${NON_COLLECTE} : pas de décomposition plan par plan pour ce contenu (structure « ${c.structureFine} »${m.duree ? `, ${Math.round(m.duree)} s` : ""}).`);
 
   const tirer = ["hook", "structure", "format"].map((axe) => {
     const fam = c.familles[axe];
@@ -65,7 +72,7 @@ export function sectionsContenu({ c, brut, niveau3, familles, paroles }) {
 
   const parolesTexte = paroles.length
     ? paroles.map((p) => `- « ${p.texte.replace(/\s+/g, " ").trim()} »${p.likes ? ` (${p.likes} j'aime)` : ""}`).join("\n")
-    : "Aucun commentaire relevé pour ce contenu.";
+    : `${NON_COLLECTE} : la grosse passe n'a relevé les commentaires que des contenus les plus contrastés.`;
 
   return { "Pourquoi il gagne": pourquoi.join("\n\n"), "Déroulé": deroule, "Ce qu'on en tire": tirer.join("\n"), "Paroles de spectateurs": parolesTexte };
 }
@@ -104,7 +111,7 @@ function option(args, nom, defaut) {
   return i >= 0 && args[i + 1] ? args[i + 1] : defaut;
 }
 
-export function principal(args = process.argv.slice(2)) {
+export async function principal(args = process.argv.slice(2)) {
   const banc = cheminsBanc("kairn");
   const dataDir = resolve(option(args, "--donnees", banc.dataDir));
   const echantillon = args.includes("--echantillon") ? Number(option(args, "--echantillon", "10")) : null;
@@ -124,7 +131,9 @@ export function principal(args = process.argv.slice(2)) {
     .map((c) => ({ ...c, cible: grille.cibles_par_sous_niche?.[c.sousNiche] ?? null }));
   const sansCible = gagnants.filter((c) => !c.cible);
   const eligibles = gagnants.filter((c) => c.cible).sort((a, b) => a.id.localeCompare(b.id));
-  const choisis = echantillon ? tirer(eligibles, echantillon, aleatoire(graine)) : eligibles;
+  const ids = option(args, "--ids", null)?.split(",").map((x) => x.replace(/^tiktok-/, ""));
+  const choisis = ids ? eligibles.filter((c) => ids.includes(c.id)) : echantillon ? tirer(eligibles, echantillon, aleatoire(graine)) : eligibles;
+  const enrichir = args.includes("--enrichir");
 
   const bruts = new Map();
   for (const compte of new Set(choisis.map((c) => c.createur))) {
@@ -148,13 +157,17 @@ export function principal(args = process.argv.slice(2)) {
     const texteEcran = (niveau3?.chronologie ?? []).filter((s) => (s.debut_s ?? 0) < 3).map((s) => s.texte_ecran).filter(Boolean).join(" ").trim() || null;
     const vuLe = brut.collecteLe.slice(0, 10);
     const donnees = donneesContenu({ c, brut, cible: g.cible, vuLe, hook, texteEcran });
-    const corps = rendreCorps(sectionsContenu({ c, brut, niveau3, familles, paroles: parolesACiter(commentaires[g.id]?.commentaires) }));
+    const derouleEnrichi = enrichir
+      ? await enrichirDeroule({ id: g.id, etiquettes: c.etiquettes, analyse, niveau3, dossierCache: join(dataDir, "savoir-cache") })
+      : null;
+    const corps = rendreCorps(sectionsContenu({ c, brut, niveau3, familles, derouleEnrichi, paroles: parolesACiter(commentaires[g.id]?.commentaires) }));
+    if (enrichir) console.log(`  ${g.id} : déroulé ${derouleEnrichi ? "écrit" : "non collecté"}`);
     ecrits.push(ecrireContenu({ donnees, corps }));
   }
   const index = ecrireIndex();
   console.log(`Gagnants aux critères validés : ${gagnants.length}, dont ${sansCible.length} sans cible (${[...new Set(sansCible.map((c) => c.sousNiche))].join(", ")}).`);
-  console.log(`${echantillon ? `Échantillon de ${choisis.length} (graine ${graine})` : `Import complet : ${choisis.length}`} fiches écrites ; ${index.length} index régénérés.`);
+  console.log(`${ids ? `Sélection de ${choisis.length}` : echantillon ? `Échantillon de ${choisis.length} (graine ${graine})` : `Import complet : ${choisis.length}`} fiches écrites ; ${index.length} index régénérés.`);
   return ecrits;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) principal();
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await principal();
