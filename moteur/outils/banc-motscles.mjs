@@ -299,9 +299,11 @@ async function trier() {
   const cibles = [...Object.keys(compte.cibles), AUCUNE];
   const schema = { type: "object", additionalProperties: false, required: ["resultats"], properties: { resultats: { type: "array", items: { type: "object", additionalProperties: false, required: ["n", "cible"], properties: { n: { type: "integer" }, cible: { type: "string", enum: cibles } } } } } };
   const exclusions = veille.pertinence.consigne.split(/\n/).filter((l) => l.trim().startsWith("- ")).join("\n");
-  const aTrier = resultats.filter((r) => !tri[r.id]);
+  // Un lot ne mêle pas les langues : la consigne décrit les publics dans la langue du lot.
+  const aTrier = [...new Map(resultats.filter((r) => !tri[r.id]).map((r) => [r.id, r])).values()].sort((a, b) => (a.langue ?? "").localeCompare(b.langue ?? ""));
   for (let i = 0; i < aTrier.length; i += 25) {
-    const lot = aTrier.slice(i, i + 25);
+    const lot = aTrier.slice(i, i + 25).filter((r, _, l) => r.langue === l[0].langue);
+    if (lot.length < Math.min(25, aTrier.length - i)) i -= 25 - lot.length; // le reste du lot repart avec sa langue
     const langue = lot[0].langue ?? "fr";
     const consigne = lot.map((r, n) => `${n}. [@${r.annonceur.replace(/^@/, "")}] ${Array.from((r.texte || "(sans légende)").replace(/\s+/g, " ")).slice(0, 300).join("")}`).join("\n");
     const { resultat } = await appelCli({ systeme: consigneTri({ cibles: compte.cibles, langue, exclusions, consignesCibles: veille.decouverte?.consignes_cibles }), consigne, modele: "claude-haiku-4-5", schema });
