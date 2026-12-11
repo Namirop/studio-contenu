@@ -1,5 +1,10 @@
-# Grille regroupée du domaine « apprentissage » (PLAN-2026-12 §6.4) — PROPOSITION, à valider par Romain
-# sur le tableau du rejeu (comptes/kairn/banc/rapports/rejeu-criteres.md).
+# Grille regroupée du domaine « apprentissage » (PLAN-2026-12 §6.4), validée par Romain sur le tableau du rejeu
+# (comptes/kairn/banc/rapports/rejeu-criteres.md).
+#
+# PORTÉE : les niveaux calculés sur cette grille (réplique, tendance, signature, non concluant, sous la moyenne du
+# créateur) viennent de VIDÉOS françaises (grosse passe, 582 contenus, dont 11 carrousels). Ils ne s'appliquent pas
+# tels quels aux carrousels : ceux-ci auront leur propre grille, construite sur la source « carrousels ».
+# « Sous la moyenne du créateur » veut dire : moins bien que les autres familles du même créateur, pas « mauvais ».
 # Les familles servent au calcul des niveaux ; les étiquettes fines (grille v3 de la grosse passe) restent
 # sur chaque contenu comme description. Une étiquette absente d'ici (dont « autre ») n'a pas de famille.
 # Lu par moteur/outils/rejouer-criteres.mjs (familleDe, tenueFamille dans moteur/lib/calcul.mjs).
@@ -57,10 +62,9 @@ axes:
       - Face caméra gros plan
       - Interview ou duo
       - Cours au tableau
-    ecran:
+    hors-camera:
       - Split-screen
       - Screen-recording
-    voix-sur-images:
       - Texte à l'écran avec voix off
       - Voix off sur images ou vidéos
       - Mise en scène ou sketch

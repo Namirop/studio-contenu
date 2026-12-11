@@ -29,6 +29,9 @@ export const CARTE = {
   ],
   "docs/regles/donnees.md": [".gitignore", "donnees/README.md", "moteur/outils/sauvegarde.mjs", "moteur/outils/donnees-check.mjs"],
   "docs/regles/redaction.md": ["comptes/*/voix/", "moteur/carrousels/redaction.mjs"],
+  "docs/regles/gagnants.md": [
+    "moteur/sources/gagnants.mjs", "comptes/*/veille.yaml", "savoir/domaines/apprentissage/grille.yaml", "moteur/outils/rejouer-criteres.mjs",
+  ],
   "docs/decisions.md": [],
   "docs/a-faire.md": [],
   "PLAN-2026-12.md": [],
@@ -44,6 +47,7 @@ export const DOCS_TENUS = {
   "docs/regles/couts.md": { maxLignes: 200, maxCaracteres: 120, auPresent: true },
   "docs/regles/donnees.md": { maxLignes: 200, maxCaracteres: 120, auPresent: true },
   "docs/regles/redaction.md": { maxLignes: 200, maxCaracteres: 120, auPresent: true },
+  "docs/regles/gagnants.md": { maxLignes: 200, maxCaracteres: 120, auPresent: true },
   "docs/a-faire.md": { maxLignes: 200, maxCaracteres: 120 },
 };
 
@@ -51,6 +55,11 @@ const git = (...args) => execFileSync("git", args, { cwd: RACINE_STUDIO, encodin
 const lignes = (s) => s.split(/\r?\n/).filter(Boolean);
 const existe = (chemin) => existsSync(join(RACINE_STUDIO, chemin));
 const lire = (chemin) => readFileSync(join(RACINE_STUDIO, chemin), "utf8");
+/** Chemin ignoré par git : hors git par construction, il peut manquer sur une machine ou dans un worktree. */
+const estIgnore = (chemin) => {
+  try { execFileSync("git", ["check-ignore", "-q", chemin], { cwd: RACINE_STUDIO }); return true; }
+  catch (e) { if (e.status === 1) return false; throw e; }
+};
 
 /** Docs actifs : les .md de la racine et de docs/, suivis ou nouveaux (pas ceux ignorés par git). */
 function docsActifs() {
@@ -86,7 +95,7 @@ const scripts = scriptsNpm();
 for (const [doc, regles] of Object.entries(DOCS_TENUS)) {
   if (!existe(doc)) continue;
   const texte = lire(doc);
-  signaler(`${doc} : chemin cité absent`, cheminsCites(texte).filter((c) => !existe(c.replace(/\/$/, ""))));
+  signaler(`${doc} : chemin cité absent`, cheminsCites(texte).filter((c) => !existe(c.replace(/\/$/, "")) && !estIgnore(c)));
   signaler(`${doc} : tenue`, ecartsDeTenue(texte, regles));
   signaler(`${doc} : script npm inexistant`, scriptsCites(texte).filter((s) => !scripts.has(s)));
 }
