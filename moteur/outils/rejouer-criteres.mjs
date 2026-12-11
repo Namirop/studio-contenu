@@ -20,7 +20,8 @@ import { enrichir } from "../lib/arret-a.mjs";
 import { chargerNiveau1, createursRetenus } from "../lib/pilote.mjs";
 import { mediane } from "../lib/performance.mjs";
 import { AXES, familleDe, replication, tenueCategorie } from "../lib/calcul.mjs";
-import { CRITERES_PROPOSES, STATUTS, STATUTS_GAGNANTS, statutsCreateur } from "../sources/gagnants.mjs";
+import { estGagnante, regrouper as regrouperPubs } from "../lib/pubs.mjs";
+import { CRITERES_PROPOSES, STATUTS, STATUTS_GAGNANTS, statutPub, statutsCreateur } from "../sources/gagnants.mjs";
 
 const TRAITS = ["public", "promesse", "ouverture", "chiffre_hook", "mot_transgressif", "adresse_tu"];
 const MIN_EFFECTIF = 5;
@@ -121,6 +122,20 @@ export function sensibiliteMinBase(parCreateur, retenir, minimums) {
     const criteres = { ...CRITERES_PROPOSES, base: { ...CRITERES_PROPOSES.base, min } };
     const cs = Object.values(statuerTous(parCreateur, criteres)).flat().filter(retenir);
     return { min, baseFaible: cs.filter((c) => c.statut === STATUTS.BASE_FAIBLE).length, portee: cs.filter((c) => c.statut === STATUTS.PORTEE).length };
+  });
+}
+
+/**
+ * Pubs Meta : groupes (même page, même texte) jugés par l'ancienne règle de la veille (`selection` de
+ * moteur/config.json) et par statutPub v3. Les variantes actives comptent les membres encore diffusés,
+ * ou la collation Meta d'un membre actif si elle est plus grande.
+ */
+export function rejouerPubs(pubs, selection) {
+  return regrouperPubs(pubs).map((g) => {
+    const actifs = g.membres.filter((p) => p.actif);
+    const variantesActives = actifs.length ? Math.max(actifs.length, ...actifs.map((p) => p.collation ?? 1)) : 0;
+    const v3 = statutPub({ ...g, variantesActives });
+    return { annonceur: g.annonceur, jours: g.jours, actif: g.actif, variantes: g.variantes, variantesActives, ancien: estGagnante(g, selection) ? "gagnante" : "non gagnante", ...v3 };
   });
 }
 
@@ -359,6 +374,15 @@ function evaluerTemoins(dataDir, veilleDir, config) {
   return out;
 }
 
+/** Dernière collecte de pubs Meta de la veille : croisement ancienne règle × statut v3. */
+function chargerPubs(veilleDir) {
+  const f = readdirSync(veilleDir).filter((x) => /^collecte-.*\.json$/.test(x)).sort().at(-1);
+  if (!f) return null;
+  const selection = lire(join(RACINE_STUDIO, "moteur", "config.json")).selection;
+  const groupes = rejouerPubs(lire(join(veilleDir, f)).pubs ?? [], selection);
+  return { fichier: f, pubs: groupes.length, croisement: croiser(groupes, (g) => g.ancien, (g) => g.statut + (g.signalFaible ? " (signal faible)" : "")) };
+}
+
 // ---------------------------------------------------------------------------------------------
 // Annexe Markdown (régénérée)
 // ---------------------------------------------------------------------------------------------
@@ -410,6 +434,7 @@ function annexe(r) {
   L.push("Motifs des bascules de gagnant, jeu A : " + Object.entries(r.motifsA).map(([k, v]) => `${k} ${v}`).join(" · ") + ".", "");
   L.push("## Bascules — jeu B", "", ...tableauCroise(r.basculesB, "ancien \\ v3"), "", ...tableauCroise(r.basculesGagnantB, "ancien gagnant \\ v3"), "",
     "Motifs, jeu B : " + Object.entries(r.motifsB).map(([k, v]) => `${k} ${v}`).join(" · ") + ".", "");
+  if (r.pubs) L.push(`## Pubs Meta — ${r.pubs.fichier}`, "", `${r.pubs.pubs} groupes (même page, même texte). Ancienne règle de la veille × statut v3 :`, "", ...tableauCroise(r.pubs.croisement, "ancienne \\ v3"), "");
   L.push("## Témoins", "", "| Origine | Compte | Âge (j) | Vues | Vues ÷ abonnés | Base v3 (n) | Ratio v3 | Statut v3 | Base de la veille | Lien |", "|---|---|--:|--:|--:|--:|--:|---|---|---|");
   for (const t of r.temoins) {
     L.push(`| ${t.origine} | ${t.compte} | ${t.jours} | ${nb(t.vues)} | ${dec(t.vuesParAbonne, 1)} | ${nb(t.base)} (${t.nBase}) | ${dec(t.ratio, 1)} | ${t.statut} | ${t.baseVeille ? `${nb(t.baseVeille.mediane)} sur ${t.baseVeille.videos} vidéos` : "—"} | [voir](${t.url}) |`);
@@ -491,6 +516,7 @@ export function principal(args = process.argv.slice(2)) {
     exemplesGagnantA: exemplesParSens(classesA, sensGagnant, sensGagnantV3, 20, rnd),
     exemplesGagnantB: exemplesParSens(tousB, sensGagnant, sensGagnantV3, 20, rnd),
     temoins: evaluerTemoins(dataDir, veilleDir, config),
+    pubs: chargerPubs(veilleDir),
     patterns,
     reproductionBibliotheque,
     familles: tableauFamilles(parCreateurClasses, grille),

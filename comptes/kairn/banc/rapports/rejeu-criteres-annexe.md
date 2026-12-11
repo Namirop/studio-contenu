@@ -108,6 +108,15 @@ Motifs des bascules de gagnant, jeu A : gain : utilité 10 · gain : ratio ≥ s
 
 Motifs, jeu B : gain : utilité 111 · perte : sous le plancher 43 · gain : ratio ≥ seuil sur la base v3 96 · perte : ratio sous le seuil sur la base v3 84 · perte : moins de 7 jours 87 · perte : base faible 12.
 
+## Pubs Meta — collecte-2026-09-24-FR.json
+
+112 groupes (même page, même texte). Ancienne règle de la veille × statut v3 :
+
+| ancienne \ v3 | gagnante_active | gagnante_active (signal faible) | gagnante_passee | gagnante_passee (signal faible) | non_gagnante | total |
+|---|--:|--:|--:|--:|--:|--:|
+| gagnante | 9 | 3 | 38 | 4 | 5 | 59 |
+| non gagnante | 0 | 0 | 0 | 0 | 53 | 53 |
+
 ## Témoins
 
 | Origine | Compte | Âge (j) | Vues | Vues ÷ abonnés | Base v3 (n) | Ratio v3 | Statut v3 | Base de la veille | Lien |

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import {
-  aleatoire, caseGrille, criteresCase, croiser, ecartTaux, evaluable, exemplesParSens, motifBascule, regrouper, tirer, varianteHorsCamera,
+  aleatoire, caseGrille, criteresCase, croiser, ecartTaux, evaluable, exemplesParSens, motifBascule, regrouper, rejouerPubs, tirer, varianteHorsCamera,
 } from "./rejouer-criteres.mjs";
 
 const JOUR = 86_400_000;
@@ -84,4 +84,11 @@ test("motif de bascule : la première condition v3 qui manque, ou la raison du g
   assert.equal(motifBascule(c(6, "neutre")), "perte : ratio sous le seuil sur la base v3");
   assert.equal(motifBascule(c(1.2, "gagnant_utilite")), "gain : utilité");
   assert.equal(motifBascule(c(3, "gagnant_portee")), "gain : ratio ≥ seuil sur la base v3");
+});
+
+test("pubs : une campagne arrêtée entre 30 et 59 jours avec variantes perd son statut ; arrêtée après 60 jours, passée", () => {
+  const pub = (id, texte, jours, actif, collation = 1) => ({ id, source: "apify", annonceur: "A", pageId: "p", pays: "US", texte, jours, actif, collation, plateformes: [], portee: null, debut: "2026-01-01", format: "video" });
+  const selection = { joursMin: 60, joursMinAvecVariantes: 30, variantesMin: 3, exigerActive: false, joursPermanente: 365, porteeForte: 100_000 };
+  const r = rejouerPubs([pub("1", "un", 40, false, 5), pub("2", "deux", 70, false), pub("3", "trois", 35, true, 4)], selection);
+  assert.deepEqual(r.map((g) => [g.ancien, g.statut]), [["gagnante", "non_gagnante"], ["gagnante", "gagnante_passee"], ["gagnante", "gagnante_active"]]);
 });
