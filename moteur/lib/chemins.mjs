@@ -16,6 +16,9 @@ export const ASSETS_KAIRN = join(RACINE_STUDIO, "donnees", "assets", "kairn");
 /** Collectes brutes TikTok de la veille (relevés dans le temps, registre des vus), hors git. */
 export const BRUT_TIKTOK = join(RACINE_STUDIO, "donnees", "brut", "tiktok");
 
+/** Base de savoir partagée entre comptes (fiches, index), suivie par git, écrite par moteur/savoir seulement. */
+export const SAVOIR = join(RACINE_STUDIO, "savoir");
+
 /** Polices des gabarits (téléchargées par un script, hors git), partagées par les carrousels et le montage. */
 export const POLICES = join(RACINE_STUDIO, "kairn", "polices");
 

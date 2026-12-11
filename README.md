@@ -193,6 +193,18 @@ image et donne à la rédaction les sujets déjà traités.
   pour ce carrousel. Les références d'un carrousel science sont dans `slides.json` et dans la légende,
   pas sur les slides.
 
+## Base de savoir
+
+`savoir/` : fiches de contenus gagnants (`savoir/domaines/<domaine>/<cible>/<plateforme>-<id>.md`) et leurs index,
+écrites par `moteur/savoir/` seulement (`ecrire.mjs` valide, fusionne et écrit de façon atomique). La grille du
+domaine (`savoir/domaines/<domaine>/grille.yaml`) porte les familles et la cible de chaque sous-niche.
+
+```bash
+node moteur/savoir/importer.mjs --echantillon 10   # amorçage gratuit depuis la grosse passe (sans --echantillon : tout)
+npm run savoir:index                               # régénère les index
+npm run savoir:check                               # schéma, familles, cibles, sections, liens, index, empreintes
+```
+
 ## Registre des posts
 
 `comptes/<compte>/posts/` (suivi) : `registre.jsonl` (un post, ses étiquettes), `releves.jsonl` (un relevé de

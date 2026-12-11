@@ -1,0 +1,101 @@
+// moteur/savoir/fiche.mjs
+// Format d'une fiche de la base de savoir (PLAN-2026-12 §6.7), PUR : schéma du frontmatter, sections
+// obligatoires, rendu et lecture du texte, empreinte du corps. La fiche est l'enregistrement : son frontmatter
+// porte les données, son corps le texte ; il n'existe pas de base cachée ailleurs.
+
+import { createHash } from "node:crypto";
+import { parse, stringify } from "yaml";
+import { z } from "zod";
+
+/** Première ligne du frontmatter de toute fiche : savoir:check refuse un fichier qui ne la porte pas. */
+export const EN_TETE = "# Généré par moteur/savoir — ne pas modifier à la main";
+
+export const SECTIONS_CONTENU = ["Pourquoi il gagne", "Déroulé", "Ce qu'on en tire", "Paroles de spectateurs"];
+
+/** Champs qui n'entrent jamais dans savoir/ : stats de nos posts, coûts, champs du registre des posts. */
+export const CHAMPS_INTERDITS = ["vues_nous", "cout", "cout_usd", "canal", "cadre", "position_produit", "entonnoir", "inscriptions", "essais"];
+
+const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+const releve = z.strictObject({
+  le: date, vues: z.number().int().min(0), likes: z.number().int().min(0), partages: z.number().int().min(0),
+  enregistrements: z.number().int().min(0), abonnes: z.number().int().min(0).nullable(),
+});
+
+export const SchemaContenu = z.strictObject({
+  type: z.literal("contenu"),
+  id: z.string().regex(/^[a-z]+-\d+$/),
+  plateforme: z.enum(["tiktok", "instagram"]),
+  format: z.enum(["video", "carrousel"]),
+  url: z.url(),
+  createur: z.string().min(1),
+  langue: z.string().regex(/^[a-z]{2}$/),
+  domaine: z.string().min(1),
+  cible: z.string().min(1),
+  publie_le: date,
+  vu_le: date,
+  gagnant: z.strictObject({
+    type: z.enum(["portee", "utilite"]),
+    statut: z.enum(["confirme", "en_train_de_percer"]),
+    ratio: z.number().positive(),
+    base: z.number().int().positive(),
+    critere: z.literal(3),
+  }),
+  releves: z.array(releve).min(1),
+  patterns: z.strictObject({
+    hook: z.string().nullable(),
+    structure: z.string().nullable(),
+    format: z.string().nullable(),
+    traits: z.array(z.string()),
+    public: z.string().nullable(),
+    promesse: z.string().nullable(),
+    ouverture: z.string().nullable(),
+  }),
+  etiquettes: z.strictObject({ hook: z.string(), structure: z.string(), format: z.string() }),
+  hook: z.string().nullable(),
+  texte_ecran: z.string().nullable(),
+  duree_s: z.number().positive().nullable().optional(),
+  slides: z.number().int().positive().nullable().optional(),
+  couverture: z.string().nullable().optional(),
+  decouvert_par: z.enum(["grosse-passe", "mot-cle", "hashtag", "compte-suivi", "carrousels"]),
+  empreinte: z.string().regex(/^[0-9a-f]{16}$/),
+});
+
+/** Empreinte du corps (16 premiers caractères du SHA-256, fins de ligne normalisées). */
+export const empreinte = (corps) => createHash("sha256").update(corps.replace(/\r\n/g, "\n").trim()).digest("hex").slice(0, 16);
+
+/** Corps Markdown depuis les sections, dans l'ordre donné. */
+export function rendreCorps(sections, ordre = SECTIONS_CONTENU) {
+  return ordre.map((titre) => `## ${titre}\n\n${(sections[titre] ?? "").trim()}\n`).join("\n");
+}
+
+/** Texte complet d'une fiche : en-tête, frontmatter (empreinte recalculée), corps. */
+export function rendreFiche(donnees, corps) {
+  const { empreinte: _ignoree, ...reste } = donnees;
+  const fm = stringify({ ...reste, empreinte: empreinte(corps) }, { lineWidth: 0 }).trimEnd();
+  return `---\n${EN_TETE}\n${fm}\n---\n\n${corps.trim()}\n`;
+}
+
+/** Lit une fiche : { enTete, donnees, corps, sections }. Une fiche sans frontmatter est une erreur. */
+export function lireFiche(texte) {
+  const m = texte.replace(/^﻿/, "").match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
+  if (!m) throw new Error("frontmatter absent");
+  const enTete = m[1].split(/\r?\n/)[0].trim() === EN_TETE;
+  const corps = m[2].trim();
+  const sections = {};
+  for (const bloc of corps.split(/^## /m).slice(1)) {
+    const [titre, ...lignes] = bloc.split(/\r?\n/);
+    sections[titre.trim()] = lignes.join("\n").trim();
+  }
+  return { enTete, donnees: parse(m[1]) ?? {}, corps, sections };
+}
+
+/**
+ * Fusion d'une fiche existante avec une nouvelle version : les relevés s'ajoutent (un par date, le plus récent
+ * gagne), les autres données sont remplacées. Le corps neuf remplace l'ancien seulement s'il est fourni. Pur.
+ */
+export function fusionner(existante, nouvelle) {
+  if (!existante) return nouvelle;
+  const parDate = new Map([...existante.donnees.releves, ...nouvelle.donnees.releves].map((r) => [r.le, r]));
+  const releves = [...parDate.values()].sort((a, b) => a.le.localeCompare(b.le));
+  return { donnees: { ...existante.donnees, ...nouvelle.donnees, releves }, corps: nouvelle.corps ?? existante.corps };
+}

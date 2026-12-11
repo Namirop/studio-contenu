@@ -21,6 +21,7 @@ export const CARTE = {
   "README.md": [
     "package.json", "moteur/package.json", "moteur/veille.mjs", "moteur/banc.mjs",
     "moteur/carrousel.mjs", "moteur/carrousels/", "moteur/stats/", "moteur/sources/", ".env.example", "moteur/lib/chemins.mjs", "moteur/lib/sources/",
+    "moteur/savoir/",
   ],
   "docs/regles/README.md": ["moteur/outils/docs-check.mjs", "moteur/outils/docs.mjs"],
   "docs/regles/couts.md": [

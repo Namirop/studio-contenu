@@ -22,11 +22,24 @@ Dépôt privé de production de contenu (remote `Namirop/studio-contenu`). L'app
 | des clés API | `.env.example` (noms et rôles) ; jamais le `.env` lui-même |
 | des données lourdes, la sauvegarde | `docs/regles/donnees.md` |
 | un doc | `docs/regles/README.md`, puis `npm run docs:check` |
+| les critères « gagnant », leurs seuils | `docs/regles/gagnants.md` |
+| la base de savoir (`savoir/`, `moteur/savoir/`) | la section ci-dessous, puis `npm run savoir:check` |
 | le plan en cours | `PLAN-2026-12.md` (validé), `CADRAGE-2026-12.md`, `DIAGNOSTIC-2026-12.md` |
 
 L'histoire des décisions est dans `docs/decisions.md` ; ce qui reste à faire, dans `docs/a-faire.md`.
 Les anciens mémos (`moteur/`, `kairn/`, La Pie) sont dans `archive/2026-10/claude/` : à lire pour retrouver un
 pourquoi, jamais pour une règle en vigueur.
+
+## Base de savoir : où lire
+
+Les fiches de `savoir/` sont écrites par `moteur/savoir/` seulement, jamais à la main.
+
+| Tu veux… | Lis | Ne lis pas |
+|---|---|---|
+| écrire pour une cible | `savoir/domaines/<domaine>/<cible>/index.md`, puis 5 fiches au plus | tout le dossier |
+| savoir ce qui a marché pour nous | `comptes/<compte>/` (registre des posts) | `savoir/` |
+
+Les niveaux des familles viennent de vidéos françaises : ils ne s'appliquent pas tels quels aux carrousels.
 
 ## Règles qui valent partout
 

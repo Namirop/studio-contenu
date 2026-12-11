@@ -13,6 +13,8 @@
     "docs:check": "node moteur/outils/docs-check.mjs",
     "donnees:check": "node moteur/outils/donnees-check.mjs",
     "sauvegarde": "node moteur/outils/sauvegarde.mjs",
-    "posts": "node moteur/stats/posts.mjs"
+    "posts": "node moteur/stats/posts.mjs",
+    "savoir:check": "node moteur/savoir/check.mjs",
+    "savoir:index": "node moteur/savoir/index.mjs"
   }
 }

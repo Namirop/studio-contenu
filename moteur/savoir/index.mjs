@@ -1,0 +1,98 @@
+// moteur/savoir/index.mjs
+// Index de la base de savoir (PLAN-2026-12 §6.7), régénérés depuis les fiches, sans appel payant :
+//   - savoir/index.md : domaines, nombre de fiches, date de la dernière ;
+//   - savoir/domaines/<domaine>/index.md : cibles, familles les plus représentées ;
+//   - savoir/domaines/<domaine>/<cible>/index.md : une ligne par fiche, la plus récente en tête.
+// Un index de cible ne dépasse pas MAX_LIGNES : au-delà, il se découpe par trimestre de publication.
+//
+//   node savoir/index.mjs        (ou npm run savoir:index à la racine)
+
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { SAVOIR } from "../lib/chemins.mjs";
+import { ecrireAtomique } from "./ecrire.mjs";
+import { lireFiche } from "./fiche.mjs";
+
+export const MAX_LIGNES = 200;
+const ROLE = (quoi) => `---\nrole: ${quoi} (régénéré par moteur/savoir/index.mjs, ne pas modifier à la main).\n---\n`;
+const LIBELLE_GAGNANT = { portee: "portée", utilite: "utilité" };
+
+/** Fiches de contenu sous `racine` : [{ chemin, donnees }]. Les index ne sont pas des fiches. */
+export function listerFiches(racine = SAVOIR) {
+  const dom = join(racine, "domaines");
+  if (!existsSync(dom)) return [];
+  const out = [];
+  for (const d of readdirSync(dom, { withFileTypes: true }).filter((e) => e.isDirectory())) {
+    for (const c of readdirSync(join(dom, d.name), { withFileTypes: true }).filter((e) => e.isDirectory())) {
+      for (const f of readdirSync(join(dom, d.name, c.name)).filter((x) => x.endsWith(".md") && !x.startsWith("index"))) {
+        const chemin = join(dom, d.name, c.name, f);
+        out.push({ chemin, donnees: lireFiche(readFileSync(chemin, "utf8")).donnees });
+      }
+    }
+  }
+  return out;
+}
+
+const court = (s, n) => (!s ? "—" : s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s).replace(/\|/g, "/");
+const ratio = (x) => `×${x.toFixed(1).replace(".", ",")}`;
+const trimestre = (d) => `${d.slice(0, 4)}-T${Math.ceil(Number(d.slice(5, 7)) / 3)}`;
+const compter = (xs) => [...xs.reduce((m, x) => m.set(x, (m.get(x) ?? 0) + 1), new Map())].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
+
+function tableCible(fiches) {
+  const L = ["| Publié le | Créateur | Gagnant | Ratio | Hook | Accroche | Fiche |", "|---|---|---|--:|---|---|---|"];
+  for (const { donnees: d } of [...fiches].sort((a, b) => b.donnees.publie_le.localeCompare(a.donnees.publie_le) || a.donnees.id.localeCompare(b.donnees.id))) {
+    L.push(`| ${d.publie_le} | ${d.createur} | ${LIBELLE_GAGNANT[d.gagnant.type]} | ${ratio(d.gagnant.ratio)} | ${d.patterns.hook ?? "—"} | ${court(d.hook, 80)} | [${d.id}](${d.id}.md) |`);
+  }
+  return L;
+}
+
+/** Tous les index attendus : Map chemin absolu → texte. Pur (à partir des fiches lues). */
+export function construireIndex(fiches, racine = SAVOIR) {
+  const out = new Map();
+  const parDomaine = Map.groupBy(fiches, (f) => f.donnees.domaine);
+  const derniere = (fs) => fs.map((f) => f.donnees.vu_le).sort().at(-1) ?? "—";
+
+  const racineL = [ROLE("Index de la base de savoir"), "# Base de savoir", "", "| Domaine | Fiches | Dernière vue | Index |", "|---|--:|---|---|"];
+  for (const [domaine, fs] of [...parDomaine].sort()) racineL.push(`| ${domaine} | ${fs.length} | ${derniere(fs)} | [index](domaines/${domaine}/index.md) |`);
+  out.set(join(racine, "index.md"), racineL.join("\n") + "\n");
+
+  for (const [domaine, fs] of parDomaine) {
+    const parCible = Map.groupBy(fs, (f) => f.donnees.cible);
+    const L = [ROLE(`Index du domaine ${domaine}`), `# Domaine ${domaine}`, "", "| Cible | Fiches | Dernière vue | Index |", "|---|--:|---|---|"];
+    for (const [cible, cs] of [...parCible].sort()) L.push(`| ${cible} | ${cs.length} | ${derniere(cs)} | [index](${cible}/index.md) |`);
+    for (const axe of ["hook", "structure", "format"]) {
+      L.push("", `Familles de ${axe} les plus représentées : ${compter(fs.map((f) => f.donnees.patterns[axe] ?? "sans famille")).slice(0, 6).map(([v, n]) => `\`${v}\` ${n}`).join(" · ")}.`);
+    }
+    out.set(join(racine, "domaines", domaine, "index.md"), L.join("\n") + "\n");
+
+    for (const [cible, cs] of parCible) {
+      const dossier = join(racine, "domaines", domaine, cible);
+      const titre = [ROLE(`Index des fiches ${domaine} / ${cible}`), `# ${domaine} / ${cible}`, ""];
+      if (cs.length + titre.length + 2 <= MAX_LIGNES) {
+        out.set(join(dossier, "index.md"), [...titre, ...tableCible(cs)].join("\n") + "\n");
+        continue;
+      }
+      const parT = Map.groupBy(cs, (f) => trimestre(f.donnees.publie_le));
+      const L2 = [...titre, "| Trimestre | Fiches | Index |", "|---|--:|---|"];
+      for (const [t, ts] of [...parT].sort().reverse()) {
+        L2.push(`| ${t} | ${ts.length} | [index](index-${t}.md) |`);
+        out.set(join(dossier, `index-${t}.md`), [ROLE(`Index des fiches ${domaine} / ${cible}, ${t}`), `# ${domaine} / ${cible} — ${t}`, "", ...tableCible(ts)].join("\n") + "\n");
+      }
+      out.set(join(dossier, "index.md"), L2.join("\n") + "\n");
+    }
+  }
+  return out;
+}
+
+export function ecrireIndex(racine = SAVOIR) {
+  const index = construireIndex(listerFiches(racine), racine);
+  for (const [chemin, texte] of index) ecrireAtomique(chemin, texte);
+  return [...index.keys()].map((c) => relative(racine, c));
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const ecrits = ecrireIndex();
+  console.log(`Index régénérés : ${ecrits.length} (${ecrits.join(", ")}).`);
+}

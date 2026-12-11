@@ -294,7 +294,7 @@ function avecAncien(contenus, collecte, niveau1, { n, ageMin }) {
   return contenus.map((c) => ({ ...c, liftAncien: anciens.get(c.id)?.lift ?? null, statutAncien: anciens.get(c.id)?.statut ?? "absent" }));
 }
 
-function chargerJeuClasse(dataDir, config) {
+export function chargerJeuClasse(dataDir, config) {
   const passe2 = lire(join(dataDir, "sorties", "passe2.json"));
   const niveau1 = chargerNiveau1(dataDir);
   const params = { n: config.pilote.medianeGlissanteN, ageMin: config.pilote.flopAgeMinJours };

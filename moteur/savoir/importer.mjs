@@ -1,0 +1,160 @@
+#!/usr/bin/env node
+// moteur/savoir/importer.mjs
+// Amorçage de la base de savoir (PLAN-2026-12 §6.7) depuis la grosse passe, GRATUIT : aucune analyse n'est
+// relancée. Seuls les contenus gagnants aux critères validés (comptes/kairn/veille.yaml, section gagnants)
+// entrent, et seulement si leur sous-niche a une cible (grille.yaml, cibles_par_sous_niche). Les sections sont
+// écrites en code depuis les données déjà payées : chiffres du rejeu, décomposition plan par plan (niveau 3)
+// quand elle existe, hook transcrit, commentaires les plus aimés.
+//
+//   node savoir/importer.mjs [--echantillon 10] [--graine 2026] [--donnees <banc>]
+
+import { existsSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parse } from "yaml";
+
+import { SAVOIR, cheminsBanc } from "../lib/chemins.mjs";
+import { lireCriteres } from "../sources/gagnants.mjs";
+import { aleatoire, chargerJeuClasse, regrouper, statuerTous, tableauFamilles, tirer } from "../outils/rejouer-criteres.mjs";
+import { ecrireContenu } from "./ecrire.mjs";
+import { ecrireIndex } from "./index.mjs";
+import { rendreCorps } from "./fiche.mjs";
+
+const DOMAINE = "apprentissage";
+const NIVEAUX = { "réplique": "réplique", tendance: "tendance", signature: "signature", "non concluant": "non concluant", sous_moyenne: "sous la moyenne du créateur", "non mesurable": "non mesurable", absent: "non mesurable" };
+const lire = (f) => JSON.parse(readFileSync(f, "utf8"));
+const lireSi = (f) => (existsSync(f) ? lire(f) : null);
+const pct = (x) => (x == null ? "—" : `${(x * 100).toFixed(1).replace(".", ",")} %`);
+const nb = (x) => Math.round(x).toLocaleString("fr-FR").replace(/ | /g, " ");
+const humain = (role) => role.replace(/_/g, " ").replace(/\s+/g, " ").trim();
+const traitsVrais = (t) => ["chiffre_hook", "adresse_tu"].filter((k) => t?.[k] === true);
+
+/** Commentaires à citer : les plus aimés, assez longs pour dire quelque chose, au plus `n`. Pur. */
+export function parolesACiter(commentaires, n = 3) {
+  return (commentaires ?? [])
+    .filter((c) => {
+      const t = (c.texte ?? "").trim();
+      const lettres = (t.match(/\p{L}/gu) ?? []).length;
+      return t.length >= 15 && t.length <= 220 && lettres >= 10;
+    })
+    .sort((a, b) => (b.likes ?? 0) - (a.likes ?? 0))
+    .slice(0, n);
+}
+
+/** Sections d'une fiche de contenu, écrites depuis les données. Pur. */
+export function sectionsContenu({ c, brut, niveau3, familles, paroles }) {
+  const m = brut.metriques;
+  const pourquoi = [
+    `${nb(m.vues)} vues à ${brut.jours} jours, soit ×${c.ratio.toFixed(1).replace(".", ",")} la base de ${c.createur} (médiane de ${nb(c.base)} vues sur ses ${c.nBase} contenus voisins).`,
+  ];
+  if (c.statut === "gagnant_utilite" || c.aussiUtilite) {
+    pourquoi.push(`${c.statut === "gagnant_utilite" ? "Gagnant d'utilité" : "Il coche aussi l'utilité"} : ${pct(c.enreg)} d'enregistrements et ${pct(c.partages)} de partages par vue.`);
+  }
+  if (niveau3?.hypothese) pourquoi.push(`Lecture de la vidéo (grosse passe) : ${niveau3.hypothese.trim()}`);
+
+  const deroule = niveau3?.gabarit?.length
+    ? niveau3.gabarit.map((g) => `- ${String(g.seconde).replace(".", ",")} s : ${humain(g.role)}`).join("\n")
+    : `Structure « ${c.structureFine} »${m.duree ? `, ${Math.round(m.duree)} s` : ""}. Pas de décomposition plan par plan pour ce contenu : la grosse passe ne l'a faite que pour les contenus les plus contrastés.`;
+
+  const tirer = ["hook", "structure", "format"].map((axe) => {
+    const fam = c.familles[axe];
+    if (!fam) return `- ${axe} : étiquette « ${c.etiquettes[axe]} », sans famille dans la grille.`;
+    return `- ${axe} \`${fam}\` (« ${c.etiquettes[axe]} ») : niveau « ${NIVEAUX[familles[`${axe}|${fam}`]] ?? "non mesurable"} » chez les créateurs mesurés.`;
+  });
+  tirer.push("- Ces niveaux viennent de vidéos françaises : ils ne s'appliquent pas tels quels à un carrousel.");
+
+  const parolesTexte = paroles.length
+    ? paroles.map((p) => `- « ${p.texte.replace(/\s+/g, " ").trim()} »${p.likes ? ` (${p.likes} j'aime)` : ""}`).join("\n")
+    : "Aucun commentaire relevé pour ce contenu.";
+
+  return { "Pourquoi il gagne": pourquoi.join("\n\n"), "Déroulé": deroule, "Ce qu'on en tire": tirer.join("\n"), "Paroles de spectateurs": parolesTexte };
+}
+
+/** Frontmatter d'une fiche de contenu. Pur. */
+export function donneesContenu({ c, brut, cible, vuLe, hook, texteEcran }) {
+  const m = brut.metriques;
+  return {
+    type: "contenu",
+    id: `tiktok-${c.id}`,
+    plateforme: "tiktok",
+    format: brut.format === "carrousel" ? "carrousel" : "video",
+    url: brut.lien,
+    createur: c.createur,
+    langue: "fr",
+    domaine: DOMAINE,
+    cible,
+    publie_le: brut.debut,
+    vu_le: vuLe,
+    gagnant: { type: c.statut === "gagnant_utilite" ? "utilite" : "portee", statut: "confirme", ratio: Number(c.ratio.toFixed(1)), base: c.nBase, critere: 3 },
+    releves: [{ le: vuLe, vues: m.vues, likes: m.likes, partages: m.partages, enregistrements: m.enregistrements, abonnes: m.abonnes ?? null }],
+    patterns: {
+      hook: c.familles.hook, structure: c.familles.structure, format: c.familles.format,
+      traits: traitsVrais(c.traits), public: c.traits?.public ?? null, promesse: c.traits?.promesse ?? null, ouverture: c.traits?.ouverture ?? null,
+    },
+    etiquettes: c.etiquettes,
+    hook,
+    texte_ecran: texteEcran,
+    ...(brut.format === "carrousel" ? { slides: brut.slides ?? null } : { duree_s: m.duree ? Math.round(m.duree) : null }),
+    decouvert_par: "grosse-passe",
+  };
+}
+
+function option(args, nom, defaut) {
+  const i = args.indexOf(nom);
+  return i >= 0 && args[i + 1] ? args[i + 1] : defaut;
+}
+
+export function principal(args = process.argv.slice(2)) {
+  const banc = cheminsBanc("kairn");
+  const dataDir = resolve(option(args, "--donnees", banc.dataDir));
+  const echantillon = args.includes("--echantillon") ? Number(option(args, "--echantillon", "10")) : null;
+  const graine = Number(option(args, "--graine", "2026"));
+  const config = lire(join(banc.dir, "config.json"));
+  const grille = parse(readFileSync(join(SAVOIR, "domaines", DOMAINE, "grille.yaml"), "utf8"));
+  const criteres = lireCriteres("kairn");
+
+  const A = chargerJeuClasse(dataDir, config);
+  const statues = statuerTous(A.parCreateur, criteres);
+  const classes = Object.fromEntries(Object.entries(statues).map(([k, cs]) => [k, cs.filter((x) => A.classes.has(x.id))]));
+  const familles = Object.fromEntries(tableauFamilles(classes, grille).map((f) => [`${f.axe}|${f.famille}`, f.niveauLiftV3]));
+  const commentaires = lireSi(join(dataDir, "commentaires-pilote.json")) ?? {};
+
+  const gagnants = Object.values(classes).flat()
+    .filter((c) => c.statut === "gagnant_portee" || c.statut === "gagnant_utilite")
+    .map((c) => ({ ...c, cible: grille.cibles_par_sous_niche?.[c.sousNiche] ?? null }));
+  const sansCible = gagnants.filter((c) => !c.cible);
+  const eligibles = gagnants.filter((c) => c.cible).sort((a, b) => a.id.localeCompare(b.id));
+  const choisis = echantillon ? tirer(eligibles, echantillon, aleatoire(graine)) : eligibles;
+
+  const bruts = new Map();
+  for (const compte of new Set(choisis.map((c) => c.createur))) {
+    const jeu = lire(join(dataDir, "pilote", `${compte}.json`));
+    for (const x of jeu.contenus) bruts.set(String(x.id), { ...x, collecteLe: jeu.collecteLe });
+  }
+
+  const ecrits = [];
+  for (const g of choisis) {
+    const brut = bruts.get(g.id);
+    const regroupe = regrouper(g, grille);
+    const c = {
+      ...g, structureFine: g.structure,
+      familles: { hook: regroupe.hook, structure: regroupe.structure, format: regroupe.format },
+      etiquettes: { hook: g.hook, structure: g.structure, format: g.format },
+      traits: regroupe.traits,
+    };
+    const niveau3 = lireSi(join(dataDir, "sorties", "niveau3", `${g.id}.json`));
+    const analyse = lireSi(join(dataDir, "analyse", `${g.id}.json`));
+    const hook = (analyse?.segments_0_3 ?? []).map((s) => s.text).join(" ").trim() || null;
+    const texteEcran = (niveau3?.chronologie ?? []).filter((s) => (s.debut_s ?? 0) < 3).map((s) => s.texte_ecran).filter(Boolean).join(" ").trim() || null;
+    const vuLe = brut.collecteLe.slice(0, 10);
+    const donnees = donneesContenu({ c, brut, cible: g.cible, vuLe, hook, texteEcran });
+    const corps = rendreCorps(sectionsContenu({ c, brut, niveau3, familles, paroles: parolesACiter(commentaires[g.id]?.commentaires) }));
+    ecrits.push(ecrireContenu({ donnees, corps }));
+  }
+  const index = ecrireIndex();
+  console.log(`Gagnants aux critères validés : ${gagnants.length}, dont ${sansCible.length} sans cible (${[...new Set(sansCible.map((c) => c.sousNiche))].join(", ")}).`);
+  console.log(`${echantillon ? `Échantillon de ${choisis.length} (graine ${graine})` : `Import complet : ${choisis.length}`} fiches écrites ; ${index.length} index régénérés.`);
+  return ecrits;
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) principal();
