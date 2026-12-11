@@ -93,7 +93,9 @@ export async function enrichirDeroule({ id, etiquettes, analyse, niveau3, dossie
   let ecarts = [];
   for (let essai = 0; essai < 2; essai++) {
     const relance = ecarts.length ? `\n\nTa réponse précédente a été refusée : ${ecarts.join(" ; ")}. Corrige sans rien inventer.` : "";
-    ({ resultat: sortie } = await appeler({ systeme: SYSTEME, consigne: consigne + relance, modele: MODELE, schema: SCHEMA_DEROULE }));
+    // Un délai dépassé arrive sur une CLI chargée : un second appel suffit en général.
+    const appel = () => appeler({ systeme: SYSTEME, consigne: consigne + relance, modele: MODELE, schema: SCHEMA_DEROULE });
+    ({ resultat: sortie } = await appel().catch((e) => (/délai/.test(e.message) ? appel() : Promise.reject(e))));
     ecarts = ecartsDeroule(sortie, src);
     if (!ecarts.length) break;
   }
