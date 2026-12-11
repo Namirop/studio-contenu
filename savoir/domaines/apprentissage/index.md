@@ -6,11 +6,13 @@ role: Index du domaine apprentissage (régénéré par moteur/savoir/index.mjs, 
 
 | Cible | Fiches | Dernière vue | Index |
 |---|--:|---|---|
-| etudiants | 6 | 2026-09-30 | [index](etudiants/index.md) |
+| culture-g | 3 | 2026-09-30 | [index](culture-g/index.md) |
+| enregistreurs | 1 | 2026-09-30 | [index](enregistreurs/index.md) |
+| etudiants | 7 | 2026-09-30 | [index](etudiants/index.md) |
 | langues | 4 | 2026-09-30 | [index](langues/index.md) |
 
-Familles de hook les plus représentées : `defi` 2 · `etiquette` 2 · `promesse` 2 · `recit` 2 · `contradiction` 1 · `question` 1.
+Familles de hook les plus représentées : `promesse` 4 · `defi` 3 · `question` 3 · `contradiction` 2 · `recit` 2 · `etiquette` 1.
 
-Familles de structure les plus représentées : `liste` 3 · `probleme-solution` 3 · `recit-jeu` 3 · `sans famille` 1.
+Familles de structure les plus représentées : `liste` 5 · `recit-jeu` 5 · `explication` 2 · `probleme-solution` 2 · `sans famille` 1.
 
-Familles de format les plus représentées : `face-camera` 8 · `hors-camera` 2.
+Familles de format les plus représentées : `face-camera` 12 · `hors-camera` 3.
