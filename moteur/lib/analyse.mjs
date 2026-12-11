@@ -1,23 +1,12 @@
 // lib/analyse.mjs
 // Extraction et classement d'un contenu gagnant par Claude, sortie imposée par un schéma JSON.
 // Ne dépend pas de la source : il lit la forme commune (lib/pubs.mjs) et le libellé de la source.
-// L'outil extrait ce que le contenu fait ; il n'écrit rien pour Kairn.
+// L'outil extrait ce que le contenu fait ; il n'écrit rien pour le compte. Domaine et angles sont des données du
+// compte (comptes/<compte>/veille.yaml, sections niche et angles), passées à chaque appel.
 
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
-
-// Libellé court pour les tableaux, exemple pour la légende et la consigne du modèle.
-export const ANGLES = {
-  douleur: { libelle: "Douleur", exemple: "part d'un problème vécu : oublier ce qu'on lit, perdre du temps, ne pas finir ses livres" },
-  identite: { libelle: "Identité", exemple: "s'adresse à un type de personne : « les gens qui lisent… », « si tu es étudiant… »" },
-  preuve_chiffree: { libelle: "Preuve chiffrée", exemple: "s'appuie sur un chiffre : nombre d'utilisateurs, % de rétention, note" },
-  methode: { libelle: "Méthode", exemple: "explique un mécanisme ou une technique : répétition espacée, résumés en 15 min" },
-  comparaison: { libelle: "Comparaison", exemple: "se compare à une autre solution : lire le livre entier, Anki, prendre des notes" },
-  curiosite: { libelle: "Curiosité", exemple: "ouvre une question ou un secret sans donner la réponse" },
-  transformation: { libelle: "Transformation", exemple: "avant/après, ce que devient l'utilisateur" },
-  autre: { libelle: "Autre", exemple: "aucun des précédents, précisé à côté" },
-};
 
 export const FORMATS_VIDEO = {
   face_camera: "Face caméra",
@@ -26,28 +15,6 @@ export const FORMATS_VIDEO = {
   ugc: "UGC",
   mixte: "Mixte",
 };
-
-const Analyse = z.object({
-  hook: z.string().describe("Première phrase du texte, ou texte à l'écran des premières secondes s'il existe, tel quel"),
-  angle: z.enum(Object.keys(ANGLES)),
-  angle_precision: z.string().nullable().describe("Si angle = autre : lequel, en quelques mots. Sinon null"),
-  promesse: z.string().describe("La promesse faite au spectateur, en une phrase"),
-  cible: z.string().describe("La cible visée, déduite du texte et des images"),
-  cta: z.string().describe("L'appel à l'action"),
-  video: z
-    .object({
-      hook_visuel: z.string().describe("Ce qu'on voit dans les premières secondes"),
-      hook_parle: z.string().nullable().describe("Ce qui est dit dans les premières secondes, d'après la transcription ; null si rien n'est dit ou pas de transcription"),
-      hook_ecrit: z.string().nullable().describe("Texte incrusté à l'écran dans les premières secondes, recopié ; null s'il n'y en a pas"),
-      format: z.enum(Object.keys(FORMATS_VIDEO)),
-      structure: z
-        .array(z.object({ debut_s: z.number(), fin_s: z.number(), etape: z.string() }))
-        .describe("Les grandes étapes de la vidéo, horodatées"),
-      apparition_produit_s: z.number().nullable().describe("Seconde où le produit (app, interface, logo) apparaît pour la première fois ; null si jamais"),
-    })
-    .nullable()
-    .describe("Uniquement pour une vidéo ; null sinon"),
-});
 
 export const FORMATS_TIKTOK = {
   carrousel: "Carrousel",
@@ -68,36 +35,63 @@ export const ROLES = {
   appel_action: "appel à l'action",
 };
 
-// Champs en plus pour une vidéo ou un carrousel organique : de quoi décomposer la pièce.
-const AnalyseTiktok = Analyse.extend({
-  format_tiktok: z.enum(Object.keys(FORMATS_TIKTOK)),
-  langue_contenu: z.string().describe("Code ISO 639-1 de la langue parlée ou écrite dans le contenu"),
-  carrousel_textes: z
-    .array(z.object({ image: z.number().int(), texte: z.string() }))
-    .nullable()
-    .describe("Carrousel : le texte de chaque image, recopié, dans l'ordre. null pour une vidéo"),
-  carrousel_image_produit: z.number().int().nullable().describe("Carrousel : numéro de l'image où le produit apparaît, null s'il n'apparaît pas ou pour une vidéo"),
-  produit: z.object({ mentionne: z.boolean(), lequel: z.string().nullable() }),
-  appel_action: z.object({ present: z.boolean(), lequel: z.string().nullable() }),
-  chronologie: z
-    .array(
-      z.object({
-        debut_s: z.number(),
-        fin_s: z.number(),
-        visible: z.string().describe("Ce qu'on voit"),
-        texte_ecran: z.string().nullable(),
-        parole: z.string().nullable().describe("Ce qui est dit, d'après la transcription"),
-        role: z.enum(Object.keys(ROLES)),
-      }),
-    )
-    .describe("Une ligne par moment distinct, horodatée à la seconde. Pour un carrousel : une ligne par image, debut_s = fin_s = numéro de l'image"),
-  retention: z.object({
-    promesse_initiale: z.string().describe("Ce que le début promet au spectateur"),
-    tenue_a_s: z.number().nullable().describe("Seconde (ou image) où la promesse est tenue ; null si jamais"),
-    retarde: z.string().describe("Ce qui est retardé, et comment, pour pousser à rester jusqu'au bout"),
-  }),
-  gabarit: z.string().describe("La structure abstraite, sans le sujet, avec les plages de temps"),
-});
+/** Schémas de sortie pour une liste d'angles (clé → { libelle, exemple }). Pur. */
+export function schemasAnalyse(angles) {
+  const Analyse = z.object({
+    hook: z.string().describe("Première phrase du texte, ou texte à l'écran des premières secondes s'il existe, tel quel"),
+    angle: z.enum(Object.keys(angles)),
+    angle_precision: z.string().nullable().describe("Si angle = autre : lequel, en quelques mots. Sinon null"),
+    promesse: z.string().describe("La promesse faite au spectateur, en une phrase"),
+    cible: z.string().describe("La cible visée, déduite du texte et des images"),
+    cta: z.string().describe("L'appel à l'action"),
+    video: z
+      .object({
+        hook_visuel: z.string().describe("Ce qu'on voit dans les premières secondes"),
+        hook_parle: z.string().nullable().describe("Ce qui est dit dans les premières secondes, d'après la transcription ; null si rien n'est dit ou pas de transcription"),
+        hook_ecrit: z.string().nullable().describe("Texte incrusté à l'écran dans les premières secondes, recopié ; null s'il n'y en a pas"),
+        format: z.enum(Object.keys(FORMATS_VIDEO)),
+        structure: z
+          .array(z.object({ debut_s: z.number(), fin_s: z.number(), etape: z.string() }))
+          .describe("Les grandes étapes de la vidéo, horodatées"),
+        apparition_produit_s: z.number().nullable().describe("Seconde où le produit (app, interface, logo) apparaît pour la première fois ; null si jamais"),
+      })
+      .nullable()
+      .describe("Uniquement pour une vidéo ; null sinon"),
+  });
+
+
+  // Champs en plus pour une vidéo ou un carrousel organique : de quoi décomposer la pièce.
+  const AnalyseTiktok = Analyse.extend({
+    format_tiktok: z.enum(Object.keys(FORMATS_TIKTOK)),
+    langue_contenu: z.string().describe("Code ISO 639-1 de la langue parlée ou écrite dans le contenu"),
+    carrousel_textes: z
+      .array(z.object({ image: z.number().int(), texte: z.string() }))
+      .nullable()
+      .describe("Carrousel : le texte de chaque image, recopié, dans l'ordre. null pour une vidéo"),
+    carrousel_image_produit: z.number().int().nullable().describe("Carrousel : numéro de l'image où le produit apparaît, null s'il n'apparaît pas ou pour une vidéo"),
+    produit: z.object({ mentionne: z.boolean(), lequel: z.string().nullable() }),
+    appel_action: z.object({ present: z.boolean(), lequel: z.string().nullable() }),
+    chronologie: z
+      .array(
+        z.object({
+          debut_s: z.number(),
+          fin_s: z.number(),
+          visible: z.string().describe("Ce qu'on voit"),
+          texte_ecran: z.string().nullable(),
+          parole: z.string().nullable().describe("Ce qui est dit, d'après la transcription"),
+          role: z.enum(Object.keys(ROLES)),
+        }),
+      )
+      .describe("Une ligne par moment distinct, horodatée à la seconde. Pour un carrousel : une ligne par image, debut_s = fin_s = numéro de l'image"),
+    retention: z.object({
+      promesse_initiale: z.string().describe("Ce que le début promet au spectateur"),
+      tenue_a_s: z.number().nullable().describe("Seconde (ou image) où la promesse est tenue ; null si jamais"),
+      retarde: z.string().describe("Ce qui est retardé, et comment, pour pousser à rester jusqu'au bout"),
+    }),
+    gabarit: z.string().describe("La structure abstraite, sans le sujet, avec les plages de temps"),
+  });
+  return { Analyse, AnalyseTiktok };
+}
 
 const CONSIGNE_TIKTOK = `
 Ce contenu est une vidéo ou un carrousel TikTok organique qui a fortement surperformé les habitudes de son créateur. Décompose sa mécanique :
@@ -106,12 +100,13 @@ Ce contenu est une vidéo ou un carrousel TikTok organique qui a fortement surpe
 - retention : la promesse du début, où elle est tenue, ce qui est retardé et comment ;
 - gabarit : la structure sans le sujet, avec les plages de temps. Exemple de forme : « scène vécue embarrassante (0-2 s) → retournement qui déculpabilise (2-5 s) → démonstration (5-15 s) → chute qui renvoie à l'ouverture (15-18 s) ». Décris la structure, n'écris aucun contenu nouveau.`;
 
-const SYSTEME = `Tu analyses des contenus (publicités, vidéos) d'acteurs de l'apprentissage, de la lecture et de la mémorisation, pour une veille concurrentielle.
+/** Consigne système : le domaine et les angles viennent de la veille du compte. */
+export const systemeAnalyse = (domaine, angles) => `Tu analyses des contenus (publicités, vidéos) d'${domaine}, pour une veille concurrentielle.
 Tu extrais et tu classes ce que le contenu fait, sans le juger et sans rien proposer.
 Réponds en français, mais recopie le hook, le texte incrusté et le CTA dans leur langue d'origine.
 
 Angles, un seul, le dominant :
-${Object.entries(ANGLES)
+${Object.entries(angles)
   .map(([cle, a]) => `- ${cle} : ${a.exemple}${cle === "autre" ? " ; précise lequel dans angle_precision" : ""}`)
   .join("\n")}
 
@@ -135,7 +130,9 @@ export function optionsRepli(modele) {
  * Analyse une pub. `mesures` : sortie de mesurerVideo, ou null. `image` : image statique, ou null.
  * Rend `{ analyse, usage }` ; lève une erreur si le modèle refuse ou si la sortie est invalide.
  */
-export async function analyserPub({ pub, groupe, mesures, image, images, reglages, cleApi, libelleSource }) {
+export async function analyserPub({ pub, groupe, mesures, image, images, reglages, cleApi, libelleSource, niche, angles }) {
+  const { Analyse, AnalyseTiktok } = schemasAnalyse(angles);
+  const systeme = systemeAnalyse(niche.domaine, angles);
   const organique = pub.source === "tiktok_organique";
   client ??= new Anthropic({ apiKey: cleApi, maxRetries: 4 });
 
@@ -191,8 +188,8 @@ export async function analyserPub({ pub, groupe, mesures, image, images, reglage
   const requete = {
     model: reglages.modele,
     max_tokens: 16000,
-    system: organique ? `${SYSTEME}
-${CONSIGNE_TIKTOK}` : SYSTEME,
+    system: organique ? `${systeme}
+${CONSIGNE_TIKTOK}` : systeme,
     output_config: { effort: reglages.effort, format: zodOutputFormat(organique ? AnalyseTiktok : Analyse) },
     messages: [{ role: "user", content: contenu }],
     ...repli.corps,

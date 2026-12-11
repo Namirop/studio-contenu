@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 import { lireMesTests, reconnaitreAngle } from "./mestests.mjs";
+import { lireVeilleCompte } from "./veille-compte.mjs";
 import { ouvrirMotsCles } from "./motscles.mjs";
 import { typeImage } from "./video.mjs";
 
@@ -63,12 +64,12 @@ test("mes tests : lecture du CSV et reconnaissance de l'angle par clé ou libell
       "﻿date;angle_teste;id_pub_source;lien_post;vues;enregistrements;visites_profil;commentaires\r\n" +
         "2026-10-01;Douleur;123;https://t/1;1200;40;12;3\r\n2026-10-03;preuve chiffrée;456;;800;10;4;0\r\n",
     );
-    const tests = lireMesTests(d);
+    const tests = lireMesTests(d, lireVeilleCompte("kairn").angles);
     assert.equal(tests.length, 2);
     assert.equal(tests[0].angle, "douleur");
     assert.equal(tests[1].angle, "preuve_chiffree");
     assert.equal(tests[0].vues, "1200");
-    assert.equal(reconnaitreAngle("inconnu"), null);
+    assert.equal(reconnaitreAngle("inconnu", lireVeilleCompte("kairn").angles), null);
   } finally {
     rmSync(d, { recursive: true, force: true });
   }

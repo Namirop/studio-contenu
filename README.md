@@ -58,7 +58,9 @@ Collecte les contenus d'acteurs proches et garde ceux qui réussissent ; n'écri
 
 Chaîne : collecte (cache 3 jours) → tri pertinence et langue (Haiku) → regroupement par création →
 sélection → analyse des gagnants (Sonnet, vidéo mesurée par `video/analyser_video.py`) → rapport
-Markdown et CSV dans `rapports/`. Seuils, comptes, annonceurs et mots-clés : `config.json`.
+Markdown et CSV dans `rapports/`. Niche, consigne de pertinence, angles, annonceurs, mots-clés et comptes suivis :
+`comptes/<compte>/veille.yaml` (`lib/veille-compte.mjs`) ; volumes, prix et fenêtres : `config.json`. `--compte <nom>`
+lance la veille d'un autre compte, qui écrit ses données sous `donnees/veille/<compte>/`.
 
 ```bash
 node veille.mjs --dry-run          # aucun appel payant : volumes et coûts estimés

@@ -6,7 +6,7 @@
 import { writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
-import { ANGLES, FORMATS_TIKTOK, FORMATS_VIDEO } from "./analyse.mjs";
+import { FORMATS_TIKTOK, FORMATS_VIDEO } from "./analyse.mjs";
 import { usd } from "./budget-veille.mjs";
 
 const cellule = (v) => String(v ?? "—").replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ").trim() || "—";
@@ -16,9 +16,9 @@ const court = (v, n = 160) => {
 };
 const pct = (x) => (x == null ? "—" : `${(x * 100).toFixed(1)} %`);
 const nombre = (n) => (n == null ? "—" : Number(n).toLocaleString("fr-FR"));
-const libelleAngle = (a) => {
+const libelleAngle = (a, angles) => {
   if (!a) return "non analysé";
-  const libelle = ANGLES[a.angle]?.libelle ?? a.angle;
+  const libelle = angles[a.angle]?.libelle ?? a.angle;
   return a.angle === "autre" && a.angle_precision ? `${libelle} : ${a.angle_precision}` : libelle;
 };
 const statut = (l) => `${l.actif ? "active" : "terminée"}${l.signalFaible ? " · permanente, signal faible" : ""}`;
@@ -35,7 +35,7 @@ const LIBELLE_COURT = { meta_ads: "Meta", tiktok_organique: "TikTok" };
  * (signalFaible et doublons pour Meta ; metriques, surperformance, paroles et fiche pour TikTok).
  */
 export function ecrireRapport({ racine, date, sections, contexte }) {
-  const { reglages } = contexte;
+  const { reglages, angles } = contexte;
   const dossierRapports = join(racine, "rapports");
   const toutes = sections.flatMap((s) => s.lignes);
   const analysees = toutes.filter((l) => l.analyse);
@@ -78,7 +78,7 @@ export function ecrireRapport({ racine, date, sections, contexte }) {
   const legende = () => {
     if (legendeFaite) return [];
     legendeFaite = true;
-    return ["", `*Angles : ${Object.values(ANGLES).map((a) => `**${a.libelle}** — ${a.exemple}`).join(" · ")}.*`];
+    return ["", `*Angles : ${Object.values(angles).map((a) => `**${a.libelle}** — ${a.exemple}`).join(" · ")}.*`];
   };
   const annexeMeta = [];
   for (const s of sections) {
@@ -105,7 +105,7 @@ export function ecrireRapport({ racine, date, sections, contexte }) {
         `Critère : ≥ ${contexte.selection.joursMin} jours de diffusion, ou ≥ ${contexte.selection.joursMinAvecVariantes} jours avec ≥ ${contexte.selection.variantesMin} variantes, campagnes terminées comprises. ` +
           `Au-delà de ${contexte.selection.joursPermanente} jours sans variantes ni forte portée : « permanente, signal faible », classée après.`,
         "",
-        ...tableauMeta(principal),
+        ...tableauMeta(principal, angles),
         ...legende(),
         "",
       );
@@ -142,7 +142,7 @@ export function ecrireRapport({ racine, date, sections, contexte }) {
   numero++;
   md.push(`## ${numero}. Récapitulatif par angle`, "");
   const idsSources = sections.map((s) => s.source.id);
-  const parAngle = Map.groupBy(analysees, (l) => libelleAngle(l.analyse));
+  const parAngle = Map.groupBy(analysees, (l) => libelleAngle(l.analyse, angles));
   if (parAngle.size) {
     const recap = [...parAngle].map(([angle, ls]) => {
       const acteurs = [...new Set(ls.map((l) => l.annonceur))];
@@ -180,7 +180,7 @@ export function ecrireRapport({ racine, date, sections, contexte }) {
     const nouveaux = toutes.filter((l) => l.nouveau);
     md.push(`Depuis le rapport du ${contexte.dernierRapport} : ${nouveaux.length} nouveau(x) gagnant(s).`, "");
     for (const l of nouveaux) {
-      md.push(`- **${l.annonceur}** (${LIBELLE_COURT[l.source] ?? l.source}, ${l.pays}) — ${libelleAngle(l.analyse)} : « ${court(l.analyse?.hook ?? l.representante.texte, 120)} » [voir](${l.representante.lien})`);
+      md.push(`- **${l.annonceur}** (${LIBELLE_COURT[l.source] ?? l.source}, ${l.pays}) — ${libelleAngle(l.analyse, angles)} : « ${court(l.analyse?.hook ?? l.representante.texte, 120)} » [voir](${l.representante.lien})`);
     }
     md.push("");
   }
@@ -192,7 +192,7 @@ export function ecrireRapport({ racine, date, sections, contexte }) {
   if (tests.length) {
     md.push("| Date | Angle | Source | Post | Vues | Enreg. | Visites profil | Comm. |", "|---|---|---|---|--:|--:|--:|--:|");
     for (const t of tests) {
-      const angle = t.angle ? ANGLES[t.angle].libelle : `${t.angle_teste} (angle inconnu)`;
+      const angle = t.angle ? angles[t.angle].libelle : `${t.angle_teste} (angle inconnu)`;
       const post = t.lien_post ? `[post](${t.lien_post})` : "—";
       md.push(`| ${cellule(t.date)} | ${cellule(angle)} | ${cellule(t.id_pub_source)} | ${post} | ${cellule(t.vues)} | ${cellule(t.enregistrements)} | ${cellule(t.visites_profil)} | ${cellule(t.commentaires)} |`);
     }
@@ -203,7 +203,7 @@ export function ecrireRapport({ racine, date, sections, contexte }) {
   const testes = new Set(tests.map((t) => t.angle).filter(Boolean));
   const nonTestes = [...new Set(analysees.map((l) => l.analyse.angle))].filter((a) => !testes.has(a));
   md.push(
-    nonTestes.length ? `Angles de ce rapport pas encore testés : ${nonTestes.map((a) => ANGLES[a].libelle).join(", ")}.` : "Tous les angles de ce rapport ont été testés.",
+    nonTestes.length ? `Angles de ce rapport pas encore testés : ${nonTestes.map((a) => angles[a]?.libelle ?? a).join(", ")}.` : "Tous les angles de ce rapport ont été testés.",
     "",
   );
 
@@ -244,7 +244,7 @@ export function ecrireRapport({ racine, date, sections, contexte }) {
   }
 
   // ── Annexes ──
-  if (annexeMeta.length) md.push("## Annexe — autres gagnants Meta", "", ...tableauMeta(annexeMeta), "");
+  if (annexeMeta.length) md.push("## Annexe — autres gagnants Meta", "", ...tableauMeta(annexeMeta, angles), "");
   const nonAnalyses = toutes.filter((l) => !l.analyse);
   if (nonAnalyses.length) {
     md.push("## Annexe — gagnants non analysés", "");
@@ -292,6 +292,7 @@ function repartir(lignes, parAnnonceur) {
 }
 
 function sectionTiktok(s, contexte, dossierRapports) {
+  const { angles } = contexte;
   const t = contexte.tiktok.surperformance;
   const lignes = [
     `Critère : surperformance face aux habitudes du créateur, pas les vues brutes. Likes ≥ ${t.ratioLikesGagnant}× la moyenne du créateur (écartée sous ${t.ratioLikesEcarte}×, sauf si ses vues atteignent ses abonnés : elle passe alors par la médiane) ; ` +
@@ -325,13 +326,13 @@ function sectionTiktok(s, contexte, dossierRapports) {
     lignes.push(
       `| ${cellule(l.annonceur)} | ${l.jours} | ${nombre(m.vues)} | ${surperformance(l.surperformance)} | ${pct(m.enregistrementsParVue)} | ` +
         `${pct(m.partagesParVue)} | ${cellule(format)} | ${cellule(court(a?.hook ?? l.representante.texte, 120))} | ` +
-        `${cellule(libelleAngle(a))} | ${fiche} | [voir](${l.representante.lien}) |`,
+        `${cellule(libelleAngle(a, angles))} | ${fiche} | [voir](${l.representante.lien}) |`,
     );
   }
   return [...lignes, ...legendeBase];
 }
 
-function tableauMeta(lignes) {
+function tableauMeta(lignes, angles) {
   const t = [
     "| Annonceur | Pays | Jours | Statut | Variantes | Format | Hook | Angle | Promesse | Lien |",
     "|---|---|--:|---|--:|---|---|---|---|---|",
@@ -340,7 +341,7 @@ function tableauMeta(lignes) {
     const a = l.analyse;
     t.push(
       `| ${cellule(l.annonceur)} | ${l.pays} | ${l.jours} | ${statut(l)} | ${l.variantes} | ${l.representante.format} | ` +
-        `${cellule(court(a?.hook ?? l.representante.texte, 140))} | ${cellule(libelleAngle(a))} | ` +
+        `${cellule(court(a?.hook ?? l.representante.texte, 140))} | ${cellule(libelleAngle(a, angles))} | ` +
         `${cellule(court(a?.promesse, 140))} | [voir](${l.representante.lien}) |`,
     );
   }

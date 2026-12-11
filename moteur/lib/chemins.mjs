@@ -66,6 +66,14 @@ export function cheminsCompte(compte = "kairn") {
   };
 }
 
+/**
+ * Dossier de travail de la veille d'un compte (données, rapports, fiches, archives, tests.csv). Le compte par
+ * défaut garde la disposition historique dans moteur/ ; un autre compte écrit sous donnees/veille/<compte>.
+ */
+export function dossierVeille(compte, compteParDefaut) {
+  return compte === compteParDefaut ? join(RACINE_STUDIO, "moteur") : join(RACINE_STUDIO, "donnees", "veille", compte);
+}
+
 /** Lots de scripts lisibles (markdown) d'un compte. */
 export function dossierLots(compte = "kairn") {
   return cheminsCompte(compte).lots;

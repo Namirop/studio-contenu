@@ -15,9 +15,10 @@ const Paroles = z.object({
   questions: z.array(z.object({ citation: z.string() })),
 });
 
-const CONSIGNE = `Voici les commentaires les plus likés d'une vidéo TikTok sur l'apprentissage, la lecture ou les révisions.
+/** Consigne de lecture des commentaires ; le sujet et les exemples de difficultés viennent de la niche du compte. */
+export const consigneParoles = ({ sujet_commentaires, exemples_douleurs }) => `Voici les commentaires les plus likés d'une vidéo TikTok sur ${sujet_commentaires}.
 Relève, en recopiant mot pour mot un passage d'un commentaire (orthographe, fautes et emojis compris, sans reformuler ni corriger) :
-- douleurs : les passages où quelqu'un décrit une difficulté vécue (oublier, ne rien retenir, procrastiner, ne pas finir…) ;
+- douleurs : les passages où quelqu'un décrit une difficulté vécue (${exemples_douleurs}…) ;
 - abandons : les passages où quelqu'un dit avoir essayé une solution puis l'avoir laissée tomber ; indique la solution et la raison, en quelques mots ;
 - questions : les questions posées par les spectateurs.
 Une citation peut être une partie d'un commentaire. Si rien ne correspond, laisse la liste vide.`;
@@ -39,7 +40,7 @@ export function verifierCitations(extraits, commentaires) {
 }
 
 /** Un appel par vidéo. Rend `{ paroles, rejetees, usage }`. */
-export async function extraireParoles({ commentaires, modele, cleApi }) {
+export async function extraireParoles({ commentaires, modele, cleApi, niche }) {
   if (!commentaires.length) return { paroles: { douleurs: [], abandons: [], questions: [] }, rejetees: 0, usage: null };
   const client = new Anthropic({ apiKey: cleApi, maxRetries: 4 });
   const liste = commentaires
@@ -51,7 +52,7 @@ export async function extraireParoles({ commentaires, modele, cleApi }) {
       model: modele,
       max_tokens: 4000,
       output_config: { format: zodOutputFormat(Paroles) },
-      messages: [{ role: "user", content: `${CONSIGNE}\n\n${liste}` }],
+      messages: [{ role: "user", content: `${consigneParoles(niche)}\n\n${liste}` }],
       ...repli.corps,
     },
     repli.requete,

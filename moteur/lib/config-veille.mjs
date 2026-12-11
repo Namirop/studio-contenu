@@ -1,10 +1,13 @@
-// lib/config.mjs
-// Lecture et validation de config.json et du .env.
+// lib/config-veille.mjs
+// Lecture et validation de la config de veille (moteur/config.json, réglages communs, fusionné avec les données du
+// compte : comptes/<compte>/veille.yaml, lib/veille-compte.mjs) et du .env.
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import { ENV_PARTAGE } from "./chemins.mjs";
+import { PROJET_DEFAUT } from "./projet.mjs";
+import { fusionnerConfig, lireVeilleCompte } from "./veille-compte.mjs";
 
 const Pays = z.string().regex(/^[A-Z]{2}$/);
 const PrixActor = z.object({ parPub: z.number().positive(), parRun: z.number().min(0) });
@@ -164,14 +167,15 @@ export const PAYS_UE = new Set(
   "AT BE BG CY CZ DE DK EE ES FI FR GR HR HU IE IT LT LU LV MT NL PL PT RO SE SI SK".split(" "),
 );
 
-export function lireConfig(racine) {
-  const brut = JSON.parse(readFileSync(join(racine, "config.json"), "utf8"));
+/** Config de veille du compte : config.json fusionné avec la veille du compte, puis validé. */
+export function lireConfig(racine, compte = PROJET_DEFAUT) {
+  const brut = fusionnerConfig(JSON.parse(readFileSync(join(racine, "config.json"), "utf8")), lireVeilleCompte(compte));
   const resultat = Config.safeParse(brut);
   if (!resultat.success) {
     const details = resultat.error.issues
       .map((i) => `  - ${i.path.join(".")} : ${i.message}`)
       .join("\n");
-    throw new Error(`config.json invalide :\n${details}`);
+    throw new Error(`config.json ou veille.yaml de ${compte} invalide :\n${details}`);
   }
   return resultat.data;
 }

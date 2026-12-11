@@ -1,43 +1,9 @@
 {
   "pays": ["FR", "US"],
   "langues": { "FR": "fr", "US": "en" },
-  "annonceurs": [
-    { "nom": "Speechify", "pageId": "248986568895243" },
-    { "nom": "Headway", "pageId": "250289965916061" },
-    { "nom": "Blinkist", "pageId": "400646766650321" },
-    { "nom": "Imprint", "pageId": "2093351790978732" },
-    { "nom": "Quizlet", "pageId": "328205367199071" },
-    { "nom": "Readwise", "pays": ["US"] },
-    { "nom": "Knowt", "pays": ["US"] }
-  ],
   "sources": {
     "meta_ads": { "active": true, "frequenceJours": 14 },
     "tiktok_organique": { "active": false, "frequenceJours": 7 }
-  },
-  "motsCles": {
-    "FR": [
-      "retenir ce que je lis",
-      "retenir ce qu'on lit",
-      "répétition espacée",
-      "mémoriser ses cours",
-      "mémoriser ses leçons",
-      "fiches de révision",
-      "oublier ce qu'on apprend",
-      "ne plus oublier",
-      "apprendre plus vite",
-      "apprendre plus efficacement"
-    ],
-    "US": [
-      "remember what you read",
-      "remember everything you read",
-      "spaced repetition",
-      "flashcards app",
-      "flashcard app",
-      "forget what you learn",
-      "stop forgetting",
-      "learn faster",
-      "learn anything faster"
-    ]
   },
   "exploration": {
     "sondePubs": 20,
@@ -116,22 +82,8 @@
   },
   "tiktok": {
     "pays": "FR",
-    "hashtags": ["revision", "methodederevision", "etudiant", "apprendrelanglais", "anglais", "apprendreanglais", "vocabulaireanglais", "etudes", "bac"],
-    "motsCles": [
-      "j'ai révisé et j'ai tout oublié",
-      "je retiens rien",
-      "fiches de révision",
-      "méthode de révision",
-      "j'oublie tout ce que je lis",
-      "retenir ce que je lis",
-      "apprendre l'anglais vocabulaire",
-      "anki",
-      "répétition espacée"
-    ],
-    "comptes": ["robin.stud", "farida_autrice", "appinglish", "hola_en_francais", "betheone00", "mrmalalenglish", "erina..smr", "tresor.english"],
     "videosParHashtag": 20,
     "videosParMotCle": 20,
-    "videosParMotCleSpecifique": { "apprendre l'anglais vocabulaire": 40, "méthode de révision": 40 },
     "sondeVideos": 10,
     "videosParCompte": 10,
     "fenetreJours": 90,

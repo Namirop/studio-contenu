@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // veille.mjs
-// Veille concurrentielle : collecte les contenus d'acteurs proches de Kairn (publicités Meta,
-// TikTok organique), garde ceux qui réussissent, en extrait hooks et angles.
+// Veille concurrentielle d'un compte : collecte les contenus d'acteurs proches (publicités Meta, TikTok organique),
+// garde ceux qui réussissent, en extrait hooks et angles. Niche, pertinence, angles, annonceurs, mots-clés et comptes
+// suivis viennent de comptes/<compte>/veille.yaml (lib/veille-compte.mjs) ; config.json porte les réglages communs.
 //
 //   node veille.mjs                  sources dues, tri, analyse, rapport
 //   node veille.mjs --dry-run        aucun appel payant : volumes et coûts estimés
@@ -9,8 +10,8 @@
 //   node veille.mjs --sans-analyse   rapport sur la collecte seule, sans appel à Claude
 //   options : --sources meta_ads,tiktok_organique (force ces sources)  --forcer (toutes)
 //             --pays FR,US (Meta)  --recollecter  --sans-video
-//             --projet <nom> (« kairn » par défaut ; la veille concurrentielle n'existe que pour kairn)
-//   node veille.mjs scripts …        générateur de scripts (moteur, projet kairn uniquement)
+//             --compte <nom> (compte par défaut de lib/projet.mjs ; tout compte qui a une veille.yaml)
+//   node veille.mjs scripts …        générateur de scripts (moteur, compte par défaut uniquement)
 
 import { mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -26,7 +27,10 @@ import { absoudre, estDue, ouvrirHistorique } from "./lib/historique.mjs";
 import { lireMesTests } from "./lib/mestests.mjs";
 import { ouvrirMotsCles } from "./lib/motscles.mjs";
 import { extraireParoles } from "./lib/paroles.mjs";
-import { CRITERE_VERSION, trierPertinence } from "./lib/pertinence.mjs";
+import { trierPertinence } from "./lib/pertinence.mjs";
+import { lireVeilleCompte } from "./lib/veille-compte.mjs";
+import { PROJET_DEFAUT } from "./lib/projet.mjs";
+import { dossierVeille } from "./lib/chemins.mjs";
 import { classer, filtrerAnnonceurs, fusionnerParEmpreinte, regrouper } from "./lib/pubs.mjs";
 import { ecrireRapport } from "./lib/rapport.mjs";
 import { metaAds } from "./lib/sources/meta-ads.mjs";
@@ -54,8 +58,8 @@ async function lancerScripts(racineVeille, args) {
   const { creerBudget, lireCumuls, journaliserCouts, usd } = await import("./lib/budget-projet.mjs");
   const { executerGenerateur, marquerScript, regenererUnScript } = await import("./lib/generateur.mjs");
   const projet = resoudreProjet(nomProjet(args));
-  // Le générateur (voix, affirmations autorisées, registre) est propre à kairn.
-  if (projet.nom !== "kairn") throw new Error(`le générateur de scripts est propre au projet kairn (demandé : « ${projet.nom} »).`);
+  // Le générateur (voix, affirmations autorisées, registre) n'existe que pour le compte par défaut.
+  if (projet.nom !== PROJET_DEFAUT) throw new Error(`le générateur de scripts n'existe que pour le compte ${PROJET_DEFAUT} (demandé : « ${projet.nom} »).`);
   const config = lireConfig(projet.dir);
   const cles = chargerCles(racineVeille);
   const dataDir = projet.dataDir;
@@ -91,7 +95,7 @@ async function lancerScripts(racineVeille, args) {
   }
   if (!cles.openrouter) { console.error("MOTEUR_OPENROUTER_API_KEY absente. Arrêt."); process.exitCode = 1; return; }
   journaliserCouts(dataDir, { date, lignes: budget.lignes });
-  console.log(`Lot écrit : ${r.cheminMd} (+ registre donnees/banc/kairn/scripts/registre.json). À vérifier : ${r.aVerifier}.`);
+  console.log(`Lot écrit : ${r.cheminMd} (+ registre donnees/banc/${projet.nom}/scripts/registre.json). À vérifier : ${r.aVerifier}.`);
   console.log(`Coût réel : ${usd(budget.lignes.modeles)}. Journalisé.`);
   console.log("\n**STOP.** Lot rendu — relis-le avant qu'il tourne.");
 }
@@ -106,20 +110,21 @@ const { values: options } = parseArgs({
     forcer: { type: "boolean", default: false },
     sources: { type: "string" },
     pays: { type: "string" },
-    projet: { type: "string", default: "kairn" },
+    compte: { type: "string", default: PROJET_DEFAUT },
+    projet: { type: "string" },
   },
 });
-// La veille concurrentielle (Meta / TikTok, config.json + donnees/ à la racine) n'existe que pour kairn.
-if (options.projet !== "kairn") {
-  console.error(`La veille concurrentielle n'existe que pour le projet kairn (demandé : « ${options.projet} »). Le moteur, lui, est multi-projets : node banc.mjs --projet <nom>.`);
-  process.exit(1);
-}
+const COMPTE = options.projet ?? options.compte;
+const veilleCompte = lireVeilleCompte(COMPTE);
+// Données, rapports, fiches et archives de la veille du compte ; config.json et .env restent ceux du moteur.
+const DOSSIER = dossierVeille(COMPTE, PROJET_DEFAUT);
+const CRITERE_VERSION = veilleCompte.pertinence.version;
 const dryRun = options["dry-run"];
 const sansAnalyse = options["sans-analyse"];
 const sansTri = dryRun || sansAnalyse || options["collecte-seule"];
 const sansDepenseSelection = dryRun || options["collecte-seule"];
 
-const config = lireConfig(RACINE);
+const config = lireConfig(RACINE, COMPTE);
 const cles = chargerEnv(RACINE);
 const aujourdhui = new Date();
 const date = new Date(aujourdhui.getTime() - aujourdhui.getTimezoneOffset() * 60_000)
@@ -129,14 +134,14 @@ const listePays = options.pays ? options.pays.split(",").map((p) => p.trim().toU
 const videoActive = config.video.active && !options["sans-video"];
 const budget = creerBudget(config.couts.plafondUsdParExecution);
 const couts = { tri: 0, paroles: 0 };
-mkdirSync(join(RACINE, "donnees"), { recursive: true });
-mkdirSync(join(RACINE, "rapports"), { recursive: true });
+mkdirSync(join(DOSSIER, "donnees"), { recursive: true });
+mkdirSync(join(DOSSIER, "rapports"), { recursive: true });
 
-const historique = ouvrirHistorique(RACINE);
+const historique = ouvrirHistorique(DOSSIER);
 // Registre des vus (lib/vus.mjs) : première collecte d'un compte à la taille de sa base, analyse jamais refaite.
 let vus = lireVus();
-const tailleBase = lireCriteres("kairn").base.taille;
-const motsCles = ouvrirMotsCles(RACINE);
+const tailleBase = lireCriteres(COMPTE).base.taille;
+const motsCles = ouvrirMotsCles(DOSSIER);
 const entetesApify = cles.apify ? { Authorization: `Bearer ${cles.apify}` } : undefined;
 
 // Ce qui a été payé doit apparaître dans le cumul du mois, même si l'exécution plante ensuite.
@@ -145,7 +150,7 @@ const journaliser = () => {
   if (coutsJournalises || dryRun) return null;
   coutsJournalises = true;
   // Une exécution qui n'a rien payé ne s'inscrit pas au journal, mais lit le cumul.
-  return journaliserCouts(RACINE, { date, lignes: { ...budget.lignes }, inscrire: budget.total() > 0 });
+  return journaliserCouts(DOSSIER, { date, lignes: { ...budget.lignes }, inscrire: budget.total() > 0 });
 };
 process.on("exit", (code) => {
   if (code !== 0 && budget.total() > 0) journaliser();
@@ -186,7 +191,7 @@ for (const source of aCollecter) {
 
     const res = await collecter({
       source, pays: plan.pays, recherches: plan.recherches, config, cles, budget, dryRun,
-      recollecter: options.recollecter, racine: RACINE, aujourdhui, date,
+      recollecter: options.recollecter, racine: DOSSIER, aujourdhui, date,
     });
     const enCache = res.recherches.filter((r) => r.depuisCache).length;
     const lancees = res.recherches.filter((r) => !r.depuisCache && r.contenus).length;
@@ -242,6 +247,7 @@ if (aTrier.length && !sansTri) {
     messages: aTrier.map((g) => ({ annonceur: g.annonceur, texte: g.representante.texte || g.representante.titre })),
     modele: config.analyse.modeleTri,
     cleApi: cles.anthropic,
+    consigne: veilleCompte.pertinence.consigne,
   });
   couts.tri = usages.reduce((s, u) => s + coutClaude(u.usage, u.modele, config.couts), 0);
   budget.ajouter("claude", couts.tri);
@@ -327,7 +333,7 @@ console.log("\nSélection");
 for (const source of aCollecter) {
   const utiles = groupes.filter((g) => g.source === source.id && g.utile);
   const { gagnants, notes } = await source.selectionner({
-    groupes: utiles, config, cles, budget, dryRun: sansDepenseSelection, racine: RACINE, date,
+    groupes: utiles, config, cles, budget, dryRun: sansDepenseSelection, racine: DOSSIER, date,
   });
   for (const g of gagnants) {
     const connu = historique.connu(g);
@@ -337,7 +343,7 @@ for (const source of aCollecter) {
     // surperformance) sont ceux de la semaine.
     // fiche/archive sont stockés relatifs à la racine : on les rend absolus pour le rapport.
     const { paroles, fiche, archive } = connu?.extras ?? {};
-    Object.assign(g, { paroles, fiche: absoudre(RACINE, fiche), archive: absoudre(RACINE, archive) });
+    Object.assign(g, { paroles, fiche: absoudre(DOSSIER, fiche), archive: absoudre(DOSSIER, archive) });
     g.nouveau = !connu?.premiereFoisGagnante || connu.premiereFoisGagnante === date;
     g.langue = triDe(g)?.langue ?? null;
   }
@@ -397,7 +403,7 @@ if (dryRun || options["collecte-seule"]) {
 
 if (!sansAnalyse && !cles.anthropic) throw new Error("ANTHROPIC_API_KEY absent du .env (ou lance avec --sans-analyse)");
 
-const archiveTiktok = join(RACINE, "archives", "tiktok", date);
+const archiveTiktok = join(DOSSIER, "archives", "tiktok", date);
 const surApify = (url) => /api\.apify\.com/.test(url ?? "");
 
 /** Médias d'une gagnante organique : vidéo mesurée et conservée, ou images du carrousel. */
@@ -415,7 +421,7 @@ async function preparerTiktok(g) {
   if (!pub.videoUrl || !videoActive) return { mesures: null, images: null, archive: null };
   const archive = join(archiveTiktok, `${pub.id}.mp4`);
   const mesures = await mesurerVideo({
-    url: pub.videoUrl, racine: RACINE, id: pub.id, reglages: config.video,
+    url: pub.videoUrl, racine: DOSSIER, id: pub.id, reglages: config.video,
     entetes: pub.mediaApify ? entetesApify : undefined,
     conserverVers: archive, chronologieImagesMax: config.tiktok.chronologieImagesMax,
   });
@@ -444,7 +450,7 @@ for (const { source, aAnalyser } of parSource.values()) {
       if (organique) {
         ({ mesures, images, archive: g.archive } = await preparerTiktok(g));
       } else if (pub.format === "video" && pub.videoUrl && videoActive) {
-        mesures = await mesurerVideo({ url: pub.videoUrl, racine: RACINE, id: pub.id, reglages: config.video }).catch((erreur) => {
+        mesures = await mesurerVideo({ url: pub.videoUrl, racine: DOSSIER, id: pub.id, reglages: config.video }).catch((erreur) => {
           console.log(`${prefixe} — vidéo : ${erreur.message} ; repli sur l'aperçu`);
           return null;
         });
@@ -454,7 +460,7 @@ for (const { source, aAnalyser } of parSource.values()) {
 
       const { analyse, usage } = await analyserPub({
         pub, groupe: g, mesures, image, images,
-        reglages: config.analyse, cleApi: cles.anthropic, libelleSource: source.libelle,
+        reglages: config.analyse, cleApi: cles.anthropic, libelleSource: source.libelle, niche: veilleCompte.niche, angles: veilleCompte.angles,
       });
       const cout = coutClaude(usage, config.analyse.modele, config.couts);
       budget.ajouter("claude", cout);
@@ -493,7 +499,7 @@ for (const { source, aAnalyser } of parSource.values()) {
     for (const g of analysees) {
       const commentaires = parPost.get(g.representante.id) ?? [];
       try {
-        const { paroles, rejetees, usage } = await extraireParoles({ commentaires, modele: config.analyse.modeleTri, cleApi: cles.anthropic });
+        const { paroles, rejetees, usage } = await extraireParoles({ commentaires, modele: config.analyse.modeleTri, cleApi: cles.anthropic, niche: veilleCompte.niche });
         const cout = coutClaude(usage, config.analyse.modeleTri, config.couts);
         couts.paroles += cout;
         budget.ajouter("claude", cout);
@@ -506,16 +512,16 @@ for (const { source, aAnalyser } of parSource.values()) {
     }
   }
   for (const g of analysees) {
-    const dossierFiches = join(RACINE, "fiches", "tiktok");
+    const dossierFiches = join(DOSSIER, "fiches", "tiktok");
     const planche = join(dossierFiches, `${g.representante.id}.jpg`);
     const imagesCarrousel = g.archive && g.representante.format === "carrousel"
       ? g.representante.images.slice(0, 20).map((_, n) => join(archiveTiktok, `${g.representante.id}_${String(n + 1).padStart(2, "0")}.jpg`))
       : null;
     const faite = await produirePlanche({
-      racine: RACINE, reglages: config.video, sortie: planche, nombreImages: config.tiktok.plancheImages,
+      racine: DOSSIER, reglages: config.video, sortie: planche, nombreImages: config.tiktok.plancheImages,
       video: g.archive && !imagesCarrousel ? g.archive : null, images: imagesCarrousel,
     }).then(() => planche).catch(() => null);
-    g.fiche = ecrireFiche({ racine: RACINE, l: g, planche: faite, archive: g.archive });
+    g.fiche = ecrireFiche({ racine: DOSSIER, l: g, planche: faite, archive: g.archive });
     historique.noterGagnant(g, { date, extras: { paroles: g.paroles ?? null, fiche: g.fiche, archive: g.archive ?? null, surperformance: g.surperformance, metriques: g.metriques } });
   }
   historique.sauver();
@@ -554,11 +560,12 @@ motsCles.sauver();
 
 const mois = journaliser();
 const { cheminMd, cheminCsv } = ecrireRapport({
-  racine: RACINE,
+  racine: DOSSIER,
   date,
   sections,
   contexte: {
     reglages: config.rapport,
+    angles: veilleCompte.angles,
     contenus: retenus.length,
     groupes: groupes.length,
     selection: config.selection,
@@ -577,7 +584,7 @@ const { cheminMd, cheminCsv } = ecrireRapport({
     dernierRapport,
     ecartes: { ...ecartes, languesVues: [...ecartes.languesVues].join(", ") },
     exploration,
-    tests: lireMesTests(RACINE),
+    tests: lireMesTests(DOSSIER, veilleCompte.angles),
   },
 });
 

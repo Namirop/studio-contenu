@@ -1,5 +1,6 @@
-# Veille du compte Kairn : source « carrousels » (lue par moteur/sources/carrousels.mjs) et critères « gagnant »
-# (lus par moteur/sources/gagnants.mjs). Mots-clés, annonceurs et pertinence rejoignent ce fichier à l'étape G (lot 2).
+# Veille du compte Kairn : source « carrousels » (lue par moteur/sources/carrousels.mjs), critères « gagnant »
+# (moteur/sources/gagnants.mjs), niche, pertinence, angles, annonceurs, mots-clés et comptes suivis de la veille
+# (moteur/lib/veille-compte.mjs).
 
 carrousels:
   # Les 8 comptes de l'analyse du 12/10/2026 (kairn/inspirations/carrousels/analyse-2026-10/rapport.md).
@@ -34,3 +35,90 @@ gagnants:
   flop: { ratio_max: 0.5 }
   planchers: { fr: 10000, en: 25000 }
   pubs: { jours_active: 60, jours_avec_variantes: 30, variantes_min: 3, jours_passee: 60, jours_permanente: 365, portee_forte: 100000 }
+
+# Niche de la veille (étape G) : ce que les modèles de tri, d'analyse et de lecture des commentaires doivent savoir
+# du domaine. Lu par moteur/lib/veille-compte.mjs ; le code des sources n'en contient aucune trace.
+niche:
+  # Domaine, en une ligne, pour la consigne d'analyse des contenus gagnants.
+  domaine: acteurs de l'apprentissage, de la lecture et de la mémorisation
+  # Sujet des vidéos dont on lit les commentaires, et exemples de difficultés vécues.
+  sujet_commentaires: l'apprentissage, la lecture ou les révisions
+  exemples_douleurs: oublier, ne rien retenir, procrastiner, ne pas finir
+
+# Tri de pertinence des messages collectés (lib/pertinence.mjs). Changer la consigne demande d'incrémenter
+# `version` : les verdicts rendus sous une version précédente sont ignorés et les messages retriés.
+pertinence:
+  version: 2
+  consigne: |
+    Tu tries des publicités pour une veille concurrentielle.
+
+    Une pub est pertinente si la personne qu'elle vise apprend ou veut retenir des connaissances : lecture et résumés de livres, études, révisions, préparation d'examens et de concours, apprentissage des langues. Le produit peut être une app, un livre, une formation, un cours ou un outil de révision. Les langues en font pleinement partie.
+
+    Elle n'est pas pertinente :
+    - si elle vise des enfants ou leurs parents (soutien scolaire du primaire, tables de multiplication, apprentissage de la lecture pour enfants…) ;
+    - si elle vise des entreprises, ou des enseignants dans leur métier (outils de préparation de cours, logiciels professionnels) ;
+    - si elle enseigne un savoir-faire plutôt que des connaissances (instrument de musique, cuisine, pâtisserie, formation manuelle ou artisanale, sport…) ;
+    - si elle vend des livres (librairie, livres d'occasion) plutôt qu'une façon d'apprendre ou de retenir ;
+    - si elle porte sur l'orientation professionnelle, la recherche d'emploi ou d'alternance, ou si c'est un webinaire carrière ;
+    - si le produit n'a rien à voir avec apprendre ou retenir, même quand le texte emploie « oublier », « retenir » ou « réviser » (voyage, alimentation, banque, bricolage, entretien auto, mode, outil bureautique généraliste…).
+
+# Angles d'un contenu gagnant (un seul, le dominant) : clé, libellé court, exemple pour la consigne et la légende.
+angles:
+  douleur: { libelle: Douleur, exemple: "part d'un problème vécu : oublier ce qu'on lit, perdre du temps, ne pas finir ses livres" }
+  identite: { libelle: Identité, exemple: "s'adresse à un type de personne : « les gens qui lisent… », « si tu es étudiant… »" }
+  preuve_chiffree: { libelle: Preuve chiffrée, exemple: "s'appuie sur un chiffre : nombre d'utilisateurs, % de rétention, note" }
+  methode: { libelle: Méthode, exemple: "explique un mécanisme ou une technique : répétition espacée, résumés en 15 min" }
+  comparaison: { libelle: Comparaison, exemple: "se compare à une autre solution : lire le livre entier, Anki, prendre des notes" }
+  curiosite: { libelle: Curiosité, exemple: "ouvre une question ou un secret sans donner la réponse" }
+  transformation: { libelle: Transformation, exemple: "avant/après, ce que devient l'utilisateur" }
+  autre: { libelle: Autre, exemple: "aucun des précédents, précisé à côté" }
+
+# Pubs Meta : annonceurs suivis (pageId quand on le connaît ; `pays` limite la recherche) et mots-clés par pays.
+meta:
+  annonceurs:
+    - { nom: "Speechify", pageId: "248986568895243" }
+    - { nom: "Headway", pageId: "250289965916061" }
+    - { nom: "Blinkist", pageId: "400646766650321" }
+    - { nom: "Imprint", pageId: "2093351790978732" }
+    - { nom: "Quizlet", pageId: "328205367199071" }
+    - { nom: "Readwise", pays: ["US"] }
+    - { nom: "Knowt", pays: ["US"] }
+  mots_cles:
+    FR:
+      - "retenir ce que je lis"
+      - "retenir ce qu'on lit"
+      - "répétition espacée"
+      - "mémoriser ses cours"
+      - "mémoriser ses leçons"
+      - "fiches de révision"
+      - "oublier ce qu'on apprend"
+      - "ne plus oublier"
+      - "apprendre plus vite"
+      - "apprendre plus efficacement"
+    US:
+      - "remember what you read"
+      - "remember everything you read"
+      - "spaced repetition"
+      - "flashcards app"
+      - "flashcard app"
+      - "forget what you learn"
+      - "stop forgetting"
+      - "learn faster"
+      - "learn anything faster"
+
+# TikTok organique de la veille hebdomadaire : hashtags, mots-clés de recherche et comptes suivis.
+tiktok:
+  hashtags: ["revision", "methodederevision", "etudiant", "apprendrelanglais", "anglais", "apprendreanglais", "vocabulaireanglais", "etudes", "bac"]
+  mots_cles:
+    - "j'ai révisé et j'ai tout oublié"
+    - "je retiens rien"
+    - "fiches de révision"
+    - "méthode de révision"
+    - "j'oublie tout ce que je lis"
+    - "retenir ce que je lis"
+    - "apprendre l'anglais vocabulaire"
+    - "anki"
+    - "répétition espacée"
+  # Mots-clés les plus productifs, avec leur propre volume par recherche.
+  volumes_specifiques: {"apprendre l'anglais vocabulaire": 40, "méthode de révision": 40}
+  comptes: ["robin.stud", "farida_autrice", "appinglish", "hola_en_francais", "betheone00", "mrmalalenglish", "erina..smr", "tresor.english"]
