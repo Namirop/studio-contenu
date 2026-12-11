@@ -122,3 +122,28 @@ tiktok:
   # Mots-clés les plus productifs, avec leur propre volume par recherche.
   volumes_specifiques: {"apprendre l'anglais vocabulaire": 40, "méthode de révision": 40}
   comptes: ["robin.stud", "farida_autrice", "appinglish", "hola_en_francais", "betheone00", "mrmalalenglish", "erina..smr", "tresor.english"]
+
+# Découverte par mots-clés (moteur/outils/banc-motscles.mjs trier) : consigne de tri par cible, qui remplace
+# son public dans la consigne du modèle. Écrite d'après la validation de Romain sur 60 résultats (11/12/2026).
+decouverte:
+  consignes_cibles:
+    langues: >-
+      des francophones (ou anglophones pour un lot anglais) qui apprennent une langue étrangère :
+      vocabulaire, expressions, prononciation, méthodes pour mémoriser les mots.
+    lecteurs: >-
+      des gens qui lisent des livres ou écoutent des podcasts et parlent de ce qu'ils en retiennent :
+      oublier ce qu'on a lu, prendre des notes de lecture, techniques pour garder ce qu'on lit ou écoute.
+      Une légende courte qui dit oublier ce qu'on lit (même sous #booktok) en est, comme une méthode pour retenir
+      ses lectures vendue avec un produit. Un extrait de podcast sur un autre sujet (deuil, religion, faits divers) n'en est pas : « aucune ».
+    enregistreurs: >-
+      des gens qui accumulent du contenu pour plus tard sans y revenir : posts et vidéos sauvegardés jamais revus,
+      captures d'écran, favoris, tutos regardés puis oubliés. La vidéo doit parler de ce geste. Une démo d'outil
+      d'IA ou de prise de notes (second cerveau, Obsidian, mémoire d'un assistant), une pub de cours ou de
+      certification en ligne, une leçon de code n'en sont pas : « aucune ».
+    etudiants: >-
+      des élèves et étudiants qui révisent ou apprennent pour leurs cours : méthodes de révision, fiches,
+      mémorisation des cours, prise de notes en cours, organisation des études, IA utilisée pour étudier.
+    culture-g: >-
+      des curieux qui testent ou enrichissent leur culture générale : quiz, questions de culture, listes de
+      choses à savoir, vidéos qui se présentent comme de la culture générale (#culturegenerale). Une anecdote isolée de vulgarisation sur un métier ou un domaine précis (bâtiment,
+      bricolage, insectes, ingénierie) n'en est pas : « aucune ».

@@ -52,6 +52,7 @@ test("consigne du tri : chaque cible du compte, « aucune », exclusions ; consi
   assert.match(c, /langues : apprenants de langues/);
   assert.match(c, new RegExp(`${AUCUNE} :`));
   assert.match(consigneTri({ cibles, langue: "fr", exclusions: "", consignesCibles: { langues: "nouvelle consigne" } }), /langues : nouvelle consigne/);
+  assert.match(consigneTri({ cibles, langue: "en", exclusions: "", consignesCibles: {} }), /public qui ne parle pas anglais/);
 });
 
 test("échantillon réparti sur les cibles du tri, rejouable", () => {
@@ -69,6 +70,18 @@ test("accord : global, rappel par cible, confusion", () => {
   assert.equal(a.global, 0.75);
   assert.equal(a.parCible.langues.rappel, 0.5);
   assert.deepEqual(a.confusion.langues, { langues: 1, [AUCUNE]: 1 });
+});
+
+test("accord : deux cibles (la première prioritaire) et lignes incertaines", () => {
+  const avis = {
+    1: { cibles: ["lecteurs", "etudiants"], incertain: false },
+    2: { cibles: ["langues"], incertain: true },
+    3: { cibles: ["etudiants"], incertain: false },
+  };
+  const a = accord(avis, { 1: "etudiants", 2: "langues", 3: AUCUNE });
+  assert.deepEqual([a.n, a.strict, a.souple], [3, 1 / 3, 2 / 3]);
+  assert.deepEqual([a.surs.n, a.surs.strict, a.surs.souple], [2, 0, 0.5]);
+  assert.equal(a.parCible.lecteurs.rappel, 0);
 });
 
 test("stats d'un mot-clé et seuil d'activité", () => {

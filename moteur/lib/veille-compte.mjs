@@ -29,6 +29,8 @@ export const SchemaVeilleCompte = z.object({
     volumes_specifiques: z.record(z.string(), z.number().int().positive()).default({}),
     comptes: z.array(z.string().regex(/^[^@\s]+$/, "compte sans @ ni espace")),
   }),
+  // Découverte par mots-clés (outils/banc-motscles.mjs) : consigne de tri par cible, à la place de son public.
+  decouverte: z.strictObject({ consignes_cibles: z.record(z.string().regex(/^[a-z][a-z0-9-]*$/), Texte).default({}) }).optional(),
 });
 
 /** Veille d'un compte, validée ; une section absente ou invalide arrête la veille avec la liste des écarts. */

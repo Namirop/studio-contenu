@@ -4,12 +4,14 @@
     python outils/tableur-banc.py lire <rempli.xlsx> <avis.json>
 
 « ecrire » prépare le tableau (lien cliquable, légende, colonne « Cible » à liste déroulante) ; « lire » relit
-l'avis de Romain en JSON id → cible, pour `banc-motscles.mjs comparer`.
+l'avis de Romain en JSON id → {cibles, incertain}, pour `banc-motscles.mjs comparer`. Une case peut porter deux
+cibles séparées par « - », la première prioritaire, et « (u) » quand Romain n'est pas sûr.
 """
 
 import json
 import re
 import sys
+import unicodedata
 
 from openpyxl import Workbook, load_workbook
 from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
@@ -46,9 +48,20 @@ def ecrire(source, sortie, cibles):
     print(f"Tableau : {sortie} ({len(lignes)} lignes)")
 
 
+def sans_accents(v):
+    return unicodedata.normalize("NFD", v).encode("ascii", "ignore").decode()
+
+
+def avis_case(v):
+    """« lecteurs - étudiants (u) » → {"cibles": ["lecteurs", "etudiants"], "incertain": True}."""
+    incertain = bool(re.search(r"\(u\)", v, re.I))
+    texte = sans_accents(re.sub(r"\(u\)", "", v, flags=re.I)).lower()
+    return {"cibles": [c.strip() for c in re.split(r"\s*-\s+|\s+-\s*|/|,", texte) if c.strip()], "incertain": incertain}
+
+
 def lire(source, sortie):
     ws = load_workbook(source).active
-    avis = {str(r[0]): r[5].strip() for r in ws.iter_rows(min_row=2, values_only=True) if r[0] and r[5]}
+    avis = {str(r[0]): avis_case(r[5]) for r in ws.iter_rows(min_row=2, values_only=True) if r[0] and r[5] and r[5].strip()}
     with open(sortie, "w", encoding="utf-8") as f:
         json.dump(avis, f, ensure_ascii=False, indent=1)
     print(f"Avis : {len(avis)} lignes remplies, écrit dans {sortie}")

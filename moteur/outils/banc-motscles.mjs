@@ -125,6 +125,8 @@ export function planSondage(liste, { resultats, prix, plafond }) {
 }
 
 /** Consigne du tri par cible : cibles et publics du compte dans la langue, exclusions de la veille. Pur. */
+const NOMS_LANGUES = { fr: "français", en: "anglais" };
+
 export function consigneTri({ cibles, langue, exclusions, consignesCibles = {} }) {
   const lignes = Object.entries(cibles).map(([id, c]) => `- ${id} : ${consignesCibles[id] ?? `${c.public[langue] ?? c.public.fr} (geste : ${c.geste[langue] ?? c.geste.fr})`}`);
   return [
@@ -132,6 +134,7 @@ export function consigneTri({ cibles, langue, exclusions, consignesCibles = {} }
     "Cibles :", ...lignes,
     `- ${AUCUNE} : aucune des cibles (hors sujet, ou sujet seulement effleuré).`,
     "", "Exclusions, à ranger dans « aucune » :", exclusions,
+    `- les vidéos pour un public qui ne parle pas ${NOMS_LANGUES[langue] ?? langue} : légende écrite dans une autre langue (espagnol, vietnamien…), hors la langue qu'on y apprend.`,
     "", "Une seule cible par vidéo, la principale. En cas de doute réel entre une cible et « aucune », choisis « aucune ».",
   ].join("\n");
 }
@@ -146,20 +149,31 @@ export function echantillonStratifie(resultats, tri, n, rnd) {
 }
 
 /**
- * Accord entre l'avis de Romain et le tri du modèle, global et par cible (rappel : part des vidéos que Romain met
- * dans la cible et que le modèle y met aussi). `avis` et `tri` : id → cible. Pur.
+ * Accord entre l'avis de Romain et le tri du modèle. `avis` : id → cible, ou id → {cibles, incertain} quand Romain a
+ * donné deux cibles (la première prioritaire) ou n'était pas sûr. `tri` : id → cible. Pur.
+ * - `strict` : le modèle choisit la cible prioritaire de Romain ; `souple` : l'une de ses cibles.
+ * - `surs` : les mêmes mesures sur les seules lignes où Romain était sûr.
+ * - `parCible` (rappel) et `confusion` portent sur la cible prioritaire.
  */
 export function accord(avis, tri) {
-  const ids = Object.keys(avis).filter((id) => avis[id] && tri[id]);
-  const ok = ids.filter((id) => avis[id] === tri[id]).length;
+  const lu = (a) => (typeof a === "string" ? { cibles: [a], incertain: false } : a);
+  const ids = Object.keys(avis).filter((id) => lu(avis[id])?.cibles?.length && tri[id]);
+  const mesures = (liste) => ({
+    n: liste.length,
+    strict: liste.length ? liste.filter((id) => lu(avis[id]).cibles[0] === tri[id]).length / liste.length : null,
+    souple: liste.length ? liste.filter((id) => lu(avis[id]).cibles.includes(tri[id])).length / liste.length : null,
+  });
+  const premiere = (id) => lu(avis[id]).cibles[0];
   const parCible = {};
-  for (const c of new Set(ids.map((id) => avis[id]))) {
-    const chez = ids.filter((id) => avis[id] === c);
-    parCible[c] = { romain: chez.length, reconnus: chez.filter((id) => tri[id] === c).length, rappel: chez.filter((id) => tri[id] === c).length / chez.length };
+  for (const c of new Set(ids.map(premiere))) {
+    const chez = ids.filter((id) => premiere(id) === c);
+    const reconnus = chez.filter((id) => tri[id] === c).length;
+    parCible[c] = { romain: chez.length, reconnus, rappel: reconnus / chez.length, modele: ids.filter((id) => tri[id] === c).length };
   }
   const confusion = {};
-  for (const id of ids) { confusion[avis[id]] ??= {}; confusion[avis[id]][tri[id]] = (confusion[avis[id]][tri[id]] ?? 0) + 1; }
-  return { n: ids.length, global: ids.length ? ok / ids.length : null, parCible, confusion };
+  for (const id of ids) { confusion[premiere(id)] ??= {}; confusion[premiere(id)][tri[id]] = (confusion[premiere(id)][tri[id]] ?? 0) + 1; }
+  const tout = mesures(ids);
+  return { ...tout, global: tout.strict, surs: mesures(ids.filter((id) => !lu(avis[id]).incertain)), parCible, confusion };
 }
 
 /**
@@ -201,6 +215,7 @@ const FICHIERS = {
   resultats: join(DOSSIER, "resultats.json"),
   tri: join(DOSSIER, "tri.json"),
   echantillon: join(DOSSIER, "echantillon.json"),
+  accord: join(DOSSIER, "accord.json"),
 };
 
 function gagnantsCollectes(dataDir) {
@@ -345,7 +360,9 @@ function ecrireRapport(dataDir) {
   }
   const cases = [...new Set(resultats.map((r) => `${r.langue}|${r.cibleVisee}`))];
   const faibles = cases.filter((c) => (solides.get(c) ?? []).length < 2);
-  L.splice(6, 0, "Actif : au moins 30 % des résultats dans la cible visée et au moins 20 % de moins de 30 jours.", "", `**Cibles qui manquent de mots-clés solides (moins de 2)** : ${faibles.map((c) => c.replace("|", " / ")).join(", ") || "aucune"}.`, "");
+  const a = lireJson(FICHIERS.accord);
+  const validation = a ? [`Tri par cible validé sur ${a.n} résultats jugés par Romain : accord ${pc(a.strict)} sur sa cible prioritaire, ${pc(a.souple)} sur l'une de ses cibles, ${pc(a.surs.strict)} sur les ${a.surs.n} lignes où il était sûr.`, ""] : [];
+  L.splice(6, 0, ...validation, "Actif : au moins 30 % des résultats dans la cible visée et au moins 20 % de moins de 30 jours.", "", `**Cibles qui manquent de mots-clés solides (moins de 2)** : ${faibles.map((c) => c.replace("|", " / ")).join(", ") || "aucune"}.`, "");
   writeFileSync(FICHIERS.rapportMd, L.join("\n"));
 }
 
@@ -374,7 +391,9 @@ export async function principal(args = process.argv.slice(2)) {
   } else if (commande === "comparer") {
     const avis = lireJson(args[1]);
     const tri = Object.fromEntries(Object.entries(lireJson(FICHIERS.tri, {})).map(([id, t]) => [id, t.cible]));
-    console.log(JSON.stringify(accord(avis, tri), null, 1));
+    const a = accord(avis, tri);
+    ecrireJson(FICHIERS.accord, a);
+    console.log(JSON.stringify(a, null, 1));
   } else if (commande === "rapport") {
     ecrireRapport(dataDir);
     console.log(`Rapport → ${FICHIERS.rapportMd}`);
