@@ -207,7 +207,7 @@ variantes: [couverture-gravure, couverture-figure, couverture-photo, couverture-
 
 # Clés Apify des collectes du compte (noms de variables du .env), dans l'ordre d'usage.
 apify:
-  ordre_cles: [APIFY_TOKEN_5, APIFY_TOKEN_4, APIFY_TOKEN_3]
+  ordre_cles: [APIFY_TOKEN_4, APIFY_TOKEN_5, APIFY_TOKEN_6, APIFY_TOKEN_1, APIFY_TOKEN_3, APIFY_TOKEN_7, APIFY_TOKEN_2]
 
 # Plafonds des commandes du compte qui ne sont pas réglés ailleurs (docs/regles/couts.md).
 plafonds:
