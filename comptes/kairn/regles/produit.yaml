@@ -89,22 +89,60 @@ en:
     - subscription
 
 # Slide produit des carrousels science (lue au rendu, à la rédaction et au contrôle) : position (rang de la
-# slide dans le carrousel), et par langue l'étiquette, l'appel à l'action et les captures (chemins relatifs à la banque d'assets, donnees/assets/kairn/). Une cible de compte.yaml peut
-# remplacer chacune de ces valeurs dans `cibles`. Le texte de la slide est rédigé par le modèle à partir de la
-# promesse de la cible (compte.yaml) et de ce qu'elle colle (`depots`). Captures de l'ancienne UI : à refaire
-# après la refonte.
+# slide dans le carrousel), et par langue l'étiquette, l'appel à l'action et les captures (chemins relatifs à la
+# banque d'assets, donnees/assets/kairn/, nommés <cible>-<langue>-<ecran>-<appareil>.png). Une cible de
+# compte.yaml peut remplacer chacune de ces valeurs dans `cibles` : chaque cible montre le dépôt de SA cible
+# (banque refaite le 11/12/2026 après la refonte de l'UI). Les captures par défaut, celles des lecteurs, servent
+# aux cibles sans série propre. Le texte de la slide est rédigé par le modèle à partir de la promesse de la cible
+# (compte.yaml) et de ce qu'elle colle (`depots`).
 slide_produit:
   position: 4
   fr:
     etiquette: KAIRN
     appel: Lien en bio
     captures:
-      depot: mobile/depot-colle/cours-histoire.png
-      question: mobile/question/mcq-faux.png
+      depot: lecteurs-fr-depot-mobile.png
+      question: lecteurs-fr-question-qcm-faux-mobile.png
   en:
     etiquette: KAIRN
     appel: Link in bio
     captures:
-      depot: mobile/depot-colle/cours-biologie.en.png
-      question: mobile/question/mcq-faux.en.png
-  cibles: {}
+      depot: lecteurs-en-depot-mobile.png
+      question: lecteurs-en-question-qcm-faux-mobile.png
+  cibles:
+    langues:
+      fr:
+        captures:
+          depot: langues-fr-depot-mobile.png
+          question: langues-fr-question-qcm-faux-mobile.png
+      en:
+        captures:
+          depot: langues-en-depot-mobile.png
+          question: langues-en-question-qcm-faux-mobile.png
+    lecteurs:
+      fr:
+        captures:
+          depot: lecteurs-fr-depot-mobile.png
+          question: lecteurs-fr-question-qcm-faux-mobile.png
+      en:
+        captures:
+          depot: lecteurs-en-depot-mobile.png
+          question: lecteurs-en-question-qcm-faux-mobile.png
+    enregistreurs:
+      fr:
+        captures:
+          depot: enregistreurs-fr-depot-mobile.png
+          question: enregistreurs-fr-question-qcm-faux-mobile.png
+      en:
+        captures:
+          depot: enregistreurs-en-depot-mobile.png
+          question: enregistreurs-en-question-qcm-faux-mobile.png
+    etudiants:
+      fr:
+        captures:
+          depot: etudiants-fr-depot-mobile.png
+          question: etudiants-fr-question-qcm-faux-mobile.png
+      en:
+        captures:
+          depot: etudiants-en-depot-mobile.png
+          question: etudiants-en-question-qcm-faux-mobile.png

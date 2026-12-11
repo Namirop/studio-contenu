@@ -192,6 +192,11 @@ image et donne à la rédaction les sujets déjà traités.
   `slide_produit`, par langue et remplaçables par cible. `--produit 3|4` (type science) choisit la position
   pour ce carrousel. Les références d'un carrousel science sont dans `slides.json` et dans la légende,
   pas sur les slides.
+- Banque de captures : générée depuis le dépôt de l'app (script `assets:captures` de l'app, voir son
+  `scripts/assets/README.md`), à plat en `<cible>-<langue>-<ecran>-<appareil>.png`, décrite par
+  `donnees/assets/kairn/manifest.json` ; un dépôt par cible et par langue.
+- Couleurs et polices de la DA : `node moteur/carrousels/scripts/aligner-jetons.mjs [--ecrire]` les relit dans le
+  code de l'app, d'après la table `source` de `comptes/kairn/da/jetons.json` (rôle du studio → jeton de l'app).
 
 ## Base de savoir
 

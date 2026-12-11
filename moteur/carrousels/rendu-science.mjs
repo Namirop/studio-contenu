@@ -86,8 +86,7 @@ u{text-decoration:underline;text-decoration-color:${C.souligne};text-decoration-
   background:${C.ecran};}
 .kn-vue{height:100%;overflow:hidden;}
 .kn-vue img{width:100%;display:block;}
-/* La question : remontée pour masquer l'étiquette du sujet et laisser voir le bas de l'écran. */
-.kn-tel.question .kn-vue img{margin-top:-6%;}
+/* La question : l'écran entier, barre de session comprise (banque refaite le 11/12/2026, nouvelle UI). */
 /* Le dépôt : collé en bas, pour que la barre de navigation touche le bord du téléphone. */
 .kn-tel.depot .kn-vue img{height:100%;object-fit:cover;object-position:bottom;}
 /* La légende prend la largeur du téléphone et passe à la ligne, sans élargir la colonne (légendes longues par cible). */

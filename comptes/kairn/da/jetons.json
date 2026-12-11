@@ -1,5 +1,44 @@
 {
-  "role": "Jetons de la direction artistique des carrousels Kairn (couleurs, polices, tailles, formats). Lus par moteur/carrousels/da.mjs et da-science.mjs. Valeurs de la palette « lavis » de l app au 12/10/2026, à réaligner après la refonte de l UI.",
+  "role": "Jetons de la direction artistique des carrousels Kairn (couleurs, polices, tailles, formats). Lus par moteur/carrousels/da.mjs et da-science.mjs. Couleurs et polices alignées sur le code de l app par moteur/carrousels/scripts/aligner-jetons.mjs, d après la table source (rôle du studio → jeton de l app) ; ne pas les modifier à la main.",
+  "source": {
+    "depot_app": "../kairn",
+    "couleurs_css": "app/styles/tokens/couleurs.css",
+    "polices_module": "app/polices.ts",
+    "couleurs": {
+      "memo.accent": "--accent-clair",
+      "memo.blanc": "--surface-papier",
+      "memo.gris": "--stone-400",
+      "memo.noir": {
+        "jeton": "--stone-900",
+        "format": "rgb"
+      },
+      "science.papier": "--surface-papier",
+      "science.encre": "--stone-900",
+      "science.gris": "--stone-500",
+      "science.souligne": "--accent-clair",
+      "science.pastille": "--accent-clair",
+      "science.cta": "--accent",
+      "science.ctaTexte": "--surface-papier",
+      "science.maitrise": "--lichen",
+      "science.ecran": "--surface-craie",
+      "science.filet": {
+        "jeton": "--stone-900",
+        "alpha": 0.14
+      }
+    },
+    "polices": {
+      "roles": {
+        "titre": "display",
+        "corps": "texte",
+        "mono": "donnees"
+      },
+      "familles": {
+        "Bricolage_Grotesque": "Bricolage",
+        "Satoshi": "Satoshi",
+        "Geist_Mono": "GeistMono"
+      }
+    }
+  },
   "polices": {
     "titre": "Bricolage",
     "corps": "Satoshi",
@@ -10,7 +49,7 @@
       "accent": "#86b7f0",
       "blanc": "#eef5f7",
       "gris": "#8fb2c4",
-      "noir": "11, 28, 44"
+      "noir": "13, 34, 54"
     },
     "formats": {
       "tiktok": {
@@ -114,7 +153,7 @@
       "cta": "#1b4fc4",
       "ctaTexte": "#eef5f7",
       "maitrise": "#9fc22e",
-      "ecran": "#eef5f7",
+      "ecran": "#ebe8e1",
       "filet": "rgba(13, 34, 54, 0.14)"
     },
     "formats": {
