@@ -119,7 +119,7 @@ def principal(source, sortie):
 
     feuille(wb, "Familles", ["Axe", "Famille", "Classés", "Évaluables v3", "Créateurs", "Mesurables", "Tient", "Gagnants v3", "Niveau avant", "Niveau lift v3", "Niveau statuts v3"],
             [[f["axe"], f["famille"], f["contenusClasses"], f["contenus"], f["createurs"], f["mesurables"], "oui" if f["tient"] else "non", f["gagnantsV3"], f["niveauAvant"], f["niveauLiftV3"], f["niveauStatutsV3"]]
-             for f in r["familles"] + [{**v, "famille": v["famille"] + " (variante)"} for v in r["famillesVariante"] if v["famille"] == "hors-camera"]],
+             for f in r["familles"]],
             [10, 22, 9, 11, 10, 11, 7, 11, 14, 14, 16])
 
     feuille(wb, "Patterns", ["Champ", "Valeur", "Niveau avant", "Niveau lift v3", "Niveau statuts v3", "Change"],

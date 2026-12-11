@@ -6,15 +6,15 @@ role: Chiffres bruts du rejeu des critères gagnant v3 (régénérés par moteur
 
 Régénérée par `node outils/rejouer-criteres.mjs` (graine 2026). Aucun appel payant. Jeu A : 582 contenus classés, 14 créateurs, 679 contenus pour les bases. Jeu B : 6369 contenus, 132 comptes candidats. Plancher français partout (les deux jeux sont français).
 
-## Statuts v3 aux seuils proposés
+## Statuts v3 aux seuils de veille.yaml
 
 | Statut | Jeu A (classés) | Jeu B (candidats) |
 |---|--:|--:|
 | gagnant_portee | 93 | 759 |
 | en_train_de_percer | 9 | 110 |
-| gagnant_utilite | 10 | 118 |
+| gagnant_utilite | 31 | 220 |
 | flop | 143 | 1101 |
-| neutre | 277 | 3297 |
+| neutre | 256 | 3195 |
 | jeune | 50 | 734 |
 | base_faible | 0 | 250 |
 
@@ -81,32 +81,32 @@ Statut du banc (réussite = au-dessus de la médiane des 10 voisins) × statut v
 | ancien \ v3 | en_train_de_percer | flop | gagnant_portee | gagnant_utilite | jeune | neutre | total |
 |---|--:|--:|--:|--:|--:|--:|--:|
 | en_attente | 0 | 0 | 0 | 0 | 34 | 0 | 34 |
-| flop | 0 | 139 | 2 | 0 | 0 | 115 | 256 |
-| reussite | 9 | 4 | 91 | 10 | 16 | 162 | 292 |
+| flop | 0 | 139 | 2 | 1 | 0 | 114 | 256 |
+| reussite | 9 | 4 | 91 | 30 | 16 | 142 | 292 |
 
 Ancien gagnant de la veille (×5 sur 10 voisins, sans plancher) × gagnant v3 (portée ou utilité) :
 
 | ancien \ v3 | gagnant | non gagnant | total |
 |---|--:|--:|--:|
-| gagnant | 80 | 20 | 100 |
-| non gagnant | 23 | 459 | 482 |
+| gagnant | 82 | 18 | 100 |
+| non gagnant | 42 | 440 | 482 |
 
-Motifs des bascules de gagnant, jeu A : gain : utilité 10 · gain : ratio ≥ seuil sur la base v3 13 · perte : moins de 7 jours 4 · perte : sous le plancher 4 · perte : ratio sous le seuil sur la base v3 12.
+Motifs des bascules de gagnant, jeu A : gain : utilité 29 · gain : ratio ≥ seuil sur la base v3 13 · perte : moins de 7 jours 4 · perte : sous le plancher 4 · perte : ratio sous le seuil sur la base v3 10.
 
 ## Bascules — jeu B
 
 | ancien \ v3 | base_faible | en_train_de_percer | flop | gagnant_portee | gagnant_utilite | jeune | neutre | total |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
 | en_attente | 202 | 1 | 0 | 0 | 0 | 478 | 0 | 681 |
-| flop | 3 | 0 | 1079 | 4 | 13 | 0 | 1514 | 2613 |
-| reussite | 45 | 109 | 22 | 755 | 105 | 256 | 1783 | 3075 |
+| flop | 3 | 0 | 1079 | 4 | 25 | 0 | 1502 | 2613 |
+| reussite | 45 | 109 | 22 | 755 | 195 | 256 | 1693 | 3075 |
 
 | ancien gagnant \ v3 | gagnant | non gagnant | total |
 |---|--:|--:|--:|
-| gagnant | 670 | 226 | 896 |
-| non gagnant | 207 | 5266 | 5473 |
+| gagnant | 678 | 218 | 896 |
+| non gagnant | 301 | 5172 | 5473 |
 
-Motifs, jeu B : gain : utilité 111 · perte : sous le plancher 43 · gain : ratio ≥ seuil sur la base v3 96 · perte : ratio sous le seuil sur la base v3 84 · perte : moins de 7 jours 87 · perte : base faible 12.
+Motifs, jeu B : gain : utilité 205 · perte : sous le plancher 43 · gain : ratio ≥ seuil sur la base v3 96 · perte : ratio sous le seuil sur la base v3 76 · perte : moins de 7 jours 87 · perte : base faible 12.
 
 ## Pubs Meta — collecte-2026-09-24-FR.json
 
@@ -123,72 +123,61 @@ Motifs, jeu B : gain : utilité 111 · perte : sous le plancher 43 · gain : rat
 |---|---|--:|--:|--:|--:|--:|---|---|---|
 | veille du 2026-09-25 | robin.stud | 86 | 315 800 | 7,8 | 36 000 (30) | 8,8 | gagnant_portee | 1 177 sur 10 vidéos | [voir](https://www.tiktok.com/@robin.stud/video/7657530666363440416) |
 | veille du 2026-09-25 | farida_autrice | 24 | 32 000 | 24,2 | 1 084 (30) | 29,5 | gagnant_portee | 1 059 sur 9 vidéos | [voir](https://www.tiktok.com/@farida_autrice/video/7680554040870194464) |
-| veille du 2026-09-25 | appinglish | 72 | 345 100 | 10,8 | 11 600 (9) | 29,8 | base_faible | 11 500 sur 9 vidéos | [voir](https://www.tiktok.com/@appinglish/video/7662648355633384737) |
-| veille du 2026-09-25 | hola_en_francais | 23 | 2 000 000 | 7,4 | 249 300 (11) | 8,0 | base_faible | 233 900 sur 10 vidéos | [voir](https://www.tiktok.com/@hola_en_francais/video/7680971161173347617) |
-| enregistrée par Romain | laurevread_ | 23 | 169 500 | 555,7 | — (0) | — | base_faible | — | [voir](https://www.tiktok.com/@laurevread_/video/7682107678453157153) |
-| enregistrée par Romain | slowinternetclub | 1 | 66 200 | 102,2 | — (0) | — | base_faible | — | [voir](https://www.tiktok.com/@slowinternetclub/video/7690060477006679326) |
-| enregistrée par Romain | studyw.tok | 20 | 244 900 | 0,2 | — (0) | — | base_faible | — | [voir](https://www.tiktok.com/@studyw.tok/video/7683183272003669281) |
+| veille du 2026-09-25 | appinglish | 72 | 345 100 | 10,8 | 12 500 (9) | 27,6 | base_faible | 11 500 sur 9 vidéos | [voir](https://www.tiktok.com/@appinglish/video/7662648355633384737) |
+| veille du 2026-09-25 | hola_en_francais | 23 | 2 000 000 | 7,4 | 140 400 (30) | 14,2 | gagnant_portee | 233 900 sur 10 vidéos | [voir](https://www.tiktok.com/@hola_en_francais/video/7680971161173347617) |
+| enregistrée par Romain | laurevread_ | 23 | 169 500 | 555,7 | 1 392 (30) | 121,8 | gagnant_portee | — | [voir](https://www.tiktok.com/@laurevread_/video/7682107678453157153) |
+| enregistrée par Romain | slowinternetclub | 1 | 66 200 | 102,2 | 14 850 (30) | 4,5 | en_train_de_percer | — | [voir](https://www.tiktok.com/@slowinternetclub/video/7690060477006679326) |
+| enregistrée par Romain | studyw.tok | 20 | 244 900 | 0,2 | 34 100 (30) | 7,2 | gagnant_portee | — | [voir](https://www.tiktok.com/@studyw.tok/video/7683183272003669281) |
 
 ## Effet sur les patterns (étiquettes fines)
 
-63 patterns. Niveau changé sous le lift v3 : 12 ; sous les statuts v3 : 21. La bibliothèque actuelle est reproduite à l'identique par la mesure « avant » : oui, 60 patterns sur 60.
+63 patterns. Niveau changé sous le lift v3 : 12 ; sous les statuts v3 : 19. La bibliothèque actuelle est reproduite à l'identique par la mesure « avant » : oui, 60 patterns sur 60.
 
 | Champ | Valeur | Avant | Lift v3 | Statuts v3 |
 |---|---|---|---|---|
+| hook | Recommandation ou offre | signature | signature | non concluant |
 | hook | Expression répétée puis question de sens | signature | signature | non concluant |
 | hook | Techniques illégales | signature | non concluant | non concluant |
-| hook | Titre ou fiche pédagogique | a_eviter | a_eviter | non concluant |
+| hook | Titre ou fiche pédagogique | sous_moyenne | sous_moyenne | non concluant |
 | sujet | Organisation, motivation et vie étudiante | tendance | non concluant | non concluant |
 | sujet | Animaux et nature | non concluant | signature | non concluant |
-| sujet | Anglais : expressions et phrases utiles | non concluant | tendance | a_eviter |
-| sujet | Méthodes pour apprendre une langue et oser la parler | non concluant | a_eviter | tendance |
+| sujet | Anglais : expressions et phrases utiles | non concluant | tendance | tendance |
+| sujet | Méthodes pour apprendre une langue et oser la parler | non concluant | sous_moyenne | non concluant |
 | structure | Paires de vocabulaire rapides | tendance | tendance | non concluant |
-| structure | Récit personnel | signature | signature | non concluant |
-| format | Face caméra gros plan | réplique | réplique | a_eviter |
+| format | Face caméra gros plan | réplique | réplique | non concluant |
 | format | Texte à l'écran avec voix off | non concluant | signature | signature |
 | format | Screen-recording | non concluant | non concluant | signature |
-| public | large | tendance | tendance | non concluant |
-| public | cible | non concluant | a_eviter | non concluant |
-| promesse | facilite | réplique | tendance | réplique |
+| public | large | tendance | tendance | sous_moyenne |
+| public | cible | non concluant | sous_moyenne | sous_moyenne |
+| promesse | facilite | réplique | tendance | tendance |
 | promesse | eviter_erreur | tendance | non concluant | non concluant |
 | ouverture | question | tendance | réplique | non concluant |
-| ouverture | affirmation | non concluant | non concluant | a_eviter |
-| ouverture | injonction | non concluant | non concluant | réplique |
-| chiffre_hook | true | tendance | réplique | non concluant |
-| chiffre_hook | false | a_eviter | a_eviter | non concluant |
+| ouverture | affirmation | non concluant | non concluant | sous_moyenne |
+| chiffre_hook | true | tendance | réplique | tendance |
 | mot_transgressif | true | signature | non concluant | non concluant |
-| adresse_tu | false | réplique | réplique | a_eviter |
-| adresse_tu | true | a_eviter | a_eviter | réplique |
+| adresse_tu | false | réplique | réplique | sous_moyenne |
+| adresse_tu | true | sous_moyenne | sous_moyenne | tendance |
 
 ## Familles (§6.4) sur les statuts du rejeu
 
-Règle de tenue : ≥ 40 contenus évaluables, ≥ 6 créateurs, dont ≥ 4 avec 5 contenus de chaque côté. **12 familles sur 15 passent.**
+Règle de tenue : ≥ 40 contenus évaluables, ≥ 6 créateurs, dont ≥ 4 avec 5 contenus de chaque côté. **13 familles sur 14 passent.**
 
 | Axe | Famille | Classés | Évaluables v3 | Créateurs | Mesurables | Tient | Gagnants v3 | Niveau avant (lift 10) | Niveau lift v3 | Niveau statuts v3 |
 |---|---|--:|--:|--:|--:|---|--:|---|---|---|
-| hook | question | 122 | 106 | 14 | 8 | oui | 22 | tendance | tendance | réplique |
-| hook | promesse | 120 | 113 | 13 | 8 | oui | 24 | tendance | tendance | tendance |
-| hook | contradiction | 118 | 107 | 14 | 8 | oui | 17 | a_eviter | a_eviter | a_eviter |
-| hook | defi | 81 | 75 | 12 | 6 | oui | 20 | a_eviter | a_eviter | non concluant |
-| hook | etiquette | 74 | 65 | 12 | 6 | oui | 11 | a_eviter | a_eviter | non concluant |
-| hook | recit | 60 | 51 | 9 | 5 | oui | 9 | a_eviter | a_eviter | a_eviter |
-| structure | liste | 166 | 151 | 11 | 9 | oui | 31 | réplique | non concluant | non concluant |
-| structure | explication | 154 | 133 | 12 | 5 | oui | 24 | a_eviter | a_eviter | a_eviter |
-| structure | fiche | 72 | 67 | 7 | 5 | oui | 8 | a_eviter | a_eviter | a_eviter |
-| structure | probleme-solution | 98 | 86 | 11 | 5 | oui | 22 | a_eviter | a_eviter | non concluant |
-| structure | recit-jeu | 70 | 67 | 12 | 4 | oui | 15 | tendance | tendance | non concluant |
-| format | face-camera | 403 | 375 | 12 | 5 | oui | 70 | réplique | réplique | a_eviter |
-| format | ecran | 94 | 83 | 8 | 2 | non | 24 | non concluant | non mesurable | non mesurable |
-| format | voix-sur-images | 69 | 51 | 9 | 3 | non | 9 | non concluant | non mesurable | non mesurable |
+| hook | question | 122 | 106 | 14 | 8 | oui | 23 | tendance | tendance | réplique |
+| hook | promesse | 120 | 113 | 13 | 8 | oui | 31 | tendance | tendance | tendance |
+| hook | contradiction | 118 | 107 | 14 | 8 | oui | 18 | sous_moyenne | sous_moyenne | sous_moyenne |
+| hook | defi | 81 | 75 | 12 | 6 | oui | 21 | sous_moyenne | sous_moyenne | non concluant |
+| hook | etiquette | 74 | 65 | 12 | 6 | oui | 18 | sous_moyenne | sous_moyenne | non concluant |
+| hook | recit | 60 | 51 | 9 | 5 | oui | 13 | sous_moyenne | sous_moyenne | sous_moyenne |
+| structure | liste | 166 | 151 | 11 | 9 | oui | 45 | réplique | non concluant | non concluant |
+| structure | explication | 154 | 133 | 12 | 5 | oui | 24 | sous_moyenne | sous_moyenne | sous_moyenne |
+| structure | fiche | 72 | 67 | 7 | 5 | oui | 9 | sous_moyenne | sous_moyenne | sous_moyenne |
+| structure | probleme-solution | 98 | 86 | 11 | 5 | oui | 23 | sous_moyenne | sous_moyenne | non concluant |
+| structure | recit-jeu | 70 | 67 | 12 | 4 | oui | 20 | tendance | tendance | tendance |
+| format | face-camera | 403 | 375 | 12 | 5 | oui | 90 | réplique | réplique | tendance |
+| format | hors-camera | 163 | 134 | 12 | 6 | oui | 34 | sous_moyenne | sous_moyenne | non concluant |
 | format | carrousel | 11 | 9 | 2 | 1 | non | 0 | non concluant | non mesurable | non mesurable |
-
-Variante : `ecran` et `voix-sur-images` fusionnés en `hors-camera` (axe format seulement) :
-
-| Axe | Famille | Classés | Évaluables v3 | Créateurs | Mesurables | Tient | Gagnants v3 | Niveau avant (lift 10) | Niveau lift v3 | Niveau statuts v3 |
-|---|---|--:|--:|--:|--:|---|--:|---|---|---|
-| format | face-camera | 403 | 375 | 12 | 5 | oui | 70 | réplique | réplique | a_eviter |
-| format | carrousel | 11 | 9 | 2 | 1 | non | 0 | non concluant | non mesurable | non mesurable |
-| format | hors-camera | 163 | 134 | 12 | 6 | oui | 33 | a_eviter | a_eviter | tendance |
 
 ## Sensibilité du critère d'utilité
 

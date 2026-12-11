@@ -9,6 +9,15 @@ passe (14 créateurs) ; **jeu B**, les 6 369 contenus de 132 comptes candidats. 
 `rejeu-criteres-annexe.md`, exemples à juger dans `rejeu-bascules.xlsx`. Rien n'est écrit dans `veille.yaml` ni
 dans `docs/regles/gagnants.md`.
 
+## Décisions de Romain
+
+Seuils validés : ×5, plancher 10 000 / 25 000, base de 30 voisins, minimum 12. Utilité **élargie** (3,5 % / 1,0 %
+et 1,5 × la médiane du créateur). Niveaux calculés sur le lift v3. Fusion `hors-camera` validée. Le niveau « à
+éviter » devient « sous la moyenne du créateur ». Les seuils sont dans `comptes/kairn/veille.yaml`, la règle
+dans `docs/regles/gagnants.md`. Aux seuils validés : 124 gagnants dans A, 979 dans B ; 13 familles sur 14 tiennent
+(annexe régénérée). Les bases des 5 témoins ont été collectées (0,755 $ réels) : voir § Témoins.
+La suite du rapport garde l'état soumis à la décision.
+
 ## Seuils recommandés
 
 | Critère | Recommandé | Pourquoi |
@@ -64,20 +73,29 @@ dans B, 17 comptes sur 132 n'en ont aucun.
 
 ## Témoins
 
-| Témoin | Ratio v3 | Statut v3 | Lecture |
-|---|--:|---|---|
-| robin.stud, veille 25/09 | ×8,8 | portée | OK (×268 à l'époque, contre une base de 10 vidéos récentes) |
-| farida_autrice, veille 25/09 | ×29,5 | portée | OK |
-| appinglish, veille 25/09 | ×29,8 | base faible | Le profil n'a été collecté que sur 10 vidéos : il reste 9 voisins |
-| hola_en_francais, veille 25/09 | ×8,0 | base faible | Profil de 12 vidéos : il reste 11 voisins |
-| 3 vidéos de Romain (laurevread_, studyw.tok, slowinternetclub) | — | base faible | Aucun autre contenu de ces comptes n'a été collecté |
+Rejoués après la collecte des bases manquantes (35 contenus par compte, publiés au plus 30 jours après le témoin ;
+0,755 $ réels, sous le plafond de 0,80 $). Critères validés.
 
-Les deux échecs de la veille ne viennent pas des critères : la base mesurée est trop courte. Avec une base de 9
-et 11 voisins, les deux contenus seraient gagnants. Le minimum de 12 ne change presque rien ailleurs : dans B,
-on compte autant de bases faibles avec un minimum de 6, de 9 ou de 12. **Conséquence pour 2.4** : la première
-collecte d'un compte doit relever au moins 30 contenus, et les relevés suivants pourront se limiter aux 10 derniers. Côté
-Romain, laurevread_ fait 556 fois ses abonnés et slowinternetclub 102 fois : ce sont sans doute des
-gagnantes. studyw.tok fait 0,2 fois ses abonnés (1,2 million) : rien ne dit qu'elle dépasse sa propre base.
+| Témoin | Base v3 (voisins) | Ratio v3 | Statut v3 |
+|---|--:|--:|---|
+| robin.stud, veille 25/09 | 36 000 (30) | ×8,8 | gagnant de portée |
+| farida_autrice, veille 25/09 | 1 084 (30) | ×29,5 | gagnant de portée |
+| hola_en_francais, veille 25/09 | 140 400 (30) | ×14,2 | gagnant de portée |
+| appinglish, veille 25/09 | 12 500 (9) | ×27,6 | base faible |
+| laurevread_, Romain | 1 392 (30) | ×121,8 | gagnant de portée |
+| studyw.tok, Romain | 34 100 (30) | ×7,2 | gagnant de portée |
+| slowinternetclub, Romain | 14 850 (30) | ×4,5 | en train de percer |
+
+**5 témoins sur 7 sortent gagnants.** Les deux autres ne contredisent pas les critères :
+
+- appinglish n'avait que 9 vidéos en tout au relevé (le profil en annonçait 9) : aucune collecte ne lui donnera
+  12 voisins. Avec ×27,6, il sera gagnant dès que le compte aura publié assez.
+- slowinternetclub avait 1 jour au relevé : à ×4,5, la règle dit « en train de percer », et seul un re-relevé peut
+  confirmer.
+
+**Conséquence pour 2.4** : la première collecte d'un compte doit relever au moins 30 contenus, et les relevés
+suivants pourront se limiter aux 10 derniers. Le prix réel de clockworks est de 0,005 $ par contenu, contre 0,0037 $
+dans `moteur/config.json` : les estimations des dry-runs sont trop basses d'environ un tiers.
 
 ## Effet sur les patterns
 
@@ -87,9 +105,9 @@ le rejeu part donc du bon point. Sur les 63 catégories :
 - **avec le lift sur base v3**, 12 changent de niveau (19 %). « Techniques illégales » et `mot_transgressif`
   perdent leur signature ; le sujet « Organisation, motivation » et la promesse « éviter une erreur » perdent leur
   tendance ; `facilite` passe de réplique à tendance. À l'inverse, l'ouverture `question` et `chiffre_hook`
-  passent de tendance à réplique, et le public `cible` passe à « à éviter » ;
+  passent de tendance à réplique, et le public `cible` passe à « sous la moyenne du créateur » ;
 - **avec le taux de gagnants v3**, 21 changent de niveau (33 %), et des résultats se retournent : face caméra
-  passe de réplique à « à éviter », `adresse_tu` s'inverse. Un taux calculé sur 5 à 15 contenus par côté, avec
+  passe de réplique à « sous la moyenne du créateur », `adresse_tu` s'inverse. Un taux calculé sur 5 à 15 contenus par côté, avec
   15 % de gagnants, est trop bruité pour fixer un niveau.
 
 La bibliothèque ne bascule pas à moitié : elle tient. Je recommande de calculer les niveaux sur le **lift v3**, et
@@ -101,13 +119,13 @@ Règle de tenue : au moins 40 contenus évaluables, chez 6 créateurs, dont 4 av
 
 | Axe | Passent | Ne passent pas | Niveaux (lift v3) |
 |---|---|---|---|
-| hook (6) | les 6 | — | tendance : `question`, `promesse` · à éviter : `contradiction`, `defi`, `etiquette`, `recit` |
-| structure (5) | les 5 | — | tendance : `recit-jeu` · non concluant : `liste` · à éviter : `explication`, `fiche`, `probleme-solution` |
+| hook (6) | les 6 | — | tendance : `question`, `promesse` · sous la moyenne du créateur : `contradiction`, `defi`, `etiquette`, `recit` |
+| structure (5) | les 5 | — | tendance : `recit-jeu` · non concluant : `liste` · sous la moyenne du créateur : `explication`, `fiche`, `probleme-solution` |
 | format (4) | `face-camera` | `ecran` (2 créateurs mesurables), `voix-sur-images` (3), `carrousel` (1) | réplique : `face-camera` |
 
 **12 familles sur 15 passent.** Avec la fusion `hors-camera` (163 contenus, 6 créateurs mesurables), on passe à 13
 sur 14. Lecture : avec 5 ou 6 familles par axe, chaque famille se compare au reste de la production du même créateur.
-« À éviter » veut donc dire « moins bien que ses autres familles », pas « mauvais ». Ce motif existe déjà avec
+« Sous la moyenne du créateur » veut donc dire « moins bien que ses autres familles », pas « mauvais ». Ce motif existe déjà avec
 l'ancien lift : il vient du regroupement, pas des critères v3.
 
 ## Limites

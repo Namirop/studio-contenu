@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // moteur/outils/rejouer-criteres.mjs
-// Rejeu des critères « gagnant » v3 (PLAN-2026-12 §6.3) sur les données déjà collectées : AUCUN appel payant,
+// Rejeu des critères « gagnant » v3 (PLAN-2026-12 §6.3, seuils de comptes/kairn/veille.yaml) sur les données déjà collectées : AUCUN appel payant,
 // aucun réseau. Deux jeux : les 582 contenus classés de la grosse passe (ils portent les étiquettes de la
 // grille) et les ~6 400 contenus bruts des comptes candidats (compteurs seuls, pour régler les seuils).
 // Produit : une annexe Markdown régénérée (chiffres bruts du rejeu, à côté du rapport rédigé) et un JSON
@@ -21,7 +21,7 @@ import { chargerNiveau1, createursRetenus } from "../lib/pilote.mjs";
 import { mediane } from "../lib/performance.mjs";
 import { AXES, familleDe, replication, tenueCategorie } from "../lib/calcul.mjs";
 import { estGagnante, regrouper as regrouperPubs } from "../lib/pubs.mjs";
-import { CRITERES_PROPOSES, STATUTS, STATUTS_GAGNANTS, statutPub, statutsCreateur } from "../sources/gagnants.mjs";
+import { STATUTS, STATUTS_GAGNANTS, lireCriteres, statutPub, statutsCreateur } from "../sources/gagnants.mjs";
 
 const TRAITS = ["public", "promesse", "ouverture", "chiffre_hook", "mot_transgressif", "adresse_tu"];
 const MIN_EFFECTIF = 5;
@@ -63,7 +63,7 @@ export function tirer(items, k, rnd) {
 }
 
 /** Critères dérivés pour une case de la grille de sensibilité (seuil de portée, plancher, taille de base). */
-export function criteresCase({ ratio, plancher, taille }, base = CRITERES_PROPOSES) {
+export function criteresCase({ ratio, plancher, taille }, base) {
   return {
     ...base,
     // Une base de 10 voisins ne peut pas atteindre un minimum de 12 : le minimum suit la taille.
@@ -99,27 +99,27 @@ export function caseGrille(parCreateur, criteres, retenir = () => true) {
   };
 }
 
-export function grilleSensibilite(parCreateur, retenir, grille = GRILLE) {
+export function grilleSensibilite(parCreateur, retenir, criteres, grille = GRILLE) {
   const out = [];
   for (const taille of grille.tailles) for (const ratio of grille.ratios) for (const plancher of grille.planchers) {
-    out.push({ ratio, plancher, taille, ...caseGrille(parCreateur, criteresCase({ ratio, plancher, taille }), retenir) });
+    out.push({ ratio, plancher, taille, ...caseGrille(parCreateur, criteresCase({ ratio, plancher, taille }, criteres), retenir) });
   }
   return out;
 }
 
 /** Gagnants d'utilité (statut propre, et portée qui coche aussi l'utilité) pour des variantes du critère. */
-export function sensibiliteUtilite(parCreateur, retenir, variantes) {
+export function sensibiliteUtilite(parCreateur, retenir, variantes, base) {
   return variantes.map((v) => {
-    const criteres = { ...CRITERES_PROPOSES, utilite: { ...CRITERES_PROPOSES.utilite, ...v } };
+    const criteres = { ...base, utilite: { ...base.utilite, ...v } };
     const cs = Object.values(statuerTous(parCreateur, criteres)).flat().filter(retenir);
     return { ...v, utilite: cs.filter((c) => c.statut === STATUTS.UTILITE).length, porteeAussiUtile: cs.filter((c) => c.statut === STATUTS.PORTEE && c.aussiUtilite).length };
   });
 }
 
 /** Contenus jugés « base faible » selon le minimum de voisins exigé. */
-export function sensibiliteMinBase(parCreateur, retenir, minimums) {
+export function sensibiliteMinBase(parCreateur, retenir, minimums, base) {
   return minimums.map((min) => {
-    const criteres = { ...CRITERES_PROPOSES, base: { ...CRITERES_PROPOSES.base, min } };
+    const criteres = { ...base, base: { ...base.base, min } };
     const cs = Object.values(statuerTous(parCreateur, criteres)).flat().filter(retenir);
     return { min, baseFaible: cs.filter((c) => c.statut === STATUTS.BASE_FAIBLE).length, portee: cs.filter((c) => c.statut === STATUTS.PORTEE).length };
   });
@@ -130,11 +130,11 @@ export function sensibiliteMinBase(parCreateur, retenir, minimums) {
  * moteur/config.json) et par statutPub v3. Les variantes actives comptent les membres encore diffusés,
  * ou la collation Meta d'un membre actif si elle est plus grande.
  */
-export function rejouerPubs(pubs, selection) {
+export function rejouerPubs(pubs, selection, criteresPubs) {
   return regrouperPubs(pubs).map((g) => {
     const actifs = g.membres.filter((p) => p.actif);
     const variantesActives = actifs.length ? Math.max(actifs.length, ...actifs.map((p) => p.collation ?? 1)) : 0;
-    const v3 = statutPub({ ...g, variantesActives });
+    const v3 = statutPub({ ...g, variantesActives }, criteresPubs);
     return { annonceur: g.annonceur, jours: g.jours, actif: g.actif, variantes: g.variantes, variantesActives, ancien: estGagnante(g, selection) ? "gagnante" : "non gagnante", ...v3 };
   });
 }
@@ -169,7 +169,7 @@ export function exemplesParSens(items, cleAvant, cleApres, k, rnd) {
  * Motif d'une bascule de gagnant entre l'ancienne veille et la v3, pour un contenu qui change de camp.
  * Perte : la première condition v3 qui manque ; gain : utilité, ou ratio ≥ seuil sur la base de 30.
  */
-export function motifBascule(c, criteres = CRITERES_PROPOSES, plancher = criteres.planchers[LANGUE]) {
+export function motifBascule(c, plancher) {
   if (ancienGagnant(c) === estGagnantV3(c)) return null;
   if (estGagnantV3(c)) return c.statut === STATUTS.UTILITE ? "gain : utilité" : "gain : ratio ≥ seuil sur la base v3";
   if (c.statut === STATUTS.BASE_FAIBLE) return "perte : base faible";
@@ -178,9 +178,9 @@ export function motifBascule(c, criteres = CRITERES_PROPOSES, plancher = critere
   return "perte : ratio sous le seuil sur la base v3";
 }
 
-export function compterMotifs(cs) {
+export function compterMotifs(cs, plancher) {
   const m = {};
-  for (const c of cs) { const k = motifBascule(c); if (k) m[k] = (m[k] ?? 0) + 1; }
+  for (const c of cs) { const k = motifBascule(c, plancher); if (k) m[k] = (m[k] ?? 0) + 1; }
   return m;
 }
 
@@ -238,12 +238,6 @@ export function regrouper(contenu, grille) {
   const out = { ...contenu, traits };
   for (const axe of ["hook", "structure", "format"]) out[axe] = familleDe(grille.axes, axe, contenu[axe]);
   return out;
-}
-
-/** Variante de grille : les deux familles de format hors caméra trop minces fusionnent en une seule. */
-export function varianteHorsCamera(grille) {
-  const { ecran = [], "voix-sur-images": voix = [], ...reste } = grille.axes.format;
-  return { ...grille, axes: { ...grille.axes, format: { ...reste, "hors-camera": [...ecran, ...voix] } } };
 }
 
 /** Tableau des familles : tenue (sur les contenus évaluables v3) et niveaux sous les trois mesures. */
@@ -335,11 +329,12 @@ function chargerCandidats(dataDir, config) {
 }
 
 /** Tous les contenus connus d'un créateur, toutes collectes confondues, sans doublon (la plus récente gagne). */
-function poolCreateur(dataDir, compte) {
+export function poolCreateur(dataDir, compte) {
   const sources = [
     join(dataDir, "pilote", `${compte}.json`),
     join(dataDir, "candidats-collecte", `${compte}.json`),
     join(dataDir, "collecte", `profil_${compte}.json`),
+    join(dataDir, "bases", `${compte}.json`),
   ].filter(existsSync).map(lire).sort((a, b) => Date.parse(a.collecteLe) - Date.parse(b.collecteLe));
   const parId = new Map();
   for (const s of sources) {
@@ -349,37 +344,40 @@ function poolCreateur(dataDir, compte) {
   return [...parId.values()];
 }
 
-/** Témoins : les 4 gagnantes de la veille du 25/09 et les 3 vidéos enregistrées par Romain. */
-function evaluerTemoins(dataDir, veilleDir, config) {
-  const out = [];
+/**
+ * Témoins : les gagnantes de la dernière veille TikTok (moteur/donnees/gagnants) et les vidéos enregistrées par
+ * Romain (collecte/posts_romain.json). Rend { origine, compte, contenu } au format commun, avec dateMs.
+ */
+export function casTemoins(dataDir, veilleDir) {
   const gagnantes = lire(join(veilleDir, "gagnants", "tiktok_organique.json"));
-  const medianesVeille = existsSync(join(veilleDir, "medianes-tiktok.json")) ? lire(join(veilleDir, "medianes-tiktok.json")) : {};
-  const cas = [
+  return [
     ...gagnantes.lignes.map((l) => ({ origine: `veille du ${gagnantes.date}`, c: { ...l.representante, metriques: l.metriques, jours: l.jours, dateMs: Date.parse(l.debut) } })),
     ...lire(join(dataDir, "collecte", "posts_romain.json")).contenus.map((c) => ({ origine: "enregistrée par Romain", c: { ...c, dateMs: Date.parse(c.debut) } })),
-  ];
-  for (const { origine, c } of cas) {
-    const compte = c.annonceur.replace(/^@/, "");
+  ].map(({ origine, c }) => ({ origine, compte: c.annonceur.replace(/^@/, ""), contenu: c }));
+}
+
+function evaluerTemoins(dataDir, veilleDir, criteres) {
+  const medianesVeille = existsSync(join(veilleDir, "medianes-tiktok.json")) ? lire(join(veilleDir, "medianes-tiktok.json")) : {};
+  return casTemoins(dataDir, veilleDir).map(({ origine, compte, contenu: c }) => {
     const cible = versCalcul(c, compte);
     const pool = poolCreateur(dataDir, compte).filter((x) => x.id !== cible.id);
-    const [statue] = statutsCreateur([cible, ...pool], { langue: LANGUE }).filter((x) => x.id === cible.id);
+    const [statue] = statutsCreateur([cible, ...pool], { langue: LANGUE, criteres }).filter((x) => x.id === cible.id);
     const veille = medianesVeille[compte];
-    out.push({
+    return {
       origine, compte, id: cible.id, url: c.lien ?? urlTikTok(compte, cible.id), jours: cible.jours, vues: cible.vues,
       abonnes: cible.abonnes, vuesParAbonne: cible.abonnes ? cible.vues / cible.abonnes : null,
       enreg: statue.enreg, nBase: statue.nBase, base: statue.base, ratio: statue.ratio, statut: statue.statut,
       baseVeille: veille ? { mediane: veille.mediane, videos: veille.videos } : null,
-    });
-  }
-  return out;
+    };
+  });
 }
 
 /** Dernière collecte de pubs Meta de la veille : croisement ancienne règle × statut v3. */
-function chargerPubs(veilleDir) {
+function chargerPubs(veilleDir, criteres) {
   const f = readdirSync(veilleDir).filter((x) => /^collecte-.*\.json$/.test(x)).sort().at(-1);
   if (!f) return null;
   const selection = lire(join(RACINE_STUDIO, "moteur", "config.json")).selection;
-  const groupes = rejouerPubs(lire(join(veilleDir, f)).pubs ?? [], selection);
+  const groupes = rejouerPubs(lire(join(veilleDir, f)).pubs ?? [], selection, criteres.pubs);
   return { fichier: f, pubs: groupes.length, croisement: croiser(groupes, (g) => g.ancien, (g) => g.statut + (g.signalFaible ? " (signal faible)" : "")) };
 }
 
@@ -410,7 +408,7 @@ function annexe(r) {
     "",
     `Régénérée par \`node outils/rejouer-criteres.mjs\` (graine ${r.graine}). Aucun appel payant. Jeu A : ${r.jeuA.classes} contenus classés, ${r.jeuA.createurs} créateurs, ${r.jeuA.contenus} contenus pour les bases. Jeu B : ${r.jeuB.contenus} contenus, ${r.jeuB.createurs} comptes candidats. Plancher français partout (les deux jeux sont français).`,
     "",
-    "## Statuts v3 aux seuils proposés",
+    "## Statuts v3 aux seuils de veille.yaml",
     "",
     "| Statut | Jeu A (classés) | Jeu B (candidats) |",
     "|---|--:|--:|",
@@ -448,7 +446,6 @@ function annexe(r) {
   const ligneFamille = (f) => `| ${f.axe} | ${f.famille} | ${f.contenusClasses} | ${f.contenus} | ${f.createurs} | ${f.mesurables} | ${f.tient ? "oui" : "non"} | ${f.gagnantsV3} | ${f.niveauAvant} | ${f.niveauLiftV3} | ${f.niveauStatutsV3} |`;
   const enteteFamille = ["| Axe | Famille | Classés | Évaluables v3 | Créateurs | Mesurables | Tient | Gagnants v3 | Niveau avant (lift 10) | Niveau lift v3 | Niveau statuts v3 |", "|---|---|--:|--:|--:|--:|---|--:|---|---|---|"];
   L.push(...enteteFamille, ...r.familles.map(ligneFamille), "");
-  L.push("Variante : `ecran` et `voix-sur-images` fusionnés en `hors-camera` (axe format seulement) :", "", ...enteteFamille, ...r.famillesVariante.map(ligneFamille), "");
   L.push("## Sensibilité du critère d'utilité", "", "| Enreg. min | Partages min | × médiane créateur | Utilité A | Portée aussi utile A | Utilité B | Portée aussi utile B |", "|--:|--:|--:|--:|--:|--:|--:|");
   r.utiliteA.forEach((u, i) => L.push(`| ${dec(u.enregMin * 100, 1)} % | ${dec(u.partagesMin * 100, 1)} % | ${dec(u.multipleCreateur, 1)} | ${u.utilite} | ${u.porteeAussiUtile} | ${r.utiliteB[i].utilite} | ${r.utiliteB[i].porteeAussiUtile} |`));
   L.push("", "## Minimum de voisins de la base — jeu B", "", "| Minimum | Base faible | Gagnants de portée |", "|--:|--:|--:|", ...r.minBaseB.map((m) => `| ${m.min} | ${m.baseFaible} | ${m.portee} |`), "");
@@ -475,11 +472,13 @@ export function principal(args = process.argv.slice(2)) {
   const config = lire(join(banc.dir, "config.json"));
   const grille = parseYaml(readFileSync(join(RACINE_STUDIO, "savoir", "domaines", "apprentissage", "grille.yaml"), "utf8"));
   const rnd = aleatoire(graine);
+  const criteres = lireCriteres("kairn");
+  const plancher = criteres.planchers[LANGUE];
 
   const A = chargerJeuClasse(dataDir, config);
   const B = chargerCandidats(dataDir, config);
-  const statA = statuerTous(A.parCreateur, CRITERES_PROPOSES);
-  const statB = statuerTous(B, CRITERES_PROPOSES);
+  const statA = statuerTous(A.parCreateur, criteres);
+  const statB = statuerTous(B, criteres);
   const classesA = Object.values(statA).flat().filter((c) => A.classes.has(c.id)).map(avecLien);
   const tousB = Object.values(statB).flat().map(avecLien);
   const parCreateurClasses = Object.fromEntries(Object.entries(statA).map(([c, cs]) => [c, cs.filter((x) => A.classes.has(x.id))]));
@@ -504,26 +503,25 @@ export function principal(args = process.argv.slice(2)) {
     jeuB: { contenus: tousB.length, createurs: Object.keys(statB).length },
     repartitionA: repartition(classesA),
     repartitionB: repartition(tousB),
-    grilleA: grilleSensibilite(A.parCreateur, (c) => A.classes.has(c.id)),
-    grilleB: grilleSensibilite(B, () => true),
+    grilleA: grilleSensibilite(A.parCreateur, (c) => A.classes.has(c.id), criteres),
+    grilleB: grilleSensibilite(B, () => true, criteres),
     basculesA: croiser(classesA, sensAncien, (c) => c.statut),
     basculesGagnantA: croiser(classesA, sensGagnant, sensGagnantV3),
     basculesB: croiser(tousB, sensAncien, (c) => c.statut),
     basculesGagnantB: croiser(tousB, sensGagnant, sensGagnantV3),
-    motifsA: compterMotifs(classesA),
-    motifsB: compterMotifs(tousB),
+    motifsA: compterMotifs(classesA, plancher),
+    motifsB: compterMotifs(tousB, plancher),
     exemplesA: exemplesParSens(classesA, sensAncien, (c) => c.statut, 20, rnd),
     exemplesGagnantA: exemplesParSens(classesA, sensGagnant, sensGagnantV3, 20, rnd),
     exemplesGagnantB: exemplesParSens(tousB, sensGagnant, sensGagnantV3, 20, rnd),
-    temoins: evaluerTemoins(dataDir, veilleDir, config),
-    pubs: chargerPubs(veilleDir),
+    temoins: evaluerTemoins(dataDir, veilleDir, criteres),
+    pubs: chargerPubs(veilleDir, criteres),
     patterns,
     reproductionBibliotheque,
     familles: tableauFamilles(parCreateurClasses, grille),
-    famillesVariante: tableauFamilles(parCreateurClasses, varianteHorsCamera(grille)).filter((f) => f.axe === "format"),
-    utiliteA: sensibiliteUtilite(A.parCreateur, (c) => A.classes.has(c.id), VARIANTES_UTILITE),
-    utiliteB: sensibiliteUtilite(B, () => true, VARIANTES_UTILITE),
-    minBaseB: sensibiliteMinBase(B, () => true, [6, 9, 12, 15]),
+    utiliteA: sensibiliteUtilite(A.parCreateur, (c) => A.classes.has(c.id), VARIANTES_UTILITE, criteres),
+    utiliteB: sensibiliteUtilite(B, () => true, VARIANTES_UTILITE, criteres),
+    minBaseB: sensibiliteMinBase(B, () => true, [6, 9, 12, 15], criteres),
     regleTenue: grille.regle_tenue,
     contenusA: classesA,
   };
