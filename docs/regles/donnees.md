@@ -32,7 +32,8 @@ Le détail est dans `.gitignore`, rangé en blocs qui disent pourquoi. Aucun fic
 Données lourdes : `sorties/` (carrousels rendus, par compte), `medias/` (couvertures préparées, clips
 sources), `assets/` (banque de captures de l'app), `banc/` (données du banc hors livrables), `brut/`
 (collectes et analyses), `journaux/` (passages de la commande quotidienne). Chaque sous-dossier porte
-un fichier `CLASSE` qui contient un des quatre mots : `jetable`, `regenerable-gratuit`, `regenerable-payant`, `irremplacable`.
+un fichier `CLASSE` qui contient un des quatre mots : `jetable`, `regenerable-gratuit`,
+`regenerable-payant`, `irremplacable`.
 `npm run donnees:check` refuse un sous-dossier sans classe valide (`moteur/outils/donnees-check.mjs`).
 
 ## Sauvegarde
