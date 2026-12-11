@@ -4,7 +4,8 @@
 // les `nombre` contenus de son créateur publiés au plus tard `marge` jours après lui (newestPostDate de
 // clockworks), pour que la base reste proche du témoin dans le temps. Un run par compte.
 // Dry-run par défaut : liste, coût maximal, crédit des clés. `--lancer` dépense, sous `--plafond` (coupé avant
-// le run qui le dépasserait). Sortie : donnees/banc/kairn/bases/<compte>.json, lue par le rejeu (poolCreateur).
+// le run qui le dépasserait). Sortie : donnees/banc/kairn/bases/<compte>.json, lue par le rejeu (poolCreateur),
+// et un relevé par contenu dans la série des contenus (lib/releves-contenus.mjs).
 //
 //   node outils/collecter-bases.mjs [--nombre 35] [--marge 30] [--plafond 0.80] [--lancer]
 
@@ -21,6 +22,7 @@ import { lireCompte } from "../lib/compte.mjs";
 import { clesValides, credits, estimer, prixClockworks } from "../sources/nos-posts.mjs";
 import { lireCriteres, statutsCreateur } from "../sources/gagnants.mjs";
 import { casTemoins, poolCreateur } from "./rejouer-criteres.mjs";
+import { ajouterReleves, observationDepuisContenu } from "../lib/releves-contenus.mjs";
 
 const ACTOR = "clockworks~tiktok-scraper";
 const PLAFOND_MIN_RUN = 0.5; // clockworks refuse un plafond de run plus bas ; la facture reste à l'item
@@ -95,6 +97,7 @@ export async function principal(args = process.argv.slice(2)) {
     }));
     const f = join(dossier, `${c.compte}.json`);
     writeFileSync(f, JSON.stringify({ compte: c.compte, collecteLe: maintenant.toISOString(), runId: run.runId, avantLe: c.avantLe, coutReel: reel, contenus, bruts: run.items }, null, 1));
+    ajouterReleves(contenus.map((x) => observationDepuisContenu(x, { le: maintenant.toISOString(), origine: "base" })));
     console.log(`  @${c.compte} : ${contenus.length} contenus (${run.statut}), coût ${reel == null ? "illisible" : usd(reel)} → ${f}`);
   }
   console.log(`Coût réel total : ${usd(total)}.`);

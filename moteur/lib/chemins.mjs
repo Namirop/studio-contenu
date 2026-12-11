@@ -13,6 +13,9 @@ export const ENV_PARTAGE = join(RACINE_STUDIO, ".env");
 /** Banque de captures de l'app Kairn, générée depuis le dépôt de l'app, hors git (manifest.json compris). */
 export const ASSETS_KAIRN = join(RACINE_STUDIO, "donnees", "assets", "kairn");
 
+/** Collectes brutes TikTok de la veille (relevés dans le temps, registre des vus), hors git. */
+export const BRUT_TIKTOK = join(RACINE_STUDIO, "donnees", "brut", "tiktok");
+
 /** Polices des gabarits (téléchargées par un script, hors git), partagées par les carrousels et le montage. */
 export const POLICES = join(RACINE_STUDIO, "kairn", "polices");
 

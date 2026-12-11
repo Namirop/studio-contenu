@@ -67,6 +67,11 @@ node veille.mjs                    # collecte, tri, analyse, rapport
 node veille.mjs --sans-analyse     # rapport sur la collecte, sans appel à Claude
 ```
 
+Chaque collecte TikTok lancée ajoute un relevé par contenu à `donnees/brut/tiktok/releves.jsonl` (ajout seul :
+compteurs, abonnés, hashtags, slides ; `lib/releves-contenus.mjs`) et tient le registre des vus
+`donnees/brut/tiktok/vus.json` (`lib/vus.mjs`) : un compte suivi est relevé sur 30 contenus à sa première collecte
+(la base des critères gagnant), sur `videosParCompte` ensuite ; un contenu déjà analysé ne l'est plus.
+
 Options : `--pays FR,US`, `--sources meta_ads,tiktok_organique`, `--forcer`, `--recollecter`,
 `--sans-video`. Une source s'ajoute par un module au contrat de `lib/sources/meta-ads.mjs`, déclaré
 dans `SOURCES` de `veille.mjs`.

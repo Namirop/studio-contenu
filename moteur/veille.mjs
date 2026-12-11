@@ -32,6 +32,9 @@ import { ecrireRapport } from "./lib/rapport.mjs";
 import { metaAds } from "./lib/sources/meta-ads.mjs";
 import { tiktok } from "./lib/sources/tiktok.mjs";
 import { mesurerVideo, telechargerImage } from "./lib/video.mjs";
+import { ajouterReleves, observationDepuisContenu } from "./lib/releves-contenus.mjs";
+import { ecrireVus, enregistrerCollecte, lireVus, marquerAnalyses, nombreACollecter } from "./lib/vus.mjs";
+import { lireCriteres } from "./sources/gagnants.mjs";
 
 // Sources branchées, au contrat décrit dans lib/sources/meta-ads.mjs.
 const SOURCES = [metaAds, tiktok];
@@ -130,6 +133,9 @@ mkdirSync(join(RACINE, "donnees"), { recursive: true });
 mkdirSync(join(RACINE, "rapports"), { recursive: true });
 
 const historique = ouvrirHistorique(RACINE);
+// Registre des vus (lib/vus.mjs) : première collecte d'un compte à la taille de sa base, analyse jamais refaite.
+let vus = lireVus();
+const tailleBase = lireCriteres("kairn").base.taille;
 const motsCles = ouvrirMotsCles(RACINE);
 const entetesApify = cles.apify ? { Authorization: `Bearer ${cles.apify}` } : undefined;
 
@@ -171,7 +177,8 @@ let estimationCollecte = 0;
 let collecteConnue = true;
 
 for (const source of aCollecter) {
-  for (const plan of source.planifier({ config, motsCles, cles, listePays })) {
+  const nombreCompte = (c) => nombreACollecter(c, vus, { premiere: tailleBase, suivantes: config.tiktok.videosParCompte });
+  for (const plan of source.planifier({ config, motsCles, cles, listePays, nombreCompte })) {
     const nb = (t) => plan.recherches.filter((r) => r.type === t).length;
     const types = [...new Set(plan.recherches.map((r) => r.type))].map((t) => `${nb(t)} ${t}`).join(", ");
     console.log(`Collecte ${plan.libelle} : ${types}`);
@@ -197,6 +204,19 @@ for (const source of aCollecter) {
     for (const e of echecs) console.log(`  échec : ${quoi(e.url)} (${e.raison})`);
 
     plans.push({ source, ...plan, recherches: res.recherches, res, enCache, lancees, secours });
+
+    // Relevés dans le temps et registre des vus : seules les recherches réellement lancées ajoutent un relevé.
+    if (!dryRun && source.id === tiktok.id) {
+      const lanceesTiktok = res.recherches.filter((r) => !r.depuisCache && r.contenus);
+      const le = aujourdhui.toISOString();
+      const ajoutes = ajouterReleves(lanceesTiktok.flatMap((r) => r.contenus.map((c) => observationDepuisContenu(c, { le, origine: tiktok.cleRecherche(r) }))));
+      vus = enregistrerCollecte(vus, {
+        contenus: lanceesTiktok.flatMap((r) => r.contenus), le,
+        comptesCollectes: lanceesTiktok.filter((r) => r.type === "compte").map((r) => r.valeur),
+      });
+      ecrireVus(vus);
+      if (ajoutes) console.log(`  ${ajoutes} relevé(s) ajouté(s) à la série des contenus`);
+    }
   }
 }
 
@@ -321,7 +341,7 @@ for (const source of aCollecter) {
     g.nouveau = !connu?.premiereFoisGagnante || connu.premiereFoisGagnante === date;
     g.langue = triDe(g)?.langue ?? null;
   }
-  const aAnalyser = sansAnalyse ? [] : gagnants.filter((g) => !g.analyse).slice(0, limiteAnalyses(source));
+  const aAnalyser = sansAnalyse ? [] : gagnants.filter((g) => !g.analyse && !vus.contenus[String(g.representante.id)]?.analyse_le).slice(0, limiteAnalyses(source));
   parSource.set(source.id, { source, gagnants, notes, aAnalyser });
 
   if (!collecteConnue) continue;
@@ -451,6 +471,8 @@ for (const { source, aAnalyser } of parSource.values()) {
       }
       historique.noterGagnant(g, { analyse, mesures: g.mesures, date });
       historique.sauver();
+      vus = marquerAnalyses(vus, [g.representante.id], date);
+      ecrireVus(vus);
       console.log(`${prefixe} → ${analyse.angle}${g.horsLangue ? ` (écartée : contenu en ${g.horsLangue})` : ""} (${usd(cout)})`);
     } catch (erreur) {
       // Une ligne suffit dans le rapport : le détail d'une erreur de validation tient sur vingt.

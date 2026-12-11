@@ -136,3 +136,16 @@ test("classement : la marge au-dessus du seuil de chaque base, pas le chiffre br
   assert.ok(margeAuSeuil(vues, S) > margeAuSeuil(likes, S));
   assert.equal(margeAuSeuil({ base: "likes", multiplicateur: 20 }, S), margeAuSeuil({ base: "mediane", multiplicateur: 10 }, S));
 });
+
+test("planifier : un compte suivi est relevé sur le nombre que donne le registre des vus", async () => {
+  const { tiktok: source } = await import("./sources/tiktok.mjs");
+  const config = {
+    tiktok: { pays: "FR", motsCles: [], hashtags: [], comptes: ["neuf", "connu"], videosParHashtag: 5, videosParCompte: 10, videosParMotCle: 5, videosParMotCleSpecifique: {}, budgetSondeUsd: 0, sondeVideos: 10 },
+    exploration: {}, couts: { apifyTiktok: { clockworks: { parVideo: 0.0037, parRun: 0.001 } } },
+  };
+  const motsCles = { planifier: () => ({ sondes: [], normaux: [] }) };
+  const [plan] = source.planifier({ config, motsCles, nombreCompte: (c) => (c === "neuf" ? 30 : 10) });
+  assert.deepEqual(plan.recherches.map((r) => [r.valeur, r.limite]), [["neuf", 30], ["connu", 10]]);
+  const [sansRegistre] = source.planifier({ config, motsCles });
+  assert.deepEqual(sansRegistre.recherches.map((r) => r.limite), [10, 10]);
+});

@@ -63,6 +63,9 @@ export function depuisTiktok(item, pays, aujourdhui) {
     titre: "",
     cta: "",
     format: item.isSlideshow ? "carrousel" : "video",
+    // Nombre réel de slides d'un carrousel (la collation Meta, plus bas, vaut 1 ici et ne le dit pas).
+    slides: item.isSlideshow ? images.length || null : null,
+    hashtags: (item.hashtags ?? []).map((h) => h?.name).filter(Boolean),
     videoUrl: null,
     imageUrl: item.videoMeta?.coverUrl ?? null,
     images,
@@ -153,8 +156,12 @@ export const tiktok = {
     return p.parRun + r.limite * p.parVideo;
   },
 
-  /** Recherches de la semaine : hashtags d'abord, comptes suivis, mots-clés actifs et en sonde. */
-  planifier({ config, motsCles }) {
+  /**
+   * Recherches de la semaine : hashtags d'abord, comptes suivis, mots-clés actifs et en sonde. Un compte suivi
+   * est relevé sur `nombreCompte(compte)` contenus (lib/vus.mjs : sa base à la première collecte, les plus
+   * récents ensuite) ; sans registre, sur `videosParCompte`.
+   */
+  planifier({ config, motsCles, nombreCompte = () => config.tiktok.videosParCompte }) {
     const t = config.tiktok;
     const pays = t.pays;
     const cleEtat = `tiktok_organique:${pays}`;
@@ -174,7 +181,7 @@ export const tiktok = {
     }
     const recherches = [
       ...t.hashtags.map((h) => ({ pays, type: "hashtag", origine: "hashtag", valeur: h, limite: t.videosParHashtag })),
-      ...t.comptes.map((c) => ({ pays, type: "compte", origine: "compte", valeur: c, limite: t.videosParCompte })),
+      ...t.comptes.map((c) => ({ pays, type: "compte", origine: "compte", valeur: c, limite: nombreCompte(c) })),
       ...plan.normaux.map((m) => ({ pays, type: "motcle", origine: "motcle", valeur: m, motCle: m, limite: t.videosParMotCleSpecifique[m] ?? t.videosParMotCle })),
       ...sondes,
     ];
