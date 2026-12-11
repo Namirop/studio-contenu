@@ -1,0 +1,69 @@
+# Mots-clés de départ de la découverte TikTok (PLAN-2026-12 §6.5), par langue et par cible (clés de compte.yaml).
+# Tous sont « candidats » : le banc d'essai (moteur/outils/banc-motscles.mjs) les sonde, puis Romain garde les
+# solides. Les candidats tirés des gagnants déjà collectés sont dans comptes/kairn/banc/mots-cles-extraits.yaml
+# (généré). `type: hashtag` cherche le hashtag au lieu d'une recherche par mots.
+# Origine : plan (§6.5), douleur (formulation de douleur du §6.5), carrousels (pour trouver des comptes de
+# carrousels français, docs/a-faire.md).
+
+fr:
+  langues:
+    - { requete: retenir vocabulaire anglais, origine: plan }
+    - { requete: apprendre vocabulaire anglais, origine: plan }
+    - { requete: mémoriser des mots, origine: plan }
+    - { requete: vocabulaire espagnol, origine: plan }
+    - { requete: apprendre une langue seul, origine: plan }
+    - { requete: anki vocabulaire, origine: plan }
+    - { requete: j'oublie mon vocabulaire, origine: douleur }
+    - { requete: expressions anglaises à connaître, origine: carrousels }
+  lecteurs:
+    - { requete: retenir ce que je lis, origine: plan }
+    - { requete: se souvenir des livres, origine: plan }
+    - { requete: notes de lecture, origine: plan }
+    - { requete: lire et retenir, origine: plan }
+    - { requete: retenir un podcast, origine: plan }
+    - { requete: fiche de lecture méthode, origine: plan }
+    - { requete: j'oublie les livres que je lis, origine: douleur }
+    - { requete: livres qui font réfléchir, origine: carrousels }
+  enregistreurs:
+    - { requete: vidéos enregistrées jamais regardées, origine: plan }
+    - { requete: second cerveau, origine: plan }
+    - { requete: se former seul, origine: plan }
+    - { requete: apprendre avec chatgpt, origine: plan }
+    - { requete: retenir un tuto, origine: plan }
+    - { requete: apprendre à coder retenir, origine: plan }
+    - { requete: j'enregistre et je regarde jamais, origine: douleur }
+    - { requete: outils pour apprendre seul, origine: carrousels }
+  etudiants:
+    - { requete: méthode de révision efficace, origine: carrousels }
+    - { requete: astuces pour retenir ses cours, origine: carrousels }
+    - { requete: conseils étudiants, origine: carrousels }
+    - { requete: routine de révision, origine: carrousels }
+  culture-g:
+    - { requete: le saviez-vous, origine: carrousels }
+    - { requete: culture générale, origine: carrousels }
+
+en:
+  langues:
+    - { requete: remember vocabulary, origine: plan }
+    - { requete: memorize vocabulary fast, origine: plan }
+    - { requete: language learning vocabulary tips, origine: plan }
+    - { requete: anki language learning, origine: plan }
+    - { requete: spaced repetition language, origine: plan }
+    - { requete: learn spanish vocabulary, origine: plan }
+    - { requete: i keep forgetting words, origine: douleur }
+  lecteurs:
+    - { requete: remember what you read, origine: plan }
+    - { requete: reading retention, origine: plan }
+    - { requete: how to take book notes, origine: plan }
+    - { requete: remember books you read, origine: plan }
+    - { requete: remember podcasts, origine: plan }
+    - { requete: reading notes system, origine: plan }
+    - { requete: i forget everything i read, origine: douleur }
+  enregistreurs:
+    - { requete: tutorial hell, origine: plan }
+    - { requete: second brain, origine: plan }
+    - { requete: learn from youtube, origine: plan }
+    - { requete: learning with chatgpt, origine: plan }
+    - { requete: saved videos never watch, origine: plan }
+    - { requete: learn to code retention, origine: plan }
+    - { requete: i save everything and never watch it, origine: douleur }

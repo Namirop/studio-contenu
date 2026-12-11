@@ -1,0 +1,120 @@
+# Candidats tirés des gagnants déjà collectés (hashtags et expressions de légende portés par au moins 3 créateurs
+# gagnants d'une cible). Généré par moteur/outils/banc-motscles.mjs extraire : ne pas modifier à la main.
+fr:
+  langues:
+    - requete: anglaisfacile
+      type: hashtag
+      origine: hashtag-gagnants
+      createurs: 6
+    - requete: learnenglish
+      type: hashtag
+      origine: hashtag-gagnants
+      createurs: 5
+    - requete: anglais
+      type: hashtag
+      origine: hashtag-gagnants
+      createurs: 4
+    - requete: apprendrelanglais
+      type: hashtag
+      origine: hashtag-gagnants
+      createurs: 4
+    - requete: apprendrelefrançais
+      type: hashtag
+      origine: hashtag-gagnants
+      createurs: 3
+  etudiants:
+    - requete: studytok
+      type: hashtag
+      origine: hashtag-gagnants
+      createurs: 9
+    - requete: revision
+      type: hashtag
+      origine: hashtag-gagnants
+      createurs: 8
+    - requete: etudiant
+      type: hashtag
+      origine: hashtag-gagnants
+      createurs: 7
+    - requete: studytips
+      type: hashtag
+      origine: hashtag-gagnants
+      createurs: 7
+    - requete: bac
+      type: hashtag
+      origine: hashtag-gagnants
+      createurs: 6
+    - requete: back to school
+      origine: legende-gagnants
+      createurs: 3
+    - requete: comment je fais
+      origine: legende-gagnants
+      createurs: 3
+    - requete: culture générale
+      origine: legende-gagnants
+      createurs: 3
+    - requete: différence entre
+      origine: legende-gagnants
+      createurs: 3
+    - requete: enregistre ce post
+      origine: legende-gagnants
+      createurs: 3
+  enregistreurs:
+    - requete: apprendresurtiktok
+      type: hashtag
+      origine: hashtag-gagnants
+      createurs: 13
+    - requete: astronomie
+      type: hashtag
+      origine: hashtag-gagnants
+      createurs: 3
+  culture-g:
+    - requete: quiz
+      type: hashtag
+      origine: hashtag-gagnants
+      createurs: 6
+    - requete: apprendresurtiktok
+      type: hashtag
+      origine: hashtag-gagnants
+      createurs: 4
+    - requete: cultureg
+      type: hashtag
+      origine: hashtag-gagnants
+      createurs: 4
+    - requete: culturegenerale
+      type: hashtag
+      origine: hashtag-gagnants
+      createurs: 4
+    - requete: histoire
+      type: hashtag
+      origine: hashtag-gagnants
+      createurs: 4
+    - requete: culture générale
+      origine: legende-gagnants
+      createurs: 5
+    - requete: questions de culture
+      origine: legende-gagnants
+      createurs: 3
+  lecteurs:
+    - requete: booktok
+      type: hashtag
+      origine: hashtag-gagnants
+      createurs: 5
+    - requete: booktokfr
+      type: hashtag
+      origine: hashtag-gagnants
+      createurs: 5
+    - requete: rentree
+      type: hashtag
+      origine: hashtag-gagnants
+      createurs: 5
+    - requete: booktokfrance
+      type: hashtag
+      origine: hashtag-gagnants
+      createurs: 4
+    - requete: droit
+      type: hashtag
+      origine: hashtag-gagnants
+      createurs: 4
+    - requete: prise de note
+      origine: legende-gagnants
+      createurs: 3

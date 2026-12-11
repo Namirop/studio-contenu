@@ -78,6 +78,14 @@ Options : `--pays FR,US`, `--sources meta_ads,tiktok_organique`, `--forcer`, `--
 `--sans-video`. Une source s'ajoute par un module au contrat de `lib/sources/meta-ads.mjs`, déclaré
 dans `SOURCES` de `veille.mjs`.
 
+### Banc d'essai des mots-clés
+
+`outils/banc-motscles.mjs` met à l'épreuve les mots-clés de la découverte avant de les activer : `extraire`
+(candidats tirés des gagnants déjà collectés), `liste`, `sonder` (dry-run chiffré ; `--lancer` dépense sous
+`--plafond`), `trier` (cible de chaque résultat par `claude -p`), `echantillon` puis `outils/tableur-banc.py` (tableau
+à remplir), `comparer` (accord avec le tri du modèle) et `rapport`. Les candidats sont dans
+`comptes/<compte>/mots-cles.yaml`.
+
 ### Source « carrousels »
 
 `sources/carrousels.mjs` suit les comptes de carrousels de `comptes/kairn/veille.yaml` (fenêtre, maximum

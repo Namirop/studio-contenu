@@ -1,0 +1,78 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import {
+  AUCUNE, accord, candidatsDepuisGagnants, consigneTri, coutSonde, echantillonStratifie, estSolide, expressionsDe,
+  fusionnerListes, hashtagsDe, planSondage, statsMotCle,
+} from "./banc-motscles.mjs";
+import { aleatoire } from "./rejouer-criteres.mjs";
+
+test("hashtags et expressions d'une légende : élisions détachées, mots vides en bord écartés", () => {
+  assert.deepEqual(hashtagsDe("Ma méthode #Revision #bac #revision"), ["revision", "bac"]);
+  const e = expressionsDe("J’ai mis ma fiche de révision ici #bac");
+  assert.ok(e.includes("fiche de révision"));
+  assert.ok(!e.some((x) => x.startsWith("ai ") || x.includes("#")));
+});
+
+test("candidats tirés des gagnants : au moins 3 créateurs d'une cible, hashtags vides écartés", () => {
+  const g = (createur, texte, cible = "langues") => ({ createur, texte, cible });
+  const gagnants = [g("a", "vocabulaire anglais #anglais #fyp"), g("b", "vocabulaire anglais #anglais #fyp"), g("c", "vocabulaire anglais #anglais"), g("d", "#anglais", "etudiants")];
+  const c = candidatsDepuisGagnants(gagnants);
+  assert.deepEqual(c.langues.map((x) => [x.requete, x.type ?? "motcle", x.createurs]), [["anglais", "hashtag", 3], ["vocabulaire anglais", "motcle", 3]]);
+  assert.deepEqual(c.etudiants, []);
+});
+
+test("liste : manuelle d'abord, doublon (langue, requête) écarté", () => {
+  const l = fusionnerListes({ fr: { langues: [{ requete: "Anki", origine: "plan" }] } }, { fr: { etudiants: [{ requete: "anki", origine: "legende-gagnants" }, { requete: "bac", type: "hashtag", origine: "hashtag-gagnants" }] } });
+  assert.deepEqual(l.map((m) => [m.cible, m.requete, m.type]), [["langues", "Anki", "motcle"], ["etudiants", "bac", "hashtag"]]);
+});
+
+test("plan de sondage : chaque case à tour de rôle, coupé au plafond, au vrai prix", () => {
+  const prix = { parVideo: 0.005, parRun: 0.001 };
+  assert.equal(coutSonde(20, prix), 0.101);
+  const liste = [
+    ...["a1", "a2", "a3"].map((r) => ({ langue: "fr", cible: "a", requete: r })),
+    ...["b1"].map((r) => ({ langue: "fr", cible: "b", requete: r })),
+    ...["c1", "c2"].map((r) => ({ langue: "en", cible: "c", requete: r })),
+  ];
+  const p = planSondage(liste, { resultats: 20, prix, plafond: 0.41 });
+  assert.deepEqual(p.retenus.map((m) => m.requete), ["a1", "b1", "c1", "a2"]);
+  assert.deepEqual(p.coupes.map((m) => m.requete), ["c2", "a3"]);
+  assert.ok(p.cout <= 0.41);
+});
+
+test("consigne du tri : chaque cible du compte, « aucune », exclusions ; consigne de cible remplaçable", () => {
+  const cibles = { langues: { public: { fr: "apprenants de langues" }, geste: { fr: "le vocabulaire" } } };
+  const c = consigneTri({ cibles, langue: "fr", exclusions: "- les enfants", consignesCibles: {} });
+  assert.match(c, /langues : apprenants de langues/);
+  assert.match(c, new RegExp(`${AUCUNE} :`));
+  assert.match(consigneTri({ cibles, langue: "fr", exclusions: "", consignesCibles: { langues: "nouvelle consigne" } }), /langues : nouvelle consigne/);
+});
+
+test("échantillon réparti sur les cibles du tri, rejouable", () => {
+  const r = Array.from({ length: 30 }, (_, i) => ({ id: String(i) }));
+  const tri = Object.fromEntries(r.map((x, i) => [x.id, { cible: i < 20 ? "langues" : i < 27 ? AUCUNE : "lecteurs" }]));
+  const e = echantillonStratifie(r, tri, 9, aleatoire(1));
+  const parCible = Map.groupBy(e, (x) => tri[x.id].cible);
+  assert.deepEqual([...parCible.keys()].sort(), [AUCUNE, "langues", "lecteurs"]);
+  assert.equal(parCible.get("lecteurs").length, 3);
+  assert.deepEqual(e, echantillonStratifie(r, tri, 9, aleatoire(1)));
+});
+
+test("accord : global, rappel par cible, confusion", () => {
+  const a = accord({ 1: "langues", 2: "langues", 3: AUCUNE, 4: "lecteurs" }, { 1: "langues", 2: AUCUNE, 3: AUCUNE, 4: "lecteurs" });
+  assert.equal(a.global, 0.75);
+  assert.equal(a.parCible.langues.rappel, 0.5);
+  assert.deepEqual(a.confusion.langues, { langues: 1, [AUCUNE]: 1 });
+});
+
+test("stats d'un mot-clé et seuil d'activité", () => {
+  const maintenant = Date.parse("2026-12-15");
+  const r = (id, debut, annonceur, format = "video") => ({ id, debut, annonceur: `@${annonceur}`, format });
+  const rs = [r("1", "2026-12-10", "neuf"), r("2", "2026-10-01", "connu", "carrousel"), r("3", "2026-12-01", "neuf"), r("4", "2026-12-12", "autre")];
+  const tri = { 1: { cible: "langues" }, 2: { cible: "langues" }, 3: { cible: AUCUNE }, 4: { cible: "lecteurs" } };
+  const s = statsMotCle(rs, tri, { maintenant, createursConnus: new Set(["connu"]) });
+  assert.deepEqual([s.partPertinente, s.parCible.langues, s.partRecente, s.partCarrousels, s.nouveauxCreateurs], [0.75, 0.5, 0.75, 0.25, 2]);
+  assert.equal(estSolide(s, "langues"), true);
+  assert.equal(estSolide(s, "lecteurs"), false);
+});
