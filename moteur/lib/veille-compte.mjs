@@ -14,6 +14,9 @@ const Pays = z.string().regex(/^[A-Z]{2}$/);
 const Texte = z.string().min(1);
 
 const Part = z.number().min(0).max(1);
+const Usd = z.number().positive();
+const Entier = z.number().int().positive();
+const Jour = z.number().int().min(0).max(6);
 const Cible = z.string().regex(/^[a-z][a-z0-9-]*$/);
 
 /** Sections de la veille lues ici ; les autres (carrousels, gagnants) ont leur propre lecteur. */
@@ -31,6 +34,8 @@ export const SchemaVeilleCompte = z.object({
     mots_cles: z.array(Texte),
     volumes_specifiques: z.record(z.string(), z.number().int().positive()).default({}),
     comptes: z.array(z.string().regex(/^[^@\s]+$/, "compte sans @ ni espace")),
+    // Comptes proposés que Romain a refusés (moteur/sources/comptes-suivis.mjs) : jamais reproposés.
+    comptes_refuses: z.array(z.string().regex(/^[^@\s]+$/, "compte sans @ ni espace")).default([]),
   }),
   // Découverte par mots-clés (outils/banc-motscles.mjs) : consigne de tri par cible, à la place de son public.
   decouverte: z.strictObject({
@@ -38,6 +43,20 @@ export const SchemaVeilleCompte = z.object({
     part_surveille_min: Part,
     surveillance_seule: z.record(Cible, z.strictObject({ max: z.number().int().positive() })).default({}),
     consignes_cibles: z.record(Cible, Texte).default({}),
+  }).optional(),
+  quotidien: z.strictObject({
+    decouverte: z.strictObject({
+      plafond_usd: Usd, sondes_usd: Usd, bases_usd: Usd, rereleves_usd: Usd,
+      resultats_par_sonde: Entier, candidats_max: z.number().int().nonnegative(), base_contenus: Entier, base_validite_jours: Entier,
+      rotation: z.strictObject({ fort: Entier, moyen: Entier, nul: Entier, surveille: Entier }),
+    }).refine((d) => d.sondes_usd + d.bases_usd + d.rereleves_usd <= d.plafond_usd + 1e-9, { message: "sondes + bases + re-relevés dépassent le plafond du jour" }),
+    comptes_suivis: z.strictObject({
+      jours: z.array(Jour).min(1), jours_lents: z.array(Jour).min(1), passages_lents: Entier, contenus: Entier,
+      plafond_passage_usd: Usd, max_par_case: Entier,
+      proposition: z.strictObject({ gagnants_min: Entier, fenetre_jours: Entier, part_domaine_min: Part }),
+      mise_en_veille: z.strictObject({ sans_contenu_jours: Entier, part_domaine_min: Part, sans_gagnant_jours: Entier }),
+    }),
+    pubs_meta: z.strictObject({ jour: Jour, intervalle_jours: Entier, plafond_passage_usd: Usd }),
   }).optional(),
 });
 

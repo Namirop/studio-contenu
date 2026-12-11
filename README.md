@@ -78,13 +78,26 @@ Options : `--pays FR,US`, `--sources meta_ads,tiktok_organique`, `--forcer`, `--
 `--sans-video`. Une source s'ajoute par un module au contrat de `lib/sources/meta-ads.mjs`, déclaré
 dans `SOURCES` de `veille.mjs`.
 
+### Commande quotidienne
+
+`node veille.mjs quotidien [--dry-run]` lance ce qui est dû ce jour, chaque poste sous son plafond de
+`comptes/<compte>/veille.yaml` (section `quotidien`) : la découverte par mots-clés (`sources/decouverte.mjs` :
+sondes, tri par cible, bases des créateurs inconnus, statuts gagnant v3, re-relevés J+2 et J+7), les comptes suivis
+à leurs jours (`sources/comptes-suivis.mjs`), la promotion des comptes (liste des proposés dans
+`comptes/<compte>/banc/rapports/comptes-proposes.md`), les pubs Meta un lundi sur deux et les relevés de nos
+posts. `--dry-run` imprime le plan et son coût sans rien dépenser. États : `donnees/brut/tiktok/decouverte.json`,
+`comptes.json`, `bases/` ; journal des passages : `donnees/journaux/passages.jsonl`. Pour suivre un compte proposé,
+l'ajouter à `tiktok.comptes` de `veille.yaml` ; pour le refuser, à `tiktok.comptes_refuses`.
+
 ### Banc d'essai des mots-clés
 
 `outils/banc-motscles.mjs` met à l'épreuve les mots-clés de la découverte avant de les activer : `extraire`
 (candidats tirés des gagnants déjà collectés), `liste`, `sonder` (dry-run chiffré ; `--lancer` dépense sous
-`--plafond`), `trier` (cible de chaque résultat par `claude -p`), `echantillon` puis `outils/tableur-banc.py` (tableau
-à remplir), `comparer` (accord avec le tri du modèle) et `rapport`. Les candidats sont dans
-`comptes/<compte>/mots-cles.yaml`.
+`--plafond`), `trier` (cible de chaque résultat par `claude -p`, `lib/tri-cibles.mjs`), `echantillon` puis
+`outils/tableur-banc.py` (tableau à remplir), `comparer` (accord avec le tri du modèle) et `rapport`, qui écrit le
+statut de chaque mot-clé dans `comptes/<compte>/banc/mots-cles-valides.yaml`, point de départ de la découverte.
+Les candidats sont dans `comptes/<compte>/mots-cles.yaml` ; seuils et consignes de tri par cible dans `veille.yaml`
+(section `decouverte`).
 
 ### Source « carrousels »
 

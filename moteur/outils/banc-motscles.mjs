@@ -21,7 +21,7 @@ import { parse, stringify } from "yaml";
 
 import { BRUT_TIKTOK, RACINE_STUDIO, cheminsBanc } from "../lib/chemins.mjs";
 import { lireCompte } from "../lib/compte.mjs";
-import { appelCli } from "../lib/claude-cli.mjs";
+import { AUCUNE, consigneTri, trierParCible } from "../lib/tri-cibles.mjs";
 import { lireVeilleCompte } from "../lib/veille-compte.mjs";
 import { lireCriteres, STATUTS_GAGNANTS } from "../sources/gagnants.mjs";
 import { aleatoire, chargerJeuClasse, statuerTous, tirer } from "./rejouer-criteres.mjs";
@@ -36,7 +36,7 @@ import { ecrireVus, enregistrerCollecte, lireVus } from "../lib/vus.mjs";
 const COMPTE = "kairn";
 const DOSSIER = join(BRUT_TIKTOK, "banc-motscles");
 const JOUR = 86_400_000;
-export const AUCUNE = "aucune";
+export { AUCUNE, consigneTri };
 // Hashtags sans contenu : ils ne disent rien d'une cible et ramènent tout TikTok.
 const HASHTAGS_VIDES = new Set(["fyp", "fypシ", "fypage", "pourtoi", "pourtoii", "foryou", "foryoupage", "viral", "viralvideo", "tiktok", "trend", "trending", "xyzbca", "pov", "capcut", "tiktokfrance", "france", "humour", "fy", "parati", "explore", "explorepage"]);
 const MOTS_VIDES = new Set("le la les un une des de du d l et ou à au aux en pour par sur dans avec sans ce cette ces son sa ses mon ma mes ton ta tes leur leurs qui que quoi est sont a ont c j je tu il elle on nous vous ils elles ne pas plus se s y n qu comme tout tous très si mais donc car the a an of to and in is you your for on with this that it ça peut mis fin jusqu avez autre autres fait faire être avoir suis es était veux peux dois va vais collaboration commerciale partenariat abonne abonnez abonnes commentaire commentaires commente like likes partage partagez suivre voir vidéo video partie part ici là bien même aussi ai chaque".split(" "));
@@ -126,19 +126,6 @@ export function planSondage(liste, { resultats, prix, plafond }) {
 }
 
 /** Consigne du tri par cible : cibles et publics du compte dans la langue, exclusions de la veille. Pur. */
-const NOMS_LANGUES = { fr: "français", en: "anglais" };
-
-export function consigneTri({ cibles, langue, exclusions, consignesCibles = {} }) {
-  const lignes = Object.entries(cibles).map(([id, c]) => `- ${id} : ${consignesCibles[id] ?? `${c.public[langue] ?? c.public.fr} (geste : ${c.geste[langue] ?? c.geste.fr})`}`);
-  return [
-    "Tu ranges des vidéos TikTok, d'après leur légende et leur créateur, dans la cible qu'elles servent.",
-    "Cibles :", ...lignes,
-    `- ${AUCUNE} : aucune des cibles (hors sujet, ou sujet seulement effleuré).`,
-    "", "Exclusions, à ranger dans « aucune » :", exclusions,
-    `- les vidéos pour un public qui ne parle pas ${NOMS_LANGUES[langue] ?? langue} : légende écrite dans une autre langue (espagnol, vietnamien…), hors la langue qu'on y apprend.`,
-    "", "Une seule cible par vidéo, la principale. En cas de doute réel entre une cible et « aucune », choisis « aucune ».",
-  ].join("\n");
-}
 
 /** Échantillon de `n` résultats répartis sur les cibles du tri (dont « aucune »), à tour de rôle. Pur. */
 export function echantillonStratifie(resultats, tri, n, rnd) {
@@ -350,23 +337,11 @@ async function sonder({ lancer, plafond, resultats }) {
 async function trier() {
   const resultats = lireJson(FICHIERS.resultats, []);
   if (!resultats.length) throw new Error(`aucun résultat de sondage (${FICHIERS.resultats}) : lancer d'abord sonder --lancer`);
-  const compte = lireCompte(COMPTE);
-  const veille = lireVeilleCompte(COMPTE);
   const tri = lireJson(FICHIERS.tri, {});
-  const cibles = [...Object.keys(compte.cibles), AUCUNE];
-  const schema = { type: "object", additionalProperties: false, required: ["resultats"], properties: { resultats: { type: "array", items: { type: "object", additionalProperties: false, required: ["n", "cible"], properties: { n: { type: "integer" }, cible: { type: "string", enum: cibles } } } } } };
-  const exclusions = veille.pertinence.consigne.split(/\n/).filter((l) => l.trim().startsWith("- ")).join("\n");
-  // Un lot ne mêle pas les langues : la consigne décrit les publics dans la langue du lot.
-  const aTrier = [...new Map(resultats.filter((r) => !tri[r.id]).map((r) => [r.id, r])).values()].sort((a, b) => (a.langue ?? "").localeCompare(b.langue ?? ""));
-  for (let i = 0; i < aTrier.length; i += 25) {
-    const lot = aTrier.slice(i, i + 25).filter((r, _, l) => r.langue === l[0].langue);
-    if (lot.length < Math.min(25, aTrier.length - i)) i -= 25 - lot.length; // le reste du lot repart avec sa langue
-    const langue = lot[0].langue ?? "fr";
-    const consigne = lot.map((r, n) => `${n}. [@${r.annonceur.replace(/^@/, "")}] ${Array.from((r.texte || "(sans légende)").replace(/\s+/g, " ")).slice(0, 300).join("")}`).join("\n");
-    const { resultat } = await appelCli({ systeme: consigneTri({ cibles: compte.cibles, langue, exclusions, consignesCibles: veille.decouverte?.consignes_cibles }), consigne, modele: "claude-haiku-4-5", schema });
-    for (const r of resultat.resultats) if (lot[r.n]) tri[lot[r.n].id] = { cible: r.cible };
-    ecrireJson(FICHIERS.tri, tri);
-  }
+  await trierParCible({
+    contenus: resultats.filter((r) => !tri[r.id]), compte: lireCompte(COMPTE), veille: lireVeilleCompte(COMPTE),
+    surLot: (partiel) => { for (const [id, cible] of Object.entries(partiel)) tri[id] = { cible }; ecrireJson(FICHIERS.tri, tri); },
+  });
   console.log(`Tri : ${Object.keys(tri).length} résultats rangés par cible → ${FICHIERS.tri}`);
 }
 

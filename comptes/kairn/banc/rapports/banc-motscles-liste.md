@@ -4,7 +4,7 @@ role: Liste des mots-clés candidats du banc d'essai, par langue et par cible (r
 
 # Banc d'essai des mots-clés — liste de départ
 
-59 candidats. Origines : plan (§6.5), douleur (formulation de douleur du §6.5), carrousels (comptes de carrousels français), hashtag-gagnants et legende-gagnants (tirés des gagnants déjà collectés, gratuits). Une requête marquée # se cherche comme hashtag.
+57 candidats. Origines : plan (§6.5), douleur (formulation de douleur du §6.5), carrousels (comptes de carrousels français), hashtag-gagnants et legende-gagnants (tirés des gagnants déjà collectés, gratuits). Une requête marquée # se cherche comme hashtag.
 
 ## fr
 
@@ -14,9 +14,9 @@ role: Liste des mots-clés candidats du banc d'essai, par langue et par cible (r
 
 **enregistreurs** (9) : vidéos enregistrées jamais regardées *(plan)* · second cerveau *(plan)* · se former seul *(plan)* · apprendre avec chatgpt *(plan)* · retenir un tuto *(plan)* · apprendre à coder retenir *(plan)* · j'enregistre et je regarde jamais *(douleur)* · outils pour apprendre seul *(carrousels)* · #apprendresurtiktok *(hashtag-gagnants)*
 
-**etudiants** (5) : méthode de révision efficace *(carrousels)* · astuces pour retenir ses cours *(carrousels)* · #studytok *(hashtag-gagnants)* · #revision *(hashtag-gagnants)* · #etudiant *(hashtag-gagnants)*
+**etudiants** (4) : méthode de révision efficace *(carrousels)* · astuces pour retenir ses cours *(carrousels)* · #revision *(hashtag-gagnants)* · #etudiant *(hashtag-gagnants)*
 
-**culture-g** (5) : le saviez-vous *(carrousels)* · #quiz *(hashtag-gagnants)* · #cultureg *(hashtag-gagnants)* · #culturegenerale *(hashtag-gagnants)* · questions de culture *(legende-gagnants)*
+**culture-g** (4) : le saviez-vous *(carrousels)* · #cultureg *(hashtag-gagnants)* · #culturegenerale *(hashtag-gagnants)* · questions de culture *(legende-gagnants)*
 
 ## en
 
@@ -48,4 +48,6 @@ role: Liste des mots-clés candidats du banc d'essai, par langue et par cible (r
 | fr | conseils étudiants | trop générique |
 | fr | routine de révision | proche des autres |
 | fr | culture générale | doublon du hashtag |
+| fr | #quiz | international |
+| fr | #studytok | anglophone |
 | fr | #histoire | discipline trop large |

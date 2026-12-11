@@ -12,6 +12,7 @@
 //             --pays FR,US (Meta)  --recollecter  --sans-video
 //             --compte <nom> (compte par défaut de lib/projet.mjs ; tout compte qui a une veille.yaml)
 //   node veille.mjs scripts …        générateur de scripts (moteur, compte par défaut uniquement)
+//   node veille.mjs quotidien [--dry-run] [--compte <nom>]  ce qui est dû ce jour (sources/quotidien.mjs)
 
 import { mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -50,6 +51,15 @@ const RACINE = dirname(fileURLToPath(import.meta.url));
 if (process.argv[2] === "scripts") {
   await lancerScripts(RACINE, process.argv.slice(3));
   process.exit(process.exitCode ?? 0); // garde le code d'échec posé par lancerScripts
+}
+
+// Sous-commande « quotidien » (PLAN-2026-12 §6.6, tâche 2.8) : découverte, comptes suivis, promotion, pubs Meta,
+// nos posts, selon ce qui est dû. Code de retour 1 si un poste a échoué.
+if (process.argv[2] === "quotidien") {
+  const { values } = parseArgs({ args: process.argv.slice(3), options: { "dry-run": { type: "boolean", default: false }, compte: { type: "string", default: PROJET_DEFAUT } } });
+  const { executerQuotidien } = await import("./sources/quotidien.mjs");
+  const r = await executerQuotidien({ compte: values.compte, dryRun: values["dry-run"] });
+  process.exit(r.erreurs.length ? 1 : 0);
 }
 
 async function lancerScripts(racineVeille, args) {

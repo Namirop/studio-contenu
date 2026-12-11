@@ -155,3 +155,33 @@ decouverte:
       des curieux qui testent ou enrichissent leur culture générale : quiz, questions de culture, listes de
       choses à savoir, vidéos qui se présentent comme de la culture générale (#culturegenerale). Une anecdote isolée de vulgarisation sur un métier ou un domaine précis (bâtiment,
       bricolage, insectes, ingénierie) n'en est pas : « aucune ».
+
+# Commande quotidienne (moteur/veille.mjs quotidien, PLAN-2026-12 §6.5 et §6.6). Montants en dollars, estimés au prix
+# clockworks de moteur/config.json ; le dry-run imprime le plan et son coût avant toute dépense.
+quotidien:
+  decouverte:
+    # Plafond du jour de la découverte : sondes de mots-clés + bases de créateurs inconnus + re-relevés J+2 et J+7.
+    plafond_usd: 0.60
+    sondes_usd: 0.30
+    bases_usd: 0.22
+    rereleves_usd: 0.08
+    resultats_par_sonde: 10
+    candidats_max: 2
+    # Base d'un créateur inconnu (gagnants v3 : 12 voisins au moins), gardée `base_validite_jours`.
+    base_contenus: 20
+    base_validite_jours: 30
+    # Intervalle de re-sonde en jours : actif selon son rendement (fort = un nouveau gagnant aux 2 dernières
+    # sondes, moyen = un nouveau contenu pertinent, nul = rien), et surveillé.
+    rotation: { fort: 2, moyen: 4, nul: 7, surveille: 7 }
+  comptes_suivis:
+    # Jours de passage (0 = dimanche) ; un compte sans nouveau gagnant sur `passages_lents` passages ne passe plus
+    # que les `jours_lents`, et revient aux `jours` dès qu'il en produit un.
+    jours: [2, 5]
+    jours_lents: [2]
+    passages_lents: 4
+    contenus: 10
+    plafond_passage_usd: 0.80
+    max_par_case: 15
+    proposition: { gagnants_min: 2, fenetre_jours: 90, part_domaine_min: 0.6 }
+    mise_en_veille: { sans_contenu_jours: 45, part_domaine_min: 0.3, sans_gagnant_jours: 90 }
+  pubs_meta: { jour: 1, intervalle_jours: 14, plafond_passage_usd: 1.5 }

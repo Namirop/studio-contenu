@@ -11,6 +11,7 @@ Toute commande qui dépense a une option qui chiffre sans appeler, et elle passe
 | Commande | Dry-run | Plafond par exécution | Où il est réglé |
 |---|---|---|---|
 | `node veille.mjs` (dans `moteur/`) | `--dry-run` | 5 $ (Apify, Claude, Groq) | `moteur/config.json`, `couts.plafondUsdParExecution` |
+| `node veille.mjs quotidien` (dans `moteur/`) | `--dry-run` | 0,60 $ par jour pour la découverte, 0,80 $ par passage des comptes suivis, 1,50 $ par passage des pubs Meta | `comptes/<compte>/veille.yaml`, section `quotidien` |
 | `node banc.mjs <étape>` (dans `moteur/`) | par défaut ; `--emettre` dépense | 8 $ par exécution, 15 $ par jour, 25 $ pour la phase | `comptes/kairn/banc/config.json`, `plafonds` |
 | `npm run posts -- relever` | `--dry-run` | 0,15 $ par jour | `comptes/<compte>/compte.yaml`, `plafonds.releve_quotidien_usd` |
 | `node stats/importer.mjs collecter` (dans `moteur/`) | `--dry-run` | 0,50 $ | `comptes/<compte>/compte.yaml`, `plafonds.collecte_profils_usd` |
