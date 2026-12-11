@@ -67,3 +67,25 @@ en:
     - { requete: saved videos never watch, origine: plan }
     - { requete: learn to code retention, origine: plan }
     - { requete: i save everything and never watch it, origine: douleur }
+
+# Élagage de Romain avant le sondage : ces requêtes n'entrent pas, même tirées des gagnants (raison en trois mots).
+exclus:
+  - { langue: fr, requete: "#droit", raison: hors de nos cibles }
+  - { langue: fr, requete: "#astronomie", raison: hors de nos cibles }
+  - { langue: fr, requete: "#rentree", raison: saisonnier, sans cible }
+  - { langue: fr, requete: comment je fais, raison: formule vide, générique }
+  - { langue: fr, requete: différence entre, raison: formule vide, générique }
+  - { langue: fr, requete: enregistre ce post, raison: appel à l'action }
+  - { langue: fr, requete: "#booktok", raison: BookTok pur, recommandations }
+  - { langue: fr, requete: "#booktokfr", raison: BookTok pur, recommandations }
+  - { langue: fr, requete: "#booktokfrance", raison: BookTok pur, recommandations }
+  - { langue: fr, requete: livres qui font réfléchir, raison: recommandations, pas rétention }
+  - { langue: fr, requete: "#apprendrelefrançais", raison: français langue étrangère }
+  - { langue: fr, requete: "#learnenglish", raison: hashtag anglophone international }
+  - { langue: fr, requete: "#studytips", raison: anglophone, doublon studytok }
+  - { langue: fr, requete: "#bac", raison: trop large, saisonnier }
+  - { langue: fr, requete: back to school, raison: saisonnier, anglophone }
+  - { langue: fr, requete: conseils étudiants, raison: trop générique, plafond }
+  - { langue: fr, requete: routine de révision, raison: proche des autres }
+  - { langue: fr, requete: culture générale, raison: doublon du hashtag }
+  - { langue: fr, requete: "#histoire", raison: discipline trop large }

@@ -27,6 +27,11 @@ test("liste : manuelle d'abord, doublon (langue, requête) écarté", () => {
   assert.deepEqual(l.map((m) => [m.cible, m.requete, m.type]), [["langues", "Anki", "motcle"], ["etudiants", "bac", "hashtag"]]);
 });
 
+test("liste : une requête exclue n'entre pas, même tirée des gagnants", () => {
+  const l = fusionnerListes({ exclus: [{ langue: "fr", requete: "#droit", raison: "hors de nos cibles" }], fr: { langues: [{ requete: "anki", origine: "plan" }] } }, { fr: { lecteurs: [{ requete: "Droit", type: "hashtag" }] } });
+  assert.deepEqual(l.map((m) => m.requete), ["anki"]);
+});
+
 test("plan de sondage : chaque case à tour de rôle, coupé au plafond, au vrai prix", () => {
   const prix = { parVideo: 0.005, parRun: 0.001 };
   assert.equal(coutSonde(20, prix), 0.101);

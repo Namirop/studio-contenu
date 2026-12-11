@@ -84,17 +84,22 @@ export function candidatsDepuisGagnants(gagnants, { minCreateurs = 3, max = 5 } 
   return out;
 }
 
-/** Liste complète [{ langue, cible, requete, type, origine }] sans doublon (langue, requête), manuelle d'abord. Pur. */
+/**
+ * Liste complète [{ langue, cible, requete, type, origine }] sans doublon (langue, requête), manuelle d'abord. Une
+ * requête de la section `exclus` de la liste manuelle ({ langue, requete, raison }) n'entre jamais, même extraite. Pur.
+ */
 export function fusionnerListes(manuelle, extraite) {
-  const vus = new Set();
+  // Un hashtag s'écrit avec ou sans « # » : la clé l'ignore.
+  const cle = (langue, requete) => `${langue}|${normaliser(requete).replace(/^#/, "")}`;
+  const vus = new Set((manuelle?.exclus ?? []).map((e) => cle(e.langue, e.requete)));
   const out = [];
   for (const source of [manuelle, extraite]) {
-    for (const [langue, cibles] of Object.entries(source ?? {})) {
+    for (const [langue, cibles] of Object.entries(source ?? {}).filter(([k]) => k !== "exclus")) {
       for (const [cible, mots] of Object.entries(cibles ?? {})) {
         for (const m of mots ?? []) {
-          const cle = `${langue}|${normaliser(m.requete)}`;
-          if (vus.has(cle)) continue;
-          vus.add(cle);
+          const k = cle(langue, m.requete);
+          if (vus.has(k)) continue;
+          vus.add(k);
           out.push({ langue, cible, requete: m.requete, type: m.type ?? "motcle", origine: m.origine });
         }
       }
@@ -226,12 +231,16 @@ function liste() {
 
 function ecrireListeMd(l) {
   const L = ["---", "role: Liste des mots-clés candidats du banc d'essai, par langue et par cible (régénérée par moteur/outils/banc-motscles.mjs liste).", "---", "", "# Banc d'essai des mots-clés — liste de départ", ""];
+  const exclus = lireYaml(FICHIERS.manuelle).exclus ?? [];
   L.push(`${l.length} candidats. Origines : plan (§6.5), douleur (formulation de douleur du §6.5), carrousels (comptes de carrousels français), hashtag-gagnants et legende-gagnants (tirés des gagnants déjà collectés, gratuits). Une requête marquée # se cherche comme hashtag.`, "");
   for (const [langue, ms] of Map.groupBy(l, (m) => m.langue)) {
     L.push(`## ${langue}`, "");
     for (const [cible, mc] of Map.groupBy(ms, (m) => m.cible)) {
       L.push(`**${cible}** (${mc.length}) : ${mc.map((m) => `${m.type === "hashtag" ? "#" : ""}${m.requete} *(${m.origine})*`).join(" · ")}`, "");
     }
+  }
+  if (exclus.length) {
+    L.push("## Retirés", "", "| Langue | Requête | Raison |", "|---|---|---|", ...exclus.map((e) => `| ${e.langue} | ${e.requete} | ${e.raison} |`), "");
   }
   mkdirSync(cheminsBanc(COMPTE).rapportsDir, { recursive: true });
   writeFileSync(FICHIERS.listeMd, L.join("\n"));
