@@ -3,7 +3,7 @@ import { test } from "node:test";
 
 import {
   AUCUNE, accord, candidatsDepuisGagnants, consigneTri, coutSonde, echantillonStratifie, estSolide, expressionsDe,
-  fusionnerListes, hashtagsDe, planSondage, statsMotCle,
+  fusionnerListes, hashtagsDe, planSondage, statsMotCle, statutMotCle, appliquerSurveillanceSeule, rattacher,
 } from "./banc-motscles.mjs";
 import { aleatoire } from "./rejouer-criteres.mjs";
 
@@ -91,6 +91,23 @@ test("stats d'un mot-clé et seuil d'activité", () => {
   const tri = { 1: { cible: "langues" }, 2: { cible: "langues" }, 3: { cible: AUCUNE }, 4: { cible: "lecteurs" } };
   const s = statsMotCle(rs, tri, { maintenant, createursConnus: new Set(["connu"]) });
   assert.deepEqual([s.partPertinente, s.parCible.langues, s.partRecente, s.partCarrousels, s.nouveauxCreateurs], [0.75, 0.5, 0.75, 0.25, 2]);
-  assert.equal(estSolide(s, "langues"), true);
-  assert.equal(estSolide(s, "lecteurs"), false);
+  assert.deepEqual(s.nouveauxParCible, { langues: 1, [AUCUNE]: 1, lecteurs: 1 });
+  const seuils = { actif: { part_cible_min: 0.3, nouveaux_createurs_min: 1 }, part_surveille_min: 0.1 };
+  assert.equal(estSolide(s, "langues", seuils), true);
+  assert.equal(statutMotCle(s, "lecteurs", { ...seuils, actif: { part_cible_min: 0.3, nouveaux_createurs_min: 2 } }), "surveille");
+  assert.equal(statutMotCle(s, "culture-g", seuils), "retire");
+});
+
+test("rattachement : la cible où tombent les résultats, si elle rend le mot-clé actif", () => {
+  const seuils = { actif: { part_cible_min: 0.3, nouveaux_createurs_min: 2 }, part_surveille_min: 0.1 };
+  const s = { parCible: { etudiants: 0.9, lecteurs: 0.05, [AUCUNE]: 0.05 }, nouveauxParCible: { etudiants: 12 } };
+  assert.deepEqual(rattacher(s, "lecteurs", seuils), { cible: "etudiants", statut: "actif", part: 0.9 });
+  assert.deepEqual(rattacher({ ...s, nouveauxParCible: { etudiants: 1 } }, "lecteurs", seuils), { cible: "lecteurs", statut: "retire", part: 0.05 });
+  assert.equal(rattacher(s, "lecteurs", seuils, new Set(["lecteurs", "langues"])).cible, "lecteurs");
+});
+
+test("surveillance seule : au plus `max` mots-clés, le meilleur de chaque langue d'abord", () => {
+  const m = (langue, requete, part, statut = "actif") => ({ langue, cible: "enregistreurs", requete, part, statut });
+  const out = appliquerSurveillanceSeule([m("en", "a", 0.5), m("en", "b", 0.45), m("en", "c", 0.25), m("fr", "d", 0.12, "surveille"), m("fr", "e", 0.05, "retire"), { langue: "fr", cible: "langues", requete: "x", part: 0.9, statut: "actif" }], { enregistreurs: { max: 3 } });
+  assert.deepEqual(out.map((x) => `${x.requete}:${x.statut}`), ["a:surveille", "b:surveille", "c:retire", "d:surveille", "e:retire", "x:actif"]);
 });

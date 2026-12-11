@@ -1,0 +1,245 @@
+# Statut des mots-clés à l'issue du banc d'essai, point de départ de la découverte quotidienne.
+# Généré par moteur/outils/banc-motscles.mjs rapport : ne pas modifier à la main (changer mots-cles.yaml ou les
+# seuils de veille.yaml, puis relancer rapport).
+fr:
+  langues:
+    - requete: retenir vocabulaire anglais
+      type: motcle
+      statut: actif
+      part_cible: 0.9
+    - requete: apprendre vocabulaire anglais
+      type: motcle
+      statut: actif
+      part_cible: 1
+    - requete: mémoriser des mots
+      type: motcle
+      statut: actif
+      part_cible: 0.63
+    - requete: vocabulaire espagnol
+      type: motcle
+      statut: actif
+      part_cible: 0.85
+    - requete: apprendre une langue seul
+      type: motcle
+      statut: actif
+      part_cible: 0.8
+    - requete: anki vocabulaire
+      type: motcle
+      statut: surveille
+      part_cible: 0.2
+    - requete: j'oublie mon vocabulaire
+      type: motcle
+      statut: actif
+      part_cible: 0.5
+    - requete: expressions anglaises à connaître
+      type: motcle
+      statut: actif
+      part_cible: 0.79
+    - requete: anglaisfacile
+      type: hashtag
+      statut: actif
+      part_cible: 0.9
+    - requete: anglais
+      type: hashtag
+      statut: actif
+      part_cible: 0.95
+    - requete: apprendrelanglais
+      type: hashtag
+      statut: actif
+      part_cible: 0.8
+  lecteurs:
+    - requete: retenir ce que je lis
+      type: motcle
+      statut: actif
+      part_cible: 0.58
+    - requete: se souvenir des livres
+      type: motcle
+      statut: actif
+      part_cible: 0.7
+    - requete: notes de lecture
+      type: motcle
+      statut: actif
+      part_cible: 0.35
+    - requete: lire et retenir
+      type: motcle
+      statut: actif
+      part_cible: 0.5
+    - requete: retenir un podcast
+      type: motcle
+      statut: retire
+      part_cible: 0
+    - requete: j'oublie les livres que je lis
+      type: motcle
+      statut: actif
+      part_cible: 0.5
+  enregistreurs:
+    - requete: vidéos enregistrées jamais regardées
+      type: motcle
+      statut: retire
+      part_cible: 0.11
+    - requete: second cerveau
+      type: motcle
+      statut: retire
+      part_cible: 0
+    - requete: se former seul
+      type: motcle
+      statut: retire
+      part_cible: 0
+    - requete: apprendre avec chatgpt
+      type: motcle
+      statut: retire
+      part_cible: 0
+    - requete: apprendre à coder retenir
+      type: motcle
+      statut: retire
+      part_cible: 0
+    - requete: j'enregistre et je regarde jamais
+      type: motcle
+      statut: surveille
+      part_cible: 0.12
+    - requete: apprendresurtiktok
+      type: hashtag
+      statut: retire
+      part_cible: 0
+  etudiants:
+    - requete: méthode de révision efficace
+      type: motcle
+      statut: actif
+      part_cible: 1
+    - requete: astuces pour retenir ses cours
+      type: motcle
+      statut: actif
+      part_cible: 0.65
+    - requete: revision
+      type: hashtag
+      statut: surveille
+      part_cible: 0.21
+    - requete: retenir un tuto
+      type: motcle
+      statut: actif
+      part_cible: 0.63
+      cible_visee: enregistreurs
+    - requete: etudiant
+      type: hashtag
+      statut: retire
+      part_cible: 0.05
+    - requete: fiche de lecture méthode
+      type: motcle
+      statut: actif
+      part_cible: 0.65
+      cible_visee: lecteurs
+    - requete: prise de note
+      type: motcle
+      statut: actif
+      part_cible: 0.95
+      cible_visee: lecteurs
+    - requete: outils pour apprendre seul
+      type: motcle
+      statut: actif
+      part_cible: 0.45
+      cible_visee: enregistreurs
+  culture-g:
+    - requete: le saviez-vous
+      type: motcle
+      statut: actif
+      part_cible: 0.7
+    - requete: cultureg
+      type: hashtag
+      statut: actif
+      part_cible: 0.89
+    - requete: culturegenerale
+      type: hashtag
+      statut: actif
+      part_cible: 0.89
+    - requete: questions de culture
+      type: motcle
+      statut: actif
+      part_cible: 0.95
+en:
+  langues:
+    - requete: remember vocabulary
+      type: motcle
+      statut: actif
+      part_cible: 0.68
+    - requete: memorize vocabulary fast
+      type: motcle
+      statut: actif
+      part_cible: 0.7
+    - requete: language learning vocabulary tips
+      type: motcle
+      statut: actif
+      part_cible: 0.8
+    - requete: anki language learning
+      type: motcle
+      statut: actif
+      part_cible: 0.8
+    - requete: spaced repetition language
+      type: motcle
+      statut: actif
+      part_cible: 0.6
+    - requete: learn spanish vocabulary
+      type: motcle
+      statut: actif
+      part_cible: 0.95
+    - requete: i keep forgetting words
+      type: motcle
+      statut: surveille
+      part_cible: 0.2
+  lecteurs:
+    - requete: remember what you read
+      type: motcle
+      statut: actif
+      part_cible: 0.67
+    - requete: reading retention
+      type: motcle
+      statut: actif
+      part_cible: 0.7
+    - requete: how to take book notes
+      type: motcle
+      statut: actif
+      part_cible: 0.5
+    - requete: remember books you read
+      type: motcle
+      statut: actif
+      part_cible: 0.72
+    - requete: remember podcasts
+      type: motcle
+      statut: retire
+      part_cible: 0
+    - requete: reading notes system
+      type: motcle
+      statut: surveille
+      part_cible: 0.25
+    - requete: i forget everything i read
+      type: motcle
+      statut: actif
+      part_cible: 0.63
+  enregistreurs:
+    - requete: tutorial hell
+      type: motcle
+      statut: retire
+      part_cible: 0.25
+    - requete: second brain
+      type: motcle
+      statut: retire
+      part_cible: 0
+    - requete: learn from youtube
+      type: motcle
+      statut: retire
+      part_cible: 0
+    - requete: learning with chatgpt
+      type: motcle
+      statut: retire
+      part_cible: 0
+    - requete: saved videos never watch
+      type: motcle
+      statut: surveille
+      part_cible: 0.5
+    - requete: learn to code retention
+      type: motcle
+      statut: retire
+      part_cible: 0
+    - requete: i save everything and never watch it
+      type: motcle
+      statut: surveille
+      part_cible: 0.45

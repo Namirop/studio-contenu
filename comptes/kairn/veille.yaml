@@ -126,6 +126,14 @@ tiktok:
 # Découverte par mots-clés (moteur/outils/banc-motscles.mjs trier) : consigne de tri par cible, qui remplace
 # son public dans la consigne du modèle. Écrite d'après la validation de Romain sur 60 résultats (11/12/2026).
 decouverte:
+  # Mot-clé actif : part de ses résultats dans la cible visée, et créateurs jamais vus parmi ces résultats
+  # (décision de Romain du 11/12/2026 : pas de condition d'âge, la recherche rend surtout des vidéos anciennes).
+  # Sous `part_surveille_min`, il est retiré ; entre les deux, surveillé.
+  actif: { part_cible_min: 0.3, nouveaux_createurs_min: 3 }
+  part_surveille_min: 0.1
+  # Cibles où la recherche ramène peu de matière : leurs mots-clés restent au plus surveillés, `max` par cible
+  # (le meilleur de chaque langue d'abord). L'inspiration de ces cibles vient des comptes suivis et de nos stats.
+  surveillance_seule: { enregistreurs: { max: 3 } }
   consignes_cibles:
     langues: >-
       des francophones (ou anglophones pour un lot anglais) qui apprennent une langue étrangère :

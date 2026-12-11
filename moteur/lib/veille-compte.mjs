@@ -13,6 +13,9 @@ import { cheminsCompte } from "./chemins.mjs";
 const Pays = z.string().regex(/^[A-Z]{2}$/);
 const Texte = z.string().min(1);
 
+const Part = z.number().min(0).max(1);
+const Cible = z.string().regex(/^[a-z][a-z0-9-]*$/);
+
 /** Sections de la veille lues ici ; les autres (carrousels, gagnants) ont leur propre lecteur. */
 export const SchemaVeilleCompte = z.object({
   niche: z.strictObject({ domaine: Texte, sujet_commentaires: Texte, exemples_douleurs: Texte }),
@@ -30,7 +33,12 @@ export const SchemaVeilleCompte = z.object({
     comptes: z.array(z.string().regex(/^[^@\s]+$/, "compte sans @ ni espace")),
   }),
   // Découverte par mots-clés (outils/banc-motscles.mjs) : consigne de tri par cible, à la place de son public.
-  decouverte: z.strictObject({ consignes_cibles: z.record(z.string().regex(/^[a-z][a-z0-9-]*$/), Texte).default({}) }).optional(),
+  decouverte: z.strictObject({
+    actif: z.strictObject({ part_cible_min: Part, nouveaux_createurs_min: z.number().int().nonnegative() }),
+    part_surveille_min: Part,
+    surveillance_seule: z.record(Cible, z.strictObject({ max: z.number().int().positive() })).default({}),
+    consignes_cibles: z.record(Cible, Texte).default({}),
+  }).optional(),
 });
 
 /** Veille d'un compte, validée ; une section absente ou invalide arrête la veille avec la liste des écarts. */

@@ -7,7 +7,8 @@
 //   node outils/banc-motscles.mjs liste                 liste complète par langue et cible (gratuit)
 //   node outils/banc-motscles.mjs sonder [--lancer]     dry-run chiffré par défaut ; --lancer dépense (Apify)
 //   node outils/banc-motscles.mjs trier                 tri par cible des résultats, par `claude -p` (0 $)
-//   node outils/banc-motscles.mjs echantillon [--n 60]  tableau à remplir par Romain (tableur-banc.py)
+//   node outils/banc-motscles.mjs echantillon [--n 60] [--sortie echantillon-2.json]  tableau à remplir par Romain
+//     (tableur-banc.py) ; un nouvel échantillon exclut les résultats des échantillons déjà jugés
 //   node outils/banc-motscles.mjs comparer <avis.json>  accord entre Romain et le tri du modèle
 //   node outils/banc-motscles.mjs rapport               rapport par mot-clé et recommandation
 //
@@ -178,7 +179,7 @@ export function accord(avis, tri) {
 
 /**
  * Statistiques d'un mot-clé : résultats, part pertinente par cible, part de moins de 30 jours, part de carrousels,
- * créateurs jamais vus (ni dans `createursConnus`). Pur.
+ * créateurs jamais vus (ni dans `createursConnus`), en tout et par cible. Pur.
  */
 export function statsMotCle(resultats, tri, { maintenant, createursConnus }) {
   const n = resultats.length;
@@ -193,12 +194,52 @@ export function statsMotCle(resultats, tri, { maintenant, createursConnus }) {
     partRecente: n ? recents / n : null,
     partCarrousels: n ? resultats.filter((r) => r.format === "carrousel").length / n : null,
     nouveauxCreateurs: [...createurs].filter((c) => !createursConnus.has(c)).length,
+    nouveauxParCible: Object.fromEntries([...Map.groupBy(resultats.filter((r) => tri[r.id]), (r) => tri[r.id].cible)]
+      .map(([c, rs]) => [c, new Set(rs.map((r) => r.annonceur.replace(/^@/, ""))).size - new Set(rs.map((r) => r.annonceur.replace(/^@/, "")).filter((a) => createursConnus.has(a))).size])),
   };
 }
 
-/** Mot-clé actif pour sa cible : assez de résultats dans la cible visée et assez de récents. Pur. */
-export const estSolide = (s, cible, { partCibleMin = 0.3, partRecenteMin = 0.2 } = {}) =>
-  (s.parCible[cible] ?? 0) >= partCibleMin && (s.partRecente ?? 0) >= partRecenteMin;
+/**
+ * Statut d'un mot-clé pour sa cible (PLAN-2026-12 §6.5) : « actif » si assez de résultats dans la cible et assez
+ * de créateurs jamais vus parmi eux, « retire » sous `partSurveilleMin`, « surveille » entre les deux. Pur.
+ * `seuils` : section `decouverte` de veille.yaml.
+ */
+export function statutMotCle(s, cible, seuils) {
+  const part = s.parCible[cible] ?? 0;
+  if (part < seuils.part_surveille_min) return "retire";
+  return part >= seuils.actif.part_cible_min && (s.nouveauxParCible?.[cible] ?? 0) >= seuils.actif.nouveaux_createurs_min ? "actif" : "surveille";
+}
+
+export const estSolide = (s, cible, seuils) => statutMotCle(s, cible, seuils) === "actif";
+
+/**
+ * Cible de rattachement d'un mot-clé : sa cible visée s'il y est actif, sinon la cible (hors « aucune ») où tombent
+ * le plus de ses résultats si elle l'y rend actif ; à défaut la cible visée. `cibles` : cibles ouvertes dans la langue
+ * du mot-clé (une case qui n'existe pas n'en reçoit pas). Rend { cible, statut, part }. Pur.
+ */
+export function rattacher(s, cibleVisee, seuils, cibles = null) {
+  const vise = { cible: cibleVisee, statut: statutMotCle(s, cibleVisee, seuils), part: s.parCible[cibleVisee] ?? 0 };
+  if (vise.statut === "actif") return vise;
+  const [meilleure] = Object.entries(s.parCible).filter(([c]) => c !== AUCUNE && c !== cibleVisee && (!cibles || cibles.has(c))).sort((a, b) => b[1] - a[1]);
+  if (meilleure && statutMotCle(s, meilleure[0], seuils) === "actif") return { cible: meilleure[0], statut: "actif", part: meilleure[1] };
+  return vise;
+}
+
+/**
+ * Cibles en surveillance seule : leurs mots-clés plafonnés à « surveille », et seulement les `max` meilleurs par part
+ * dans la cible (le meilleur de chaque langue d'abord) ; les autres sont retirés. `mots` : [{ langue, cible, requete,
+ * part, statut }]. Rend la liste avec les statuts corrigés. Pur.
+ */
+export function appliquerSurveillanceSeule(mots, surveillanceSeule = {}) {
+  const out = mots.map((m) => ({ ...m }));
+  for (const [cible, { max }] of Object.entries(surveillanceSeule)) {
+    const siens = out.filter((m) => m.cible === cible && m.statut !== "retire").sort((a, b) => b.part - a.part);
+    const meilleursParLangue = [...Map.groupBy(siens, (m) => m.langue).values()].map((l) => l[0]);
+    const gardes = new Set([...meilleursParLangue, ...siens].filter((m, i, l) => l.indexOf(m) === i).slice(0, max));
+    for (const m of out.filter((x) => x.cible === cible)) m.statut = gardes.has(m) ? "surveille" : "retire";
+  }
+  return out;
+}
 
 // ---------------------------------------------------------------------------------------------
 // Lecture, écriture, appels (impur)
@@ -216,6 +257,7 @@ const FICHIERS = {
   tri: join(DOSSIER, "tri.json"),
   echantillon: join(DOSSIER, "echantillon.json"),
   accord: join(DOSSIER, "accord.json"),
+  valides: join(cheminsBanc(COMPTE).dir, "mots-cles-valides.yaml"),
 };
 
 function gagnantsCollectes(dataDir) {
@@ -339,31 +381,43 @@ function createursConnus(dataDir) {
 }
 
 function ecrireRapport(dataDir) {
-  const resultats = lireJson(FICHIERS.resultats, []);
+  const retenus = new Map(liste().map((m) => [`${m.langue}|${m.requete}`, m]));
+  // Un mot-clé exclu après le sondage (exclus de mots-cles.yaml) sort du rapport et de la découverte.
+  const resultats = lireJson(FICHIERS.resultats, []).filter((r) => retenus.has(`${r.langue}|${r.motcle}`));
   if (!resultats.length) throw new Error("aucun résultat de sondage : rien à rapporter");
   const tri = lireJson(FICHIERS.tri, {});
+  const seuils = lireVeilleCompte(COMPTE).decouverte;
+  if (!seuils) throw new Error("section decouverte absente de veille.yaml : seuils du statut des mots-clés inconnus");
   const connus = createursConnus(dataDir);
   const maintenant = Date.now();
   const pc = (x) => (x == null ? "—" : `${Math.round(x * 100)} %`);
+  let mots = [];
+  for (const [cle, rm] of Map.groupBy(resultats, (r) => `${r.langue}|${r.cibleVisee}|${r.motcle}`)) {
+    const [langue, cible, requete] = cle.split("|");
+    const st = statsMotCle(rm, tri, { maintenant, createursConnus: connus });
+    const r = rattacher(st, cible, seuils, new Set([...retenus.values()].filter((m) => m.langue === langue).map((m) => m.cible)));
+    mots.push({ langue, cible: r.cible, cibleVisee: cible, requete, type: retenus.get(`${langue}|${requete}`).type, st, part: r.part, statut: r.statut });
+  }
+  mots = appliquerSurveillanceSeule(mots, seuils.surveillance_seule);
   const L = ["---", "role: Rapport du banc d'essai des mots-clés (régénéré par moteur/outils/banc-motscles.mjs rapport).", "---", "", "# Banc d'essai des mots-clés — rapport", ""];
-  const solides = new Map();
-  for (const [cle, rs] of Map.groupBy(resultats, (r) => `${r.langue}|${r.cibleVisee}`)) {
-    const [langue, cible] = cle.split("|");
-    L.push(`## ${langue} / ${cible}`, "", "| Mot-clé | Résultats | Dans la cible visée | Pertinents (toutes cibles) | Moins de 30 j | Carrousels | Créateurs jamais vus | Actif |", "|---|--:|--:|--:|--:|--:|--:|---|");
-    for (const [motcle, rm] of Map.groupBy(rs, (r) => r.motcle)) {
-      const st = statsMotCle(rm, tri, { maintenant, createursConnus: connus });
-      const ok = estSolide(st, cible);
-      if (ok) (solides.get(cle) ?? solides.set(cle, []).get(cle)).push(motcle);
-      L.push(`| ${motcle} | ${st.n} | ${pc(st.parCible[cible])} | ${pc(st.partPertinente)} | ${pc(st.partRecente)} | ${pc(st.partCarrousels)} | ${st.nouveauxCreateurs} | ${ok ? "oui" : "non"} |`);
-    }
+  const a = lireJson(FICHIERS.accord);
+  if (a) L.push(`Tri par cible validé sur ${a.n} résultats jamais vus, jugés par Romain : accord ${pc(a.strict)} sur sa cible prioritaire, ${pc(a.souple)} sur l'une de ses cibles, ${pc(a.surs.strict)} sur les ${a.surs.n} lignes où il était sûr.`, "");
+  L.push("Un mot-clé qui n'est pas actif dans sa cible visée est rattaché à la cible où tombent le plus de ses résultats, s'il y est actif (signalé « visé : … »).", "");
+  L.push(`Statut (veille.yaml, decouverte) : **actif** si au moins ${pc(seuils.actif.part_cible_min)} des résultats sont dans la cible visée et au moins ${seuils.actif.nouveaux_createurs_min} créateurs jamais vus parmi eux ; **retiré** sous ${pc(seuils.part_surveille_min)} ; **surveillé** entre les deux. Cibles en surveillance seule : ${Object.entries(seuils.surveillance_seule).map(([c, { max }]) => `${c} (${max} mots-clés au plus)`).join(", ") || "aucune"}. L'âge des résultats est donné pour information.`, "");
+  const cases = [...Map.groupBy(mots, (m) => `${m.langue} / ${m.cible}`)];
+  const faibles = cases.filter(([, ms]) => ms.filter((m) => m.statut === "actif").length < 2).map(([c]) => c);
+  L.push(`**Cases avec moins de 2 mots-clés actifs** : ${faibles.join(", ") || "aucune"}.`, "");
+  for (const [c, ms] of cases) {
+    L.push(`## ${c}`, "", "| Mot-clé | Résultats | Dans la cible | Créateurs jamais vus dans la cible | Pertinents (toutes cibles) | Moins de 30 j | Statut |", "|---|--:|--:|--:|--:|--:|---|");
+    for (const m of ms.sort((x, y) => y.part - x.part)) L.push(`| ${m.type === "hashtag" ? "#" : ""}${m.requete}${m.cible !== m.cibleVisee ? ` (visé : ${m.cibleVisee})` : ""} | ${m.st.n} | ${pc(m.part)} | ${m.st.nouveauxParCible[m.cible] ?? 0} | ${pc(m.st.partPertinente)} | ${pc(m.st.partRecente)} | ${m.statut} |`);
     L.push("");
   }
-  const cases = [...new Set(resultats.map((r) => `${r.langue}|${r.cibleVisee}`))];
-  const faibles = cases.filter((c) => (solides.get(c) ?? []).length < 2);
-  const a = lireJson(FICHIERS.accord);
-  const validation = a ? [`Tri par cible validé sur ${a.n} résultats jugés par Romain : accord ${pc(a.strict)} sur sa cible prioritaire, ${pc(a.souple)} sur l'une de ses cibles, ${pc(a.surs.strict)} sur les ${a.surs.n} lignes où il était sûr.`, ""] : [];
-  L.splice(6, 0, ...validation, "Actif : au moins 30 % des résultats dans la cible visée et au moins 20 % de moins de 30 jours.", "", `**Cibles qui manquent de mots-clés solides (moins de 2)** : ${faibles.map((c) => c.replace("|", " / ")).join(", ") || "aucune"}.`, "");
   writeFileSync(FICHIERS.rapportMd, L.join("\n"));
+  // Point de départ de la découverte quotidienne (moteur/sources/decouverte.mjs) : statut de chaque mot-clé sondé.
+  const valides = {};
+  for (const m of mots) ((valides[m.langue] ??= {})[m.cible] ??= []).push({ requete: m.requete, type: m.type, statut: m.statut, part_cible: Math.round(m.part * 100) / 100, ...(m.cible !== m.cibleVisee ? { cible_visee: m.cibleVisee } : {}) });
+  writeFileSync(FICHIERS.valides, `# Statut des mots-clés à l'issue du banc d'essai, point de départ de la découverte quotidienne.\n# Généré par moteur/outils/banc-motscles.mjs rapport : ne pas modifier à la main (changer mots-cles.yaml ou les\n# seuils de veille.yaml, puis relancer rapport).\n${stringify(valides)}`);
+  return mots;
 }
 
 export async function principal(args = process.argv.slice(2)) {
@@ -383,11 +437,13 @@ export async function principal(args = process.argv.slice(2)) {
   } else if (commande === "trier") {
     await trier();
   } else if (commande === "echantillon") {
-    const resultats = lireJson(FICHIERS.resultats, []);
+    const sortie = join(DOSSIER, opt("--sortie", "echantillon.json"));
+    const dejaVus = new Set(readdirSync(DOSSIER).filter((f) => /^echantillon.*\.json$/.test(f) && join(DOSSIER, f) !== sortie).flatMap((f) => lireJson(join(DOSSIER, f)).map((e) => e.id)));
+    const resultats = lireJson(FICHIERS.resultats, []).filter((r) => !dejaVus.has(r.id));
     const ech = echantillonStratifie(resultats, lireJson(FICHIERS.tri, {}), Number(opt("--n", "60")), aleatoire(Number(opt("--graine", "2026"))));
-    ecrireJson(FICHIERS.echantillon, ech.map((r) => ({ id: r.id, lien: r.lien, createur: r.annonceur, legende: r.texte, motcle: r.motcle })));
+    ecrireJson(sortie, ech.map((r) => ({ id: r.id, lien: r.lien, createur: r.annonceur, legende: r.texte, motcle: r.motcle })));
     const cibles = [...Object.keys(lireCompte(COMPTE).cibles), AUCUNE].join(",");
-    console.log(`${ech.length} résultats → ${FICHIERS.echantillon}\ntableur : python outils/tableur-banc.py ecrire ${FICHIERS.echantillon} <xlsx> ${cibles}`);
+    console.log(`${ech.length} résultats (${dejaVus.size} déjà jugés exclus) → ${sortie}\ntableur : python outils/tableur-banc.py ecrire ${sortie} <xlsx> ${cibles}`);
   } else if (commande === "comparer") {
     const avis = lireJson(args[1]);
     const tri = Object.fromEntries(Object.entries(lireJson(FICHIERS.tri, {})).map(([id, t]) => [id, t.cible]));
@@ -395,8 +451,9 @@ export async function principal(args = process.argv.slice(2)) {
     ecrireJson(FICHIERS.accord, a);
     console.log(JSON.stringify(a, null, 1));
   } else if (commande === "rapport") {
-    ecrireRapport(dataDir);
-    console.log(`Rapport → ${FICHIERS.rapportMd}`);
+    const mots = ecrireRapport(dataDir);
+    const n = (s) => mots.filter((m) => m.statut === s).length;
+    console.log(`Rapport → ${FICHIERS.rapportMd}\n${n("actif")} actifs, ${n("surveille")} surveillés, ${n("retire")} retirés → ${FICHIERS.valides}`);
   } else {
     console.log("commandes : extraire, liste, sonder [--lancer], trier, echantillon, comparer <avis.json>, rapport");
   }

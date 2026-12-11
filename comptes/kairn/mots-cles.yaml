@@ -88,4 +88,7 @@ exclus:
   - { langue: fr, requete: conseils étudiants, raison: trop générique, plafond }
   - { langue: fr, requete: routine de révision, raison: proche des autres }
   - { langue: fr, requete: culture générale, raison: doublon du hashtag }
+  # Après le sondage (11/12/2026) : l'actor ne filtre pas la langue, ces hashtags ramènent surtout d'autres langues.
+  - { langue: fr, requete: "#quiz", raison: international, autres langues }
+  - { langue: fr, requete: "#studytok", raison: anglophone, aucun pertinent }
   - { langue: fr, requete: "#histoire", raison: discipline trop large }
