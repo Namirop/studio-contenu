@@ -17,7 +17,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { chromium, type Page } from "@playwright/test";
-import { BASE_URL } from "@/scripts/assets/config";
+import { URL_DE_L_APPLICATION as BASE_URL } from "@/scripts/assets/config";
 import { cookiesDeSession } from "@/scripts/assets/session";
 
 const TEXTE = process.argv[3] ?? "« I'm rooting for you » veut dire « je te soutiens ».";

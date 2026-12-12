@@ -9,7 +9,7 @@
 import "dotenv/config";
 import path from "node:path";
 import { chromium } from "@playwright/test";
-import { BASE_URL } from "@/scripts/assets/config";
+import { URL_DE_L_APPLICATION as BASE_URL } from "@/scripts/assets/config";
 import { cookiesDeSession } from "@/scripts/assets/session";
 
 const SORTIE = path.resolve(process.argv[2] ?? "question.png");

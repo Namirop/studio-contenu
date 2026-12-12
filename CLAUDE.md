@@ -63,8 +63,8 @@ Les niveaux des familles viennent de vidéos françaises : ils ne s'appliquent p
 
 Flux : `rediger` → relecture de Romain (texte, et `sources.md` pour le type science) → `images` → revue de
 `planche.html` → `remplacer` si besoin. Le texte anglais s'écrit en anglais, jamais traduit du français.
-La slide produit montre des captures de l'app : la banque d'assets est à refaire après la refonte de l'UI
-(rappel dans `CLAUDE.local.md`).
+La slide produit montre une capture de l'app, choisie par cible et par langue dans `comptes/kairn/regles/produit.yaml`.
+La banque (captures et vidéos) a été refaite le 12/12/2026 : `donnees/assets/kairn/manifest.json`.
 
 ## Git
 

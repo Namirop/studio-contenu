@@ -25,3 +25,5 @@ role: Une ligne par reste à faire hors du plan de décembre ; une ligne supprim
   « Mots-clés sans gagnant depuis 14 jours » du bilan hebdomadaire.
 - `kairn/polices/` reste dans `kairn/` : `montage/planche-rendu.py` le lit en dur. Il rejoint
   `donnees/medias/` avec le montage (étape H, lot 4).
+- Banque d'assets Kairn : reprendre les quatre captures de la landing (`commun-*-landing-*`) quand Romain aura corrigé
+  sa version mobile dans l'app. Les images du README de l'app (`docs/images/`) datent d'avant la refonte de l'UI.

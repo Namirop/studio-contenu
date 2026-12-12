@@ -215,7 +215,7 @@ au registre en « prévu » et écrit la planche du bloc. Rien n'est publié.
   capture (la question cadrée, lue dans `donnees/assets/kairn/`) dans `comptes/kairn/regles/produit.yaml`,
   `slide_produit`, par langue et remplaçables par cible. `--produit 3|4` (type science) choisit la position pour ce
   carrousel. Les références d'un carrousel science sont dans `slides.json` et dans la légende, pas sur les slides.
-- Banque de captures : générée depuis le dépôt de l'app (script `assets:captures` de l'app, voir son
+- Banque de captures et de vidéos : générée depuis le dépôt de l'app (`assets:captures`, `assets:videos`, voir son
   `scripts/assets/README.md`), à plat en `<cible>-<langue>-<ecran>-<appareil>.png`, décrite par
   `donnees/assets/kairn/manifest.json` ; un dépôt par cible et par langue.
 - Couleurs et polices de la DA : `node moteur/carrousels/scripts/aligner-jetons.mjs [--ecrire]` les relit dans le code
