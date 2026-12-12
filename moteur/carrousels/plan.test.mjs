@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { analyserSujet, consignePlan, controlerPlan, lireCycle, lireSujet, postDuCycle, reglagesDuPlan } from "./plan.mjs";
+import { analyserSujet, consignePlan, controlerPlan, lireCycle, mentionSuite, lireSujet, postDuCycle, reglagesDuPlan } from "./plan.mjs";
 import { redigerCarrousel } from "./redaction.mjs";
 import { lireLangue } from "./langue.mjs";
 import { lireCompte } from "../lib/compte.mjs";
@@ -41,6 +41,7 @@ test("L1 : couvertures mot pour mot, sans guillemets, points dans l'ordre avec l
   assert.deepEqual(s.points.map((p) => p.refs), [["karpicke-roediger-2008"], ["kornell-2009", "cepeda-2006"], ["tinkham-1993", "waring-1997"], ["rawson-dunlosky-2011"]]);
   assert.match(s.points[0].fr, /^Relire ta liste/);
   assert.equal(lireSujet("L10").suite, "L1");
+  assert.deepEqual([mentionSuite(lireSujet("L10")), mentionSuite(s)], ["Pt. 2", undefined]);
   assert.throws(() => lireSujet("Z9"), /Z9 absent du plan/);
 });
 

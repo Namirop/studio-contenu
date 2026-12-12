@@ -1,0 +1,23 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { join } from "node:path";
+import { dossierPost, ecarts, postsDuBloc } from "./livrer.mjs";
+import { lireCycle } from "../carrousels/plan.mjs";
+
+test("postsDuBloc : un post par canal, position produit du jour, condition gardée", () => {
+  const cal = lireCycle("1");
+  const b1 = postsDuBloc(cal, 1);
+  assert.equal(b1.length, 40); // 5 jours × 4 posts × 2 canaux
+  const p = b1.find((x) => x.sujet === "L1");
+  assert.deepEqual([p.date, p.canal, p.heure, p.produit, p.plateforme], ["2026-12-14", "tiktok-fr", "14:00", 4, "tiktok"]);
+  assert.equal(dossierPost(p), join("2026-12-14", "tiktok-fr-14h00"));
+  assert.deepEqual([...new Set(b1.filter((x) => x.si).map((x) => x.sujet))], ["R9"]);
+});
+
+test("ecarts : couverture, position produit, cible et nombre d'images comparés au calendrier", () => {
+  const c = { cible: "langues", slides: [{ type: "couverture", titre: ["Un", "titre"] }, { type: "mecanisme" }, { type: "produit" }, { type: "fin" }] };
+  const post = { plateforme: "tiktok", cible: "langues", produit: 3 };
+  assert.deepEqual(ecarts(c, post, "Un titre", 4), []);
+  const e = ecarts(c, { ...post, produit: 4, cible: "lecteurs" }, "Autre titre", 3).join("\n");
+  for (const motif of [/au lieu de « Autre titre »/, /slide produit en 3/, /cible langues/, /3 image\(s\) tiktok pour 4 slides/]) assert.match(e, motif);
+});

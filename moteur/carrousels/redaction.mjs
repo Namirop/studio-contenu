@@ -19,7 +19,7 @@ import { cheminsCompte } from "../lib/chemins.mjs";
 import { cibleDuCompte, hashtagsCible, imagesAEviter } from "../lib/compte.mjs";
 import { appelCli, cliDisponible, conversationEnConsigne } from "../lib/claude-cli.mjs";
 import { slideProduit } from "../lib/produit.mjs";
-import { RENVOI_PLAN, consignePlan, controlerPlan } from "./plan.mjs";
+import { RENVOI_PLAN, consignePlan, controlerPlan, mentionSuite } from "./plan.mjs";
 
 const C = cheminsCompte("kairn");
 
@@ -230,6 +230,7 @@ function analyser(texte, { langue, type, racine, cible = null, positionProduit =
   if (plan) { parse.plan = plan.id; parse.couverture_type = plan.couvertures[langue.code].type; }
   if (positionProduit) parse.produit_position = positionProduit; // relue par le contrôle et le registre
   if (cible) parse.cible = cible; // identifiant de compte.yaml : relu au rendu et au contrôle (slide produit)
+  if (plan && parse.slides?.[0]) parse.slides[0].suite = mentionSuite(plan);
   const carrousel = validerCarrousel(parse);
   const fin = carrousel.slides.at(-1);
   if (fin?.type === "fin") fin.lien = langue.lien; // le lien vient de la langue, jamais du modèle

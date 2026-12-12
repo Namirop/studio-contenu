@@ -3,16 +3,18 @@
 // (docs.openverse.org/terms_of_service.html) : respecter les limites annoncées dans les en-têtes (100 requêtes
 // par minute, 1 000 par jour sans clé), ne pas aspirer le catalogue, vérifier soi-même la licence de chaque
 // image. On ne demande donc que le domaine public et CC0 (usage commercial, sans crédit obligatoire) ; le lien
-// vers la page d'origine reste dans credits.txt. Wikimedia est écarté : commons.mjs l'interroge directement.
+// vers la page d'origine reste dans credits.txt. Une seule collection, StockSnap (vraies photos, toutes en CC0) :
+// les CC0 de Flickr sont pleines d'images générées par IA, interdites sur les carrousels.
 
 import { USER_AGENT } from "./commons.mjs";
 
 const LICENCES = ["cc0", "pdm"];
+const SOURCE = "stocksnap";
 const LARGEUR_MIN = 900;
 
 /** Normalise un résultat Openverse dans la forme commune de images.mjs, ou null (licence, taille, source). */
 export function versCandidateOpenverse(r, requete) {
-  if (!LICENCES.includes(r.license) || r.mature || /wikimedia/.test(`${r.source} ${r.provider}`)) return null;
+  if (!LICENCES.includes(r.license) || r.mature || r.source !== SOURCE) return null;
   if ((r.width || 0) < LARGEUR_MIN || !r.url || !r.foreign_landing_url) return null;
   return {
     id: `openverse:${r.id}`,
@@ -34,7 +36,7 @@ export function versCandidateOpenverse(r, requete) {
 /** Recherche Openverse pour une requête (20 résultats au plus, plafond sans clé). */
 export async function openverse(requete, { perPage = 20 } = {}) {
   const url = new URL("https://api.openverse.org/v1/images/");
-  for (const [k, v] of Object.entries({ q: requete, license: LICENCES.join(","), category: "photograph", page_size: String(Math.min(perPage, 20)) })) url.searchParams.set(k, v);
+  for (const [k, v] of Object.entries({ q: requete, license: LICENCES.join(","), source: SOURCE, category: "photograph", page_size: String(Math.min(perPage, 20)) })) url.searchParams.set(k, v);
   const r = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
   if (!r.ok) throw new Error(`Openverse : HTTP ${r.status} ${r.statusText}`);
   return ((await r.json()).results || []).map((x) => versCandidateOpenverse(x, requete)).filter(Boolean);

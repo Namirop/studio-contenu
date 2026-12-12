@@ -5,14 +5,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { versCandidateOpenverse } from "./openverse.mjs";
 import { avecCache, requeteUnsplash } from "./recherches.mjs";
-import { requeteWikimedia } from "./commons.mjs";
+import { originalCommons, requeteWikimedia } from "./commons.mjs";
 
 const rep = (status, entetes = {}) => ({ status, headers: { get: (k) => entetes[k] ?? null } });
 
-test("Openverse : domaine public et CC0 seulement, photo assez large, Wikimedia écarté", () => {
+test("Openverse : domaine public et CC0 seulement, photo assez large, StockSnap seulement", () => {
   const base = { id: "a", license: "cc0", source: "stocksnap", provider: "stocksnap", width: 2000, height: 3000, url: "u", foreign_landing_url: "p", creator: "X", title: "Book" };
   assert.deepEqual([versCandidateOpenverse(base, "q").id, versCandidateOpenverse(base, "q").licence], ["openverse:a", "CC0"]);
-  for (const ecart of [{ license: "by-sa" }, { license: "by" }, { width: 400 }, { source: "wikimedia" }, { mature: true }]) assert.equal(versCandidateOpenverse({ ...base, ...ecart }, "q"), null);
+  for (const ecart of [{ license: "by-sa" }, { license: "by" }, { width: 400 }, { source: "flickr" }, { mature: true }]) assert.equal(versCandidateOpenverse({ ...base, ...ecart }, "q"), null);
 });
 
 test("cache des recherches : une requête déjà faite n'est pas refaite, un résultat vide n'est pas gardé", async () => {
@@ -47,4 +47,6 @@ test("quotas : Unsplash attend le retour du quota, Wikimedia respecte Retry-Afte
   assert.deepEqual(deux.map((x) => x.status), [200, 200]);
   assert.equal(max, 1);
   assert.ok(attentes.includes(7000));
+  assert.equal((await requeteWikimedia("c", { appel: async () => rep(429, { "retry-after": "600" }), pause: async () => {} })).status, 429);
+  assert.equal(originalCommons("https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Nom.jpg/1920px-Nom.jpg?utm=1"), "https://upload.wikimedia.org/wikipedia/commons/8/8a/Nom.jpg");
 });

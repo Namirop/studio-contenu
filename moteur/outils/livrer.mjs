@@ -1,0 +1,126 @@
+#!/usr/bin/env node
+// moteur/outils/livrer.mjs — prépare les carrousels d'un bloc du calendrier à programmer (npm run livrer -- …).
+//
+//   --bloc 1 [--cycle 1]   pour chaque post du bloc et chacun de ses canaux :
+//                          donnees/a-publier/cycle-01/<date>/<canal>-<heure>/ = 01.png… au format de la plateforme
+//                          et legende.txt ; post inscrit au registre en « prevu » (posts prevoir --sortie) s'il n'y est pas
+//   --a-blanc              contrôle et affiche, n'écrit rien
+//   --reserve T4           sujet de réserve : copié à côté du post conditionnel (`si` du calendrier), hors registre
+//
+// Un carrousel dont la couverture, la position produit ou le nombre d'images ne suit pas le calendrier arrête tout.
+// Écrit aussi planche-bloc-<n>.html : la couverture et la slide produit de chaque post. Ne publie rien.
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { cheminsCompte } from "../lib/chemins.mjs";
+import { lireCycle, lireSujet, texteCouverture } from "../carrousels/plan.mjs";
+import { estSlideProduit } from "../carrousels/gabarit.mjs";
+import { lireRegistre } from "../stats/registre.mjs";
+import { main as posts, versIso } from "../stats/posts.mjs";
+
+const COMPTE = "kairn";
+const dateIso = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d));
+
+/** Les posts d'un bloc, un par canal : { date, heure, canal, plateforme, langue, sujet, cible, couverture_type, hook, produit, bloc, si }. */
+export function postsDuBloc(cal, bloc) {
+  return (cal.jours ?? []).filter((j) => String(j.bloc) === String(bloc)).flatMap((j) =>
+    j.posts.flatMap((p) => p.canaux.map((canal) => ({
+      date: dateIso(j.date), heure: p.heure, canal, plateforme: canal.split("-")[0], langue: p.langue, sujet: p.sujet, cible: p.cible,
+      couverture_type: p.couverture_type, hook: p.hook, produit: p.produit ?? j.produit, bloc: String(j.bloc), si: p.si ?? null,
+    }))));
+}
+
+/** Sous-dossier d'un post : <date>/<canal>-<HHhMM> (pas de deux-points dans un nom de dossier Windows). */
+export const dossierPost = (p) => join(p.date, `${p.canal}-${p.heure.replace(":", "h")}`);
+
+/** Écarts entre un carrousel rendu et le post du calendrier (liste vide : conforme). `images` : nombre de PNG rendus. */
+export function ecarts(carrousel, post, couverture, images) {
+  const e = [];
+  if (texteCouverture(carrousel.slides[0].titre) !== texteCouverture(couverture)) e.push(`couverture « ${texteCouverture(carrousel.slides[0].titre)} » au lieu de « ${couverture} »`);
+  const position = carrousel.slides.findIndex(estSlideProduit) + 1;
+  if (position !== post.produit) e.push(`slide produit en ${position}, le calendrier la veut en ${post.produit}`);
+  if (carrousel.cible !== post.cible) e.push(`cible ${carrousel.cible} au lieu de ${post.cible}`);
+  if (images !== carrousel.slides.length) e.push(`${images} image(s) ${post.plateforme} pour ${carrousel.slides.length} slides`);
+  return e;
+}
+
+/** Dossier de sortie rendu pour un sujet du plan dans une langue (le plus récent s'il y en a plusieurs). */
+function sortieDe(sujet, langue) {
+  const base = join(cheminsCompte(COMPTE).sorties, langue);
+  const trouves = (existsSync(base) ? readdirSync(base) : []).filter((d) => {
+    const f = join(base, d, "slides.json");
+    return existsSync(f) && JSON.parse(readFileSync(f, "utf8")).plan === sujet;
+  }).sort();
+  return trouves.length ? join(base, trouves.at(-1)) : null;
+}
+
+const pngs = (d) => (existsSync(d) ? readdirSync(d).filter((f) => /^\d\d\.png$/.test(f)).sort() : []);
+
+function planche(posts, racine, bloc) {
+  const ech = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const vus = new Set();
+  const cartes = posts.filter((p) => { const k = `${p.sujet} ${p.langue}`; return vus.has(k) ? false : vus.add(k); }).map((p) => {
+    const d = dossierPost(p).split("\\").join("/");
+    return `<figure><div><img src="${d}/01.png"><img src="${d}/${String(p.produit).padStart(2, "0")}.png"></div>
+      <figcaption><b>${p.sujet} ${p.langue.toUpperCase()}</b> · ${p.date.slice(8)}/${p.date.slice(5, 7)} à ${p.heure} · produit en ${p.produit}${p.si ? `<br><i>Sous condition : ${ech(p.si)}</i>` : ""}</figcaption></figure>`;
+  });
+  const f = join(racine, `planche-bloc-${bloc}.html`);
+  writeFileSync(f, `<!doctype html><html lang="fr"><meta charset="utf-8"><title>Bloc ${bloc}</title>
+<style>body{margin:24px;font:16px/1.4 system-ui,sans-serif;color:#111;background:#fff}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:28px 20px}
+figure{margin:0}figure div{display:grid;grid-template-columns:1fr 1fr;gap:6px}img{width:100%;display:block}figcaption{margin-top:6px}i{color:#a33}</style>
+<h1>Bloc ${bloc} : couvertures et slides produit</h1><main>${cartes.join("\n")}</main></html>`);
+  return f;
+}
+
+export async function main(argv = process.argv.slice(2)) {
+  const opt = (nom, defaut = null) => { const i = argv.indexOf(`--${nom}`); return i === -1 ? defaut : argv[i + 1]; };
+  const aBlanc = argv.includes("--a-blanc");
+  const bloc = opt("bloc");
+  const cycle = opt("cycle", "1");
+  const reserve = opt("reserve");
+  if (!bloc) throw new Error("--bloc <n> requis");
+  const racine = join(cheminsCompte(COMPTE).aPublier, `cycle-${cycle.padStart(2, "0")}`);
+  const liste = postsDuBloc(lireCycle(cycle, COMPTE), bloc);
+  if (!liste.length) throw new Error(`aucun post au bloc ${bloc} du cycle ${cycle}`);
+  const aLivrer = [...liste, ...(reserve ? liste.filter((p) => p.si).map((p) => ({ ...p, sujet: reserve, cible: lireSujet(reserve, { cycle }).cible, reserve: true })) : [])];
+
+  // Tout est contrôlé avant la première écriture.
+  const fautes = [];
+  for (const p of aLivrer) {
+    p.sujetPlan = lireSujet(p.sujet, { cycle });
+    p.couverture = p.sujetPlan.couvertures[p.langue].texte;
+    p.sortie = sortieDe(p.sujet, p.langue);
+    if (!p.sortie) { fautes.push(`${p.sujet} ${p.langue} : pas de carrousel rendu`); continue; }
+    const carrousel = JSON.parse(readFileSync(join(p.sortie, "slides.json"), "utf8"));
+    for (const e of ecarts(carrousel, p, p.couverture, pngs(join(p.sortie, p.plateforme)).length)) fautes.push(`${p.sujet} ${p.langue} (${p.canal}) : ${e}`);
+  }
+  if (fautes.length) throw new Error(`livraison arrêtée :\n${[...new Set(fautes)].map((f) => `  - ${f}`).join("\n")}`);
+
+  if (!aBlanc) {
+    mkdirSync(racine, { recursive: true });
+    const classe = join(cheminsCompte(COMPTE).aPublier, "CLASSE");
+    if (!existsSync(classe)) writeFileSync(classe, "regenerable-gratuit\n");
+  }
+  for (const p of aLivrer) {
+    const dest = join(racine, dossierPost(p) + (p.reserve ? `-reserve-${p.sujet}` : ""));
+    console.log(`${aBlanc ? "[à blanc] " : ""}${p.sujet} ${p.langue} → ${relative(racine, dest)}${p.si && !p.reserve ? `  (sous condition : ${p.si})` : ""}`);
+    if (aBlanc) continue;
+    rmSync(dest, { recursive: true, force: true }); // copie régénérable : repart toujours des sorties
+    mkdirSync(dest, { recursive: true });
+    for (const f of pngs(join(p.sortie, p.plateforme))) copyFileSync(join(p.sortie, p.plateforme, f), join(dest, f));
+    copyFileSync(join(p.sortie, "description.txt"), join(dest, "legende.txt"));
+  }
+  // Registre : un post « prevu » par canal, jamais deux fois. La réserve n'y entre que si elle part.
+  for (const p of liste) {
+    const le = versIso(`${p.date}T${p.heure}`);
+    if (lireRegistre(COMPTE).some((r) => r.canal === p.canal && r.prevu_le === le)) { console.log(`  déjà au registre : ${p.canal} ${p.date} ${p.heure}`); continue; }
+    await posts(["prevoir", "--compte", COMPTE, "--canal", p.canal, "--cible", p.cible, "--cadre", lireCycle(cycle, COMPTE).cadre, "--hook-famille", p.hook,
+      "--hook", p.couverture, "--sujet", p.couverture, "--le", `${p.date}T${p.heure}`, "--variantes", `couverture-${p.couverture_type},couverture-gravure`,
+      "--sortie", `${p.langue}/${p.sortie.split(/[\\/]/).at(-1)}`, "--cycle", cycle, "--bloc", p.bloc, ...(aBlanc ? ["--a-blanc"] : [])]);
+  }
+  if (!aBlanc) console.log(`Planche : ${planche(liste, racine, bloc)}`);
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((e) => { console.error(`Erreur : ${e.message}`); process.exitCode = 1; });
+}

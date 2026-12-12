@@ -14,6 +14,9 @@ const TYPES_COUVERTURE = { "scène": "scene", scene: "scene", promesse: "promess
 /** Point que la slide produit reprend pour un sujet du plan : le #1, en position 3 comme en 4 (fichier de sujets). */
 export const RENVOI_PLAN = 1;
 
+/** Mention posée sous le titre d'un sujet « suite de » un autre (L10, R9) ; undefined sinon. */
+export const mentionSuite = (sujet) => (sujet.suite ? "Pt. 2" : undefined);
+
 /** Lit comptes/<compte>/plans/cycle-NN.yaml. */
 export function lireCycle(cycle = "1", compte = "kairn") {
   const chemin = join(cheminsCompte(compte).plans, `cycle-${String(cycle).padStart(2, "0")}.yaml`);

@@ -65,6 +65,7 @@ const Fin = z.object({
 const CouvertureScience = z.object({
   type: z.literal("couverture"),
   titre: Lignes,
+  suite: z.string().min(1).optional(), // mention sous le titre d'un sujet qui en prolonge un autre (« Pt. 2 »)
   image: Image.optional(),
 });
 

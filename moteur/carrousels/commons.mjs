@@ -33,16 +33,18 @@ const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
 let file = Promise.resolve();
 
 /**
- * Toutes les requêtes Wikimedia passent ici, une par une, espacées d'une seconde ; HTTP 429 : on attend le délai
- * demandé (30 s par défaut), trois fois au plus. `appel` et `pause` : pour les tests.
+ * Toutes les requêtes Wikimedia passent ici, une par une, espacées de 2,5 s ; HTTP 429 : on attend le délai
+ * demandé (30 s par défaut), trois fois au plus ; au-delà d'une minute demandée, on rend la réponse telle quelle.
+ * `appel` et `pause` : pour les tests.
  */
 export function requeteWikimedia(url, { appel = fetch, pause = attendre } = {}) {
   const tour = file.then(async () => {
     for (let i = 1; ; i++) {
       const r = await appel(url, { headers: { "User-Agent": USER_AGENT } });
-      await pause(1000);
-      if (r.status !== 429 || i > 3) return r;
-      await pause(1000 * (Number(r.headers.get("retry-after")) || 30));
+      await pause(2500);
+      const delai = Number(r.headers.get("retry-after")) || 30;
+      if (r.status !== 429 || i > 3 || delai > 60) return r;
+      await pause(1000 * delai);
     }
   });
   file = tour.catch(() => {});
@@ -124,9 +126,16 @@ export async function chercherCommons(requetes, { dejaVues = new Set(), plafond 
   return retenues.slice(0, plafond);
 }
 
-/** Télécharge une image Commons (User-Agent obligatoire selon la politique Wikimedia). */
+/** Fichier d'origine d'une vignette Commons (…/commons/thumb/a/ab/Nom.jpg/1920px-Nom.jpg → …/commons/a/ab/Nom.jpg). */
+export const originalCommons = (url) => url.replace(/^https:\/\/[^/]+(\/wikipedia\/commons)\/thumb(\/.+?)\/[^/]+$/, "https://upload.wikimedia.org$1$2");
+
+/**
+ * Télécharge une image Commons (User-Agent obligatoire selon la politique Wikimedia). Une vignette à fabriquer est
+ * souvent refusée (HTTP 429, dix minutes d'attente) : on prend alors le fichier d'origine.
+ */
 export async function telechargerCommons(url, chemin) {
-  const r = await requeteWikimedia(url);
+  let r = await requeteWikimedia(url);
+  if (r.status === 429 && originalCommons(url) !== url) r = await requeteWikimedia(originalCommons(url));
   if (!r.ok) throw new Error(`téléchargement Commons : HTTP ${r.status} (${url})`);
   await writeFile(chemin, Buffer.from(await r.arrayBuffer()));
   return chemin;

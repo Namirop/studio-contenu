@@ -56,6 +56,8 @@ u{text-decoration:underline;text-decoration-color:${C.souligne};text-decoration-
 
 /* Couverture */
 .cv-titre{${bloc(T.couverture.titre)}}
+/* « Pt. 2 » : suite d'un carrousel déjà publié, dans la pastille des numéros de mécanisme. */
+.cv-suite{${bloc(T.mecanisme.etiquette)}align-self:flex-start;margin-top:26px;background:${C.pastille};color:${C.encre};font-weight:700;padding:10px 18px 9px;border-radius:999px;}
 .cv-image{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;margin:56px 0 28px;}
 .cv-image img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply;
   filter:grayscale(1) brightness(1.12) contrast(1.18);} /* niveaux de gris : le papier des planches (blanc, sépia, jaune) se fond dans la page */
@@ -141,7 +143,7 @@ function titreAvecFleche(v) {
 
 function blocCouverture(slide, { plateUrl, langue }) {
   const titre = slide.fleche === false ? titreEquilibre(slide.titre) : titreAvecFleche(slide.titre);
-  return `<h1 class="tf cv-titre">${titre}</h1>
+  return `<h1 class="tf cv-titre">${titre}</h1>${slide.suite ? `\n    <p class="mono cv-suite">${echapper(slide.suite)}</p>` : ""}
     <div class="cv-image${slide.image?.style ? ` ${slide.image.style}` : ""}">${plateUrl ? `<img src="${plateUrl}">` : ""}</div>
     <p class="cv-mention">${echapper(langue.science.mention)}</p>`;
 }
