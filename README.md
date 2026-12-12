@@ -80,29 +80,24 @@ déclaré dans `SOURCES` de `veille.mjs`.
 
 ### Commande quotidienne
 
-`node veille.mjs quotidien [--dry-run]` lance ce qui est dû, chaque poste sous son plafond de
-`comptes/<compte>/veille.yaml` (section `quotidien`) :
+`node veille.mjs quotidien [--dry-run]` lance ce qui est dû, chaque poste sous son plafond (`veille.yaml`, `quotidien`) :
 
 - découverte par mots-clés (`sources/decouverte.mjs`) : sondes, tri par cible, statuts v3, re-relevés J+2 et J+7 ;
 - comptes suivis à leurs jours, puis promotion des comptes (`sources/comptes-suivis.mjs`). Les proposés sont dans
   `banc/rapports/comptes-proposes.md` du compte ; réponse dans `veille.yaml` (`comptes` ou `comptes_refuses`) ;
 - fiches (`moteur/savoir/depuis-veille.mjs`) : chaque nouveau gagnant entre dans `savoir/`, classé et doté d'un déroulé
   par `claude -p` (sous-titres automatiques de TikTok, ou slides) ; un échec reste en file pour le passage suivant ;
-- pubs Meta un lundi sur deux, relevés de nos posts chaque jour, et au premier passage de la semaine
-  (`sources/hebdo.mjs`) bilan de la veille et nouveaux mots-clés candidats.
+- pubs Meta un lundi sur deux, nos posts chaque jour, bilan et mots-clés candidats chaque semaine (`hebdo.mjs`).
 
 `--dry-run` chiffre le plan. Journal : `donnees/journaux/passages.jsonl`. Poste en échec ou crédit Apify sous
 `alerte_credit_usd` : un fichier `ALERTE studio-quotidien.txt` est posé sur le Bureau jusqu'au passage sans problème.
 
 ### Banc d'essai des mots-clés
 
-`outils/banc-motscles.mjs` met à l'épreuve les mots-clés de la découverte avant de les activer : `extraire`
-(candidats tirés des gagnants déjà collectés), `liste`, `sonder` (dry-run chiffré ; `--lancer` dépense sous
-`--plafond`), `trier` (cible de chaque résultat par `claude -p`, `lib/tri-cibles.mjs`), `echantillon` puis
-`outils/tableur-banc.py` (tableau à remplir), `comparer` (accord avec le tri du modèle) et `rapport`, qui écrit le
-statut de chaque mot-clé dans `comptes/<compte>/banc/mots-cles-valides.yaml`, point de départ de la découverte.
-Les candidats sont dans `comptes/<compte>/mots-cles.yaml` ; seuils et consignes de tri par cible dans `veille.yaml`
-(section `decouverte`).
+`outils/banc-motscles.mjs` met à l'épreuve les mots-clés de `comptes/<compte>/mots-cles.yaml` : `extraire`, `liste`,
+`sonder` (dry-run chiffré ; `--lancer` dépense), `trier` (`lib/tri-cibles.mjs`), `echantillon` et `outils/tableur-banc.py`
+(tableau à remplir), `comparer`, puis `rapport`, qui écrit le statut de chaque mot-clé dans
+`banc/mots-cles-valides.yaml`, point de départ de la découverte. Seuils et consignes : `veille.yaml`, `decouverte`.
 
 ### Source « carrousels »
 
