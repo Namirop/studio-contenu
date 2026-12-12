@@ -14,7 +14,7 @@ const Config = z
     images: z.object({
       candidatesParSlide: z.number().int().min(4).max(20),
       candidatesMin: z.number().int().min(1),
-      sources: z.array(z.enum(["unsplash", "pexels"])).min(1),
+      sources: z.array(z.enum(["unsplash", "pexels", "openverse"])).min(1),
       resultatsParSourceParRequete: z.number().int().min(1).max(30),
       orientation: z.enum(["portrait", "paysage", "carre"]),
     }),

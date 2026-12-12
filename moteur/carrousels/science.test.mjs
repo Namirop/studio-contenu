@@ -70,10 +70,11 @@ const kairnSlide = (renvoi = 2, extra = {}) => ({
   question: "It quizzes you on them.", rate: "Miss it: it comes back sooner.", reussi: "Get it right: it comes back later.", ...extra,
 });
 
-test("gabarit science : slide Kairn juste après le mécanisme qu'elle reprend, 7 slides max", () => {
+test("gabarit science : slide Kairn après un mécanisme, renvoi à un mécanisme déjà lu, 7 slides max", () => {
   const ok = validerCarrousel(science([meca(1), meca(2), kairnSlide(2), meca(3)]));
   assert.equal(ok.slides[3].type, "kairn");
-  assert.throws(() => validerCarrousel(science([meca(1), meca(2), kairnSlide(1), meca(3)])), /suivre directement le mécanisme #1/);
+  assert.equal(validerCarrousel(science([meca(1), meca(2), kairnSlide(1), meca(3)])).slides[3].renvoi, 1);
+  assert.throws(() => validerCarrousel(science([meca(1), meca(2), kairnSlide(3), meca(3)])), /#3 doit être déjà lu/);
   assert.throws(() => validerCarrousel(science([meca(1), meca(2), kairnSlide(2), meca(3), meca(4), meca(5)])), /7 slides au maximum/);
   assert.throws(() => validerCarrousel(science([meca(1), meca(2), kairnSlide(2), kairnSlide(2)])), /une seule slide/);
 });
@@ -251,6 +252,11 @@ test("slide produit en position 3 : elle suit le mécanisme 1 dans la structure 
   assert.match(g, /- slide 3 "produit" : \{ "type":"produit", "renvoi":1/);
   assert.match(g, /- slides 4 à 6 "mecanisme" #2 à #4/);
   assert.throws(() => avecPosition(p, 5), /3 ou 4/);
+  // Sujet du plan en position 4 : deux mécanismes avant la slide, qui renvoie quand même au #1.
+  const g4 = gabaritScience(fr, 4, avecPosition(slideProduit("kairn", "fr", "langues"), 4, 1));
+  assert.match(g4, /- slides 2 à 3 "mecanisme" #1 à #2/);
+  assert.match(g4, /- slide 4 "produit" : \{ "type":"produit", "renvoi":1/);
+  assert.match(g4, /- slides 5 à 6 "mecanisme" #3 à #4/);
 });
 
 test("voix de la cible : scènes, mots à éviter, question et hashtags de la cible dans la consigne", () => {

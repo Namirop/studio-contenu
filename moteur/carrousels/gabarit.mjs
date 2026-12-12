@@ -165,13 +165,14 @@ function schema(gabarit) {
           ctx.addIssue({ code: "custom", path: ["slides", i + 1], message: `les slides du milieu doivent être de type « ${MILIEU[gabarit]} »` });
         }
       }
-      // Slide produit : une seule, juste après le mécanisme auquel elle renvoie.
+      // Slide produit : une seule, juste après un mécanisme ; elle renvoie à celui-là ou à un mécanisme déjà lu.
       if (kairn.length > 1) ctx.addIssue({ code: "custom", path: ["slides"], message: "une seule slide produit" });
       const ik = s.findIndex(estSlideProduit);
       if (ik !== -1) {
         const avant = s[ik - 1];
-        if (avant?.type !== "mecanisme" || avant.numero !== s[ik].renvoi) {
-          ctx.addIssue({ code: "custom", path: ["slides", ik], message: `la slide produit doit suivre directement le mécanisme #${s[ik].renvoi}` });
+        const lus = s.slice(0, ik).filter((x) => x.type === "mecanisme").map((x) => x.numero);
+        if (avant?.type !== "mecanisme" || !lus.includes(s[ik].renvoi)) {
+          ctx.addIssue({ code: "custom", path: ["slides", ik], message: `la slide produit doit suivre un mécanisme, et le #${s[ik].renvoi} doit être déjà lu` });
         }
       }
     });

@@ -1,0 +1,85 @@
+{
+  "sujet": "Pourquoi tu oublies les mots d'anglais que tu viens d'apprendre",
+  "gabarit": "science",
+  "langue": "fr",
+  "cible": "langues",
+  "produit_position": 4,
+  "plan": "L1",
+  "couverture_type": "scene",
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": [
+        "Pourquoi tu oublies les mots d'anglais",
+        "que tu viens d'apprendre"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 1,
+      "nom": "L'effet de test",
+      "titre": [
+        "Tu relis ta liste au lieu de chercher le mot."
+      ],
+      "corps": "Dans une expérience sur des paires de mots, relire les mots déjà sus *n'apportait presque rien* une semaine plus tard. Ceux qui continuaient à *se tester* s'en souvenaient bien mieux. Cache la traduction et *cherche le mot* avant de regarder.",
+      "refs": [
+        "karpicke-roediger-2008"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 2,
+      "nom": "L'effet d'espacement",
+      "titre": [
+        "Tu revois toute ta liste en une seule soirée."
+      ],
+      "corps": "Pour le même temps passé, *plusieurs petites séances* laissent un meilleur souvenir qu'une seule grosse. Des centaines d'expériences vont dans ce sens, y compris sur du vocabulaire. Fais-en un peu ce soir, *un peu dans deux jours*, un peu la semaine prochaine.",
+      "refs": [
+        "kornell-2009",
+        "cepeda-2006"
+      ]
+    },
+    {
+      "type": "produit",
+      "renvoi": 2,
+      "titre": [
+        "Kairn fait le #2 à ta place."
+      ],
+      "rate": "Tu te trompes : le mot revient *plus tôt*.",
+      "reussi": "Tu as juste : il revient *plus tard*."
+    },
+    {
+      "type": "mecanisme",
+      "numero": 3,
+      "nom": "L'interférence",
+      "titre": [
+        "Tu apprends les mots par thème."
+      ],
+      "corps": "Tous les fruits, puis toutes les couleurs : ça a l'air bien rangé, mais les mots d'un même thème *se mélangent*. Dans deux études, ils étaient *plus durs à apprendre* que des mots sans rapport entre eux. Mélange les thèmes *dès le départ*.",
+      "refs": [
+        "tinkham-1993",
+        "waring-1997"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 4,
+      "nom": "Le réapprentissage espacé",
+      "titre": [
+        "Tu laisses tomber un mot dès que tu l'as eu juste."
+      ],
+      "corps": "Avoir juste une fois, c'est un début. Dans une étude sur des définitions à retenir, c'est d'y *revenir quelques jours plus tard* qui faisait durer le souvenir, et chaque reprise allait *plus vite* que la première fois. Garde tes mots réussis *dans ta liste*.",
+      "refs": [
+        "rawson-dunlosky-2011"
+      ]
+    },
+    {
+      "type": "fin",
+      "titre": [
+        "Un mot d'anglais que tu n'essaies jamais de retrouver, tu finis par l'oublier."
+      ],
+      "lien": "kairn.me"
+    }
+  ],
+  "description": "Quel mot tu as appris dix fois et qui ne veut pas rester ?\n\nMoi, c'est « commute ». Je le reconnais toujours, il ne me revient jamais à l'oral.\n\nÉtudes citées : Karpicke & Roediger, 2008 ; Kornell, 2009 ; Cepeda et al., 2006 ; Tinkham, 1993 ; Waring, 1997 ; Rawson & Dunlosky, 2011.\n\nIllustrations : Wellcome Collection (CC BY 4.0), via Wikimedia Commons.\n\n#apprendreunelangue #vocabulaire #anglais"
+}

@@ -1,11 +1,12 @@
 {
-  "role": "Exemples validés du type science : les deux carrousels EN à ~5 000 vues, « 4 idées reçues » FR, et ceux des 19, 20 et 21/10 réécrits à la main. au_modele = les deux fournis au modèle à la rédaction, par langue.",
+  "role": "Exemples validés du type science : les deux carrousels EN à ~5 000 vues, « 4 idées reçues » FR, et ceux des 19, 20 et 21/10 réécrits à la main. L1 (12/12), validé comme référence du cycle 1. au_modele = les deux fournis au modèle à la rédaction, par langue.",
   "en": {
     "au_modele": [
-      "2026-10-13-4-things-that-stop-you-from-remembering-what-you-study.json",
-      "2026-10-11-4-memory-myths-that-sound-true.json"
+      "2026-12-12-4-habits-that-make-you-lose-new-words.json",
+      "2026-10-13-4-things-that-stop-you-from-remembering-what-you-study.json"
     ],
     "tous": [
+      "2026-12-12-4-habits-that-make-you-lose-new-words.json",
       "2026-10-13-4-things-that-stop-you-from-remembering-what-you-study.json",
       "2026-10-11-4-memory-myths-that-sound-true.json",
       "2026-10-19-4-study-habits-that-feel-productive-but-don-t-work.json",
@@ -16,10 +17,11 @@
   },
   "fr": {
     "au_modele": [
-      "2026-10-11-4-idees-recues-sur-la-memoire.json",
-      "2026-10-20-4-erreurs-de-revision-que-font-meme-les-bons-eleves.json"
+      "2026-12-12-pourquoi-tu-oublies-les-mots-d-anglais-que-tu-viens-d.json",
+      "2026-10-11-4-idees-recues-sur-la-memoire.json"
     ],
     "tous": [
+      "2026-12-12-pourquoi-tu-oublies-les-mots-d-anglais-que-tu-viens-d.json",
       "2026-10-11-4-idees-recues-sur-la-memoire.json",
       "2026-10-20-4-erreurs-de-revision-que-font-meme-les-bons-eleves.json",
       "2026-10-19-4-habitudes-de-revision-qui-ont-l-air-efficaces-mais-ne.json",

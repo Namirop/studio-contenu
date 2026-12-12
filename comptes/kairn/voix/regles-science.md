@@ -22,11 +22,11 @@ enchaîne sur une autre phrase (« Rereading feels good », « recalling works �
    que tu apprends », « Pourquoi tu oublies ce que tu as révisé », « How your brain decides what
    to keep ». Le nombre, s'il y en a un, = le nombre de mécanismes. **Aucune parenthèse** : la
    mention entre parenthèses sous l'image (« (études à l'appui) ») est posée par le gabarit.
-Ordre imposé (décision du 12/10/2026, pour que Kairn soit vu tôt) : couverture, **mécanisme #1,
-mécanisme #2, slide `kairn`** (4e position, juste après le mécanisme qu'elle reprend), puis les
-autres mécanismes, puis `fin`. Le **#2 est donc le mécanisme que Kairn fait à ta place** (répétition
-espacée, se tester, revenir dessus au bon moment). 7 slides au maximum : avec la slide Kairn, 3 ou 4
-mécanismes.
+Ordre imposé (pour que Kairn soit vu tôt) : couverture, mécanisme #1, puis la slide `produit` en 3e ou
+4e position (donnée dans la consigne), les autres mécanismes, puis `fin`. Pour un sujet du plan, la slide
+produit **renvoie toujours au #1**, le mécanisme que Kairn fait à ta place (répétition espacée, se tester,
+revenir dessus au bon moment) : en 4e position, le #2 s'intercale. 7 slides au maximum : avec la slide
+produit, 3 ou 4 mécanismes.
 
 2. Slides `mecanisme`, chacune :
    - `nom` : le nom court du mécanisme, tel qu'un chercheur l'appellerait (« La courbe de
@@ -39,8 +39,8 @@ mécanismes.
      2 à 4 mots-clés à souligner (ex. « *le lendemain* »). Jamais une phrase entière.
    - `refs` : 1 ou 2 identifiants pris **uniquement** dans la bibliographie fournie
      (`science/references.json`). La référence courte est affichée sur la slide par le gabarit.
-3. `produit` (4e slide, ou la position donnée) : `renvoi` = le numéro du mécanisme qui précède ; `titre` =
-   « Kairn fait le #2 à ta place. » ; puis la règle de planification en deux lignes, exacte (FSRS, voir
+3. `produit` (position donnée) : `renvoi` = le numéro du mécanisme repris (#1 pour un sujet du plan) ; `titre` =
+   « Kairn fait le #1 à ta place. » ; puis la règle de planification en deux lignes, exacte (FSRS, voir
    PRODUCT.md de l'app) : `rate` (« Tu te trompes : la question revient plus tôt. ») et `reussi`
    (« Tu as juste : elle revient plus tard. »). Aucun chiffre, aucune promesse de résultat, aucun
    prix. Écris chacune en « cas : suite », avec un seul deux-points. Le téléphone, l'étiquette (« Tu colles

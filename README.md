@@ -143,8 +143,8 @@ la commande quotidienne à 8 h, sans session ouverte. Il éprouve d'abord la cha
 ## Carrousels
 
 Toutes les commandes se lancent depuis `moteur/` ; le code est dans `moteur/carrousels/`, sa config
-(modèles, images, coûts) dans `moteur/carrousels/config.json`. Rédaction par Claude Sonnet, images Unsplash, Pexels
-ou Wikimedia Commons classées par Claude Haiku (vision), rendu HTML/CSS en PNG par Playwright.
+(modèles, images, coûts) dans `moteur/carrousels/config.json`. Rédaction par Claude Sonnet, images Unsplash, Pexels,
+Openverse (domaine public et CC0) ou Wikimedia Commons classées par Claude Haiku (vision), rendu HTML/CSS en PNG par Playwright.
 
 Deux paramètres indépendants :
 
@@ -173,7 +173,9 @@ produit et la légende. Après la rédaction, un contrôle en code compare la co
 la relance fait échouer `rediger`, sans rien écrire. Avec `--date` et `--canal`, langue, cible, type de
 couverture et position produit viennent du calendrier ; sinon `--lang`, `--produit` et la cible du sujet. Une
 option qui les contredit est refusée. `slides.json` garde `plan` et `couverture_type`. Si chaque slide a déjà
-une image locale, `generer` rend sans appel payant. Options communes : `--formats tiktok,instagram`,
+une image locale, `generer` rend sans appel payant. Une slide dont `image.choisie` désigne déjà une de ses
+`candidates` garde ce choix : `images` la télécharge sans rien chercher. Les recherches sont gardées dans
+`donnees/cache-images/`, et un quota Unsplash épuisé fait attendre la commande. Options communes : `--formats tiktok,instagram`,
 `--dry-run`, `--forcer` (passe outre le contrôle de rigueur, à éviter).
 
 ### Sortie

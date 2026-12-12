@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
 import { extraireJson, texteSlide } from "./util.mjs";
 import { coutClaude } from "./budget.mjs";
-import { USER_AGENT } from "./commons.mjs";
+import { requeteWikimedia } from "./commons.mjs";
 import { appelCli, cliDisponible } from "../lib/claude-cli.mjs";
 
 const SYSTEME = `Tu classes des photos candidates pour une slide d'un carrousel Kairn (contenu FR sobre, fond photo sombre + texte).
@@ -34,7 +34,7 @@ Réponds UNIQUEMENT en JSON : {"classement":[{"id":"...","note":<0-10>,"raison":
 async function blocImage(candidate) {
   // Wikimedia Commons : on télécharge l'aperçu nous-mêmes (User-Agent exigé par Wikimedia).
   if (candidate.source === "commons") {
-    const r = await fetch(candidate.apercu, { headers: { "User-Agent": USER_AGENT } });
+    const r = await requeteWikimedia(candidate.apercu);
     if (!r.ok) throw new Error(`aperçu Commons : HTTP ${r.status}`);
     const type = (r.headers.get("content-type") || "image/jpeg").split(";")[0];
     const media = ["image/png", "image/gif", "image/webp"].includes(type) ? type : "image/jpeg";
@@ -76,7 +76,7 @@ async function apercuSurDisque(candidate, dossier, n) {
   const ext = (local ? extname(candidate.apercu) : "").toLowerCase() || ".jpg";
   const nom = `${String(n).padStart(2, "0")}${ext === ".png" ? ".png" : ".jpg"}`;
   if (local) { copyFileSync(candidate.apercu, join(dossier, nom)); return nom; }
-  const r = await fetch(candidate.apercu, { headers: candidate.source === "commons" ? { "User-Agent": USER_AGENT } : {} });
+  const r = await (candidate.source === "commons" ? requeteWikimedia(candidate.apercu) : fetch(candidate.apercu));
   if (!r.ok) throw new Error(`aperçu : HTTP ${r.status}`);
   writeFileSync(join(dossier, nom), Buffer.from(await r.arrayBuffer()));
   return nom;

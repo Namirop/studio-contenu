@@ -1,10 +1,12 @@
 // lib/images.mjs
-// Recherche d'images sur Unsplash et Pexels (licences compatibles usage commercial), et
-// téléchargement. Chaque candidate est normalisée dans une forme commune :
+// Recherche d'images sur Unsplash, Pexels et Openverse (licences compatibles usage commercial), et
+// téléchargement. Les recherches passent par un cache disque (recherches.mjs), une par une. Chaque candidate est normalisée dans une forme commune :
 //   { id, source, requete, apercu, rendu, largeur, hauteur, auteur, lienAuteur, lienPhoto, telechargement, alt }
 // `apercu` = petite image (vision + planche) ; `rendu` = grande image (fond du slide).
 
 import { writeFile } from "node:fs/promises";
+import { openverse } from "./openverse.mjs";
+import { avecCache, requeteUnsplash } from "./recherches.mjs";
 
 const ORIENTATION = { portrait: "portrait", paysage: "landscape", carre: "squarish" };
 
@@ -21,8 +23,11 @@ async function unsplash(requete, { cle, orientation, perPage }) {
   url.searchParams.set("orientation", ORIENTATION[orientation] || "portrait");
   url.searchParams.set("per_page", String(perPage));
   url.searchParams.set("content_filter", "high");
-  const data = await json(url, { headers: { Authorization: `Client-ID ${cle}`, "Accept-Version": "v1" } }, "Unsplash");
-  return (data.results || []).map((p) => ({
+  const r = await requeteUnsplash(url, cle);
+  if (!r.ok) throw new Error(`Unsplash : HTTP ${r.status} ${r.statusText}`);
+  const data = await r.json();
+  // Unsplash+ (payant, filigrane) écarté.
+  return (data.results || []).filter((p) => !p.premium && !p.plus).map((p) => ({
     id: `unsplash:${p.id}`,
     source: "unsplash",
     requete,
@@ -61,7 +66,14 @@ async function pexels(requete, { cle, orientation, perPage }) {
   }));
 }
 
-const MOTEURS = { unsplash, pexels };
+const MOTEURS = { unsplash, pexels, openverse };
+const SANS_CLE = ["openverse"];
+
+/** Une recherche d'une source, par le cache. `perPage` : Unsplash en rend 30 pour le prix d'une requête. */
+export function rechercherSource(source, requete, { cles, orientation, perPage }) {
+  const n = source === "unsplash" ? 30 : perPage;
+  return avecCache(source, requete, { orientation, n }, () => MOTEURS[source](requete, { cle: cles[source], orientation, perPage: n }));
+}
 
 /**
  * Cherche des candidates pour UNE slide, sur plusieurs requêtes et sources, dédupliquées et
@@ -72,22 +84,18 @@ const MOTEURS = { unsplash, pexels };
  */
 export async function chercherCandidates(requetes, { cles, config, dejaVues = new Set() }) {
   const { sources, resultatsParSourceParRequete: perPage, orientation, candidatesParSlide } = config.images;
-  const actives = sources.filter((s) => cles[s]); // ignore une source sans clé
+  const actives = sources.filter((s) => cles[s] || SANS_CLE.includes(s)); // ignore une source sans clé
 
-  // Lance toutes les recherches (source × requête) en parallèle ; une source qui échoue est
-  // signalée mais ne bloque pas les autres.
-  const taches = [];
+  // Une recherche (source × requête) après l'autre ; une source qui échoue est signalée mais ne bloque pas les autres.
+  const lots = [];
   for (const source of actives) {
     for (const requete of requetes) {
-      taches.push(
-        MOTEURS[source](requete, { cle: cles[source], orientation, perPage }).catch((e) => {
-          console.warn(`  ! ${source} « ${requete} » : ${e.message}`);
-          return [];
-        }),
-      );
+      lots.push(await rechercherSource(source, requete, { cles, orientation, perPage }).catch((e) => {
+        console.warn(`  ! ${source} « ${requete} » : ${e.message}`);
+        return [];
+      }));
     }
   }
-  const lots = taches.length ? await Promise.all(taches) : [];
 
   // Entrelacement : on prend tour à tour dans chaque lot pour mélanger sources et requêtes.
   const vus = new Set(dejaVues);
@@ -117,7 +125,8 @@ export async function chercherCandidates(requetes, { cles, config, dejaVues = ne
 export async function declencherTelechargement(candidate, cles) {
   if (candidate.source !== "unsplash" || !candidate.telechargement || !cles.unsplash) return;
   try {
-    await fetch(candidate.telechargement, { headers: { Authorization: `Client-ID ${cles.unsplash}` } });
+    const r = await requeteUnsplash(candidate.telechargement, cles.unsplash);
+    if (!r.ok) console.warn(`  ! déclaration de téléchargement Unsplash : HTTP ${r.status}`);
   } catch (e) {
     console.warn(`  ! déclenchement téléchargement Unsplash : ${e.message}`);
   }

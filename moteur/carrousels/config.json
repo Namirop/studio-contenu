@@ -8,7 +8,8 @@
     "candidatesMin": 6,
     "sources": [
       "unsplash",
-      "pexels"
+      "pexels",
+      "openverse"
     ],
     "resultatsParSourceParRequete": 6,
     "orientation": "portrait"

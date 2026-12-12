@@ -19,7 +19,7 @@ import { cheminsCompte } from "../lib/chemins.mjs";
 import { cibleDuCompte, hashtagsCible, imagesAEviter } from "../lib/compte.mjs";
 import { appelCli, cliDisponible, conversationEnConsigne } from "../lib/claude-cli.mjs";
 import { slideProduit } from "../lib/produit.mjs";
-import { consignePlan, controlerPlan } from "./plan.mjs";
+import { RENVOI_PLAN, consignePlan, controlerPlan } from "./plan.mjs";
 
 const C = cheminsCompte("kairn");
 
@@ -51,14 +51,15 @@ const gabaritMemo = (langue, nb) => `Structure imposée (${nombreSlides("memo", 
 Les tableaux = retours à la ligne voulus (coupe les lignes comme un designer, propre et lisible).`;
 
 /**
- * Structure du type science. La slide produit se place à `produit.position` (produit.yaml), juste après le
- * mécanisme qu'elle reprend ; sa promesse vient de la cible quand elle est connue.
+ * Structure du type science. La slide produit se place à `produit.position` (produit.yaml) et reprend le
+ * mécanisme `produit.renvoi` (celui qui précède, ou un autre déjà lu) ; sa promesse vient de la cible quand elle est connue.
  */
 export function gabaritScience(langue, nb, produit) {
   const p = Math.min(Math.max(produit.position, 3), nb + 2);
-  const r = p - 2;
-  const avant = r === 1 ? `- slide 2 "mecanisme" #1` : `- slides 2 à ${p - 1} "mecanisme" #1 à #${r}`;
-  const apres = r < nb ? `\n- slides ${p + 1} à ${nb + 2} "mecanisme" #${r + 1} à #${nb} (même forme).` : "";
+  const n = p - 2; // mécanismes lus avant la slide produit
+  const r = Math.min(produit.renvoi ?? n, n);
+  const avant = n === 1 ? `- slide 2 "mecanisme" #1` : `- slides 2 à ${p - 1} "mecanisme" #1 à #${n}`;
+  const apres = n < nb ? `\n- slides ${p + 1} à ${nb + 2} "mecanisme" #${n + 1} à #${nb} (même forme).` : "";
   const promesse = produit.promesse ? `\nPromesse de la slide produit pour cette cible (garde l'idée, écrite dans la langue du carrousel) : « ${produit.promesse} »` : "";
   return `Structure imposée (${nombreSlides("science", nb)} slides, dans cet ordre) :
 - slide 1 "couverture" : { "type":"couverture", "titre":[<1-3 lignes courtes>] }
@@ -70,11 +71,14 @@ ${avant} : { "type":"mecanisme", "numero":<n>, "nom":"<nom court du mécanisme>"
 /** Positions possibles de la slide produit choisie par post (`--produit`), à tester comme variante. */
 export const POSITIONS_PRODUIT = [3, 4];
 
-/** Réglages de la slide produit avec la position choisie pour ce post (sinon celle de produit.yaml). */
-export function avecPosition(produit, position = null) {
-  if (position == null) return produit;
+/**
+ * Réglages de la slide produit avec la position choisie pour ce post (sinon celle de produit.yaml). `renvoi` : le
+ * mécanisme qu'elle reprend ; par défaut celui qui précède. Un sujet du plan renvoie toujours au #1.
+ */
+export function avecPosition(produit, position = null, renvoi = null) {
+  if (position == null) return renvoi == null ? produit : { ...produit, renvoi };
   if (!POSITIONS_PRODUIT.includes(position)) throw new Error(`position de la slide produit : ${POSITIONS_PRODUIT.join(" ou ")} (reçu ${position})`);
-  return { ...produit, position, renvoi: position - 2 };
+  return { ...produit, position, renvoi: renvoi ?? position - 2 };
 }
 
 /** Voix propre à la cible dans une langue (compte.yaml, cibles.<id>.voix.<langue>), en bloc de consigne. */
@@ -160,7 +164,7 @@ export async function redigerCarrousel(
   // `cible` : un identifiant de cible de compte.yaml (public, voix, hashtags, promesse de la slide produit).
   const fiche = cibleDuCompte("kairn", cible);
   const voix = fiche.voix[langue.code];
-  const produit = avecPosition(slideProduit("kairn", langue.code, cible), positionProduit);
+  const produit = avecPosition(slideProduit("kairn", langue.code, cible), positionProduit, plan ? RENVOI_PLAN : null);
   const cibleTexte = fiche.public[langue.code];
 
   const blocs = [

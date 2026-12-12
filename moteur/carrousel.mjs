@@ -87,6 +87,8 @@ const MARQUE = /\b(microsoft|windows|copilot|linkedin|google|deepmind|openai|ado
 const exclue = (c) => GENEREE.test(c.alt) || MARQUE.test(c.auteur);
 // Image déjà fournie (chemin local existant, ex. figure de couverture faite à la main) : ni consigne ni recherche.
 const imageFournie = (s) => Boolean(s.image?.chemin && existsSync(s.image.chemin));
+// Photo déjà choisie à la main parmi des candidates (slides.json) : rien à chercher, il reste à la télécharger.
+const candidateChoisie = (s) => (s.image?.candidates || []).find((c) => c.id === s.image?.choisie);
 
 // --- Recherche + classement + sélection des images d'un carrousel ------------------------------
 async function choisirImages(carrousel, ctx) {
@@ -99,7 +101,7 @@ async function choisirImages(carrousel, ctx) {
   for (let i = 0; i < carrousel.slides.length; i++) {
     const slide = carrousel.slides[i];
     if (sansImage(slide)) continue; // captures de l'app / grille : pas d'image
-    if (imageFournie(slide)) continue;
+    if (imageFournie(slide) || candidateChoisie(slide)) continue;
     const requetes = slide.image?.requetes || [];
     const commons = science ? slide.image?.commons || [] : [];
     if (requetes.length === 0 && commons.length === 0) { console.warn(`  ! slide ${i + 1} sans requêtes, sautée.`); continue; }
@@ -132,8 +134,8 @@ async function telechargerFonds(carrousel, dossier, ctx) {
   for (let i = 0; i < carrousel.slides.length; i++) {
     const img = carrousel.slides[i].image;
     if (!img?.choisie) continue;
-    const c = (img.candidates || []).find((x) => x.id === img.choisie);
-    if (!c) continue;
+    const c = candidateChoisie(carrousel.slides[i]);
+    if (!c || (img.telechargee === c.id && imageFournie(carrousel.slides[i]))) continue; // fond déjà là : ni requête ni quota
     const nom = String(i + 1).padStart(2, "0");
     try {
       if (c.source === "perso") {
@@ -151,6 +153,7 @@ async function telechargerFonds(carrousel, dossier, ctx) {
         await declencherTelechargement(c, ctx.cles);
         img.chemin = dest;
       }
+      img.telechargee = c.id;
     } catch (e) {
       console.warn(`  ! slide ${i + 1} : téléchargement du fond échoué (${e.message}) — fond laissé vide.`);
     }
@@ -298,7 +301,7 @@ async function cmdRediger(opts) {
 // --- Sous-flux : consignes → images → fonds → rendu --------------------------------------------
 async function pipelineImages(carrousel, dossier, ctx, { description, formats }) {
   const aDesRequetes = (s) => s.image?.requetes?.length || s.image?.commons?.length;
-  if (carrousel.slides.some((s) => !sansImage(s) && !imageFournie(s) && !aDesRequetes(s))) {
+  if (carrousel.slides.some((s) => !sansImage(s) && !imageFournie(s) && !candidateChoisie(s) && !aDesRequetes(s))) {
     console.log("Consignes visuelles + requêtes…");
     await consignesImages(carrousel, ctx);
   }

@@ -67,14 +67,14 @@ test("réglages : calendrier prioritaire, options sinon, contradictions refusée
 });
 
 /** Carrousel conforme au plan L1 (FR), slide produit en 4 ; `couverture` en lignes libres. */
-function carrouselL1(couverture = ["Pourquoi tu oublies", "les mots d'anglais", "que tu viens d'apprendre"], refs = null) {
+function carrouselL1(couverture = ["Pourquoi tu oublies", "les mots d'anglais", "que tu viens d'apprendre"], refs = null, renvoi = 1) {
   const s = lireSujet("L1");
   const meca = (i) => ({ type: "mecanisme", numero: i + 1, nom: `n${i + 1}`, titre: [`Point ${i + 1}`], corps: "Une *étude* a vu ça.", refs: refs?.[i] ?? s.points[i].refs });
   return {
     sujet: "s", cible: "langues", slides: [
       { type: "couverture", titre: couverture },
       meca(0), meca(1),
-      { type: "produit", renvoi: 2, titre: ["kairn fait le #2 à ta place."], depot: "d", question: "q", rate: "r", reussi: "j" },
+      { type: "produit", renvoi, titre: [`kairn fait le #${renvoi} à ta place.`], depot: "d", question: "q", rate: "r", reussi: "j" },
       meca(2), meca(3),
       { type: "fin", titre: ["Fin"], paragraphe: "p", lien: "x" },
     ],
@@ -91,6 +91,7 @@ test("controlerPlan : retours à la ligne libres ; un mot, une apostrophe ou une
   const refs = controlerPlan(carrouselL1(undefined, [null, ["kornell-2009"]]), s, "fr");
   assert.equal(refs.length, 1);
   assert.match(refs[0], /mécanisme #2 : références kornell-2009 au lieu de kornell-2009, cepeda-2006/);
+  assert.match(controlerPlan(carrouselL1(undefined, null, 2), s, "fr")[0], /slide produit : elle renvoie au #1/);
   assert.match(consignePlan(s, "en"), /MOT POUR MOT : « 4 habits that make you lose new words »/);
   assert.match(consignePlan(s, "en"), /1\. Rereading your list[^\n]*\n   refs imposées : karpicke-roediger-2008/);
 });

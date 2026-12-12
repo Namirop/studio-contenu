@@ -28,6 +28,7 @@ export function dossierSortie(racine, langue, date, sujet) {
 const SOURCES_IMAGES = {
   unsplash: "Photos via Unsplash (unsplash.com).",
   pexels: "Photos via Pexels (pexels.com).",
+  openverse: "Photos du domaine public ou CC0 trouvées avec Openverse (openverse.org), page d'origine indiquée par image.",
   commons: "Illustrations via Wikimedia Commons (commons.wikimedia.org), licences indiquées par image.",
 };
 
@@ -46,7 +47,7 @@ function texteCredits(carrousel) {
     lignes.push(`Slide ${i + 1} — ${c.auteur} (${c.source}${licence})${lien ? ` — ${lien}` : ""}`);
   });
   lignes.push("");
-  for (const s of ["unsplash", "pexels", "commons"]) if (parSource.has(s)) lignes.push(SOURCES_IMAGES[s]);
+  for (const s of ["unsplash", "pexels", "openverse", "commons"]) if (parSource.has(s)) lignes.push(SOURCES_IMAGES[s]);
   return lignes.join("\n") + "\n";
 }
 

@@ -16,6 +16,9 @@ export const ASSETS_KAIRN = join(RACINE_STUDIO, "donnees", "assets", "kairn");
 /** Collectes brutes TikTok de la veille (relevés dans le temps, registre des vus), hors git. */
 export const BRUT_TIKTOK = join(RACINE_STUDIO, "donnees", "brut", "tiktok");
 
+/** Cache des recherches d'images (résultats des banques, par requête), hors git. */
+export const CACHE_IMAGES = join(RACINE_STUDIO, "donnees", "cache-images");
+
 /** Base de savoir partagée entre comptes (fiches, index), suivie par git, écrite par moteur/savoir seulement. */
 export const SAVOIR = join(RACINE_STUDIO, "savoir");
 
@@ -61,6 +64,8 @@ export function cheminsCompte(compte = "kairn") {
     photosPerso: join(c, "photos-perso"),
     /** carrousels rendus, par langue : <langue>/<date>-<sujet>/, hors git. */
     sorties: join(RACINE_STUDIO, "donnees", "sorties", compte),
+    /** carrousels prêts à programmer, copiés des sorties : cycle-NN/<date>/<canal>-<heure>/, hors git (outils/livrer.mjs). */
+    aPublier: join(RACINE_STUDIO, "donnees", "a-publier"),
     /** ce qu'on a le droit d'affirmer sur l'app, par langue (lu par lib/produit.mjs). */
     produit: join(c, "regles", "produit.yaml"),
   };

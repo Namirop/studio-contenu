@@ -11,6 +11,9 @@ import { RACINE_STUDIO, cheminsCompte } from "../lib/chemins.mjs";
 
 const TYPES_COUVERTURE = { "scène": "scene", scene: "scene", promesse: "promesse" };
 
+/** Point que la slide produit reprend pour un sujet du plan : le #1, en position 3 comme en 4 (fichier de sujets). */
+export const RENVOI_PLAN = 1;
+
 /** Lit comptes/<compte>/plans/cycle-NN.yaml. */
 export function lireCycle(cycle = "1", compte = "kairn") {
   const chemin = join(cheminsCompte(compte).plans, `cycle-${String(cycle).padStart(2, "0")}.yaml`);
@@ -90,7 +93,8 @@ export const texteCouverture = (titre) => (Array.isArray(titre) ? titre.join(" "
 
 /**
  * Contrôle d'un carrousel rédigé depuis le plan : couverture identique, mot pour mot (seuls les retours à la
- * ligne sont libres) ; un mécanisme par point, dans l'ordre, avec exactement les références du point.
+ * ligne sont libres) ; un mécanisme par point, dans l'ordre, avec exactement les références du point ; une slide
+ * produit qui renvoie au point 1.
  * Rend la liste des erreurs (vide si conforme).
  */
 export function controlerPlan(carrousel, sujet, langue) {
@@ -110,6 +114,10 @@ export function controlerPlan(carrousel, sujet, langue) {
     const refs = [...(m.refs || [])].sort().join(", ");
     if (refs !== [...p.refs].sort().join(", ")) erreurs.push(`mécanisme #${i + 1} : références ${refs || "(aucune)"} au lieu de ${p.refs.join(", ")} (point ${i + 1} du plan)`);
   });
+  const produit = carrousel.slides.find((s) => s.type === "produit" || s.type === "kairn");
+  if (produit && (produit.renvoi !== RENVOI_PLAN || !texteCouverture(produit.titre).includes(`#${RENVOI_PLAN}`))) {
+    erreurs.push(`slide produit : elle renvoie au #${RENVOI_PLAN}, dans "renvoi" et dans "titre", quelle que soit sa position`);
+  }
   return erreurs;
 }
 

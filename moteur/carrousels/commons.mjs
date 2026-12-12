@@ -29,6 +29,26 @@ const TRADUIT_AUTEUR = /translat|tradu|übersetz|version:/i;
 
 const sansHtml = (s) => String(s || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 
+const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
+let file = Promise.resolve();
+
+/**
+ * Toutes les requêtes Wikimedia passent ici, une par une, espacées d'une seconde ; HTTP 429 : on attend le délai
+ * demandé (30 s par défaut), trois fois au plus. `appel` et `pause` : pour les tests.
+ */
+export function requeteWikimedia(url, { appel = fetch, pause = attendre } = {}) {
+  const tour = file.then(async () => {
+    for (let i = 1; ; i++) {
+      const r = await appel(url, { headers: { "User-Agent": USER_AGENT } });
+      await pause(1000);
+      if (r.status !== 429 || i > 3) return r;
+      await pause(1000 * (Number(r.headers.get("retry-after")) || 30));
+    }
+  });
+  file = tour.catch(() => {});
+  return tour;
+}
+
 async function rechercher(requete, { limite = 12, largeur = 1400 } = {}) {
   const url = new URL(API);
   const params = {
@@ -37,7 +57,7 @@ async function rechercher(requete, { limite = 12, largeur = 1400 } = {}) {
     prop: "imageinfo", iiprop: "url|size|mime|extmetadata", iiurlwidth: String(largeur),
   };
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
-  const r = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
+  const r = await requeteWikimedia(url);
   if (!r.ok) throw new Error(`Commons : HTTP ${r.status} ${r.statusText}`);
   const data = await r.json();
   return Object.values(data.query?.pages || {}).sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
@@ -106,7 +126,7 @@ export async function chercherCommons(requetes, { dejaVues = new Set(), plafond 
 
 /** Télécharge une image Commons (User-Agent obligatoire selon la politique Wikimedia). */
 export async function telechargerCommons(url, chemin) {
-  const r = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
+  const r = await requeteWikimedia(url);
   if (!r.ok) throw new Error(`téléchargement Commons : HTTP ${r.status} (${url})`);
   await writeFile(chemin, Buffer.from(await r.arrayBuffer()));
   return chemin;
