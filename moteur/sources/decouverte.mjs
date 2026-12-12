@@ -6,9 +6,12 @@
 //   2. ranger les résultats par cible (claude -p, lib/tri-cibles.mjs) et tenir le bilan de chaque mot-clé :
 //      statut (actif, surveillé, retiré) et rendement (fort, moyen, nul), qui règle sa prochaine sonde ;
 //   3. pour les contenus pertinents jamais vus, collecter la base de leur créateur s'il est inconnu et que le
-//      contenu dépasse le plancher de vues, puis statuer avec les critères gagnant v3 (sources/gagnants.mjs) ;
-//   4. re-relever par URL les contenus en train de percer, à J+2 et J+7 (lib/vus.mjs).
-// Point de départ des mots-clés : comptes/<compte>/banc/mots-cles-valides.yaml (banc d'essai). État tenu dans
+//      contenu dépasse le plancher de vues, puis statuer avec les critères gagnant v3 (sources/gagnants.mjs) ; un
+//      contenu dont la base n'a pas pu être collectée ce jour attend son tour, `attente_jours` au plus ;
+//   4. re-relever par URL les contenus en train de percer, à J+2 et J+7 (lib/vus.mjs), et les juger à nouveau.
+// Un gagnant part dans la file des fiches de savoir/ (sources/gagnants-trouves.mjs).
+// Point de départ des mots-clés : comptes/<compte>/banc/mots-cles-valides.yaml (banc d'essai), plus les candidats
+// proposés chaque semaine (mots-cles-proposes.yaml, sources/hebdo.mjs), moins les `exclus` de mots-cles.yaml. État dans
 // donnees/brut/tiktok/decouverte.json ; bases des créateurs dans donnees/brut/tiktok/bases/<créateur>.json.
 // Les fonctions de décision sont pures ; executerDecouverte seule appelle Apify et claude -p, et seulement hors
 // dry-run.
@@ -17,23 +20,20 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
 
-import { BRUT_TIKTOK, cheminsBanc } from "../lib/chemins.mjs";
-import { clesApify, creerGestionnaireCles } from "../lib/apify-cles.mjs";
-import { coutRun, lancerRun } from "../lib/apify.mjs";
+import { BRUT_TIKTOK, RACINE_STUDIO, cheminsBanc } from "../lib/chemins.mjs";
 import { lireCompte } from "../lib/compte.mjs";
-import { chargerEnv } from "../lib/config-veille.mjs";
 import { ajouterReleves, derniersReleves, lireReleves, observationDepuisContenu } from "../lib/releves-contenus.mjs";
 import { depuisTiktok } from "../lib/sources/tiktok.mjs";
 import { AUCUNE, trierParCible } from "../lib/tri-cibles.mjs";
 import { lireVeilleCompte } from "../lib/veille-compte.mjs";
-import { ecrireVus, enregistrerCollecte, lireVus, rerelevesDus, surveiller } from "../lib/vus.mjs";
+import { RERELEVES_JOURS, TOLERANCE_MS, ecrireVus, enregistrerCollecte, lireVus, rerelevesDus, surveiller } from "../lib/vus.mjs";
+import { lireSousTitres } from "../savoir/depuis-veille.mjs";
 import { STATUTS, STATUTS_GAGNANTS, lireCriteres, plancherDe, statutsCreateur } from "./gagnants.mjs";
-import { estimer, prixClockworks } from "./nos-posts.mjs";
+import { accueillirGagnants, jugementDe, resumeGagnant, runClockworks } from "./gagnants-trouves.mjs";
+import { estimer, gestionnaire, prixClockworks } from "./nos-posts.mjs";
 
 export const FICHIER_ETAT = join(BRUT_TIKTOK, "decouverte.json");
 export const DOSSIER_BASES = join(BRUT_TIKTOK, "bases");
-const ACTOR = "clockworks~tiktok-scraper";
-const PLAFOND_MIN_RUN = 0.5; // clockworks refuse un plafond de run plus bas ; la facture reste à l'item
 const JOUR = 86_400_000;
 const RANG_RENDEMENT = { fort: 0, moyen: 1, nul: 2 };
 export const PAYS = { fr: "FR", en: "US" };
@@ -91,7 +91,7 @@ export function prochaineSonde(mot, rotation) {
  * case d'abord (aucune case affamée), puis les autres par rendement et ancienneté. Rend { sondes, reportes, cout }.
  */
 export function planDecouverte({ etat, maintenant, coutSonde, budget, candidatsMax, rotation }) {
-  const dus = Object.values(etat.mots).map((m) => ({ m, quand: prochaineSonde(m, rotation) })).filter((x) => x.quand != null && x.quand <= maintenant);
+  const dus = Object.values(etat.mots).map((m) => ({ m, quand: prochaineSonde(m, rotation) })).filter((x) => x.quand != null && x.quand <= maintenant + TOLERANCE_MS);
   const candidats = dus.filter((x) => x.m.statut === "candidat").slice(0, candidatsMax).map((x) => x.m);
   const autres = dus.filter((x) => x.m.statut !== "candidat")
     .sort((a, b) => RANG_RENDEMENT[rendement(a.m.sondes)] - RANG_RENDEMENT[rendement(b.m.sondes)] || a.quand - b.quand)
@@ -175,9 +175,30 @@ export function statuerPertinents(pertinents, bases, criteres) {
     if (!base) continue;
     const tous = [versCriteres(c), ...base.contenus.filter((b) => b.id !== c.id).map(versCriteres)];
     const [s] = statutsCreateur(tous, { langue: c.langue, criteres }).filter((x) => x.id === c.id);
-    out.push({ contenu: c, statut: s.statut, ratio: s.ratio });
+    out.push({ contenu: c, statut: s.statut, ratio: s.ratio, jugement: jugementDe(s) });
   }
   return out;
+}
+
+/**
+ * État où `exclus` (mots-cles.yaml : { langue, requete }) sont retirés, même proposés ou validés avant. Pur.
+ */
+export function appliquerExclus(etat, exclus) {
+  const cles = new Set((exclus ?? []).map((e) => `${e.langue}|${e.requete.replace(/^#/, "").toLowerCase()}`));
+  return { ...etat, mots: Object.fromEntries(Object.entries(etat.mots).map(([k, m]) => [k, cles.has(`${m.langue}|${m.requete.replace(/^#/, "").toLowerCase()}`) ? { ...m, statut: "retire" } : m])) };
+}
+
+/** Un nouveau gagnant trouvé par un mot-clé compte dans sa dernière sonde et date son dernier gagnant. Pur. */
+export function crediterMots(etat, gagnants) {
+  const mots = { ...etat.mots };
+  for (const g of gagnants) {
+    const cle = `${g.langue}|${g.motcle}`;
+    if (!g.motcle || !mots[cle]) continue;
+    const sondes = [...mots[cle].sondes];
+    if (sondes.length) sondes[sondes.length - 1] = { ...sondes.at(-1), nouveauxGagnants: (sondes.at(-1).nouveauxGagnants ?? 0) + 1 };
+    mots[cle] = { ...mots[cle], sondes, dernier_gagnant: g.le };
+  }
+  return { ...etat, mots };
 }
 
 export const estGagnant = (statut) => STATUTS_GAGNANTS.has(statut);
@@ -197,7 +218,10 @@ export function etatDuCompte(compte) {
   if (!existsSync(fichier)) throw new Error(`${fichier} absent : lancer d'abord outils/banc-motscles.mjs rapport`);
   // Date du sondage du banc : le dernier relevé d'origine « banc: ».
   const leBanc = lireReleves().filter((o) => o.origine?.startsWith("banc:")).map((o) => o.le).sort().at(-1) ?? new Date().toISOString();
-  return fusionnerValides(lireEtat(), parse(readFileSync(fichier, "utf8")), leBanc);
+  const lireYaml = (f) => (existsSync(f) ? parse(readFileSync(f, "utf8")) ?? {} : {});
+  const { exclus } = lireYaml(join(RACINE_STUDIO, "comptes", compte, "mots-cles.yaml"));
+  const proposes = lireYaml(join(cheminsBanc(compte).dir, "mots-cles-proposes.yaml"));
+  return appliquerExclus(fusionnerValides(fusionnerValides(lireEtat(), lireYaml(fichier), leBanc), proposes, leBanc), exclus);
 }
 
 /** Plan du jour, sans rien dépenser : sondes, re-relevés dus, budget des bases, coût maximal. */
@@ -211,111 +235,141 @@ export function planDuJour({ compte, maintenant = new Date() }) {
   const reNb = Math.max(0, Math.floor((reglages.rereleves_usd - prix.parRun) / prix.parVideo));
   const rereleves = rerelevesDus(lireVus(), derniersReleves(lireReleves()), maintenant).slice(0, reNb);
   const coutBase = estimer(reglages.base_contenus, 1, prix);
-  // Une base ne se demande que pour un contenu trouvé par une sonde du jour.
-  const basesMax = plan.sondes.length ? Math.floor((reglages.bases_usd + 1e-9) / coutBase) : 0;
+  // Une base se demande pour un contenu trouvé par une sonde du jour, ou en attente depuis un passage précédent.
+  const basesMax = plan.sondes.length || Object.keys(etat.attente_base ?? {}).length ? Math.floor((reglages.bases_usd + 1e-9) / coutBase) : 0;
   const coutRereleves = rereleves.length ? estimer(rereleves.length, 1, prix) : 0;
   return { etat, reglages, prix, coutSonde, coutBase, basesMax, plan, rereleves, coutMax: plan.cout + basesMax * coutBase + coutRereleves };
 }
 
-async function runClockworks(g, entree, maxItems, plafond) {
-  const run = await lancerRun({ token: g.courante().token, gestionnaire: g, actor: ACTOR, entree, maxItems, plafondUsd: Math.max(PLAFOND_MIN_RUN, plafond), garder: (i) => Boolean(i.id && i.authorMeta), delaiMaxMs: 10 * 60_000 });
-  const cout = await coutRun(g.cles.find((k) => k.nom === run.cle)?.token, run.runId);
-  return { items: run.items, cout: cout ?? plafond };
-}
+const compact = (c) => ({ id: c.id, annonceur: c.annonceur, texte: c.texte, debut: c.debut, jours: c.jours, format: c.format, lien: c.lien, hashtags: c.hashtags, images: c.images, imageUrl: c.imageUrl, sousTitres: c.sousTitres ?? null, metriques: c.metriques, langue: c.langue, cible: c.cible, motcle: c.motcle ?? null });
+
+/** Appels extérieurs du passage, remplaçables en test. */
+const servicesReels = { run: runClockworks, gestionnaire, trier: trierParCible, sousTitres: lireSousTitres, accueillir: accueillirGagnants };
 
 /**
  * Passage de découverte. `dryRun` (défaut) : imprime le plan et son coût, ne dépense rien. Sinon : sondes, tri,
- * bases, statuts, re-relevés, sous le plafond du jour. Rend { cout, nouveauxGagnants, percees, journal }.
+ * bases, statuts, re-relevés, sous le plafond du jour. L'état est écrit après chaque étape payée. Rend
+ * { cout, nouveauxGagnants, percees, journal }.
  */
-export async function executerDecouverte({ compte = "kairn", dryRun = true, maintenant = new Date(), log = console.log } = {}) {
+export async function executerDecouverte({ compte = "kairn", dryRun = true, maintenant = new Date(), log = console.log, services = servicesReels } = {}) {
   const p = planDuJour({ compte, maintenant });
   const { reglages, prix } = p;
-  log(`Découverte : ${p.plan.sondes.length} sondes à ${p.coutSonde.toFixed(3)} $ (${p.plan.reportes.length} dues reportées), ${p.basesMax} bases au plus à ${p.coutBase.toFixed(3)} $, ${p.rereleves.length} re-relevés ; coût maximal ${p.coutMax.toFixed(3)} $ (plafond ${reglages.plafond_usd} $).`);
+  const enAttente = Object.keys(p.etat.attente_base ?? {}).length;
+  log(`Découverte : ${p.plan.sondes.length} sondes à ${p.coutSonde.toFixed(3)} $ (${p.plan.reportes.length} dues reportées), ${p.basesMax} bases au plus à ${p.coutBase.toFixed(3)} $ (${enAttente} contenus en attente de base), ${p.rereleves.length} re-relevés ; coût maximal ${p.coutMax.toFixed(3)} $ (plafond ${reglages.plafond_usd} $).`);
   for (const m of p.plan.sondes) log(`  sonde ${m.langue}/${m.cible} « ${m.type === "hashtag" ? "#" : ""}${m.requete} » (${m.statut}, rendement ${rendement(m.sondes)})`);
   if (dryRun) return { cout: 0, nouveauxGagnants: [], percees: [], journal: [], plan: p };
 
   const veille = lireVeilleCompte(compte);
   const criteres = lireCriteres(compte);
   const cpt = lireCompte(compte);
-  const g = creerGestionnaireCles(clesApify(chargerEnv(), cpt.apify.ordre_cles));
-  if (!g.courante()) throw new Error("aucune clé Apify : découverte impossible");
+  const g = await services.gestionnaire(compte);
   const le = maintenant.toISOString();
-  let etat = p.etat;
+  let etat = { attente_base: {}, percees: {}, ...p.etat };
   let vus = lireVus();
+  const sauver = () => { ecrireJson(FICHIER_ETAT, etat); ecrireVus(vus); };
   const vusAvant = new Set(Object.keys(vus.contenus ?? {}));
   const createursConnus = new Set([...Object.keys(vus.comptes ?? {}), ...veille.tiktok.comptes]);
   let cout = 0;
   const journal = [];
-  const pertinents = [];
+  const erreurs = [];
+  const echec = (poste, quoi, e) => { const erreur = String(e.message).slice(0, 160); erreurs.push(`${poste} ${quoi} : ${erreur}`); journal.push({ poste, quoi, erreur }); log(`  ${poste} ${quoi} : échec (${erreur})`); };
 
   for (const m of p.plan.sondes) {
     if (cout + p.coutSonde > reglages.sondes_usd + 1e-9) break;
     const entree = m.type === "hashtag" ? { hashtags: [m.requete], resultsPerPage: reglages.resultats_par_sonde } : { searchQueries: [m.requete], searchSection: "/video", resultsPerPage: reglages.resultats_par_sonde };
+    let contenus;
     try {
-      const run = await runClockworks(g, entree, reglages.resultats_par_sonde, p.coutSonde * 1.5);
+      const run = await services.run(g, entree, reglages.resultats_par_sonde, p.coutSonde);
       cout += run.cout;
-      const contenus = run.items.map((i) => ({ ...depuisTiktok(i, PAYS[m.langue], maintenant), langue: m.langue, motcle: m.requete })).filter((c) => !c.publicite);
+      contenus = run.items.map((i) => ({ ...depuisTiktok(i, PAYS[m.langue], maintenant), langue: m.langue, motcle: m.requete })).filter((c) => !c.publicite);
       ajouterReleves(contenus.map((c) => observationDepuisContenu(c, { le, origine: `decouverte:${m.requete}` })));
-      const tri = await trierParCible({ contenus, compte: cpt, veille });
+      const tri = await services.trier({ contenus, compte: cpt, veille });
       const bilan = bilanSonde({ contenus, tri, mot: m, vusAvant, createursConnus });
       etat.mots[cleMot(m)] = apresSonde(m, bilan, { le, cout: run.cout }, veille.decouverte);
-      pertinents.push(...contenus.filter((c) => tri[c.id] && tri[c.id] !== AUCUNE && !vusAvant.has(c.id)).map((c) => ({ ...c, cible: tri[c.id] })));
+      for (const c of contenus.filter((x) => tri[x.id] && tri[x.id] !== AUCUNE && !vusAvant.has(x.id))) {
+        // Sans base et sous le plancher, il ne peut pas être gagnant de portée : on n'attend pas sa base.
+        if (!lireBase(sansArobase(c.annonceur)) && (c.metriques?.vues ?? 0) < plancherDe(c.langue, criteres)) continue;
+        etat.attente_base[c.id] = { depuis: le, contenu: compact({ ...c, cible: tri[c.id] }), transcription: await services.sousTitres(c) };
+      }
       vus = enregistrerCollecte(vus, { contenus, le });
       journal.push({ poste: "sonde", motcle: m.requete, langue: m.langue, cible: m.cible, cout: run.cout, ...bilan });
+      sauver();
     } catch (e) {
-      journal.push({ poste: "sonde", motcle: m.requete, erreur: String(e.message).slice(0, 120) });
+      echec("sonde", `« ${m.requete} »`, e);
+      // Sans tri, une sonde payée ne sert à rien : on ne paie pas les suivantes.
+      if (contenus) break;
     }
   }
 
-  // Bases des créateurs inconnus dont un contenu pertinent dépasse le plancher.
+  // Bases des créateurs inconnus dont un contenu pertinent dépasse le plancher, du jour ou en attente.
+  const limite = maintenant.getTime() - reglages.attente_jours * JOUR;
+  etat.attente_base = Object.fromEntries(Object.entries(etat.attente_base).filter(([, a]) => Date.parse(a.depuis) >= limite));
+  const candidats = Object.values(etat.attente_base).map((a) => a.contenu);
   const bases = {};
-  for (const c of pertinents) { const a = sansArobase(c.annonceur); bases[a] ??= lireBase(a); }
-  const aCollecter = basesADemander({ pertinents, bases: Object.fromEntries(Object.entries(bases).filter(([, b]) => b)), maintenant: maintenant.getTime(), criteres, validiteJours: reglages.base_validite_jours, max: p.basesMax });
+  for (const a of new Set(candidats.map((c) => sansArobase(c.annonceur)))) {
+    const b = lireBase(a);
+    if (b && maintenant - Date.parse(b.le) < reglages.base_validite_jours * JOUR) bases[a] = b;
+  }
   let coutBases = 0;
-  for (const { createur, langue } of aCollecter) {
+  for (const { createur, langue } of basesADemander({ pertinents: candidats, bases, maintenant: maintenant.getTime(), criteres, validiteJours: reglages.base_validite_jours, max: p.basesMax })) {
     if (coutBases + p.coutBase > reglages.bases_usd + 1e-9) break;
     try {
-      const run = await runClockworks(g, { profiles: [createur], resultsPerPage: reglages.base_contenus, profileSorting: "latest", shouldDownloadSlideshowImages: false }, reglages.base_contenus, p.coutBase * 1.5);
+      const run = await services.run(g, { profiles: [createur], resultsPerPage: reglages.base_contenus, profileSorting: "latest" }, reglages.base_contenus, p.coutBase);
       coutBases += run.cout;
-      const contenus = run.items.map((i) => ({ ...depuisTiktok(i, PAYS[langue], maintenant), isPinned: Boolean(i.isPinned) }));
+      const contenus = run.items.map((i) => ({ ...depuisTiktok(i, PAYS[langue], maintenant), isPinned: Boolean(i.isPinned), langue }));
       bases[createur] = { createur, langue, le, contenus };
       ecrireJson(join(DOSSIER_BASES, `${createur}.json`), bases[createur]);
       ajouterReleves(contenus.map((c) => observationDepuisContenu(c, { le, origine: `base:${createur}` })));
       vus = enregistrerCollecte(vus, { contenus, comptesCollectes: [createur], le });
       journal.push({ poste: "base", createur, cout: run.cout, contenus: contenus.length });
-    } catch (e) {
-      journal.push({ poste: "base", createur, erreur: String(e.message).slice(0, 120) });
-    }
+      sauver();
+    } catch (e) { echec("base", `@${createur}`, e); }
   }
   cout += coutBases;
 
-  // Statuts v3 des contenus pertinents dont le créateur a une base.
-  const statues = statuerPertinents(pertinents, Object.fromEntries(Object.entries(bases).filter(([, b]) => b)), criteres);
-  const nouveauxGagnants = statues.filter((s) => estGagnant(s.statut)).map((s) => ({ id: s.contenu.id, lien: s.contenu.lien, createur: sansArobase(s.contenu.annonceur), langue: s.contenu.langue, cible: s.contenu.cible, statut: s.statut, ratio: s.ratio, motcle: s.contenu.motcle, le }));
-  const percees = statues.filter((s) => s.statut === STATUTS.PERCEE).map((s) => s.contenu.id);
+  // Statuts v3 des contenus dont le créateur a une base ; jugés, ils quittent l'attente.
+  const aAccueillir = [];
+  const percees = [];
+  const recevoir = (s, transcription) => {
+    const c = s.contenu;
+    if (estGagnant(s.statut)) aAccueillir.push({ id: c.id, createur: sansArobase(c.annonceur), langue: c.langue, cible: c.cible, decouvert_par: c.decouvert_par ?? (etat.mots[`${c.langue}|${c.motcle}`]?.type === "hashtag" ? "hashtag" : "mot-cle"), le, jugement: s.jugement, contenu: c, transcription });
+    else if (s.statut === STATUTS.PERCEE) { percees.push(c.id); etat.percees[c.id] = compact(c); if (c.decouvert_par) etat.percees[c.id].decouvert_par = c.decouvert_par; }
+  };
+  const juges = statuerPertinents(candidats, bases, criteres);
+  for (const s of juges) recevoir(s, etat.attente_base[s.contenu.id].transcription);
   vus = surveiller(vus, percees);
-  for (const g2 of nouveauxGagnants) {
-    const k = Object.keys(etat.mots).find((cle) => cle === `${g2.langue}|${g2.motcle}`);
-    const derniere = k && etat.mots[k].sondes.at(-1);
-    if (derniere?.le === le) derniere.nouveauxGagnants = (derniere.nouveauxGagnants ?? 0) + 1;
-  }
+  sauver();
 
-  // Re-relevés J+2 et J+7 des contenus en train de percer.
+  // Re-relevés J+2 et J+7 des contenus en train de percer : jugés à nouveau, ils sortent de la surveillance une fois
+  // gagnants ou après J+7.
   if (p.rereleves.length && cout + estimer(p.rereleves.length, 1, prix) <= reglages.plafond_usd + 1e-9) {
     try {
-      const run = await runClockworks(g, { postURLs: p.rereleves.map((r) => r.url), shouldDownloadSlideshowImages: false }, p.rereleves.length, estimer(p.rereleves.length, 1, prix) * 1.5);
+      const run = await services.run(g, { postURLs: p.rereleves.map((r) => r.url) }, p.rereleves.length, estimer(p.rereleves.length, 1, prix));
       cout += run.cout;
-      const contenus = run.items.map((i) => depuisTiktok(i, null, maintenant));
+      const contenus = run.items.map((i) => { const d = etat.percees[String(i.id)] ?? {}; return { ...depuisTiktok(i, PAYS[d.langue] ?? null, maintenant), langue: d.langue, cible: d.cible, motcle: d.motcle, decouvert_par: d.decouvert_par }; });
       ajouterReleves(contenus.map((c) => observationDepuisContenu(c, { le, origine: "rereleve" })));
       vus = enregistrerCollecte(vus, { contenus, le });
+      const suivis = contenus.filter((c) => c.langue);
+      const basesPercees = Object.fromEntries(suivis.map((c) => [sansArobase(c.annonceur), lireBase(sansArobase(c.annonceur))]).filter(([, b]) => b));
+      const finies = new Set(p.rereleves.filter((r) => r.echeance === Math.max(...RERELEVES_JOURS)).map((r) => r.id));
+      for (const s of statuerPertinents(suivis, basesPercees, criteres)) {
+        recevoir(s, null);
+        if (estGagnant(s.statut)) finies.add(s.contenu.id);
+      }
+      vus = surveiller(vus, [...finies], false);
+      for (const id of finies) delete etat.percees[id];
       journal.push({ poste: "rereleves", urls: p.rereleves.length, cout: run.cout });
-    } catch (e) {
-      journal.push({ poste: "rereleves", erreur: String(e.message).slice(0, 120) });
-    }
+      sauver();
+    } catch (e) { echec("rereleves", `${p.rereleves.length} URL`, e); }
   }
 
-  ecrireJson(FICHIER_ETAT, etat);
-  ecrireVus(vus);
-  log(`Découverte : ${cout.toFixed(3)} $ dépensés, ${pertinents.length} contenus pertinents nouveaux, ${nouveauxGagnants.length} nouveaux gagnants, ${percees.length} en train de percer.`);
-  return { cout, nouveauxGagnants, percees, journal, plan: p };
+  const accueil = await services.accueillir({ gagnants: aAccueillir, compte, gestionnaire: g, plafond: reglages.plafond_usd - cout });
+  cout += accueil.cout;
+  // L'attente ne se vide qu'une fois les gagnants en file : un arrêt avant les fait rejuger au passage suivant.
+  for (const s of juges) delete etat.attente_base[s.contenu.id];
+  const nouveauxGagnants = accueil.nouveaux.map(resumeGagnant);
+  etat = crediterMots(etat, nouveauxGagnants);
+  sauver();
+  log(`Découverte : ${cout.toFixed(3)} $ dépensés, ${aAccueillir.length} gagnants dont ${nouveauxGagnants.length} nouveaux, ${percees.length} en train de percer, ${Object.keys(etat.attente_base).length} contenus en attente de base.`);
+  return { cout, nouveauxGagnants, percees, journal, erreurs, plan: p };
 }

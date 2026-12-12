@@ -250,19 +250,42 @@ export async function lancerRun({ token, gestionnaire, actor, entree, maxItems, 
 }
 
 /**
- * Coût réel facturé d'un run terminé (`usageTotalUsd`), lu sur l'API Apify. Sert au moteur, qui
- * journalise le coût réel du run plutôt qu'une estimation. Rend `null` si l'info est illisible
- * (l'appelant retombe alors sur son estimation).
+ * Facture d'un run terminé (réponse `actor-runs` de l'API) : { complete, montant }. Apify inscrit les résultats
+ * payants quelques secondes après la fin du run : lue trop tôt, la facture ne porte que le démarrage (0,001 $ au lieu
+ * de 0,038 $, mesuré le 12/12/2026). Elle est complète quand un événement compte au moins `resultats` unités et que
+ * le montant couvre ces unités. Pur.
  */
-export async function coutRun(token, runId) {
-  try {
-    const reponse = await fetch(`${API}/actor-runs/${runId}`, { headers: { Authorization: `Bearer ${token}` } });
-    if (!reponse.ok) return null;
-    const data = (await reponse.json()).data ?? {};
-    return typeof data.usageTotalUsd === "number" ? data.usageTotalUsd : null;
-  } catch {
-    return null;
+export function factureRun(data, resultats) {
+  const montant = typeof data?.usageTotalUsd === "number" ? data.usageTotalUsd : null;
+  if (montant == null) return { complete: false, montant: null };
+  const evenements = data.pricingInfo?.pricingPerEvent?.actorChargeEvents;
+  if (!resultats || !evenements) return { complete: true, montant };
+  const comptes = data.chargedEventCounts ?? {};
+  const prixDe = (e) => e?.eventPriceUsd ?? Math.min(...Object.values(e?.eventTieredPricingUsd ?? { x: 0 }).map((v) => v?.tieredEventPriceUsd ?? v ?? 0));
+  const du = Object.entries(comptes).reduce((s, [k, n]) => s + n * (prixDe(evenements[k]) || 0), 0);
+  return { complete: Math.max(0, ...Object.values(comptes)) >= resultats && montant >= du * 0.95, montant };
+}
+
+/**
+ * Coût réel facturé d'un run terminé, lu sur l'API Apify. Sert au moteur, qui journalise le coût réel du run plutôt
+ * qu'une estimation. `resultats` : nombre de résultats rendus ; la facture est alors relue jusqu'à ce qu'elle les
+ * compte (factureRun), 40 s au plus. Rend `null` si l'info est illisible ou reste incomplète (l'appelant retombe
+ * alors sur son estimation).
+ */
+export async function coutRun(token, runId, { resultats = 0, essais = 10, pauseMs = 4000 } = {}) {
+  for (let i = 0; i < essais; i++) {
+    try {
+      const reponse = await fetch(`${API}/actor-runs/${runId}`, { headers: { Authorization: `Bearer ${token}` } });
+      if (!reponse.ok) return null;
+      const f = factureRun((await reponse.json()).data, resultats);
+      if (f.complete) return f.montant;
+      if (f.montant == null) return null;
+    } catch {
+      return null;
+    }
+    if (i < essais - 1) await attendre(pauseMs);
   }
+  return null;
 }
 
 /** Réessaie sur erreur réseau, 429 et 5xx ; rend la réponse sinon. */

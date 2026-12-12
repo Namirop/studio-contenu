@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { lignePassage, pubsMetaDues } from "./quotidien.mjs";
+import { argumentsPubsMeta, creditTotal, lignePassage, pubsMetaDues } from "./quotidien.mjs";
 
 const JOUR = 86_400_000;
 const lundi = Date.parse("2026-12-14T07:00:00Z");
@@ -19,4 +19,10 @@ test("pubs Meta : un lundi sur deux, un passage en échec ne compte pas", () => 
 test("ligne du journal : coût arrondi, erreur et détails seulement s'ils existent", () => {
   assert.deepEqual(lignePassage("x", "decouverte", { cout: 0.12345, nouveauxGagnants: [{ id: "1" }] }), { le: "x", poste: "decouverte", cout: 0.123, nouveauxGagnants: [{ id: "1" }] });
   assert.deepEqual(lignePassage("x", "pubs_meta", { erreur: "e" }), { le: "x", poste: "pubs_meta", cout: 0, nouveauxGagnants: [], erreur: "e" });
+});
+
+test("pubs Meta lancées sous le plafond du passage ; crédit total sur les clés lisibles", () => {
+  assert.deepEqual(argumentsPubsMeta({ compte: "kairn", plafond: 1.5, dryRun: true }), ["--sources", "meta_ads", "--plafond", "1.5", "--compte", "kairn", "--dry-run"]);
+  assert.equal(creditTotal([{ reste: 2 }, { reste: null }, { reste: 3.5 }]), 5.5);
+  assert.equal(creditTotal([{ reste: null }]), null);
 });

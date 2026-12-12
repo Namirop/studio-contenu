@@ -74,20 +74,25 @@ compteurs, abonnés, hashtags, slides ; `lib/releves-contenus.mjs`) et tient le 
 `donnees/brut/tiktok/vus.json` (`lib/vus.mjs`) : un compte suivi est relevé sur 30 contenus à sa première collecte
 (la base des critères gagnant), sur `videosParCompte` ensuite ; un contenu déjà analysé ne l'est plus.
 
-Options : `--pays FR,US`, `--sources meta_ads,tiktok_organique`, `--forcer`, `--recollecter`,
-`--sans-video`. Une source s'ajoute par un module au contrat de `lib/sources/meta-ads.mjs`, déclaré
-dans `SOURCES` de `veille.mjs`.
+Options : `--pays FR,US`, `--sources meta_ads,tiktok_organique`, `--forcer`, `--recollecter`, `--sans-video`,
+`--plafond <usd>` (abaisse le plafond). Une source s'ajoute par un module au contrat de `lib/sources/meta-ads.mjs`,
+déclaré dans `SOURCES` de `veille.mjs`.
 
 ### Commande quotidienne
 
-`node veille.mjs quotidien [--dry-run]` lance ce qui est dû ce jour, chaque poste sous son plafond de
-`comptes/<compte>/veille.yaml` (section `quotidien`) : la découverte par mots-clés (`sources/decouverte.mjs` :
-sondes, tri par cible, bases des créateurs inconnus, statuts gagnant v3, re-relevés J+2 et J+7), les comptes suivis
-à leurs jours (`sources/comptes-suivis.mjs`), la promotion des comptes (liste des proposés dans
-`comptes/<compte>/banc/rapports/comptes-proposes.md`), les pubs Meta un lundi sur deux et les relevés de nos
-posts. `--dry-run` imprime le plan et son coût sans rien dépenser. États : `donnees/brut/tiktok/decouverte.json`,
-`comptes.json`, `bases/` ; journal des passages : `donnees/journaux/passages.jsonl`. Pour suivre un compte proposé,
-l'ajouter à `tiktok.comptes` de `veille.yaml` ; pour le refuser, à `tiktok.comptes_refuses`.
+`node veille.mjs quotidien [--dry-run]` lance ce qui est dû, chaque poste sous son plafond de
+`comptes/<compte>/veille.yaml` (section `quotidien`) :
+
+- découverte par mots-clés (`sources/decouverte.mjs`) : sondes, tri par cible, statuts v3, re-relevés J+2 et J+7 ;
+- comptes suivis à leurs jours, puis promotion des comptes (`sources/comptes-suivis.mjs`). Les proposés sont dans
+  `banc/rapports/comptes-proposes.md` du compte ; réponse dans `veille.yaml` (`comptes` ou `comptes_refuses`) ;
+- fiches (`moteur/savoir/depuis-veille.mjs`) : chaque nouveau gagnant entre dans `savoir/`, classé et doté d'un déroulé
+  par `claude -p` (sous-titres automatiques de TikTok, ou slides) ; un échec reste en file pour le passage suivant ;
+- pubs Meta un lundi sur deux, relevés de nos posts chaque jour, et au premier passage de la semaine
+  (`sources/hebdo.mjs`) bilan de la veille et nouveaux mots-clés candidats.
+
+`--dry-run` chiffre le plan. Journal : `donnees/journaux/passages.jsonl`. Poste en échec ou crédit Apify sous
+`alerte_credit_usd` : un fichier `ALERTE studio-quotidien.txt` est posé sur le Bureau jusqu'au passage sans problème.
 
 ### Banc d'essai des mots-clés
 
@@ -136,9 +141,9 @@ lisibles dans `comptes/kairn/plans/lots/`.
 
 ### Tâche planifiée
 
-`scripts/installer-tache.ps1`, en PowerShell administrateur, installe la veille planifiée ;
-`scripts/planifie.cmd` fixe le `PATH` et journalise dans `donnees/journaux/`. Aucune tâche n'est
-installée aujourd'hui : elle revient au lot 2.
+`scripts/installer-tache.ps1`, lancé du dossier principal en PowerShell administrateur, installe `studio-quotidien` :
+la commande quotidienne à 8 h, sans session ouverte. Il éprouve d'abord la chaîne (`--essai`) et n'installe rien si elle
+échoue. `scripts/planifie.cmd` journalise dans `donnees/journaux/` et rend 1 si un poste a échoué.
 
 ## Carrousels
 

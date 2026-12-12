@@ -170,6 +170,8 @@ quotidien:
     # Base d'un créateur inconnu (gagnants v3 : 12 voisins au moins), gardée `base_validite_jours`.
     base_contenus: 20
     base_validite_jours: 30
+    # Un contenu pertinent dont la base n'a pas pu être collectée ce jour (budget) attend son tour.
+    attente_jours: 30
     # Intervalle de re-sonde en jours : actif selon son rendement (fort = un nouveau gagnant aux 2 dernières
     # sondes, moyen = un nouveau contenu pertinent, nul = rien), et surveillé.
     rotation: { fort: 2, moyen: 4, nul: 7, surveille: 7 }
@@ -185,3 +187,8 @@ quotidien:
     proposition: { gagnants_min: 2, fenetre_jours: 90, part_domaine_min: 0.6 }
     mise_en_veille: { sans_contenu_jours: 45, part_domaine_min: 0.3, sans_gagnant_jours: 90 }
   pubs_meta: { jour: 1, intervalle_jours: 14, plafond_passage_usd: 1.5 }
+  # Une fois par semaine (premier passage de la semaine) : bilan de la veille et nouveaux mots-clés candidats,
+  # tirés des gagnants des 7 derniers jours. Un mot-clé sans gagnant depuis `sans_gagnant_jours` est signalé.
+  hebdo: { propositions_max_par_case: 3, sans_gagnant_jours: 14 }
+  # Alerte quand le crédit Apify restant, toutes clés du compte confondues, passe sous ce montant.
+  alerte_credit_usd: 5

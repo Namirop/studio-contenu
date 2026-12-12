@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 import { STATUTS } from "./gagnants.mjs";
-import { apresSonde, basesADemander, bilanSonde, fusionnerValides, planDecouverte, prochaineSonde, rendement, statuerPertinents, statutApresSonde } from "./decouverte.mjs";
+import { appliquerExclus, apresSonde, basesADemander, bilanSonde, crediterMots, fusionnerValides, planDecouverte, prochaineSonde, rendement, statuerPertinents, statutApresSonde } from "./decouverte.mjs";
 
 const JOUR = 86_400_000;
 const rotation = { fort: 2, moyen: 4, nul: 7, surveille: 7 };
@@ -77,4 +77,19 @@ test("bases à demander et statut v3 avec la base du créateur", () => {
   const bases = { a: { contenus: [c("10", "a", 10000, 30), c("11", "a", 12000, 40), c("12", "a", 8000, 50)] } };
   const s = statuerPertinents(pertinents, bases, criteres);
   assert.deepEqual(s.map((x) => [x.contenu.id, x.statut]), [["1", STATUTS.PORTEE], ["2", STATUTS.NEUTRE]]);
+});
+
+test("une sonde due le même jour part, même quelques minutes avant l'heure de la précédente", () => {
+  const etat = { mots: { 1: { langue: "fr", cible: "langues", requete: "a", statut: "actif", sondes: [{ le: "2026-12-14T07:05:00Z", nouveauxGagnants: 1 }] } } };
+  const plan = (quand) => planDecouverte({ etat, maintenant: Date.parse(quand), coutSonde: 0.05, budget: 0.2, candidatsMax: 2, rotation }).sondes.length;
+  assert.equal(plan("2026-12-16T07:00:00Z"), 1);
+  assert.equal(plan("2026-12-15T07:10:00Z"), 0);
+});
+
+test("exclus retirés, et gagnant crédité à la dernière sonde de son mot-clé", () => {
+  const m = (requete) => ({ langue: "fr", cible: "langues", requete, statut: "actif", sondes: [{ le: "x", nouveauxPertinents: 1 }] });
+  const e = appliquerExclus({ mots: { "fr|Quiz": m("Quiz"), "fr|b": m("b") } }, [{ langue: "fr", requete: "#quiz" }, { langue: "en", requete: "b" }]);
+  assert.deepEqual(Object.values(e.mots).map((x) => x.statut), ["retire", "actif"]);
+  const c = crediterMots(e, [{ langue: "fr", motcle: "b", le: "2026-12-14T07:00:00Z" }, { langue: "fr", motcle: null }]);
+  assert.deepEqual([c.mots["fr|b"].sondes[0].nouveauxGagnants, c.mots["fr|b"].dernier_gagnant, rendement(c.mots["fr|b"].sondes)], [1, "2026-12-14T07:00:00Z", "fort"]);
 });

@@ -1,0 +1,51 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import { ajouterPropositions, bilanMarkdown, casesOuvertes, filtrerPropositions, hebdoDu, motsSansGagnant, semaineIso } from "./hebdo.mjs";
+
+const maintenant = Date.parse("2026-12-28T07:00:00Z");
+const il = (j) => new Date(maintenant - j * 86_400_000).toISOString();
+const mot = (o) => ({ langue: "fr", cible: "langues", type: "motcle", statut: "actif", sondes: [{ le: il(17) }], ...o });
+
+test("semaine ISO et passage hebdomadaire dû une fois par semaine", () => {
+  assert.equal(semaineIso(new Date("2026-12-14T08:00:00")), "2026-S51");
+  assert.equal(semaineIso(new Date("2027-01-01T08:00:00")), "2026-S53");
+  const lundi = new Date("2026-12-14T08:00:00");
+  assert.equal(hebdoDu(lundi, []), true);
+  assert.equal(hebdoDu(new Date("2026-12-16T08:00:00"), [{ poste: "hebdo", le: lundi.toISOString() }]), false);
+  assert.equal(hebdoDu(new Date("2026-12-16T08:00:00"), [{ poste: "hebdo", le: lundi.toISOString(), erreur: "x" }]), true);
+  assert.equal(hebdoDu(new Date("2026-12-21T08:00:00"), [{ poste: "hebdo", le: lundi.toISOString() }]), true);
+});
+
+test("mots-clés sans gagnant depuis 14 jours : assez anciens, non retirés, dernier gagnant trop vieux", () => {
+  const etat = { mots: {
+    a: mot({ requete: "jamais" }), b: mot({ requete: "vieux", dernier_gagnant: il(15) }), c: mot({ requete: "recent", dernier_gagnant: il(3) }),
+    d: mot({ requete: "jeune", sondes: [{ le: il(5) }] }), e: mot({ requete: "retire", statut: "retire" }), f: mot({ requete: "candidat", sondes: [] }),
+  } };
+  assert.deepEqual(motsSansGagnant(etat, maintenant, 14).map((m) => m.requete), ["jamais", "vieux"]);
+});
+
+test("propositions : case ouverte, requête nouvelle, mots présents dans la matière, plafond par case", () => {
+  const etat = { mots: { a: mot({ requete: "vocabulaire anglais" }), b: mot({ requete: "x", cible: "enregistreurs" }), c: mot({ requete: "y", cible: "lecteurs" }) } };
+  const gagnants = [{ langue: "fr", cible: "langues", texte: "Les faux-amis en anglais, phrases utiles", hashtags: ["fauxamis"], commentaires: ["mes élèves adorent"] }, { langue: "fr", cible: "enregistreurs", texte: "vidéos sauvegardées" }];
+  const cases = casesOuvertes(etat, { enregistreurs: { max: 3 } });
+  assert.deepEqual([...cases], ["fr|langues", "fr|lecteurs"]);
+  const p = (requete, o = {}) => ({ langue: "fr", cible: "langues", requete, type: "motcle", raison: "r", ...o });
+  const r = filtrerPropositions([
+    p("faux amis anglais"), p("#fauxamis", { type: "hashtag" }), p("Vocabulaire Anglais"), p("grammaire allemande"), p("exclu anglais"),
+    p("vidéos sauvegardées", { cible: "enregistreurs" }), p("phrases utiles", { cible: "lecteurs" }), p("phrases utiles"), p("phrases en anglais"),
+  ], { gagnants, etat, exclus: [{ langue: "fr", requete: "exclu anglais" }], cases, max: 3 });
+  assert.deepEqual(r.retenues.map((x) => x.requete), ["faux amis anglais", "fauxamis", "phrases utiles"]);
+  assert.deepEqual(r.refusees.map((x) => x.refus), ["déjà connue ou exclue", "mot absent de la matière", "déjà connue ou exclue", "case fermée", "aucun gagnant dans la case", "plafond de la case"]);
+  assert.deepEqual(ajouterPropositions({}, r.retenues.slice(1, 2), il(0)), { fr: { langues: [{ requete: "fauxamis", type: "hashtag", raison: "r", propose_le: "2026-12-28" }] } });
+});
+
+test("bilan : dépenses par poste, ligne des mots-clés sans gagnant, ou pas encore mesurable", () => {
+  const base = { compte: "kairn", maintenant: new Date(maintenant), passages: [{ poste: "decouverte", cout: 0.2 }, { poste: "decouverte", cout: 0.3, erreur: "x" }], gagnants: [], sansGagnantJours: 14, proposes: [], enFile: 0, comptes: { comptes: {} }, credit: 12.5, cibles: ["langues"] };
+  const etat = { mots: { a: mot({ requete: "jamais" }) } };
+  const md = bilanMarkdown({ ...base, etat, sansGagnant: motsSansGagnant(etat, maintenant, 14) });
+  assert.match(md, /\| decouverte \| 2 \| 0,50 \$ \| 1 \|/);
+  assert.match(md, /Mots-clés sans gagnant depuis 14 jours : 1\. fr \/ langues : jamais\./);
+  const jeune = { mots: { a: mot({ requete: "jeune", sondes: [{ le: il(3) }] }) } };
+  assert.match(bilanMarkdown({ ...base, etat: jeune, sansGagnant: [] }), /pas encore mesurable/);
+});

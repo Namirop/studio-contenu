@@ -46,7 +46,8 @@ export async function clesValides(cles, lire = creditApify) {
   return { valides: lus.filter((x) => x.credit?.compte).map((x) => x.c), ecartees: lus.filter((x) => !x.credit?.compte).map((x) => x.c.nom) };
 }
 
-async function gestionnaire(compte) {
+/** Gestionnaire des clés Apify valides du compte, dans l'ordre de compte.yaml. */
+export async function gestionnaire(compte) {
   const { valides, ecartees } = await clesValides(clesDuCompte(compte));
   if (ecartees.length) console.log(`Clés Apify écartées (compte introuvable) : ${ecartees.join(", ")}.`);
   if (!valides.length) throw new Error("aucune clé Apify valide");
@@ -57,6 +58,12 @@ async function gestionnaire(compte) {
 export async function credits(compte) {
   return Promise.all(clesDuCompte(compte).map(async (c) => ({ nom: c.nom, ...(await creditApify(c.token)) })));
 }
+
+/**
+ * Clé valide la plus créditée du compte, pour une source qui ne gère qu'une clé (pubs Meta) ; null si aucune clé
+ * n'est lisible. `lus` : ce que rend credits. Pur.
+ */
+export const plusCreditee = (lus) => lus.filter((c) => c.compte && c.reste != null).sort((a, b) => b.reste - a.reste)[0] ?? null;
 
 const afficherCredits = (liste) => console.log(`Crédit Apify : ${liste.map((c) => `${c.nom} ${c.reste == null ? "illisible" : usd(c.reste)}`).join(" ; ")}.`);
 
@@ -91,7 +98,7 @@ export async function collecterProfils({ compte = "kairn", nombre = 40, dryRun =
       entree: { profiles: [x.compte.slice(1)], resultsPerPage: nombre, profileSorting: "latest", excludePinnedPosts: false, shouldDownloadSlideshowImages: false },
     });
     const servi = g.cles.find((k) => k.nom === run.cle)?.token;
-    const reel = await coutRun(servi, run.runId);
+    const reel = await coutRun(servi, run.runId, { resultats: run.items.length });
     total += reel ?? estimer(run.items.length, 1);
     const f = sauverBrut(`${aujourdhui.toISOString().slice(0, 10)}-profil-${id}.json`, run.items);
     resultat[id] = run.items.map((i) => depuisTiktok(i, x.langue === "en" ? "US" : "FR", aujourdhui));
@@ -140,7 +147,7 @@ export async function releverPostsDus({ compte = "kairn", dryRun = true, mainten
     garder: (i) => Boolean(i.id), delaiMaxMs: 10 * 60_000,
     entree: { postURLs: liste, shouldDownloadSlideshowImages: false, shouldDownloadVideos: false },
   });
-  const reel = await coutRun(g.cles.find((k) => k.nom === run.cle)?.token, run.runId);
+  const reel = await coutRun(g.cles.find((k) => k.nom === run.cle)?.token, run.runId, { resultats: run.items.length });
   const jour = maintenant.toISOString().slice(0, 10);
   sauverBrut(`${jour}-releve${urls ? "-essai" : ""}.json`, run.items);
   const parId = new Map(run.items.map((i) => [String(i.id), i]));

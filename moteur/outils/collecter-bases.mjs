@@ -87,7 +87,7 @@ export async function principal(args = process.argv.slice(2)) {
       garder: (i) => Boolean(i.id && i.authorMeta), delaiMaxMs: 15 * 60_000,
       entree: { profiles: [c.compte], resultsPerPage: nombre, profileSorting: "latest", newestPostDate: c.avantLe, excludePinnedPosts: false, shouldDownloadSlideshowImages: false },
     });
-    const reel = await coutRun(g.cles.find((k) => k.nom === run.cle)?.token, run.runId);
+    const reel = await coutRun(g.cles.find((k) => k.nom === run.cle)?.token, run.runId, { resultats: run.items.length });
     total += reel ?? estimer(run.items.length, 1);
     const maintenant = new Date();
     const contenus = run.items.map((i) => ({

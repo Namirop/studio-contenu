@@ -10,9 +10,11 @@
 //   node veille.mjs --sans-analyse   rapport sur la collecte seule, sans appel à Claude
 //   options : --sources meta_ads,tiktok_organique (force ces sources)  --forcer (toutes)
 //             --pays FR,US (Meta)  --recollecter  --sans-video
+//             --plafond <usd> (abaisse le plafond de l'exécution, ne le relève jamais)
 //             --compte <nom> (compte par défaut de lib/projet.mjs ; tout compte qui a une veille.yaml)
 //   node veille.mjs scripts …        générateur de scripts (moteur, compte par défaut uniquement)
-//   node veille.mjs quotidien [--dry-run] [--compte <nom>]  ce qui est dû ce jour (sources/quotidien.mjs)
+//   node veille.mjs quotidien [--dry-run | --essai] [--compte <nom>]  ce qui est dû ce jour (sources/quotidien.mjs) ;
+//                                    --essai : dry-run et un appel claude -p, pour éprouver la tâche planifiée
 
 import { mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -40,6 +42,7 @@ import { mesurerVideo, telechargerImage } from "./lib/video.mjs";
 import { ajouterReleves, observationDepuisContenu } from "./lib/releves-contenus.mjs";
 import { ecrireVus, enregistrerCollecte, lireVus, marquerAnalyses, nombreACollecter } from "./lib/vus.mjs";
 import { lireCriteres } from "./sources/gagnants.mjs";
+import { credits, plusCreditee } from "./sources/nos-posts.mjs";
 
 // Sources branchées, au contrat décrit dans lib/sources/meta-ads.mjs.
 const SOURCES = [metaAds, tiktok];
@@ -56,9 +59,9 @@ if (process.argv[2] === "scripts") {
 // Sous-commande « quotidien » (PLAN-2026-12 §6.6, tâche 2.8) : découverte, comptes suivis, promotion, pubs Meta,
 // nos posts, selon ce qui est dû. Code de retour 1 si un poste a échoué.
 if (process.argv[2] === "quotidien") {
-  const { values } = parseArgs({ args: process.argv.slice(3), options: { "dry-run": { type: "boolean", default: false }, compte: { type: "string", default: PROJET_DEFAUT } } });
-  const { executerQuotidien } = await import("./sources/quotidien.mjs");
-  const r = await executerQuotidien({ compte: values.compte, dryRun: values["dry-run"] });
+  const { values } = parseArgs({ args: process.argv.slice(3), options: { "dry-run": { type: "boolean", default: false }, essai: { type: "boolean", default: false }, compte: { type: "string", default: PROJET_DEFAUT } } });
+  const { essayerQuotidien, executerQuotidien } = await import("./sources/quotidien.mjs");
+  const r = values.essai ? await essayerQuotidien({ compte: values.compte }) : await executerQuotidien({ compte: values.compte, dryRun: values["dry-run"] });
   process.exit(r.erreurs.length ? 1 : 0);
 }
 
@@ -120,6 +123,7 @@ const { values: options } = parseArgs({
     forcer: { type: "boolean", default: false },
     sources: { type: "string" },
     pays: { type: "string" },
+    plafond: { type: "string" },
     compte: { type: "string", default: PROJET_DEFAUT },
     projet: { type: "string" },
   },
@@ -136,13 +140,18 @@ const sansDepenseSelection = dryRun || options["collecte-seule"];
 
 const config = lireConfig(RACINE, COMPTE);
 const cles = chargerEnv(RACINE);
+// Les sources de cette veille ne gèrent qu'une clé Apify : la plus créditée du compte (compte.yaml, apify.ordre_cles).
+const cleApify = plusCreditee(await credits(COMPTE).catch(() => []));
+if (cleApify) cles.apify = process.env[cleApify.nom].trim();
 const aujourdhui = new Date();
 const date = new Date(aujourdhui.getTime() - aujourdhui.getTimezoneOffset() * 60_000)
   .toISOString()
   .slice(0, 10);
 const listePays = options.pays ? options.pays.split(",").map((p) => p.trim().toUpperCase()) : config.pays;
 const videoActive = config.video.active && !options["sans-video"];
-const budget = creerBudget(config.couts.plafondUsdParExecution);
+const plafondDemande = options.plafond === undefined ? Infinity : Number(options.plafond);
+if (!(plafondDemande > 0)) throw new Error(`--plafond « ${options.plafond} » : montant en dollars attendu`);
+const budget = creerBudget(Math.min(config.couts.plafondUsdParExecution, plafondDemande));
 const couts = { tri: 0, paroles: 0 };
 mkdirSync(join(DOSSIER, "donnees"), { recursive: true });
 mkdirSync(join(DOSSIER, "rapports"), { recursive: true });

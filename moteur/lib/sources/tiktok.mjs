@@ -68,6 +68,9 @@ export function depuisTiktok(item, pays, aujourdhui) {
     hashtags: (item.hashtags ?? []).map((h) => h?.name).filter(Boolean),
     videoUrl: null,
     imageUrl: item.videoMeta?.coverUrl ?? null,
+    // Sous-titres automatiques dans la langue parlée (WebVTT, gratuits, lien à durée limitée) ; une traduction
+    // automatique (source MT) n'est pas ce qui est dit, elle ne compte pas.
+    sousTitres: (item.videoMeta?.subtitleLinks ?? []).filter((l) => l.source === "ASR").map((l) => l.tiktokLink || l.downloadLink)[0] ?? null,
     images,
     creation: null,
     collation: 1,
@@ -491,7 +494,7 @@ export const tiktok = {
     return {
       contenus: run.items.map((i) => depuisTiktok(i, pays, aujourdhui)),
       bruts: run.items,
-      coutReel: await coutRun(tokenServi, run.runId),
+      coutReel: await coutRun(tokenServi, run.runId, { resultats: run.items.length }),
       runId: run.runId,
       statut: run.statut,
       cle: run.cle,
@@ -546,7 +549,7 @@ export const tiktok = {
     return {
       contenus: run.items.map((i) => depuisTiktok(i, pays, aujourdhui)),
       bruts: run.items,
-      coutReel: await coutRun(cles.apify, run.runId),
+      coutReel: await coutRun(cles.apify, run.runId, { resultats: run.items.length }),
       runId: run.runId,
       statut: run.statut,
     };

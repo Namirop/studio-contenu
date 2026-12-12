@@ -47,7 +47,7 @@ export const SchemaVeilleCompte = z.object({
   quotidien: z.strictObject({
     decouverte: z.strictObject({
       plafond_usd: Usd, sondes_usd: Usd, bases_usd: Usd, rereleves_usd: Usd,
-      resultats_par_sonde: Entier, candidats_max: z.number().int().nonnegative(), base_contenus: Entier, base_validite_jours: Entier,
+      resultats_par_sonde: Entier, candidats_max: z.number().int().nonnegative(), base_contenus: Entier, base_validite_jours: Entier, attente_jours: Entier,
       rotation: z.strictObject({ fort: Entier, moyen: Entier, nul: Entier, surveille: Entier }),
     }).refine((d) => d.sondes_usd + d.bases_usd + d.rereleves_usd <= d.plafond_usd + 1e-9, { message: "sondes + bases + re-relevés dépassent le plafond du jour" }),
     comptes_suivis: z.strictObject({
@@ -57,6 +57,8 @@ export const SchemaVeilleCompte = z.object({
       mise_en_veille: z.strictObject({ sans_contenu_jours: Entier, part_domaine_min: Part, sans_gagnant_jours: Entier }),
     }),
     pubs_meta: z.strictObject({ jour: Jour, intervalle_jours: Entier, plafond_passage_usd: Usd }),
+    hebdo: z.strictObject({ propositions_max_par_case: Entier, sans_gagnant_jours: Entier }),
+    alerte_credit_usd: Usd,
   }).optional(),
 });
 

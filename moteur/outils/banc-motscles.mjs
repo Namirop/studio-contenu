@@ -319,7 +319,7 @@ async function sonder({ lancer, plafond, resultats }) {
       token: g.courante().token, gestionnaire: g, actor: "clockworks~tiktok-scraper", entree, maxItems: resultats,
       plafondUsd: Math.max(0.5, plan.unite * 1.5), garder: (i) => Boolean(i.id && i.authorMeta), delaiMaxMs: 10 * 60_000,
     });
-    const reel = await coutRun(g.cles.find((k) => k.nom === run.cle)?.token, run.runId);
+    const reel = await coutRun(g.cles.find((k) => k.nom === run.cle)?.token, run.runId, { resultats: run.items.length });
     depense += reel ?? plan.unite;
     const maintenant = new Date();
     const contenus = run.items.map((i) => depuisTiktok(i, m.langue === "en" ? "US" : "FR", maintenant)).filter((c) => !c.publicite);

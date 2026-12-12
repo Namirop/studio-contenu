@@ -17,22 +17,18 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { BRUT_TIKTOK, cheminsBanc } from "../lib/chemins.mjs";
-import { clesApify, creerGestionnaireCles } from "../lib/apify-cles.mjs";
-import { coutRun, lancerRun } from "../lib/apify.mjs";
 import { lireCompte } from "../lib/compte.mjs";
-import { chargerEnv } from "../lib/config-veille.mjs";
 import { ajouterReleves, observationDepuisContenu } from "../lib/releves-contenus.mjs";
 import { depuisTiktok } from "../lib/sources/tiktok.mjs";
 import { AUCUNE, trierParCible } from "../lib/tri-cibles.mjs";
 import { lireVeilleCompte } from "../lib/veille-compte.mjs";
-import { ecrireVus, enregistrerCollecte, lireVus, nombreACollecter } from "../lib/vus.mjs";
-import { DOSSIER_BASES, PAYS, estGagnant, lireBase, versCriteres } from "./decouverte.mjs";
-import { lireCriteres, statutsCreateur } from "./gagnants.mjs";
-import { estimer, prixClockworks } from "./nos-posts.mjs";
+import { ecrireVus, enregistrerCollecte, lireVus, nombreACollecter, surveiller } from "../lib/vus.mjs";
+import { DOSSIER_BASES, FICHIER_ETAT, PAYS, estGagnant, lireBase, lireEtat, versCriteres } from "./decouverte.mjs";
+import { STATUTS, lireCriteres, statutsCreateur } from "./gagnants.mjs";
+import { accueillirGagnants, jugementDe, resumeGagnant, runClockworks } from "./gagnants-trouves.mjs";
+import { estimer, gestionnaire, prixClockworks } from "./nos-posts.mjs";
 
 export const FICHIER_COMPTES = join(BRUT_TIKTOK, "comptes.json");
-const ACTOR = "clockworks~tiktok-scraper";
-const PLAFOND_MIN_RUN = 0.5;
 const JOUR = 86_400_000;
 const BASE_MAX = 60; // contenus gardés par créateur dans sa base
 
@@ -124,10 +120,13 @@ export function comptesDus(etat, maintenant, reglages) {
     .map(([nom]) => nom);
 }
 
-/** Base d'un créateur après une collecte : contenus fusionnés par id (la dernière mesure gagne), les plus récents. Pur. */
+/**
+ * Base d'un créateur après une collecte : contenus fusionnés par id (la dernière mesure gagne, la cible déjà triée
+ * reste), les plus récents. Pur.
+ */
 export function fusionnerBase(base, contenus, { createur, langue, le }) {
   const parId = new Map((base?.contenus ?? []).map((c) => [c.id, c]));
-  for (const c of contenus) parId.set(c.id, c);
+  for (const c of contenus) parId.set(c.id, { ...c, ...(c.cible ?? parId.get(c.id)?.cible ? { cible: c.cible ?? parId.get(c.id).cible } : {}) });
   return { createur, langue, le, contenus: [...parId.values()].sort((a, b) => (b.debut ?? "").localeCompare(a.debut ?? "")).slice(0, BASE_MAX) };
 }
 
@@ -203,55 +202,82 @@ export async function promouvoirComptes({ compte = "kairn", gagnants = [], maint
   return etat;
 }
 
+/** Part dans le domaine des `n` derniers contenus triés d'une base. Pur. */
+export const partDomaineBase = (base, n = 30) => {
+  const tries = base.contenus.filter((c) => c.cible).slice(0, n);
+  return partDomaine(tries, Object.fromEntries(tries.map((c) => [c.id, c.cible])));
+};
+
+/** Appels extérieurs du passage, remplaçables en test. */
+const servicesReels = { run: runClockworks, gestionnaire, trier: trierParCible, accueillir: accueillirGagnants };
+
 /**
  * Passage des comptes suivis dus. `dryRun` (défaut) : plan et coût. Sinon : collecte des derniers contenus, base
- * du créateur mise à jour, tri des nouveaux contenus, statuts v3, part dans le domaine. Rend { cout, nouveauxGagnants }.
+ * du créateur mise à jour, tri des contenus sans cible, statuts v3, part dans le domaine. Tous les contenus relevés
+ * sont jugés, pas seulement les nouveaux : un contenu vu trop jeune est rejugé au passage suivant, et un contenu en
+ * train de percer est re-relevé à J+2 et J+7 par la découverte. Rend { cout, nouveauxGagnants, erreurs }.
  */
-export async function executerComptesSuivis({ compte = "kairn", dryRun = true, maintenant = new Date(), log = console.log } = {}) {
+export async function executerComptesSuivis({ compte = "kairn", dryRun = true, maintenant = new Date(), log = console.log, services = servicesReels } = {}) {
   const p = planComptes({ compte, maintenant });
   log(`Comptes suivis : ${p.dus.length} dus (${p.reportes.length} reportés), coût maximal ${p.cout.toFixed(3)} $ (plafond ${p.reglages.plafond_passage_usd} $).`);
   for (const d of p.dus) log(`  @${d.nom} : ${d.nombre} contenus, ${d.cout.toFixed(3)} $`);
-  if (dryRun || !p.dus.length) return { cout: 0, nouveauxGagnants: [], plan: p };
+  if (dryRun || !p.dus.length) return { cout: 0, nouveauxGagnants: [], erreurs: [], plan: p };
 
   const veille = lireVeilleCompte(compte);
   const cpt = lireCompte(compte);
   const criteres = lireCriteres(compte);
-  const g = creerGestionnaireCles(clesApify(chargerEnv(), cpt.apify.ordre_cles));
-  if (!g.courante()) throw new Error("aucune clé Apify : passage impossible");
+  const g = await services.gestionnaire(compte);
   const le = maintenant.toISOString();
-  const etat = p.etat;
+  let etat = p.etat;
   let vus = lireVus();
   let cout = 0;
   const nouveauxGagnants = [];
+  const erreurs = [];
   for (const d of p.dus) {
-    const c = etat.comptes[d.nom];
+    if (cout + d.cout > p.reglages.plafond_passage_usd + 1e-9) break;
     try {
-      const run = await lancerRun({ token: g.courante().token, gestionnaire: g, actor: ACTOR, entree: { profiles: [d.nom], resultsPerPage: d.nombre, profileSorting: "latest" }, maxItems: d.nombre, plafondUsd: Math.max(PLAFOND_MIN_RUN, d.cout * 1.5), garder: (i) => Boolean(i.id && i.authorMeta), delaiMaxMs: 15 * 60_000 });
-      const reel = (await coutRun(g.cles.find((k) => k.nom === run.cle)?.token, run.runId)) ?? d.cout;
-      cout += reel;
+      const c = etat.comptes[d.nom];
+      const run = await services.run(g, { profiles: [d.nom], resultsPerPage: d.nombre, profileSorting: "latest" }, d.nombre, d.cout);
+      cout += run.cout;
+      const avant = lireBase(d.nom);
+      const cibles = new Map((avant?.contenus ?? []).filter((x) => x.cible).map((x) => [x.id, x.cible]));
       const contenus = run.items.map((i) => ({ ...depuisTiktok(i, PAYS[c.langue], maintenant), isPinned: Boolean(i.isPinned), langue: c.langue }));
-      const nouveaux = contenus.filter((x) => !vus.contenus?.[x.id]);
-      const base = fusionnerBase(lireBase(d.nom), contenus, { createur: d.nom, langue: c.langue, le });
-      ecrireJson(join(DOSSIER_BASES, `${d.nom}.json`), base);
       ajouterReleves(contenus.map((x) => observationDepuisContenu(x, { le, origine: `suivi:${d.nom}` })));
+      const aTrier = contenus.filter((x) => !cibles.has(x.id));
+      const tri = aTrier.length ? await services.trier({ contenus: aTrier, compte: cpt, veille }) : {};
+      for (const x of contenus) { const cible = cibles.get(x.id) ?? tri[x.id]; if (cible) x.cible = cible; }
+      const base = fusionnerBase(avant, contenus, { createur: d.nom, langue: c.langue, le });
+      ecrireJson(join(DOSSIER_BASES, `${d.nom}.json`), base);
       vus = enregistrerCollecte(vus, { contenus, comptesCollectes: [d.nom], le });
-      const tri = nouveaux.length ? await trierParCible({ contenus: nouveaux, compte: cpt, veille }) : {};
-      const statues = statutsCreateur(base.contenus.map(versCriteres), { langue: c.langue, criteres });
-      const gagnes = statues.filter((s) => nouveaux.some((n) => n.id === s.id) && estGagnant(s.statut) && tri[s.id] && tri[s.id] !== AUCUNE)
-        .map((s) => ({ id: s.id, lien: s.lien, createur: d.nom, langue: c.langue, cible: tri[s.id], statut: s.statut, ratio: s.ratio, le }));
-      nouveauxGagnants.push(...gagnes);
-      c.dernier_contenu = base.contenus[0]?.debut ?? c.dernier_contenu;
-      // Part dans le domaine : cumul des contenus triés à chaque passage.
-      const tries = nouveaux.filter((x) => tri[x.id]);
-      c.tri_domaine = { n: (c.tri_domaine?.n ?? 0) + tries.length, dans: (c.tri_domaine?.dans ?? 0) + tries.filter((x) => tri[x.id] !== AUCUNE).length };
-      if (c.tri_domaine.n) c.part_domaine = c.tri_domaine.dans / c.tri_domaine.n;
-      c.passages = [...(c.passages ?? []), { le, nouveauxGagnants: gagnes.length, cout: reel }].slice(-12);
+
+      const releves = new Set(contenus.map((x) => x.id));
+      const juges = statutsCreateur(base.contenus.map(versCriteres), { langue: c.langue, criteres }).filter((s) => releves.has(s.id) && s.cible && s.cible !== AUCUNE);
+      const parId = new Map(contenus.map((x) => [x.id, x]));
+      const gagnants = juges.filter((s) => estGagnant(s.statut)).map((s) => ({ id: s.id, createur: d.nom, langue: c.langue, cible: s.cible, decouvert_par: "compte-suivi", le, jugement: jugementDe(s), contenu: parId.get(s.id) }));
+      const percees = juges.filter((s) => s.statut === STATUTS.PERCEE).map((s) => parId.get(s.id));
+      if (percees.length) {
+        const etatDecouverte = lireEtat();
+        etatDecouverte.percees = { ...etatDecouverte.percees, ...Object.fromEntries(percees.map((x) => [x.id, { langue: c.langue, cible: x.cible, motcle: null, decouvert_par: "compte-suivi" }])) };
+        ecrireJson(FICHIER_ETAT, etatDecouverte);
+        vus = surveiller(vus, percees.map((x) => x.id));
+      }
+      ecrireVus(vus);
+
+      const accueil = await services.accueillir({ gagnants, compte, gestionnaire: g, plafond: Math.max(0, p.reglages.plafond_passage_usd - cout) });
+      cout += accueil.cout;
+      nouveauxGagnants.push(...accueil.nouveaux.map(resumeGagnant));
+      etat = enregistrerGagnants(etat, gagnants.map(resumeGagnant));
+      const apres = etat.comptes[d.nom];
+      apres.dernier_contenu = base.contenus[0]?.debut ?? apres.dernier_contenu;
+      apres.part_domaine = partDomaineBase(base) ?? apres.part_domaine;
+      apres.passages = [...(apres.passages ?? []), { le, nouveauxGagnants: accueil.nouveaux.length, cout: run.cout + accueil.cout }].slice(-12);
+      ecrireJson(FICHIER_COMPTES, etat);
+      log(`  @${d.nom} : ${contenus.length} contenus, ${gagnants.length} gagnants dont ${accueil.nouveaux.length} nouveaux, ${percees.length} en train de percer`);
     } catch (e) {
-      log(`  @${d.nom} : échec (${String(e.message).slice(0, 100)})`);
+      erreurs.push(`@${d.nom} : ${String(e.message).slice(0, 160)}`);
+      log(`  ${erreurs.at(-1)}`);
     }
   }
-  ecrireVus(vus);
-  ecrireJson(FICHIER_COMPTES, etat);
   log(`Comptes suivis : ${cout.toFixed(3)} $ dépensés, ${nouveauxGagnants.length} nouveaux gagnants.`);
-  return { cout, nouveauxGagnants, plan: p };
+  return { cout, nouveauxGagnants, erreurs, plan: p };
 }

@@ -16,6 +16,8 @@ import { BRUT_TIKTOK } from "./chemins.mjs";
 export const FICHIER_VUS = join(BRUT_TIKTOK, "vus.json");
 export const COLLECTE = Object.freeze({ premiere: 30, suivantes: 10 });
 export const RERELEVES_JOURS = Object.freeze([2, 7]);
+/** Une échéance se juge au jour : sans cette marge, un passage parti une minute plus tôt que l'autre jour la manque. */
+export const TOLERANCE_MS = 12 * 3_600_000;
 const JOUR = 86_400_000;
 
 export const registreVide = () => ({ comptes: {}, contenus: {} });
@@ -81,11 +83,11 @@ export function rerelevesDus(registre, derniers, maintenant, jours = RERELEVES_J
   for (const [id, c] of Object.entries(registre.contenus)) {
     if (!c.surveiller || !c.url) continue;
     const depart = Date.parse(c.premiere_vue);
-    const atteintes = jours.filter((k) => depart + k * JOUR <= t);
+    const atteintes = jours.filter((k) => depart + k * JOUR - TOLERANCE_MS <= t);
     if (!atteintes.length) continue;
     const k = Math.max(...atteintes);
     const dernier = derniers.get(id);
-    if (dernier && Date.parse(dernier.le) >= depart + k * JOUR) continue;
+    if (dernier && Date.parse(dernier.le) >= depart + k * JOUR - TOLERANCE_MS) continue;
     dus.push({ id, url: c.url, echeance: k });
   }
   return dus;

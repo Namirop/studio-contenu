@@ -4,6 +4,8 @@ role: Rapport du banc d'essai des mots-clés (régénéré par moteur/outils/ban
 
 # Banc d'essai des mots-clés — rapport
 
+Tri par cible validé sur 30 résultats jamais vus, jugés par Romain : accord 67 % sur sa cible prioritaire, 70 % sur l'une de ses cibles, 71 % sur les 24 lignes où il était sûr.
+
 Un mot-clé qui n'est pas actif dans sa cible visée est rattaché à la cible où tombent le plus de ses résultats, s'il y est actif (signalé « visé : … »).
 
 Statut (veille.yaml, decouverte) : **actif** si au moins 30 % des résultats sont dans la cible visée et au moins 3 créateurs jamais vus parmi eux ; **retiré** sous 10 % ; **surveillé** entre les deux. Cibles en surveillance seule : enregistreurs (3 mots-clés au plus). L'âge des résultats est donné pour information.
@@ -19,9 +21,9 @@ Statut (veille.yaml, decouverte) : **actif** si au moins 30 % des résultats son
 | retenir vocabulaire anglais | 20 | 90 % | 17 | 95 % | 10 % | actif |
 | #anglaisfacile | 20 | 90 % | 12 | 90 % | 35 % | actif |
 | vocabulaire espagnol | 20 | 85 % | 12 | 85 % | 35 % | actif |
-| apprendre une langue seul | 20 | 80 % | 13 | 80 % | 20 % | actif |
+| apprendre une langue seul | 20 | 80 % | 13 | 80 % | 15 % | actif |
 | #apprendrelanglais | 20 | 80 % | 12 | 85 % | 5 % | actif |
-| expressions anglaises à connaître | 19 | 79 % | 8 | 79 % | 37 % | actif |
+| expressions anglaises à connaître | 19 | 79 % | 8 | 79 % | 32 % | actif |
 | mémoriser des mots | 19 | 63 % | 10 | 68 % | 5 % | actif |
 | j'oublie mon vocabulaire | 20 | 50 % | 10 | 50 % | 0 % | actif |
 | anki vocabulaire | 20 | 20 % | 4 | 25 % | 0 % | surveille |
@@ -54,11 +56,11 @@ Statut (veille.yaml, decouverte) : **actif** si au moins 30 % des résultats son
 | Mot-clé | Résultats | Dans la cible | Créateurs jamais vus dans la cible | Pertinents (toutes cibles) | Moins de 30 j | Statut |
 |---|--:|--:|--:|--:|--:|---|
 | méthode de révision efficace | 17 | 100 % | 8 | 100 % | 0 % | actif |
-| prise de note (visé : lecteurs) | 20 | 95 % | 13 | 95 % | 20 % | actif |
+| prise de note (visé : lecteurs) | 20 | 95 % | 13 | 95 % | 15 % | actif |
 | astuces pour retenir ses cours | 20 | 65 % | 5 | 70 % | 10 % | actif |
 | fiche de lecture méthode (visé : lecteurs) | 20 | 65 % | 8 | 70 % | 5 % | actif |
 | retenir un tuto (visé : enregistreurs) | 19 | 63 % | 3 | 63 % | 16 % | actif |
-| outils pour apprendre seul (visé : enregistreurs) | 20 | 45 % | 7 | 90 % | 10 % | actif |
+| outils pour apprendre seul (visé : enregistreurs) | 20 | 45 % | 7 | 90 % | 5 % | actif |
 | #revision | 19 | 21 % | 4 | 21 % | 5 % | surveille |
 | #etudiant | 19 | 5 % | 1 | 5 % | 0 % | retire |
 
