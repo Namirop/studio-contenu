@@ -6,5 +6,5 @@
 > (rôle du studio → jeton de l'app). Memo : accent `--accent-clair`, blanc `--surface-papier`, gris
 > `--stone-400`, dégradé vers `--stone-900`. Science : papier `--surface-papier`, encre `--stone-900`, gris
 > `--stone-500`, soulignés et pastilles `--accent-clair`, « Lien en bio » sur `--accent`, lichen `--lichen`
-> réservé à « tu as juste », fond des écrans de la slide produit `--surface-craie` (le sol de l'app). Les
+> réservé à « tu as juste ». Slide Kairn : fond `--surface-roche`, textes `--stone-50` et `--surface-session`. Les
 > valeurs ci-dessous (lime, noir chaud) sont celles mesurées sur les carrousels d'origine ; `jetons.json` fait foi.

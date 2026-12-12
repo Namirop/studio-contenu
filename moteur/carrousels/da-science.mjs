@@ -15,4 +15,5 @@ export const FORMATS_SCIENCE = S.formats; // canevas et marges des zones d'inter
 export const MARGE_SCIENCE = S.marge;
 export const PHOTO = S.photo; // photos en encart des slides « mecanisme »
 export const TYPO_SCIENCE = S.typo;
+export const LUMIERE_ROCHE = S.lumiere_roche; // lueurs du fond de la slide produit, celles des panneaux roche de l'app
 export const SOULIGNE = S.souligne; // soulignement des mots-clés (*…*)

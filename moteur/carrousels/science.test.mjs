@@ -266,9 +266,20 @@ test("contrôle : la slide produit est attendue à la position choisie pour le p
   assert.match(alerte(avecProduitEn(3))[0], /4e position \(produit\.yaml/);
 });
 
-test("slide produit : la légende suit la largeur du téléphone (une légende longue passe à la ligne)", () => {
+test("slide produit : le téléphone garde la capture entière, aux proportions de la capture", () => {
   const en = lireLangue(RACINE, "en");
-  const html = htmlSlideScience(kairnSlide(1, { depot: "You paste a vocab list, or lines from a show you watch in the original." }), "tiktok", { langue: en });
-  assert.match(html, /\.kn-legende\{[^}]*width:0;min-width:100%/);
+  const html = htmlSlideScience(kairnSlide(1, { depot: "You paste a vocab list, or lines from a show you watch in the original." }), "tiktok",
+    { langue: en, captures: { depot: "data:,depot", question: "data:,question" } });
+  assert.match(html, /\.tel-ecran img\{display:block;width:100%;aspect-ratio:390\/844;\}/);
+  assert.doesNotMatch(html, /margin-top:-/);
+  assert.equal(html.match(/<img src="data:,/g).length, 2);
   assert.match(html, /lines from a show you watch in the original/);
+  assert.match(html, /class="slide roche"/);
+});
+
+test("slide produit : la règle sépare le cas de sa suite ; sans deux-points, le texte reste tel quel", () => {
+  const fr = lireLangue(RACINE, "fr");
+  const html = htmlSlideScience(kairnSlide(1, { rate: "Tu te trompes : le mot revient plus tôt.", reussi: "Il revient plus tard." }), "tiktok", { langue: fr });
+  assert.match(html, /<strong>Tu te trompes<\/strong>le mot revient plus tôt\./);
+  assert.match(html, /class="kn-regle reussi">Il revient plus tard\.</);
 });

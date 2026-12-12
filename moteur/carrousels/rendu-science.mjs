@@ -2,13 +2,17 @@
 // HTML d'une slide du gabarit « science » (page claire, photo en encart). La capture PNG est faite
 // par rendu.mjs (même navigateur, mêmes polices) : ce module ne produit que le HTML.
 
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { cheminsCompte } from "../lib/chemins.mjs";
 import { POLICES } from "./da.mjs";
 import {
-  COULEURS_SCIENCE as C, FORMATS_SCIENCE, MARGE_SCIENCE, PHOTO, TYPO_SCIENCE as T, SOULIGNE,
+  COULEURS_SCIENCE as C, FORMATS_SCIENCE, LUMIERE_ROCHE, MARGE_SCIENCE, PHOTO, TYPO_SCIENCE as T, SOULIGNE,
 } from "./da-science.mjs";
 import { slideProduit } from "../lib/produit.mjs";
 import { lienCourt } from "../lib/compte.mjs";
 import { estSlideProduit } from "./gabarit.mjs";
+import { cssTelephone, SCRIPT_TELEPHONE, telephone } from "./telephone.mjs";
 
 // Typographie : apostrophe courbe (fr et en) ; en français, espace insécable avant : ; ? ! » et
 // après «, pour qu'aucun signe ne parte seul en début de ligne.
@@ -74,28 +78,28 @@ u{text-decoration:underline;text-decoration-color:${C.souligne};text-decoration-
 .encart img{width:${PHOTO.largeur}px;flex:1 1 auto;min-height:0;max-height:${PHOTO.hauteurMax}px;object-fit:cover;
   display:block;outline:1px solid ${C.filet};outline-offset:-1px;}
 
-/* Kairn : deux écrans de l'appli côte à côte, leurs légendes, la règle raté / réussi, le lien en bio. */
-.kn-titre{${bloc(T.mecanisme.titre)}margin-top:30px;}
-/* Écrans entiers : la hauteur vient de la place restante, la largeur est posée au rendu par le
-   script de la slide (proportion du viewport mobile 390 × 844 des captures). */
-.kn-ecrans{flex:1 1 auto;min-height:0;display:flex;justify-content:center;gap:40px;margin-top:36px;}
-/* Le numéro à gauche du téléphone, le téléphone, et sa légende dessous. */
-.kn-ecran{flex:0 0 auto;display:grid;grid-template-columns:auto auto;grid-template-rows:minmax(0,1fr) auto;column-gap:14px;}
-.kn-n{grid-row:1;grid-column:1;align-self:center;font-family:'${POLICES.mono}',monospace;font-size:26px;color:${C.gris};}
-.kn-tel{grid-row:1;grid-column:2;min-height:0;width:300px;border:6px solid ${C.encre};border-radius:38px;overflow:hidden;
-  background:${C.ecran};}
-.kn-vue{height:100%;overflow:hidden;}
-.kn-vue img{width:100%;display:block;}
-/* La question : l'écran entier, barre de session comprise (banque refaite le 11/12/2026, nouvelle UI). */
-/* Le dépôt : collé en bas, pour que la barre de navigation touche le bord du téléphone. */
-.kn-tel.depot .kn-vue img{height:100%;object-fit:cover;object-position:bottom;}
-/* La légende prend la largeur du téléphone et passe à la ligne, sans élargir la colonne (légendes longues par cible). */
-.kn-legende{grid-row:2;grid-column:2;width:0;min-width:100%;${bloc(T.mecanisme.corps)}margin-top:16px;text-align:center;text-wrap:balance;}
-.kn-regles{margin-top:30px;display:flex;flex-direction:column;gap:12px;}
-.kn-regle{display:flex;align-items:center;gap:18px;${bloc(T.mecanisme.corps)}}
-.kn-point{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:3px solid ${C.encre};}
-.kn-point.plein{background:${C.maitrise};}
-.kn-bio{${bloc(T.fin.lien)}font-size:44px;margin-top:32px;align-self:flex-start;background:${C.cta};color:${C.ctaTexte};padding:12px 22px 14px;border-radius:14px;}
+/* Kairn : la slide sombre du carrousel, dans la matière « roche » des panneaux de l'app (même fond, mêmes
+   lueurs). À gauche ce qu'on colle, à droite, en grand, la question qui revient ; dessous la règle, puis le lien. */
+.slide.roche{background:${LUMIERE_ROCHE},${C.roche};color:${C.roche_texte};}
+.kn-scene{flex:1 1 auto;min-height:0;display:flex;gap:36px;}
+.kn-gauche{flex:1 1 0;min-width:0;display:flex;flex-direction:column;}
+.kn-droite{flex:0 0 400px;display:flex;flex-direction:column;}
+.kn-symbole{height:50px;align-self:flex-start;}
+.kn-symbole svg{display:block;height:100%;width:auto;}
+.kn-titre{${bloc(T.mecanisme.titre)}margin-top:24px;}
+.kn-legende{${bloc(T.produit.legende)}text-wrap:balance;}
+.kn-gauche .kn-legende{margin:22px 0 30px;}
+.kn-droite .kn-legende{margin-top:26px;}
+.kn-regles{display:flex;gap:36px;margin-top:40px;}
+.kn-regle{${bloc(T.produit.regle)}color:${C.roche_second};}
+.kn-regle:first-child{flex:1 1 0;min-width:0;}
+.kn-regle:last-child{flex:0 0 400px;}
+.kn-regle strong{display:flex;align-items:center;gap:14px;font-weight:700;color:${C.roche_texte};}
+/* Le point plein ne dit que la maîtrise, comme le sommet du cairn. */
+.kn-regle strong::before{content:"";flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:3px solid ${C.roche_second};}
+.kn-regle.reussi strong::before{background:${C.maitrise};border-color:${C.maitrise};}
+.kn-bio{${bloc(T.produit.lien)}margin-top:32px;align-self:flex-start;background:${C.roche_texte};color:${C.encre};padding:17px 34px 20px;border-radius:999px;}
+${cssTelephone({ encre: C.encre, clair: C.roche_texte, police: POLICES.corps })}
 
 /* Tier list : un rang par ligne, l'étiquette colorée à gauche, les méthodes en galets. */
 .tl-titre{${bloc(T.mecanisme.titre)}margin-top:30px;}
@@ -124,7 +128,7 @@ u{text-decoration:underline;text-decoration-color:${C.souligne};text-decoration-
 /* Fin */
 .fn-titre{${bloc(T.fin.titre)}}
 .fn-para{${bloc(T.fin.paragraphe)}margin-top:30px;max-width:880px;}
-.fn-lien{${bloc(T.fin.lien)}margin-top:34px;align-self:flex-start;background:${C.cta};color:${C.ctaTexte};padding:12px 22px 14px;border-radius:14px;}
+.fn-lien{${bloc(T.fin.lien)}margin-top:34px;align-self:flex-start;background:${C.cta};color:${C.ctaTexte};padding:16px 36px 20px;border-radius:999px;}
 .fn-domaine{${bloc(T.mecanisme.source)}color:${C.gris};margin-top:14px;}
 .fn-image{flex:1 1 auto;min-height:0;margin-top:48px;display:flex;justify-content:flex-start;}
 .fn-image img{width:${PHOTO.largeur}px;max-height:${PHOTO.hauteurMax}px;height:100%;object-fit:cover;outline:1px solid ${C.filet};outline-offset:-1px;}
@@ -160,25 +164,32 @@ function blocMecanisme(slide, { plateUrl }) {
     </div>`;
 }
 
+let _symbole = null;
+/** Le symbole de Kairn, version claire : le dessin de l'app (comptes/kairn/da/symbole-clair.svg). */
+const symbole = () => (_symbole ??= readFileSync(join(cheminsCompte("kairn").da, "symbole-clair.svg"), "utf8"));
+
+/** « Tu te trompes : le mot revient plus tôt. » → le cas en gras, ce qui se passe dessous. Sans deux-points, tel quel. */
+function blocRegle(texte, classe) {
+  const [, cas, suite] = /^([^:]+?)\s*:\s*(.+)$/s.exec(texte) ?? [];
+  return `<p class="kn-regle ${classe}">${cas ? `<strong>${souligner(cas)}</strong>${souligner(suite)}` : souligner(texte)}</p>`;
+}
+
 function blocProduit(slide, { produit, captures = {} }) {
-  const ecran = (url, n, legende, classe) => `<div class="kn-ecran">
-      <span class="kn-n">${n}</span>
-      <div class="kn-tel ${classe}"><div class="kn-vue">${url ? `<img src="${url}">` : ""}</div></div>
-      <p class="kn-legende">${souligner(legende)}</p>
-    </div>`;
-  return `<div class="mono etiquette"><span class="pastille">${echapper(produit.etiquette)}</span></div>
-    <h2 class="tf kn-titre">${titreEquilibre(slide.titre)}</h2>
-    <div class="kn-ecrans">${ecran(captures.depot, "01", slide.depot, "depot")}${ecran(captures.question, "02", slide.question, "question")}</div>
-    <div class="kn-regles">
-      <p class="kn-regle"><span class="kn-point"></span><span>${souligner(slide.rate)}</span></p>
-      <p class="kn-regle"><span class="kn-point plein"></span><span>${souligner(slide.reussi)}</span></p>
+  return `<div class="kn-scene">
+      <div class="kn-gauche">
+        <div class="kn-symbole">${symbole()}</div>
+        <h2 class="tf kn-titre">${titreEquilibre(slide.titre)}</h2>
+        <p class="kn-legende">${souligner(slide.depot)}</p>
+        ${telephone(captures.depot)}
+      </div>
+      <div class="kn-droite">
+        ${telephone(captures.question)}
+        <p class="kn-legende">${souligner(slide.question)}</p>
+      </div>
     </div>
+    <div class="kn-regles">${blocRegle(slide.rate, "rate")}${blocRegle(slide.reussi, "reussi")}</div>
     <div class="tf kn-bio">${echapper(produit.appel)}</div>
-    <script>document.fonts.ready.then(() => {
-      for (const t of document.querySelectorAll(".kn-tel")) {
-        t.style.width = Math.round(t.getBoundingClientRect().height * 390 / 844) + "px";
-      }
-    });</script>`;
+    ${SCRIPT_TELEPHONE}`;
 }
 
 // Teintes des rangs, de la maîtrise (lichen) au bas du classement (papier le plus clair).
@@ -230,5 +241,5 @@ export function htmlSlideScience(slide, nomFormat, { plateUrl = null, langue, po
     blocFin(slide, { plateUrl, produit, lien: lienCourt("kairn", nomFormat, langue.code) });
   return `<!doctype html><html lang="${langue.code}"><head><meta charset="utf-8">
 <style>${polices}\n${feuilleStyle(format)}</style></head>
-<body><div class="slide">${corps}</div></body></html>`;
+<body><div class="slide${estSlideProduit(slide) ? " roche" : ""}">${corps}</div></body></html>`;
 }

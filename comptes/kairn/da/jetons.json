@@ -20,11 +20,13 @@
       "science.cta": "--accent",
       "science.ctaTexte": "--surface-papier",
       "science.maitrise": "--lichen",
-      "science.ecran": "--surface-craie",
       "science.filet": {
         "jeton": "--stone-900",
         "alpha": 0.14
-      }
+      },
+      "science.roche": "--surface-roche",
+      "science.roche_texte": "--stone-50",
+      "science.roche_second": "--surface-session"
     },
     "polices": {
       "roles": {
@@ -153,9 +155,12 @@
       "cta": "#1b4fc4",
       "ctaTexte": "#eef5f7",
       "maitrise": "#9fc22e",
-      "ecran": "#ebe8e1",
-      "filet": "rgba(13, 34, 54, 0.14)"
+      "filet": "rgba(13, 34, 54, 0.14)",
+      "roche": "#1e2b3c",
+      "roche_texte": "#f4f9fb",
+      "roche_second": "#b3cfda"
     },
+    "lumiere_roche": "radial-gradient(118% 104% at 96% -14%, rgb(58 122 190 / 0.4), rgb(58 122 190 / 0) 60%), radial-gradient(96% 86% at 4% 112%, rgb(4 12 26 / 0.46), rgb(4 12 26 / 0) 58%)",
     "formats": {
       "tiktok": {
         "largeur": 1080,
@@ -232,6 +237,23 @@
         "lien": {
           "taille": 54,
           "graisse": 800,
+          "interligne": 1
+        }
+      },
+      "produit": {
+        "legende": {
+          "taille": 29,
+          "graisse": 400,
+          "interligne": 1.3
+        },
+        "regle": {
+          "taille": 29,
+          "graisse": 400,
+          "interligne": 1.32
+        },
+        "lien": {
+          "taille": 38,
+          "graisse": 700,
           "interligne": 1
         }
       }
