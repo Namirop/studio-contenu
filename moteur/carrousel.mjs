@@ -25,7 +25,7 @@ import { sansImage, validerCarrousel } from "./carrousels/gabarit.mjs";
 import { cliDisponible } from "./lib/claude-cli.mjs";
 import { cibleDuCompte, imagesAEviter } from "./lib/compte.mjs";
 import { lireLangue, verifierType } from "./carrousels/langue.mjs";
-import { redigerCarrousel, consignesImages, insererAvantHashtags, nombreSlides, POSITIONS_PRODUIT } from "./carrousels/redaction.mjs";
+import { redigerCarrousel, consignesImages, insererAvantHashtags, nombreSlides, separateur, POSITIONS_PRODUIT } from "./carrousels/redaction.mjs";
 import { chercherCandidates, noterTelechargement, rechercherSource, telechargerImage } from "./carrousels/images.mjs";
 import { declarerTelechargements } from "./carrousels/recherches.mjs";
 import { chercherCommons, telechargerCommons } from "./carrousels/commons.mjs";
@@ -179,8 +179,9 @@ function crediterIllustrations(carrousel, description) {
     if (c?.licence && /^cc[ -]by|^attribution$/i.test(c.licence)) parAuteur.set(`${c.auteur} (${c.licence})${c.source === "commons" ? ", via Wikimedia Commons" : ""}`, true);
   }
   if (!parAuteur.size) return description;
-  const libelle = lireLangue(RACINE, carrousel.langue).description.illustrations;
-  const ligne = `${libelle} ${[...parAuteur.keys()].join(" ; ")}.`;
+  const langue = lireLangue(RACINE, carrousel.langue);
+  const libelle = langue.description.illustrations;
+  const ligne = `${libelle} ${[...parAuteur.keys()].join(separateur(langue))}.`;
   // Un changement de couverture remplace la ligne de crédit au lieu d'en ajouter une.
   return insererAvantHashtags(description.split("\n").filter((l) => !l.startsWith(libelle)).join("\n").replace(/\n{3,}/g, "\n\n"), ligne);
 }

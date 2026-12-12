@@ -101,10 +101,13 @@ export function consigneDescription(langue, hashtags, voix) {
   return `"description" = la légende du post, écrite en ${langue.nom} : ${question}, puis exactement ${h.nombre} hashtags en minuscules (${toujours}les plus pertinents pour CE sujet parmi : ${h.suggestions.join(" ")} ; aucun autre).`;
 }
 
+/** Séparateur d'une liste dans la légende : espace avant le point-virgule en français seulement. */
+export const separateur = (langue) => (langue.code === "fr" ? " ; " : "; ");
+
 /** Insère la ligne « études citées » avant les hashtags de la description (type science). */
 export function ajouterEtudes(description, refs, langue) {
   if (!refs.length) return description;
-  return insererAvantHashtags(description, `${langue.description.etudesCitees} ${refs.map((r) => r.court).join(" ; ")}.`);
+  return insererAvantHashtags(description, `${langue.description.etudesCitees} ${refs.map((r) => r.court).join(separateur(langue))}.`);
 }
 
 /** Insère une ligne juste avant les hashtags finaux de la description (ou à la fin s'il n'y en a pas). */

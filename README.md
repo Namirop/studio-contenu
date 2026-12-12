@@ -171,10 +171,9 @@ qui reste après la relance fait échouer `rediger`, sans rien écrire. Avec `--
 couverture et position produit viennent du calendrier ; sinon `--lang`, `--produit` et la cible du sujet. Une option
 qui les contredit est refusée. Si chaque slide a déjà une image locale, `generer` rend sans appel payant. Une slide
 dont `image.choisie` désigne déjà une de ses `candidates` garde ce choix : `images` la télécharge sans rien chercher.
-`image.cadrage` (« 50% 10% ») choisit la partie gardée d'une photo en encart. Unsplash en mode démo : 50 requêtes par
-heure, déclarations de téléchargement comprises ; celles-ci passent par une file, que `node carrousel.mjs declarer`
-vide quand le quota revient. Options communes : `--formats tiktok,instagram`, `--dry-run`, `--forcer` (passe outre le
-contrôle de rigueur, à éviter).
+`image.cadrage` (« 50% 10% ») choisit la partie gardée d'une photo en encart. Unsplash (démo, 50 requêtes par heure) :
+les téléchargements à déclarer passent par une file, vidée par `node carrousel.mjs declarer`. Options communes :
+`--formats tiktok,instagram`, `--dry-run`, `--forcer` (passe outre le contrôle de rigueur, à éviter).
 
 ### Sortie
 

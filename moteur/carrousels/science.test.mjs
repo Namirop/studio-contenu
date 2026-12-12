@@ -185,7 +185,7 @@ test("Commons : pathologies, petites images et licences SA écartées", () => {
 test("description : la ligne des études s'insère avant les hashtags", () => {
   const en = lireLangue(RACINE, "en");
   const d = ajouterEtudes("Question?\n\nMine is X.\n\n#studytok #memory", [{ court: "A, 2006" }, { court: "B, 2010" }], en);
-  assert.equal(d, "Question?\n\nMine is X.\n\nStudies cited: A, 2006 ; B, 2010.\n\n#studytok #memory");
+  assert.equal(d, "Question?\n\nMine is X.\n\nStudies cited: A, 2006; B, 2010.\n\n#studytok #memory");
   const enLigne = ajouterEtudes("Question? Mine is X. #studytok #memory", [{ court: "A, 2006" }], en);
   assert.equal(enLigne, "Question? Mine is X.\n\nStudies cited: A, 2006.\n\n#studytok #memory");
 });
