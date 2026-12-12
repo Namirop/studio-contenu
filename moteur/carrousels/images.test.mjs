@@ -4,7 +4,8 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { versCandidateOpenverse } from "./openverse.mjs";
-import { avecCache, requeteUnsplash } from "./recherches.mjs";
+import { versCandidateWellcome } from "./wellcome.mjs";
+import { aDeclarer, avecCache, declarerTelechargements, requeteUnsplash } from "./recherches.mjs";
 import { originalCommons, requeteWikimedia } from "./commons.mjs";
 
 const rep = (status, entetes = {}) => ({ status, headers: { get: (k) => entetes[k] ?? null } });
@@ -13,6 +14,13 @@ test("Openverse : domaine public et CC0 seulement, photo assez large, StockSnap 
   const base = { id: "a", license: "cc0", source: "stocksnap", provider: "stocksnap", width: 2000, height: 3000, url: "u", foreign_landing_url: "p", creator: "X", title: "Book" };
   assert.deepEqual([versCandidateOpenverse(base, "q").id, versCandidateOpenverse(base, "q").licence], ["openverse:a", "CC0"]);
   for (const ecart of [{ license: "by-sa" }, { license: "by" }, { width: 400 }, { source: "flickr" }, { mature: true }]) assert.equal(versCandidateOpenverse({ ...base, ...ecart }, "q"), null);
+});
+
+test("Wellcome : licence relue sur l'image, sujets hors ton écartés, identifiant tiré de l'URL IIIF", () => {
+  const image = (license, title) => ({ id: "z1", aspectRatio: 0.8, source: { id: "w1", title }, locations: [{ url: "https://iiif.wellcomecollection.org/image/V0008408/info.json", license: { id: license }, locationType: { id: "iiif-image" } }] });
+  const c = versCandidateWellcome(image("cc-by", "Brain: base"), "brain");
+  assert.deepEqual([c.id, c.licence, c.hauteur], ["wellcome:V0008408", "CC BY 4.0", 2000]);
+  for (const x of [image("cc-by-nc", "Brain"), image("pdm", "Brain of an idiot"), { ...image("pdm", "Brain"), locations: [] }]) assert.equal(versCandidateWellcome(x, "brain"), null);
 });
 
 test("cache des recherches : une requête déjà faite n'est pas refaite, un résultat vide n'est pas gardé", async () => {
@@ -27,6 +35,17 @@ test("cache des recherches : une requête déjà faite n'est pas refaite, un ré
     await avecCache("unsplash", "rien", {}, vide, d);
     await avecCache("unsplash", "rien", {}, vide, d);
     assert.equal(n, 3);
+  } finally { rmSync(d, { recursive: true, force: true }); }
+});
+
+test("déclarations Unsplash : en file, sans doublon, reprises quand le quota revient", async () => {
+  const d = mkdtempSync(join(tmpdir(), "file-"));
+  try {
+    for (const u of ["a", "b", "a"]) aDeclarer(u, d);
+    const plein = rep(403, { "x-ratelimit-remaining": "0" });
+    const suite = [{ ...rep(200), ok: true }, plein];
+    assert.deepEqual(await declarerTelechargements("c", { dossier: d, appel: async () => suite.shift() }), { faits: 1, reste: 1 });
+    assert.deepEqual(await declarerTelechargements("c", { dossier: d, attendre: true, pause: async () => {}, appel: async () => ({ ...rep(200), ok: true }) }), { faits: 1, reste: 0 });
   } finally { rmSync(d, { recursive: true, force: true }); }
 });
 

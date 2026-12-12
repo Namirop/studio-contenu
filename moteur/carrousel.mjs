@@ -26,7 +26,8 @@ import { cliDisponible } from "./lib/claude-cli.mjs";
 import { cibleDuCompte, imagesAEviter } from "./lib/compte.mjs";
 import { lireLangue, verifierType } from "./carrousels/langue.mjs";
 import { redigerCarrousel, consignesImages, insererAvantHashtags, nombreSlides, POSITIONS_PRODUIT } from "./carrousels/redaction.mjs";
-import { chercherCandidates, declencherTelechargement, telechargerImage } from "./carrousels/images.mjs";
+import { chercherCandidates, noterTelechargement, rechercherSource, telechargerImage } from "./carrousels/images.mjs";
+import { declarerTelechargements } from "./carrousels/recherches.mjs";
 import { chercherCommons, telechargerCommons } from "./carrousels/commons.mjs";
 import { classerCandidates } from "./carrousels/classement.mjs";
 import { chargerHistorique, enregistrerUtilisees, candidatesPerso, chargerSujets, enregistrerSujet } from "./carrousels/historique.mjs";
@@ -108,7 +109,10 @@ async function choisirImages(carrousel, ctx) {
     process.stdout.write(`  slide ${i + 1}/${carrousel.slides.length} : recherche… `);
     const perso = requetes.length ? candidatesPerso(RACINE, requetes) : [];
     const stock = requetes.length ? await chercherCandidates(requetes, { cles, config, dejaVues }) : [];
-    const illus = commons.length ? await chercherCommons(commons, { dejaVues, plafond: slide.type === "couverture" ? 8 : 3 }) : [];
+    // Planches : la Wellcome Collection d'abord (elle ne refuse pas les vignettes), Wikimedia Commons en complément.
+    const planches = [];
+    for (const q of commons) planches.push(...(await rechercherSource("wellcome", q, { cles }).catch((e) => (console.warn(`  ! wellcome « ${q} » : ${e.message}`), []))).filter((c) => !dejaVues.has(c.id)).slice(0, 3));
+    const illus = [...planches, ...(commons.length ? await chercherCommons(commons, { dejaVues, plafond: slide.type === "couverture" ? 8 : 3 }) : [])].filter((c, k, t) => t.findIndex((x) => x.id === c.id) === k).slice(0, slide.type === "couverture" ? 8 : 3);
     const pool = [...perso, ...illus, ...stock.filter((c) => !exclue(c))].slice(0, config.images.candidatesParSlide);
     if (pool.length < config.images.candidatesMin) {
       console.warn(`\n  ! slide ${i + 1} : ${pool.length} candidate(s) seulement (min ${config.images.candidatesMin}).`);
@@ -150,13 +154,17 @@ async function telechargerFonds(carrousel, dossier, ctx) {
       } else {
         const dest = join(fonds, `${nom}.jpg`);
         await telechargerImage(c.rendu, dest);
-        await declencherTelechargement(c, ctx.cles);
+        noterTelechargement(c);
         img.chemin = dest;
       }
       img.telechargee = c.id;
     } catch (e) {
       console.warn(`  ! slide ${i + 1} : téléchargement du fond échoué (${e.message}) — fond laissé vide.`);
     }
+  }
+  if (ctx.cles.unsplash) {
+    const { reste } = await declarerTelechargements(ctx.cles.unsplash);
+    if (reste) console.log(`  ${reste} téléchargement(s) Unsplash à déclarer quand le quota reviendra : node carrousel.mjs declarer`);
   }
   return carrousel;
 }
@@ -168,11 +176,13 @@ function crediterIllustrations(carrousel, description) {
   const parAuteur = new Map();
   for (const s of carrousel.slides) {
     const c = (s.image?.candidates || []).find((x) => x.id === s.image?.choisie);
-    if (c?.licence && /^cc[ -]by|^attribution$/i.test(c.licence)) parAuteur.set(`${c.auteur} (${c.licence})`, true);
+    if (c?.licence && /^cc[ -]by|^attribution$/i.test(c.licence)) parAuteur.set(`${c.auteur} (${c.licence})${c.source === "commons" ? ", via Wikimedia Commons" : ""}`, true);
   }
   if (!parAuteur.size) return description;
   const libelle = lireLangue(RACINE, carrousel.langue).description.illustrations;
-  return insererAvantHashtags(description, `${libelle} ${[...parAuteur.keys()].join(" ; ")}, via Wikimedia Commons.`);
+  const ligne = `${libelle} ${[...parAuteur.keys()].join(" ; ")}.`;
+  // Un changement de couverture remplace la ligne de crédit au lieu d'en ajouter une.
+  return insererAvantHashtags(description.split("\n").filter((l) => !l.startsWith(libelle)).join("\n").replace(/\n{3,}/g, "\n\n"), ligne);
 }
 
 async function rendreEtEcrire(carrousel, dossier, ctx, { description, formats }) {
@@ -463,6 +473,14 @@ async function cmdAnimer(opts) {
   console.log(`OK → ${mp4} (${duree} s). À convertir en Live Photo sur l'iPhone, puis à poser en 1re image du carrousel TikTok.`);
 }
 
+// --- Commande : declarer ------------------------------------------------------------------------
+async function cmdDeclarer() {
+  const { cles } = contexte({ dryRun: true });
+  if (!cles.unsplash) err("UNSPLASH_ACCESS_KEY absente.");
+  const { faits, reste } = await declarerTelechargements(cles.unsplash, { attendre: true });
+  console.log(`Unsplash : ${faits} téléchargement(s) déclaré(s), ${reste} en file.`);
+}
+
 // --- Dispatch ----------------------------------------------------------------------------------
 const AIDE = `carrousel.mjs — générateur de carrousels Kairn
 
@@ -472,6 +490,7 @@ const AIDE = `carrousel.mjs — générateur de carrousels Kairn
   node carrousel.mjs generer   <fichier.json> [--sujet "..."] [--lang fr|en] [--type memo|science]
   node carrousel.mjs remplacer <dossier> --slide N (--candidate K | --requete "..." | --commons "...")
   node carrousel.mjs animer    <dossier> (--irm [--nb 4] | --effacement | --images a.png,b.png) [--lent]   couverture animée (TikTok)
+  node carrousel.mjs declarer                          déclare à Unsplash les photos retenues (attend le quota)
 
   Options : --formats tiktok,instagram   --dry-run   --forcer (passe outre le contrôle de rigueur science)
   Défauts : --lang fr, --type memo. Sorties dans sorties/<langue>/.
@@ -486,6 +505,7 @@ async function main() {
     else if (cmd === "generer") await cmdGenerer(opts);
     else if (cmd === "remplacer") await cmdRemplacer(opts);
     else if (cmd === "animer") await cmdAnimer(opts);
+    else if (cmd === "declarer") await cmdDeclarer();
     else { console.log(AIDE); if (cmd && cmd !== "aide" && cmd !== "--help") process.exit(1); }
   } catch (e) {
     err(e.message);

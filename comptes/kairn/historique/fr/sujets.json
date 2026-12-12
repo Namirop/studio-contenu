@@ -267,5 +267,56 @@
    "waring-1997",
    "rawson-dunlosky-2011"
   ]
+ },
+ {
+  "sujet": "4 erreurs à éviter pour vraiment apprendre l'anglais avec tes séries",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/fr/2026-12-12-4-erreurs-a-eviter-pour-vraiment-apprendre-l-anglais-avec",
+  "refs": [
+   "karpicke-roediger-2008",
+   "mitterer-mcqueen-2009",
+   "peters-webb-2018",
+   "kornell-hays-bjork-2009"
+  ]
+ },
+ {
+  "sujet": "4 conseils pour apprendre l'anglais qui te font perdre ton temps",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/fr/2026-12-12-4-conseils-pour-apprendre-l-anglais-qui-te-font-perdre-ton",
+  "refs": [
+   "kornell-2009",
+   "barcroft-2004",
+   "atkinson-raugh-1975",
+   "dunlosky-2013",
+   "macedonia-knosche-2011"
+  ]
+ },
+ {
+  "sujet": "Pourquoi tu dois tout réapprendre avant chaque contrôle",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/fr/2026-12-12-pourquoi-tu-dois-tout-reapprendre-avant-chaque-controle",
+  "refs": [
+   "kornell-2009",
+   "cepeda-2006",
+   "rawson-dunlosky-2011",
+   "rohrer-taylor-2007",
+   "bjork-1994"
+  ]
+ },
+ {
+  "sujet": "Où est passé tout l'espagnol que t'as appris au lycée ?",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/fr/2026-12-12-ou-est-passe-tout-l-espagnol-que-t-as-appris-au-lycee",
+  "refs": [
+   "ebbinghaus-1885",
+   "murre-dros-2015",
+   "bahrick-1984",
+   "rawson-dunlosky-2011",
+   "bahrick-1993"
+  ]
  }
 ]

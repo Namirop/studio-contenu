@@ -156,7 +156,7 @@ function blocMecanisme(slide, { plateUrl }) {
     <h2 class="tf mc-titre">${titreEquilibre(slide.titre)}</h2>
     <p class="mc-corps">${souligner(slide.corps)}</p>
     <div class="encart ${cote}">
-      ${plateUrl ? `<img src="${plateUrl}">` : ""}
+      ${plateUrl ? `<img src="${plateUrl}"${slide.image?.cadrage ? ` style="object-position:${slide.image.cadrage}"` : ""}>` : ""}
     </div>`;
 }
 

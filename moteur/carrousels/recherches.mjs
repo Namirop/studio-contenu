@@ -41,3 +41,25 @@ export async function requeteUnsplash(url, cle, { pause = attendre, appel = fetc
     await pause(5 * 60_000);
   }
 }
+
+const FILE = (dossier) => join(dossier, "unsplash-a-declarer.json");
+const lireFile = (dossier) => (existsSync(FILE(dossier)) ? JSON.parse(readFileSync(FILE(dossier), "utf8")) : []);
+const ecrireFile = (urls, dossier) => { mkdirSync(dossier, { recursive: true }); writeFileSync(FILE(dossier), JSON.stringify(urls, null, 1)); };
+
+/** Note une photo Unsplash retenue : son téléchargement reste à déclarer (download_location). */
+export const aDeclarer = (url, dossier = CACHE_IMAGES) => ecrireFile([...new Set([...lireFile(dossier), url])], dossier);
+
+/**
+ * Déclare à Unsplash les téléchargements en file (obligation de leurs règles d'API, qui permettent de le faire en
+ * différé). Sans `attendre`, s'arrête au quota épuisé et laisse le reste en file. Rend { faits, reste }.
+ */
+export async function declarerTelechargements(cle, { attendre = false, dossier = CACHE_IMAGES, ...o } = {}) {
+  let faits = 0;
+  for (const url of lireFile(dossier)) {
+    const r = await requeteUnsplash(url, cle, { ...o, essais: attendre ? 15 : 1 });
+    if (!r.ok) { if (r.status === 403 || r.status === 429) break; console.warn(`  ! déclaration Unsplash : HTTP ${r.status}, photo retirée de la file`); }
+    ecrireFile(lireFile(dossier).filter((u) => u !== url), dossier);
+    faits++;
+  }
+  return { faits, reste: lireFile(dossier).length };
+}

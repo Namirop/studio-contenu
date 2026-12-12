@@ -142,7 +142,7 @@ la commande quotidienne à 8 h, sans session ouverte. Il éprouve d'abord la cha
 
 ## Carrousels
 
-Toutes les commandes se lancent depuis `moteur/` ; le code est dans `moteur/carrousels/`, sa config
+ Toutes les commandes se lancent depuis `moteur/` ; le code est dans `moteur/carrousels/`, sa config
 (modèles, images, coûts) dans `moteur/carrousels/config.json`. Rédaction par Claude Sonnet, images Unsplash, Pexels,
 Openverse (domaine public et CC0) ou Wikimedia Commons classées par Claude Haiku (vision), rendu HTML/CSS en PNG par Playwright.
 
@@ -174,8 +174,11 @@ la relance fait échouer `rediger`, sans rien écrire. Avec `--date` et `--canal
 couverture et position produit viennent du calendrier ; sinon `--lang`, `--produit` et la cible du sujet. Une
 option qui les contredit est refusée. `slides.json` garde `plan` et `couverture_type`. Si chaque slide a déjà
 une image locale, `generer` rend sans appel payant. Une slide dont `image.choisie` désigne déjà une de ses
-`candidates` garde ce choix : `images` la télécharge sans rien chercher. Les recherches sont gardées dans
-`donnees/cache-images/`, et un quota Unsplash épuisé fait attendre la commande. Options communes : `--formats tiktok,instagram`,
+`candidates` garde ce choix : `images` la télécharge sans rien chercher. Les recherches sont gardées
+dans
+`donnees/cache-images/`. `image.cadrage` (« 50% 10% ») choisit la partie gardée d'une photo en encart.
+Unsplash en mode démo : 50 requêtes par heure, déclarations de téléchargement comprises ; celles-ci passent
+par une file, que `node carrousel.mjs declarer` vide quand le quota revient. Options communes : `--formats tiktok,instagram`,
 `--dry-run`, `--forcer` (passe outre le contrôle de rigueur, à éviter).
 
 ### Sortie
@@ -186,6 +189,13 @@ PNG), `slides.json` (état complet, chemins absolus des fonds), `description.txt
 L'historique par langue (`comptes/kairn/historique/<langue>/`, suivi) empêche de réutiliser une
 image et donne à la rédaction les sujets déjà traités.
 
+### Livraison d'un bloc du calendrier
+
+`npm run livrer -- --bloc 1 [--cycle 1] [--reserve T4] [--a-blanc]` (racine) contrôle chaque carrousel rendu contre
+le calendrier (couverture, cible, position produit, nombre d'images), puis copie dans
+`donnees/a-publier/cycle-01/<date>/<canal>-<heure>/` les images au format de la plateforme (`01.png`…) et
+`legende.txt`, inscrit chaque post au registre en « prévu » et écrit `planche-bloc-<n>.html`. Rien n'est publié.
+
 ### Rigueur du type science
 
 - `comptes/kairn/regles/references.json` est une bibliographie fermée : ce que chaque référence
@@ -194,8 +204,8 @@ image et donne à la rédaction les sujets déjà traités.
 - `carrousels/references.mjs` refuse une référence inconnue, un chiffre hors bibliographie, un neuromythe,
   et signale une slide produit mal placée. Une erreur relance la rédaction et bloque `images`.
 - Le contrôle est mécanique : la relecture de `sources.md` reste obligatoire avant publication.
-- Images de couverture : Wikimedia Commons (domaine public, CC0, CC BY ; CC BY-SA exclu), jamais
-  d'image générée.
+- Images de couverture : Wellcome Collection (API ouverte, licence relue sur chaque image), puis Wikimedia
+  Commons (domaine public, CC0, CC BY ; CC BY-SA exclu), jamais d'image générée.
 
 ### Direction artistique et rédaction
 

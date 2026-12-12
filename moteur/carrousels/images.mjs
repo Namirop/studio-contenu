@@ -6,7 +6,8 @@
 
 import { writeFile } from "node:fs/promises";
 import { openverse } from "./openverse.mjs";
-import { avecCache, requeteUnsplash } from "./recherches.mjs";
+import { wellcome } from "./wellcome.mjs";
+import { aDeclarer, avecCache, requeteUnsplash } from "./recherches.mjs";
 
 const ORIENTATION = { portrait: "portrait", paysage: "landscape", carre: "squarish" };
 
@@ -66,12 +67,13 @@ async function pexels(requete, { cle, orientation, perPage }) {
   }));
 }
 
-const MOTEURS = { unsplash, pexels, openverse };
+// wellcome (planches anciennes) : appelée pour les couvertures science, pas pour les photos (config.images.sources).
+const MOTEURS = { unsplash, pexels, openverse, wellcome };
 const SANS_CLE = ["openverse"];
 
 /** Une recherche d'une source, par le cache. `perPage` : Unsplash en rend 30 pour le prix d'une requête. */
 export function rechercherSource(source, requete, { cles, orientation, perPage }) {
-  const n = source === "unsplash" ? 30 : perPage;
+  const n = ["unsplash", "wellcome"].includes(source) ? 30 : perPage;
   return avecCache(source, requete, { orientation, n }, () => MOTEURS[source](requete, { cle: cles[source], orientation, perPage: n }));
 }
 
@@ -118,18 +120,9 @@ export async function chercherCandidates(requetes, { cles, config, dejaVues = ne
   return retenues.slice(0, candidatesParSlide);
 }
 
-/**
- * Déclenche l'endpoint de téléchargement Unsplash (obligatoire selon leurs règles d'API quand
- * une photo est réellement utilisée). Sans effet pour Pexels. Ne bloque jamais le flux.
- */
-export async function declencherTelechargement(candidate, cles) {
-  if (candidate.source !== "unsplash" || !candidate.telechargement || !cles.unsplash) return;
-  try {
-    const r = await requeteUnsplash(candidate.telechargement, cles.unsplash);
-    if (!r.ok) console.warn(`  ! déclaration de téléchargement Unsplash : HTTP ${r.status}`);
-  } catch (e) {
-    console.warn(`  ! déclenchement téléchargement Unsplash : ${e.message}`);
-  }
+/** Photo Unsplash retenue : téléchargement à déclarer (file de recherches.mjs). Sans effet pour les autres sources. */
+export function noterTelechargement(candidate) {
+  if (candidate.source === "unsplash" && candidate.telechargement) aDeclarer(candidate.telechargement);
 }
 
 /** Télécharge une image vers un fichier local. */

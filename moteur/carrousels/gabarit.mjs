@@ -30,6 +30,7 @@ const Image = z
     commons: z.array(z.string()).optional(), // requêtes Wikimedia Commons (type science)
     chemin: z.string().optional(), // photo retenue (chemin local, fond du rendu)
     choisie: z.string().nullable().optional(), // id de la candidate retenue
+    cadrage: z.string().regex(/^\d{1,3}% \d{1,3}%$/).optional(), // partie gardée par le recadrage de l'encart (science), ex. « 50% 10% » = le haut
     candidates: z.array(z.any()).optional(), // pool classé (id, source, apercu, rendu, auteur, note…)
   })
   .catchall(z.any());
