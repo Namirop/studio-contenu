@@ -80,7 +80,7 @@ déclaré dans `SOURCES` de `veille.mjs`.
 
 ### Commande quotidienne
 
-`node veille.mjs quotidien [--dry-run]` lance ce qui est dû, chaque poste sous son plafond (`veille.yaml`, `quotidien`) :
+`node veille.mjs quotidien [--dry-run]` lance ce qui est dû, sous un plafond par poste (`veille.yaml`, `quotidien`) :
 
 - découverte par mots-clés (`sources/decouverte.mjs`) : sondes, tri par cible, statuts v3, re-relevés J+2 et J+7 ;
 - comptes suivis à leurs jours, puis promotion des comptes (`sources/comptes-suivis.mjs`). Les proposés sont dans
@@ -95,7 +95,7 @@ déclaré dans `SOURCES` de `veille.mjs`.
 ### Banc d'essai des mots-clés
 
 `outils/banc-motscles.mjs` met à l'épreuve les mots-clés de `comptes/<compte>/mots-cles.yaml` : `extraire`, `liste`,
-`sonder` (dry-run chiffré ; `--lancer` dépense), `trier` (`lib/tri-cibles.mjs`), `echantillon` et `outils/tableur-banc.py`
+`sonder` (dry-run ; `--lancer` dépense), `trier` (`lib/tri-cibles.mjs`), `echantillon` et `outils/tableur-banc.py`
 (tableau à remplir), `comparer`, puis `rapport`, qui écrit le statut de chaque mot-clé dans
 `banc/mots-cles-valides.yaml`, point de départ de la découverte. Seuils et consignes : `veille.yaml`, `decouverte`.
 
