@@ -269,18 +269,6 @@
   ]
  },
  {
-  "sujet": "4 erreurs à éviter pour vraiment apprendre l'anglais avec tes séries",
-  "type": "science",
-  "date": "2026-12-12",
-  "dossier": "sorties/fr/2026-12-12-4-erreurs-a-eviter-pour-vraiment-apprendre-l-anglais-avec",
-  "refs": [
-   "karpicke-roediger-2008",
-   "mitterer-mcqueen-2009",
-   "peters-webb-2018",
-   "kornell-hays-bjork-2009"
-  ]
- },
- {
   "sujet": "4 conseils pour apprendre l'anglais qui te font perdre ton temps",
   "type": "science",
   "date": "2026-12-12",
@@ -317,6 +305,80 @@
    "bahrick-1984",
    "rawson-dunlosky-2011",
    "bahrick-1993"
+  ]
+ },
+ {
+  "sujet": "4 erreurs à éviter pour vraiment apprendre l'anglais avec tes séries",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/fr/2026-12-12-4-erreurs-a-eviter-pour-vraiment-apprendre-l-anglais-avec",
+  "refs": [
+   "karpicke-roediger-2008",
+   "mitterer-mcqueen-2009",
+   "peters-webb-2018",
+   "kornell-hays-bjork-2009"
+  ]
+ },
+ {
+  "sujet": "Tu fais de l'anglais tous les jours sur ton appli et t'oublies quand même ?",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/fr/2026-12-12-tu-fais-de-l-anglais-tous-les-jours-sur-ton-appli-et-t",
+  "refs": [
+   "cepeda-2006",
+   "rawson-dunlosky-2011",
+   "mazza-2016",
+   "nakata-2015"
+  ]
+ },
+ {
+  "sujet": "Tu connais le mot en anglais mais il sort pas à l'oral ? 4 erreurs",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/fr/2026-12-12-tu-connais-le-mot-en-anglais-mais-il-sort-pas-a-l-oral-4",
+  "refs": [
+   "pyc-rawson-2009",
+   "macleod-2010",
+   "karpicke-roediger-2007",
+   "slamecka-graf-1978"
+  ]
+ },
+ {
+  "sujet": "Plus t'apprends de mots d'anglais, plus t'en oublies ? 4 autres erreurs",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/fr/2026-12-12-plus-t-apprends-de-mots-d-anglais-plus-t-en-oublies-4-autres",
+  "refs": [
+   "underwood-1957",
+   "cepeda-2006",
+   "mazza-2016",
+   "pyc-rawson-2009",
+   "carpenter-olson-2012"
+  ]
+ },
+ {
+  "sujet": "4 pièges qui te font croire que tu progresses en anglais",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/fr/2026-12-12-4-pieges-qui-te-font-croire-que-tu-progresses-en-anglais",
+  "refs": [
+   "karpicke-roediger-2008",
+   "bjork-1994",
+   "kornell-2009",
+   "rogowsky-2015",
+   "pashler-2008"
+  ]
+ },
+ {
+  "sujet": "4 erreurs à éviter si tu veux parler anglais pendant ton prochain voyage",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/fr/2026-12-12-4-erreurs-a-eviter-si-tu-veux-parler-anglais-pendant-ton",
+  "refs": [
+   "cepeda-2008",
+   "kornell-2009",
+   "kornell-hays-bjork-2009",
+   "macleod-2010"
   ]
  }
 ]

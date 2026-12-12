@@ -19,6 +19,7 @@ import { cssTelephone, telephone } from "./telephone.mjs";
 let LANG = "fr";
 function typo(s) {
   let t = String(s).replace(/'/g, "’");
+  if (LANG === "en") t = t.replace(/"([^"]*)"/g, "“$1”"); // couverture du plan écrite avec des guillemets droits
   if (LANG === "fr") t = t.replace(/ ([:;?!»])/g, " $1").replace(/« /g, "« ");
   return t;
 }
@@ -27,9 +28,10 @@ const echapper = (s) =>
 const enLignes = (v) => (Array.isArray(v) ? v : [v]);
 // Titres : les lignes du JSON sont jointes et le navigateur équilibre la coupe (text-wrap: balance),
 // plus sûr qu'une coupe imposée qui déborde selon la langue et la longueur des mots.
-// Un mot composé (« faut-il », « spot-the-difference ») ne se coupe jamais sur son trait d'union.
+// Un mot composé (« faut-il », « spot-the-difference ») ne se coupe jamais sur son trait d'union, et un nombre ne
+// reste pas seul en fin de ligne (« 4 / autres erreurs »).
 const titreEquilibre = (v) =>
-  enLignes(v).map(echapper).join(" ").replace(/(\S+-\S+)/g, '<span style="white-space:nowrap">$1</span>');
+  enLignes(v).map(echapper).join(" ").replace(/(^|\s)(\d+) (?=\p{L})/gu, "$1$2\u00a0").replace(/(\S+-\S+)/g, '<span style="white-space:nowrap">$1</span>');
 
 /** Texte avec *mots soulignés* → HTML échappé, soulignements en <u>. */
 export function souligner(texte) {

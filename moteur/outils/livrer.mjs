@@ -8,7 +8,8 @@
 //   --reserve T4           sujet de réserve : copié à côté du post conditionnel (`si` du calendrier), hors registre
 //
 // Un carrousel dont la couverture, la position produit ou le nombre d'images ne suit pas le calendrier arrête tout.
-// Écrit aussi planche-bloc-<n>.html : la couverture et la slide produit de chaque post. Ne publie rien.
+// Écrit aussi planche-bloc-<n>.html : la couverture et la slide produit de chaque post, toutes ses slides dépliables.
+// Ne publie rien.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -62,12 +63,14 @@ function planche(posts, racine, bloc) {
   const cartes = posts.filter((p) => { const k = `${p.sujet} ${p.langue}`; return vus.has(k) ? false : vus.add(k); }).map((p) => {
     const d = dossierPost(p).split("\\").join("/");
     return `<figure><div><img src="${d}/01.png"><img src="${d}/${String(p.produit).padStart(2, "0")}.png"></div>
-      <figcaption><b>${p.sujet} ${p.langue.toUpperCase()}</b> · ${p.date.slice(8)}/${p.date.slice(5, 7)} à ${p.heure} · produit en ${p.produit}${p.si ? `<br><i>Sous condition : ${ech(p.si)}</i>` : ""}</figcaption></figure>`;
+      <figcaption><b>${p.sujet} ${p.langue.toUpperCase()}</b> · ${p.date.slice(8)}/${p.date.slice(5, 7)} à ${p.heure} · produit en ${p.produit}${p.si ? `<br><i>Sous condition : ${ech(p.si)}</i>` : ""}</figcaption>
+      <details><summary>Toutes les slides et la légende</summary><div>${pngs(join(racine, dossierPost(p))).map((f) => `<img loading="lazy" src="${d}/${f}">`).join("")}</div>
+      <pre>${ech(readFileSync(join(racine, dossierPost(p), "legende.txt"), "utf8"))}</pre></details></figure>`;
   });
   const f = join(racine, `planche-bloc-${bloc}.html`);
   writeFileSync(f, `<!doctype html><html lang="fr"><meta charset="utf-8"><title>Bloc ${bloc}</title>
 <style>body{margin:24px;font:16px/1.4 system-ui,sans-serif;color:#111;background:#fff}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:28px 20px}
-figure{margin:0}figure div{display:grid;grid-template-columns:1fr 1fr;gap:6px}img{width:100%;display:block}figcaption{margin-top:6px}i{color:#a33}</style>
+figure{margin:0}details{margin-top:6px;font-size:14px}pre{white-space:pre-wrap;font:inherit;color:#444}figure div{display:grid;grid-template-columns:1fr 1fr;gap:6px}img{width:100%;display:block}figcaption{margin-top:6px}i{color:#a33}</style>
 <h1>Bloc ${bloc} : couvertures et slides produit</h1><main>${cartes.join("\n")}</main></html>`);
   return f;
 }
@@ -115,7 +118,7 @@ export async function main(argv = process.argv.slice(2)) {
     const le = versIso(`${p.date}T${p.heure}`);
     if (lireRegistre(COMPTE).some((r) => r.canal === p.canal && r.prevu_le === le)) { console.log(`  déjà au registre : ${p.canal} ${p.date} ${p.heure}`); continue; }
     await posts(["prevoir", "--compte", COMPTE, "--canal", p.canal, "--cible", p.cible, "--cadre", lireCycle(cycle, COMPTE).cadre, "--hook-famille", p.hook,
-      "--hook", p.couverture, "--sujet", p.couverture, "--le", `${p.date}T${p.heure}`, "--variantes", `couverture-${p.couverture_type},couverture-gravure`,
+      "--hook", p.couverture, "--sujet", p.couverture, "--le", `${p.date}T${p.heure}`, "--variantes", `couverture-${p.couverture_type}`,
       "--sortie", `${p.langue}/${p.sortie.split(/[\\/]/).at(-1)}`, "--cycle", cycle, "--bloc", p.bloc, ...(aBlanc ? ["--a-blanc"] : [])]);
   }
   if (!aBlanc) console.log(`Planche : ${planche(liste, racine, bloc)}`);

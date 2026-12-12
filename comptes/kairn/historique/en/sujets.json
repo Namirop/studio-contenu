@@ -243,5 +243,141 @@
    "waring-1997",
    "rawson-dunlosky-2011"
   ]
+ },
+ {
+  "sujet": "Relearning it all before every test: 4 mistakes",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/en/2026-12-12-relearning-it-all-before-every-test-4-mistakes",
+  "refs": [
+   "kornell-2009",
+   "cepeda-2006",
+   "rawson-dunlosky-2011",
+   "rohrer-taylor-2007",
+   "bjork-1994"
+  ]
+ },
+ {
+  "sujet": "4 mistakes that erase a book within weeks",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/en/2026-12-12-4-mistakes-that-erase-a-book-within-weeks",
+  "refs": [
+   "ebbinghaus-1885",
+   "murre-dros-2015",
+   "richland-kornell-kao-2009",
+   "mcgeoch-1932",
+   "diekelmann-born-2010"
+  ]
+ },
+ {
+  "sujet": "4 reasons you forget the books you loved",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/en/2026-12-12-4-reasons-you-forget-the-books-you-loved",
+  "refs": [
+   "roediger-karpicke-2006",
+   "callender-mcdaniel-2009",
+   "smallwood-2008",
+   "koh-2018"
+  ]
+ },
+ {
+  "sujet": "4 reading myths that sound true",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/en/2026-12-12-4-reading-myths-that-sound-true",
+  "refs": [
+   "rawson-kintsch-2005",
+   "glenberg-1982",
+   "delgado-2018",
+   "diekelmann-born-2010"
+  ]
+ },
+ {
+  "sujet": "In one ear, out the other: 4 podcast mistakes",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/en/2026-12-12-in-one-ear-out-the-other-4-podcast-mistakes",
+  "refs": [
+   "johnson-mayer-2009",
+   "murphy-2022",
+   "dewar-2012",
+   "mcgeoch-1932",
+   "rogowsky-2015"
+  ]
+ },
+ {
+  "sujet": "4 highlighting habits that turn reading into coloring",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/en/2026-12-12-4-highlighting-habits-that-turn-reading-into-coloring",
+  "refs": [
+   "roediger-karpicke-2006",
+   "dunlosky-2013",
+   "karpicke-blunt-2011",
+   "chi-1994",
+   "rawson-kintsch-2005"
+  ]
+ },
+ {
+  "sujet": "Got it, but can't sum it up: 4 illusions",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/en/2026-12-12-got-it-but-can-t-sum-it-up-4-illusions",
+  "refs": [
+   "roediger-karpicke-2006",
+   "glenberg-1982",
+   "rozenblit-keil-2002",
+   "fiorella-mayer-2013"
+  ]
+ },
+ {
+  "sujet": "You read a lot, you keep little: 4 mistakes",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/en/2026-12-12-you-read-a-lot-you-keep-little-4-mistakes",
+  "refs": [
+   "rawson-dunlosky-2011",
+   "richland-kornell-kao-2009",
+   "smallwood-2008",
+   "delgado-2018"
+  ]
+ },
+ {
+  "sujet": "\"What's it about?\" and you stall: 4 mistakes",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/en/2026-12-12-what-s-it-about-and-you-stall-4-mistakes",
+  "refs": [
+   "karpicke-blunt-2011",
+   "koh-2018",
+   "nestojko-2014",
+   "chi-1994"
+  ]
+ },
+ {
+  "sujet": "4 more reading myths",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/en/2026-12-12-4-more-reading-myths",
+  "refs": [
+   "karpicke-blunt-2011",
+   "rogowsky-2015",
+   "fiorella-mayer-2013",
+   "mcgeoch-1932"
+  ]
+ },
+ {
+  "sujet": "4 finals week mistakes that undo your studying",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/en/2026-12-12-4-finals-week-mistakes-that-undo-your-studying",
+  "refs": [
+   "cepeda-2008",
+   "yoo-2007",
+   "roediger-karpicke-2006",
+   "diekelmann-born-2010"
+  ]
  }
 ]
