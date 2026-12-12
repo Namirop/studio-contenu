@@ -380,5 +380,129 @@
    "kornell-hays-bjork-2009",
    "macleod-2010"
   ]
+ },
+ {
+  "sujet": "Pourquoi tu oublies les livres que t'as adorés",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/fr/2026-12-12-pourquoi-tu-oublies-les-livres-que-t-as-adores",
+  "refs": [
+   "roediger-karpicke-2006",
+   "callender-mcdaniel-2009",
+   "smallwood-2008",
+   "koh-2018"
+  ]
+ },
+ {
+  "sujet": "4 idées reçues sur la lecture qui ont l'air vraies",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/fr/2026-12-12-4-idees-recues-sur-la-lecture-qui-ont-l-air-vraies",
+  "refs": [
+   "rawson-kintsch-2005",
+   "glenberg-1982",
+   "delgado-2018",
+   "diekelmann-born-2010"
+  ]
+ },
+ {
+  "sujet": "4 erreurs à arrêter pour retenir ce que t'écoutes en podcast",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/fr/2026-12-12-4-erreurs-a-arreter-pour-retenir-ce-que-t-ecoutes-en-podcast",
+  "refs": [
+   "johnson-mayer-2009",
+   "murphy-2022",
+   "dewar-2012",
+   "mcgeoch-1932",
+   "rogowsky-2015"
+  ]
+ },
+ {
+  "sujet": "T'as lu un super livre et quelques semaines après il t'en reste rien ?",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/fr/2026-12-12-t-as-lu-un-super-livre-et-quelques-semaines-apres-il-t-en",
+  "refs": [
+   "ebbinghaus-1885",
+   "murre-dros-2015",
+   "richland-kornell-kao-2009",
+   "mcgeoch-1932",
+   "diekelmann-born-2010"
+  ]
+ },
+ {
+  "sujet": "4 idées reçues sur les révisions qui ont l'air vraies",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/fr/2026-12-12-4-idees-recues-sur-les-revisions-qui-ont-l-air-vraies",
+  "refs": [
+   "karpicke-blunt-2011",
+   "rogowsky-2015",
+   "pashler-2008",
+   "chi-1994",
+   "nestojko-2014"
+  ]
+ },
+ {
+  "sujet": "4 erreurs à arrêter si tu surlignes tes livres pour mieux les retenir",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/fr/2026-12-12-4-erreurs-a-arreter-si-tu-surlignes-tes-livres-pour-mieux",
+  "refs": [
+   "roediger-karpicke-2006",
+   "dunlosky-2013",
+   "karpicke-blunt-2011",
+   "chi-1994",
+   "rawson-kintsch-2005"
+  ]
+ },
+ {
+  "sujet": "4 pièges qui te font croire que t'as compris un livre",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/fr/2026-12-12-4-pieges-qui-te-font-croire-que-t-as-compris-un-livre",
+  "refs": [
+   "roediger-karpicke-2006",
+   "glenberg-1982",
+   "rozenblit-keil-2002",
+   "fiorella-mayer-2013"
+  ]
+ },
+ {
+  "sujet": "Pourquoi tu lis autant de livres et t'en retiens aussi peu",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/fr/2026-12-12-pourquoi-tu-lis-autant-de-livres-et-t-en-retiens-aussi-peu",
+  "refs": [
+   "rawson-dunlosky-2011",
+   "richland-kornell-kao-2009",
+   "smallwood-2008",
+   "delgado-2018"
+  ]
+ },
+ {
+  "sujet": "On te demande de quoi parle ton livre et tu bloques ? 4 erreurs",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/fr/2026-12-12-on-te-demande-de-quoi-parle-ton-livre-et-tu-bloques-4",
+  "refs": [
+   "karpicke-blunt-2011",
+   "koh-2018",
+   "nestojko-2014",
+   "chi-1994"
+  ]
+ },
+ {
+  "sujet": "4 autres idées reçues sur la lecture qui ont l'air vraies",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/fr/2026-12-12-4-autres-idees-recues-sur-la-lecture-qui-ont-l-air-vraies",
+  "refs": [
+   "karpicke-blunt-2011",
+   "rogowsky-2015",
+   "fiorella-mayer-2013",
+   "mcgeoch-1932"
+  ]
  }
 ]

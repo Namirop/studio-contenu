@@ -8,8 +8,8 @@
 import { USER_AGENT } from "./commons.mjs";
 
 const LICENCES = { pdm: "Public domain", "cc-0": "CC0", "cc-by": "CC BY 4.0" };
-// Mêmes sujets écartés que sur Commons, et tout ce qui classe des êtres humains par « race ».
-const EXCLUS = /tumou?r|lesion|h(a)?emorrhage|cancer|disease|injur|autopsy|wound|idiot|insane|criminal|race|negro|chimpanzee|f(o)?etus|syphil|lepro/i;
+// Mêmes sujets écartés que sur Commons, tout ce qui classe des êtres humains par « race », et les cerveaux d'animaux.
+const EXCLUS = /bushwoman|bushman|hottentot|african|aborigin|horse|sheep|monkey|\bape\b|\bdogs?\b|tumou?r|lesion|h(a)?emorrhage|cancer|disease|injur|autopsy|wound|idiot|insane|criminal|race|negro|chimpanzee|f(o)?etus|syphil|lepro/i;
 
 /** URL IIIF d'une image : `region` = « full » ou « pct:x,y,l,h » (recadrage), largeur en pixels. */
 export const urlIiif = (id, { region = "full", largeur = 1600 } = {}) => `https://iiif.wellcomecollection.org/image/${id}/${region}/${largeur},/0/default.jpg`;

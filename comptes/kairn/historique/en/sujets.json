@@ -379,5 +379,114 @@
    "roediger-karpicke-2006",
    "diekelmann-born-2010"
   ]
+ },
+ {
+  "sujet": "You save everything and reopen nothing: 4 mistakes",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/en/2026-12-12-you-save-everything-and-reopen-nothing-4-mistakes",
+  "refs": [
+   "ebbinghaus-1885",
+   "murre-dros-2015",
+   "storm-stone-2015",
+   "cepeda-2006",
+   "eskritt-ma-2014"
+  ]
+ },
+ {
+  "sujet": "Every tutorial watched, still stuck: 4 mistakes",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/en/2026-12-12-every-tutorial-watched-still-stuck-4-mistakes",
+  "refs": [
+   "johnson-mayer-2009",
+   "kardas-obrien-2018",
+   "kornell-hays-bjork-2009",
+   "mcgeoch-1932"
+  ]
+ },
+ {
+  "sujet": "AI is doing your learning for you: 4 mistakes",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/en/2026-12-12-ai-is-doing-your-learning-for-you-4-mistakes",
+  "refs": [
+   "roediger-karpicke-2006",
+   "bastani-2025",
+   "storm-2017",
+   "koh-2018"
+  ]
+ },
+ {
+  "sujet": "Saved doesn't mean learned: 4 illusions",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/en/2026-12-12-saved-doesn-t-mean-learned-4-illusions",
+  "refs": [
+   "roediger-karpicke-2006",
+   "fisher-2015",
+   "rozenblit-keil-2002",
+   "bjork-1994"
+  ]
+ },
+ {
+  "sujet": "4 study myths that sound true",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/en/2026-12-12-4-study-myths-that-sound-true",
+  "refs": [
+   "karpicke-blunt-2011",
+   "rogowsky-2015",
+   "pashler-2008",
+   "chi-1994",
+   "nestojko-2014"
+  ]
+ },
+ {
+  "sujet": "4 screenshot habits that make you forget",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/en/2026-12-12-4-screenshot-habits-that-make-you-forget",
+  "refs": [
+   "rawson-dunlosky-2011",
+   "henkel-2014",
+   "soares-storm-2018"
+  ]
+ },
+ {
+  "sujet": "4 mistakes that waste your online courses",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/en/2026-12-12-4-mistakes-that-waste-your-online-courses",
+  "refs": [
+   "szpunar-2013",
+   "murphy-2022",
+   "cepeda-2006",
+   "fiorella-mayer-2013"
+  ]
+ },
+ {
+  "sujet": "You learn tech, then it's gone: 4 mistakes",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/en/2026-12-12-you-learn-tech-then-it-s-gone-4-mistakes",
+  "refs": [
+   "karpicke-blunt-2011",
+   "rohrer-taylor-2007",
+   "kardas-obrien-2018",
+   "bastani-2025"
+  ]
+ },
+ {
+  "sujet": "You keep asking AI the same question: 4 mistakes",
+  "type": "science",
+  "date": "2026-12-12",
+  "dossier": "sorties/en/2026-12-12-you-keep-asking-ai-the-same-question-4-mistakes",
+  "refs": [
+   "cepeda-2008",
+   "fisher-2015",
+   "kornell-hays-bjork-2009",
+   "storm-2017"
+  ]
  }
 ]
