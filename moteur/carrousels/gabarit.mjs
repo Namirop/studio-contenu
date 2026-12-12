@@ -11,8 +11,10 @@ import { LANGUES, TYPES } from "./langue.mjs";
 /** Types de la slide produit : « produit », et « kairn » gardé en alias (carrousels d'octobre). */
 export const TYPES_PRODUIT = ["produit", "kairn"];
 export const estSlideProduit = (s) => TYPES_PRODUIT.includes(s?.type);
-/** Slides sans photo à chercher : slide produit (captures de l'app) et tier list (grille). */
-export const sansImage = (s) => estSlideProduit(s) || s?.type === "tier";
+/** Dernière slide du type science : une phrase et le lien (celle du memo porte une `ligne` et une photo). */
+const estFinScience = (s) => s?.type === "fin" && s.ligne === undefined;
+/** Slides sans photo à chercher : slide produit (capture de l'app), tier list (grille) et fin du type science. */
+export const sansImage = (s) => estSlideProduit(s) || s?.type === "tier" || estFinScience(s);
 
 // Une chaîne OU un tableau de lignes → toujours normalisé en tableau de lignes.
 const Lignes = z
@@ -77,13 +79,14 @@ const Mecanisme = z.object({
 });
 
 // Slide produit, placée juste après le mécanisme que Kairn fait à la place de l'utilisateur.
-// Deux captures de l'appli (dépôt, question) + la règle de planification en deux lignes.
+// Une capture de l'appli (la question) + la règle de planification en deux lignes. L'étiquette de ce qu'on colle
+// vient de produit.yaml ; `depot` et `question` sont les légendes des anciens carrousels, plus affichées.
 const KairnScience = z.object({
   type: z.enum(TYPES_PRODUIT),
   renvoi: z.number().int().min(1).max(9), // numéro du mécanisme que Kairn fait à ta place
   titre: Lignes, // « Kairn fait le #2 à ta place. »
-  depot: z.string().min(1), // légende de la capture de dépôt
-  question: z.string().min(1), // légende de la capture de question
+  depot: z.string().min(1).optional(),
+  question: z.string().min(1).optional(),
   rate: z.string().min(1), // ce qui se passe quand on se trompe
   reussi: z.string().min(1), // ce qui se passe quand on a juste
   image: Image.optional(),
@@ -111,8 +114,8 @@ const TierScience = z.object({
 
 const FinScience = z.object({
   type: z.literal("fin"),
-  titre: Lignes,
-  paragraphe: z.string().min(1), // la phrase Kairn
+  titre: Lignes, // la phrase de conclusion, seule sur la slide
+  paragraphe: z.string().min(1).optional(), // anciens carrousels : la phrase Kairn, plus affichée
   lien: z.string().min(1).default("kairn.me"),
   image: Image.optional(),
 });

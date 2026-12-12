@@ -1,15 +1,33 @@
 # Direction artistique — carrousels Kairn
 
-> **Couleurs mises à jour le 12/10/2026** : les carrousels suivent la palette « lavis » de l'app
-> (`Desktop/kairn/app/globals.css`). Memo : accent `#86b7f0` (accent clair), blanc `#eef5f7`,
-> gris `#8fb2c4`, dégradé vers `#0b1c2c`. Science : papier `#eef5f7`, encre `#0d2236`, gris
-> `#345770`, soulignés et pastilles `#86b7f0`, « Lien en bio » sur l'accent `#1b4fc4`, lichen
-> `#9fc22e` réservé à « tu as juste ». Les valeurs ci-dessous (lime, noir chaud) sont celles
-> mesurées sur les carrousels d'origine ; `lib/da.mjs` et `lib/da-science.mjs` font foi.
+> **Couleurs et polices alignées sur l'app le 11/12/2026**, après la refonte de son UI : elles sont lues
+> dans son code (`app/styles/tokens/couleurs.css`, `app/polices.ts`) par
+> `node moteur/carrousels/scripts/aligner-jetons.mjs --ecrire`, d'après la table `source` de `jetons.json`
+> (rôle du studio → jeton de l'app). Memo : accent `--accent-clair`, blanc `--surface-papier`, gris
+> `--stone-400`, dégradé vers `--stone-900`. Science : papier `--surface-papier`, encre `--stone-900`, gris
+> `--stone-500`, soulignés et pastilles `--accent-clair`, « Lien en bio » sur `--accent`, lichen `--lichen`
+> réservé à « tu as juste ». Slide Kairn : fond `--surface-roche`, textes `--stone-50` et `--surface-session`. Les
+> valeurs ci-dessous (lime, noir chaud) sont celles mesurées sur les carrousels d'origine ; `jetons.json` fait foi.
 
 Mesurée sur les PNG d'origine (`séries`, `lecture`, `vocabulaire anglais`) et encodée dans
 `lib/da.mjs` (source unique de vérité du rendu). Ce document décrit ; le code applique. Si les
 deux divergent un jour, `lib/da.mjs` fait foi — corriger ce fichier.
+
+## Slide Kairn et dernière slide (type science)
+
+La slide Kairn est la seule sombre du carrousel : la matière « roche » des panneaux de l'app, avec ses deux lueurs
+(`science.lumiere_roche` de `jetons.json`, reprises de `app/styles/coquille.css`). Les autres slides restent claires.
+
+- Un seul téléphone (`moteur/carrousels/telephone.mjs`), presque toute la largeur, cadré sur une question et ses deux
+  réponses. Sa taille vient d'une règle : le corps de l'app y a au moins la taille du corps des autres slides
+  (36 px), pour se lire dans un fil, à 390 px de large.
+- Ce qu'on colle est une étiquette en haut du téléphone, fixe par cible et par langue (`regles/produit.yaml`).
+- Le téléphone sort de derrière un socle plus sombre, qui porte la règle en deux temps (point vide « tu te trompes »,
+  point lichen « tu as juste ») et le lien. Le rendu prévient si une question trop longue passe dessous.
+- « Lien en bio » est une pilule, comme les boutons de l'app : claire ici, accent sur la dernière slide.
+- `symbole-clair.svg` : le symbole de l'app en version claire, sorti de son `lib/design/symbole-svg.ts`
+  (`symboleSeul`, trois pierres).
+- Dernière slide : une phrase de conclusion en grand, la pilule et l'adresse du canal. Pas de photo.
 
 ## Formats
 

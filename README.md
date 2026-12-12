@@ -216,10 +216,15 @@ image et donne à la rédaction les sujets déjà traités.
   classement) et que les consignes visuelles et requêtes d'images ne demandent pas, pour la cible lue dans
   `slides.json`. Liste vide ou cible absente : consigne inchangée. Le schéma de la cible refuse une clé inconnue.
 - Slide produit (type `produit`, `kairn` accepté en alias) : position, étiquette, appel à l'action, lien
-  court et captures (lues dans `donnees/assets/kairn/`) dans `comptes/kairn/regles/produit.yaml`,
+  court et capture (la question cadrée, lue dans `donnees/assets/kairn/`) dans `comptes/kairn/regles/produit.yaml`,
   `slide_produit`, par langue et remplaçables par cible. `--produit 3|4` (type science) choisit la position
   pour ce carrousel. Les références d'un carrousel science sont dans `slides.json` et dans la légende,
   pas sur les slides.
+- Banque de captures : générée depuis le dépôt de l'app (script `assets:captures` de l'app, voir son
+  `scripts/assets/README.md`), à plat en `<cible>-<langue>-<ecran>-<appareil>.png`, décrite par
+  `donnees/assets/kairn/manifest.json` ; un dépôt par cible et par langue.
+- Couleurs et polices de la DA : `node moteur/carrousels/scripts/aligner-jetons.mjs [--ecrire]` les relit dans le
+  code de l'app, d'après la table `source` de `comptes/kairn/da/jetons.json` (rôle du studio → jeton de l'app).
 
 ## Base de savoir
 

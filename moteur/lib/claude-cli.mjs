@@ -3,7 +3,8 @@
 // processus enfant (sinon la CLI facturerait l'API). Repris de moteur/montage/a-integrer/images-voix/verification.mjs.
 // Sortie JSON de la CLI ; `schema` impose une sortie structurée. Une image se lit avec l'outil Read, dans `cwd`.
 import { spawn } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
 
 /** Environnement du processus enfant : jamais de clé ni de route API Anthropic, pour rester sur l'abonnement. */
@@ -27,15 +28,22 @@ export function exeClaude() {
 
 export const cliDisponible = () => Boolean(exeClaude());
 
-/** Arguments de la CLI pour un appel. `outils` : liste d'outils autorisés (Read pour une image), vide sinon. */
-export function argumentsCli({ systeme, modele, schema = null, outils = [] }) {
+/** Arguments de la CLI pour un appel. `fichierSysteme` remplace `systeme` quand il est trop long. `outils` : liste d'outils autorisés (Read pour une image), vide sinon. */
+export function argumentsCli({ systeme, fichierSysteme = null, modele, schema = null, outils = [] }) {
   const args = ["-p", "--output-format", "json", "--model", modele, "--safe-mode", "--no-session-persistence", "--permission-prompts", "none"];
-  if (systeme) args.push("--system-prompt", systeme);
+  if (fichierSysteme) args.push("--system-prompt-file", fichierSysteme);
+  else if (systeme) args.push("--system-prompt", systeme);
   if (outils.length) args.push("--tools", ...outils, "--allowedTools", ...outils);
   else args.push("--tools", "");
   if (schema) args.push("--json-schema", JSON.stringify(schema));
   return args;
 }
+
+/**
+ * Windows limite une ligne de commande à environ 32 000 caractères : au-delà, la CLI ne démarre pas et l'appel
+ * partait sur l'API, payante. Les consignes système longues passent donc par un fichier temporaire.
+ */
+export const SYSTEME_MAX_EN_ARGUMENT = 8_000;
 
 /**
  * Un appel `claude -p`. La consigne passe par l'entrée standard (aucune limite de longueur d'argument).
@@ -45,7 +53,10 @@ export function argumentsCli({ systeme, modele, schema = null, outils = [] }) {
 export function appelCli({ systeme, consigne, modele, schema = null, outils = [], cwd = process.cwd(), delaiMs = 240_000 }) {
   const chemin = exeClaude();
   if (!chemin) return Promise.reject(new Error("CLI claude introuvable dans le PATH (définir CLAUDE_EXE)"));
-  const args = argumentsCli({ systeme, modele, schema, outils });
+  const dossier = (systeme?.length ?? 0) > SYSTEME_MAX_EN_ARGUMENT ? mkdtempSync(join(tmpdir(), "claude-cli-")) : null;
+  const fichierSysteme = dossier && join(dossier, "systeme.md");
+  if (fichierSysteme) writeFileSync(fichierSysteme, systeme);
+  const args = argumentsCli({ systeme, fichierSysteme, modele, schema, outils });
   return new Promise((resolve, reject) => {
     const enfant = spawn(chemin, args, { cwd, env: envAbonnement() });
     let sortie = "";
@@ -66,7 +77,7 @@ export function appelCli({ systeme, consigne, modele, schema = null, outils = []
       }
     });
     enfant.stdin.end(consigne);
-  });
+  }).finally(() => dossier && rmSync(dossier, { recursive: true, force: true }));
 }
 
 /** Une conversation (messages user/assistant) remise à plat en une seule consigne pour `claude -p`. */

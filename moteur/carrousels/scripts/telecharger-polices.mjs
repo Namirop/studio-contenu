@@ -32,10 +32,10 @@ async function depuisGoogle(dir, cibleLocale) {
   const r = await fetch(api, { headers: { "User-Agent": UA, Accept: "application/vnd.github+json" } });
   if (!r.ok) throw new Error(`${api} → HTTP ${r.status}`);
   const fichiers = await r.json();
-  // On prend le .ttf variable (nom entre crochets) sinon le premier .ttf.
-  const ttf =
-    fichiers.find((f) => f.name.endsWith(".ttf") && f.name.includes("[")) ||
-    fichiers.find((f) => f.name.endsWith(".ttf"));
+  // Le .ttf variable (nom entre crochets), sinon le premier .ttf. Jamais l'italique : elle vient en tête de
+  // liste et l'app ne l'utilise pas.
+  const droits = fichiers.filter((f) => f.name.endsWith(".ttf") && !/italic/i.test(f.name));
+  const ttf = droits.find((f) => f.name.includes("[")) || droits[0];
   if (!ttf) throw new Error(`aucun .ttf dans ${dir}`);
   await ecrire(cibleLocale, ttf.download_url, { "User-Agent": UA });
 }

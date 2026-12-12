@@ -17,7 +17,7 @@ const ParLangue = z.object({
   mots_interdits: z.array(Texte).min(1),
 });
 
-const Captures = z.object({ depot: Texte.nullable(), question: Texte.nullable() });
+const Captures = z.object({ question: Texte.nullable() });
 const SlideLangue = z.object({ etiquette: Texte, appel: Texte, captures: Captures });
 const Position = z.number().int().min(3).max(6);
 const SlideProduit = z.object({

@@ -34,9 +34,9 @@ export function slideEnTexte(slide) {
   if (slide.type === "couverture") {
     return slide.nombre ? `COUVERTURE — ${slide.nombre} ${lignes(slide.titre)}. ${slide.sous_titre}` : `COUVERTURE — ${lignes(slide.titre)}`;
   }
-  if (slide.type === "fin") return `FIN — ${[lignes(slide.titre), slide.ligne, slide.paragraphe, slide.lien].filter(Boolean).join(" / ")}`;
+  if (slide.type === "fin") return `FIN — ${[lignes(slide.titre), slide.ligne, slide.ligne && slide.paragraphe, slide.lien].filter(Boolean).join(" / ")}`;
   if (slide.type === "mecanisme") return `#${slide.numero} ${slide.nom} — ${lignes(slide.titre)}. ${sansMarques(slide.corps)}`;
-  if (slide.type === "kairn" || slide.type === "produit") return `PRODUIT (renvoie au #${slide.renvoi}) — ${lignes(slide.titre)} ${slide.depot} / ${slide.question} / ${slide.rate} / ${slide.reussi}`;
+  if (slide.type === "kairn" || slide.type === "produit") return `PRODUIT (renvoie au #${slide.renvoi}) — ${lignes(slide.titre)} ${slide.rate} / ${slide.reussi}`;
   return `#${slide.numero} — ${lignes(slide.instruction)} → ${lignes(slide.reflexe)}. ${slide.corps}`;
 }
 
@@ -45,6 +45,6 @@ export function texteSlide(slide) {
   if (slide.type === "tier") return `${lignes(slide.titre)} ${slide.rangs.flatMap((r) => r.items).join(", ")}`;
   if (slide.type === "couverture") return [lignes(slide.titre), slide.sous_titre].filter(Boolean).join(". ");
   if (slide.type === "mecanisme") return `${slide.nom}. ${lignes(slide.titre)}. ${sansMarques(slide.corps)}`;
-  if (slide.type === "fin") return `${lignes(slide.titre)} ${slide.paragraphe}`;
+  if (slide.type === "fin") return [lignes(slide.titre), slide.paragraphe].filter(Boolean).join(" ");
   return `${lignes(slide.instruction)} ${lignes(slide.reflexe)} ${slide.corps}`;
 }

@@ -1,5 +1,48 @@
 {
-  "role": "Jetons de la direction artistique des carrousels Kairn (couleurs, polices, tailles, formats). Lus par moteur/carrousels/da.mjs et da-science.mjs. Valeurs de la palette « lavis » de l app au 12/10/2026, à réaligner après la refonte de l UI.",
+  "role": "Jetons de la direction artistique des carrousels Kairn (couleurs, polices, tailles, formats). Lus par moteur/carrousels/da.mjs et da-science.mjs. Couleurs et polices alignées sur le code de l app par moteur/carrousels/scripts/aligner-jetons.mjs, d après la table source (rôle du studio → jeton de l app) ; ne pas les modifier à la main.",
+  "source": {
+    "depot_app": "../kairn",
+    "couleurs_css": "app/styles/tokens/couleurs.css",
+    "polices_module": "app/polices.ts",
+    "couleurs": {
+      "memo.accent": "--accent-clair",
+      "memo.blanc": "--surface-papier",
+      "memo.gris": "--stone-400",
+      "memo.noir": {
+        "jeton": "--stone-900",
+        "format": "rgb"
+      },
+      "science.papier": "--surface-papier",
+      "science.encre": "--stone-900",
+      "science.gris": "--stone-500",
+      "science.souligne": "--accent-clair",
+      "science.pastille": "--accent-clair",
+      "science.cta": "--accent",
+      "science.ctaTexte": "--surface-papier",
+      "science.maitrise": "--lichen",
+      "science.filet": {
+        "jeton": "--stone-900",
+        "alpha": 0.14
+      },
+      "science.roche": "--surface-roche",
+      "science.roche_texte": "--stone-50",
+      "science.roche_second": "--surface-session",
+      "science.ecran": "--surface-craie",
+      "science.roche_creux": "--roche-creux"
+    },
+    "polices": {
+      "roles": {
+        "titre": "display",
+        "corps": "texte",
+        "mono": "donnees"
+      },
+      "familles": {
+        "Bricolage_Grotesque": "Bricolage",
+        "Satoshi": "Satoshi",
+        "Geist_Mono": "GeistMono"
+      }
+    }
+  },
   "polices": {
     "titre": "Bricolage",
     "corps": "Satoshi",
@@ -10,7 +53,7 @@
       "accent": "#86b7f0",
       "blanc": "#eef5f7",
       "gris": "#8fb2c4",
-      "noir": "11, 28, 44"
+      "noir": "13, 34, 54"
     },
     "formats": {
       "tiktok": {
@@ -114,9 +157,14 @@
       "cta": "#1b4fc4",
       "ctaTexte": "#eef5f7",
       "maitrise": "#9fc22e",
-      "ecran": "#eef5f7",
-      "filet": "rgba(13, 34, 54, 0.14)"
+      "filet": "rgba(13, 34, 54, 0.14)",
+      "roche": "#1e2b3c",
+      "roche_texte": "#f4f9fb",
+      "roche_second": "#b3cfda",
+      "ecran": "#ebe8e1",
+      "roche_creux": "#152131"
     },
+    "lumiere_roche": "radial-gradient(118% 104% at 96% -14%, rgb(58 122 190 / 0.4), rgb(58 122 190 / 0) 60%), radial-gradient(96% 86% at 4% 112%, rgb(4 12 26 / 0.46), rgb(4 12 26 / 0) 58%)",
     "formats": {
       "tiktok": {
         "largeur": 1080,
@@ -180,19 +228,36 @@
       },
       "fin": {
         "titre": {
-          "taille": 66,
+          "taille": 88,
           "graisse": 600,
-          "interligne": 1.06,
-          "interlettrage": -0.022
-        },
-        "paragraphe": {
-          "taille": 36,
-          "graisse": 400,
-          "interligne": 1.42
+          "interligne": 1.04,
+          "interlettrage": -0.026
         },
         "lien": {
           "taille": 54,
           "graisse": 800,
+          "interligne": 1
+        },
+        "domaine": {
+          "taille": 36,
+          "graisse": 500,
+          "interligne": 1.2
+        }
+      },
+      "produit": {
+        "regle": {
+          "taille": 34,
+          "graisse": 400,
+          "interligne": 1.25
+        },
+        "lien": {
+          "taille": 38,
+          "graisse": 700,
+          "interligne": 1
+        },
+        "etiquette": {
+          "taille": 34,
+          "graisse": 700,
           "interligne": 1
         }
       }

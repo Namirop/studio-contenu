@@ -89,22 +89,56 @@ en:
     - subscription
 
 # Slide produit des carrousels science (lue au rendu, à la rédaction et au contrôle) : position (rang de la
-# slide dans le carrousel), et par langue l'étiquette, l'appel à l'action et les captures (chemins relatifs à la banque d'assets, donnees/assets/kairn/). Une cible de compte.yaml peut
-# remplacer chacune de ces valeurs dans `cibles`. Le texte de la slide est rédigé par le modèle à partir de la
-# promesse de la cible (compte.yaml) et de ce qu'elle colle (`depots`). Captures de l'ancienne UI : à refaire
-# après la refonte.
+# slide dans le carrousel), et par langue l'étiquette (ce que la cible colle, 34 caractères au plus), l'appel à
+# l'action et la capture (chemin relatif à la banque d'assets, donnees/assets/kairn/). La capture est la question
+# cadrée : l'énoncé et ses deux réponses, sur le dépôt de SA cible. Une cible de compte.yaml peut remplacer chacune
+# de ces valeurs dans `cibles`. Les valeurs par défaut, celles des lecteurs, servent aux cibles sans série propre.
 slide_produit:
   position: 4
   fr:
-    etiquette: KAIRN
+    etiquette: Tu colles tes notes de lecture
     appel: Lien en bio
     captures:
-      depot: mobile/depot-colle/cours-histoire.png
-      question: mobile/question/mcq-faux.png
+      question: lecteurs-fr-question-cadree-mobile.png
   en:
-    etiquette: KAIRN
+    etiquette: You paste your reading notes
     appel: Link in bio
     captures:
-      depot: mobile/depot-colle/cours-biologie.en.png
-      question: mobile/question/mcq-faux.en.png
-  cibles: {}
+      question: lecteurs-en-question-cadree-mobile.png
+  cibles:
+    langues:
+      fr:
+        etiquette: Tu colles ta liste de vocabulaire
+        captures:
+          question: langues-fr-question-cadree-mobile.png
+      en:
+        etiquette: You paste your vocab list
+        captures:
+          question: langues-en-question-cadree-mobile.png
+    lecteurs:
+      fr:
+        etiquette: Tu colles tes notes de lecture
+        captures:
+          question: lecteurs-fr-question-cadree-mobile.png
+      en:
+        etiquette: You paste your reading notes
+        captures:
+          question: lecteurs-en-question-cadree-mobile.png
+    enregistreurs:
+      fr:
+        etiquette: Tu colles un post enregistré
+        captures:
+          question: enregistreurs-fr-question-cadree-mobile.png
+      en:
+        etiquette: You paste a post you saved
+        captures:
+          question: enregistreurs-en-question-cadree-mobile.png
+    etudiants:
+      fr:
+        etiquette: Tu colles ton cours
+        captures:
+          question: etudiants-fr-question-cadree-mobile.png
+      en:
+        etiquette: You paste your class notes
+        captures:
+          question: etudiants-en-question-cadree-mobile.png

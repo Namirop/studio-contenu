@@ -73,7 +73,7 @@ Les étiquettes « LA TECHNIQUE » et « LE RÉFLEXE » sont fixes (posées par 
 - `lien` : `kairn.me`, en minuscules.
 
 Kairn n'apparaît **nulle part ailleurs** que sur cette slide (gabarit memo). Dans le gabarit
-science, Kairn a en plus sa propre slide en 4e position (voir `regles-science.md`).
+science, c'est l'inverse : Kairn a sa propre slide (voir `regles-science.md`) et la dernière n'en parle pas.
 
 **« Lien en bio » est autorisé sur les slides** (décision du 12/10/2026) : `kairn.me` écrit sur une
 slide n'est pas cliquable, le lien de la bio l'est. Le gabarit science pose « Lien en bio » sur la

@@ -2,13 +2,17 @@
 // HTML d'une slide du gabarit « science » (page claire, photo en encart). La capture PNG est faite
 // par rendu.mjs (même navigateur, mêmes polices) : ce module ne produit que le HTML.
 
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { cheminsCompte } from "../lib/chemins.mjs";
 import { POLICES } from "./da.mjs";
 import {
-  COULEURS_SCIENCE as C, FORMATS_SCIENCE, MARGE_SCIENCE, PHOTO, TYPO_SCIENCE as T, SOULIGNE,
+  COULEURS_SCIENCE as C, FORMATS_SCIENCE, LUMIERE_ROCHE, MARGE_SCIENCE, PHOTO, TYPO_SCIENCE as T, SOULIGNE,
 } from "./da-science.mjs";
 import { slideProduit } from "../lib/produit.mjs";
 import { lienCourt } from "../lib/compte.mjs";
 import { estSlideProduit } from "./gabarit.mjs";
+import { cssTelephone, telephone } from "./telephone.mjs";
 
 // Typographie : apostrophe courbe (fr et en) ; en français, espace insécable avant : ; ? ! » et
 // après «, pour qu'aucun signe ne parte seul en début de ligne.
@@ -74,29 +78,24 @@ u{text-decoration:underline;text-decoration-color:${C.souligne};text-decoration-
 .encart img{width:${PHOTO.largeur}px;flex:1 1 auto;min-height:0;max-height:${PHOTO.hauteurMax}px;object-fit:cover;
   display:block;outline:1px solid ${C.filet};outline-offset:-1px;}
 
-/* Kairn : deux écrans de l'appli côte à côte, leurs légendes, la règle raté / réussi, le lien en bio. */
-.kn-titre{${bloc(T.mecanisme.titre)}margin-top:30px;}
-/* Écrans entiers : la hauteur vient de la place restante, la largeur est posée au rendu par le
-   script de la slide (proportion du viewport mobile 390 × 844 des captures). */
-.kn-ecrans{flex:1 1 auto;min-height:0;display:flex;justify-content:center;gap:40px;margin-top:36px;}
-/* Le numéro à gauche du téléphone, le téléphone, et sa légende dessous. */
-.kn-ecran{flex:0 0 auto;display:grid;grid-template-columns:auto auto;grid-template-rows:minmax(0,1fr) auto;column-gap:14px;}
-.kn-n{grid-row:1;grid-column:1;align-self:center;font-family:'${POLICES.mono}',monospace;font-size:26px;color:${C.gris};}
-.kn-tel{grid-row:1;grid-column:2;min-height:0;width:300px;border:6px solid ${C.encre};border-radius:38px;overflow:hidden;
-  background:${C.ecran};}
-.kn-vue{height:100%;overflow:hidden;}
-.kn-vue img{width:100%;display:block;}
-/* La question : remontée pour masquer l'étiquette du sujet et laisser voir le bas de l'écran. */
-.kn-tel.question .kn-vue img{margin-top:-6%;}
-/* Le dépôt : collé en bas, pour que la barre de navigation touche le bord du téléphone. */
-.kn-tel.depot .kn-vue img{height:100%;object-fit:cover;object-position:bottom;}
-/* La légende prend la largeur du téléphone et passe à la ligne, sans élargir la colonne (légendes longues par cible). */
-.kn-legende{grid-row:2;grid-column:2;width:0;min-width:100%;${bloc(T.mecanisme.corps)}margin-top:16px;text-align:center;text-wrap:balance;}
-.kn-regles{margin-top:30px;display:flex;flex-direction:column;gap:12px;}
-.kn-regle{display:flex;align-items:center;gap:18px;${bloc(T.mecanisme.corps)}}
-.kn-point{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:3px solid ${C.encre};}
-.kn-point.plein{background:${C.maitrise};}
-.kn-bio{${bloc(T.fin.lien)}font-size:44px;margin-top:32px;align-self:flex-start;background:${C.cta};color:${C.ctaTexte};padding:12px 22px 14px;border-radius:14px;}
+/* Kairn : la slide sombre du carrousel, dans la matière « roche » des panneaux de l'app (même fond, mêmes
+   lueurs). Un seul grand téléphone, cadré sur la question ; il sort de derrière le socle, qui porte la règle et le lien. */
+.slide.roche{background:${LUMIERE_ROCHE},${C.roche};color:${C.roche_texte};}
+.kn-titre{${bloc(T.mecanisme.titre)}display:flex;align-items:center;gap:20px;white-space:nowrap;}
+.kn-titre svg{flex:0 0 auto;height:52px;width:auto;}
+/* L'étiquette chevauche le haut du téléphone : ce qu'on y colle, avant la question. */
+.kn-etiquette{${bloc(T.produit.etiquette)}position:relative;z-index:1;align-self:flex-start;margin:18px 0 -34px;background:${C.pastille};
+  color:${C.encre};padding:13px 26px 15px;border-radius:999px;white-space:nowrap;}
+.kn-socle{position:relative;z-index:1;flex:0 0 auto;margin:0 -${MARGE_SCIENCE}px -${format.bas}px;padding:24px ${MARGE_SCIENCE}px ${format.bas}px;
+  background:${C.roche_creux};}
+.kn-regles{display:flex;gap:56px;}
+.kn-regle{${bloc(T.produit.regle)}color:${C.roche_second};}
+.kn-regle strong{display:flex;align-items:center;gap:14px;font-weight:700;color:${C.roche_texte};}
+/* Le point plein ne dit que la maîtrise, comme le sommet du cairn. */
+.kn-regle strong::before{content:"";flex:0 0 auto;width:24px;height:24px;border-radius:50%;border:3px solid ${C.roche_second};}
+.kn-regle.reussi strong::before{background:${C.maitrise};border-color:${C.maitrise};}
+.kn-bio{${bloc(T.produit.lien)}width:max-content;margin-top:20px;background:${C.roche_texte};color:${C.encre};padding:17px 34px 20px;border-radius:999px;}
+${cssTelephone({ corps: T.mecanisme.corps.taille, ecran: C.ecran, encre: C.encre, police: POLICES.corps })}
 
 /* Tier list : un rang par ligne, l'étiquette colorée à gauche, les méthodes en galets. */
 .tl-titre{${bloc(T.mecanisme.titre)}margin-top:30px;}
@@ -122,13 +121,11 @@ u{text-decoration:underline;text-decoration-color:${C.souligne};text-decoration-
 .tr-table .it{padding:2px 0;}
 .tr-table tr.vide td{color:${C.gris};font-style:italic;}
 
-/* Fin */
+/* Fin : une phrase, le lien, rien d'autre. */
+.fn{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;}
 .fn-titre{${bloc(T.fin.titre)}}
-.fn-para{${bloc(T.fin.paragraphe)}margin-top:30px;max-width:880px;}
-.fn-lien{${bloc(T.fin.lien)}margin-top:34px;align-self:flex-start;background:${C.cta};color:${C.ctaTexte};padding:12px 22px 14px;border-radius:14px;}
-.fn-domaine{${bloc(T.mecanisme.source)}color:${C.gris};margin-top:14px;}
-.fn-image{flex:1 1 auto;min-height:0;margin-top:48px;display:flex;justify-content:flex-start;}
-.fn-image img{width:${PHOTO.largeur}px;max-height:${PHOTO.hauteurMax}px;height:100%;object-fit:cover;outline:1px solid ${C.filet};outline-offset:-1px;}
+.fn-lien{${bloc(T.fin.lien)}margin-top:64px;background:${C.cta};color:${C.ctaTexte};padding:18px 40px 22px;border-radius:999px;}
+.fn-domaine{${bloc(T.fin.domaine)}color:${C.gris};margin-top:26px;}
 `;
 }
 
@@ -161,25 +158,24 @@ function blocMecanisme(slide, { plateUrl }) {
     </div>`;
 }
 
+let _symbole = null;
+/** Le symbole de Kairn, version claire : le dessin de l'app (comptes/kairn/da/symbole-clair.svg). */
+const symbole = () => (_symbole ??= readFileSync(join(cheminsCompte("kairn").da, "symbole-clair.svg"), "utf8"));
+
+/** « Tu te trompes : le mot revient plus tôt. » → le cas en gras, ce qui se passe dessous. Sans deux-points, tel quel. */
+function blocRegle(texte, classe) {
+  const [, cas, suite] = /^([^:]+?)\s*:\s*(.+)$/s.exec(texte) ?? [];
+  return `<p class="kn-regle ${classe}">${cas ? `<strong>${souligner(cas)}</strong>${souligner(suite)}` : souligner(texte)}</p>`;
+}
+
 function blocProduit(slide, { produit, captures = {} }) {
-  const ecran = (url, n, legende, classe) => `<div class="kn-ecran">
-      <span class="kn-n">${n}</span>
-      <div class="kn-tel ${classe}"><div class="kn-vue">${url ? `<img src="${url}">` : ""}</div></div>
-      <p class="kn-legende">${souligner(legende)}</p>
+  return `<h2 class="tf kn-titre">${symbole()}<span>${titreEquilibre(slide.titre)}</span></h2>
+    <p class="kn-etiquette">${echapper(produit.etiquette)}</p>
+    ${telephone(captures.question)}
+    <div class="kn-socle">
+      <div class="kn-regles">${blocRegle(slide.rate, "rate")}${blocRegle(slide.reussi, "reussi")}</div>
+      <div class="tf kn-bio">${echapper(produit.appel)}</div>
     </div>`;
-  return `<div class="mono etiquette"><span class="pastille">${echapper(produit.etiquette)}</span></div>
-    <h2 class="tf kn-titre">${titreEquilibre(slide.titre)}</h2>
-    <div class="kn-ecrans">${ecran(captures.depot, "01", slide.depot, "depot")}${ecran(captures.question, "02", slide.question, "question")}</div>
-    <div class="kn-regles">
-      <p class="kn-regle"><span class="kn-point"></span><span>${souligner(slide.rate)}</span></p>
-      <p class="kn-regle"><span class="kn-point plein"></span><span>${souligner(slide.reussi)}</span></p>
-    </div>
-    <div class="tf kn-bio">${echapper(produit.appel)}</div>
-    <script>document.fonts.ready.then(() => {
-      for (const t of document.querySelectorAll(".kn-tel")) {
-        t.style.width = Math.round(t.getBoundingClientRect().height * 390 / 844) + "px";
-      }
-    });</script>`;
 }
 
 // Teintes des rangs, de la maîtrise (lichen) au bas du classement (papier le plus clair).
@@ -205,12 +201,12 @@ function blocTier(slide) {
     </div>`;
 }
 
-function blocFin(slide, { plateUrl, produit, lien }) {
-  return `<h2 class="tf fn-titre">${titreEquilibre(slide.titre)}</h2>
-    <p class="fn-para">${souligner(slide.paragraphe)}</p>
-    <div class="tf fn-lien">${echapper(produit.appel)}</div>
-    <p class="mono fn-domaine">${echapper(lien)}</p>
-    <div class="fn-image">${plateUrl ? `<img src="${plateUrl}">` : ""}</div>`;
+function blocFin(slide, { produit, lien }) {
+  return `<div class="fn">
+      <h2 class="tf fn-titre">${titreEquilibre(slide.titre)}</h2>
+      <div class="tf fn-lien">${echapper(produit.appel)}</div>
+      <p class="fn-domaine">${echapper(lien)}</p>
+    </div>`;
 }
 
 /**
@@ -228,8 +224,8 @@ export function htmlSlideScience(slide, nomFormat, { plateUrl = null, langue, po
     slide.type === "mecanisme" ? blocMecanisme(slide, { plateUrl }) :
     estSlideProduit(slide) ? blocProduit(slide, { produit, captures }) :
     slide.type === "tier" ? (slide.style === "revue" ? blocTierRevue(slide, { langue }) : blocTier(slide)) :
-    blocFin(slide, { plateUrl, produit, lien: lienCourt("kairn", nomFormat, langue.code) });
+    blocFin(slide, { produit, lien: lienCourt("kairn", nomFormat, langue.code) });
   return `<!doctype html><html lang="${langue.code}"><head><meta charset="utf-8">
 <style>${polices}\n${feuilleStyle(format)}</style></head>
-<body><div class="slide">${corps}</div></body></html>`;
+<body><div class="slide${estSlideProduit(slide) ? " roche" : ""}">${corps}</div></body></html>`;
 }
