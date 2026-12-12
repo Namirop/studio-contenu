@@ -15,6 +15,8 @@ import { lireLangue } from "./langue.mjs";
 import { ASSETS_KAIRN, POLICES as DOSSIER_POLICES } from "../lib/chemins.mjs";
 import { slideProduit } from "../lib/produit.mjs";
 import { estSlideProduit } from "./gabarit.mjs";
+import { TYPO_SCIENCE } from "./da-science.mjs";
+import { captureCachee, margeCapture } from "./telephone.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..");
@@ -51,13 +53,13 @@ const brLignes = (v) => enLignes(v).map(echapper).join("<br>");
 const ASSETS = ASSETS_KAIRN;
 
 /**
- * Captures de la slide produit (dépôt, question) en data URL, réglées par produit.yaml pour la langue et la cible.
+ * Capture de la slide produit (la question cadrée) en data URL, réglées par produit.yaml pour la langue et la cible.
  * Capture absente → repli sur la capture française par défaut, signalé (à ne pas publier tel quel).
  */
 export function capturesProduit(produit, codeLangue) {
   const fr = slideProduit("kairn", "fr").captures;
   const out = {};
-  for (const cle of ["depot", "question"]) {
+  for (const cle of ["question"]) {
     let rel = produit.captures[cle];
     if (!rel || !existsSync(join(ASSETS, rel))) {
       console.warn(`  ! slide produit : capture « ${cle} » absente en ${codeLangue}${rel ? ` (${rel})` : ""} — repli sur la capture française, à remplacer avant publication.`);
@@ -199,6 +201,10 @@ export async function rendreCarrousel(carrousel, { formats = ["tiktok", "instagr
           : htmlSlide(slide, format, { plateUrl, traitement: trait, etiquettes: langue.etiquettes, lang: langue.code });
         await page.setContent(html, { waitUntil: "load" });
         await page.evaluate(() => document.fonts.ready);
+        if (science && estSlideProduit(slide)) {
+          const cache = await page.evaluate(captureCachee);
+          if (cache > margeCapture(TYPO_SCIENCE.mecanisme.corps.taille)) console.warn(`  ! slide ${i + 1} (${nomFormat}) : ${cache} px de la capture passent sous le socle — question trop longue, à changer dans la banque.`);
+        }
         const chemin = join(sousDossier, `${String(i + 1).padStart(2, "0")}.png`);
         await ecrireAvecReessais(chemin, await page.locator(".slide").screenshot({ type: "png" }));
         fichiers.push({ format: nomFormat, index: i, chemin });

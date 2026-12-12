@@ -67,15 +67,15 @@ template; never write them in the JSON):
 - `paragraphe`: see "Kairn" below.
 - `lien`: `kairn.me/en`, lowercase.
 
-## Kairn (both templates)
+## Kairn
 
 - Memo template: Kairn appears **only on the last slide**, nowhere else (not on the cover, not in
-  a tip). Science template: Kairn also gets its own slide in 4th position, right after the
-  mechanism it automates (see `regles-science.md`).
+  a tip). Science template: Kairn has its own slide, right after the mechanism it automates, and
+  the last slide never mentions it (see `regles-science.md`).
 - **"Link in bio" is allowed on slides** (decision of 10/12/2026): a URL on a slide isn't
   clickable, the bio link is. The science template places "Link in bio" on the Kairn slide and
   the last slide.
-- One sentence that states the **whole mechanism**: *you paste what you learn, it asks you again
+- Memo template, last slide: one sentence that states the **whole mechanism**: *you paste what you learn, it asks you again
   at the right time*. Tie it to one or two earlier slides ("Kairn does #2 for you: you paste
   what you learned today, and it asks you again at the right time.").
 - No superlative, no "download now", no price.

@@ -31,12 +31,17 @@ const NEUROMYTHES = [
 // Tournures qui attribuent une cause : souvent au-delà de ce que l'étude a testé (alerte).
 const CAUSAL = /c[’']est (pour ça|pourquoi)|voilà pourquoi|ce qui explique|that's why|which is why|this is why|that explains/i;
 
+// Dernière slide (type science) : une phrase qui se lit d'un coup, et qui ne répète pas ce que fait l'app.
+const CONCLUSION_MAX = 100;
+const REDIT_LE_PRODUIT = /\b(tu colles|redemande|revient plus t(ô|a)|you paste|asks? you (again|about)|comes? back (sooner|later))/i;
+
 const lignes = (v) => (Array.isArray(v) ? v.join(" ") : v || "");
 
 /** Texte affiché d'une slide science (pour les contrôles). */
 function texteAffiche(slide) {
   const tier = slide.rangs ? [...slide.rangs.flatMap((r) => r.items), slide.case] : [];
-  return [lignes(slide.titre), ...tier, slide.corps, slide.paragraphe, slide.depot, slide.question, slide.rate, slide.reussi]
+  // `paragraphe`, `depot` et `question` (anciens carrousels) ne sont plus affichés.
+  return [lignes(slide.titre), ...tier, slide.corps, slide.rate, slide.reussi]
     .filter(Boolean).join(" ");
 }
 
@@ -85,9 +90,10 @@ export function controlerScience(carrousel, racine) {
     } else if (s.type !== "couverture" && /%/.test(texte)) {
       erreurs.push(`slide ${n} : pourcentage.`);
     }
-    if (s.type === "fin" && !/kairn/i.test(s.paragraphe || "")) erreurs.push(`slide ${n} : la phrase Kairn manque.`);
-    if (s.type !== "fin" && !estSlideProduit(s) && /kairn/i.test(texte)) {
-      erreurs.push(`slide ${n} : Kairn cité ailleurs que sur la slide Kairn et la dernière slide.`);
+    if (!estSlideProduit(s) && /kairn/i.test(texte)) erreurs.push(`slide ${n} : Kairn cité ailleurs que sur la slide Kairn.`);
+    if (s.type === "fin") {
+      if (texte.length > CONCLUSION_MAX) alertes.push(`slide ${n} : conclusion de ${texte.length} signes (${CONCLUSION_MAX} au plus, une phrase courte).`);
+      if (REDIT_LE_PRODUIT.test(texte)) alertes.push(`slide ${n} : la conclusion redit la slide produit (coller, redemander, revenir plus tôt ou plus tard).`);
     }
     if (s.type === "tier") {
       const inconnues = (s.refs || []).filter((r) => !biblio.has(r));

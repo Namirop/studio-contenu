@@ -89,58 +89,56 @@ en:
     - subscription
 
 # Slide produit des carrousels science (lue au rendu, à la rédaction et au contrôle) : position (rang de la
-# slide dans le carrousel), et par langue l'appel à l'action et les captures (chemins relatifs à la
-# banque d'assets, donnees/assets/kairn/, nommés <cible>-<langue>-<ecran>-<appareil>.png). Une cible de
-# compte.yaml peut remplacer chacune de ces valeurs dans `cibles` : chaque cible montre le dépôt de SA cible
-# (banque refaite le 11/12/2026 après la refonte de l'UI). Les captures par défaut, celles des lecteurs, servent
-# aux cibles sans série propre. Le texte de la slide est rédigé par le modèle à partir de la promesse de la cible
-# (compte.yaml) et de ce qu'elle colle (`depots`).
+# slide dans le carrousel), et par langue l'étiquette (ce que la cible colle, 34 caractères au plus), l'appel à
+# l'action et la capture (chemin relatif à la banque d'assets, donnees/assets/kairn/). La capture est la question
+# cadrée : l'énoncé et ses deux réponses, sur le dépôt de SA cible. Une cible de compte.yaml peut remplacer chacune
+# de ces valeurs dans `cibles`. Les valeurs par défaut, celles des lecteurs, servent aux cibles sans série propre.
 slide_produit:
   position: 4
   fr:
+    etiquette: Tu colles tes notes de lecture
     appel: Lien en bio
     captures:
-      depot: lecteurs-fr-depot-mobile.png
-      question: lecteurs-fr-question-qcm-faux-mobile.png
+      question: lecteurs-fr-question-cadree-mobile.png
   en:
+    etiquette: You paste your reading notes
     appel: Link in bio
     captures:
-      depot: lecteurs-en-depot-mobile.png
-      question: lecteurs-en-question-qcm-faux-mobile.png
+      question: lecteurs-en-question-cadree-mobile.png
   cibles:
     langues:
       fr:
+        etiquette: Tu colles ta liste de vocabulaire
         captures:
-          depot: langues-fr-depot-mobile.png
-          question: langues-fr-question-qcm-faux-mobile.png
+          question: langues-fr-question-cadree-mobile.png
       en:
+        etiquette: You paste your vocab list
         captures:
-          depot: langues-en-depot-mobile.png
-          question: langues-en-question-qcm-faux-mobile.png
+          question: langues-en-question-cadree-mobile.png
     lecteurs:
       fr:
+        etiquette: Tu colles tes notes de lecture
         captures:
-          depot: lecteurs-fr-depot-mobile.png
-          question: lecteurs-fr-question-qcm-faux-mobile.png
+          question: lecteurs-fr-question-cadree-mobile.png
       en:
+        etiquette: You paste your reading notes
         captures:
-          depot: lecteurs-en-depot-mobile.png
-          question: lecteurs-en-question-qcm-faux-mobile.png
+          question: lecteurs-en-question-cadree-mobile.png
     enregistreurs:
       fr:
+        etiquette: Tu colles un post enregistré
         captures:
-          depot: enregistreurs-fr-depot-mobile.png
-          question: enregistreurs-fr-question-qcm-faux-mobile.png
+          question: enregistreurs-fr-question-cadree-mobile.png
       en:
+        etiquette: You paste a post you saved
         captures:
-          depot: enregistreurs-en-depot-mobile.png
-          question: enregistreurs-en-question-qcm-faux-mobile.png
+          question: enregistreurs-en-question-cadree-mobile.png
     etudiants:
       fr:
+        etiquette: Tu colles ton cours
         captures:
-          depot: etudiants-fr-depot-mobile.png
-          question: etudiants-fr-question-qcm-faux-mobile.png
+          question: etudiants-fr-question-cadree-mobile.png
       en:
+        etiquette: You paste your class notes
         captures:
-          depot: etudiants-en-depot-mobile.png
-          question: etudiants-en-question-qcm-faux-mobile.png
+          question: etudiants-en-question-cadree-mobile.png

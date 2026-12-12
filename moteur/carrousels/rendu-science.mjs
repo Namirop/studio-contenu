@@ -12,7 +12,7 @@ import {
 import { slideProduit } from "../lib/produit.mjs";
 import { lienCourt } from "../lib/compte.mjs";
 import { estSlideProduit } from "./gabarit.mjs";
-import { cssTelephone, SCRIPT_TELEPHONE, telephone } from "./telephone.mjs";
+import { cssTelephone, telephone } from "./telephone.mjs";
 
 // Typographie : apostrophe courbe (fr et en) ; en français, espace insécable avant : ; ? ! » et
 // après «, pour qu'aucun signe ne parte seul en début de ligne.
@@ -79,27 +79,23 @@ u{text-decoration:underline;text-decoration-color:${C.souligne};text-decoration-
   display:block;outline:1px solid ${C.filet};outline-offset:-1px;}
 
 /* Kairn : la slide sombre du carrousel, dans la matière « roche » des panneaux de l'app (même fond, mêmes
-   lueurs). À gauche ce qu'on colle, à droite, en grand, la question qui revient ; dessous la règle, puis le lien. */
+   lueurs). Un seul grand téléphone, cadré sur la question ; il sort de derrière le socle, qui porte la règle et le lien. */
 .slide.roche{background:${LUMIERE_ROCHE},${C.roche};color:${C.roche_texte};}
-.kn-scene{flex:1 1 auto;min-height:0;display:flex;gap:36px;}
-.kn-gauche{flex:1 1 0;min-width:0;display:flex;flex-direction:column;}
-.kn-droite{flex:0 0 400px;display:flex;flex-direction:column;}
-.kn-symbole{height:50px;align-self:flex-start;}
-.kn-symbole svg{display:block;height:100%;width:auto;}
-.kn-titre{${bloc(T.mecanisme.titre)}margin-top:24px;}
-.kn-legende{${bloc(T.produit.legende)}text-wrap:balance;}
-.kn-gauche .kn-legende{margin:22px 0 30px;}
-.kn-droite .kn-legende{margin-top:26px;}
-.kn-regles{display:flex;gap:36px;margin-top:40px;}
+.kn-titre{${bloc(T.mecanisme.titre)}display:flex;align-items:center;gap:20px;white-space:nowrap;}
+.kn-titre svg{flex:0 0 auto;height:52px;width:auto;}
+/* L'étiquette chevauche le haut du téléphone : ce qu'on y colle, avant la question. */
+.kn-etiquette{${bloc(T.produit.etiquette)}position:relative;z-index:1;align-self:flex-start;margin:18px 0 -34px;background:${C.pastille};
+  color:${C.encre};padding:13px 26px 15px;border-radius:999px;white-space:nowrap;}
+.kn-socle{position:relative;z-index:1;flex:0 0 auto;margin:0 -${MARGE_SCIENCE}px -${format.bas}px;padding:24px ${MARGE_SCIENCE}px ${format.bas}px;
+  background:${C.roche_creux};}
+.kn-regles{display:flex;gap:56px;}
 .kn-regle{${bloc(T.produit.regle)}color:${C.roche_second};}
-.kn-regle:first-child{flex:1 1 0;min-width:0;}
-.kn-regle:last-child{flex:0 0 400px;}
 .kn-regle strong{display:flex;align-items:center;gap:14px;font-weight:700;color:${C.roche_texte};}
 /* Le point plein ne dit que la maîtrise, comme le sommet du cairn. */
-.kn-regle strong::before{content:"";flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:3px solid ${C.roche_second};}
+.kn-regle strong::before{content:"";flex:0 0 auto;width:24px;height:24px;border-radius:50%;border:3px solid ${C.roche_second};}
 .kn-regle.reussi strong::before{background:${C.maitrise};border-color:${C.maitrise};}
-.kn-bio{${bloc(T.produit.lien)}margin-top:32px;align-self:flex-start;background:${C.roche_texte};color:${C.encre};padding:17px 34px 20px;border-radius:999px;}
-${cssTelephone({ encre: C.encre, clair: C.roche_texte, police: POLICES.corps })}
+.kn-bio{${bloc(T.produit.lien)}width:max-content;margin-top:20px;background:${C.roche_texte};color:${C.encre};padding:17px 34px 20px;border-radius:999px;}
+${cssTelephone({ corps: T.mecanisme.corps.taille, ecran: C.ecran, encre: C.encre, police: POLICES.corps })}
 
 /* Tier list : un rang par ligne, l'étiquette colorée à gauche, les méthodes en galets. */
 .tl-titre{${bloc(T.mecanisme.titre)}margin-top:30px;}
@@ -125,13 +121,11 @@ ${cssTelephone({ encre: C.encre, clair: C.roche_texte, police: POLICES.corps })}
 .tr-table .it{padding:2px 0;}
 .tr-table tr.vide td{color:${C.gris};font-style:italic;}
 
-/* Fin */
+/* Fin : une phrase, le lien, rien d'autre. */
+.fn{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;}
 .fn-titre{${bloc(T.fin.titre)}}
-.fn-para{${bloc(T.fin.paragraphe)}margin-top:30px;max-width:880px;}
-.fn-lien{${bloc(T.fin.lien)}margin-top:34px;align-self:flex-start;background:${C.cta};color:${C.ctaTexte};padding:16px 36px 20px;border-radius:999px;}
-.fn-domaine{${bloc(T.mecanisme.source)}color:${C.gris};margin-top:14px;}
-.fn-image{flex:1 1 auto;min-height:0;margin-top:48px;display:flex;justify-content:flex-start;}
-.fn-image img{width:${PHOTO.largeur}px;max-height:${PHOTO.hauteurMax}px;height:100%;object-fit:cover;outline:1px solid ${C.filet};outline-offset:-1px;}
+.fn-lien{${bloc(T.fin.lien)}margin-top:64px;background:${C.cta};color:${C.ctaTexte};padding:18px 40px 22px;border-radius:999px;}
+.fn-domaine{${bloc(T.fin.domaine)}color:${C.gris};margin-top:26px;}
 `;
 }
 
@@ -175,21 +169,13 @@ function blocRegle(texte, classe) {
 }
 
 function blocProduit(slide, { produit, captures = {} }) {
-  return `<div class="kn-scene">
-      <div class="kn-gauche">
-        <div class="kn-symbole">${symbole()}</div>
-        <h2 class="tf kn-titre">${titreEquilibre(slide.titre)}</h2>
-        <p class="kn-legende">${souligner(slide.depot)}</p>
-        ${telephone(captures.depot)}
-      </div>
-      <div class="kn-droite">
-        ${telephone(captures.question)}
-        <p class="kn-legende">${souligner(slide.question)}</p>
-      </div>
-    </div>
-    <div class="kn-regles">${blocRegle(slide.rate, "rate")}${blocRegle(slide.reussi, "reussi")}</div>
-    <div class="tf kn-bio">${echapper(produit.appel)}</div>
-    ${SCRIPT_TELEPHONE}`;
+  return `<h2 class="tf kn-titre">${symbole()}<span>${titreEquilibre(slide.titre)}</span></h2>
+    <p class="kn-etiquette">${echapper(produit.etiquette)}</p>
+    ${telephone(captures.question)}
+    <div class="kn-socle">
+      <div class="kn-regles">${blocRegle(slide.rate, "rate")}${blocRegle(slide.reussi, "reussi")}</div>
+      <div class="tf kn-bio">${echapper(produit.appel)}</div>
+    </div>`;
 }
 
 // Teintes des rangs, de la maîtrise (lichen) au bas du classement (papier le plus clair).
@@ -215,12 +201,12 @@ function blocTier(slide) {
     </div>`;
 }
 
-function blocFin(slide, { plateUrl, produit, lien }) {
-  return `<h2 class="tf fn-titre">${titreEquilibre(slide.titre)}</h2>
-    <p class="fn-para">${souligner(slide.paragraphe)}</p>
-    <div class="tf fn-lien">${echapper(produit.appel)}</div>
-    <p class="mono fn-domaine">${echapper(lien)}</p>
-    <div class="fn-image">${plateUrl ? `<img src="${plateUrl}">` : ""}</div>`;
+function blocFin(slide, { produit, lien }) {
+  return `<div class="fn">
+      <h2 class="tf fn-titre">${titreEquilibre(slide.titre)}</h2>
+      <div class="tf fn-lien">${echapper(produit.appel)}</div>
+      <p class="fn-domaine">${echapper(lien)}</p>
+    </div>`;
 }
 
 /**
@@ -238,7 +224,7 @@ export function htmlSlideScience(slide, nomFormat, { plateUrl = null, langue, po
     slide.type === "mecanisme" ? blocMecanisme(slide, { plateUrl }) :
     estSlideProduit(slide) ? blocProduit(slide, { produit, captures }) :
     slide.type === "tier" ? (slide.style === "revue" ? blocTierRevue(slide, { langue }) : blocTier(slide)) :
-    blocFin(slide, { plateUrl, produit, lien: lienCourt("kairn", nomFormat, langue.code) });
+    blocFin(slide, { produit, lien: lienCourt("kairn", nomFormat, langue.code) });
   return `<!doctype html><html lang="${langue.code}"><head><meta charset="utf-8">
 <style>${polices}\n${feuilleStyle(format)}</style></head>
 <body><div class="slide${estSlideProduit(slide) ? " roche" : ""}">${corps}</div></body></html>`;

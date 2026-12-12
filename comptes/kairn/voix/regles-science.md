@@ -2,13 +2,14 @@
 
 Ces règles s'ajoutent aux règles de voix de la langue (`regles-redaction.fr.md` ou
 `regles-redaction.en.md`), qui restent valables en entier : tutoiement / « you », phrases courtes,
-aucun point d'exclamation, aucun emoji, aucun superlatif creux, Kairn seulement sur la dernière
-slide. Le texte s'écrit **directement dans la langue du carrousel** (jamais traduit).
+aucun point d'exclamation, aucun emoji, aucun superlatif creux, Kairn seulement sur sa slide
+(`produit`), jamais sur la dernière. Le texte s'écrit **directement dans la langue du carrousel** (jamais traduit).
 
 ## L'idée
 
 Un carrousel simple et « scientifique » : une couverture forte (souvent un cerveau), puis **un
-mécanisme de la mémoire par slide**, expliqué clairement, et Kairn en conclusion. Ton de
+mécanisme de la mémoire par slide**, expliqué clairement, la slide Kairn au milieu, et une phrase de
+conclusion. Ton de
 vulgarisation calme : on explique ce que la recherche a montré, pas ce qu'elle « prouve à 100 % ».
 
 ## Structure (5 à 7 slides)
@@ -38,15 +39,18 @@ mécanismes.
      2 à 4 mots-clés à souligner (ex. « *le lendemain* »). Jamais une phrase entière.
    - `refs` : 1 ou 2 identifiants pris **uniquement** dans la bibliographie fournie
      (`science/references.json`). La référence courte est affichée sur la slide par le gabarit.
-3. `kairn` (4e slide) : `renvoi` = 2 ; `titre` = « Kairn fait le #2 à ta place. » ; deux légendes
-   courtes sous les captures de l'appli : `depot` (« Tu colles ton cours. ») et `question`
-   (« Il t'interroge dessus. ») ; puis la règle de planification en deux lignes, exacte (FSRS, voir
+3. `produit` (4e slide, ou la position donnée) : `renvoi` = le numéro du mécanisme qui précède ; `titre` =
+   « Kairn fait le #2 à ta place. » ; puis la règle de planification en deux lignes, exacte (FSRS, voir
    PRODUCT.md de l'app) : `rate` (« Tu te trompes : la question revient plus tôt. ») et `reussi`
    (« Tu as juste : elle revient plus tard. »). Aucun chiffre, aucune promesse de résultat, aucun
-   prix. Les captures et le pavé « Lien en bio » sont posés par le gabarit.
-4. `fin` : `titre` (1 à 3 lignes) qui relie les mécanismes en une idée ; `paragraphe` = un rappel
-   court de Kairn (une phrase, le mécanisme en entier) ; le pavé « Lien en bio » est posé par le
-   gabarit.
+   prix. Écris chacune en « cas : suite », avec un seul deux-points. Le téléphone, l'étiquette (« Tu colles
+   ta liste de vocabulaire ») et « Lien en bio » sont posés par le gabarit.
+4. `fin` : `titre` = **une seule phrase de conclusion, courte** (90 signes au plus), sans photo ni paragraphe.
+   Elle répond à la couverture et donne l'idée à garder. Elle se comprend seule, par quelqu'un qui n'a pas
+   lu les autres slides : le sujet y est nommé (l'anglais, un livre, un tuto). Elle se dit à voix haute.
+   Elle ne nomme pas Kairn et ne redit pas sa slide (coller, redemander, revenir plus tôt ou plus tard).
+   Pas de phrase coupée en deux par deux-points, pas de formule en miroir (« ce n'est pas X, c'est Y »).
+   « Lien en bio » et l'adresse sont posés par le gabarit.
 
 ## Rigueur scientifique (obligatoire)
 
@@ -71,8 +75,8 @@ mécanismes.
   expliquer la mémoire, pas de « hacker son cerveau ».
 - Pas d'anatomie inventée : ne nomme une zone du cerveau (hippocampe…) que si l'entrée citée en
   parle.
-- Kairn n'est **jamais** présenté comme validé par la recherche : la dernière slide décrit ce que
-  fait l'app, pas une étude.
+- Kairn n'est **jamais** présenté comme validé par la recherche : sa slide décrit ce que fait l'app, pas
+  une étude.
 
 ## Description
 

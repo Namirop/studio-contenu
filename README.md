@@ -187,8 +187,8 @@ image et donne à la rédaction les sujets déjà traités.
 - `images_a_eviter` (par cible, dans `compte.yaml`) : photos que le classement écarte (note 0, fin de
   classement) et que les consignes visuelles et requêtes d'images ne demandent pas, pour la cible lue dans
   `slides.json`. Liste vide ou cible absente : consigne inchangée. Le schéma de la cible refuse une clé inconnue.
-- Slide produit (type `produit`, `kairn` accepté en alias) : position, appel à l'action, lien
-  court et captures (lues dans `donnees/assets/kairn/`) dans `comptes/kairn/regles/produit.yaml`,
+- Slide produit (type `produit`, `kairn` accepté en alias) : position, étiquette, appel à l'action, lien
+  court et capture (la question cadrée, lue dans `donnees/assets/kairn/`) dans `comptes/kairn/regles/produit.yaml`,
   `slide_produit`, par langue et remplaçables par cible. `--produit 3|4` (type science) choisit la position
   pour ce carrousel. Les références d'un carrousel science sont dans `slides.json` et dans la légende,
   pas sur les slides.

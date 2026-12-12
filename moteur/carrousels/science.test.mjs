@@ -8,11 +8,13 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { lireLangue, verifierType } from "./langue.mjs";
-import { validerCarrousel } from "./gabarit.mjs";
+import { validerCarrousel, sansImage } from "./gabarit.mjs";
 import { controlerScience, chargerReferences } from "./references.mjs";
 import { licenceAcceptee, versCandidate } from "./commons.mjs";
 import { ajouterEtudes, avecPosition, consigneDescription, consigneVoixCible, gabaritScience, nombreSlides } from "./redaction.mjs";
 import { slideProduit } from "../lib/produit.mjs";
+import { largeurEcran } from "./telephone.mjs";
+import { TYPO_SCIENCE } from "./da-science.mjs";
 import { cibleDuCompte, hashtagsCible } from "../lib/compte.mjs";
 import { spawnSync } from "node:child_process";
 import { souligner, htmlSlideScience } from "./rendu-science.mjs";
@@ -87,14 +89,19 @@ test("rigueur : Kairn autorisé sur sa slide, sans chiffre ; alerte si mal plac�
   assert.match(controlerScience(sans, RACINE).alertes.join("\n"), /pas de slide Kairn/);
 });
 
-test("rendu science : slide Kairn avec les deux captures et « lien en bio »", () => {
+test("rendu science : slide Kairn avec un seul téléphone, l'étiquette de la cible et « lien en bio » ; fin sans photo ni paragraphe", () => {
   const fr = lireLangue(RACINE, "fr");
-  const c = validerCarrousel({ ...science([meca(1), meca(2), kairnSlide(2), meca(3)]), langue: "fr" });
-  const html = htmlSlideScience(c.slides[3], "tiktok", { langue: fr, captures: { depot: "data:a", question: "data:b" } });
-  assert.match(html, /src="data:a"/);
-  assert.match(html, /src="data:b"/);
+  const html = htmlSlideScience(kairnSlide(1), "tiktok", { langue: fr, captures: { question: "data:,question" }, produit: slideProduit("kairn", "fr", "langues") });
+  assert.equal(html.match(/class="tel"/g).length, 1);
+  assert.match(html, /Tu colles ta liste de vocabulaire/);
   assert.match(html, /Lien en bio/);
-  assert.match(htmlSlideScience(c.slides.at(-1), "tiktok", { langue: fr }), /Lien en bio/);
+  const fin = { type: "fin", titre: ["Une phrase."], paragraphe: "Kairn te le redemande.", image: { chemin: "x.jpg" } };
+  const derniere = htmlSlideScience(fin, "instagram", { langue: fr, plateUrl: "data:,photo" });
+  assert.match(derniere, /Lien en bio/);
+  assert.match(derniere, /kairn\.me\/ig/);
+  assert.doesNotMatch(derniere, /redemande|<img/);
+  assert.ok(sansImage(fin));
+  assert.ok(!sansImage({ type: "fin", titre: ["t"], ligne: "l", paragraphe: "p" }), "la fin du memo garde sa photo");
 });
 
 test("rigueur : un carrousel propre passe", () => {
@@ -266,15 +273,22 @@ test("contrôle : la slide produit est attendue à la position choisie pour le p
   assert.match(alerte(avecProduitEn(3))[0], /4e position \(produit\.yaml/);
 });
 
-test("slide produit : le téléphone garde la capture entière, aux proportions de la capture", () => {
-  const en = lireLangue(RACINE, "en");
-  const html = htmlSlideScience(kairnSlide(1, { depot: "You paste a vocab list, or lines from a show you watch in the original." }), "tiktok",
-    { langue: en, captures: { depot: "data:,depot", question: "data:,question" } });
-  assert.match(html, /\.tel-ecran img\{display:block;width:100%;aspect-ratio:390\/844;\}/);
-  assert.doesNotMatch(html, /margin-top:-/);
-  assert.equal(html.match(/<img src="data:,/g).length, 2);
-  assert.match(html, /lines from a show you watch in the original/);
-  assert.match(html, /class="slide roche"/);
+test("slide produit : le texte de l'app n'est jamais plus petit que le corps des autres slides", () => {
+  // Corps de l'app : 16 px dans une capture de 390 px de large.
+  assert.ok((largeurEcran(TYPO_SCIENCE.mecanisme.corps.taille) / 390) * 16 >= TYPO_SCIENCE.mecanisme.corps.taille);
+  for (const l of ["fr", "en"]) for (const c of ["langues", "lecteurs", "enregistreurs", "etudiants"]) {
+    const p = slideProduit("kairn", l, c);
+    assert.ok(p.etiquette.length <= 34, `${c} ${l} : étiquette trop longue`);
+    assert.equal(p.captures.question, `${c}-${l}-question-cadree-mobile.png`);
+  }
+});
+
+test("contrôle : la conclusion ne nomme pas Kairn et signale une redite de la slide produit", () => {
+  const c = (titre) => ({ gabarit: "science", langue: "fr", slides: [{ type: "fin", titre }] });
+  assert.match(controlerScience(c(["Kairn le fait pour toi."]), RACINE).erreurs.join(), /Kairn cité ailleurs/);
+  assert.match(controlerScience(c(["Le mot revient plus tard."]), RACINE).alertes.join(), /redit la slide produit/);
+  const bonne = controlerScience(c(["Un mot que tu n'essaies jamais de retrouver, tu finis par le perdre."]), RACINE);
+  assert.ok(![...bonne.erreurs, ...bonne.alertes].some((x) => /conclusion|Kairn cité/.test(x)));
 });
 
 test("slide produit : la règle sépare le cas de sa suite ; sans deux-points, le texte reste tel quel", () => {

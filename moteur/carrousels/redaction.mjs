@@ -52,20 +52,19 @@ Les tableaux = retours à la ligne voulus (coupe les lignes comme un designer, p
 
 /**
  * Structure du type science. La slide produit se place à `produit.position` (produit.yaml), juste après le
- * mécanisme qu'elle reprend ; sa légende de dépôt et sa promesse viennent de la cible quand elle est connue.
+ * mécanisme qu'elle reprend ; sa promesse vient de la cible quand elle est connue.
  */
 export function gabaritScience(langue, nb, produit) {
   const p = Math.min(Math.max(produit.position, 3), nb + 2);
   const r = p - 2;
   const avant = r === 1 ? `- slide 2 "mecanisme" #1` : `- slides 2 à ${p - 1} "mecanisme" #1 à #${r}`;
   const apres = r < nb ? `\n- slides ${p + 1} à ${nb + 2} "mecanisme" #${r + 1} à #${nb} (même forme).` : "";
-  const depot = produit.depot ? `tu colles ${produit.depot}` : "tu colles ton cours";
   const promesse = produit.promesse ? `\nPromesse de la slide produit pour cette cible (garde l'idée, écrite dans la langue du carrousel) : « ${produit.promesse} »` : "";
   return `Structure imposée (${nombreSlides("science", nb)} slides, dans cet ordre) :
 - slide 1 "couverture" : { "type":"couverture", "titre":[<1-3 lignes courtes>] }
 ${avant} : { "type":"mecanisme", "numero":<n>, "nom":"<nom court du mécanisme>", "titre":[<1-2 lignes>], "corps":"<2-3 phrases, 2 à 4 *mots soulignés*>", "refs":["<id de la bibliographie>", ...] } — le #${r} est le mécanisme que Kairn fait à ta place (se tester, revenir dessus au bon moment).
-- slide ${p} "produit" : { "type":"produit", "renvoi":${r}, "titre":[<« Kairn fait le #${r} à ta place. »>], "depot":"<légende courte : ${depot}>", "question":"<légende courte : il t'interroge dessus>", "rate":"<tu te trompes : la question revient plus tôt>", "reussi":"<tu as juste : elle revient plus tard>" }${apres}
-- slide ${nombreSlides("science", nb)} "fin" : { "type":"fin", "titre":[<1-3 lignes>], "paragraphe":"<rappel Kairn en une phrase>", "lien":"${langue.lien}" }${promesse}`;
+- slide ${p} "produit" : { "type":"produit", "renvoi":${r}, "titre":[<« Kairn fait le #${r} à ta place. »>], "rate":"<tu te trompes : la question revient plus tôt>", "reussi":"<tu as juste : elle revient plus tard>" }${apres}
+- slide ${nombreSlides("science", nb)} "fin" : { "type":"fin", "titre":[<la phrase de conclusion, 1-3 lignes>], "lien":"${langue.lien}" } — une seule phrase courte, sans Kairn ; elle ne redit pas la slide produit.${promesse}`;
 }
 
 /** Positions possibles de la slide produit choisie par post (`--produit`), à tester comme variante. */
@@ -184,7 +183,7 @@ export async function redigerCarrousel(
   let contenu = `SUJET : ${sujet}\nCIBLE : ${cibleTexte}\nNOMBRE DE ${science ? "MÉCANISMES" : "TECHNIQUES"} : ${nb}\n${deja}`;
   if (plan) contenu += `\n${consignePlan(plan, langue.code)}\n`;
   if (science) {
-    contenu += `\nExemples validés de carrousels science dans cette langue (ton, niveau d'exigence, structure ; ne les copie pas, ne reprends ni leurs titres ni leurs exemples). Leur slide produit porte l'ancien type « kairn » : écris « produit ».\n` +
+    contenu += `\nExemples validés de carrousels science dans cette langue (ton, niveau d'exigence, structure ; ne les copie pas, ne reprends ni leurs titres ni leurs exemples). Leur slide produit porte l'ancien type « kairn » et deux légendes (depot, question) : écris « produit », sans ces légendes. Leur dernière slide a un paragraphe sur Kairn : n'en écris plus.\n` +
       exemplesScience(langue.code).map((e, i) => `--- exemple ${i + 1} ---\n${e}`).join("\n\n");
   }
   if (!science) {
@@ -249,9 +248,10 @@ const SYS_IMAGES_MEMO = `Pour chaque slide d'un carrousel Kairn, tu écris :
 Réponds UNIQUEMENT en JSON : {"slides":[{"consigne":"...","requetes":["...","..."]}, ...]} dans l'ordre des slides.`;
 
 const SYS_IMAGES_SCIENCE = `Pour chaque slide d'un carrousel Kairn de type « science » (page claire, une photo en encart par slide), tu écris :
+(La slide produit et la dernière n'ont pas d'image : "consigne" vide, aucune requête.)
 - "consigne" : une phrase FR décrivant l'image idéale, liée au TEXTE DE CETTE slide (pas au thème général).
   · Couverture : une illustration du cerveau — gravure ou planche anatomique ancienne (domaine public), ou coupe d'IRM — cerveau entier bien visible, sans pathologie.
-  · Mécanismes et fin : une photo réelle, prise sur le vif, d'une scène concrète qui montre ce que dit la slide (le geste, le moment, l'objet), lumière naturelle, pas de stock posé ni d'image générée.
+  · Mécanismes : une photo réelle, prise sur le vif, d'une scène concrète qui montre ce que dit la slide (le geste, le moment, l'objet), lumière naturelle, pas de stock posé ni d'image générée.
 - "requetes" : 3 ou 4 requêtes EN ANGLAIS pour Unsplash / Pexels (photos réelles). Pour la couverture : [] (pas de banque photo pour le cerveau).
 - "commons" : requêtes EN ANGLAIS pour Wikimedia Commons. Couverture : 3 ou 4 requêtes d'illustrations anatomiques (ex. "brain engraving 18th century", "Gray's anatomy brain", "medial section of brain engraving", "brain MRI sagittal"). Autres slides : [] sauf si une image historique colle mieux au texte (ex. portrait de Hermann Ebbinghaus).
 Réponds UNIQUEMENT en JSON : {"slides":[{"consigne":"...","requetes":[...],"commons":[...]}, ...]} dans l'ordre des slides.`;
