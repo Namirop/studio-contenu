@@ -27,6 +27,8 @@ import { ajouterReleves, observationDepuisContenu } from "../lib/releves-contenu
 const ACTOR = "clockworks~tiktok-scraper";
 const PLAFOND_MIN_RUN = 0.5; // clockworks refuse un plafond de run plus bas ; la facture reste à l'item
 const JOUR = 86_400_000;
+// newestPostDate borne la date de publication : clockworks facture ce filtre en plus, par résultat.
+const PRIX_DATE = { ...prixClockworks(), parVideo: prixClockworks().parVideo + prixClockworks().filtreDate };
 const usd = (n) => `${n.toFixed(3)} $`;
 
 function option(args, nom, defaut) {
@@ -64,10 +66,10 @@ export async function principal(args = process.argv.slice(2)) {
     return statutsCreateur([cible, ...pool], { langue: "fr", criteres }).find((x) => x.id === cible.id).statut;
   };
   const comptes = comptesACollecter(temoins, statutDe, marge);
-  const coutMax = estimer(nombre * comptes.length, comptes.length);
+  const coutMax = estimer(nombre * comptes.length, comptes.length, PRIX_DATE);
   console.log(`Bases à collecter (${nombre} contenus au plus, publiés jusqu'à ${marge} jours après le témoin) :`);
   for (const c of comptes) console.log(`  @${c.compte} : jusqu'au ${c.avantLe}`);
-  console.log(`Coût maximal : ${usd(coutMax)} (${nombre * comptes.length} contenus × ${prixClockworks().parVideo} $ + ${comptes.length} runs), plafond ${usd(plafond)}.`);
+  console.log(`Coût maximal : ${usd(coutMax)} (${nombre * comptes.length} contenus × ${PRIX_DATE.parVideo} $ + ${comptes.length} runs), plafond ${usd(plafond)}.`);
   const lus = await credits("kairn");
   console.log(`Crédit Apify : ${lus.map((c) => `${c.nom} ${c.reste == null ? "illisible" : usd(c.reste)}`).join(" ; ")}.`);
   if (coutMax > plafond) throw new Error(`coût maximal ${usd(coutMax)} au-dessus du plafond ${usd(plafond)} : baisser --nombre`);
@@ -81,14 +83,14 @@ export async function principal(args = process.argv.slice(2)) {
   mkdirSync(dossier, { recursive: true });
   let total = 0;
   for (const c of comptes) {
-    if (total + estimer(nombre, 1) > plafond) { console.log(`Plafond atteint (${usd(total)} dépensés) : @${c.compte} non collecté.`); break; }
+    if (total + estimer(nombre, 1, PRIX_DATE) > plafond) { console.log(`Plafond atteint (${usd(total)} dépensés) : @${c.compte} non collecté.`); break; }
     const run = await lancerRun({
-      token: g.courante().token, gestionnaire: g, actor: ACTOR, maxItems: nombre, plafondUsd: Math.max(PLAFOND_MIN_RUN, estimer(nombre, 1) * 1.5),
+      token: g.courante().token, gestionnaire: g, actor: ACTOR, maxItems: nombre, plafondUsd: Math.max(PLAFOND_MIN_RUN, estimer(nombre, 1, PRIX_DATE) * 1.5),
       garder: (i) => Boolean(i.id && i.authorMeta), delaiMaxMs: 15 * 60_000,
       entree: { profiles: [c.compte], resultsPerPage: nombre, profileSorting: "latest", newestPostDate: c.avantLe, excludePinnedPosts: false, shouldDownloadSlideshowImages: false },
     });
     const reel = await coutRun(g.cles.find((k) => k.nom === run.cle)?.token, run.runId, { resultats: run.items.length });
-    total += reel ?? estimer(run.items.length, 1);
+    total += reel ?? estimer(run.items.length, 1, PRIX_DATE);
     const maintenant = new Date();
     const contenus = run.items.map((i) => ({
       ...depuisTiktok(i, "FR", maintenant),

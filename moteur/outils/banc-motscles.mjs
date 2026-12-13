@@ -21,7 +21,8 @@ import { parse, stringify } from "yaml";
 
 import { BRUT_TIKTOK, RACINE_STUDIO, cheminsBanc } from "../lib/chemins.mjs";
 import { lireCompte } from "../lib/compte.mjs";
-import { AUCUNE, consigneTri, trierParCible } from "../lib/tri-cibles.mjs";
+import { lireVtt } from "../lib/sous-titres.mjs";
+import { AUCUNE, AUTRE_LANGUE, INCERTAINE, cibleEn, trierParCible } from "../lib/tri-cibles.mjs";
 import { lireVeilleCompte } from "../lib/veille-compte.mjs";
 import { lireCriteres, STATUTS_GAGNANTS } from "../sources/gagnants.mjs";
 import { aleatoire, chargerJeuClasse, statuerTous, tirer } from "./rejouer-criteres.mjs";
@@ -36,7 +37,7 @@ import { ecrireVus, enregistrerCollecte, lireVus } from "../lib/vus.mjs";
 const COMPTE = "kairn";
 const DOSSIER = join(BRUT_TIKTOK, "banc-motscles");
 const JOUR = 86_400_000;
-export { AUCUNE, consigneTri };
+export { AUCUNE };
 // Hashtags sans contenu : ils ne disent rien d'une cible et ramènent tout TikTok.
 const HASHTAGS_VIDES = new Set(["fyp", "fypシ", "fypage", "pourtoi", "pourtoii", "foryou", "foryoupage", "viral", "viralvideo", "tiktok", "trend", "trending", "xyzbca", "pov", "capcut", "tiktokfrance", "france", "humour", "fy", "parati", "explore", "explorepage"]);
 const MOTS_VIDES = new Set("le la les un une des de du d l et ou à au aux en pour par sur dans avec sans ce cette ces son sa ses mon ma mes ton ta tes leur leurs qui que quoi est sont a ont c j je tu il elle on nous vous ils elles ne pas plus se s y n qu comme tout tous très si mais donc car the a an of to and in is you your for on with this that it ça peut mis fin jusqu avez autre autres fait faire être avoir suis es était veux peux dois va vais collaboration commerciale partenariat abonne abonnez abonnes commentaire commentaires commente like likes partage partagez suivre voir vidéo video partie part ici là bien même aussi ai chaque".split(" "));
@@ -141,6 +142,8 @@ export function echantillonStratifie(resultats, tri, n, rnd) {
  * donné deux cibles (la première prioritaire) ou n'était pas sûr. `tri` : id → cible. Pur.
  * - `strict` : le modèle choisit la cible prioritaire de Romain ; `souple` : l'une de ses cibles.
  * - `surs` : les mêmes mesures sur les seules lignes où Romain était sûr.
+ * - `incertaines` : lignes que le modèle n'a pas tranchées (comptées comme désaccord dans `strict` et `souple`) ;
+ *   `tranchees` : les mesures sans elles ; `jeteesATort` : mises en « aucune » alors que Romain leur donne une cible.
  * - `parCible` (rappel) et `confusion` portent sur la cible prioritaire.
  */
 export function accord(avis, tri) {
@@ -161,7 +164,9 @@ export function accord(avis, tri) {
   const confusion = {};
   for (const id of ids) { confusion[premiere(id)] ??= {}; confusion[premiere(id)][tri[id]] = (confusion[premiere(id)][tri[id]] ?? 0) + 1; }
   const tout = mesures(ids);
-  return { ...tout, global: tout.strict, surs: mesures(ids.filter((id) => !lu(avis[id]).incertain)), parCible, confusion };
+  const tranchees = ids.filter((id) => tri[id] !== INCERTAINE);
+  return { ...tout, global: tout.strict, incertaines: ids.length - tranchees.length, tranchees: mesures(tranchees),
+    jeteesATort: ids.filter((id) => tri[id] === AUCUNE && !lu(avis[id]).cibles.includes(AUCUNE)).length, surs: mesures(ids.filter((id) => !lu(avis[id]).incertain)), parCible, confusion };
 }
 
 /**
@@ -171,8 +176,9 @@ export function accord(avis, tri) {
 export function statsMotCle(resultats, tri, { maintenant, createursConnus }) {
   const n = resultats.length;
   const parCible = {};
-  for (const r of resultats) { const c = tri[r.id]?.cible ?? "non trié"; parCible[c] = (parCible[c] ?? 0) + 1; }
-  const pertinents = resultats.filter((r) => tri[r.id] && tri[r.id].cible !== AUCUNE).length;
+  // Un résultat pour un autre public (une vidéo en anglais sous un mot-clé français) ne sert pas la case du mot-clé.
+  for (const r of resultats) { const c = cibleEn(tri[r.id], r.langue) ?? "non trié"; parCible[c] = (parCible[c] ?? 0) + 1; }
+  const pertinents = resultats.filter((r) => tri[r.id] && ![AUCUNE, INCERTAINE].includes(tri[r.id].cible)).length;
   const recents = resultats.filter((r) => maintenant - Date.parse(r.debut) < 30 * JOUR).length;
   const createurs = new Set(resultats.map((r) => r.annonceur.replace(/^@/, "")));
   return {
@@ -181,7 +187,7 @@ export function statsMotCle(resultats, tri, { maintenant, createursConnus }) {
     partRecente: n ? recents / n : null,
     partCarrousels: n ? resultats.filter((r) => r.format === "carrousel").length / n : null,
     nouveauxCreateurs: [...createurs].filter((c) => !createursConnus.has(c)).length,
-    nouveauxParCible: Object.fromEntries([...Map.groupBy(resultats.filter((r) => tri[r.id]), (r) => tri[r.id].cible)]
+    nouveauxParCible: Object.fromEntries([...Map.groupBy(resultats.filter((r) => tri[r.id]), (r) => cibleEn(tri[r.id], r.langue))]
       .map(([c, rs]) => [c, new Set(rs.map((r) => r.annonceur.replace(/^@/, ""))).size - new Set(rs.map((r) => r.annonceur.replace(/^@/, "")).filter((a) => createursConnus.has(a))).size])),
   };
 }
@@ -207,7 +213,7 @@ export const estSolide = (s, cible, seuils) => statutMotCle(s, cible, seuils) ==
 export function rattacher(s, cibleVisee, seuils, cibles = null) {
   const vise = { cible: cibleVisee, statut: statutMotCle(s, cibleVisee, seuils), part: s.parCible[cibleVisee] ?? 0 };
   if (vise.statut === "actif") return vise;
-  const [meilleure] = Object.entries(s.parCible).filter(([c]) => c !== AUCUNE && c !== cibleVisee && (!cibles || cibles.has(c))).sort((a, b) => b[1] - a[1]);
+  const [meilleure] = Object.entries(s.parCible).filter(([c]) => ![AUCUNE, INCERTAINE, AUTRE_LANGUE, cibleVisee].includes(c) && (!cibles || cibles.has(c))).sort((a, b) => b[1] - a[1]);
   if (meilleure && statutMotCle(s, meilleure[0], seuils) === "actif") return { cible: meilleure[0], statut: "actif", part: meilleure[1] };
   return vise;
 }
@@ -244,6 +250,7 @@ const FICHIERS = {
   tri: join(DOSSIER, "tri.json"),
   echantillon: join(DOSSIER, "echantillon.json"),
   accord: join(DOSSIER, "accord.json"),
+  sousTitres: join(DOSSIER, "sous-titres.json"),
   valides: join(cheminsBanc(COMPTE).dir, "mots-cles-valides.yaml"),
 };
 
@@ -338,10 +345,10 @@ async function trier() {
   const resultats = lireJson(FICHIERS.resultats, []);
   if (!resultats.length) throw new Error(`aucun résultat de sondage (${FICHIERS.resultats}) : lancer d'abord sonder --lancer`);
   const tri = lireJson(FICHIERS.tri, {});
-  await trierParCible({
-    contenus: resultats.filter((r) => !tri[r.id]), compte: lireCompte(COMPTE), veille: lireVeilleCompte(COMPTE),
-    surLot: (partiel) => { for (const [id, cible] of Object.entries(partiel)) tri[id] = { cible }; ecrireJson(FICHIERS.tri, tri); },
-  });
+  // Les sous-titres sont sauvés à la collecte (sous-titres.json) : leurs liens expirent.
+  const paroles = lireJson(FICHIERS.sousTitres, {});
+  const contenus = resultats.filter((r) => !tri[r.id]).map((r) => ({ ...r, ...(paroles[r.id] ? { transcription: paroles[r.id].vtt ? lireVtt(paroles[r.id].vtt) : null } : {}) }));
+  await trierParCible({ contenus, compte: lireCompte(COMPTE), veille: lireVeilleCompte(COMPTE), parallele: 3, surLot: (partiel) => { Object.assign(tri, partiel); ecrireJson(FICHIERS.tri, tri); } });
   console.log(`Tri : ${Object.keys(tri).length} résultats rangés par cible → ${FICHIERS.tri}`);
 }
 

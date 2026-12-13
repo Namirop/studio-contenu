@@ -13,8 +13,10 @@
 //             --plafond <usd> (abaisse le plafond de l'exécution, ne le relève jamais)
 //             --compte <nom> (compte par défaut de lib/projet.mjs ; tout compte qui a une veille.yaml)
 //   node veille.mjs scripts …        générateur de scripts (moteur, compte par défaut uniquement)
-//   node veille.mjs quotidien [--dry-run | --essai] [--compte <nom>]  ce qui est dû ce jour (sources/quotidien.mjs) ;
-//                                    --essai : dry-run et un appel claude -p, pour éprouver la tâche planifiée
+//   node veille.mjs quotidien        ce qui est dû ce jour (sources/quotidien.mjs) ; options :
+//     --dry-run [--date AAAA-MM-JJ]  plan et coût, au besoin pour un autre jour
+//     --essai                        dry-run, un appel claude -p et un push à blanc : éprouve la tâche planifiée
+//     --reduit [--sondes 2] [--photos 1] [--bases 1] [--suivis nom,nom]  passage surveillé, même ce qui n'est pas dû
 
 import { mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -60,9 +62,14 @@ if (process.argv[2] === "scripts") {
 // Sous-commande « quotidien » (PLAN-2026-12 §6.6, tâche 2.8) : découverte, comptes suivis, promotion, pubs Meta,
 // nos posts, selon ce qui est dû. Code de retour 1 si un poste a échoué.
 if (process.argv[2] === "quotidien") {
-  const { values } = parseArgs({ args: process.argv.slice(3), options: { "dry-run": { type: "boolean", default: false }, essai: { type: "boolean", default: false }, compte: { type: "string", default: PROJET_DEFAUT } } });
+  const booleen = { type: "boolean", default: false };
+  const { values: v } = parseArgs({ args: process.argv.slice(3), options: { "dry-run": booleen, essai: booleen, reduit: booleen, date: { type: "string" }, sondes: { type: "string", default: "2" }, photos: { type: "string", default: "1" }, bases: { type: "string", default: "1" }, suivis: { type: "string", default: "" }, compte: { type: "string", default: PROJET_DEFAUT } } });
   const { essayerQuotidien, executerQuotidien } = await import("./sources/quotidien.mjs");
-  const r = values.essai ? await essayerQuotidien({ compte: values.compte }) : await executerQuotidien({ compte: values.compte, dryRun: values["dry-run"] });
+  if (v.date && !v["dry-run"]) throw new Error("--date simule un jour : avec --dry-run seulement");
+  const maintenant = v.date ? new Date(`${v.date}T08:00:00`) : new Date();
+  if (Number.isNaN(maintenant.getTime())) throw new Error(`--date « ${v.date} » : AAAA-MM-JJ attendu`);
+  const reduit = v.reduit ? { sondes: Number(v.sondes), photos: Number(v.photos), bases: Number(v.bases), suivis: v.suivis.split(",").map((x) => x.trim()).filter(Boolean) } : null;
+  const r = v.essai ? await essayerQuotidien({ compte: v.compte }) : await executerQuotidien({ compte: v.compte, dryRun: v["dry-run"], maintenant, reduit });
   process.exit(r.erreurs.length ? 1 : 0);
 }
 

@@ -1,38 +1,144 @@
 // moteur/sources/gagnants-trouves.mjs
-// Ce que la découverte et les comptes suivis partagent : lancer un run clockworks, et accueillir un gagnant v3.
-// Accueillir un gagnant : s'il a déjà une fiche, elle reçoit un relevé ; sinon, dans ce qui reste du plafond du poste,
-// sa vidéo est transcrite si TikTok ne donne pas de sous-titres et ses commentaires sont relevés ; puis il entre dans la file des fiches (savoir/depuis-veille.mjs) et dans
-// donnees/brut/tiktok/gagnants.jsonl, d'où sortent les propositions hebdomadaires de mots-clés (sources/hebdo.mjs).
+// Ce que la découverte et les comptes suivis partagent :
+//   - lancer un run (clockworks pour les vidéos et les profils, scrapingmonkey pour les posts photo) ;
+//   - traiter la collecte d'un créateur : trier toutes ses vidéos, les juger aux critères v3, tenir sa base ;
+//   - accueillir un gagnant : un relevé s'il a déjà une fiche, sinon une place dans la file des fiches
+//     (savoir/depuis-veille.mjs), sans rien payer ;
+//   - compléter la file (transcription Whisper, commentaires) dans ce qui reste du plafond du poste : ce qui dépasse
+//     attend le passage suivant, sans être perdu.
 
-import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 import { coutRun, lancerRun } from "../lib/apify.mjs";
 import { creerBudget } from "../lib/budget-veille.mjs";
 import { BRUT_TIKTOK, RACINE_STUDIO } from "../lib/chemins.mjs";
 import { lireConfig } from "../lib/config-veille.mjs";
-import { tiktok } from "../lib/sources/tiktok.mjs";
+import { depuisTiktok, tiktok } from "../lib/sources/tiktok.mjs";
+import { AUCUNE, AUTRE_LANGUE, INCERTAINE, trierParCible } from "../lib/tri-cibles.mjs";
 import { mesurerVideo } from "../lib/video.mjs";
-import { ajouterReleveFiche, fichesExistantes, lireFile, lireSousTitres, mettreEnFile } from "../savoir/depuis-veille.mjs";
+import { ajouterReleveFiche, completerMatiere, fichesExistantes, incompletes, lireFile, mettreEnFile } from "../savoir/depuis-veille.mjs";
+import { STATUTS, STATUTS_GAGNANTS, statutsCreateur } from "./gagnants.mjs";
 
-export const FICHIER_GAGNANTS = join(BRUT_TIKTOK, "gagnants.jsonl");
-const ACTOR = "clockworks~tiktok-scraper";
+export const DOSSIER_BASES = join(BRUT_TIKTOK, "bases");
+export const PAYS = { fr: "FR", en: "US" };
+const CLOCKWORKS = "clockworks~tiktok-scraper";
+const PHOTOS = "scrapingmonkey~tiktok-scraper";
 const PLAFOND_MIN_RUN = 0.5; // clockworks refuse un plafond de run plus bas ; la facture reste à l'item
+const BASE_MAX = 60; // contenus gardés par créateur dans sa base
 
-/**
- * Run clockworks. Rend { items, cout } ; `estimation` sert de coût quand la facture n'est pas encore lisible, et de
- * base au plafond du run.
- */
+const ecrireJson = (f, x) => { mkdirSync(join(f, ".."), { recursive: true }); writeFileSync(f, JSON.stringify(x, null, 1)); };
+export const lireBase = (createur) => { const f = join(DOSSIER_BASES, `${createur}.json`); return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : null; };
+export const estGagnant = (statut) => STATUTS_GAGNANTS.has(statut);
+
+// ---------------------------------------------------------------------------------------------
+// Runs
+// ---------------------------------------------------------------------------------------------
+
+const jetonDe = (g, run) => g.cles.find((k) => k.nom === run.cle)?.token;
+
+/** Run clockworks. Rend { items, cout } ; `estimation` sert de coût quand la facture n'est pas encore lisible. */
 export async function runClockworks(g, entree, maxItems, estimation) {
-  const run = await lancerRun({ token: g.courante()?.token, gestionnaire: g, actor: ACTOR, entree, maxItems, plafondUsd: Math.max(PLAFOND_MIN_RUN, estimation * 1.5), garder: (i) => Boolean(i.id && i.authorMeta), delaiMaxMs: 15 * 60_000 });
-  const cout = await coutRun(g.cles.find((k) => k.nom === run.cle)?.token, run.runId, { resultats: run.items.length });
-  return { items: run.items, cout: cout ?? estimation };
+  const run = await lancerRun({ token: g.courante()?.token, gestionnaire: g, actor: CLOCKWORKS, entree, maxItems, plafondUsd: Math.max(PLAFOND_MIN_RUN, estimation * 1.5), garder: (i) => Boolean(i.id && i.authorMeta), delaiMaxMs: 15 * 60_000 });
+  return { items: run.items, cout: (await coutRun(jetonDe(g, run), run.runId, { resultats: run.items.length })) ?? estimation };
 }
 
-/** Commentaires les plus aimés des gagnants : { id: [{ texte, likes }] } et coût. Un échec n'empêche pas la fiche. */
-export async function releverCommentaires({ compte, gagnants, gestionnaire, plafond }) {
+/**
+ * Recherche de posts photo (carrousels), que clockworks ne rend pas. L'actor échoue un run sur cinq environ : un
+ * second essai, puis une erreur.
+ */
+export async function runPhotos(g, { requete, langue }, maxItems, estimation) {
+  let cout = 0;
+  for (let essai = 1; ; essai++) {
+    const run = await lancerRun({
+      token: g.courante()?.token, gestionnaire: g, actor: PHOTOS, maxItems, plafondUsd: estimation * 1.5, garder: (i) => Boolean(i.id && i.username), delaiMaxMs: 8 * 60_000,
+      entree: { mode: "searchPhotos", searchTerms: [requete], maxResults: maxItems, maxTotalResults: maxItems, country: PAYS[langue], language: langue },
+    });
+    cout += (await coutRun(jetonDe(g, run), run.runId, { resultats: run.items.length })) ?? (run.items.length ? estimation : 0);
+    if (run.items.length || run.statut === "SUCCEEDED") return { items: run.items, cout };
+    if (essai === 2) throw Object.assign(new Error(`recherche photo en échec deux fois (${run.statut})`), { cout });
+  }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Un créateur
+// ---------------------------------------------------------------------------------------------
+
+/** Contenu au format des critères gagnant (sources/gagnants.mjs) depuis le format commun. Pur. */
+export const versCriteres = (c) => ({
+  ...c, dateMs: Date.parse(c.debut), isPinned: Boolean(c.isPinned),
+  vues: c.metriques?.vues ?? 0, enregistrements: c.metriques?.enregistrements ?? 0, partages: c.metriques?.partages ?? 0,
+});
+
+/** Le jugement v3 gardé avec un gagnant. Pur. */
+export const jugementDe = (s) => ({ statut: s.statut, aussiUtilite: Boolean(s.aussiUtilite), ratio: s.ratio, base: s.base, nBase: s.nBase, enreg: s.enreg, partages: s.partages });
+
+/**
+ * Base d'un créateur après une collecte : contenus fusionnés par id (la dernière mesure gagne ; la cible et la langue
+ * du public déjà triées restent), les plus récents. Les paroles n'y entrent pas. Pur.
+ */
+export function fusionnerBase(base, contenus, { createur, langue, le }) {
+  const parId = new Map((base?.contenus ?? []).map((c) => [c.id, c]));
+  for (const { transcription: _paroles, ...c } of contenus) {
+    const avant = parId.get(c.id);
+    parId.set(c.id, { ...c, ...((c.cible ?? avant?.cible) ? { cible: c.cible ?? avant.cible, public: c.public ?? avant?.public ?? langue } : {}) });
+  }
+  return { createur, langue, le, contenus: [...parId.values()].sort((a, b) => (b.debut ?? "").localeCompare(a.debut ?? "")).slice(0, BASE_MAX) };
+}
+
+/** Le contenu sert-il une cible du compte, ou pourrait-il en servir une (« incertaine ») ? Pur. */
+export const peutServir = (c) => Boolean(c.cible) && c.cible !== AUCUNE && c.public !== AUTRE_LANGUE;
+
+/** Part des `n` derniers contenus tranchés d'une base qui servent une cible ; les incertaines ne comptent pas. Pur. */
+export function partDomaineBase(base, n = 30) {
+  const tranches = base.contenus.filter((c) => c.cible && c.cible !== INCERTAINE).slice(0, n);
+  return tranches.length ? tranches.filter(peutServir).length / tranches.length : null;
+}
+
+/**
+ * Juge aux critères v3 les contenus `ids` d'une base, chacun au plancher de vues de la langue de son public. Rend
+ * { gagnants, percees } : [{ contenu, jugement }], parmi ceux qui servent ou pourraient servir une cible. Pur.
+ */
+export function jugerBase(base, ids, criteres) {
+  const enCriteres = base.contenus.map(versCriteres);
+  const parLangue = Object.fromEntries(Object.keys(PAYS).map((l) => [l, new Map(statutsCreateur(enCriteres, { langue: l, criteres }).map((s) => [s.id, s]))]));
+  const juges = base.contenus.filter((c) => ids.has(c.id) && peutServir(c)).map((c) => ({ contenu: c, jugement: jugementDe((parLangue[c.public] ?? parLangue[base.langue]).get(c.id)) }));
+  return { gagnants: juges.filter((j) => estGagnant(j.jugement.statut)), percees: juges.filter((j) => j.jugement.statut === STATUTS.PERCEE) };
+}
+
+/**
+ * Traite la collecte d'un créateur : tri des contenus encore sans cible (0 $), base mise à jour et écrite, jugement
+ * de tout ce qui vient d'être relevé. Un contenu vu trop jeune est rejugé à la collecte suivante. Rend { base,
+ * contenus, gagnants, percees, partDomaine } ; chaque gagnant est prêt pour `accueillirGagnants`.
+ */
+export async function traiterCreateur({ createur, langue, items, le, maintenant, compte, veille, criteres, decouvertPar, trier = trierParCible, avant = lireBase(createur), ecrire = (b) => ecrireJson(join(DOSSIER_BASES, `${createur}.json`), b) }) {
+  const contenus = items.map((i) => ({ ...depuisTiktok(i, PAYS[langue], maintenant), isPinned: Boolean(i.isPinned), langue }));
+  const connus = new Map((avant?.contenus ?? []).filter((x) => x.cible).map((x) => [x.id, x]));
+  const aTrier = contenus.filter((x) => !connus.has(x.id));
+  const tri = aTrier.length ? await trier({ contenus: aTrier, compte, veille }) : {};
+  for (const c of aTrier) if (tri[c.id]) Object.assign(c, { cible: tri[c.id].cible, public: tri[c.id].langue });
+  const base = fusionnerBase(avant, contenus, { createur, langue, le });
+  ecrire(base);
+  const { gagnants, percees } = jugerBase(base, new Set(contenus.map((c) => c.id)), criteres);
+  const paroles = new Map(contenus.map((c) => [c.id, c.transcription]));
+  return { base, contenus, percees: percees.map((p) => p.contenu), partDomaine: partDomaineBase(base), gagnants: gagnants.map((g) => versGagnant(g, { createur, decouvertPar, le, transcription: paroles.get(g.contenu.id) })) };
+}
+
+/** Gagnant prêt pour la file. Pur. */
+export const versGagnant = ({ contenu, jugement }, { createur, decouvertPar, le, transcription }) => ({ id: contenu.id, createur, langue: contenu.public && contenu.public !== AUTRE_LANGUE ? contenu.public : contenu.langue, cible: contenu.cible, decouvert_par: decouvertPar, le, jugement, contenu, ...(transcription !== undefined ? { transcription } : {}) });
+
+// ---------------------------------------------------------------------------------------------
+// Gagnants
+// ---------------------------------------------------------------------------------------------
+
+/** Ce qu'un passage journalise d'un gagnant. Pur. */
+export const resumeGagnant = (g) => ({ id: g.id, lien: g.contenu.lien, createur: g.createur, langue: g.langue, cible: g.cible, statut: g.jugement.statut, ratio: g.jugement.ratio, motcle: g.contenu.motcle ?? null, mot: g.contenu.mot ?? null, le: g.le });
+
+/** Commentaires les plus aimés : { parId: { id: [{ texte, likes }] }, cout }. Un échec n'empêche pas la fiche. */
+export async function releverCommentaires({ compte, gagnants, gestionnaire, plafond, nombre }) {
   const budget = creerBudget(plafond);
   const config = lireConfig(join(RACINE_STUDIO, "moteur"), compte);
+  config.tiktok.commentairesParVideo = nombre;
   const parPost = await tiktok.commentaires({ gagnants: gagnants.map((g) => ({ representante: { id: g.id, lien: g.contenu.lien } })), config, cles: {}, budget, gestionnaire })
     .catch((e) => (console.error(`  commentaires : échec (${String(e.message).slice(0, 120)})`), new Map()));
   return { parId: Object.fromEntries([...parPost].map(([id, cs]) => [id, cs.map((c) => ({ texte: c.text, likes: c.diggCount }))])), cout: budget.total() };
@@ -62,42 +168,52 @@ export async function regarderVideos({ compte, gagnants, gestionnaire, plafond }
   return { parId, cout: budget.total() };
 }
 
-/** Le jugement v3 gardé avec un gagnant. Pur. */
-export const jugementDe = (s) => ({ statut: s.statut, aussiUtilite: Boolean(s.aussiUtilite), ratio: s.ratio, base: s.base, nBase: s.nBase, enreg: s.enreg, partages: s.partages });
-
-/** Ce qu'un passage journalise d'un gagnant. Pur. */
-export const resumeGagnant = (g) => ({ id: g.id, lien: g.contenu.lien, createur: g.createur, langue: g.langue, cible: g.cible, statut: g.jugement.statut, ratio: g.jugement.ratio, motcle: g.contenu.motcle ?? null, le: g.le });
-
-const services = {
-  fiches: fichesExistantes, file: lireFile, relever: ajouterReleveFiche, sousTitres: lireSousTitres, videos: regarderVideos, commentaires: releverCommentaires, mettreEnFile,
-  archiver: (lignes) => { mkdirSync(dirname(FICHIER_GAGNANTS), { recursive: true }); appendFileSync(FICHIER_GAGNANTS, lignes.map((l) => `${JSON.stringify(l)}\n`).join("")); },
-};
+const services = { fiches: fichesExistantes, file: lireFile, relever: ajouterReleveFiche, mettreEnFile, videos: regarderVideos, commentaires: releverCommentaires, incompletes, completerMatiere };
 
 /**
- * Accueille des gagnants { id, createur, langue, cible, decouvert_par, le, jugement, contenu, transcription? }.
- * Rend { nouveaux, cout } : `nouveaux` = ceux qui n'avaient ni fiche ni place dans la file.
+ * Accueille des gagnants { id, createur, langue, cible, decouvert_par, le, jugement, contenu, transcription? }, sans
+ * rien payer. Rend ceux qui n'avaient ni fiche ni place dans la file.
  */
-export async function accueillirGagnants({ gagnants, compte, gestionnaire, plafond, s = services }) {
-  if (!gagnants.length) return { nouveaux: [], cout: 0 };
+export async function accueillirGagnants(gagnants, s = services) {
+  if (!gagnants.length) return [];
   const fiches = s.fiches();
   const file = s.file();
   for (const g of gagnants) if (fiches.has(g.id)) s.relever(fiches.get(g.id), g.contenu, g.le);
   const nouveaux = [...new Map(gagnants.filter((g) => !fiches.has(g.id) && !file[g.id]).map((g) => [g.id, g])).values()];
-  if (!nouveaux.length) return { nouveaux, cout: 0 };
-  const transcrits = [];
-  for (const g of nouveaux) transcrits.push({ ...g, transcription: g.transcription ?? (g.contenu.format === "video" ? await s.sousTitres(g.contenu) : null) });
-  let cout = 0;
-  const muettes = transcrits.filter((g) => g.contenu.format === "video" && !g.transcription);
-  const vues = muettes.length && plafond > 0 ? await s.videos({ compte, gagnants: muettes, gestionnaire, plafond }) : { parId: {}, cout: 0 };
-  cout += vues.cout;
-  const paroles = plafond - cout > 0 ? await s.commentaires({ compte, gagnants: nouveaux, gestionnaire, plafond: plafond - cout }) : { parId: {}, cout: 0 };
-  cout += paroles.cout;
-  const complets = transcrits.map((g) => ({ ...g, ...(vues.parId[g.id] ?? {}), commentaires: paroles.parId[g.id] ?? [] }));
-  await s.mettreEnFile(complets);
-  s.archiver(complets.map((g) => ({ ...resumeGagnant(g), decouvert_par: g.decouvert_par, texte: g.contenu.texte, hashtags: g.contenu.hashtags, commentaires: g.commentaires.slice(0, 10).map((c) => c.texte) })));
-  return { nouveaux, cout };
+  if (nouveaux.length) await s.mettreEnFile(nouveaux);
+  return nouveaux;
 }
 
-export function lireGagnants(fichier = FICHIER_GAGNANTS) {
-  return existsSync(fichier) ? readFileSync(fichier, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)) : [];
+/** Coût estimé de ce qui manque à un gagnant en file : sa vidéo à transcrire, ses commentaires. Pur. */
+export function coutMatiere(m, { prix, nombre }) {
+  const muette = m.contenu.format === "video" && !m.transcription?.length;
+  return nombre * prix.commentaire + (muette ? prix.apidojo.parVideo + ((m.contenu.metriques?.duree ?? 60) / 3600) * prix.sttUsdParHeure : 0);
+}
+
+/**
+ * Paie ce qui manque aux gagnants en file, les plus anciens d'abord, sous `plafond`. Le reste attend le passage
+ * suivant. Rend { completes, enAttente, cout }.
+ */
+export async function completerFile({ compte, gestionnaire, plafond, nombre, prix, s = services }) {
+  const attente = s.incompletes();
+  const lot = [];
+  let prevu = 0;
+  for (const m of attente) {
+    const c = coutMatiere(m, { prix, nombre });
+    if (prevu + c > plafond + 1e-9) break;
+    prevu += c;
+    lot.push(m);
+  }
+  if (!lot.length) return { completes: 0, enAttente: attente.length, cout: 0 };
+  const muettes = lot.filter((m) => m.contenu.format === "video" && !m.transcription?.length);
+  const vues = muettes.length ? await s.videos({ compte, gagnants: muettes, gestionnaire, plafond }) : { parId: {}, cout: 0 };
+  const paroles = await s.commentaires({ compte, gagnants: lot, gestionnaire, plafond: plafond - vues.cout, nombre });
+  for (const m of lot) s.completerMatiere(m.id, { ...(vues.parId[m.id] ?? {}), commentaires: paroles.parId[m.id] ?? [] });
+  return { completes: lot.length, enAttente: attente.length - lot.length, cout: vues.cout + paroles.cout };
+}
+
+/** Prix dont `completerFile` a besoin (moteur/config.json). */
+export function prixMatiere() {
+  const c = JSON.parse(readFileSync(join(RACINE_STUDIO, "moteur", "config.json"), "utf8")).couts;
+  return { commentaire: c.apifyTiktok.commentaire, apidojo: c.apifyTiktok.apidojo, sttUsdParHeure: c.groqUsdParHeure };
 }

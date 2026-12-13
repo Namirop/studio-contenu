@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { comptesDus, enregistrerGagnants, estLent, fusionnerBase, listeProposes, partDomaine, plafonnerParCase, promouvoir } from "./comptes-suivis.mjs";
+import { comptesDus, enregistrerGagnants, estLent, listeProposes, plafonnerParCase, promouvoir } from "./comptes-suivis.mjs";
 
 const JOUR = 86_400_000;
 const maintenant = Date.parse("2026-12-15T08:00:00Z"); // un mardi
@@ -55,11 +55,8 @@ test("fréquence : mardi et vendredi, un compte lent le mardi seulement, pas deu
   assert.deepEqual(comptesDus({ comptes: { lent, vif } }, vendredi, reglages), ["vif"]);
 });
 
-test("base fusionnée, part dans le domaine, liste des proposés", () => {
-  const b = fusionnerBase({ contenus: [{ id: "1", debut: "2026-12-01", v: 1 }] }, [{ id: "1", debut: "2026-12-01", v: 2 }, { id: "2", debut: "2026-12-10" }], { createur: "a", langue: "fr", le: "x" });
-  assert.deepEqual(b.contenus.map((c) => c.id), ["2", "1"]);
-  assert.equal(b.contenus[1].v, 2);
-  assert.equal(partDomaine([{ id: "1" }, { id: "2" }, { id: "3" }], { 1: "langues", 2: "aucune" }), 0.5);
+test("liste des proposés ; un gagnant encore incertain ne compte pas pour son créateur", () => {
+  assert.deepEqual(enregistrerGagnants({}, [g("1", "a", "incertaine")]).comptes, {});
   const md = listeProposes({ comptes: { a: { statut: "propose", langue: "fr", cible: "langues", part_domaine: 0.8, propose_le: il(0), gagnants: [{ ...g("1", "a"), lien: "https://t/1" }] } } }, "kairn");
   assert.match(md, /## @a — fr \/ langues/);
   assert.match(md, /https:\/\/t\/1/);

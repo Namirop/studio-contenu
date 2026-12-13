@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 import { STATUTS } from "./gagnants.mjs";
-import { appliquerExclus, apresSonde, basesADemander, bilanSonde, crediterMots, fusionnerValides, planDecouverte, prochaineSonde, rendement, statuerPertinents, statutApresSonde } from "./decouverte.mjs";
+import { appliquerExclus, apresSonde, avecPhotos, poursuit, basesADemander, bilanSonde, crediterMots, fusionnerValides, planDecouverte, prochaineSonde, rendement, statuerPertinents, statutApresSonde } from "./decouverte.mjs";
 
 const JOUR = 86_400_000;
 const rotation = { fort: 2, moyen: 4, nul: 7, surveille: 7 };
@@ -48,11 +48,11 @@ test("plan du jour : candidats d'abord, une sonde par case, puis rendement, sous
 });
 
 test("bilan et statut d'un mot-clé après une sonde", () => {
-  const mot = { cible: "langues", statut: "actif", sondes: [] };
+  const mot = { langue: "fr", cible: "langues", statut: "actif", sondes: [] };
   const c = (id, annonceur) => ({ id, annonceur: `@${annonceur}` });
   const contenus = [c("1", "neuf"), c("2", "connu"), c("3", "autre"), c("4", "x")];
-  const b = bilanSonde({ contenus, tri: { 1: "langues", 2: "langues", 3: "langues", 4: "aucune" }, mot, vusAvant: new Set(["2"]), createursConnus: new Set(["connu"]) });
-  assert.deepEqual(b, { n: 4, part: 0.75, pertinents: 3, nouveauxPertinents: 2, nouveauxCreateurs: 2 });
+  const b = bilanSonde({ contenus, tri: { 1: { cible: "langues", langue: "fr" }, 2: { cible: "langues", langue: "fr" }, 3: { cible: "langues", langue: "fr" }, 4: { cible: "langues", langue: "en" } }, mot, vusAvant: new Set(["2"]), createursConnus: new Set(["connu"]) });
+  assert.deepEqual(b, { n: 4, part: 0.75, pertinents: 3, incertaines: 0, autreLangue: 1, nouveauxPertinents: 2, nouveauxCreateurs: 2 });
   assert.equal(statutApresSonde(mot, b, seuils), "actif");
   assert.equal(statutApresSonde({ ...mot, cible: "enregistreurs" }, b, seuils), "surveille");
   // Sous le seuil : surveillé la première fois, retiré à la seconde ; un candidat est retiré tout de suite.
@@ -92,4 +92,25 @@ test("exclus retirés, et gagnant crédité à la dernière sonde de son mot-cl�
   assert.deepEqual(Object.values(e.mots).map((x) => x.statut), ["retire", "actif"]);
   const c = crediterMots(e, [{ langue: "fr", motcle: "b", le: "2026-12-14T07:00:00Z" }, { langue: "fr", motcle: null }]);
   assert.deepEqual([c.mots["fr|b"].sondes[0].nouveauxGagnants, c.mots["fr|b"].dernier_gagnant, rendement(c.mots["fr|b"].sondes)], [1, "2026-12-14T07:00:00Z", "fort"]);
+});
+
+test("les candidats entrent dans le budget des sondes, jamais en plus, et tournent entre les cases", () => {
+  const c = (langue, cible, requete) => ({ langue, cible, requete, statut: "candidat", sondes: [] });
+  const du = { langue: "fr", cible: "langues", requete: "actif", statut: "actif", sondes: [{ le: "2026-11-01T00:00:00Z", nouveauxPertinents: 1 }] };
+  const etat = { mots: { 1: c("fr", "langues", "a"), 2: c("fr", "langues", "b"), 3: c("fr", "lecteurs", "c"), 4: c("en", "langues", "d"), 5: du } };
+  const p = (budget, candidatsMax) => planDecouverte({ etat, maintenant: Date.parse("2026-12-11T12:00:00Z"), coutSonde: 0.05, budget, candidatsMax, rotation });
+  assert.deepEqual(p(0.15, 2).sondes.map((m) => m.requete), ["c", "d", "actif"]);
+  assert.deepEqual(p(0.2, Infinity).sondes.map((m) => m.requete), ["c", "d", "a", "b"]);
+  assert.ok(p(0.1, 10).cout <= 0.1 + 1e-9);
+});
+
+test("recherches de photos : une par mot-clé actif ou surveillé, avec son propre état", () => {
+  const m = (requete, statut, type = "motcle") => ({ langue: "fr", cible: "langues", requete, type, statut, sondes: [{ le: "x" }] });
+  const e = avecPhotos({ mots: { "fr|a": m("a", "actif"), "fr|b": m("b", "retire"), "fr|h": m("h", "actif", "hashtag"), "fr|c": m("c", "surveille"), "fr|c|photo": { ...m("c", "retire", "photo") } } });
+  assert.deepEqual(Object.keys(e.mots).filter((k) => k.endsWith("|photo")), ["fr|c|photo", "fr|a|photo"]);
+  assert.deepEqual([e.mots["fr|a|photo"].statut, e.mots["fr|c|photo"].statut], ["candidat", "retire"]);
+});
+
+test("seules « aucune » et une autre langue arrêtent un contenu", () => {
+  assert.deepEqual([{ cible: "langues", langue: "en" }, { cible: "incertaine", langue: "fr" }, { cible: "aucune", langue: "fr" }, { cible: "langues", langue: "autre" }, undefined].map(poursuit), [true, true, false, false, false]);
 });

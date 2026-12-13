@@ -3,17 +3,25 @@ import assert from "node:assert/strict";
 
 import { argumentsPubsMeta, creditTotal, lignePassage, pubsMetaDues } from "./quotidien.mjs";
 
-const JOUR = 86_400_000;
-const lundi = Date.parse("2026-12-14T07:00:00Z");
-const reglages = { jour: 1, intervalle_jours: 14, plafond_passage_usd: 1.5 };
+const reglages = { depuis: "2026-12-14", intervalle_jours: 14, plafond_passage_usd: 1.5 };
+const le = (jour) => new Date(`${jour}T08:00:00`);
+const passage = (jour, erreur) => ({ poste: "pubs_meta", le: le(jour).toISOString(), ...(erreur ? { erreur } : {}) });
 
-test("pubs Meta : un lundi sur deux, un passage en échec ne compte pas", () => {
-  assert.equal(pubsMetaDues(lundi, reglages, []), true);
-  assert.equal(pubsMetaDues(lundi + JOUR, reglages, []), false);
-  const il = (j, erreur) => ({ poste: "pubs_meta", le: new Date(lundi - j * JOUR).toISOString(), ...(erreur ? { erreur } : {}) });
-  assert.equal(pubsMetaDues(lundi, reglages, [il(7)]), false);
-  assert.equal(pubsMetaDues(lundi, reglages, [il(14)]), true);
-  assert.equal(pubsMetaDues(lundi, reglages, [il(7, "quota")]), true);
+test("pubs Meta : un lundi sur deux à partir du 14/12, sans glisser", () => {
+  const dues = (jour, passages = []) => pubsMetaDues(le(jour), reglages, passages).dues;
+  const faits = [passage("2026-12-14"), passage("2026-12-28")];
+  assert.deepEqual(["2026-12-12", "2026-12-14", "2026-12-21", "2026-12-28", "2027-01-11"].map((j) => dues(j)), [false, true, false, true, true]);
+  assert.deepEqual(["2026-12-14", "2026-12-15", "2026-12-28", "2026-12-29", "2027-01-11"].map((j) => dues(j, faits)), [false, false, false, false, true]);
+  assert.equal(pubsMetaDues(le("2026-12-21"), reglages, faits).prochaine, "2026-12-28");
+  assert.equal(pubsMetaDues(le("2026-12-12"), reglages, []).prochaine, "2026-12-14");
+});
+
+test("pubs Meta : une échéance manquée se rattrape dans la semaine, deux essais au plus, la suivante ne bouge pas", () => {
+  const dues = (jour, passages) => pubsMetaDues(le(jour), reglages, passages).dues;
+  assert.equal(dues("2026-12-16", []), true); // PC éteint lundi et mardi
+  assert.equal(dues("2026-12-15", [passage("2026-12-14", "quota")]), true);
+  assert.equal(dues("2026-12-16", [passage("2026-12-14", "quota"), passage("2026-12-15", "quota")]), false);
+  assert.equal(dues("2026-12-28", [passage("2026-12-16")]), true);
 });
 
 test("ligne du journal : coût arrondi, erreur et détails seulement s'ils existent", () => {

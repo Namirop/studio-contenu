@@ -46,17 +46,22 @@ export const SchemaVeilleCompte = z.object({
   }).optional(),
   quotidien: z.strictObject({
     decouverte: z.strictObject({
-      plafond_usd: Usd, sondes_usd: Usd, bases_usd: Usd, rereleves_usd: Usd,
+      plafond_usd: Usd, sondes_usd: Usd, photos_usd: Usd, bases_usd: Usd, rereleves_usd: Usd, fiches_usd: Usd,
       resultats_par_sonde: Entier, candidats_max: z.number().int().nonnegative(), base_contenus: Entier, base_validite_jours: Entier, attente_jours: Entier,
       rotation: z.strictObject({ fort: Entier, moyen: Entier, nul: Entier, surveille: Entier }),
-    }).refine((d) => d.sondes_usd + d.bases_usd + d.rereleves_usd <= d.plafond_usd + 1e-9, { message: "sondes + bases + re-relevés dépassent le plafond du jour" }),
+    }).refine((d) => d.sondes_usd + d.photos_usd + d.bases_usd + d.rereleves_usd + d.fiches_usd <= d.plafond_usd + 1e-9, { message: "la somme des parts dépasse le plafond du jour" }),
     comptes_suivis: z.strictObject({
       jours: z.array(Jour).min(1), jours_lents: z.array(Jour).min(1), passages_lents: Entier, contenus: Entier,
-      plafond_passage_usd: Usd, max_par_case: Entier,
+      plafond_passage_usd: Usd, fiches_usd: Usd, max_par_case: Entier,
       proposition: z.strictObject({ gagnants_min: Entier, fenetre_jours: Entier, part_domaine_min: Part }),
       mise_en_veille: z.strictObject({ sans_contenu_jours: Entier, part_domaine_min: Part, sans_gagnant_jours: Entier }),
     }),
-    pubs_meta: z.strictObject({ jour: Jour, intervalle_jours: Entier, plafond_passage_usd: Usd }),
+    // Commentaires relevés par gagnant ; postes en pause ; durée maximale d'un passage, en minutes.
+    commentaires_par_fiche: Entier,
+    suspendus: z.array(z.enum(["decouverte", "comptes_suivis", "fiches", "promotion", "pubs_meta", "nos_posts", "hebdo", "commit_fiches"])).default([]),
+    duree_max_min: Entier,
+    commit_fiches: z.strictObject({ pousser: z.boolean() }),
+    pubs_meta: z.strictObject({ depuis: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), intervalle_jours: Entier, plafond_passage_usd: Usd }),
     hebdo: z.strictObject({ propositions_max_par_case: Entier, sans_gagnant_jours: Entier }),
     alerte_credit_usd: Usd,
   }).optional(),

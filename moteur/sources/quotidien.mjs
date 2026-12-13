@@ -3,12 +3,15 @@
 // décide ce qui est dû ce jour et le lance, chaque poste sous son plafond :
 //   - découverte par mots-clés : chaque jour (sources/decouverte.mjs) ;
 //   - comptes suivis : leurs jours de passage, mardi et vendredi par défaut (sources/comptes-suivis.mjs) ;
-//   - promotion des comptes : après les deux précédents, gratuite (liste des proposés régénérée) ;
 //   - fiches : chaque nouveau gagnant devient une fiche de savoir/, gratuite (savoir/depuis-veille.mjs) ;
-//   - pubs Meta : un lundi sur deux (veille.yaml quotidien.pubs_meta), par la veille complète `veille.mjs
+//   - promotion des comptes : gratuite, liste des proposés régénérée ;
+//   - pubs Meta : un lundi sur deux à partir de `depuis` (veille.yaml quotidien.pubs_meta), par la veille complète `veille.mjs
 //     --sources meta_ads`, sous le plafond du passage ;
 //   - nos posts : chaque jour, les relevés dus par URL (sources/nos-posts.mjs) ;
-//   - hebdo : au premier passage de la semaine, bilan et propositions de mots-clés (sources/hebdo.mjs).
+//   - hebdo : au premier passage de la semaine, bilan et propositions de mots-clés (sources/hebdo.mjs) ;
+//   - commit des fiches (savoir/commit.mjs).
+// Un seul passage à la fois (lib/verrou.mjs), borné à `duree_max_min` ; un second passage le même jour ne dispose que de
+// ce qui reste des plafonds (lib/depenses.mjs). `suspendus` (veille.yaml) met des postes en pause.
 // À la fin, le crédit Apify total est relu : sous `alerte_credit_usd`, ou si un poste a échoué, une alerte est posée
 // sur le Bureau (lib/alerte.mjs).
 // Les fréquences s'ajustent dans les postes : rotation des mots-clés selon leur rendement, comptes lents.
@@ -20,29 +23,47 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { motifsAlerte, poserAlerte } from "../lib/alerte.mjs";
+import { factureDesRuns, runsLances } from "../lib/apify.mjs";
 import { RACINE_STUDIO, dossierVeille } from "../lib/chemins.mjs";
 import { appelerTache } from "../lib/modeles.mjs";
 import { lireCompte } from "../lib/compte.mjs";
+import { jourDe } from "../lib/depenses.mjs";
 import { PROJET_DEFAUT } from "../lib/projet.mjs";
 import { lireVeilleCompte } from "../lib/veille-compte.mjs";
+import { prendreVerrou } from "../lib/verrou.mjs";
+import { commiterFiches, essayerPush } from "../savoir/commit.mjs";
 import { ecrireFichesEnAttente, lireFile } from "../savoir/depuis-veille.mjs";
 import { executerComptesSuivis, promouvoirComptes } from "./comptes-suivis.mjs";
-import { executerDecouverte } from "./decouverte.mjs";
+import { crediterEtat, executerDecouverte } from "./decouverte.mjs";
+import { resumeGagnant } from "./gagnants-trouves.mjs";
 import { executerHebdo, hebdoDu } from "./hebdo.mjs";
 import { credits, releverPostsDus } from "./nos-posts.mjs";
 
 export const FICHIER_PASSAGES = join(RACINE_STUDIO, "donnees", "journaux", "passages.jsonl");
 const JOUR = 86_400_000;
+const MINUTE = 60_000;
+const RATTRAPAGE_JOURS = 6;
+/** Temps gardé après les fiches pour les postes qui suivent (pubs Meta, nos posts, bilan, commit). */
+const RESERVE_MIN = 40;
+/** Le gardien n'arrête le processus que si un appel bloque au-delà de la durée maximale. */
+const MARGE_GARDIEN_MIN = 45;
 
 /**
- * Les pubs Meta sont-elles dues ? Le bon jour de la semaine, et aucun passage Meta réussi depuis
- * `intervalle_jours` − 1 jours. `passages` : lignes du journal. Pur.
+ * Les pubs Meta sont-elles dues ? Échéances : `depuis`, puis tous les `intervalle_jours`. Une échéance manquée ou en échec
+ * se rattrape dans les RATTRAPAGE_JOURS qui suivent, deux essais au plus ; la suivante ne bouge pas. Rend { dues,
+ * echeance, prochaine } en jours locaux. Pur.
  */
 export function pubsMetaDues(maintenant, reglages, passages) {
-  const d = new Date(maintenant);
-  if (d.getDay() !== reglages.jour) return false;
-  const dernier = passages.filter((p) => p.poste === "pubs_meta" && !p.erreur).map((p) => Date.parse(p.le)).sort((a, b) => a - b).at(-1);
-  return dernier == null || maintenant - dernier >= (reglages.intervalle_jours - 1) * JOUR;
+  const jourUtc = (j) => Date.parse(`${j}T00:00:00Z`);
+  const enJour = (t) => new Date(t).toISOString().slice(0, 10);
+  const aujourdhui = jourUtc(jourDe(maintenant));
+  const depuis = jourUtc(reglages.depuis);
+  const pas = reglages.intervalle_jours * JOUR;
+  if (aujourdhui < depuis) return { dues: false, echeance: null, prochaine: reglages.depuis };
+  const echeance = depuis + Math.floor((aujourdhui - depuis) / pas) * pas;
+  const essais = passages.filter((p) => p.poste === "pubs_meta" && jourUtc(jourDe(p.le)) >= echeance && jourUtc(jourDe(p.le)) <= aujourdhui);
+  const dues = aujourdhui - echeance <= RATTRAPAGE_JOURS * JOUR && !essais.some((p) => !p.erreur) && essais.length < 2;
+  return { dues, echeance: enJour(echeance), prochaine: enJour(echeance + pas) };
 }
 
 /** Ligne du journal d'un poste lancé. Pur. */
@@ -73,8 +94,9 @@ function lignesCouts(compte) {
 export const creditTotal = (lus) => { const r = lus.filter((c) => c.reste != null); return r.length ? r.reduce((s, c) => s + c.reste, 0) : null; };
 
 /**
- * Essai de la chaîne, gratuit : le dry-run du jour, puis un appel `claude -p` minimal. La tâche planifiée tourne sans
- * session ouverte : c'est là que la CLI pourrait perdre sa connexion (scripts/installer-tache.ps1 lance cet essai).
+ * Essai de la chaîne, gratuit : le dry-run du jour, un appel `claude -p` minimal et l'accès de git au dépôt distant. La
+ * tâche planifiée tourne sans session ouverte : c'est là que la CLI et git pourraient perdre leur connexion
+ * (scripts/installer-tache.ps1 lance cet essai). L'accès en écriture au dépôt est signalé, sans faire échouer l'essai.
  */
 export async function essayerQuotidien(options) {
   const r = await executerQuotidien({ ...options, dryRun: true });
@@ -85,86 +107,124 @@ export async function essayerQuotidien(options) {
     r.erreurs.push(`claude -p : ${e.message}`);
     console.log(`claude -p : échec (${e.message})`);
   }
+  const acces = essayerPush();
+  console.log(`git push (à blanc) : ${acces.ok ? "accès au dépôt distant confirmé." : `impossible depuis cette session (${acces.erreur}).`}`);
   return r;
 }
 
 /**
  * Passage du jour. Rend { cout, nouveauxGagnants, erreurs }. Une erreur d'un poste n'arrête pas les suivants ;
- * l'appelant en fait le code de retour.
+ * l'appelant en fait le code de retour. `reduit` ({ sondes, photos, bases, suivis }) : passage surveillé, seulement la
+ * découverte, les comptes nommés et leurs fiches, dans les mêmes plafonds.
  */
-export async function executerQuotidien({ compte = "kairn", dryRun = true, maintenant = new Date(), log = console.log } = {}) {
+export async function executerQuotidien({ compte = "kairn", dryRun = true, maintenant = new Date(), log = console.log, reduit = null } = {}) {
   const veille = lireVeilleCompte(compte);
-  if (!veille.quotidien) throw new Error("section quotidien absente de veille.yaml");
+  const q = veille.quotidien;
+  if (!q) throw new Error("section quotidien absente de veille.yaml");
   const le = maintenant.toISOString();
-  const passages = lirePassages();
-  const metaDues = pubsMetaDues(maintenant.getTime(), veille.quotidien.pubs_meta, passages);
-  const semaineDue = hebdoDu(maintenant, passages);
-  log(`Quotidien ${compte} du ${le.slice(0, 10)}${dryRun ? " (dry-run : rien n'est dépensé)" : ""}`);
+  const debut = Date.now();
+  const echeance = debut + q.duree_max_min * MINUTE;
+  const journaux = join(RACINE_STUDIO, "donnees", "journaux");
+  const verrou = dryRun ? null : prendreVerrou();
   const erreurs = [];
-  let cout = 0;
-  let coutMax = 0;
-  const nouveauxGagnants = [];
+  if (verrou?.interrompu) erreurs.push(`le passage du ${verrou.interrompu} ne s'est pas terminé (machine arrêtée, ou durée maximale de la tâche)`);
+  // Dernier recours si un appel reste bloqué : l'alerte est posée et le processus s'arrête, avant que Windows ne le tue.
+  const gardien = dryRun ? null : setTimeout(() => {
+    poserAlerte([`Passage arrêté après ${q.duree_max_min + MARGE_GARDIEN_MIN} minutes : un poste est resté bloqué.`], { le, journal: journaux });
+    verrou.rendre();
+    process.exit(1);
+  }, (q.duree_max_min + MARGE_GARDIEN_MIN) * MINUTE);
+  gardien?.unref();
 
-  // `postes` ne s'exécutent jamais en silence : une erreur partielle (r.erreurs) compte comme une erreur du poste.
-  const poste = async (nom, fn) => {
-    log(`\n— ${nom}`);
-    try {
-      const r = (await fn()) ?? {};
-      cout += r.cout ?? 0;
-      coutMax += r.plan?.coutMax ?? r.plan?.cout ?? 0;
-      nouveauxGagnants.push(...(r.nouveauxGagnants ?? []));
-      const erreur = r.erreurs?.length ? r.erreurs.join(" ; ").slice(0, 400) : null;
-      if (erreur) erreurs.push(`${nom} : ${erreur}`);
-      if (!dryRun && r.lance !== false) journaliser(lignePassage(le, nom, { ...r, erreur }));
-      return r;
-    } catch (e) {
-      erreurs.push(`${nom} : ${e.message}`);
-      log(`  échec : ${e.message}`);
-      if (!dryRun) journaliser(lignePassage(le, nom, { erreur: String(e.message).slice(0, 200) }));
-      return null;
+  try {
+    const passages = lirePassages();
+    const meta = pubsMetaDues(maintenant, q.pubs_meta, passages);
+    const semaineDue = hebdoDu(maintenant, passages);
+    log(`Quotidien ${compte} du ${jourDe(maintenant)}${dryRun ? " (dry-run : rien n'est dépensé)" : ""}${reduit ? ", passage réduit" : ""}`);
+    let cout = 0;
+    let coutMax = 0;
+    const nouveauxGagnants = [];
+
+    // Aucun poste ne s'exécute en silence : une erreur partielle (r.erreurs) compte comme une erreur du poste.
+    const poste = async (nom, fn) => {
+      log(`\n— ${nom}`);
+      if (q.suspendus.includes(nom)) { log("  suspendu (veille.yaml, quotidien.suspendus)."); return null; }
+      if (Date.now() >= echeance) { erreurs.push(`${nom} : reporté, le passage a dépassé ${q.duree_max_min} minutes`); log("  reporté : durée maximale du passage atteinte."); return null; }
+      try {
+        const r = (await fn()) ?? {};
+        cout += r.cout ?? 0;
+        coutMax += r.plan?.coutMax ?? r.plan?.cout ?? 0;
+        nouveauxGagnants.push(...(r.nouveauxGagnants ?? []));
+        const erreur = r.erreurs?.length ? r.erreurs.join(" ; ").slice(0, 400) : null;
+        if (erreur) erreurs.push(`${nom} : ${erreur}`);
+        if (!dryRun && r.lance !== false) journaliser(lignePassage(le, nom, { ...r, erreur }));
+        return r;
+      } catch (e) {
+        erreurs.push(`${nom} : ${e.message}`);
+        log(`  échec : ${e.message}`);
+        if (!dryRun) journaliser(lignePassage(le, nom, { erreur: String(e.message).slice(0, 200) }));
+        return null;
+      }
+    };
+
+    await poste("decouverte", () => executerDecouverte({ compte, dryRun, maintenant, log, ...(reduit ? { limites: reduit, forcer: true } : {}) }));
+    await poste("comptes_suivis", () => executerComptesSuivis({ compte, dryRun, maintenant, log, ...(reduit ? { seulement: reduit.suivis } : {}) }));
+    const fiches = await poste("fiches", async () => {
+      if (dryRun) { log(`  ${Object.keys(lireFile()).length} gagnant(s) en file ; une fiche par nouveau gagnant hors dry-run, 0 $.`); return {}; }
+      const r = await ecrireFichesEnAttente({ compte, log, echeance: echeance - RESERVE_MIN * MINUTE });
+      if (r.resolus.length) crediterEtat(r.resolus.map(resumeGagnant));
+      return { cout: 0, resolus: r.resolus, details: { ecrites: r.ecrites.length, ecartes: r.ecartes, en_attente: r.enAttente }, erreurs: r.echecs.map((e) => `fiche ${e.id} : ${e.erreur}`) };
+    });
+    await poste("promotion", async () => {
+      if (dryRun) { log("  liste des proposés régénérée hors dry-run, 0 $."); return {}; }
+      // Un gagnant « incertaine » compte pour son créateur une fois que le second tri lui a donné une cible.
+      await promouvoirComptes({ compte, gagnants: [...nouveauxGagnants, ...(fiches?.resolus ?? []).map(resumeGagnant)], maintenant, log });
+      return { cout: 0 };
+    });
+    if (!reduit) {
+      await poste("pubs_meta", async () => {
+        const r = q.pubs_meta;
+        if (!meta.dues) { log(`  pas dues : prochain passage le ${meta.prochaine} (un lundi sur deux depuis le ${r.depuis}).`); return { lance: false }; }
+        log(`  dues (échéance du ${meta.echeance}) : veille des pubs Meta, plafond ${r.plafond_passage_usd} $ tous services confondus.`);
+        const avant = lignesCouts(compte).length;
+        const p = spawnSync(process.execPath, [join(RACINE_STUDIO, "moteur", "veille.mjs"), ...argumentsPubsMeta({ compte, plafond: r.plafond_passage_usd, dryRun })], { stdio: "inherit", timeout: Math.max(MINUTE, echeance - Date.now()) });
+        const depense = lignesCouts(compte).slice(avant).reduce((s, l) => s + (l.apify ?? 0) + (l.claude ?? 0) + (l.groq ?? 0), 0);
+        return { cout: depense, erreurs: p.status === 0 ? [] : [`veille.mjs --sources meta_ads a rendu ${p.status ?? p.error?.message}`] };
+      });
+      await poste("nos_posts", async () => {
+        const plafond = lireCompte(compte).plafonds.releve_quotidien_usd;
+        const r = await releverPostsDus({ compte, dryRun, maintenant });
+        return { cout: r?.cout ?? 0, details: { plafond, releves: r?.releves?.length ?? 0 } };
+      });
     }
-  };
 
-  await poste("decouverte", () => executerDecouverte({ compte, dryRun, maintenant, log }));
-  await poste("comptes_suivis", () => executerComptesSuivis({ compte, dryRun, maintenant, log }));
-  await poste("promotion", async () => {
-    if (dryRun) { log("  liste des proposés régénérée hors dry-run, 0 $."); return {}; }
-    await promouvoirComptes({ compte, gagnants: nouveauxGagnants, maintenant, log });
-    return { cout: 0 };
-  });
-  await poste("fiches", async () => {
-    if (dryRun) { log(`  ${Object.keys(lireFile()).length} gagnant(s) en file ; une fiche par nouveau gagnant hors dry-run, 0 $.`); return {}; }
-    const r = await ecrireFichesEnAttente({ compte, log });
-    return { cout: 0, details: { ecrites: r.ecrites.length, en_attente: r.enAttente }, erreurs: r.echecs.map((e) => `fiche ${e.id} : ${e.erreur}`) };
-  });
-  await poste("pubs_meta", async () => {
-    const r = veille.quotidien.pubs_meta;
-    if (!metaDues) { log(`  pas dues aujourd'hui (jour ${r.jour}, tous les ${r.intervalle_jours} jours).`); return { lance: false }; }
-    log(`  dues : veille des pubs Meta, plafond ${r.plafond_passage_usd} $ tous services confondus.`);
-    const avant = lignesCouts(compte).length;
-    const p = spawnSync(process.execPath, [join(RACINE_STUDIO, "moteur", "veille.mjs"), ...argumentsPubsMeta({ compte, plafond: r.plafond_passage_usd, dryRun })], { stdio: "inherit" });
-    const depense = lignesCouts(compte).slice(avant).reduce((s, l) => s + (l.apify ?? 0) + (l.claude ?? 0) + (l.groq ?? 0), 0);
-    return { cout: depense, erreurs: p.status === 0 ? [] : [`veille.mjs --sources meta_ads a rendu ${p.status ?? p.error?.message}`] };
-  });
-  await poste("nos_posts", async () => {
-    const plafond = lireCompte(compte).plafonds.releve_quotidien_usd;
-    const r = await releverPostsDus({ compte, dryRun, maintenant });
-    return { cout: r?.cout ?? 0, details: { plafond, releves: r?.releves?.length ?? 0 } };
-  });
+    const credit = creditTotal(await credits(compte).catch(() => []));
+    if (!reduit) await poste("hebdo", async () => {
+      if (!semaineDue) { log("  déjà fait cette semaine."); return { lance: false }; }
+      if (dryRun) { log("  dû : bilan de la veille et propositions de mots-clés, 0 $."); return {}; }
+      return executerHebdo({ compte, maintenant, passages: lirePassages(), credit, log });
+    });
+    await poste("commit_fiches", async () => {
+      const r = commiterFiches({ jour: jourDe(maintenant), pousser: q.commit_fiches.pousser, dryRun });
+      log(`  ${r.message}`);
+      return { cout: 0, lance: r.lance, erreurs: r.erreur ? [r.erreur] : [] };
+    });
 
-  const credit = creditTotal(await credits(compte).catch(() => []));
-  await poste("hebdo", async () => {
-    if (!semaineDue) { log("  déjà fait cette semaine."); return { lance: false }; }
-    if (dryRun) { log("  dû : bilan de la veille et propositions de mots-clés, 0 $."); return {}; }
-    return executerHebdo({ compte, maintenant, passages: lirePassages(), credit, log });
-  });
+    if (!dryRun && runsLances.length) {
+      const f = await factureDesRuns();
+      log(`\nFacture Apify de ce passage : ${f.total.toFixed(3)} $ pour ${f.runs} runs${f.illisibles ? ` (${f.illisibles} illisibles)` : ""} ; compté par les postes : ${cout.toFixed(3)} $ (pubs Meta, Whisper et estimations compris).`);
+      journaliser(lignePassage(le, "facture", { details: f }));
+    }
+    const seuil = q.alerte_credit_usd;
+    log(`\nCrédit Apify restant, toutes clés : ${credit == null ? "illisible" : `${credit.toFixed(2)} $`} (alerte sous ${seuil} $).`);
+    const motifs = motifsAlerte({ credit, seuil, erreurs });
+    for (const m of motifs) log(`ALERTE : ${m}`);
+    if (!dryRun) poserAlerte(motifs, { le, journal: journaux });
 
-  const seuil = veille.quotidien.alerte_credit_usd;
-  log(`\nCrédit Apify restant, toutes clés : ${credit == null ? "illisible" : `${credit.toFixed(2)} $`} (alerte sous ${seuil} $).`);
-  const motifs = motifsAlerte({ credit, seuil, erreurs });
-  for (const m of motifs) log(`ALERTE : ${m}`);
-  if (!dryRun) poserAlerte(motifs, { le, journal: join(RACINE_STUDIO, "donnees", "journaux") });
-
-  log(`\nQuotidien : ${dryRun ? `rien dépensé (dry-run), coût maximal du plan ${coutMax.toFixed(3)} $ hors pubs Meta et nos posts` : `${cout.toFixed(3)} $ dépensés`}, ${nouveauxGagnants.length} nouveaux gagnants, ${erreurs.length} erreur(s).`);
-  return { cout, nouveauxGagnants, erreurs };
+    log(`\nQuotidien : ${dryRun ? `rien dépensé (dry-run), coût maximal du plan ${coutMax.toFixed(3)} $ hors pubs Meta et nos posts` : `${cout.toFixed(3)} $ dépensés en ${Math.round((Date.now() - debut) / MINUTE)} min`}, ${nouveauxGagnants.length} nouveaux gagnants, ${erreurs.length} erreur(s).`);
+    return { cout, nouveauxGagnants, erreurs };
+  } finally {
+    clearTimeout(gardien);
+    verrou?.rendre();
+  }
 }

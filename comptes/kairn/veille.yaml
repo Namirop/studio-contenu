@@ -124,7 +124,8 @@ tiktok:
   comptes: ["robin.stud", "farida_autrice", "appinglish", "hola_en_francais", "betheone00", "mrmalalenglish", "erina..smr", "tresor.english"]
 
 # Découverte par mots-clés (moteur/outils/banc-motscles.mjs trier) : consigne de tri par cible, qui remplace
-# son public dans la consigne du modèle. Écrite d'après la validation de Romain sur 60 résultats (11/12/2026).
+# son public dans la consigne du modèle. Écrite d'après les validations de Romain
+# (60 résultats le 11/12/2026, 30 le 12/12/2026).
 decouverte:
   # Mot-clé actif : part de ses résultats dans la cible visée, et créateurs jamais vus parmi ces résultats
   # (décision de Romain du 11/12/2026 : pas de condition d'âge, la recherche rend surtout des vidéos anciennes).
@@ -136,13 +137,15 @@ decouverte:
   surveillance_seule: { enregistreurs: { max: 3 } }
   consignes_cibles:
     langues: >-
-      des francophones (ou anglophones pour un lot anglais) qui apprennent une langue étrangère :
-      vocabulaire, expressions, prononciation, méthodes pour mémoriser les mots.
+      des gens qui apprennent une langue étrangère : vocabulaire, expressions, prononciation, méthodes pour
+      mémoriser les mots.
     lecteurs: >-
       des gens qui lisent des livres ou écoutent des podcasts et parlent de ce qu'ils en retiennent :
       oublier ce qu'on a lu, prendre des notes de lecture, techniques pour garder ce qu'on lit ou écoute.
       Une légende courte qui dit oublier ce qu'on lit (même sous #booktok) en est, comme une méthode pour retenir
-      ses lectures vendue avec un produit. Un extrait de podcast sur un autre sujet (deuil, religion, faits divers) n'en est pas : « aucune ».
+      ses lectures vendue avec un produit. Prendre des notes sur un livre ou une lecture relève de lecteurs, même
+      sous #studytok ou #studytips : c'est la lecture qui compte, pas le statut d'étudiant. Un extrait de podcast
+      sur un autre sujet (deuil, religion, faits divers) n'en est pas : « aucune ».
     enregistreurs: >-
       des gens qui accumulent du contenu pour plus tard sans y revenir : posts et vidéos sauvegardés jamais revus,
       captures d'écran, favoris, tutos regardés puis oubliés. La vidéo doit parler de ce geste. Une démo d'outil
@@ -151,6 +154,7 @@ decouverte:
     etudiants: >-
       des élèves et étudiants qui révisent ou apprennent pour leurs cours : méthodes de révision, fiches,
       mémorisation des cours, prise de notes en cours, organisation des études, IA utilisée pour étudier.
+      Prendre des notes de lecture n'en est pas : « lecteurs ». Une astuce d'IA sans lien avec un cours n'en est pas.
     culture-g: >-
       des curieux qui testent ou enrichissent leur culture générale : quiz, questions de culture, listes de
       choses à savoir, vidéos qui se présentent comme de la culture générale (#culturegenerale). Une anecdote isolée de vulgarisation sur un métier ou un domaine précis (bâtiment,
@@ -160,15 +164,20 @@ decouverte:
 # clockworks de moteur/config.json ; le dry-run imprime le plan et son coût avant toute dépense.
 quotidien:
   decouverte:
-    # Plafond du jour de la découverte : sondes de mots-clés + bases de créateurs inconnus + re-relevés J+2 et J+7.
+    # Plafond du jour de la découverte, et la part de chaque nature de dépense : sondes de mots-clés (candidats compris),
+    # recherches de posts photo, bases de créateurs inconnus, re-relevés J+2 et J+7, matière des fiches (Whisper,
+    # commentaires). Leur somme tient dans le plafond.
     plafond_usd: 0.60
-    sondes_usd: 0.30
-    bases_usd: 0.22
-    rereleves_usd: 0.08
+    sondes_usd: 0.19
+    photos_usd: 0.05
+    bases_usd: 0.23
+    rereleves_usd: 0.03
+    fiches_usd: 0.10
     resultats_par_sonde: 10
     candidats_max: 2
-    # Base d'un créateur inconnu (gagnants v3 : 12 voisins au moins), gardée `base_validite_jours`.
-    base_contenus: 20
+    # Base d'un créateur inconnu, gardée `base_validite_jours`. Trente contenus : à vingt, un tiers des créateurs reste en
+    # « base faible » (moins de 12 voisins de plus de 7 jours) et ne peut pas être jugé ; à trente, un sur dix.
+    base_contenus: 30
     base_validite_jours: 30
     # Un contenu pertinent dont la base n'a pas pu être collectée ce jour (budget) attend son tour.
     attente_jours: 30
@@ -183,10 +192,21 @@ quotidien:
     passages_lents: 4
     contenus: 10
     plafond_passage_usd: 0.80
+    # Part gardée pour la matière des fiches (Whisper, commentaires).
+    fiches_usd: 0.20
     max_par_case: 15
     proposition: { gagnants_min: 2, fenetre_jours: 90, part_domaine_min: 0.6 }
     mise_en_veille: { sans_contenu_jours: 45, part_domaine_min: 0.3, sans_gagnant_jours: 90 }
-  pubs_meta: { jour: 1, intervalle_jours: 14, plafond_passage_usd: 1.5 }
+  # Commentaires relevés par gagnant (0,0005 $ pièce) ; une fiche en cite trois, le bilan hebdomadaire en lit dix.
+  commentaires_par_fiche: 15
+  # Postes en pause : decouverte, comptes_suivis, fiches, promotion, pubs_meta, nos_posts, hebdo, commit_fiches.
+  suspendus: []
+  # Au-delà, les postes restants sont reportés au lendemain et une alerte est posée.
+  duree_max_min: 120
+  # Les fiches d'un passage sont commitées (savoir/ seulement). `pousser` : les envoyer aussi sur origin/main.
+  commit_fiches: { pousser: false }
+  # Un lundi sur deux à partir de `depuis`.
+  pubs_meta: { depuis: "2026-12-14", intervalle_jours: 14, plafond_passage_usd: 1.5 }
   # Une fois par semaine (premier passage de la semaine) : bilan de la veille et nouveaux mots-clés candidats,
   # tirés des gagnants des 7 derniers jours. Un mot-clé sans gagnant depuis `sans_gagnant_jours` est signalé.
   hebdo: { propositions_max_par_case: 3, sans_gagnant_jours: 14 }

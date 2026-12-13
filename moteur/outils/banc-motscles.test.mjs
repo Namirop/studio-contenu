@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import {
-  AUCUNE, accord, candidatsDepuisGagnants, consigneTri, coutSonde, echantillonStratifie, estSolide, expressionsDe,
+  AUCUNE, accord, candidatsDepuisGagnants, coutSonde, echantillonStratifie, estSolide, expressionsDe,
   fusionnerListes, hashtagsDe, planSondage, statsMotCle, statutMotCle, appliquerSurveillanceSeule, rattacher,
 } from "./banc-motscles.mjs";
 import { aleatoire } from "./rejouer-criteres.mjs";
@@ -46,15 +46,6 @@ test("plan de sondage : chaque case à tour de rôle, coupé au plafond, au vrai
   assert.ok(p.cout <= 0.41);
 });
 
-test("consigne du tri : chaque cible du compte, « aucune », exclusions ; consigne de cible remplaçable", () => {
-  const cibles = { langues: { public: { fr: "apprenants de langues" }, geste: { fr: "le vocabulaire" } } };
-  const c = consigneTri({ cibles, langue: "fr", exclusions: "- les enfants", consignesCibles: {} });
-  assert.match(c, /langues : apprenants de langues/);
-  assert.match(c, new RegExp(`${AUCUNE} :`));
-  assert.match(consigneTri({ cibles, langue: "fr", exclusions: "", consignesCibles: { langues: "nouvelle consigne" } }), /langues : nouvelle consigne/);
-  assert.match(consigneTri({ cibles, langue: "en", exclusions: "", consignesCibles: {} }), /public qui ne parle pas anglais/);
-});
-
 test("échantillon réparti sur les cibles du tri, rejouable", () => {
   const r = Array.from({ length: 30 }, (_, i) => ({ id: String(i) }));
   const tri = Object.fromEntries(r.map((x, i) => [x.id, { cible: i < 20 ? "langues" : i < 27 ? AUCUNE : "lecteurs" }]));
@@ -82,6 +73,16 @@ test("accord : deux cibles (la première prioritaire) et lignes incertaines", ()
   assert.deepEqual([a.n, a.strict, a.souple], [3, 1 / 3, 2 / 3]);
   assert.deepEqual([a.surs.n, a.surs.strict, a.surs.souple], [2, 0, 0.5]);
   assert.equal(a.parCible.lecteurs.rappel, 0);
+  assert.equal(a.jeteesATort, 1);
+  const b = accord(avis, { 1: "incertaine", 2: "langues", 3: "etudiants" });
+  assert.deepEqual([b.incertaines, b.strict, b.tranchees.n, b.tranchees.strict, b.jeteesATort], [1, 2 / 3, 2, 1, 0]);
+});
+
+test("stats : un résultat pour un autre public ne sert pas la case du mot-clé", () => {
+  const rs = ["1", "2", "3"].map((id) => ({ id, debut: "2026-12-10", annonceur: `@${id}`, format: "video", langue: "fr" }));
+  const st = statsMotCle(rs, { 1: { cible: "langues", langue: "fr" }, 2: { cible: "langues", langue: "en" }, 3: { cible: "incertaine", langue: "fr" } }, { maintenant: Date.parse("2026-12-15"), createursConnus: new Set() });
+  assert.deepEqual(Object.keys(st.parCible).sort(), ["autre", "incertaine", "langues"]);
+  assert.equal(Math.round(st.partPertinente * 3), 2);
 });
 
 test("stats d'un mot-clé et seuil d'activité", () => {

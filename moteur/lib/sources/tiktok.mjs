@@ -32,6 +32,8 @@ const ACTORS = {
 // clockworks refuse un plafond de run sous 0,50 $ : c'est une borne, la facture reste à la vidéo.
 const PLAFOND_MIN_CLOCKWORKS = 0.5;
 const JOUR_MS = 86_400_000;
+/** Un hashtag ou un profil se demande borné dans le temps, ce que clockworks facture en plus ; une recherche, non. */
+const prixParResultat = (p, type) => p.parVideo + (["hashtag", "compte"].includes(type) ? p.filtreDate ?? 0 : 0);
 const estUneVideo = (i) => Boolean(i.id && i.authorMeta);
 
 export const mediane = (valeurs) => {
@@ -89,6 +91,23 @@ export function depuisTiktok(item, pays, aujourdhui) {
       videosCreateur: a.video ?? 0,
       duree: item.videoMeta?.duration ?? null,
     },
+  };
+}
+
+/** Post photo rendu par scrapingmonkey (recherche de photos) → format commun, comme un carrousel de clockworks. */
+export function depuisPhoto(item, pays, aujourdhui) {
+  const cree = new Date(item.createTimeIso ?? item.createTime * 1000);
+  const s = item.stats ?? {};
+  const images = item.imageUrls ?? [];
+  return {
+    id: String(item.id), source: "tiktok_organique", collecteur: "apify:scrapingmonkey", pays,
+    annonceur: `@${item.username}`, pageId: String(item.authorId ?? item.username),
+    debut: cree.toISOString().slice(0, 10), fin: null, actif: true, jours: Math.max(0, Math.round((aujourdhui - cree) / JOUR_MS)),
+    plateformes: ["TIKTOK"], texte: item.description ?? "", titre: "", cta: "", format: "carrousel", slides: item.imageCount ?? (images.length || null),
+    hashtags: (item.hashtags ?? []).map((h) => (typeof h === "string" ? h : h?.name)).filter(Boolean),
+    videoUrl: null, imageUrl: item.coverUrl ?? images[0] ?? null, sousTitres: null, images, creation: null, collation: 1, portee: null,
+    lien: item.url, recherche: "", publicite: Boolean(item.isAd),
+    metriques: { vues: s.playCount ?? 0, likes: s.diggCount ?? 0, enregistrements: s.collectCount ?? 0, partages: s.shareCount ?? 0, commentaires: s.commentCount ?? 0, abonnes: item.followersCount ?? null, likesCreateur: item.heartsCount ?? null, videosCreateur: item.videosCount ?? null, duree: null },
   };
 }
 
@@ -156,7 +175,7 @@ export const tiktok = {
 
   coutMax(r, config) {
     const p = config.couts.apifyTiktok.clockworks;
-    return p.parRun + r.limite * p.parVideo;
+    return p.parRun + r.limite * prixParResultat(p, r.type);
   },
 
   /**
@@ -220,7 +239,7 @@ export const tiktok = {
           token: cles.apify, actor: ACTORS.clockworks, entree, maxItems: r.limite,
           plafondUsd: Math.max(PLAFOND_MIN_CLOCKWORKS, max), garder: estUneVideo, delaiMaxMs: 10 * 60_000,
         });
-        cout += p.parRun + run.items.length * p.parVideo;
+        cout += p.parRun + run.items.length * prixParResultat(p, r.type);
         payees += run.items.length;
         const gardes = run.items
           .map((i) => depuisTiktok(i, pays, aujourdhui))

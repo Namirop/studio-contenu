@@ -20,9 +20,10 @@ const ACTOR = "clockworks~tiktok-scraper";
 const PLAFOND_MIN_RUN = 0.5;
 const DOSSIER_BRUT = join(RACINE_STUDIO, "donnees", "brut", "nos-posts");
 
-/** Prix clockworks : { parVideo, parRun } (moteur/config.json). */
+/** Prix des actors TikTok (moteur/config.json) : clockworks { parVideo, parRun }, recherche de photos { photo: { parResultat, parRun } }. */
 export function prixClockworks() {
-  return JSON.parse(readFileSync(join(RACINE_STUDIO, "moteur", "config.json"), "utf8")).couts.apifyTiktok.clockworks;
+  const t = JSON.parse(readFileSync(join(RACINE_STUDIO, "moteur", "config.json"), "utf8")).couts.apifyTiktok;
+  return { ...t.clockworks, photo: t.photos };
 }
 
 /** Coût estimé de `items` contenus rendus en `runs` runs. */

@@ -46,6 +46,10 @@ test("bilan : dépenses par poste, ligne des mots-clés sans gagnant, ou pas enc
   const md = bilanMarkdown({ ...base, etat, sansGagnant: motsSansGagnant(etat, maintenant, 14) });
   assert.match(md, /\| decouverte \| 2 \| 0,50 \$ \| 1 \|/);
   assert.match(md, /Mots-clés sans gagnant depuis 14 jours : 1\. fr \/ langues : jamais\./);
+  const m = { tache: "tri", canal: "claude-cli", modele: "claude-haiku-4-5", appels: 70, echecs: 1, duree_s: 3000, paye: 0, catalogue: 2.1, projection: 9 };
+  const avec = bilanMarkdown({ ...base, etat, sansGagnant: [], modeles: [m], aRevoir: [{ createur: "x", lien: "https://t/1", cible: "incertaine" }] });
+  assert.match(avec, /\| tri \| claude-cli \| claude-haiku-4-5 \| 70 \| 1 \| 50 min \| 2,10 \$ \| 9,00 \$ \| 0,00 \$ \|/);
+  assert.match(avec, /Sans cible après lecture complète, donc sans fiche : \[@x\]/);
   const jeune = { mots: { a: mot({ requete: "jeune", sondes: [{ le: il(3) }] }) } };
   assert.match(bilanMarkdown({ ...base, etat: jeune, sansGagnant: [] }), /pas encore mesurable/);
 });

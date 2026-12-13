@@ -106,7 +106,9 @@ const Config = z
         commentairesParVideo: z.number().positive(),
       }),
       apifyTiktok: z.object({
-        clockworks: z.object({ parVideo: z.number().positive(), parRun: z.number().min(0) }),
+        // filtreDate : supplément par résultat quand la demande borne la date de publication.
+        clockworks: z.object({ parVideo: z.number().positive(), parRun: z.number().min(0), filtreDate: z.number().min(0) }),
+        photos: z.object({ parResultat: z.number().positive(), parRun: z.number().min(0) }),
         apidojo: z.object({ parVideo: z.number().positive(), parRun: z.number().min(0) }),
         commentaire: z.number().positive(),
         commentaireSecours: z.number().positive(),

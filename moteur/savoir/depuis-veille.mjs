@@ -1,21 +1,25 @@
 // moteur/savoir/depuis-veille.mjs
-// Un gagnant trouvé par la veille quotidienne (sources/quotidien.mjs) devient une fiche de la base de savoir.
-// En deux temps, pour qu'un échec ne perde rien :
-//   1. à la détection, `mettreEnFile` garde la matière dans donnees/brut/tiktok/fiches-en-attente.json : chiffres,
-//      jugement v3, transcription (sous-titres automatiques de TikTok, gratuits mais à lien périssable, ou Whisper),
-//      images (slides, couverture, plans d'une vidéo sans parole) et commentaires ;
-//   2. `ecrireFichesEnAttente` classe le contenu dans la grille (claude -p), écrit son déroulé (claude -p, garde-fous
-//      de savoir/enrichir.mjs), écrit la fiche et régénère les index. Un échec laisse le gagnant en file pour le
-//      passage suivant ; après ESSAIS_MAX échecs il y reste, signalé, sans être retenté.
-// Coût : 0 $ (abonnement) ; transcription Whisper et commentaires sont payés en amont, dans le plafond du poste qui a trouvé le gagnant.
+// Un gagnant trouvé par la veille quotidienne (sources/quotidien.mjs) devient une fiche de la base de savoir. En trois
+// temps, pour qu'un échec ou un plafond atteint ne perde rien :
+//   1. à la détection, `mettreEnFile` garde la matière gratuite dans donnees/brut/tiktok/fiches-en-attente.json :
+//      chiffres, jugement v3, sous-titres et images (leurs liens expirent) ;
+//   2. `completerMatiere` y ajoute ce qui se paie (transcription Whisper, plans, commentaires), dans le plafond du poste
+//      (sources/gagnants-trouves.mjs, completerFile) ; sans budget, le gagnant attend le passage suivant ;
+//   3. `ecrireFichesEnAttente` classe le contenu complet dans la grille, écrit son déroulé, la fiche et les index
+//      (claude -p, 0 $). Un gagnant « incertaine » passe d'abord par un second tri, sur son contenu entier : c'est lui
+//      qui fait foi. Sans cible à l'arrivée, pas de fiche. Un échec laisse le gagnant en file ; après ESSAIS_MAX
+//      échecs il y reste, signalé, sans être retenté.
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
 
 import { BRUT_TIKTOK, SAVOIR, cheminsBanc } from "../lib/chemins.mjs";
 import { lireCompte } from "../lib/compte.mjs";
 import { appelerTache } from "../lib/modeles.mjs";
+import { lireSousTitres } from "../lib/sous-titres.mjs";
+import { AUCUNE, AUTRE_LANGUE, INCERTAINE, estPertinent, trierParCible } from "../lib/tri-cibles.mjs";
+import { lireVeilleCompte } from "../lib/veille-compte.mjs";
 import { typeImage } from "../lib/video.mjs";
 import { chargerJeuClasse, regrouper, statuerTous, tableauFamilles } from "../outils/rejouer-criteres.mjs";
 import { lireCriteres } from "../sources/gagnants.mjs";
@@ -26,6 +30,8 @@ import { NON_COLLECTE, donneesContenu, parolesACiter, sectionsContenu } from "./
 import { ecrireIndex, listerFiches } from "./index.mjs";
 
 export const FICHIER_FILE = join(BRUT_TIKTOK, "fiches-en-attente.json");
+/** Gagnants devenus des fiches, avec légende, hashtags et commentaires : la matière des propositions hebdomadaires. */
+export const FICHIER_GAGNANTS = join(BRUT_TIKTOK, "gagnants.jsonl");
 const DOSSIER_IMAGES = join(BRUT_TIKTOK, "fiches-images");
 export const ESSAIS_MAX = 5;
 const SLIDES_MAX = 15;
@@ -36,22 +42,6 @@ const AXES = ["hook", "structure", "format"];
 // ---------------------------------------------------------------------------------------------
 // Pur
 // ---------------------------------------------------------------------------------------------
-
-const enSecondes = (t) => t.split(":").reduce((s, x) => s * 60 + Number(x.replace(",", ".")), 0);
-
-/** Segments { start, end, text } d'un fichier WebVTT. */
-export function lireVtt(texte) {
-  const out = [];
-  for (const bloc of texte.replace(/\r/g, "").split(/\n{2,}/)) {
-    const lignes = bloc.split("\n").filter((l) => l.trim());
-    const i = lignes.findIndex((l) => l.includes("-->"));
-    if (i < 0) continue;
-    const [debut, fin] = lignes[i].split("-->").map((x) => x.trim().split(/\s+/)[0]);
-    const dit = lignes.slice(i + 1).join(" ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-    if (dit) out.push({ start: enSecondes(debut), end: enSecondes(fin), text: dit });
-  }
-  return out;
-}
 
 /** Matière au format qu'attend savoir/enrichir.mjs (transcription horodatée, durée). */
 export const analyseDepuis = (matiere) => ({ transcription: matiere.transcription ?? [], duree_s: matiere.contenu.metriques?.duree ?? null });
@@ -150,17 +140,6 @@ export function ficheDepuisMatiere({ matiere, classement, deroule, grille, famil
 export const lireFile = (fichier = FICHIER_FILE) => (existsSync(fichier) ? JSON.parse(readFileSync(fichier, "utf8")) : {});
 const ecrireFile = (file, fichier = FICHIER_FILE) => ecrireAtomique(fichier, JSON.stringify(file, null, 1));
 
-/** Transcription d'un contenu par ses sous-titres automatiques (`sousTitres`, lib/sources/tiktok.mjs) ; null sinon. */
-export async function lireSousTitres(contenu, lire = fetch) {
-  if (!contenu.sousTitres) return null;
-  try {
-    const r = await lire(contenu.sousTitres);
-    if (!r.ok) return null;
-    const segments = lireVtt(await r.text());
-    return segments.length ? segments : null;
-  } catch { return null; }
-}
-
 /** Images d'un gagnant gardées sur disque (slides d'un carrousel, couverture d'une vidéo) : leurs liens expirent. */
 async function garderImages(contenu, dossier = DOSSIER_IMAGES, lire = fetch) {
   const liens = contenu.format === "carrousel" ? contenu.images.slice(0, SLIDES_MAX) : [contenu.imageUrl].filter(Boolean);
@@ -207,11 +186,26 @@ export async function mettreEnFile(gagnants, { fichier = FICHIER_FILE, dossierIm
     const transcription = g.transcription ?? (await lireSousTitres(g.contenu, lire));
     // Les plans ne servent qu'à décrire une vidéo qu'on ne peut pas lire par sa parole.
     const plans = !transcription && g.plans?.length ? garderPlans(g.id, g.plans, dossierImages) : [];
-    file[g.id] = { ...g, transcription, plans, images: await garderImages(g.contenu, dossierImages, lire), essais: 0 };
+    file[g.id] = { ...g, transcription, plans, images: await garderImages(g.contenu, dossierImages, lire), complet: g.commentaires !== undefined, essais: 0 };
     ecrireFile(file, fichier);
     n++;
   }
   return n;
+}
+
+/** Gagnants en file à qui il manque la matière payante, les plus anciens d'abord, puis les meilleurs ratios. */
+export const incompletes = (fichier = FICHIER_FILE) => Object.values(lireFile(fichier)).filter((m) => !m.complet).sort((a, b) => a.le.localeCompare(b.le) || (b.jugement.ratio ?? 0) - (a.jugement.ratio ?? 0));
+
+/** Ajoute à un gagnant en file sa transcription, ses plans et ses commentaires : il est prêt pour sa fiche. */
+export function completerMatiere(id, { transcription = null, plans = [], commentaires = [] }, { fichier = FICHIER_FILE, dossierImages = DOSSIER_IMAGES } = {}) {
+  const file = lireFile(fichier);
+  const m = file[id];
+  if (!m) return;
+  m.transcription = m.transcription?.length ? m.transcription : transcription;
+  if (!m.transcription?.length && plans.length) m.plans = garderPlans(id, plans, dossierImages);
+  m.commentaires = commentaires;
+  m.complet = true;
+  ecrireFile(file, fichier);
 }
 
 /** Ajoute un relevé à une fiche existante, sans toucher à son corps ni à ses étiquettes. */
@@ -233,23 +227,29 @@ export function niveauxFamilles(compte, grille) {
 }
 
 /**
- * Écrit une fiche par gagnant en file, puis régénère les index. Rend { ecrites, echecs, enAttente }. `appel` :
- * canal simulé en test, comme les racines et les données de grille.
+ * Écrit une fiche par gagnant complet en file, puis régénère les index. `echeance` (ms) arrête la boucle à l'heure
+ * dite : le reste attend. Rend { ecrites, echecs, ecartes, resolus, enAttente } : `resolus` sont les gagnants
+ * « incertaine » à qui le second tri a donné une cible, `ecartes` ceux qui n'en ont pas. `appel` : canal simulé en
+ * test, comme les racines et les données de grille.
  */
-export async function ecrireFichesEnAttente({ compte = "kairn", log = console.log, appel = null, fichier = FICHIER_FILE, dossierImages = DOSSIER_IMAGES, dossierCache = join(BRUT_TIKTOK, "deroules-cache"), racine = SAVOIR, grille, grilleFine, familles } = {}) {
+export async function ecrireFichesEnAttente({ compte = "kairn", log = console.log, appel = null, fichier = FICHIER_FILE, dossierImages = DOSSIER_IMAGES, dossierCache = join(BRUT_TIKTOK, "deroules-cache"), racine = SAVOIR, grille, grilleFine, familles, echeance = Infinity, archive = FICHIER_GAGNANTS } = {}) {
   const file = lireFile(fichier);
-  const aFaire = Object.values(file).filter((m) => m.essais < ESSAIS_MAX);
-  const abandonnes = Object.values(file).length - aFaire.length;
+  const aFaire = Object.values(file).filter((m) => m.complet && m.essais < ESSAIS_MAX);
+  const abandonnes = Object.values(file).filter((m) => m.essais >= ESSAIS_MAX).length;
   if (abandonnes) log(`  ${abandonnes} gagnant(s) en file après ${ESSAIS_MAX} échecs : voir ${fichier}`);
-  if (!aFaire.length) return { ecrites: [], echecs: [], enAttente: abandonnes };
-  const domaine = lireCompte(compte).marque.domaine_savoir;
+  if (!aFaire.length) return { ecrites: [], echecs: [], ecartes: [], resolus: [], enAttente: Object.keys(file).length };
+  const cpt = lireCompte(compte);
+  const domaine = cpt.marque.domaine_savoir;
   grille ??= parse(readFileSync(join(SAVOIR, "domaines", domaine, "grille.yaml"), "utf8"));
   grilleFine ??= JSON.parse(readFileSync(join(cheminsBanc(compte).dataDir, "grille-validee.json"), "utf8"));
   familles ??= niveauxFamilles(compte, grille);
 
   const ecrites = [];
   const echecs = [];
+  const ecartes = [];
+  const resolus = [];
   for (const m of aFaire) {
+    if (Date.now() >= echeance) { log("  durée du passage atteinte : les fiches restantes attendent le suivant."); break; }
     try {
       const carrousel = m.contenu.format === "carrousel";
       if (carrousel && !m.images.length) log(`  ${m.id} : images du carrousel perdues, déroulé non collecté`);
@@ -263,9 +263,24 @@ export async function ecrireFichesEnAttente({ compte = "kairn", log = console.lo
       }
       const deroule = plans ? deroulePlans(m.classement.slides, plans) : aDecrire ? derouleCarrousel(m.classement.slides)
         : await enrichirDeroule({ id: m.id, etiquettes: m.classement, analyse: analyseDepuis(m), niveau3: null, dossierCache, appeler: appel });
+      if (m.cible === INCERTAINE) {
+        const complet = { ...m.contenu, annonceur: m.contenu.annonceur ?? `@${m.createur}`, langue: m.langue, transcription: m.transcription ?? null, ecrits: [m.classement.texte_couverture, aDecrire ? deroule : null].filter(Boolean).join("\n") };
+        const t = (await trierParCible({ contenus: [complet], compte: cpt, veille: lireVeilleCompte(compte), complet: true, appel }))[m.id];
+        if (!estPertinent(t)) {
+          ecartes.push({ id: m.id, createur: m.createur, lien: m.contenu.lien, cible: t.langue === AUTRE_LANGUE ? AUTRE_LANGUE : t.cible });
+          log(`  ${m.id} (@${m.createur}) : ${t.cible === AUCUNE ? "hors sujet" : t.langue === AUTRE_LANGUE ? "autre langue" : "toujours incertaine"} après lecture complète, pas de fiche`);
+          delete file[m.id];
+          ecrireFile(file, fichier);
+          continue;
+        }
+        Object.assign(m, { cible: t.cible, langue: t.langue, trie_par: t.vu });
+        resolus.push(m);
+      }
       const fiche = ficheDepuisMatiere({ matiere: m, classement: m.classement, deroule, grille, familles });
       fiche.donnees.domaine = domaine;
       ecrites.push(ecrireContenu(fiche, racine));
+      mkdirSync(join(archive, ".."), { recursive: true });
+      appendFileSync(archive, `${JSON.stringify({ id: m.id, lien: m.contenu.lien, createur: m.createur, langue: m.langue, cible: m.cible, statut: m.jugement.statut, ratio: m.jugement.ratio, motcle: m.contenu.motcle ?? null, le: m.le, decouvert_par: m.decouvert_par, texte: m.contenu.texte, hashtags: m.contenu.hashtags, commentaires: (m.commentaires ?? []).slice(0, 10).map((c) => c.texte) })}\n`);
       delete file[m.id];
       log(`  fiche ${fiche.donnees.id} (@${m.createur}, ${m.cible}) : déroulé ${deroule ? "écrit" : "non collecté"}`);
     } catch (e) {
@@ -277,5 +292,8 @@ export async function ecrireFichesEnAttente({ compte = "kairn", log = console.lo
     ecrireFile(file, fichier);
   }
   if (ecrites.length) ecrireIndex(racine);
-  return { ecrites, echecs, enAttente: Object.keys(file).length };
+  return { ecrites, echecs, ecartes, resolus, enAttente: Object.keys(file).length };
 }
+
+/** Gagnants devenus des fiches, du plus ancien au plus récent. */
+export const lireGagnants = (fichier = FICHIER_GAGNANTS) => (existsSync(fichier) ? readFileSync(fichier, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []);

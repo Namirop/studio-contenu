@@ -186,6 +186,9 @@ export async function parLots(elements, concurrence, tache) {
   return resultats;
 }
 
+/** Runs lancés par ce processus ({ runId, jeton }) : leur facture se relit en fin de passage (factureDesRuns). */
+export const runsLances = [];
+
 const estUnePubMeta = (i) => i.adArchiveID ?? i.ad_archive_id;
 
 /**
@@ -214,6 +217,7 @@ export async function lancerRun({ token, gestionnaire, actor, entree, maxItems, 
     const corps = await reponse.json().catch(() => ({}));
     if (reponse.ok && corps.data?.id) {
       run = corps.data;
+      runsLances.push({ runId: run.id, jeton: cle.token });
       break;
     }
     if (gestionnaire && estQuotaEpuise(reponse.status, corps)) {
@@ -286,6 +290,18 @@ export async function coutRun(token, runId, { resultats = 0, essais = 10, pauseM
     if (i < essais - 1) await attendre(pauseMs);
   }
   return null;
+}
+
+/** Facture totale des runs lancés par ce processus, relue sur l'API : { total, runs, illisibles }. */
+export async function factureDesRuns(runs = runsLances) {
+  let total = 0;
+  let illisibles = 0;
+  for (const r of runs) {
+    const montant = await coutRun(r.jeton, r.runId);
+    if (montant == null) illisibles++;
+    else total += montant;
+  }
+  return { total, runs: runs.length, illisibles };
 }
 
 /** Réessaie sur erreur réseau, 429 et 5xx ; rend la réponse sinon. */

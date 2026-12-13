@@ -13,12 +13,11 @@ import { parse, stringify } from "yaml";
 
 import { RACINE_STUDIO, cheminsBanc } from "../lib/chemins.mjs";
 import { lireCompte } from "../lib/compte.mjs";
-import { appelerTache } from "../lib/modeles.mjs";
+import { appelerTache, bilanTaches, lireAppels } from "../lib/modeles.mjs";
 import { lireVeilleCompte } from "../lib/veille-compte.mjs";
-import { lireFile } from "../savoir/depuis-veille.mjs";
+import { lireFile, lireGagnants } from "../savoir/depuis-veille.mjs";
 import { lireComptes } from "./comptes-suivis.mjs";
 import { etatDuCompte } from "./decouverte.mjs";
-import { lireGagnants } from "./gagnants-trouves.mjs";
 
 const JOUR = 86_400_000;
 
@@ -88,21 +87,31 @@ export function ajouterPropositions(fichier, retenues, le) {
   return out;
 }
 
-const nomMot = (m) => `${m.type === "hashtag" ? "#" : ""}${m.requete}`;
+const nomMot = (m) => `${m.type === "hashtag" ? "#" : ""}${m.requete}${m.type === "photo" ? " (photos)" : ""}`;
 const usd = (x) => `${x.toFixed(2).replace(".", ",")} $`;
 
 /** Bilan hebdomadaire en Markdown. */
-export function bilanMarkdown({ compte, maintenant, passages, gagnants, etat, sansGagnant, sansGagnantJours, proposes, enFile, comptes, credit, cibles }) {
+export function bilanMarkdown({ compte, maintenant, passages, gagnants, etat, sansGagnant, sansGagnantJours, proposes, enFile, comptes, credit, cibles, modeles = [], aRevoir = [] }) {
   const L = ["---", "role: Bilan hebdomadaire de la veille (écrit par moteur/sources/hebdo.mjs ; ne pas modifier à la main).", "---", "", `# Veille ${compte} — semaine ${semaineIso(maintenant)}`, "", `Sur les 7 jours qui finissent le ${maintenant.toISOString().slice(0, 10)}.`, ""];
   L.push("## Dépenses", "", "| Poste | Passages | Coût | Erreurs |", "|---|--:|--:|--:|");
-  const postes = [...Map.groupBy(passages.filter((p) => !["fiches", "promotion", "hebdo"].includes(p.poste)), (p) => p.poste)];
+  const postes = [...Map.groupBy(passages.filter((p) => !["fiches", "promotion", "hebdo", "commit_fiches", "facture"].includes(p.poste)), (p) => p.poste)];
   for (const [poste, ps] of postes) L.push(`| ${poste} | ${ps.length} | ${usd(ps.reduce((s, p) => s + (p.cout ?? 0), 0))} | ${ps.filter((p) => p.erreur).length} |`);
   L.push(`| **Total** | | ${usd(passages.reduce((s, p) => s + (p.cout ?? 0), 0))} | ${passages.filter((p) => p.erreur).length} |`, "");
   L.push(`Crédit Apify restant : ${credit == null ? "illisible" : usd(credit)}.`, "");
+  L.push("## Modèles", "", "Ce que les appels de la semaine auraient coûté par l'API (prix catalogue), et sur 30 jours au même rythme. « Payé » : ce qui est passé par un canal payant.", "");
+  if (!modeles.length) L.push("Aucun appel.", "");
+  else {
+    L.push("| Tâche | Canal | Modèle | Appels | Échecs | Durée | Catalogue | Projection 30 j | Payé |", "|---|---|---|--:|--:|--:|--:|--:|--:|");
+    const ligne = (m) => `| ${m.tache} | ${m.canal} | ${m.modele} | ${m.appels} | ${m.echecs} | ${Math.round(m.duree_s / 60)} min | ${usd(m.catalogue)} | ${usd(m.projection)} | ${usd(m.paye)} |`;
+    const total = (k) => modeles.reduce((t, m) => t + m[k], 0);
+    for (const m of modeles) L.push(ligne(m));
+    L.push(`| **Total** | | | ${total("appels")} | ${total("echecs")} | ${Math.round(total("duree_s") / 60)} min | ${usd(total("catalogue"))} | ${usd(total("projection"))} | ${usd(total("paye"))} |`, "");
+  }
   L.push("## Nouveaux gagnants", "");
   if (!gagnants.length) L.push("Aucun.");
   for (const [c, gs] of Map.groupBy(gagnants, (g) => `${g.langue} / ${g.cible}`)) L.push(`- ${c} : ${gs.length} (${gs.map((g) => `[@${g.createur}](${g.lien})`).join(", ")})`);
-  L.push("", `Fiches en attente d'écriture : ${enFile}.`, "");
+  L.push("", `Gagnants en attente de fiche : ${enFile}.`, "");
+  if (aRevoir.length) L.push(`Sans cible après lecture complète, donc sans fiche : ${aRevoir.map((x) => `[@${x.createur}](${x.lien}) (${x.cible})`).join(", ")}.`, "");
   const n = (s) => Object.values(etat.mots).filter((m) => m.statut === s).length;
   L.push("## Mots-clés", "", `${n("actif")} actifs, ${n("surveille")} surveillés, ${n("candidat")} candidats, ${n("retire")} retirés.`, "");
   const ages = Object.values(etat.mots).filter((m) => m.statut !== "retire" && m.sondes?.length).map((m) => Date.parse(m.sondes[0].le));
@@ -175,8 +184,9 @@ export async function executerHebdo({ compte = "kairn", maintenant = new Date(),
   try { proposes = await proposerMotsCles({ compte, gagnants, log, appel, le: maintenant.toISOString() }); } catch (e) { erreur = `propositions : ${e.message}`; log(`  ${erreur}`); }
   const etat = etatDuCompte(compte);
   const jours = lireVeilleCompte(compte).quotidien.hebdo.sans_gagnant_jours;
+  const recents = passages.filter((p) => Date.parse(p.le) > depuis);
   const md = bilanMarkdown({
-    compte, maintenant, passages: passages.filter((p) => Date.parse(p.le) > depuis), gagnants, etat, sansGagnant: motsSansGagnant(etat, maintenant.getTime(), jours), sansGagnantJours: jours,
+    compte, maintenant, passages: recents, modeles: bilanTaches(lireAppels(depuis), 7), aRevoir: recents.filter((p) => p.poste === "fiches").flatMap((p) => p.details?.ecartes ?? []), gagnants, etat, sansGagnant: motsSansGagnant(etat, maintenant.getTime(), jours), sansGagnantJours: jours,
     proposes, enFile: Object.keys(lireFile()).length, comptes: lireComptes(), credit, cibles: Object.keys(lireCompte(compte).cibles),
   });
   const fichier = join(cheminsBanc(compte).rapportsDir, `bilan-veille-${semaineIso(maintenant)}.md`);
