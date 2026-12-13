@@ -147,10 +147,13 @@ decouverte:
       sous #studytok ou #studytips : c'est la lecture qui compte, pas le statut d'étudiant. Un extrait de podcast
       sur un autre sujet (deuil, religion, faits divers) n'en est pas : « aucune ».
     enregistreurs: >-
-      des gens qui accumulent du contenu pour plus tard sans y revenir : posts et vidéos sauvegardés jamais revus,
-      captures d'écran, favoris, tutos regardés puis oubliés. La vidéo doit parler de ce geste. Une démo d'outil
-      d'IA ou de prise de notes (second cerveau, Obsidian, mémoire d'un assistant), une pub de cours ou de
-      certification en ligne, une leçon de code n'en sont pas : « aucune ».
+      des gens qui consomment du contenu pour apprendre et n'en retiennent rien. En sont : les posts, vidéos et captures
+      enregistrés (favoris, sauvegardes) puis jamais rouverts, même dit sur le ton de la blague ; les tutos enchaînés
+      sans rien savoir refaire (« tutorial hell »), quel que soit le sujet appris ; les formations en ligne suivies puis
+      oubliées ; apprendre avec ChatGPT ou une autre IA, seulement si la vidéo parle de retenir ce qu'on apprend. N'en
+      sont pas, « aucune » : un prompt, une astuce ou un outil d'IA qui ne parle pas de retenir ; la mémoire ou le
+      second cerveau d'un assistant (c'est l'outil qui se souvient, pas la personne) ; une démo d'outil de notes ; une
+      pub de cours ou de certification en ligne ; une leçon de code ; la fonction d'enregistrement elle-même.
     etudiants: >-
       des élèves et étudiants qui révisent ou apprennent pour leurs cours : méthodes de révision, fiches,
       mémorisation des cours, prise de notes en cours, organisation des études, IA utilisée pour étudier.
@@ -164,15 +167,28 @@ decouverte:
 # clockworks de moteur/config.json ; le dry-run imprime le plan et son coût avant toute dépense.
 quotidien:
   decouverte:
-    # Plafond du jour de la découverte, et la part de chaque nature de dépense : sondes de mots-clés (candidats compris),
+    # Réglage fixe, appliqué quand le budget adaptatif est inactif ou impossible à calculer : 2 sondes, 1 recherche de
+    # photos, 3 bases. Plafond du jour, et la part de chaque nature de dépense : sondes de mots-clés (candidats compris),
     # recherches de posts photo, bases de créateurs inconnus, re-relevés J+2 et J+7, matière des fiches (Whisper,
     # commentaires). Leur somme tient dans le plafond.
     plafond_usd: 0.60
-    sondes_usd: 0.19
-    photos_usd: 0.05
-    bases_usd: 0.23
+    sondes_usd: 0.08
+    photos_usd: 0.03
+    bases_usd: 0.34
     rereleves_usd: 0.03
-    fiches_usd: 0.10
+    fiches_usd: 0.12
+    # Budget du jour calculé sur le crédit Apify restant (moteur/sources/budget-jour.mjs) : le crédit d'une clé se perd à
+    # son renouvellement. `marge_par_cle_usd` : jamais budgété ; sur 10 clés, 5 $, le seuil d'alerte. `plafond_jour_usd` :
+    # ce qu'un bug peut dépenser au pire en un passage. Le budget paie d'abord `socle`, puis les bases (avec
+    # `fiche_par_base_usd` de matière), puis d'autres sondes.
+    adaptatif:
+      actif: false
+      marge_par_cle_usd: 0.50
+      plafond_jour_usd: 2.00
+      fiche_par_base_usd: 0.03
+      createurs_par_sonde: 6
+      socle: { sondes: 2, photos: 1 }
+      max_jour: { sondes: 8, photos: 4, bases: 12 }
     resultats_par_sonde: 10
     candidats_max: 2
     # Base d'un créateur inconnu, gardée `base_validite_jours`. Trente contenus : à vingt, un tiers des créateurs reste en
@@ -205,7 +221,7 @@ quotidien:
   # Au-delà, les postes restants sont reportés au lendemain et une alerte est posée.
   duree_max_min: 120
   # Les fiches d'un passage sont commitées (savoir/ seulement). `pousser` : les envoyer aussi sur origin/main.
-  commit_fiches: { pousser: false }
+  commit_fiches: { pousser: true }
   # Un lundi sur deux à partir de `depuis`. `transcription_usd` : part de Whisper (OpenRouter), seul appel payant à un
   # modèle de ce passage ; 0 = les vidéos sont analysées sur leurs images et leur texte, sans la voix.
   pubs_meta: { depuis: "2026-12-14", intervalle_jours: 14, plafond_passage_usd: 1.5, transcription_usd: 0 }

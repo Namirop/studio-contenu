@@ -6,23 +6,40 @@
 
 const API = "https://api.apify.com/v2";
 
-/** Crédit restant d'une clé : maxMonthlyUsageUsd − usage du cycle. Best-effort ; null si illisible. */
+/**
+ * Crédit restant d'une clé : { compte, utilise, limite, reste, fin }. `fin` : fin du cycle, à laquelle le crédit non
+ * dépensé se perd et l'usage repart à zéro. `limite` : le plus petit du plafond d'usage du compte et du crédit mensuel
+ * de son plan (un compte gratuit peut afficher un plafond de 10 $ pour 5 $ de crédit). Null ou `reste` null si illisible.
+ */
 export async function creditApify(token) {
   try {
     const H = { Authorization: `Bearer ${token}` };
-    const [mm, me] = await Promise.all([
-      fetch(`${API}/users/me/usage/monthly`, { headers: H }).then((r) => r.json()),
+    const [limites, me] = await Promise.all([
+      fetch(`${API}/users/me/limits`, { headers: H }).then((r) => r.json()),
       fetch(`${API}/users/me`, { headers: H }).then((r) => r.json()),
     ]);
-    const utilise = mm?.data?.totalUsageCreditsUsdAfterVolumeDiscount ?? mm?.data?.totalUsageCreditsUsdBeforeVolumeDiscount;
-    const limite = me?.data?.plan?.maxMonthlyUsageUsd;
-    const compte = me?.data?.username ?? null;
-    if (typeof utilise === "number" && typeof limite === "number") return { compte, utilise, limite, reste: Math.max(0, limite - utilise) };
-    return { compte, reste: null };
+    return lireCredit(me?.data, limites?.data);
   } catch {
     return null;
   }
 }
+
+/** Crédit d'un compte d'après les réponses de l'API : `users/me` et `users/me/limits`. Pur. */
+export function lireCredit(moi, limites) {
+  const compte = moi?.username ?? null;
+  const utilise = limites?.current?.monthlyUsageUsd;
+  const plafonds = [limites?.limits?.maxMonthlyUsageUsd ?? moi?.plan?.maxMonthlyUsageUsd, moi?.plan?.monthlyUsageCreditsUsd].filter((x) => typeof x === "number");
+  const fin = limites?.monthlyUsageCycle?.endAt ?? null;
+  if (typeof utilise !== "number" || !plafonds.length) return { compte, reste: null, fin };
+  const limite = Math.min(...plafonds);
+  return { compte, utilise, limite, reste: Math.max(0, limite - utilise), fin };
+}
+
+/**
+ * Ordre d'usage des clés quand le crédit doit être dépensé avant de se perdre : la plus proche de son renouvellement
+ * d'abord ; celles à qui il reste moins de `seuil` passent à la fin. `cles` : [{ nom, reste, fin }]. Pur.
+ */
+export const parRenouvellement = (cles, seuil) => [...cles].sort((a, b) => ((a.reste ?? 0) < seuil) - ((b.reste ?? 0) < seuil) || Date.parse(a.fin ?? 8.64e15) - Date.parse(b.fin ?? 8.64e15) || (b.reste ?? 0) - (a.reste ?? 0));
 
 /** Liste ordonnée de clés depuis l'environnement selon `ordre` (noms de variables). Fallback APIFY_TOKEN. */
 export function clesApify(env, ordre) {

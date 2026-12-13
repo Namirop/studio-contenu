@@ -48,6 +48,12 @@ export const SchemaVeilleCompte = z.object({
     decouverte: z.strictObject({
       plafond_usd: Usd, sondes_usd: Usd, photos_usd: Usd, bases_usd: Usd, rereleves_usd: Usd, fiches_usd: Usd,
       resultats_par_sonde: Entier, candidats_max: z.number().int().nonnegative(), base_contenus: Entier, base_validite_jours: Entier, attente_jours: Entier,
+      // Budget du jour calculé sur le crédit Apify (sources/budget-jour.mjs) ; les parts ci-dessus servent de secours.
+      adaptatif: z.strictObject({
+        actif: z.boolean(), marge_par_cle_usd: z.number().nonnegative(), plafond_jour_usd: Usd, fiche_par_base_usd: z.number().nonnegative(),
+        createurs_par_sonde: Entier, socle: z.strictObject({ sondes: Entier, photos: z.number().int().nonnegative() }),
+        max_jour: z.strictObject({ sondes: Entier, photos: z.number().int().nonnegative(), bases: Entier }),
+      }),
       rotation: z.strictObject({ fort: Entier, moyen: Entier, nul: Entier, surveille: Entier }),
     }).refine((d) => d.sondes_usd + d.photos_usd + d.bases_usd + d.rereleves_usd + d.fiches_usd <= d.plafond_usd + 1e-9, { message: "la somme des parts dépasse le plafond du jour" }),
     comptes_suivis: z.strictObject({

@@ -9,10 +9,11 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { RACINE_STUDIO } from "../lib/chemins.mjs";
 import { chargerEnv } from "../lib/config-veille.mjs";
-import { clesApify, creditApify, creerGestionnaireCles } from "../lib/apify-cles.mjs";
+import { clesApify, creditApify, creerGestionnaireCles, parRenouvellement } from "../lib/apify-cles.mjs";
 import { coutRun, lancerRun } from "../lib/apify.mjs";
 import { depuisTiktok } from "../lib/sources/tiktok.mjs";
 import { lireCompte } from "../lib/compte.mjs";
+import { lireVeilleCompte } from "../lib/veille-compte.mjs";
 import { ajouterReleves, relevesDus } from "../stats/registre.mjs";
 
 const ACTOR = "clockworks~tiktok-scraper";
@@ -44,15 +45,19 @@ function clesDuCompte(compte) {
  */
 export async function clesValides(cles, lire = creditApify) {
   const lus = await Promise.all(cles.map(async (c) => ({ c, credit: await lire(c.token) })));
-  return { valides: lus.filter((x) => x.credit?.compte).map((x) => x.c), ecartees: lus.filter((x) => !x.credit?.compte).map((x) => x.c.nom) };
+  return { valides: lus.filter((x) => x.credit?.compte).map((x) => ({ ...x.c, reste: x.credit.reste ?? null, fin: x.credit.fin ?? null })), ecartees: lus.filter((x) => !x.credit?.compte).map((x) => x.c.nom) };
 }
 
-/** Gestionnaire des clés Apify valides du compte, dans l'ordre de compte.yaml. */
+/**
+ * Gestionnaire des clés Apify valides du compte : dans l'ordre de compte.yaml, ou, quand le budget adaptatif est actif,
+ * celle qui se renouvelle le plus tôt d'abord (son crédit se perdrait).
+ */
 export async function gestionnaire(compte) {
   const { valides, ecartees } = await clesValides(clesDuCompte(compte));
   if (ecartees.length) console.log(`Clés Apify écartées (compte introuvable) : ${ecartees.join(", ")}.`);
   if (!valides.length) throw new Error("aucune clé Apify valide");
-  return creerGestionnaireCles(valides);
+  const a = lireVeilleCompte(compte).quotidien?.decouverte.adaptatif;
+  return creerGestionnaireCles(a?.actif ? parRenouvellement(valides, a.marge_par_cle_usd) : valides);
 }
 
 /** Crédit restant de chaque clé (lecture gratuite de l'API Apify). */

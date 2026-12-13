@@ -1,6 +1,6 @@
 // moteur/sources/decouverte.mjs
 // Découverte quotidienne par mots-clés (PLAN-2026-12 §6.5, tâche 2.6). Chaque jour, sous le plafond de
-// veille.yaml (quotidien.decouverte) :
+// veille.yaml (quotidien.decouverte) ou le budget adaptatif qui le remplace (sources/budget-jour.mjs) :
 //   1. sonder les mots-clés dus : vidéos (clockworks), puis posts photo (scrapingmonkey) sur les mêmes mots, chacun
 //      avec sa rotation ; les candidats jamais sondés d'abord, les cases langue × cible à tour de rôle ;
 //   2. ranger les résultats par cible et par langue de public (claude -p, lib/tri-cibles.mjs) et tenir le bilan de
@@ -250,26 +250,56 @@ export function etatDuCompte(compte) {
 /** Crédite leurs mots-clés des gagnants « incertaine » à qui le second tri vient de donner une cible. */
 export const crediterEtat = (gagnants) => ecrireJson(FICHIER_ETAT, crediterMots(lireEtat(), gagnants));
 
+/** Bases encore valides des créateurs de `contenus` : { créateur: base }. */
+function basesValides(contenus, maintenant, reglages) {
+  const bases = {};
+  for (const a of new Set(contenus.map((c) => sansArobase(c.annonceur)))) {
+    const b = lireBase(a);
+    if (b && maintenant - Date.parse(b.le) < reglages.base_validite_jours * JOUR) bases[a] = b;
+  }
+  return bases;
+}
+
+/** Coûts unitaires de la découverte. */
+const coutsUnitaires = (reglages, prix) => ({
+  coutSonde: estimer(reglages.resultats_par_sonde, 1, prix), coutPhoto: reglages.resultats_par_sonde * prix.photo.parResultat + prix.photo.parRun,
+  coutBase: estimer(reglages.base_contenus, 1, prix),
+});
+
+/**
+ * Ce que la découverte aurait à faire aujourd'hui si rien ne la bornait : mots-clés dus, créateurs en attente de base,
+ * re-relevés ; avec les coûts unitaires. Sert à répartir le budget adaptatif (sources/budget-jour.mjs).
+ */
+export function besoinsDuJour({ compte, maintenant = new Date() }) {
+  const reglages = lireVeilleCompte(compte).quotidien.decouverte;
+  const prix = prixClockworks();
+  const etat = etatDuCompte(compte);
+  const dues = (photo) => planDecouverte({ etat: deType(etat, photo), maintenant: maintenant.getTime(), coutSonde: 1, budget: Infinity, candidatsMax: photo ? Infinity : reglages.candidats_max, rotation: reglages.rotation }).sondes.length;
+  const attente = Object.values(etat.attente_base ?? {}).filter((a) => Date.parse(a.depuis) >= maintenant.getTime() - reglages.attente_jours * JOUR).map((a) => a.contenu);
+  const enAttente = basesADemander({ pertinents: attente, bases: basesValides(attente, maintenant.getTime(), reglages), maintenant: maintenant.getTime(), criteres: lireCriteres(compte), validiteJours: reglages.base_validite_jours, max: Infinity });
+  const rereleves = rerelevesDus(lireVus(), derniersReleves(lireReleves()), maintenant).length;
+  return { ...coutsUnitaires(reglages, prix), sondesDues: dues(false), photosDues: dues(true), createursEnAttente: enAttente.length, coutRereleves: rereleves ? estimer(rereleves, 1, prix) : 0 };
+}
+
 /**
  * Plan du jour, sans rien dépenser. Chaque nature de dépense a sa part du plafond, moins ce qui est déjà parti
- * aujourd'hui. `limites` ({ sondes, photos, bases }) et `forcer` (sonder même ce qui n'est pas dû) servent au passage réduit.
+ * aujourd'hui. `parts` : parts du budget adaptatif, à la place de celles de veille.yaml. `limites` ({ sondes, photos, bases }) et `forcer` (sonder même ce qui n'est pas dû) servent au passage réduit.
  */
-export function planDuJour({ compte, maintenant = new Date(), limites = {}, forcer = false }) {
-  const reglages = lireVeilleCompte(compte).quotidien?.decouverte;
-  if (!reglages) throw new Error("section quotidien.decouverte absente de veille.yaml");
+export function planDuJour({ compte, maintenant = new Date(), limites = {}, forcer = false, parts = null }) {
+  const fixes = lireVeilleCompte(compte).quotidien?.decouverte;
+  if (!fixes) throw new Error("section quotidien.decouverte absente de veille.yaml");
+  const reglages = { ...fixes, ...parts };
   const prix = prixClockworks();
   const etat = etatDuCompte(compte);
   const depense = depenseDuJour("decouverte", maintenant);
   const reste = (quoi, usd) => Math.max(0, Math.min(usd - (depense[quoi] ?? 0), reglages.plafond_usd - depense.total));
   const quand = forcer ? Number.MAX_SAFE_INTEGER : maintenant.getTime();
-  const coutSonde = estimer(reglages.resultats_par_sonde, 1, prix);
-  const coutPhoto = reglages.resultats_par_sonde * prix.photo.parResultat + prix.photo.parRun;
+  const { coutSonde, coutPhoto, coutBase } = coutsUnitaires(reglages, prix);
   const couper = (plan, n, cout) => (n === undefined ? plan : { sondes: plan.sondes.slice(0, n), reportes: [...plan.sondes.slice(n), ...plan.reportes], cout: Math.min(n, plan.sondes.length) * cout });
   const videos = couper(planDecouverte({ etat: deType(etat, false), maintenant: quand, coutSonde, budget: reste("sonde", reglages.sondes_usd), candidatsMax: reglages.candidats_max, rotation: reglages.rotation }), limites.sondes, coutSonde);
   const photos = couper(planDecouverte({ etat: deType(etat, true), maintenant: quand, coutSonde: coutPhoto, budget: reste("photo", reglages.photos_usd), candidatsMax: Infinity, rotation: reglages.rotation }), limites.photos, coutPhoto);
   const reNb = Math.max(0, Math.floor((reste("rereleve", reglages.rereleves_usd) - prix.parRun) / prix.parVideo));
   const rereleves = rerelevesDus(lireVus(), derniersReleves(lireReleves()), maintenant).slice(0, reNb);
-  const coutBase = estimer(reglages.base_contenus, 1, prix);
   // Une base se demande pour un contenu trouvé par une sonde du jour, ou en attente depuis un passage précédent.
   const utile = videos.sondes.length + photos.sondes.length + Object.keys(etat.attente_base ?? {}).length > 0;
   const basesMax = utile ? Math.min(limites.bases ?? Infinity, Math.floor((reste("base", reglages.bases_usd) + 1e-9) / coutBase)) : 0;
@@ -291,12 +321,12 @@ const servicesReels = { run: runClockworks, photos: runPhotos, gestionnaire, tri
  * bases, statuts, re-relevés, matière des fiches, sous le plafond du jour. L'état est écrit après chaque étape payée.
  * Rend { cout, nouveauxGagnants, percees, journal, erreurs }.
  */
-export async function executerDecouverte({ compte = "kairn", dryRun = true, maintenant = new Date(), log = console.log, limites = {}, forcer = false, services = servicesReels } = {}) {
-  const p = planDuJour({ compte, maintenant, limites, forcer });
+export async function executerDecouverte({ compte = "kairn", dryRun = true, maintenant = new Date(), log = console.log, limites = {}, forcer = false, parts = null, services = servicesReels } = {}) {
+  const p = planDuJour({ compte, maintenant, limites, forcer, parts });
   const { reglages, prix } = p;
   const enAttente = Object.keys(p.etat.attente_base ?? {}).length;
   log(`Découverte : ${p.videos.sondes.length} sondes à ${p.coutSonde.toFixed(3)} $ (${p.videos.reportes.length} dues reportées), ${p.photos.sondes.length} recherches de photos à ${p.coutPhoto.toFixed(3)} $ (${p.photos.reportes.length} reportées), ${p.basesMax} bases au plus à ${p.coutBase.toFixed(3)} $ (${enAttente} contenus en attente de base), ${p.rereleves.length} re-relevés, ${p.fichesUsd.toFixed(2)} $ pour la matière des fiches.`);
-  log(`  coût maximal ${p.coutMax.toFixed(3)} $, plafond du jour ${reglages.plafond_usd} $${p.dejaDepense ? `, déjà dépensé aujourd'hui ${p.dejaDepense.toFixed(3)} $` : ""}.`);
+  log(`  coût maximal ${p.coutMax.toFixed(3)} $, plafond du jour ${reglages.plafond_usd.toFixed(2)} $${p.dejaDepense ? `, déjà dépensé aujourd'hui ${p.dejaDepense.toFixed(3)} $` : ""}.`);
   const sondes = [...p.videos.sondes, ...p.photos.sondes];
   for (const m of sondes) log(`  ${m.type === "photo" ? "photos" : "sonde"} ${m.langue}/${m.cible} « ${m.type === "hashtag" ? "#" : ""}${m.requete} » (${m.statut}${m.statut === "candidat" ? "" : `, rendement ${rendement(m.sondes)}`})`);
   if (dryRun) return { cout: 0, nouveauxGagnants: [], percees: [], journal: [], erreurs: [], plan: p };
@@ -358,11 +388,7 @@ export async function executerDecouverte({ compte = "kairn", dryRun = true, main
   const expires = Object.values(etat.attente_base).filter((a) => Date.parse(a.depuis) < limite).length;
   etat.attente_base = Object.fromEntries(Object.entries(etat.attente_base).filter(([, a]) => Date.parse(a.depuis) >= limite));
   const candidats = Object.values(etat.attente_base).map((a) => a.contenu);
-  const bases = {};
-  for (const a of new Set(candidats.map((c) => sansArobase(c.annonceur)))) {
-    const b = lireBase(a);
-    if (b && maintenant - Date.parse(b.le) < reglages.base_validite_jours * JOUR) bases[a] = b;
-  }
+  const bases = basesValides(candidats, maintenant.getTime(), reglages);
   const aAccueillir = [];
   const percees = [];
   const enVeille = (c) => { percees.push(c.id); etat.percees[c.id] = compact(c); };
