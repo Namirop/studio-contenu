@@ -370,7 +370,7 @@ export async function executerDecouverte({ compte = "kairn", dryRun = true, main
     try {
       const run = await services.run(g, { profiles: [createur], resultsPerPage: reglages.base_contenus, profileSorting: "latest" }, reglages.base_contenus, p.coutBase);
       payer("base", createur, run.cout);
-      const r = await services.traiterCreateur({ createur, langue, items: run.items, le, maintenant, compte: cpt, veille, criteres, decouvertPar: "mot-cle" });
+      const r = await services.traiterCreateur({ createur, langue, items: run.items, le, maintenant, compte: cpt, veille, criteres, decouvertPar: "mot-cle", partMin: veille.quotidien.comptes_suivis.mise_en_veille.part_domaine_min });
       bases[createur] = r.base;
       aAccueillir.push(...r.gagnants);
       r.percees.forEach((c) => enVeille({ ...c, langue: c.public ?? c.langue, decouvert_par: "mot-cle" }));

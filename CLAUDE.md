@@ -23,6 +23,7 @@ Dépôt privé de production de contenu (remote `Namirop/studio-contenu`). L'app
 | des données lourdes, la sauvegarde | `docs/regles/donnees.md` |
 | un doc | `docs/regles/README.md`, puis `npm run docs:check` |
 | les critères « gagnant », leurs seuils | `docs/regles/gagnants.md` |
+| un appel à un modèle (canal, modèle d'une tâche) | `moteur/modeles.json`, `moteur/lib/modeles.mjs` : seul point d'entrée |
 | la base de savoir (`savoir/`, `moteur/savoir/`) | la section ci-dessous, puis `npm run savoir:check` |
 | le plan en cours | `PLAN-2026-12.md` (validé), `CADRAGE-2026-12.md`, `DIAGNOSTIC-2026-12.md` |
 

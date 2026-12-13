@@ -27,12 +27,12 @@ def ecrire(source, sortie, cibles):
     wb = Workbook()
     ws = wb.active
     ws.title = "Tri à valider"
-    ws.append(["id", "Lien", "Créateur", "Mot-clé", "Légende", "Cible (à remplir)"])
+    ws.append(["id", "Lien", "Créateur", "Mot-clé", "Légende", "Cible (à remplir)", "Ce que le tri a vu", "Étape qui a décidé"])
     for c in ws[1]:
         c.font = Font(bold=True)
         c.fill = PatternFill("solid", fgColor="E8E6E1")
     for l in lignes:
-        ws.append([NETTOYER(x) for x in [l["id"], l["lien"], l["createur"], l["motcle"], l["legende"], None]])
+        ws.append([NETTOYER(x) for x in [l["id"], l["lien"], l["createur"], l["motcle"], l["legende"], None, l.get("vu"), l.get("etape")]])
     for r in range(2, ws.max_row + 1):
         ws.cell(row=r, column=2).hyperlink = ws.cell(row=r, column=2).value
         ws.cell(row=r, column=2).font = Font(color="1F5FAD", underline="single")
@@ -40,7 +40,7 @@ def ecrire(source, sortie, cibles):
     dv = DataValidation(type="list", formula1='"' + ",".join(cibles) + '"', allow_blank=True)
     ws.add_data_validation(dv)
     dv.add(f"F2:F{ws.max_row}")
-    for col, w in zip("ABCDEF", [22, 48, 18, 26, 80, 18]):
+    for col, w in zip("ABCDEFGH", [22, 48, 18, 26, 80, 18, 24, 18]):
         ws.column_dimensions[col].width = w
     ws.column_dimensions["A"].hidden = True
     ws.freeze_panes = "A2"

@@ -70,6 +70,9 @@ if (process.argv[2] === "quotidien") {
   if (Number.isNaN(maintenant.getTime())) throw new Error(`--date « ${v.date} » : AAAA-MM-JJ attendu`);
   const reduit = v.reduit ? { sondes: Number(v.sondes), photos: Number(v.photos), bases: Number(v.bases), suivis: v.suivis.split(",").map((x) => x.trim()).filter(Boolean) } : null;
   const r = v.essai ? await essayerQuotidien({ compte: v.compte }) : await executerQuotidien({ compte: v.compte, dryRun: v["dry-run"], maintenant, reduit });
+  // Sortir pendant que des connexions de fetch se ferment fait planter Node sous Windows (code 127) : on les ferme avant.
+  await globalThis[Symbol.for("undici.globalDispatcher.1")]?.destroy().catch(() => {});
+  await new Promise((fini) => setTimeout(fini, 200));
   process.exit(r.erreurs.length ? 1 : 0);
 }
 

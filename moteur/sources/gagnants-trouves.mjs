@@ -108,10 +108,11 @@ export function jugerBase(base, ids, criteres) {
 
 /**
  * Traite la collecte d'un créateur : tri des contenus encore sans cible (0 $), base mise à jour et écrite, jugement
- * de tout ce qui vient d'être relevé. Un contenu vu trop jeune est rejugé à la collecte suivante. Rend { base,
+ * de tout ce qui vient d'être relevé. Les gagnants « incertaine » d'un créateur surtout hors du domaine (moins de
+ * `partMin`) ne valent pas une analyse complète : ils s'arrêtent là. Un contenu vu trop jeune est rejugé à la collecte suivante. Rend { base,
  * contenus, gagnants, percees, partDomaine } ; chaque gagnant est prêt pour `accueillirGagnants`.
  */
-export async function traiterCreateur({ createur, langue, items, le, maintenant, compte, veille, criteres, decouvertPar, trier = trierParCible, avant = lireBase(createur), ecrire = (b) => ecrireJson(join(DOSSIER_BASES, `${createur}.json`), b) }) {
+export async function traiterCreateur({ createur, langue, items, le, maintenant, compte, veille, criteres, decouvertPar, partMin = 0, trier = trierParCible, avant = lireBase(createur), ecrire = (b) => ecrireJson(join(DOSSIER_BASES, `${createur}.json`), b) }) {
   const contenus = items.map((i) => ({ ...depuisTiktok(i, PAYS[langue], maintenant), isPinned: Boolean(i.isPinned), langue }));
   const connus = new Map((avant?.contenus ?? []).filter((x) => x.cible).map((x) => [x.id, x]));
   const aTrier = contenus.filter((x) => !connus.has(x.id));
@@ -119,9 +120,12 @@ export async function traiterCreateur({ createur, langue, items, le, maintenant,
   for (const c of aTrier) if (tri[c.id]) Object.assign(c, { cible: tri[c.id].cible, public: tri[c.id].langue });
   const base = fusionnerBase(avant, contenus, { createur, langue, le });
   ecrire(base);
-  const { gagnants, percees } = jugerBase(base, new Set(contenus.map((c) => c.id)), criteres);
+  const partDomaine = partDomaineBase(base);
+  const garder = ({ contenu }) => contenu.cible !== INCERTAINE || partDomaine == null || partDomaine >= partMin;
+  const juges = jugerBase(base, new Set(contenus.map((c) => c.id)), criteres);
+  const [gagnants, percees] = [juges.gagnants.filter(garder), juges.percees.filter(garder)];
   const paroles = new Map(contenus.map((c) => [c.id, c.transcription]));
-  return { base, contenus, percees: percees.map((p) => p.contenu), partDomaine: partDomaineBase(base), gagnants: gagnants.map((g) => versGagnant(g, { createur, decouvertPar, le, transcription: paroles.get(g.contenu.id) })) };
+  return { base, contenus, percees: percees.map((p) => p.contenu), partDomaine, gagnants: gagnants.map((g) => versGagnant(g, { createur, decouvertPar, le, transcription: paroles.get(g.contenu.id) })) };
 }
 
 /** Gagnant prêt pour la file. Pur. */

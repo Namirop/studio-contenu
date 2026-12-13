@@ -228,7 +228,7 @@ export async function executerComptesSuivis({ compte = "kairn", dryRun = true, m
       const langue = etat.comptes[d.nom].langue;
       const run = await services.run(g, { profiles: [d.nom], resultsPerPage: d.nombre, profileSorting: "latest" }, d.nombre, d.cout);
       payer("profil", d.nom, run.cout);
-      const r = await services.traiterCreateur({ createur: d.nom, langue, items: run.items, le, maintenant, compte: cpt, veille, criteres, decouvertPar: "compte-suivi" });
+      const r = await services.traiterCreateur({ createur: d.nom, langue, items: run.items, le, maintenant, compte: cpt, veille, criteres, decouvertPar: "compte-suivi", partMin: p.reglages.mise_en_veille.part_domaine_min });
       ajouterReleves(r.contenus.map((x) => observationDepuisContenu(x, { le, origine: `suivi:${d.nom}` })));
       vus = enregistrerCollecte(vus, { contenus: r.contenus, comptesCollectes: [d.nom], le });
       if (r.percees.length) {

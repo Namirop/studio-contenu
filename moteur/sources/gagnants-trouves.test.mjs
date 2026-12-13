@@ -28,8 +28,11 @@ test("toute la base est triée et jugée, pas seulement la vidéo trouvée", asy
   assert.equal(Math.round(r.partDomaine * 11), 9); // 11 contenus tranchés, dont g3 et g4 hors domaine
   assert.ok(ecrite.contenus.every((c) => c.transcription === undefined && c.cible));
 
-  // Deuxième collecte : seul le nouveau contenu est trié, tout ce qui est relevé est rejugé.
+  const strict = await traiterCreateur({ createur: "prof", langue: "fr", items, le, maintenant, compte: {}, veille: {}, criteres, decouvertPar: "mot-cle", partMin: 0.9, trier, avant: null, ecrire: () => {} });
+  assert.deepEqual(strict.gagnants.map((g) => g.id), ["g1"]); // créateur trop hors du domaine : l'incertaine s'arrête là
   tries.length = 0;
+
+  // Deuxième collecte : seul le nouveau contenu est trié, tout ce qui est relevé est rejugé.
   const r2 = await traiterCreateur({ createur: "prof", langue: "fr", items: [item("p", 80000, 8), item("n", 900)], le, maintenant, compte: {}, veille: {}, criteres, decouvertPar: "compte-suivi", trier, avant: ecrite, ecrire: () => {} });
   assert.deepEqual(tries, ["n"]);
   assert.deepEqual(r2.gagnants.map((g) => [g.id, g.cible]), [["p", "lecteurs"]]);

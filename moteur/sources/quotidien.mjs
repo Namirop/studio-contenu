@@ -115,7 +115,7 @@ export async function essayerQuotidien(options) {
 /**
  * Passage du jour. Rend { cout, nouveauxGagnants, erreurs }. Une erreur d'un poste n'arrête pas les suivants ;
  * l'appelant en fait le code de retour. `reduit` ({ sondes, photos, bases, suivis }) : passage surveillé, seulement la
- * découverte, les comptes nommés et leurs fiches, dans les mêmes plafonds.
+ * découverte, les comptes nommés et leurs fiches, dans les mêmes plafonds ; il ignore les postes suspendus.
  */
 export async function executerQuotidien({ compte = "kairn", dryRun = true, maintenant = new Date(), log = console.log, reduit = null } = {}) {
   const veille = lireVeilleCompte(compte);
@@ -148,7 +148,7 @@ export async function executerQuotidien({ compte = "kairn", dryRun = true, maint
     // Aucun poste ne s'exécute en silence : une erreur partielle (r.erreurs) compte comme une erreur du poste.
     const poste = async (nom, fn) => {
       log(`\n— ${nom}`);
-      if (q.suspendus.includes(nom)) { log("  suspendu (veille.yaml, quotidien.suspendus)."); return null; }
+      if (!reduit && q.suspendus.includes(nom)) { log("  suspendu (veille.yaml, quotidien.suspendus)."); return null; }
       if (Date.now() >= echeance) { erreurs.push(`${nom} : reporté, le passage a dépassé ${q.duree_max_min} minutes`); log("  reporté : durée maximale du passage atteinte."); return null; }
       try {
         const r = (await fn()) ?? {};

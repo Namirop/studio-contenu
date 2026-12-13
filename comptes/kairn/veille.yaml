@@ -200,7 +200,8 @@ quotidien:
   # Commentaires relevés par gagnant (0,0005 $ pièce) ; une fiche en cite trois, le bilan hebdomadaire en lit dix.
   commentaires_par_fiche: 15
   # Postes en pause : decouverte, comptes_suivis, fiches, promotion, pubs_meta, nos_posts, hebdo, commit_fiches.
-  suspendus: []
+  # Découverte en pause jusqu'au passage réel surveillé (`--reduit`, qui ignore les pauses) : à lever ensuite.
+  suspendus: [decouverte]
   # Au-delà, les postes restants sont reportés au lendemain et une alerte est posée.
   duree_max_min: 120
   # Les fiches d'un passage sont commitées (savoir/ seulement). `pousser` : les envoyer aussi sur origin/main.

@@ -421,9 +421,10 @@ export async function principal(args = process.argv.slice(2)) {
   } else if (commande === "echantillon") {
     const sortie = join(DOSSIER, opt("--sortie", "echantillon.json"));
     const dejaVus = new Set(readdirSync(DOSSIER).filter((f) => /^echantillon.*\.json$/.test(f) && join(DOSSIER, f) !== sortie).flatMap((f) => lireJson(join(DOSSIER, f)).map((e) => e.id)));
-    const resultats = lireJson(FICHIERS.resultats, []).filter((r) => !dejaVus.has(r.id));
-    const ech = echantillonStratifie(resultats, lireJson(FICHIERS.tri, {}), Number(opt("--n", "60")), aleatoire(Number(opt("--graine", "2026"))));
-    ecrireJson(sortie, ech.map((r) => ({ id: r.id, lien: r.lien, createur: r.annonceur, legende: r.texte, motcle: r.motcle })));
+    const resultats = [...new Map(lireJson(FICHIERS.resultats, []).map((r) => [r.id, r])).values()].filter((r) => !dejaVus.has(r.id));
+    const tri = lireJson(FICHIERS.tri, {});
+    const ech = echantillonStratifie(resultats, tri, Number(opt("--n", "60")), aleatoire(Number(opt("--graine", "2026"))));
+    ecrireJson(sortie, ech.map((r) => ({ id: r.id, lien: r.lien, createur: r.annonceur, legende: r.texte, motcle: r.motcle, vu: tri[r.id].vu ?? null, etape: "premier tri" })));
     const cibles = [...Object.keys(lireCompte(COMPTE).cibles), AUCUNE].join(",");
     console.log(`${ech.length} résultats (${dejaVus.size} déjà jugés exclus) → ${sortie}\ntableur : python outils/tableur-banc.py ecrire ${sortie} <xlsx> ${cibles}`);
   } else if (commande === "comparer") {
