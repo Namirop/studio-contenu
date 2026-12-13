@@ -30,7 +30,7 @@ test("ligne du journal : coût arrondi, erreur et détails seulement s'ils exist
 });
 
 test("pubs Meta lancées sous le plafond du passage ; crédit total sur les clés lisibles", () => {
-  assert.deepEqual(argumentsPubsMeta({ compte: "kairn", plafond: 1.5, dryRun: true }), ["--sources", "meta_ads", "--plafond", "1.5", "--compte", "kairn", "--dry-run"]);
+  assert.deepEqual(argumentsPubsMeta({ compte: "kairn", plafond: 1.5, transcription: 0, dryRun: true }), ["--sources", "meta_ads", "--plafond", "1.5", "--transcription-max", "0", "--compte", "kairn", "--dry-run"]);
   assert.equal(creditTotal([{ reste: 2 }, { reste: null }, { reste: 3.5 }]), 5.5);
   assert.equal(creditTotal([{ reste: null }]), null);
 });

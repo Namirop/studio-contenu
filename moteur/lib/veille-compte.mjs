@@ -61,7 +61,7 @@ export const SchemaVeilleCompte = z.object({
     suspendus: z.array(z.enum(["decouverte", "comptes_suivis", "fiches", "promotion", "pubs_meta", "nos_posts", "hebdo", "commit_fiches"])).default([]),
     duree_max_min: Entier,
     commit_fiches: z.strictObject({ pousser: z.boolean() }),
-    pubs_meta: z.strictObject({ depuis: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), intervalle_jours: Entier, plafond_passage_usd: Usd }),
+    pubs_meta: z.strictObject({ depuis: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), intervalle_jours: Entier, plafond_passage_usd: Usd, transcription_usd: z.number().nonnegative() }),
     hebdo: z.strictObject({ propositions_max_par_case: Entier, sans_gagnant_jours: Entier }),
     alerte_credit_usd: Usd,
   }).optional(),

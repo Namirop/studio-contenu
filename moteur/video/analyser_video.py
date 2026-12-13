@@ -249,6 +249,8 @@ def main() -> None:
     p.add_argument("--plans-hook-secondes", type=float, default=None)
     # Seuil de détection de plan (sensibilité). À caler sur la grille or avant l'émission.
     p.add_argument("--scene-threshold", type=float, default=frames.SCENE_THRESHOLD)
+    # La transcription se paie à la durée : au-delà, la vidéo n'est pas transcrite. 0 = jamais ; absent = toujours.
+    p.add_argument("--transcription-max-s", type=float, default=None)
     args = p.parse_args()
 
     travail = Path(args.travail)
@@ -290,6 +292,8 @@ def main() -> None:
         groq_key = os.environ.get("GROQ_API_KEY", "").strip()
         if not meta["has_audio"]:
             erreur_transcription = "pas de piste audio"
+        elif args.transcription_max_s is not None and duree > args.transcription_max_s:
+            erreur_transcription = "hors du budget de transcription"
         elif not or_key and not groq_key:
             erreur_transcription = "aucune clé STT (MOTEUR_OPENROUTER_API_KEY / GROQ_API_KEY)"
         else:

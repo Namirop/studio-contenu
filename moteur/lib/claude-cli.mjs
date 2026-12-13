@@ -29,8 +29,9 @@ export function exeClaude() {
 export const cliDisponible = () => Boolean(exeClaude());
 
 /** Arguments de la CLI pour un appel. `fichierSysteme` remplace `systeme` quand il est trop long. `outils` : liste d'outils autorisés (Read pour une image), vide sinon. */
-export function argumentsCli({ systeme, fichierSysteme = null, modele, schema = null, outils = [] }) {
+export function argumentsCli({ systeme, fichierSysteme = null, modele, schema = null, outils = [], effort = null }) {
   const args = ["-p", "--output-format", "json", "--model", modele, "--safe-mode", "--no-session-persistence", "--permission-prompts", "none"];
+  if (effort) args.push("--effort", effort);
   if (fichierSysteme) args.push("--system-prompt-file", fichierSysteme);
   else if (systeme) args.push("--system-prompt", systeme);
   if (outils.length) args.push("--tools", ...outils, "--allowedTools", ...outils);
@@ -50,13 +51,13 @@ export const SYSTEME_MAX_EN_ARGUMENT = 8_000;
  * Rend { resultat, duree, coutListeUsd } : `resultat` = sortie structurée si `schema`, texte sinon.
  * `coutListeUsd` est le prix catalogue que la CLI affiche ; sur l'abonnement, rien n'est facturé.
  */
-export function appelCli({ systeme, consigne, modele, schema = null, outils = [], cwd = process.cwd(), delaiMs = 240_000 }) {
+export function appelCli({ systeme, consigne, modele, schema = null, outils = [], cwd = process.cwd(), delaiMs = 240_000, effort = null }) {
   const chemin = exeClaude();
   if (!chemin) return Promise.reject(new Error("CLI claude introuvable dans le PATH (définir CLAUDE_EXE)"));
   const dossier = (systeme?.length ?? 0) > SYSTEME_MAX_EN_ARGUMENT ? mkdtempSync(join(tmpdir(), "claude-cli-")) : null;
   const fichierSysteme = dossier && join(dossier, "systeme.md");
   if (fichierSysteme) writeFileSync(fichierSysteme, systeme);
-  const args = argumentsCli({ systeme, fichierSysteme, modele, schema, outils });
+  const args = argumentsCli({ systeme, fichierSysteme, modele, schema, outils, effort });
   return new Promise((resolve, reject) => {
     const enfant = spawn(chemin, args, { cwd, env: envAbonnement() });
     let sortie = "";

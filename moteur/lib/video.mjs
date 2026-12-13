@@ -26,8 +26,9 @@ async function telecharger(url, chemin, tailleMaxMo, entetes) {
  * audio) est supprimé avant de rendre la main, succès ou échec ; `conserverVers` y soustrait le
  * seul fichier vidéo, copié à cet emplacement avant le ménage.
  * `chronologieImagesMax` ajoute une image par seconde sur toute la vidéo (au plus ce nombre).
+ * `transcriptionMaxS` : au-delà de cette durée, la vidéo n'est pas transcrite (Whisper se paie à la durée) ; 0 = jamais.
  */
-export async function mesurerVideo({ url, racine, id, reglages, entetes, conserverVers, chronologieImagesMax = 0 }) {
+export async function mesurerVideo({ url, racine, id, reglages, entetes, conserverVers, chronologieImagesMax = 0, transcriptionMaxS = Infinity }) {
   const travail = join(racine, "tmp", id);
   mkdirSync(travail, { recursive: true });
   try {
@@ -45,6 +46,7 @@ export async function mesurerVideo({ url, racine, id, reglages, entetes, conserv
         "--plan-resolution", String(reglages.planResolution),
         "--plan-images-max", String(reglages.planImagesMax),
         "--chronologie-images-max", String(chronologieImagesMax),
+        ...(Number.isFinite(transcriptionMaxS) ? ["--transcription-max-s", String(Math.max(0, transcriptionMaxS))] : []),
       ],
       { maxBuffer: 32 * 1024 * 1024, timeout: 10 * 60_000, env: { ...process.env, PYTHONIOENCODING: "utf-8" } },
     ).catch((erreur) => {

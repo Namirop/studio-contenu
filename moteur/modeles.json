@@ -10,9 +10,9 @@
     "carrousel-redaction": { "canal": "claude-cli", "modele": "claude-sonnet-5" },
     "carrousel-classement": { "canal": "claude-cli", "modele": "claude-haiku-4-5" },
 
-    "pertinence": { "canal": "api-anthropic", "modele": "claude-haiku-4-5" },
-    "paroles": { "canal": "api-anthropic", "modele": "claude-haiku-4-5" },
-    "analyse": { "canal": "api-anthropic", "modele": "claude-sonnet-5" },
+    "pertinence": { "canal": "claude-cli", "modele": "claude-haiku-4-5" },
+    "paroles": { "canal": "claude-cli", "modele": "claude-haiku-4-5" },
+    "analyse": { "canal": "claude-cli", "modele": "claude-sonnet-5" },
 
     "carrousels-lecture": { "canal": "openrouter", "modele": "qwen/qwen3-vl-235b-a22b-instruct" },
     "scripts-redaction": { "canal": "openrouter", "modele": "anthropic/claude-sonnet-5.5", "reasoning": true },

@@ -8,6 +8,9 @@ import { z } from "zod";
 
 import { appelerTache } from "./modeles.mjs";
 
+/** Une analyse lit jusqu'à une cinquantaine d'images : par `claude -p`, elle dépasse le délai ordinaire. */
+const DELAI_MS = 8 * 60_000;
+
 export const FORMATS_VIDEO = {
   face_camera: "Face caméra",
   capture_app: "Capture d'écran d'app",
@@ -173,7 +176,7 @@ export async function analyserPub({ pub, groupe, mesures, image, images, reglage
   const r = await appelerTache("analyse", {
     systeme: organique ? `${systeme}\n${CONSIGNE_TIKTOK}` : systeme,
     messages: [{ role: "user", content: contenu }],
-    schema: organique ? AnalyseTiktok : Analyse, schemaNom: "analyse", maxSortie: 16000, effort: reglages.effort, essaisSortie: 2,
+    schema: organique ? AnalyseTiktok : Analyse, schemaNom: "analyse", maxSortie: 16000, effort: reglages.effort, essaisSortie: 2, delaiMs: DELAI_MS,
   });
   return { analyse: r.resultat, coutUsd: r.coutUsd, modele: r.modele };
 }

@@ -6,13 +6,15 @@ import { test } from "node:test";
 import { z } from "zod";
 
 import { RACINE_STUDIO } from "./chemins.mjs";
-import { appelerTache, bilanTaches, conversation, estPayante, ligneAppel, lireTable, prixUsage, reglageTache, validerTable, versAnthropic, versOpenRouter } from "./modeles.mjs";
+import { appelerTache, bilanTaches, conversation, enJsonSchema, estPayante, ligneAppel, lireTable, prixUsage, reglageTache, validerTable, versAnthropic, versOpenRouter } from "./modeles.mjs";
 
 const table = validerTable({ _lire: "x", taches: { cli: { canal: "claude-cli", modele: "claude-haiku-4-5" }, api: { canal: "api-anthropic", modele: "claude-haiku-4-5" }, libre: { canal: "openrouter", modele: "appelant" } }, prixUsdParMTok: { "claude-haiku-4-5": { entree: 1, sortie: 5 } } });
 
 test("table : la vraie est valide ; canal et forme du modèle vont ensemble ; une tâche inconnue est une erreur", () => {
   assert.equal(reglageTache("tri", lireTable()).canal, "claude-cli");
   assert.deepEqual([estPayante("cli", table), estPayante("api", table)], [false, true]);
+  // Aucune tâche de la commande quotidienne ne se paie (Whisper à part, qui n'est pas dans la table).
+  for (const t of ["tri", "fiche-classement", "fiche-deroule", "hebdo", "pertinence", "analyse", "paroles"]) assert.equal(estPayante(t), false, t);
   assert.throws(() => reglageTache("inconnue", table), /absente de moteur\/modeles\.json/);
   const avec = (tache) => () => validerTable({ _lire: "x", taches: { t: tache }, prixUsdParMTok: {} });
   assert.throws(avec({ canal: "claude-cli", modele: "anthropic/claude-x" }), /pas un modèle du canal/);
@@ -49,6 +51,14 @@ test("CLI : images en blocs posées sur disque et citées, système extrait des 
   assert.match(vu.consigne, /regarde\n\[image image-01\.png\]/);
   assert.equal(existsSync(vu.cwd), false);
   await assert.rejects(appelerTache("cli", { consigne: "x", schema: z.object({ ok: z.string() }) }, { simuler: async () => ({ resultat: { ok: 1 } }), table }));
+});
+
+test("CLI : un schéma zod part sans `$schema`, que la CLI refuse ; l'effort et le délai sont transmis", async () => {
+  assert.deepEqual(Object.keys(enJsonSchema(z.object({ ok: z.boolean() }))).includes("$schema"), false);
+  assert.deepEqual(enJsonSchema({ type: "object" }), { type: "object" });
+  let vu;
+  await appelerTache("cli", { consigne: "x", schema: z.object({ ok: z.boolean() }), effort: "medium", delaiMs: 5 }, { table, simuler: async (o) => { vu = o; return { resultat: { ok: true } }; } });
+  assert.deepEqual([vu.effort, vu.delaiMs, "$schema" in vu.schema], ["medium", 5, false]);
 });
 
 test("CLI : un arrêt au démarrage se retente, une autre erreur non ; jamais un autre canal", async () => {

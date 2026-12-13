@@ -95,7 +95,8 @@ const Config = z
       plafondUsdParExecution: z.number().positive(),
       apify: z.object({ economique: PrixActor, officiel: PrixActor }),
       groqUsdParHeure: z.number().min(0),
-      // Coûts moyens mesurés par analyse (Claude + Groq), pour le dry-run.
+      // Coûts moyens mesurés par analyse (Claude + Groq) quand le modèle passe par un canal payant, pour le dry-run ;
+      // `transcription` : Whisper seul, pour une vidéo d'une minute.
       estimationsUsd: z.object({
         video: z.number().positive(),
         image: z.number().positive(),
@@ -104,6 +105,7 @@ const Config = z
         videoTiktok: z.number().positive(),
         carrouselTiktok: z.number().positive(),
         commentairesParVideo: z.number().positive(),
+        transcription: z.number().positive(),
       }),
       apifyTiktok: z.object({
         // filtreDate : supplément par résultat quand la demande borne la date de publication.

@@ -63,7 +63,8 @@
       "triParMessage": 0.0006,
       "videoTiktok": 0.1,
       "carrouselTiktok": 0.04,
-      "commentairesParVideo": 0.004
+      "commentairesParVideo": 0.004,
+      "transcription": 0.002
     },
     "apifyTiktok": {
       "clockworks": { "parVideo": 0.0037, "parRun": 0.001, "filtreDate": 0.0013 },

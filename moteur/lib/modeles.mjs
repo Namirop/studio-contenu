@@ -70,7 +70,8 @@ function modeleDe(tache, reglage, demande) {
 // --- Formes communes ----------------------------------------------------------------------------
 
 const estZod = (s) => typeof s?.safeParse === "function";
-const enJsonSchema = (s) => (estZod(s) ? z.toJSONSchema(s) : s);
+/** JSON Schema d'une demande. `$schema`, que zod écrit toujours, est retiré : la CLI refuse un schéma qui le porte. */
+export const enJsonSchema = (s) => { const { $schema: _dialecte, ...reste } = estZod(s) ? z.toJSONSchema(s) : s; return reste; };
 const TYPES = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".gif": "image/gif" };
 const enBloc = (c) => (typeof c === "string" ? [{ type: "text", text: c }] : c);
 
@@ -153,7 +154,7 @@ async function parCli(d, modele, appel) {
     const cwd = dossier ?? d.fichiers?.dossier;
     for (let essai = 1; ; essai++) {
       try {
-        const r = await appel({ systeme: conv.systeme, consigne, modele, schema: d.schema ? enJsonSchema(d.schema) : null, outils: lecture ? ["Read"] : [], ...(lecture ? { cwd } : {}), ...(d.delaiMs ? { delaiMs: d.delaiMs } : {}) });
+        const r = await appel({ systeme: conv.systeme, consigne, modele, schema: d.schema ? enJsonSchema(d.schema) : null, outils: lecture ? ["Read"] : [], ...(lecture ? { cwd } : {}), ...(d.delaiMs ? { delaiMs: d.delaiMs } : {}), ...(d.effort ? { effort: d.effort } : {}) });
         return { resultat: r.resultat, coutUsd: 0, coutListeUsd: r.coutListeUsd ?? null, usage: null, modele };
       } catch (e) {
         // La CLI s'arrête parfois au démarrage ou dépasse son délai quand la machine est chargée : un nouvel essai suffit.

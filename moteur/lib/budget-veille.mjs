@@ -22,9 +22,13 @@ export function creerBudget(plafondUsd) {
 
 export const usd = (montant) => `${montant.toFixed(2)} $`;
 
-/** Coût moyen mesuré de l'analyse d'un contenu, selon son format (Claude, et Groq pour une vidéo). */
-export function estimerAnalyse(format, couts, videoActive) {
+/**
+ * Coût moyen mesuré de l'analyse d'un contenu, selon son format (Claude, et Whisper pour une vidéo). `payante` : la
+ * tâche « analyse » passe par un canal payant (modeles.json) ; sinon il ne reste que Whisper, si `transcrire`. Pur.
+ */
+export function estimerAnalyse(format, couts, videoActive, { payante = true, transcrire = true } = {}) {
   const e = couts.estimationsUsd;
+  if (!payante) return format === "video" && videoActive && transcrire ? e.transcription : 0;
   if (format === "video") return videoActive ? e.video : e.image;
   if (format === "image" || format === "carrousel") return e.image;
   return e.texte;

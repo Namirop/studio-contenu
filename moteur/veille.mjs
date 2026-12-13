@@ -11,6 +11,7 @@
 //   options : --sources meta_ads,tiktok_organique (force ces sources)  --forcer (toutes)
 //             --pays FR,US (Meta)  --recollecter  --sans-video
 //             --plafond <usd> (abaisse le plafond de l'exécution, ne le relève jamais)
+//             --transcription-max <usd> (part de Whisper dans ce plafond ; 0 = aucune vidéo transcrite)
 //             --compte <nom> (compte par défaut de lib/projet.mjs ; tout compte qui a une veille.yaml)
 //   node veille.mjs scripts …        générateur de scripts (moteur, compte par défaut uniquement)
 //   node veille.mjs quotidien        ce qui est dû ce jour (sources/quotidien.mjs) ; options :
@@ -30,7 +31,7 @@ import { chargerEnv, lireConfig } from "./lib/config-veille.mjs";
 import { ecrireFiche, produirePlanche } from "./lib/fiche.mjs";
 import { absoudre, estDue, ouvrirHistorique } from "./lib/historique.mjs";
 import { lireMesTests } from "./lib/mestests.mjs";
-import { reglageTache } from "./lib/modeles.mjs";
+import { estPayante, reglageTache } from "./lib/modeles.mjs";
 import { quitter } from "./lib/quitter.mjs";
 import { ouvrirMotsCles } from "./lib/motscles.mjs";
 import { extraireParoles } from "./lib/paroles.mjs";
@@ -133,6 +134,7 @@ const { values: options } = parseArgs({
     sources: { type: "string" },
     pays: { type: "string" },
     plafond: { type: "string" },
+    "transcription-max": { type: "string" },
     compte: { type: "string", default: PROJET_DEFAUT },
     projet: { type: "string" },
   },
@@ -160,6 +162,8 @@ const listePays = options.pays ? options.pays.split(",").map((p) => p.trim().toU
 const videoActive = config.video.active && !options["sans-video"];
 const plafondDemande = options.plafond === undefined ? Infinity : Number(options.plafond);
 if (!(plafondDemande > 0)) throw new Error(`--plafond « ${options.plafond} » : montant en dollars attendu`);
+const transcriptionMax = options["transcription-max"] === undefined ? Infinity : Number(options["transcription-max"]);
+if (!(transcriptionMax >= 0)) throw new Error(`--transcription-max « ${options["transcription-max"]} » : montant en dollars attendu`);
 const budget = creerBudget(Math.min(config.couts.plafondUsdParExecution, plafondDemande));
 const couts = { tri: 0, paroles: 0 };
 mkdirSync(join(DOSSIER, "donnees"), { recursive: true });
@@ -266,7 +270,7 @@ const retenus = filtrerAnnonceurs(contenus, config.annonceurs);
 const groupes = regrouper(retenus);
 const triDe = (g) => historique.tri(g, CRITERE_VERSION);
 const aTrier = config.selection.filtrePertinence ? groupes.filter((g) => !triDe(g)) : [];
-const estimationTri = aTrier.length * config.couts.estimationsUsd.triParMessage;
+const estimationTri = estPayante("pertinence") ? aTrier.length * config.couts.estimationsUsd.triParMessage : 0;
 
 if (aTrier.length && !sansTri) {
   console.log(`\nTri de ${aTrier.length} messages (${reglageTache("pertinence").modele})…`);
@@ -346,11 +350,16 @@ for (const p of plans) {
 
 const limiteAnalyses = (source) => (source.id === "tiktok_organique" ? config.tiktok.gagnantesMax : config.analyse.maxPubsParExecution);
 const e = config.couts.estimationsUsd;
+const payante = estPayante("analyse");
+const coutParolesVideo = estPayante("paroles") ? e.commentairesParVideo : 0;
+/** Durée de vidéo que Whisper peut encore transcrire dans sa part du plafond. */
+const transcriptionMaxS = () => ((transcriptionMax - budget.lignes.groq) / config.couts.groqUsdParHeure) * 3600;
 const estimerGagnant = (source, g) => {
-  if (source.id !== "tiktok_organique") return estimerAnalyse(g.representante.format, config.couts, videoActive);
+  const sansModele = estimerAnalyse(g.representante.format, config.couts, videoActive, { payante, transcrire: transcriptionMax > 0 });
+  if (source.id !== "tiktok_organique") return sansModele;
   const t = config.couts.apifyTiktok;
-  const extras = config.tiktok.commentairesParVideo * t.commentaire + e.commentairesParVideo + t.apidojo.parVideo;
-  return (g.representante.format === "carrousel" ? e.carrouselTiktok : e.videoTiktok) + extras;
+  const extras = config.tiktok.commentairesParVideo * t.commentaire + coutParolesVideo + t.apidojo.parVideo;
+  return (!payante ? sansModele : g.representante.format === "carrousel" ? e.carrouselTiktok : e.videoTiktok) + extras;
 };
 
 const parSource = new Map();
@@ -415,6 +424,8 @@ if (!collecteConnue) {
 console.log("\nCoûts");
 console.log(`  collecte : ${usd(dryRun ? estimationCollecte : budget.lignes.apify)}${dryRun ? " (maximum)" : ""}`);
 console.log(`  médianes, médias, commentaires, tri, analyses estimés : ${usd(estimationSuite)}`);
+for (const t of ["pertinence", "analyse"]) console.log(`  modèle « ${t} » : ${reglageTache(t).modele} par ${reglageTache(t).canal}${estPayante(t) ? ", payant" : ", 0 $"}`);
+console.log(`  transcription (Whisper, OpenRouter) : ${!videoActive || transcriptionMax === 0 ? "désactivée" : Number.isFinite(transcriptionMax) ? `${usd(transcriptionMax)} au plus` : "dans le plafond de l'exécution"}`);
 const totalEstime = (dryRun ? estimationCollecte : budget.total()) + estimationSuite;
 console.log(`  total estimé : ${usd(totalEstime)} / plafond ${usd(budget.plafond)}`);
 if (totalEstime > budget.plafond) console.log("  → au-delà du plafond : l'exécution s'arrêtera proprement en l'atteignant");
@@ -448,7 +459,7 @@ async function preparerTiktok(g) {
   const mesures = await mesurerVideo({
     url: pub.videoUrl, racine: DOSSIER, id: pub.id, reglages: config.video,
     entetes: pub.mediaApify ? entetesApify : undefined,
-    conserverVers: archive, chronologieImagesMax: config.tiktok.chronologieImagesMax,
+    conserverVers: archive, chronologieImagesMax: config.tiktok.chronologieImagesMax, transcriptionMaxS: transcriptionMaxS(),
   });
   return { mesures, images: null, archive };
 }
@@ -475,7 +486,7 @@ for (const { source, aAnalyser } of parSource.values()) {
       if (organique) {
         ({ mesures, images, archive: g.archive } = await preparerTiktok(g));
       } else if (pub.format === "video" && pub.videoUrl && videoActive) {
-        mesures = await mesurerVideo({ url: pub.videoUrl, racine: DOSSIER, id: pub.id, reglages: config.video }).catch((erreur) => {
+        mesures = await mesurerVideo({ url: pub.videoUrl, racine: DOSSIER, id: pub.id, reglages: config.video, transcriptionMaxS: transcriptionMaxS() }).catch((erreur) => {
           console.log(`${prefixe} — vidéo : ${erreur.message} ; repli sur l'aperçu`);
           return null;
         });
@@ -514,7 +525,7 @@ for (const { source, aAnalyser } of parSource.values()) {
   if (!organique) continue;
   // Organique : commentaires des gagnantes analysées, puis fiche de décomposition.
   const analysees = aAnalyser.filter((g) => g.analyse && !g.horsLangue);
-  const coutParoles = analysees.length * config.couts.estimationsUsd.commentairesParVideo;
+  const coutParoles = analysees.length * coutParolesVideo;
   if (analysees.length && budget.peut(coutParoles + analysees.length * config.tiktok.commentairesParVideo * config.couts.apifyTiktok.commentaire)) {
     const parPost = await tiktok.commentaires({ gagnants: analysees, config, cles, budget }).catch((erreur) => {
       console.log(`  commentaires : échec (${erreur.message})`);
