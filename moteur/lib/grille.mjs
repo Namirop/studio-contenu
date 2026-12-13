@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { join } from "node:path";
 import { z } from "zod";
 
-import { appelerModele } from "./openrouter.mjs";
+import { appelerTache } from "./modeles.mjs";
 import { chargerNiveau1, chargerPiloteCompte, createursRetenus } from "./pilote.mjs";
 import { enNicheN1 } from "./arret-a.mjs";
 
@@ -125,8 +125,7 @@ export function digestPourGrille(dataDir, config) {
 /** Passe 1 : un appel Sonnet 5.5 → grille sur 4 axes. Sauve sorties/grille-v1.json. */
 export async function executerGrillePasse1({ dataDir, config, cle, budget }) {
   const { texte, lienParId, nContenus, parSousNiche, parCreateur } = digestPourGrille(dataDir, config);
-  const r = await appelerModele({
-    cle,
+  const r = await appelerTache("banc-grille", {
     modele: config.pilote.grille.modele,
     messages: [
       { role: "system", content: promptGrille(config.niche) },
@@ -136,7 +135,6 @@ export async function executerGrillePasse1({ dataDir, config, cle, budget }) {
     schemaNom: "grille",
     // Sonnet 5.5 sur OpenRouter EXIGE le reasoning (comme Gemini 3) : on l'active et on élargit le
     // budget de sortie pour couvrir les tokens de raisonnement + la grille JSON.
-    reasoning: true,
     maxSortie: 16000, // reasoning + grille JSON ; une sortie vide = budget épuisé par le raisonnement
     essaisMax: 2, // évite de rebrûler du reasoning 4 fois si la sortie revient vide
     retryFormat: 2,

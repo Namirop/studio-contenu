@@ -9,9 +9,9 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { appelCli } from "../lib/claude-cli.mjs";
+import { appelerTache, reglageTache } from "../lib/modeles.mjs";
 
-export const MODELE = "claude-sonnet-5";
+const TACHE = "fiche-deroule";
 const VERSION = "deroule-1";
 
 export const SCHEMA_DEROULE = {
@@ -81,11 +81,11 @@ export const derouleMarkdown = (etapes) => etapes.map((e) => `- ${String(Math.ro
  * Déroulé d'un contenu, par cache ou par `claude -p`. Rend le Markdown, ou null si aucune transcription n'existe
  * (la fiche porte alors « non collecté »). `appeler` est remplaçable pour les tests.
  */
-export async function enrichirDeroule({ id, etiquettes, analyse, niveau3, dossierCache, appeler = appelCli }) {
+export async function enrichirDeroule({ id, etiquettes, analyse, niveau3, dossierCache, appeler = null }) {
   const src = sources({ analyse, niveau3 });
   if (!src.transcription.length && !src.plans.length) return null;
   const consigne = consigneDeroule({ etiquettes, src });
-  const cle = createHash("sha256").update([VERSION, MODELE, SYSTEME, consigne].join("\n")).digest("hex").slice(0, 16);
+  const cle = createHash("sha256").update([VERSION, reglageTache(TACHE).modele, SYSTEME, consigne].join("\n")).digest("hex").slice(0, 16);
   const fichier = join(dossierCache, `${id}-${cle}.json`);
   if (existsSync(fichier)) return derouleMarkdown(JSON.parse(readFileSync(fichier, "utf8")).etapes);
 
@@ -93,9 +93,7 @@ export async function enrichirDeroule({ id, etiquettes, analyse, niveau3, dossie
   let ecarts = [];
   for (let essai = 0; essai < 2; essai++) {
     const relance = ecarts.length ? `\n\nTa réponse précédente a été refusée : ${ecarts.join(" ; ")}. Corrige sans rien inventer.` : "";
-    // Un délai dépassé arrive sur une CLI chargée : un second appel suffit en général.
-    const appel = () => appeler({ systeme: SYSTEME, consigne: consigne + relance, modele: MODELE, schema: SCHEMA_DEROULE });
-    ({ resultat: sortie } = await appel().catch((e) => (/délai/.test(e.message) ? appel() : Promise.reject(e))));
+    ({ resultat: sortie } = await appelerTache(TACHE, { systeme: SYSTEME, consigne: consigne + relance, schema: SCHEMA_DEROULE }, { simuler: appeler }));
     ecarts = ecartsDeroule(sortie, src);
     if (!ecarts.length) break;
   }

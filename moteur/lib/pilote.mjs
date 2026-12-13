@@ -9,8 +9,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { join } from "node:path";
 
 import { tiktok, depuisTiktok } from "./sources/tiktok.mjs";
-import { appelerModele } from "./openrouter.mjs";
-import { MODELES } from "./taches.mjs";
+import { appelerTache } from "./modeles.mjs";
 import { schemaClassement, promptClassement, promptDeuxiemeRegard, texteContenus, schemaNiveau1, promptNiveau1 } from "./classement.mjs";
 import { profilCompte } from "./filtre.mjs";
 import { telechargerMedias } from "./media.mjs";
@@ -153,9 +152,7 @@ function mapperClassements(contenus, classements) {
 
 /** Un appel Luna : classe toutes les légendes d'un compte. Rend { classifications, coutUsd }. */
 async function classerLegendes({ cle, niche, contenus }) {
-  const res = await appelerModele({
-    cle,
-    modele: MODELES.LUNA.modele,
+  const res = await appelerTache("banc-prefiltre", {
     messages: [
       { role: "system", content: promptClassement(niche) },
       { role: "user", content: texteContenus(contenus) },
@@ -181,9 +178,7 @@ async function deuxiemeRegard({ cle, niche, contenus, classifications }) {
     ...indices.map((i) => ({ type: "image_url", image_url: { url: contenus[i].imageUrl } })),
   ];
   try {
-    const res = await appelerModele({
-      cle,
-      modele: MODELES.QWEN_VL.modele,
+    const res = await appelerTache("banc-couvertures", {
       messages: [
         { role: "system", content: promptDeuxiemeRegard(niche) },
         { role: "user", content: contenu },
@@ -243,7 +238,7 @@ export async function executerNiveau1({ dataDir, config, cles, budget, racineVid
 
   // Liste de travail à plat (compte × contenu) traitée par un pool de N en parallèle : l'extraction
   // locale, le STT et le T1 (OpenRouter) se recouvrent. Le 429 est géré par retry côté STT
-  // (analyser_video.py) et appelerModele. Cache par contenu → la reprise ignore le déjà-fait, même
+  // (analyser_video.py) et appelerTache. Cache par contenu → la reprise ignore le déjà-fait, même
   // interrompue en plein vol (aucun état partagé n'est écrit avant la fin d'un contenu).
   const taches = [];
   for (const compte of config.pilote.createurs) {
@@ -289,9 +284,7 @@ export async function executerNiveau1({ dataDir, config, cles, budget, racineVid
     if (!budget.peut(0.0001)) { budgetEpuise = true; journal.push({ compte, id: contenu.id, statut: "budget-epuise" }); return; }
     const { texte, medias } = inputNiveau1(dataDir, contenu, analyse);
     try {
-      const r = await appelerModele({
-        cle: cles.openrouter,
-        modele: MODELES.LUNA.modele,
+      const r = await appelerTache("banc-niveau1", {
         messages: construireMessages(prompt, texte, medias),
         schema,
         schemaNom: "niveau1",

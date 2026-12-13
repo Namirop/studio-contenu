@@ -20,7 +20,7 @@ import { telechargerMedias, chargerContenusParId } from "./lib/media.mjs";
 import { analyser } from "./lib/extraction.mjs";
 import { tiktok } from "./lib/sources/tiktok.mjs";
 import { planAsec, contenusParTache } from "./lib/emission.mjs";
-import { appelerModele } from "./lib/openrouter.mjs";
+import { appelerTache } from "./lib/modeles.mjs";
 import { construireMessages, decouperVideo } from "./lib/entrees.mjs";
 import { schemaT2, promptT2 } from "./lib/taches.mjs";
 import { emettreTache, transcrire, framesT3 } from "./lib/runner.mjs";
@@ -835,8 +835,8 @@ async function testApi({ cles }) {
   for (const e of essais) {
     const messages = construireMessages(promptT2, "Transcription 0–3 s : (test)", e.medias);
     try {
-      const r = await appelerModele({
-        cle: cles.openrouter, modele: e.modele, messages, schema: schemaT2, schemaNom: "t2",
+      const r = await appelerTache("banc-medias", {
+        modele: e.modele, messages, schema: schemaT2, schemaNom: "t2",
         maxSortie: 800, flex: e.flex, reasoning: !!e.reasoning, essaisMax: 2,
         provider: e.vertex ? { order: ["google-vertex"], allow_fallbacks: false } : undefined,
       });

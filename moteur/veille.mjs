@@ -22,12 +22,13 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
 import { analyserPub } from "./lib/analyse.mjs";
-import { coutClaude, creerBudget, estimerAnalyse, journaliserCouts, usd } from "./lib/budget-veille.mjs";
+import { creerBudget, estimerAnalyse, journaliserCouts, usd } from "./lib/budget-veille.mjs";
 import { collecter } from "./lib/collecte-veille.mjs";
 import { chargerEnv, lireConfig } from "./lib/config-veille.mjs";
 import { ecrireFiche, produirePlanche } from "./lib/fiche.mjs";
 import { absoudre, estDue, ouvrirHistorique } from "./lib/historique.mjs";
 import { lireMesTests } from "./lib/mestests.mjs";
+import { reglageTache } from "./lib/modeles.mjs";
 import { ouvrirMotsCles } from "./lib/motscles.mjs";
 import { extraireParoles } from "./lib/paroles.mjs";
 import { trierPertinence } from "./lib/pertinence.mjs";
@@ -260,15 +261,12 @@ const aTrier = config.selection.filtrePertinence ? groupes.filter((g) => !triDe(
 const estimationTri = aTrier.length * config.couts.estimationsUsd.triParMessage;
 
 if (aTrier.length && !sansTri) {
-  if (!cles.anthropic) throw new Error("ANTHROPIC_API_KEY absent du .env (ou lance avec --sans-analyse)");
-  console.log(`\nTri de ${aTrier.length} messages (${config.analyse.modeleTri})…`);
-  const { decisions, usages } = await trierPertinence({
+  console.log(`\nTri de ${aTrier.length} messages (${reglageTache("pertinence").modele})…`);
+  const { decisions, coutUsd } = await trierPertinence({
     messages: aTrier.map((g) => ({ annonceur: g.annonceur, texte: g.representante.texte || g.representante.titre })),
-    modele: config.analyse.modeleTri,
-    cleApi: cles.anthropic,
     consigne: veilleCompte.pertinence.consigne,
   });
-  couts.tri = usages.reduce((s, u) => s + coutClaude(u.usage, u.modele, config.couts), 0);
+  couts.tri = coutUsd;
   budget.ajouter("claude", couts.tri);
   aTrier.forEach((g, i) => historique.noterTri(g, { ...decisions[i], critere: CRITERE_VERSION, date }));
   historique.sauver();
@@ -420,7 +418,7 @@ if (dryRun || options["collecte-seule"]) {
 
 // ─── 4. Analyse ────────────────────────────────────────────────────────────────────────────
 
-if (!sansAnalyse && !cles.anthropic) throw new Error("ANTHROPIC_API_KEY absent du .env (ou lance avec --sans-analyse)");
+if (!sansAnalyse && reglageTache("analyse").canal === "api-anthropic" && !cles.anthropic) throw new Error("ANTHROPIC_API_KEY absent du .env (ou lance avec --sans-analyse)");
 
 const archiveTiktok = join(DOSSIER, "archives", "tiktok", date);
 const surApify = (url) => /api\.apify\.com/.test(url ?? "");
@@ -477,11 +475,10 @@ for (const { source, aAnalyser } of parSource.values()) {
       if (mesures?.transcription) budget.ajouter("groq", (mesures.duree_s / 3600) * config.couts.groqUsdParHeure);
       if (!mesures && !images?.length && pub.imageUrl) image = await telechargerImage(pub.imageUrl).catch(() => null);
 
-      const { analyse, usage } = await analyserPub({
+      const { analyse, coutUsd: cout } = await analyserPub({
         pub, groupe: g, mesures, image, images,
-        reglages: config.analyse, cleApi: cles.anthropic, libelleSource: source.libelle, niche: veilleCompte.niche, angles: veilleCompte.angles,
+        reglages: config.analyse, libelleSource: source.libelle, niche: veilleCompte.niche, angles: veilleCompte.angles,
       });
-      const cout = coutClaude(usage, config.analyse.modele, config.couts);
       budget.ajouter("claude", cout);
       g.analyse = analyse;
       if (mesures) {
@@ -518,8 +515,7 @@ for (const { source, aAnalyser } of parSource.values()) {
     for (const g of analysees) {
       const commentaires = parPost.get(g.representante.id) ?? [];
       try {
-        const { paroles, rejetees, usage } = await extraireParoles({ commentaires, modele: config.analyse.modeleTri, cleApi: cles.anthropic, niche: veilleCompte.niche });
-        const cout = coutClaude(usage, config.analyse.modeleTri, config.couts);
+        const { paroles, rejetees, coutUsd: cout } = await extraireParoles({ commentaires, niche: veilleCompte.niche });
         couts.paroles += cout;
         budget.ajouter("claude", cout);
         g.paroles = paroles;

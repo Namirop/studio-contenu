@@ -1,18 +1,17 @@
 // lib/pertinence.mjs
 // Tri de tous les messages collectés, en un appel par lot de 50 : pertinent ou non pour la
-// veille, et langue du texte. Texte seul, modèle léger (Haiku).
+// veille, et langue du texte. Texte seul, tâche « pertinence » de modeles.json.
 //
 // Le critère de pertinence est une donnée du compte (comptes/<compte>/veille.yaml, section pertinence) : le code
 // n'en porte que l'enveloppe (numérotation, langue). Sa `version` change à chaque révision : les verdicts rendus
 // sous une version précédente sont ignorés et les messages retriés.
 
-import Anthropic from "@anthropic-ai/sdk";
-import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 
-import { optionsRepli } from "./analyse.mjs";
+import { appelerTache } from "./modeles.mjs";
 
 const TAILLE_LOT = 50;
+const LEGENDE_MAX = 2000;
 
 const Tri = z.object({
   resultats: z.array(
@@ -27,39 +26,27 @@ const Tri = z.object({
 const ENVELOPPE = "Pour chaque message numéroté, donne aussi la langue de son texte.";
 
 /**
- * `messages` : [{ annonceur, texte }]. Rend `{ decisions: [{ pertinent, langue }], usages }` dans
+ * `messages` : [{ annonceur, texte }]. Rend `{ decisions: [{ pertinent, langue }], coutUsd }` dans
  * le même ordre. Un message oublié par le modèle est gardé, langue inconnue : mieux vaut une ligne
  * de trop qu'un angle manqué.
  */
-export async function trierPertinence({ messages, modele, cleApi, consigne }) {
+export async function trierPertinence({ messages, consigne }) {
   if (!consigne?.trim()) throw new Error("tri de pertinence sans consigne : section pertinence de veille.yaml absente");
-  const client = new Anthropic({ apiKey: cleApi, maxRetries: 4 });
   const decisions = [];
-  const usages = [];
+  const couts = [];
   for (let debut = 0; debut < messages.length; debut += TAILLE_LOT) {
     const lot = messages.slice(debut, debut + TAILLE_LOT);
     const liste = lot
       // Coupe par caractère, pas par unité UTF-16 : un emoji coupé en deux rend le JSON invalide.
-      .map((m, n) => `${n}. [${m.annonceur}] ${Array.from((m.texte || "(sans texte)").replace(/\s+/g, " ")).slice(0, 300).join("")}`)
+      .map((m, n) => `${n}. [${m.annonceur}] ${Array.from((m.texte || "(sans texte)").replace(/\s+/g, " ")).slice(0, LEGENDE_MAX).join("")}`)
       .join("\n");
-    const repli = optionsRepli(modele);
-    const reponse = await client.messages.parse(
-      {
-        model: modele,
-        max_tokens: 8000,
-        output_config: { format: zodOutputFormat(Tri) },
-        messages: [{ role: "user", content: `${consigne.trim()}\n\n${ENVELOPPE}\n\n${liste}` }],
-        ...repli.corps,
-      },
-      repli.requete,
-    );
-    if (!reponse.parsed_output) throw new Error(`tri de pertinence invalide (${reponse.stop_reason})`);
-    usages.push({ modele, usage: reponse.usage });
-    const parN = new Map(reponse.parsed_output.resultats.map((r) => [r.n, r]));
+    const r = await appelerTache("pertinence", { consigne: `${consigne.trim()}\n\n${ENVELOPPE}\n\n${liste}`, schema: Tri, schemaNom: "tri", maxSortie: 8000 });
+    couts.push(r.coutUsd);
+    const parN = new Map(r.resultat.resultats.map((r) => [r.n, r]));
     lot.forEach((_, n) => {
-      const r = parN.get(n);
-      decisions.push({ pertinent: r?.pertinent ?? true, langue: r?.langue?.toLowerCase() ?? "xx" });
+      const d = parN.get(n);
+      decisions.push({ pertinent: d?.pertinent ?? true, langue: d?.langue?.toLowerCase() ?? "xx" });
     });
   }
-  return { decisions, usages };
+  return { decisions, coutUsd: couts.reduce((s, c) => s + c, 0) };
 }

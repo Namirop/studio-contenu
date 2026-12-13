@@ -16,7 +16,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from "node:path";
 import { z } from "zod";
 
-import { appelerModele } from "./openrouter.mjs";
+import { appelerTache, reglageTache } from "./modeles.mjs";
 import { MODELES } from "./taches.mjs";
 import { construireMessages, partImage, partVideo } from "./entrees.mjs";
 import { creerCache } from "./cache.mjs";
@@ -149,7 +149,7 @@ export async function niveau2({ dataDir, config, cles, budget }) {
     try {
       let valeur = cache.lire(cle), cout = 0;
       if (!valeur) {
-        const r = await appelerModele({ cle: cles.openrouter, modele: MODELES.QWEN_VL.modele, messages: construireMessages(promptNiveau2, `Légende : ${sansSurrogats((c.texte || "").slice(0, 300))}`, images.map((chemin) => ({ type: "image", chemin }))), schema: schemaNiveau2, schemaNom: "niveau2_format", maxSortie: 400, retryFormat: 2 });
+        const r = await appelerTache("format-niveau2", { messages: construireMessages(promptNiveau2, `Légende : ${sansSurrogats((c.texte || "").slice(0, 300))}`, images.map((chemin) => ({ type: "image", chemin }))), schema: schemaNiveau2, schemaNom: "niveau2_format", maxSortie: 400, retryFormat: 2 });
         valeur = r.valeur; cout = r.coutUsd ?? 0;
         budget.ajouter("modeles", cout);
         cache.ecrire(cle, valeur, cout);
@@ -237,8 +237,7 @@ export async function classerFormat({ dataDir, cles, budget, grille, niche, dige
     const lot = restants.slice(i, i + 12);
     if (!budget.peutPoste("modeles", 0.08)) break;
     try {
-      const r = await appelerModele({
-        cle: cles.openrouter, modele: MODELES.GEMINI_FLASH.modele, flex: true, reasoning: true,
+      const r = await appelerTache("format-passe2", {
         messages: [{ role: "system", content: prompt }, { role: "user", content: `Vidéos :\n${lot.map((d, k) => `${k}. ${d.texte}`).join("\n")}` }],
         schema, schemaNom: "passe2_format", maxSortie: 12000, essaisMax: 3, retryFormat: 2,
       });
@@ -362,7 +361,7 @@ export async function niveau3({ dataDir, config, cles, budget, ids = null, cotes
       let valeur = cache.lire(cle), cout = 0;
       if (!valeur) {
         const messages = [{ role: "system", content: promptNiveau3Format }, { role: "user", content: [{ type: "text", text: `Légende : ${sansSurrogats((c.texte || "").slice(0, 300))}` }, partVideo(videoReduite(dataDir, c.id))] }];
-        const r = await appelerModele({ cle: cles.openrouter, modele: MODELES.QWEN_OMNI.modele, messages, schema: schemaNiveau3Format, schemaNom: "niveau3_format", maxSortie: 8000, essaisMax: 3, retryFormat: 2 });
+        const r = await appelerTache("format-niveau3", { messages, schema: schemaNiveau3Format, schemaNom: "niveau3_format", maxSortie: 8000, essaisMax: 3, retryFormat: 2 });
         valeur = r.valeur; cout = r.coutUsd ?? 0;
         budget.ajouter("modeles", cout);
         cache.ecrire(cle, valeur, cout);
@@ -418,7 +417,7 @@ export async function commentaires({ dataDir, config, veilleConfig, cles, budget
       let valeur = cache.lire(cle), cout = 0;
       if (!valeur) {
         const texte = sansSurrogats(`Commentaires (index. texte [likes]) :\n${liste.map((x, i) => `${i}. ${(x.texte ?? "").replace(/\s+/g, " ").slice(0, 300)} [${x.likes ?? 0}]`).join("\n")}`);
-        const r = await appelerModele({ cle: cles.openrouter, modele: MODELES.GEMINI_FLASH.modele, flex: true, reasoning: true, messages: construireMessages(promptT4Format, texte), schema: schemaT4Format, schemaNom: "t4_format", maxSortie: 5000, essaisMax: 3, retryFormat: 2 });
+        const r = await appelerTache("format-commentaires", { messages: construireMessages(promptT4Format, texte), schema: schemaT4Format, schemaNom: "t4_format", maxSortie: 5000, essaisMax: 3, retryFormat: 2 });
         valeur = r.valeur; cout = r.coutUsd ?? 0;
         budget.ajouter("modeles", cout);
         cache.ecrire(cle, valeur, cout);
@@ -503,12 +502,12 @@ export async function fiches({ dataDir, config, cles, budget }) {
       `Sons utilisés (métadonnées) : ${musiques.join(" ; ")}\nTranscription d'une vidéo réussie :\n${transcription.slice(0, 2500)}`,
     );
     const medias = [...(avatar ? [avatar] : []), ...imgs.slice(0, 6)].map((chemin) => ({ type: "image", chemin }));
-    const cle = { contenu: `fiche:${x.compte}:${choix.map((e) => e.id).join(",")}`, modele: "anthropic/claude-sonnet-5.5", mode: "format-fiche", versionPrompt: "1" };
+    const cle = { contenu: `fiche:${x.compte}:${choix.map((e) => e.id).join(",")}`, modele: reglageTache("format-fiche").modele, mode: "format-fiche", versionPrompt: "1" };
     try {
       let valeur = cache.lire(cle), cout = 0;
       if (!valeur) {
         if (!budget.peutPoste("modeles", 0.2)) { journal.push({ compte: x.compte, statut: "budget" }); break; }
-        const r = await appelerModele({ cle: cles.openrouter, modele: "anthropic/claude-sonnet-5.5", reasoning: true, messages: construireMessages(promptFiche, texte, medias), schema: schemaFiche, schemaNom: "fiche_identite", maxSortie: 6000, essaisMax: 2, retryFormat: 1 });
+        const r = await appelerTache("format-fiche", { messages: construireMessages(promptFiche, texte, medias), schema: schemaFiche, schemaNom: "fiche_identite", maxSortie: 6000, essaisMax: 2, retryFormat: 1 });
         valeur = r.valeur; cout = r.coutUsd ?? 0;
         budget.ajouter("modeles", cout);
         cache.ecrire(cle, valeur, cout);
@@ -569,7 +568,7 @@ export async function monetisation({ dataDir, config, cles, budget }) {
     try {
       let valeur = cache.lire(cle), cout = 0;
       if (!valeur) {
-        const res = await appelerModele({ cle: cles.openrouter, modele: MODELES.LUNA.modele, messages: construireMessages(promptMonetisation, texte), schema: schemaMonetisation, schemaNom: "monetisation", maxSortie: 400, retryFormat: 2 });
+        const res = await appelerTache("format-monetisation", { messages: construireMessages(promptMonetisation, texte), schema: schemaMonetisation, schemaNom: "monetisation", maxSortie: 400, retryFormat: 2 });
         valeur = res.valeur; cout = res.coutUsd ?? 0;
         budget.ajouter("modeles", cout);
         cache.ecrire(cle, valeur, cout);
@@ -610,11 +609,11 @@ export async function communs({ dataDir, config, cles, budget }) {
   const { comptes, n1 } = chargerProjet(dataDir, config);
   const lignes = comptes.flatMap((x) => x.contenus.map((c) => `${c.id} | ${x.compte} | ${sansSurrogats(n1[c.id]?.sujet ?? "")}`));
   const cache = creerCache(dataDir);
-  const cle = { contenu: `communs:${lignes.length}`, modele: "anthropic/claude-sonnet-5.5", mode: "format-communs", versionPrompt: "1" };
+  const cle = { contenu: `communs:${lignes.length}`, modele: reglageTache("format-communs").modele, mode: "format-communs", versionPrompt: "1" };
   let valeur = cache.lire(cle), cout = 0;
   if (!valeur) {
     if (!budget.peutPoste("modeles", 0.3)) throw new Error("budget OpenRouter insuffisant pour les sujets communs");
-    const r = await appelerModele({ cle: cles.openrouter, modele: "anthropic/claude-sonnet-5.5", reasoning: true, messages: construireMessages(promptCommuns, lignes.join("\n")), schema: schemaCommuns, schemaNom: "sujets_communs", maxSortie: 12000, essaisMax: 2, retryFormat: 1 });
+    const r = await appelerTache("format-communs", { messages: construireMessages(promptCommuns, lignes.join("\n")), schema: schemaCommuns, schemaNom: "sujets_communs", maxSortie: 12000, essaisMax: 2, retryFormat: 1 });
     valeur = r.valeur; cout = r.coutUsd ?? 0;
     budget.ajouter("modeles", cout);
     cache.ecrire(cle, valeur, cout);

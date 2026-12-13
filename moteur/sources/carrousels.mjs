@@ -21,7 +21,7 @@ import { lireCompte } from "../lib/compte.mjs";
 import { clesApify, creditApify, creerGestionnaireCles } from "../lib/apify-cles.mjs";
 import { coutRun, lancerRun } from "../lib/apify.mjs";
 import { chargerEnv } from "../lib/config-veille.mjs";
-import { appelerModele } from "../lib/openrouter.mjs";
+import { appelerTache, reglageTache } from "../lib/modeles.mjs";
 import { depuisTiktok, mediane } from "../lib/sources/tiktok.mjs";
 import { clesValides } from "./nos-posts.mjs";
 
@@ -40,7 +40,6 @@ const Veille = z.object({
     max_par_compte: z.number().int().min(1).max(200),
     seuil_gagnant: z.number().positive(),
     commentaires: z.object({ posts: z.number().int().min(0), par_post: z.number().int().min(1).max(100) }),
-    modele_vision: z.string().min(1),
   }),
 }).passthrough();
 
@@ -100,7 +99,7 @@ export function estimerRejeu(veille) {
   const postes = [
     { poste: "collecte des posts (clockworks, filtre 60 j)", detail: `${recherches.length} comptes × ${veille.max_par_compte} posts au plus`, usd: recherches.reduce((s, r) => s + carrousels.coutMax(r), 0) },
     { poste: "téléchargement des slides", detail: "liens rendus par la collecte", usd: 0 },
-    { poste: `lecture par vision (${veille.modele_vision}, OpenRouter)`, detail: `${posts} carrousels au plus`, usd: posts * PRIX.visionParCarrousel },
+    { poste: `lecture par vision (${reglageTache("carrousels-lecture").modele}, ${reglageTache("carrousels-lecture").canal})`, detail: `${posts} carrousels au plus`, usd: posts * PRIX.visionParCarrousel },
     { poste: "commentaires (scrapeforge)", detail: `${veille.commentaires.posts} posts × ${veille.commentaires.par_post} commentaires`, usd: veille.commentaires.posts * veille.commentaires.par_post * PRIX.commentaire + PRIX.run },
     { poste: "rapport (claude -p, abonnement)", detail: "synthèse et comparaison au 12/10", usd: 0 },
   ];
@@ -163,13 +162,13 @@ async function telechargerSlides(bruts, dossier) {
 
 const jpegReduit = (f) => execFileSync("ffmpeg", ["-v", "error", "-i", f, "-vf", "scale='min(720,iw)':-2", "-q:v", "5", "-f", "image2pipe", "-vcodec", "mjpeg", "-"], { maxBuffer: 20e6 });
 
-async function lireParVision(post, dossierImages, { cle, modele }) {
+async function lireParVision(post, dossierImages) {
   const dir = join(dossierImages, post.annonceur.slice(1), post.id);
   const imgs = existsSync(dir) ? readdirSync(dir).filter((f) => /^\d+\.jpg$/.test(f)).sort().slice(0, 20) : [];
   if (!imgs.length) return null;
   const contenu = [{ type: "text", text: `${CONSIGNE_VISION}\nLégende du post : ${post.texte.slice(0, 400)}` }];
   for (const f of imgs) contenu.push({ type: "image_url", image_url: { url: `data:image/jpeg;base64,${jpegReduit(join(dir, f)).toString("base64")}` } });
-  return appelerModele({ cle, modele, messages: [{ role: "user", content: contenu }], schema: SchemaLecture, maxSortie: 4000, retryFormat: 1 });
+  return appelerTache("carrousels-lecture", { messages: [{ role: "user", content: contenu }], schema: SchemaLecture, maxSortie: 4000, retryFormat: 1 });
 }
 
 /**
@@ -221,7 +220,7 @@ export async function rejouer({ compte = "kairn", dryRun = true, aujourdhui = ne
       else {
         if (depense + PRIX.visionParCarrousel > plafond) { console.log("  plafond atteint : lecture arrêtée"); file.length = 0; return; }
         try {
-          const r = await lireParVision(p, join(dossier, "images"), { cle, modele: veille.modele_vision });
+          const r = await lireParVision(p, join(dossier, "images"));
           if (r) {
             depense += r.coutUsd ?? PRIX.visionParCarrousel;
             p.lecture = { modele: r.modele, coutUsd: r.coutUsd, ...r.valeur };

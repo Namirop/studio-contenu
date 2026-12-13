@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { join } from "node:path";
 import { z } from "zod";
 
-import { appelerModele } from "./openrouter.mjs";
+import { appelerTache } from "./modeles.mjs";
 import { MODELES } from "./taches.mjs";
 import { chargerNiveau1, chargerPiloteCompte, createursRetenus } from "./pilote.mjs";
 import { enNicheN1 } from "./arret-a.mjs";
@@ -114,8 +114,8 @@ export function digestPasse2(dataDir, config) {
 async function classerLot({ cle, modele, reasoning, digests, grille, niche, budget }) {
   const schema = schemaPasse2(grille);
   const parIndex = digests.map((d, i) => `${i}. ${d.texte}`).join("\n");
-  const r = await appelerModele({
-    cle, modele, reasoning,
+  const r = await appelerTache("banc-passe2", {
+    modele, reasoning,
     messages: [
       { role: "system", content: promptPasse2(niche, grille) },
       { role: "user", content: `Contenus :\n${parIndex}` },

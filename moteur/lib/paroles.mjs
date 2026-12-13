@@ -3,11 +3,9 @@
 // de douleur, les solutions essayées puis abandonnées, et les questions. Des citations exactes,
 // jamais de résumé : toute citation introuvable mot pour mot dans les commentaires est rejetée.
 
-import Anthropic from "@anthropic-ai/sdk";
-import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 
-import { optionsRepli } from "./analyse.mjs";
+import { appelerTache } from "./modeles.mjs";
 
 const Paroles = z.object({
   douleurs: z.array(z.object({ citation: z.string() })),
@@ -39,27 +37,14 @@ export function verifierCitations(extraits, commentaires) {
   };
 }
 
-/** Un appel par vidéo. Rend `{ paroles, rejetees, usage }`. */
-export async function extraireParoles({ commentaires, modele, cleApi, niche }) {
-  if (!commentaires.length) return { paroles: { douleurs: [], abandons: [], questions: [] }, rejetees: 0, usage: null };
-  const client = new Anthropic({ apiKey: cleApi, maxRetries: 4 });
+/** Un appel par vidéo. Rend `{ paroles, rejetees, coutUsd }`. */
+export async function extraireParoles({ commentaires, niche }) {
+  if (!commentaires.length) return { paroles: { douleurs: [], abandons: [], questions: [] }, rejetees: 0, coutUsd: 0 };
   const liste = commentaires
     .map((c, n) => `${n + 1}. (${c.diggCount ?? 0} likes) ${String(c.text).replace(/\s+/g, " ")}`)
     .join("\n");
-  const repli = optionsRepli(modele);
-  const reponse = await client.messages.parse(
-    {
-      model: modele,
-      max_tokens: 4000,
-      output_config: { format: zodOutputFormat(Paroles) },
-      messages: [{ role: "user", content: `${consigneParoles(niche)}\n\n${liste}` }],
-      ...repli.corps,
-    },
-    repli.requete,
-  );
-  if (!reponse.parsed_output) throw new Error(`extraction des commentaires invalide (${reponse.stop_reason})`);
-  const brut = reponse.parsed_output;
+  const { resultat: brut, coutUsd } = await appelerTache("paroles", { consigne: `${consigneParoles(niche)}\n\n${liste}`, schema: Paroles, schemaNom: "paroles", maxSortie: 4000 });
   const paroles = verifierCitations(brut, commentaires);
   const total = (p) => p.douleurs.length + p.abandons.length + p.questions.length;
-  return { paroles, rejetees: total(brut) - total(paroles), usage: reponse.usage };
+  return { paroles, rejetees: total(brut) - total(paroles), coutUsd };
 }

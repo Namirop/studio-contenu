@@ -4,9 +4,9 @@
 // L'outil extrait ce que le contenu fait ; il n'écrit rien pour le compte. Domaine et angles sont des données du
 // compte (comptes/<compte>/veille.yaml, sections niche et angles), passées à chaque appel.
 
-import Anthropic from "@anthropic-ai/sdk";
-import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
+
+import { appelerTache } from "./modeles.mjs";
 
 export const FORMATS_VIDEO = {
   face_camera: "Face caméra",
@@ -112,29 +112,14 @@ ${Object.entries(angles)
 
 Pour une vidéo, tu reçois les images des premières secondes (haute résolution, horodatées), une image par plan sur la vidéo entière, la transcription quand elle existe et des mesures déjà faites. Ne décris que ce qui est visible ou audible dans ces éléments.`;
 
-let client = null;
-
-/**
- * Repli côté serveur si le modèle décline : documenté pour Opus 5 et Fable, où des classifieurs
- * peuvent refuser une requête. Rien à envoyer pour les autres modèles.
- */
-export function optionsRepli(modele) {
-  if (!/^claude-(opus-5|fable-5)/.test(modele)) return { corps: {}, requete: undefined };
-  return {
-    corps: { fallbacks: "default" },
-    requete: { headers: { "anthropic-beta": "server-side-fallback-2026-07-01" } },
-  };
-}
-
 /**
  * Analyse une pub. `mesures` : sortie de mesurerVideo, ou null. `image` : image statique, ou null.
- * Rend `{ analyse, usage }` ; lève une erreur si le modèle refuse ou si la sortie est invalide.
+ * Rend `{ analyse, coutUsd }` ; lève une erreur si le modèle refuse ou si la sortie est invalide.
  */
-export async function analyserPub({ pub, groupe, mesures, image, images, reglages, cleApi, libelleSource, niche, angles }) {
+export async function analyserPub({ pub, groupe, mesures, image, images, reglages, libelleSource, niche, angles }) {
   const { Analyse, AnalyseTiktok } = schemasAnalyse(angles);
   const systeme = systemeAnalyse(niche.domaine, angles);
   const organique = pub.source === "tiktok_organique";
-  client ??= new Anthropic({ apiKey: cleApi, maxRetries: 4 });
 
   const contenu = [];
   const texte = [
@@ -184,34 +169,11 @@ export async function analyserPub({ pub, groupe, mesures, image, images, reglage
   }
   contenu.push({ type: "text", text: texte.join("\n") });
 
-  const repli = optionsRepli(reglages.modele);
-  const requete = {
-    model: reglages.modele,
-    max_tokens: 16000,
-    system: organique ? `${systeme}
-${CONSIGNE_TIKTOK}` : systeme,
-    output_config: { effort: reglages.effort, format: zodOutputFormat(organique ? AnalyseTiktok : Analyse) },
+  // Il arrive que le modèle rende un angle hors liste : un second essai suffit en général.
+  const r = await appelerTache("analyse", {
+    systeme: organique ? `${systeme}\n${CONSIGNE_TIKTOK}` : systeme,
     messages: [{ role: "user", content: contenu }],
-    ...repli.corps,
-  };
-
-  // La sortie structurée ne contraint pas toujours les listes fermées : il arrive que le modèle
-  // rende un angle hors liste. Le SDK le refuse à la validation ; un second essai suffit en général.
-  for (let essai = 1; ; essai++) {
-    let reponse;
-    try {
-      reponse = await client.messages.parse(requete, repli.requete);
-    } catch (erreur) {
-      if (essai < 2 && /parse structured output/i.test(erreur.message)) continue;
-      throw erreur;
-    }
-    if (reponse.stop_reason === "refusal") {
-      throw new Error(`refus du modèle (${reponse.stop_details?.category ?? "sans catégorie"})`);
-    }
-    if (reponse.stop_reason === "max_tokens" || !reponse.parsed_output) {
-      if (essai < 2) continue;
-      throw new Error(`sortie invalide (stop_reason : ${reponse.stop_reason})`);
-    }
-    return { analyse: reponse.parsed_output, usage: reponse.usage, modele: reponse.model, essais: essai };
-  }
+    schema: organique ? AnalyseTiktok : Analyse, schemaNom: "analyse", maxSortie: 16000, effort: reglages.effort, essaisSortie: 2,
+  });
+  return { analyse: r.resultat, coutUsd: r.coutUsd, modele: r.modele };
 }

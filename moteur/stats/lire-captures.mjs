@@ -15,7 +15,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSy
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { RACINE_STUDIO, cheminsCompte } from "../lib/chemins.mjs";
-import { appelCli } from "../lib/claude-cli.mjs";
+import { appelerTache } from "../lib/modeles.mjs";
 import { lireCompte } from "../lib/compte.mjs";
 import { ajouterPosts, ajouterReleves, idDepuisUrl, infosSortie, lireRegistre, lireReleves, prochainId } from "./registre.mjs";
 import { isoParis, versIso } from "./posts.mjs";
@@ -61,12 +61,12 @@ Recopie UNIQUEMENT les valeurs écrites à l'écran ; mets null tout ce qui n'es
 - genre : Gender (Male, Female, Other tels qu'affichés) ; age : tranches telles qu'affichées ; pays : Locations.`;
 
 /** Lit une image : copie dans un dossier temporaire, claude -p avec l'outil Read et le schéma. */
-export async function lireImage(chemin, { appel = appelCli } = {}) {
+export async function lireImage(chemin, { appel = null } = {}) {
   const d = mkdtempSync(join(tmpdir(), "capture-"));
   try {
     const nom = `capture${chemin.toLowerCase().endsWith(".png") ? ".png" : ".jpg"}`;
     copyFileSync(chemin, join(d, nom));
-    const r = await appel({ consigne: CONSIGNE(nom), modele: MODELE, schema: SCHEMA, outils: ["Read"], cwd: d, delaiMs: 300_000 });
+    const r = await appelerTache("captures", { consigne: CONSIGNE(nom), schema: SCHEMA, fichiers: { dossier: d, noms: [nom] }, delaiMs: 300_000 }, { simuler: appel });
     return { fichier: basename(chemin), ...r.resultat };
   } finally {
     rmSync(d, { recursive: true, force: true });

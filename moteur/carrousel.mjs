@@ -17,12 +17,12 @@
 import { readFileSync, existsSync, mkdirSync, copyFileSync } from "node:fs";
 import { join, dirname, extname } from "node:path";
 import { fileURLToPath } from "node:url";
-import Anthropic from "@anthropic-ai/sdk";
 
 import { lireConfig, chargerEnv } from "./carrousels/config.mjs";
 import { creerBudget, usd } from "./carrousels/budget.mjs";
 import { sansImage, validerCarrousel } from "./carrousels/gabarit.mjs";
 import { cliDisponible } from "./lib/claude-cli.mjs";
+import { estPayante } from "./lib/modeles.mjs";
 import { cibleDuCompte, imagesAEviter } from "./lib/compte.mjs";
 import { lireLangue, verifierType } from "./carrousels/langue.mjs";
 import { redigerCarrousel, consignesImages, insererAvantHashtags, nombreSlides, separateur, POSITIONS_PRODUIT } from "./carrousels/redaction.mjs";
@@ -63,22 +63,16 @@ function parserArgs(argv) {
 
 const err = (msg) => { console.error(`Erreur : ${msg}`); process.exit(1); };
 
-// --- Contexte partagé (clés, client, budget) ---------------------------------------------------
+// --- Contexte partagé (clés, budget) ---------------------------------------------------
 function contexte({ dryRun = false } = {}) {
   const config = lireConfig(join(RACINE, "carrousels")); // config.json des carrousels (modèles, images, coûts)
   const cles = chargerEnv(RACINE);
-  const prix = config.couts.claude;
   const budget = creerBudget(config.couts.plafondUsdParCarrousel);
-  // claude -p sur l'abonnement quand la config le demande et que la CLI est là ; l'API en secours, si la clé existe.
-  const cli = { redaction: config.moteur.redaction === "cli" && cliDisponible(), classement: config.moteur.classement === "cli" && cliDisponible() };
+  // Canal de chaque tâche : moteur/modeles.json. claude -p ne coûte rien ; un canal payant est chiffré et plafonné.
   const e = config.couts.estimationsUsd;
-  const estimations = { redaction: cli.redaction ? 0 : e.redaction, classementParSlide: cli.classement ? 0 : e.classementParSlide };
-  let client = null;
-  if (!dryRun) {
-    if (cles.anthropic) client = new Anthropic({ apiKey: cles.anthropic });
-    else if (!(cli.redaction && cli.classement)) err("ANTHROPIC_API_KEY absente (.env (racine du studio)) et claude -p indisponible. Nécessaire hors --dry-run.");
-  }
-  return { racine: RACINE, config, cles, prix, budget, client, cli, estimations };
+  const estimations = { redaction: estPayante("carrousel-redaction") ? e.redaction : 0, classementParSlide: estPayante("carrousel-classement") ? e.classementParSlide : 0 };
+  if (!dryRun && !cliDisponible() && ["carrousel-redaction", "carrousel-classement"].some((t) => !estPayante(t))) err("claude -p introuvable (CLAUDE_EXE ou PATH) : modeles.json le demande pour les carrousels.");
+  return { racine: RACINE, config, cles, budget, estimations };
 }
 
 // Images générées par IA : exclues des banques (règle du type science, appliquée partout).

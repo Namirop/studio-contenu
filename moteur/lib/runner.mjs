@@ -7,7 +7,8 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { appelerModele, ErreurFormat, ErreurIndispo } from "./openrouter.mjs";
+import { appelerTache } from "./modeles.mjs";
+import { ErreurFormat, ErreurIndispo } from "./openrouter.mjs";
 import { construireMessages, decouperVideo } from "./entrees.mjs";
 import { analyser } from "./extraction.mjs";
 import { taches } from "./taches.mjs";
@@ -194,7 +195,7 @@ export async function emettreTache({ tache, contenus, ctx, cle, budget, disjonct
           return journal;
         }
         try {
-          const r = await appelerModele({ cle, modele: c.modele, messages, schema: t.schema, schemaNom: t.schemaNom, maxSortie, flex: c.flex, reasoning: c.reasoning, retryFormat: 2 });
+          const r = await appelerTache("banc-candidats", { modele: c.modele, messages, schema: t.schema, schemaNom: t.schemaNom, maxSortie, flex: c.flex, reasoning: c.reasoning, retryFormat: 2 });
           const cout = r.coutUsd ?? 0;
           budget.ajouter("modeles", cout);
           cumulCol += cout;

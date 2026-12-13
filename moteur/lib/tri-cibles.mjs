@@ -5,12 +5,11 @@
 // langues : la consigne décrit les publics dans la langue du lot. Utilisé par le banc d'essai des mots-clés
 // (outils/banc-motscles.mjs) et par la découverte quotidienne (sources/decouverte.mjs).
 
-import { appelCli } from "./claude-cli.mjs";
+import { appelerTache } from "./modeles.mjs";
 
 export const AUCUNE = "aucune";
 const NOMS_LANGUES = { fr: "français", en: "anglais" };
 const TAILLE_LOT = 25;
-const MODELE = "claude-haiku-4-5";
 
 /** Consigne système du tri pour une langue. `cibles` : section cibles de compte.yaml. Pur. */
 export function consigneTri({ cibles, langue, exclusions, consignesCibles = {} }) {
@@ -39,9 +38,9 @@ export function lotsParLangue(contenus, taille = TAILLE_LOT) {
 
 /**
  * Range `contenus` ({ id, annonceur, texte, langue }) par cible. Rend { id: cible }. `surLot(partiel)` est appelé
- * après chaque lot (sauvegarde au fil de l'eau). `appel` : appelCli, remplaçable en test.
+ * après chaque lot (sauvegarde au fil de l'eau). `appel` : canal simulé en test.
  */
-export async function trierParCible({ contenus, compte, veille, surLot = () => {}, appel = appelCli }) {
+export async function trierParCible({ contenus, compte, veille, surLot = () => {}, appel = null }) {
   const cibles = [...Object.keys(compte.cibles), AUCUNE];
   const schema = { type: "object", additionalProperties: false, required: ["resultats"], properties: { resultats: { type: "array", items: { type: "object", additionalProperties: false, required: ["n", "cible"], properties: { n: { type: "integer" }, cible: { type: "string", enum: cibles } } } } } };
   const exclusions = exclusionsDe(veille);
@@ -49,7 +48,7 @@ export async function trierParCible({ contenus, compte, veille, surLot = () => {
   for (const lot of lotsParLangue([...new Map(contenus.map((c) => [c.id, c])).values()])) {
     const consigne = lot.contenus.map((c, n) => `${n}. [@${c.annonceur.replace(/^@/, "")}] ${Array.from((c.texte || "(sans légende)").replace(/\s+/g, " ")).slice(0, 300).join("")}`).join("\n");
     const systeme = consigneTri({ cibles: compte.cibles, langue: lot.langue, exclusions, consignesCibles: veille.decouverte?.consignes_cibles });
-    const { resultat } = await appel({ systeme, consigne, modele: MODELE, schema });
+    const { resultat } = await appelerTache("tri", { systeme, consigne, schema }, { simuler: appel });
     const partiel = {};
     for (const r of resultat.resultats) if (lot.contenus[r.n]) partiel[lot.contenus[r.n].id] = r.cible;
     Object.assign(tri, partiel);

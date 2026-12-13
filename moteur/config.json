@@ -34,9 +34,7 @@
     "porteeForte": 100000
   },
   "analyse": {
-    "modele": "claude-sonnet-5",
     "effort": "medium",
-    "modeleTri": "claude-haiku-4-5",
     "maxPubsParExecution": 15
   },
   "rapport": { "lignesParAnnonceur": 3, "angleValideAnnonceurs": 3 },
@@ -57,17 +55,12 @@
       "economique": { "parPub": 0.00075, "parRun": 0.0075 },
       "officiel": { "parPub": 0.0058, "parRun": 0 }
     },
-    "claude": {
-      "claude-sonnet-5": { "entreeUsdParMTok": 2, "sortieUsdParMTok": 10 },
-      "claude-haiku-4-5": { "entreeUsdParMTok": 1, "sortieUsdParMTok": 5 },
-      "claude-opus-5": { "entreeUsdParMTok": 5, "sortieUsdParMTok": 25 }
-    },
     "groqUsdParHeure": 0.111,
     "estimationsUsd": {
       "video": 0.042,
       "image": 0.01,
       "texte": 0.008,
-      "triParMessage": 0.0003,
+      "triParMessage": 0.0006,
       "videoTiktok": 0.1,
       "carrouselTiktok": 0.04,
       "commentairesParVideo": 0.004

@@ -1,0 +1,44 @@
+{
+  "_lire": "Une ligne par tâche : le canal et le modèle. Lu par lib/modeles.mjs, seul point d'entrée des modèles. Canaux : claude-cli (claude -p, abonnement, 0 $), api-anthropic (payant, ANTHROPIC_API_KEY), openrouter (payant, MOTEUR_OPENROUTER_API_KEY). Changer de canal = changer la ligne ; aucun canal n'en remplace un autre tout seul. « appelant » : le modèle est choisi par l'appelant (comparaisons de candidats du banc).",
+  "taches": {
+    "tri": { "canal": "claude-cli", "modele": "claude-haiku-4-5" },
+    "fiche-classement": { "canal": "claude-cli", "modele": "claude-sonnet-5" },
+    "fiche-deroule": { "canal": "claude-cli", "modele": "claude-sonnet-5" },
+    "hebdo": { "canal": "claude-cli", "modele": "claude-sonnet-5" },
+    "captures": { "canal": "claude-cli", "modele": "opus" },
+    "essai": { "canal": "claude-cli", "modele": "claude-haiku-4-5" },
+    "carrousel-redaction": { "canal": "claude-cli", "modele": "claude-sonnet-5" },
+    "carrousel-classement": { "canal": "claude-cli", "modele": "claude-haiku-4-5" },
+
+    "pertinence": { "canal": "api-anthropic", "modele": "claude-haiku-4-5" },
+    "paroles": { "canal": "api-anthropic", "modele": "claude-haiku-4-5" },
+    "analyse": { "canal": "api-anthropic", "modele": "claude-sonnet-5" },
+
+    "carrousels-lecture": { "canal": "openrouter", "modele": "qwen/qwen3-vl-235b-a22b-instruct" },
+    "scripts-redaction": { "canal": "openrouter", "modele": "anthropic/claude-sonnet-5.5", "reasoning": true },
+    "scripts-controle": { "canal": "openrouter", "modele": "openai/gpt-5.6-luna" },
+    "banc-candidats": { "canal": "openrouter", "modele": "appelant" },
+    "banc-medias": { "canal": "openrouter", "modele": "appelant" },
+    "banc-prefiltre": { "canal": "openrouter", "modele": "openai/gpt-5.6-luna" },
+    "banc-couvertures": { "canal": "openrouter", "modele": "qwen/qwen3-vl-32b-instruct" },
+    "banc-niveau1": { "canal": "openrouter", "modele": "openai/gpt-5.6-luna" },
+    "banc-grille": { "canal": "openrouter", "modele": "appelant", "reasoning": true },
+    "banc-passe2": { "canal": "openrouter", "modele": "appelant" },
+    "banc-patterns": { "canal": "openrouter", "modele": "anthropic/claude-sonnet-5.5", "reasoning": true },
+    "format-niveau1": { "canal": "openrouter", "modele": "openai/gpt-5.6-luna" },
+    "format-niveau2": { "canal": "openrouter", "modele": "qwen/qwen3-vl-32b-instruct" },
+    "format-niveau3": { "canal": "openrouter", "modele": "qwen/qwen3.8-omni-flash" },
+    "format-da": { "canal": "openrouter", "modele": "appelant", "reasoning": true },
+    "format-grille": { "canal": "openrouter", "modele": "appelant", "reasoning": true },
+    "format-passe2": { "canal": "openrouter", "modele": "google/gemini-3.7-flash", "flex": true, "reasoning": true },
+    "format-commentaires": { "canal": "openrouter", "modele": "google/gemini-3.7-flash", "flex": true, "reasoning": true },
+    "format-fiche": { "canal": "openrouter", "modele": "anthropic/claude-sonnet-5.5", "reasoning": true },
+    "format-monetisation": { "canal": "openrouter", "modele": "openai/gpt-5.6-luna" },
+    "format-communs": { "canal": "openrouter", "modele": "anthropic/claude-sonnet-5.5", "reasoning": true }
+  },
+  "prixUsdParMTok": {
+    "claude-sonnet-5": { "entree": 2, "sortie": 10 },
+    "claude-haiku-4-5": { "entree": 1, "sortie": 5 },
+    "claude-opus-5": { "entree": 5, "sortie": 25 }
+  }
+}

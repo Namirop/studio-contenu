@@ -19,8 +19,7 @@ import { z } from "zod";
 
 import { tiktok, depuisTiktok } from "./sources/tiktok.mjs";
 import { creerGestionnaireCles } from "./apify-cles.mjs";
-import { appelerModele } from "./openrouter.mjs";
-import { MODELES } from "./taches.mjs";
+import { appelerTache } from "./modeles.mjs";
 import { construireMessages, partImage } from "./entrees.mjs";
 import { creerCache } from "./cache.mjs";
 import { transcrire } from "./runner.mjs";
@@ -367,7 +366,7 @@ export async function niveau1({ dataDir, config, cles, budget, racineVideo }) {
       let valeur = cache.lire(cleCache);
       let cout = 0;
       if (!valeur) {
-        const r = await appelerModele({ cle: cles.openrouter, modele: MODELES.LUNA.modele, messages: construireMessages(prompt, texte, medias), schema: schemaNiveau1Format, schemaNom: "niveau1_format", maxSortie: 900, retryFormat: 2 });
+        const r = await appelerTache("format-niveau1", { messages: construireMessages(prompt, texte, medias), schema: schemaNiveau1Format, schemaNom: "niveau1_format", maxSortie: 900, retryFormat: 2 });
         valeur = r.valeur;
         cout = r.coutUsd ?? 0;
         budget.ajouter("modeles", cout);
@@ -505,9 +504,8 @@ export async function regles({ dataDir, config, cles, budget, racineVideo }) {
         const planche = join(dataDir, "etat", `da-${compte}.jpg`);
         mkdirSync(join(dataDir, "etat"), { recursive: true });
         execFileSync("python", [join(racineVideo, "video", "planche.py"), "images", planche, ...avecImage.map((x) => x.image), "--colonnes", String(COLONNES_PLANCHE), "--largeur", "120", "--hauteur", "213"], { stdio: ["ignore", "ignore", "pipe"] });
-        const r = await appelerModele({
-          // Sonnet 5.5 (comme gemini) exige le reasoning sur OpenRouter.
-          cle: cles.openrouter, modele: config.format.daModele, flex: /gemini/.test(config.format.daModele), reasoning: true,
+        const r = await appelerTache("format-da", {
+          modele: config.format.daModele, flex: /gemini/.test(config.format.daModele),
           messages: [{ role: "system", content: promptDa(avecImage.length) }, { role: "user", content: [{ type: "text", text: `Compte ${compte}, ${avecImage.length} vidéos.` }, partImage(planche)] }],
           schema: schemaDa, schemaNom: "versions_da", maxSortie: 6000, retryFormat: 1,
         });
@@ -659,13 +657,13 @@ export async function grille({ dataDir, config, cles, budget }) {
     if (!valeur) {
       if (!budget.peutPoste("modeles", config.estimations.grille * 2)) throw new Error(`budget OpenRouter insuffisant pour la grille (reste ${usd(budget.resteFamille("openrouter"))}).`);
       try {
-        const r = await appelerModele({
-          cle: cles.openrouter, modele: config.grille.modele,
+        const r = await appelerTache("format-grille", {
+          modele: config.grille.modele,
           messages: [{ role: "system", content: promptGrilleFormat(config.niche, echantillon.length, axes) }, { role: "user", content: `Vidéos (une par ligne : id | compte | performance | format | signaux) :\n${texte}` }],
           schema: schemaGrilleFormat(axes), schemaNom: "grille_format",
           // Sonnet 5.5 sur OpenRouter exige le reasoning (comme pour la grille Kairn) ; une réponse coupée
           // (« length ») ne se règle pas en réessayant à l'identique : un seul retry de format.
-          reasoning: true, maxSortie: 24000, essaisMax: 2, retryFormat: 1,
+          maxSortie: 24000, essaisMax: 2, retryFormat: 1,
         });
         valeur = r.valeur;
         modele = r.modele;

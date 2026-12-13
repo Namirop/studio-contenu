@@ -6,8 +6,6 @@ import { join } from "node:path";
 import { z } from "zod";
 import { ENV_PARTAGE } from "../lib/chemins.mjs";
 
-const PrixModele = z.object({ entreeUsdParMTok: z.number().positive(), sortieUsdParMTok: z.number().positive() });
-
 const Config = z
   .object({
     formats: z.array(z.enum(["tiktok", "instagram"])).min(1),
@@ -18,9 +16,6 @@ const Config = z
       resultatsParSourceParRequete: z.number().int().min(1).max(30),
       orientation: z.enum(["portrait", "paysage", "carre"]),
     }),
-    // cli = claude -p sur l'abonnement (0 $) ; api = clé ANTHROPIC_API_KEY, facturée. secours : si la CLI échoue.
-    moteur: z.object({ redaction: z.enum(["cli", "api"]), classement: z.enum(["cli", "api"]), secours: z.enum(["api", "aucun"]) }),
-    modeles: z.object({ redaction: z.string().min(1), classement: z.string().min(1) }),
     redaction: z.object({
       effort: z.enum(["low", "medium", "high", "xhigh", "max"]),
       maxTokens: z.number().int().positive(),
@@ -28,7 +23,6 @@ const Config = z
     classement: z.object({ maxTokens: z.number().int().positive() }),
     couts: z.object({
       plafondUsdParCarrousel: z.number().positive(),
-      claude: z.record(z.string(), PrixModele),
       estimationsUsd: z.object({
         redaction: z.number().positive(),
         classementParSlide: z.number().positive(),
@@ -36,11 +30,6 @@ const Config = z
     }),
   })
   .superRefine((c, ctx) => {
-    for (const modele of [c.modeles.redaction, c.modeles.classement]) {
-      if (!c.couts.claude[modele]) {
-        ctx.addIssue({ code: "custom", path: ["couts", "claude"], message: `prix manquant pour ${modele}` });
-      }
-    }
     if (c.images.candidatesMin > c.images.candidatesParSlide) {
       ctx.addIssue({ code: "custom", path: ["images", "candidatesMin"], message: "candidatesMin > candidatesParSlide" });
     }

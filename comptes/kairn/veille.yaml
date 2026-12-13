@@ -19,8 +19,8 @@ carrousels:
   seuil_gagnant: 2
   # Commentaires (les plus likés) des posts au meilleur rapport vues ÷ médiane.
   commentaires: { posts: 20, par_post: 30 }
-  # Même modèle de lecture qu'au 12/10, pour que le rejeu se compare à la référence.
-  modele_vision: qwen/qwen3-vl-235b-a22b-instruct
+  # Modèle de lecture des slides : tâche « carrousels-lecture » de moteur/modeles.json (le même qu'au 12/10, pour que
+  # le rejeu se compare à la référence).
 
 # Critères « gagnant » v3, validés par Romain sur le rejeu (comptes/kairn/banc/rapports/rejeu-criteres.md).
 # Lus par moteur/sources/gagnants.mjs (lireCriteres) ; la règle est décrite dans docs/regles/gagnants.md.

@@ -11,7 +11,6 @@ import { fusionnerConfig, lireVeilleCompte } from "./veille-compte.mjs";
 
 const Pays = z.string().regex(/^[A-Z]{2}$/);
 const PrixActor = z.object({ parPub: z.number().positive(), parRun: z.number().min(0) });
-const PrixModele = z.object({ entreeUsdParMTok: z.number().positive(), sortieUsdParMTok: z.number().positive() });
 const Taux = z.number().min(0).max(1);
 
 const Config = z
@@ -73,9 +72,7 @@ const Config = z
       porteeForte: z.number().int().positive(),
     }),
     analyse: z.object({
-      modele: z.string().min(1),
       effort: z.enum(["low", "medium", "high", "xhigh", "max"]),
-      modeleTri: z.string().min(1),
       maxPubsParExecution: z.number().int().positive(),
     }),
     rapport: z.object({
@@ -97,7 +94,6 @@ const Config = z
     couts: z.object({
       plafondUsdParExecution: z.number().positive(),
       apify: z.object({ economique: PrixActor, officiel: PrixActor }),
-      claude: z.record(z.string(), PrixModele),
       groqUsdParHeure: z.number().min(0),
       // Coûts moyens mesurés par analyse (Claude + Groq), pour le dry-run.
       estimationsUsd: z.object({
@@ -149,11 +145,6 @@ const Config = z
     }),
   })
   .superRefine((c, ctx) => {
-    for (const modele of [c.analyse.modele, c.analyse.modeleTri]) {
-      if (!c.couts.claude[modele]) {
-        ctx.addIssue({ code: "custom", path: ["couts", "claude"], message: `prix manquant pour ${modele}` });
-      }
-    }
     if (!c.langues[c.tiktok.pays]) ctx.addIssue({ code: "custom", path: ["langues"], message: `langue manquante pour ${c.tiktok.pays}` });
     for (const pays of c.pays) {
       if (!c.langues[pays]) ctx.addIssue({ code: "custom", path: ["langues"], message: `langue manquante pour ${pays}` });

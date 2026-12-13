@@ -30,17 +30,6 @@ export function estimerAnalyse(format, couts, videoActive) {
   return e.texte;
 }
 
-/** Coût réel d'un appel Claude, lu dans `usage`, au prix du modèle appelé. */
-export function coutClaude(usage, modele, couts) {
-  const prix = couts.claude[modele];
-  if (!prix || !usage) return 0;
-  const entree =
-    (usage.input_tokens ?? 0) +
-    (usage.cache_creation_input_tokens ?? 0) * 1.25 +
-    (usage.cache_read_input_tokens ?? 0) * 0.1;
-  return (entree * prix.entreeUsdParMTok + (usage.output_tokens ?? 0) * prix.sortieUsdParMTok) / 1e6;
-}
-
 /** Ajoute l'exécution au journal des coûts et rend le cumul du mois en cours. */
 export function journaliserCouts(racine, { date, lignes, inscrire = true }) {
   const chemin = join(racine, "donnees", "couts.json");

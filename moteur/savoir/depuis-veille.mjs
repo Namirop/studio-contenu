@@ -14,13 +14,13 @@ import { join } from "node:path";
 import { parse } from "yaml";
 
 import { BRUT_TIKTOK, SAVOIR, cheminsBanc } from "../lib/chemins.mjs";
-import { appelCli } from "../lib/claude-cli.mjs";
 import { lireCompte } from "../lib/compte.mjs";
+import { appelerTache } from "../lib/modeles.mjs";
 import { typeImage } from "../lib/video.mjs";
 import { chargerJeuClasse, regrouper, statuerTous, tableauFamilles } from "../outils/rejouer-criteres.mjs";
 import { lireCriteres } from "../sources/gagnants.mjs";
 import { ecrireAtomique, ecrireContenu } from "./ecrire.mjs";
-import { MODELE, enrichirDeroule } from "./enrichir.mjs";
+import { enrichirDeroule } from "./enrichir.mjs";
 import { lireFiche, rendreCorps } from "./fiche.mjs";
 import { NON_COLLECTE, donneesContenu, parolesACiter, sectionsContenu } from "./importer.mjs";
 import { ecrireIndex, listerFiches } from "./index.mjs";
@@ -234,9 +234,9 @@ export function niveauxFamilles(compte, grille) {
 
 /**
  * Écrit une fiche par gagnant en file, puis régénère les index. Rend { ecrites, echecs, enAttente }. `appel` :
- * appelCli, remplaçable en test, comme les racines et les données de grille.
+ * canal simulé en test, comme les racines et les données de grille.
  */
-export async function ecrireFichesEnAttente({ compte = "kairn", log = console.log, appel = appelCli, fichier = FICHIER_FILE, dossierImages = DOSSIER_IMAGES, dossierCache = join(BRUT_TIKTOK, "deroules-cache"), racine = SAVOIR, grille, grilleFine, familles } = {}) {
+export async function ecrireFichesEnAttente({ compte = "kairn", log = console.log, appel = null, fichier = FICHIER_FILE, dossierImages = DOSSIER_IMAGES, dossierCache = join(BRUT_TIKTOK, "deroules-cache"), racine = SAVOIR, grille, grilleFine, familles } = {}) {
   const file = lireFile(fichier);
   const aFaire = Object.values(file).filter((m) => m.essais < ESSAIS_MAX);
   const abandonnes = Object.values(file).length - aFaire.length;
@@ -257,7 +257,7 @@ export async function ecrireFichesEnAttente({ compte = "kairn", log = console.lo
       const aDecrire = Boolean(plans || (carrousel && m.images.length));
       const images = plans ? plans.map((p) => p.nom) : m.images;
       if (!m.classement) {
-        const { resultat } = await appel({ systeme: consigneClassement(grilleFine, aDecrire), consigne: demandeClassement(m, images, plans), modele: MODELE, schema: schemaClassement(grilleFine, aDecrire), outils: images.length ? ["Read"] : [], ...(images.length ? { cwd: join(dossierImages, m.id) } : {}) });
+        const { resultat } = await appelerTache("fiche-classement", { systeme: consigneClassement(grilleFine, aDecrire), consigne: demandeClassement(m, images, plans), schema: schemaClassement(grilleFine, aDecrire), fichiers: images.length ? { dossier: join(dossierImages, m.id), noms: images } : null }, { simuler: appel });
         m.classement = resultat;
         ecrireFile(file, fichier);
       }

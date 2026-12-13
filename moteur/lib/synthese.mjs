@@ -18,7 +18,7 @@ import { AXES, replication, liftParFenetre, etiquetteFraicheur } from "./calcul.
 import {
   rassembler, comparatifSousNiches, enregParVue, partageParVue, partCommentairesNiche,
 } from "./rapport-c.mjs";
-import { appelerModele } from "./openrouter.mjs";
+import { appelerTache, reglageTache } from "./modeles.mjs";
 import { creerCache } from "./cache.mjs";
 import { usd } from "./budget-projet.mjs";
 import { ErreurDisjoncteur } from "./disjoncteur.mjs";
@@ -32,7 +32,7 @@ const AXE_SET = new Set(AXES);
 const valeurDe = (c, champ) => (AXE_SET.has(champ) ? c[champ] : c.traits?.[champ]);
 const SOUS_NICHES_KAIRN = new Set(["revision", "langues", "memoire"]);
 const FORMATS_NON_TOURNABLES = new Set(["Mise en scène ou sketch", "Split-screen", "Sketch humoristique court"]);
-const SONNET = "anthropic/claude-sonnet-5.5";
+const TACHE = "banc-patterns";
 const VERSION_PROMPT = "synthese-1";
 const MIN_EFFECTIF = 5;
 const urlTikTok = (createur, id) => `https://www.tiktok.com/@${createur}/video/${id}`;
@@ -269,11 +269,11 @@ async function produireFiche({ pattern, exemplesDecompo, cle, appeler }) {
   let raison = "";
   for (let essai = 0; essai < 2; essai++) {
     const rappel = essai === 0 ? "" : `\nATTENTION essai précédent rejeté (${raison}). Respecte : citations [id] d'exemples fournis uniquement, et AUCUN chiffre hors ids/hooks verbatim.`;
-    const r = await appeler({
-      cle, modele: SONNET, schema: schemaRedaction, schemaNom: "synthese_pattern",
+    const r = await appeler(TACHE, {
+      schema: schemaRedaction, schemaNom: "synthese_pattern",
       // Sonnet 5.5 sur OpenRouter EXIGE le reasoning (comme la grille) ; la sortie doit couvrir
       // le raisonnement + le JSON, sinon elle revient vide (budget épuisé par le raisonnement).
-      reasoning: true, maxSortie: 8000, essaisMax: 2, temperature: 0,
+      maxSortie: 8000, essaisMax: 2, temperature: 0,
       messages: [{ role: "user", content: promptRedaction(pattern, exemplesDecompo) + rappel }],
     });
     cout += r.coutUsd ?? 0;
@@ -296,7 +296,7 @@ function empreinteEntrees(pattern, exemplesDecompo) {
 }
 
 /** Rédige tous les patterns éligibles. Mute `patterns` (ajoute `.redaction`). Rend { rédigés, aVerifier }. */
-export async function redigerPatterns({ dataDir, config, cle, budget, disjoncteur, patterns, estimationParAppel, appeler = (a) => appelerModele(a) }) {
+export async function redigerPatterns({ dataDir, config, cle, budget, disjoncteur, patterns, estimationParAppel, appeler = appelerTache }) {
   const cache = creerCache(dataDir);
   const aRediger = patterns.filter(estARediger);
   let rédigés = 0, aVerifier = 0;
@@ -307,7 +307,7 @@ export async function redigerPatterns({ dataDir, config, cle, budget, disjoncteu
     ];
     const exemplesDecompo = exemples.map((e) => ({ ...e, texte_ecran: e.hook_verbatim?.texte_ecran ?? null, ...(chargerNiveau3(dataDir, e.id) ?? {}) }));
     if (!budget.peut(estimationParAppel)) { console.error(`[synthèse] budget (${usd(budget.reste())}) insuffisant — arrêt, reprise au prochain passage.`); break; }
-    const cleCache = { contenu: `${p.axe}:${p.valeur}`, modele: SONNET, mode: empreinteEntrees(p, exemplesDecompo), versionPrompt: VERSION_PROMPT };
+    const cleCache = { contenu: `${p.axe}:${p.valeur}`, modele: reglageTache(TACHE).modele, mode: empreinteEntrees(p, exemplesDecompo), versionPrompt: VERSION_PROMPT };
     const avant = budget.lignes.modeles;
     try {
       const res = await cache.obtenir(cleCache, () => produireFiche({ pattern: p, exemplesDecompo, cle, appeler }));

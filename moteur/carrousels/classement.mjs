@@ -1,16 +1,15 @@
 // lib/classement.mjs
-// Classement des candidates d'une slide par Claude Haiku (vision), sur les critères de la DA
+// Classement des candidates d'une slide par un modèle de vision, sur les critères de la DA
 // Kairn : lien avec le TEXTE de cette slide, lumière chaude de fin de journée, aspect photo de
 // téléphone réelle (pas corporate), et une zone calme où poser le texte. Le gabarit science a ses
 // propres critères (photo en encart sur page claire ; couverture = illustration du cerveau).
 
-import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
-import { extraireJson, texteSlide } from "./util.mjs";
-import { coutClaude } from "./budget.mjs";
+import { texteSlide } from "./util.mjs";
 import { requeteWikimedia } from "./commons.mjs";
-import { appelCli, cliDisponible } from "../lib/claude-cli.mjs";
+import { appelerTache, estPayante } from "../lib/modeles.mjs";
 
 const SYSTEME = `Tu classes des photos candidates pour une slide d'un carrousel Kairn (contenu FR sobre, fond photo sombre + texte).
 Critères, par ordre d'importance :
@@ -30,26 +29,6 @@ Critères, par ordre d'importance :
 4. Image propre : pas de filigrane, pas de texte incrusté, pas de cadre.
 Si aucune candidate ne colle vraiment au texte, préfère un gros plan sur l'OBJET dont parle la slide à un joli décor hors sujet.
 Réponds UNIQUEMENT en JSON : {"classement":[{"id":"...","note":<0-10>,"raison":"<courte>"}]} du meilleur au moins bon, toutes les candidates classées.`;
-
-async function blocImage(candidate) {
-  // Wikimedia Commons : on télécharge l'aperçu nous-mêmes (User-Agent exigé par Wikimedia).
-  if (candidate.source === "commons") {
-    const r = await requeteWikimedia(candidate.apercu);
-    if (!r.ok) throw new Error(`aperçu Commons : HTTP ${r.status}`);
-    const type = (r.headers.get("content-type") || "image/jpeg").split(";")[0];
-    const media = ["image/png", "image/gif", "image/webp"].includes(type) ? type : "image/jpeg";
-    return { type: "image", source: { type: "base64", media_type: media, data: Buffer.from(await r.arrayBuffer()).toString("base64") } };
-  }
-  // Fichier local (photo perso) → base64 ; sinon URL (Anthropic récupère l'image).
-  if (candidate.apercu && existsSync(candidate.apercu)) {
-    const ext = candidate.apercu.toLowerCase().endsWith(".png") ? "png" : "jpeg";
-    return {
-      type: "image",
-      source: { type: "base64", media_type: `image/${ext}`, data: readFileSync(candidate.apercu).toString("base64") },
-    };
-  }
-  return { type: "image", source: { type: "url", url: candidate.apercu } };
-}
 
 const SCHEMA_CLASSEMENT = {
   type: "object",
@@ -82,20 +61,22 @@ async function apercuSurDisque(candidate, dossier, n) {
   return nom;
 }
 
-/** Classement par claude -p (abonnement) : les aperçus sont posés dans un dossier temporaire et lus par Read. */
-async function classerParCli(slide, candidates, consigne, { config, gabarit, eviter, appel = appelCli }) {
+/** Classement par le modèle de la tâche : les aperçus sont posés dans un dossier temporaire et lus un par un. */
+async function classerParModele(slide, candidates, consigne, { config, gabarit, eviter, appel }) {
   const dossier = mkdtempSync(join(tmpdir(), "classement-"));
   try {
     const lignes = [];
+    const noms = [];
     for (const [i, c] of candidates.entries()) {
       let nom;
       try { nom = await apercuSurDisque(c, dossier, i + 1); } catch (e) { console.warn(`  ! ${c.id} écartée : ${e.message}`); continue; }
       const infos = [c.perso ? "photo perso" : "", c.source === "commons" ? `Wikimedia Commons, ${c.licence} : ${c.alt.slice(0, 160)}` : ""].filter(Boolean).join(" ; ");
       lignes.push(`Candidate ${i + 1} — id=${c.id} — fichier ${nom}${infos ? ` (${infos})` : ""}`);
+      noms.push(nom);
     }
-    const consigneCli = `${enTete(slide, consigne, eviter)}\n\nOuvre chaque fichier avec l'outil Read, dans le dossier courant, puis classe toutes les candidates.\n${lignes.join("\n")}`;
-    const r = await appel({ systeme: gabarit === "science" ? SYSTEME_SCIENCE : SYSTEME, consigne: consigneCli, modele: config.modeles.classement, schema: SCHEMA_CLASSEMENT, outils: ["Read"], cwd: dossier });
-    return r.resultat.classement ?? [];
+    const demande = `${enTete(slide, consigne, eviter)}\n\nOuvre chaque fichier avec l'outil Read, dans le dossier courant, puis classe toutes les candidates.\n${lignes.join("\n")}`;
+    const r = await appelerTache("carrousel-classement", { systeme: gabarit === "science" ? SYSTEME_SCIENCE : SYSTEME, consigne: demande, schema: SCHEMA_CLASSEMENT, fichiers: { dossier, noms }, maxSortie: config.classement?.maxTokens }, { simuler: appel });
+    return { classement: r.resultat.classement ?? [], coutUsd: r.coutUsd };
   } finally {
     rmSync(dossier, { recursive: true, force: true });
   }
@@ -114,46 +95,19 @@ export function ordonner(candidates, classement) {
 
 /**
  * Classe les candidates d'une slide. Rend { ordre: candidates triées, notes: Map<id,{note,raison}> }.
- * `consigne` = brief visuel de la slide (facultatif) ; `eviter` = images_a_eviter de la cible du carrousel. claude -p sur l'abonnement si config.moteur.classement = cli,
- * l'API en secours ; `appelCli` remplace la CLI dans les tests.
+ * `consigne` = brief visuel de la slide (facultatif) ; `eviter` = images_a_eviter de la cible du carrousel. Canal et
+ * modèle : tâche « carrousel-classement » de modeles.json, sans secours par un autre canal. `appelCli` simule la CLI en test.
  */
-export async function classerCandidates(slide, candidates, consigne, { client, config, prix, budget, gabarit = "memo", eviter = [], appelCli: appel }) {
+export async function classerCandidates(slide, candidates, consigne, { config, budget, gabarit = "memo", eviter = [], appelCli: appel = null }) {
   if (candidates.length === 0) return { ordre: [], notes: new Map() };
   if (candidates.length === 1) return { ordre: candidates, notes: new Map([[candidates[0].id, { note: 5, raison: "seule candidate" }]]) };
-
-  if (config.moteur.classement === "cli" && (appel || cliDisponible())) {
-    try {
-      return ordonner(candidates, await classerParCli(slide, candidates, consigne, { config, gabarit, eviter, ...(appel ? { appel } : {}) }));
-    } catch (e) {
-      if (config.moteur.secours !== "api" || !client) throw new Error(`classement : claude -p en échec, pas de secours par l'API (${e.message})`);
-      console.warn(`  ! classement : claude -p en échec (${e.message.slice(0, 160)}), secours par l'API.`);
-    }
+  if (!appel && estPayante("carrousel-classement")) budget.verifier(config.couts.estimationsUsd.classementParSlide, `classement d'une slide (${candidates.length} images)`);
+  let r;
+  try {
+    r = await classerParModele(slide, candidates, consigne, { config, gabarit, eviter, appel });
+  } catch (e) {
+    throw new Error(`classement en échec, pas de secours par l'API (${e.message})`);
   }
-  if (!client) throw new Error("classement : ni claude -p ni clé API disponible");
-  budget.verifier(config.couts.estimationsUsd.classementParSlide, `classement d'une slide (${candidates.length} images)`);
-
-  const contenu = [
-    { type: "text", text: `${enTete(slide, consigne, eviter)}\n\nVoici les ${candidates.length} candidates :` },
-  ];
-  for (const [i, c] of candidates.entries()) {
-    let bloc;
-    try { bloc = await blocImage(c); } catch (e) { console.warn(`  ! ${c.id} écartée : ${e.message}`); continue; }
-    const infos = [c.perso ? "photo perso" : "", c.source === "commons" ? `Wikimedia Commons, ${c.licence} : ${c.alt.slice(0, 160)}` : ""].filter(Boolean).join(" ; ");
-    contenu.push({ type: "text", text: `Candidate ${i + 1} — id=${c.id}${infos ? ` (${infos})` : ""}` });
-    contenu.push(bloc);
-  }
-
-  const rep = await client.messages.create({
-    model: config.modeles.classement,
-    max_tokens: config.classement.maxTokens,
-    system: gabarit === "science" ? SYSTEME_SCIENCE : SYSTEME,
-    messages: [{ role: "user", content: contenu }],
-  });
-  budget.ajouter(coutClaude(rep.usage, config.modeles.classement, prix));
-
-  const texte = rep.content.filter((b) => b.type === "text").map((b) => b.text).join("");
-  const parse = extraireJson(texte);
-  const classement = Array.isArray(parse) ? parse : parse.classement || [];
-
-  return ordonner(candidates, classement);
+  if (r.coutUsd) budget.ajouter(r.coutUsd);
+  return ordonner(candidates, r.classement);
 }

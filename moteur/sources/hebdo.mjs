@@ -12,8 +12,8 @@ import { join } from "node:path";
 import { parse, stringify } from "yaml";
 
 import { RACINE_STUDIO, cheminsBanc } from "../lib/chemins.mjs";
-import { appelCli } from "../lib/claude-cli.mjs";
 import { lireCompte } from "../lib/compte.mjs";
+import { appelerTache } from "../lib/modeles.mjs";
 import { lireVeilleCompte } from "../lib/veille-compte.mjs";
 import { lireFile } from "../savoir/depuis-veille.mjs";
 import { lireComptes } from "./comptes-suivis.mjs";
@@ -21,7 +21,6 @@ import { etatDuCompte } from "./decouverte.mjs";
 import { lireGagnants } from "./gagnants-trouves.mjs";
 
 const JOUR = 86_400_000;
-const MODELE = "claude-sonnet-5";
 
 // ---------------------------------------------------------------------------------------------
 // Pur
@@ -147,7 +146,7 @@ export function demandePropositions({ gagnants, etat, exclus, cases, cibles, max
 }
 
 /** Propose et enregistre les nouveaux candidats de la semaine. Rend les propositions retenues. */
-export async function proposerMotsCles({ compte = "kairn", gagnants, log = console.log, appel = appelCli, le, ecrire = true }) {
+export async function proposerMotsCles({ compte = "kairn", gagnants, log = console.log, appel = null, le, ecrire = true }) {
   const veille = lireVeilleCompte(compte);
   const etat = etatDuCompte(compte);
   const cases = casesOuvertes(etat, veille.decouverte?.surveillance_seule);
@@ -156,7 +155,7 @@ export async function proposerMotsCles({ compte = "kairn", gagnants, log = conso
   const max = veille.quotidien.hebdo.propositions_max_par_case;
   const lireYaml = (f) => (existsSync(f) ? parse(readFileSync(f, "utf8")) ?? {} : {});
   const { exclus } = lireYaml(join(RACINE_STUDIO, "comptes", compte, "mots-cles.yaml"));
-  const { resultat } = await appel({ systeme: SYSTEME, consigne: demandePropositions({ gagnants: utiles, etat, exclus, cases, cibles: lireCompte(compte).cibles, max }), modele: MODELE, schema: SCHEMA });
+  const { resultat } = await appelerTache("hebdo", { systeme: SYSTEME, consigne: demandePropositions({ gagnants: utiles, etat, exclus, cases, cibles: lireCompte(compte).cibles, max }), schema: SCHEMA }, { simuler: appel });
   const { retenues, refusees } = filtrerPropositions(resultat.propositions, { gagnants: utiles, etat, exclus, cases, max });
   for (const r of refusees) log(`  écartée : « ${r.requete} » (${r.refus})`);
   if (retenues.length && ecrire) {
@@ -168,7 +167,7 @@ export async function proposerMotsCles({ compte = "kairn", gagnants, log = conso
 }
 
 /** Passage hebdomadaire : propositions puis bilan. `passages` : tout le journal ; `credit` : total restant ou null. */
-export async function executerHebdo({ compte = "kairn", maintenant = new Date(), passages, credit = null, log = console.log, appel = appelCli }) {
+export async function executerHebdo({ compte = "kairn", maintenant = new Date(), passages, credit = null, log = console.log, appel = null }) {
   const depuis = maintenant.getTime() - 7 * JOUR;
   const gagnants = lireGagnants().filter((g) => Date.parse(g.le) > depuis);
   let proposes = [];

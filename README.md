@@ -160,8 +160,8 @@ node carrousel.mjs remplacer <dossier de sortie> --slide 3 --candidate 2
 node carrousel.mjs animer <dossier de sortie> --irm             # couverture animée TikTok
 ```
 
-Rédaction et classement passent par `claude -p` sur l'abonnement (0 $) ; l'API (`ANTHROPIC_API_KEY`) sert de secours si
-la CLI échoue. Réglage : `moteur` dans `moteur/carrousels/config.json` (`cli` ou `api`). `rediger` s'arrête après le
+Rédaction et classement passent par `claude -p` sur l'abonnement (0 $), sans secours par l'API : canal et modèle de
+chaque tâche sont dans `moteur/modeles.json`. `rediger` s'arrête après le
 texte pour validation ; `--continuer` enchaîne. `--plan <id>` part d'un sujet validé : le calendrier
 `comptes/kairn/plans/cycle-01.yaml` (`--cycle`, 1 par défaut) cite le fichier de sujets, d'où viennent la couverture,
 recopiée mot pour mot, et les 4 points avec leurs références, dans l'ordre (type science imposé). Le modèle développe

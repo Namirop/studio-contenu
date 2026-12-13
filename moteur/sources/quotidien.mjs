@@ -21,7 +21,7 @@ import { join } from "node:path";
 
 import { motifsAlerte, poserAlerte } from "../lib/alerte.mjs";
 import { RACINE_STUDIO, dossierVeille } from "../lib/chemins.mjs";
-import { appelCli } from "../lib/claude-cli.mjs";
+import { appelerTache } from "../lib/modeles.mjs";
 import { lireCompte } from "../lib/compte.mjs";
 import { PROJET_DEFAUT } from "../lib/projet.mjs";
 import { lireVeilleCompte } from "../lib/veille-compte.mjs";
@@ -79,7 +79,7 @@ export const creditTotal = (lus) => { const r = lus.filter((c) => c.reste != nul
 export async function essayerQuotidien(options) {
   const r = await executerQuotidien({ ...options, dryRun: true });
   try {
-    await appelCli({ systeme: "Tu réponds en un mot.", consigne: "Réponds : prêt", modele: "claude-haiku-4-5", delaiMs: 90_000 });
+    await appelerTache("essai", { systeme: "Tu réponds en un mot.", consigne: "Réponds : prêt", delaiMs: 90_000 });
     console.log("claude -p : répond.");
   } catch (e) {
     r.erreurs.push(`claude -p : ${e.message}`);

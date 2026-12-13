@@ -12,12 +12,11 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { extraireJson, slideEnTexte } from "./util.mjs";
-import { coutClaude } from "./budget.mjs";
 import { validerCarrousel } from "./gabarit.mjs";
 import { biblioPourPrompt, controlerScience, referencesCitees } from "./references.mjs";
 import { cheminsCompte } from "../lib/chemins.mjs";
 import { cibleDuCompte, hashtagsCible, imagesAEviter } from "../lib/compte.mjs";
-import { appelCli, cliDisponible, conversationEnConsigne } from "../lib/claude-cli.mjs";
+import { appelerTache, estPayante } from "../lib/modeles.mjs";
 import { slideProduit } from "../lib/produit.mjs";
 import { RENVOI_PLAN, consignePlan, controlerPlan, mentionSuite } from "./plan.mjs";
 
@@ -120,33 +119,21 @@ export function insererAvantHashtags(description, ligne) {
 }
 
 /**
- * Un appel de rédaction : `claude -p` sur l'abonnement si config.moteur.redaction = cli, l'API en secours (ou si
- * moteur = api). `ctx.appelCli` remplace la CLI dans les tests.
+ * Un appel de rédaction : canal et modèle de la tâche « carrousel-redaction » (modeles.json), sans secours par un autre
+ * canal. `ctx.appelCli` simule la CLI dans les tests.
  */
 async function appelClaude({ systeme, messages }, ctx, quoi) {
-  const { client, config, prix, budget } = ctx;
-  const cli = ctx.appelCli ?? (cliDisponible() ? appelCli : null);
-  if (config.moteur.redaction === "cli" && cli) {
-    try {
-      const r = await cli({ systeme, consigne: conversationEnConsigne(messages), modele: config.modeles.redaction });
-      console.log(`  ${quoi} : claude -p sur l'abonnement (${Math.round((r.duree ?? 0) / 1000)} s).`);
-      return r.resultat;
-    } catch (e) {
-      if (config.moteur.secours !== "api" || !client) throw new Error(`${quoi} : claude -p en échec, pas de secours par l'API (${e.message})`);
-      console.warn(`  ! ${quoi} : claude -p en échec (${e.message.slice(0, 160)}), secours par l'API.`);
-    }
+  const { config, budget, appelCli = null } = ctx;
+  if (!appelCli && estPayante("carrousel-redaction")) budget.verifier(config.couts.estimationsUsd.redaction, quoi);
+  let r;
+  try {
+    r = await appelerTache("carrousel-redaction", { systeme, messages, maxSortie: config.redaction?.maxTokens, effort: config.redaction?.effort }, { simuler: appelCli });
+  } catch (e) {
+    throw new Error(`${quoi} en échec, pas de secours par l'API (${e.message})`);
   }
-  if (!client) throw new Error(`${quoi} : ni claude -p ni clé API disponible`);
-  budget.verifier(config.couts.estimationsUsd.redaction, quoi);
-  const rep = await client.messages.create({
-    model: config.modeles.redaction,
-    max_tokens: config.redaction.maxTokens,
-    output_config: { effort: config.redaction.effort },
-    system: systeme,
-    messages,
-  });
-  budget.ajouter(coutClaude(rep.usage, config.modeles.redaction, prix));
-  return rep.content.filter((b) => b.type === "text").map((b) => b.text).join("");
+  if (r.coutUsd) budget.ajouter(r.coutUsd);
+  if (!appelCli) console.log(`  ${quoi} : ${r.canal}, ${r.modele} (${Math.round(r.duree / 1000)} s${r.coutUsd ? `, ${r.coutUsd.toFixed(3)} $` : ""}).`);
+  return r.resultat;
 }
 
 /**

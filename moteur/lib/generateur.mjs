@@ -11,15 +11,13 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { join } from "node:path";
 import { z } from "zod";
 
-import { appelerModele } from "./openrouter.mjs";
+import { appelerTache } from "./modeles.mjs";
 import { creerCache } from "./cache.mjs";
 import { usd } from "./budget-projet.mjs";
 import { mediane } from "./performance.mjs";
 import { dossierLots } from "./chemins.mjs";
 import { produitPourLangue } from "./produit.mjs";
 
-const SONNET = "anthropic/claude-sonnet-5.5";
-const LUNA = "openai/gpt-5.6-luna";
 const SOUS_NICHES_DEFAUT = ["revision", "revision", "langues", "langues", "memoire"];
 const TAG_SOUS_NICHE = { "révision": "revision", révision: "revision", langues: "langues", mémoire: "memoire", mémoire: "memoire" };
 const FORTS = new Set(["replique", "tendance", "signature"]);
@@ -298,7 +296,7 @@ export async function controleProduitLuna({ sortie, sousNicheVisee, base = null,
     `Réponds en JSON : hors_liste = true si le script attribue à Kairn une promesse/caractéristique hors de la liste ; ` +
     `${consigneBase(base)} ; ` +
     `sous_niche = la sous-niche RÉELLE du sujet parmi revision (méthodes d'étude, examens), langues (apprendre une langue), memoire (mémorisation, répétition espacée), autre ; detail = une courte justification. (Sous-niche visée annoncée : ${sousNicheVisee}.)`;
-  const r = await appeler({ cle, modele: LUNA, schema: schemaLuna, schemaNom: "controle_kairn", maxSortie: 400, temperature: 0, messages: [{ role: "user", content: prompt }] });
+  const r = await appeler("scripts-controle", { schema: schemaLuna, schemaNom: "controle_kairn", maxSortie: 400, temperature: 0, messages: [{ role: "user", content: prompt }] });
   return { horsListe: r.valeur.hors_liste === true, baseConforme: r.valeur.base_conforme !== false, sousNiche: r.valeur.sous_niche, detail: r.valeur.detail, coutUsd: r.coutUsd ?? 0 };
 }
 
@@ -353,7 +351,7 @@ async function produireScript({ combinaison, kairn, dureeS, motsCible, motsPromp
   let cout = 0, derniere = null, raison = "", mots;
   for (let essai = 0; essai < 2; essai++) {
     const rappel = essai === 0 ? "" : `\nESSAI PRÉCÉDENT REJETÉ (${raison}). Corrige ce point en gardant les autres règles : pas de chiffre à deux chiffres ni de %, ~${motsPrompt} mots lus, hook de la catégorie « ${combinaison.base.valeur} », rien sur Kairn hors de la liste autorisée.`;
-    const r = await appeler({ cle, modele: SONNET, schema: schemaScript, schemaNom: "script_kairn", reasoning: true, maxSortie: 6000, essaisMax: 2, temperature: 0.3, messages: [{ role: "user", content: promptScript({ combinaison, kairn, dureeS, motsCible: motsPrompt, acces, phrasesKairnAvant }) + rappel }] });
+    const r = await appeler("scripts-redaction", { schema: schemaScript, schemaNom: "script_kairn", maxSortie: 6000, essaisMax: 2, temperature: 0.3, messages: [{ role: "user", content: promptScript({ combinaison, kairn, dureeS, motsCible: motsPrompt, acces, phrasesKairnAvant }) + rappel }] });
     cout += r.coutUsd ?? 0;
     derniere = r.valeur;
     const v = verifierScript(r.valeur, { indexPlagiat, kairn, motsCible, acces, phrasesKairnAvant });
@@ -495,7 +493,7 @@ export async function executerGenerateur({ dataDir, racineVeille, projetDir, con
   if (!cles.openrouter) throw new Error("MOTEUR_OPENROUTER_API_KEY absente");
   const indexPlagiat = construireIndexPlagiat(dataDir);
   const cache = creerCache(dataDir);
-  const appeler = (a) => appelerModele(a);
+  const appeler = appelerTache;
   const date = dateDuJour();
   const n0 = registre.filter((r) => r.lot === date).length;
 
@@ -564,7 +562,7 @@ export async function regenererUnScript({ dataDir, racineVeille, projetDir, conf
     const s = scriptDepuisEntree(entry, pp);
     const indexPlagiat = construireIndexPlagiat(dataDir);
     const facteur = config.pilote?.generateur?.facteurMotsPrompt ?? 1;
-    const res = await produireScript({ combinaison: s, kairn, dureeS: s.dureeS, motsCible: s.motsCible, motsPrompt: Math.round(s.motsCible * facteur), acces: accesPour(numeroDansLot(id)), phrasesKairnAvant: phrasesKairnDuLot(registre, entry.lot, id), indexPlagiat, cle: cles.openrouter, appeler: (a) => appelerModele(a) });
+    const res = await produireScript({ combinaison: s, kairn, dureeS: s.dureeS, motsCible: s.motsCible, motsPrompt: Math.round(s.motsCible * facteur), acces: accesPour(numeroDansLot(id)), phrasesKairnAvant: phrasesKairnDuLot(registre, entry.lot, id), indexPlagiat, cle: cles.openrouter, appeler: appelerTache });
     budget.ajouter("modeles", res.coutUsd ?? 0);
     entry.redaction = res.valeur;
     ecrireRegistre(dataDir, registre);

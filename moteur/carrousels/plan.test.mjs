@@ -100,13 +100,13 @@ test("controlerPlan : retours à la ligne libres ; un mot, une apostrophe ou une
 test("rediger --plan : la consigne porte le plan ; une couverture changée après relance fait échouer", async () => {
   const s = lireSujet("L1");
   const langue = lireLangue(MOTEUR, "fr");
-  const config = { moteur: { redaction: "cli", secours: "api" }, modeles: { redaction: "m" } };
+  const config = {};
   const vues = [];
   // Les réponses du modèle, dans l'ordre ; la dernière se répète (relance due aux contrôles de rigueur).
   const reponses = (liste) => async (o) => { vues.push(o.consigne); return { resultat: JSON.stringify(liste.length > 1 ? liste.shift() : liste[0]) }; };
   const args = { sujet: s.couvertures.fr.texte, cible: "langues", langue, type: "science", positionProduit: 4, plan: s };
 
-  const ok = await redigerCarrousel(args, { racine: MOTEUR, config, client: null, appelCli: reponses([carrouselL1()]) });
+  const ok = await redigerCarrousel(args, { racine: MOTEUR, config, appelCli: reponses([carrouselL1()]) });
   assert.equal(ok.carrousel.plan, "L1");
   assert.equal(ok.carrousel.couverture_type, "scene");
   assert.deepEqual(ok.controle.plan, []);
@@ -116,11 +116,11 @@ test("rediger --plan : la consigne porte le plan ; une couverture changée aprè
 
   const faux = carrouselL1(["Pourquoi tu perds", "tes mots d'anglais"]);
   await assert.rejects(
-    redigerCarrousel(args, { racine: MOTEUR, config, client: null, appelCli: reponses([faux, faux]) }),
+    redigerCarrousel(args, { racine: MOTEUR, config, appelCli: reponses([faux, faux]) }),
     /non conforme au plan L1 après relance :\ncouverture différente/,
   );
   assert.match(vues.at(-1), /couverture différente du plan L1/); // la relance a nommé l'écart
 
-  const corrige = await redigerCarrousel(args, { racine: MOTEUR, config, client: null, appelCli: reponses([faux, carrouselL1()]) });
+  const corrige = await redigerCarrousel(args, { racine: MOTEUR, config, appelCli: reponses([faux, carrouselL1()]) });
   assert.deepEqual(corrige.controle.plan, []);
 });

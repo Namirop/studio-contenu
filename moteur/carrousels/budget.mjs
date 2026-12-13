@@ -26,14 +26,3 @@ export function creerBudget(plafondUsd) {
 }
 
 export const usd = (m) => `${m.toFixed(3)} $`;
-
-/** Coût réel d'un appel Claude, à partir de `usage` et du prix du modèle. */
-export function coutClaude(usage, modele, prix) {
-  const p = prix[modele];
-  if (!p || !usage) return 0;
-  const entree =
-    (usage.input_tokens ?? 0) +
-    (usage.cache_creation_input_tokens ?? 0) * 1.25 +
-    (usage.cache_read_input_tokens ?? 0) * 0.1;
-  return (entree * p.entreeUsdParMTok + (usage.output_tokens ?? 0) * p.sortieUsdParMTok) / 1e6;
-}
