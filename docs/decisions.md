@@ -60,3 +60,19 @@ le message de commit ou le document cité.
 - 2026-12-10 — Type de couverture (promesse ou scène) porté au registre par les variantes `couverture-promesse` et `couverture-scene`, sans nouveau champ. Les « idées reçues… qui ont l'air vraies » sont rangées en scène.
 - 2026-12-10 — Sujet L7 (cartes de vocabulaire) retiré : il apprenait à mieux utiliser l'outil de concurrents. Aucun contenu de la cible langues ne parle de cartes ni de paquets.
 - 2026-12-10 — Couvertures françaises réécrites sans limite de 9 mots : la limite produisait des calques de l'anglais, d'où `docs/regles/redaction.md`.
+
+## Lot 2
+
+- 2026-12-11 — Banc d'essai des mots-clés : 59 requêtes, 1 180 résultats, 4,43 $ (factures relues le 12/12). Prix réel de
+  clockworks : 0,0037 $ par résultat, plus 0,001 $ par run et 0,0013 $ par résultat si la date est bornée.
+- 2026-12-12 — Plafonds : 0,60 $ par jour pour la découverte seule, 0,80 $ par passage des comptes suivis, 1,50 $ par
+  passage des pubs Meta ; pas de plafond global.
+- 2026-12-12 — Recherche de posts photo par `scrapingmonkey/tiktok-scraper` : clockworks ne rend aucun carrousel en
+  recherche (0 sur 1 138, et 0 sur 10 dans la section « Top »).
+- 2026-12-13 — Tri par cible : Haiku, légende et sous-titres, lots de 10. Sonnet ne fait pas mieux sur 30 vidéos jugées.
+  « incertaine » remplace « aucune » quand l'information manque ; une vidéo en anglais part du côté anglais.
+- 2026-12-13 — Un seul point d'entrée des modèles (`moteur/modeles.json`) ; aucun secours automatique par une API payante.
+- 2026-12-13 — Base d'un créateur inconnu : 30 contenus, tous triés et jugés. À 20, un tiers des créateurs n'est pas
+  jugeable (48 sur 145), contre 13 à 30.
+- 2026-12-13 — Pubs Meta un lundi sur deux à partir du 14/12/2026 ; une échéance manquée se rattrape dans la semaine sans
+  décaler les suivantes.

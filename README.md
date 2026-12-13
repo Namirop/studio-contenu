@@ -69,10 +69,8 @@ node veille.mjs                    # collecte, tri, analyse, rapport
 node veille.mjs --sans-analyse     # rapport sur la collecte, sans appel à Claude
 ```
 
-Chaque collecte TikTok lancée ajoute un relevé par contenu à `donnees/brut/tiktok/releves.jsonl` (ajout seul :
-compteurs, abonnés, hashtags, slides ; `lib/releves-contenus.mjs`) et tient le registre des vus
-`donnees/brut/tiktok/vus.json` (`lib/vus.mjs`) : un compte suivi est relevé sur 30 contenus à sa première collecte
-(la base des critères gagnant), sur `videosParCompte` ensuite ; un contenu déjà analysé ne l'est plus.
+Chaque collecte TikTok ajoute un relevé par contenu (`releves.jsonl`, `lib/releves-contenus.mjs`) et tient le registre
+des vus (`vus.json`, `lib/vus.mjs`) sous `donnees/brut/tiktok/`.
 
 Options : `--pays FR,US`, `--sources meta_ads,tiktok_organique`, `--forcer`, `--recollecter`, `--sans-video`,
 `--plafond <usd>` (abaisse le plafond). Une source s'ajoute par un module au contrat de `lib/sources/meta-ads.mjs`,
@@ -82,15 +80,21 @@ déclaré dans `SOURCES` de `veille.mjs`.
 
 `node veille.mjs quotidien [--dry-run]` lance ce qui est dû, sous un plafond par poste (`veille.yaml`, `quotidien`) :
 
-- découverte par mots-clés (`sources/decouverte.mjs`) : sondes, tri par cible, statuts v3, re-relevés J+2 et J+7 ;
-- comptes suivis à leurs jours, puis promotion des comptes (`sources/comptes-suivis.mjs`). Les proposés sont dans
-  `banc/rapports/comptes-proposes.md` du compte ; réponse dans `veille.yaml` (`comptes` ou `comptes_refuses`) ;
-- fiches (`moteur/savoir/depuis-veille.mjs`) : chaque nouveau gagnant entre dans `savoir/`, classé et doté d'un déroulé
-  par `claude -p` (sous-titres automatiques de TikTok, ou slides) ; un échec reste en file pour le passage suivant ;
+- découverte (`sources/decouverte.mjs`) : sondes de mots-clés et de posts photo, tri par cible (`lib/tri-cibles.mjs`),
+  base du créateur entièrement triée et jugée, re-relevés à J+2 et J+7 ;
+- comptes suivis à leurs jours, puis promotion (`sources/comptes-suivis.mjs`) : proposés dans
+  `banc/rapports/comptes-proposes.md` du compte, réponse dans `veille.yaml` (`comptes` ou `comptes_refuses`) ;
+- fiches (`moteur/savoir/depuis-veille.mjs`) : chaque gagnant entre dans `savoir/`, commité seul
+  (`moteur/savoir/commit.mjs`) ; sans budget ou en échec, il attend le passage suivant ;
 - pubs Meta un lundi sur deux, nos posts chaque jour, bilan et mots-clés candidats chaque semaine (`hebdo.mjs`).
 
-`--dry-run` chiffre le plan. Journal : `donnees/journaux/passages.jsonl`. Poste en échec ou crédit Apify sous
-`alerte_credit_usd` : un fichier `ALERTE studio-quotidien.txt` est posé sur le Bureau jusqu'au passage sans problème.
+`--dry-run` chiffre le plan (`--date` pour un autre jour), `--reduit` fait un passage surveillé. Journaux dans
+`donnees/journaux/` ; en cas de problème, `ALERTE studio-quotidien.txt` est posé sur le Bureau.
+
+### Modèles
+
+`moteur/modeles.json` donne le canal (`claude-cli`, `api-anthropic`, `openrouter`) et le modèle de chaque tâche. Tout
+appel passe par `appelerTache` (`lib/modeles.mjs`) ; un canal en échec n'est jamais remplacé par un autre.
 
 ### Banc d'essai des mots-clés
 
@@ -101,10 +105,7 @@ déclaré dans `SOURCES` de `veille.mjs`.
 
 ### Source « carrousels »
 
-`sources/carrousels.mjs` suit les comptes de carrousels de `comptes/kairn/veille.yaml` (fenêtre, maximum
-par compte, seuil « gagnant » = vues ÷ médiane du compte, commentaires, modèle de lecture). Elle
-collecte, télécharge les slides, les lit par vision (texte de couverture, nombre de slides, note de DA)
-et garde les commentaires des meilleurs posts, sous `donnees/brut/carrousels/<AAAA-MM>/`.
+`sources/carrousels.mjs` suit les comptes de carrousels de `veille.yaml` : collecte, lecture des slides, commentaires.
 
 ```bash
 node sources/carrousels.mjs rejeu --dry-run   # coût par poste et crédit des clés, aucun appel payant
@@ -136,9 +137,8 @@ lisibles dans `comptes/kairn/plans/lots/`.
 
 ### Tâche planifiée
 
-`scripts/installer-tache.ps1`, lancé du dossier principal en PowerShell administrateur, installe `studio-quotidien` :
-la commande quotidienne à 8 h, sans session ouverte. Il éprouve d'abord la chaîne (`--essai`) et n'installe rien si elle
-échoue. `scripts/planifie.cmd` journalise dans `donnees/journaux/` et rend 1 si un poste a échoué.
+`scripts/installer-tache.ps1`, lancé du dossier principal en PowerShell administrateur, installe `studio-quotidien`
+(8 h, sans session ouverte) après un essai. `scripts/planifie.cmd` journalise et rend le code de retour.
 
 ## Carrousels
 

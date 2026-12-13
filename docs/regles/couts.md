@@ -11,7 +11,7 @@ Toute commande qui dépense a une option qui chiffre sans appeler, et elle passe
 | Commande | Dry-run | Plafond par exécution | Où il est réglé |
 |---|---|---|---|
 | `node veille.mjs` (dans `moteur/`) | `--dry-run` | 5 $ (Apify, Claude, Groq) | `moteur/config.json`, `couts.plafondUsdParExecution` |
-| `node veille.mjs quotidien` (dans `moteur/`) | `--dry-run` | 0,60 $ par jour pour la découverte, 0,80 $ par passage des comptes suivis, 1,50 $ par passage des pubs Meta | `comptes/<compte>/veille.yaml`, section `quotidien` |
+| `node veille.mjs quotidien` (dans `moteur/`) | `--dry-run`, `--date AAAA-MM-JJ` pour un autre jour | 0,60 $ par jour pour la découverte, 0,80 $ par passage des comptes suivis, 1,50 $ par passage des pubs Meta | `comptes/<compte>/veille.yaml`, section `quotidien` |
 | `node banc.mjs <étape>` (dans `moteur/`) | par défaut ; `--emettre` dépense | 8 $ par exécution, 15 $ par jour, 25 $ pour la phase | `comptes/kairn/banc/config.json`, `plafonds` |
 | `npm run posts -- relever` | `--dry-run` | 0,15 $ par jour | `comptes/<compte>/compte.yaml`, `plafonds.releve_quotidien_usd` |
 | `node stats/importer.mjs collecter` (dans `moteur/`) | `--dry-run` | 0,50 $ | `comptes/<compte>/compte.yaml`, `plafonds.collecte_profils_usd` |
@@ -23,11 +23,18 @@ Toute commande qui dépense a une option qui chiffre sans appeler, et elle passe
 Un appel qui ferait passer le plafond n'est pas lancé : la commande s'arrête proprement et dit ce
 qui reste à faire. Le coût estimé vient de moyennes mesurées (`couts.estimationsUsd`).
 
+## Modèles
+
+Canal et modèle de chaque tâche : `moteur/modeles.json`. `claude-cli` passe par l'abonnement et ne coûte rien ;
+`api-anthropic` et `openrouter` se paient. Un canal en échec n'est jamais remplacé par un autre : rien ne devient
+payant sans changer la table. Le bilan hebdomadaire de la veille donne le prix catalogue de chaque tâche.
+
 ## Journal des coûts
 
 Chaque exécution réelle écrit ce qu'elle a dépensé : `moteur/donnees/couts.json` pour la veille,
-`donnees/banc/<nom>/couts.json` pour un banc. Le journal unique, étiqueté par compte,
-arrive au lot 2 (`donnees/journaux/couts.jsonl`).
+`donnees/banc/<nom>/couts.json` pour un banc, `donnees/journaux/depenses.jsonl` pour la commande quotidienne (après
+chaque appel payant : un second passage le même jour n'a que le reste du plafond) et `donnees/journaux/modeles.jsonl`
+pour les appels aux modèles.
 
 ## Comptes gratuits
 
