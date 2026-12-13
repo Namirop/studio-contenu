@@ -31,6 +31,7 @@ import { ecrireFiche, produirePlanche } from "./lib/fiche.mjs";
 import { absoudre, estDue, ouvrirHistorique } from "./lib/historique.mjs";
 import { lireMesTests } from "./lib/mestests.mjs";
 import { reglageTache } from "./lib/modeles.mjs";
+import { quitter } from "./lib/quitter.mjs";
 import { ouvrirMotsCles } from "./lib/motscles.mjs";
 import { extraireParoles } from "./lib/paroles.mjs";
 import { trierPertinence } from "./lib/pertinence.mjs";
@@ -70,10 +71,7 @@ if (process.argv[2] === "quotidien") {
   if (Number.isNaN(maintenant.getTime())) throw new Error(`--date « ${v.date} » : AAAA-MM-JJ attendu`);
   const reduit = v.reduit ? { sondes: Number(v.sondes), photos: Number(v.photos), bases: Number(v.bases), suivis: v.suivis.split(",").map((x) => x.trim()).filter(Boolean) } : null;
   const r = v.essai ? await essayerQuotidien({ compte: v.compte }) : await executerQuotidien({ compte: v.compte, dryRun: v["dry-run"], maintenant, reduit });
-  // Sortir pendant que des connexions de fetch se ferment fait planter Node sous Windows (code 127) : on les ferme avant.
-  await globalThis[Symbol.for("undici.globalDispatcher.1")]?.destroy().catch(() => {});
-  await new Promise((fini) => setTimeout(fini, 200));
-  process.exit(r.erreurs.length ? 1 : 0);
+  await quitter(r.erreurs.length ? 1 : 0);
 }
 
 async function lancerScripts(racineVeille, args) {
@@ -423,7 +421,7 @@ if (totalEstime > budget.plafond) console.log("  → au-delà du plafond : l'ex�
 
 if (dryRun || options["collecte-seule"]) {
   console.log(dryRun ? "\nDry run : rien n'a été payé." : "\nCollecte seule : relance sans option pour analyser (la collecte est reprise pendant 3 jours).");
-  process.exit(0);
+  await quitter(0);
 }
 
 // ─── 4. Analyse ────────────────────────────────────────────────────────────────────────────
