@@ -18,18 +18,3 @@ role: Index des fiches apprentissage / culture-g (régénéré par moteur/savoir
 | 2026-06-26 | zebroloss_yt | portée | ×10,0 | contradiction | Regarde ça. Ça, c'est l'impact où se serait écrasé l'astéroïde | [tiktok-7655800948530416928](tiktok-7655800948530416928.md) |
 | 2026-05-27 | florian_richrd | portée | ×8,1 | question | PourquoilecâbleUSBnerentrejamaisdupremiercoup? | [tiktok-7644625717665271072](tiktok-7644625717665271072.md) |
 | 2024-05-16 | divinenks | portée | ×43,8 | etiquette | Les différents types d'intelligence L'intelligence | [tiktok-7369632880542125345](tiktok-7369632880542125345.md) |
-
-## Matière douteuse : ne pas utiliser
-
-Transcription inventée ou illisible. Les chiffres sont justes, le texte ne l'est pas.
-
-- [tiktok-7672806377244347681](tiktok-7672806377244347681.md) (sekoum33) : Syllabes d'une langue inventée (type bambara/créole mal reconnu) sans lien avec les pangolins de la légende, finit en « ndi ndi ndi ».
-- [tiktok-7674329785509678369](tiktok-7674329785509678369.md) (sekoum33) : Les paroles sont des phrases toutes faites sans lien (remerciements, « very happy to share », patriotisme) et ne parlent pas de la reproduction des scorpions.
-- [tiktok-7674715707388480801](tiktok-7674715707388480801.md) (sekoum33) : Les paroles (repas de Ramadan, chanson, emploi, phrases toutes faites) n'ont aucun lien avec le hibou de la légende.
-- [tiktok-7675791354361924897](tiktok-7675791354361924897.md) (sekoum33) : Pseudo-swahili inventé, syllabes sans suite et un « Thank you » isolé ; rien sur l'endroit chinois ni le cheval de la légende.
-- [tiktok-7676923523327184161](tiktok-7676923523327184161.md) (sekoum33) : Pseudo-swahili inventé : syllabes sans suite, à part « iguan » et « Galapagos », rien d'intelligible sur l'iguane qui éternue du sel.
-- [tiktok-7677349559172926753](tiktok-7677349559172926753.md) (sekoum33) : Vidéo sur la vipère à cornes, mais paroles en anglais sans rapport : phrases toutes faites (« very happy to share ») et sans suite.
-- [tiktok-7677996019967184160](tiktok-7677996019967184160.md) (sekoum33) : Pseudo-créole/langue africaine inventée, syllabes sans suite; seuls dates et noms (Paul Alexander, Texas, TikTok) surnagent, la vidéo en français n'est pas restituée.
-- [tiktok-7682121105808657696](tiktok-7682121105808657696.md) (sekoum33) : Texte presque entièrement en pseudo-bambara inventé, incompréhensible pour un public francophone; seuls quelques mots (kangal, 70-80 cm, mouton) surnagent.
-- [tiktok-7684363868847508768](tiktok-7684363868847508768.md) (sekoum33) : Pseudo-langue africaine inventée (bambara mal reconnu) sans sens pour le public français, avec une fin « Sous-titrage Société Radio-Canada » typique d'une hallucination.
-- [tiktok-7687345374578756896](tiktok-7687345374578756896.md) (sekoum33) : Pseudo-langue africaine inventée, puis français décousu (« imagines à water water ») et phrases génériques; seuls quelques chiffres (14 M km², 1959, Madrid) restent lisibles.

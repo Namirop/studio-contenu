@@ -6,7 +6,7 @@ role: Index du domaine apprentissage (régénéré par moteur/savoir/index.mjs, 
 
 | Cible | Fiches | Dernière vue | Index |
 |---|--:|---|---|
-| culture-g | 22 | 2026-09-30 | [index](culture-g/index.md) |
+| culture-g | 12 | 2026-09-30 | [index](culture-g/index.md) |
 | enregistreurs | 1 | 2026-09-30 | [index](enregistreurs/index.md) |
 | etudiants | 37 | 2026-12-13 | [index](etudiants/index.md) |
 | langues | 54 | 2026-12-13 | [index](langues/index.md) |
