@@ -120,6 +120,9 @@ export function cibleDuCompte(compte, cible) {
   return c[cible];
 }
 
+/** Cibles que le compte met à l'épreuve, par opposition au témoin et aux cibles d'observation. */
+export const ciblesEnTest = (compte) => new Set(Object.entries(compte.cibles).filter(([, c]) => c.statut === "test").map(([id]) => id));
+
 /** Photos à écarter pour une cible (classement, requêtes d'images). Cible absente ou inconnue : liste vide. */
 export function imagesAEviter(compte, cible) {
   return (cible && lireCompte(compte).cibles[cible]?.images_a_eviter) || [];
