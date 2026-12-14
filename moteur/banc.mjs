@@ -25,6 +25,8 @@ import { construireMessages, decouperVideo } from "./lib/entrees.mjs";
 import { schemaT2, promptT2 } from "./lib/taches.mjs";
 import { emettreTache, transcrire, framesT3 } from "./lib/runner.mjs";
 import { creerCache } from "./lib/cache.mjs";
+import { cheminsCompte } from "./lib/chemins.mjs";
+import { lireVeilleCompte, sansExclus } from "./lib/veille-compte.mjs";
 import { scoreOr, coutParColonne, genererJugement, rendreT1, rendreT3 } from "./lib/arretb.mjs";
 import { ecrireRapportArretA, estimerReste } from "./lib/arret-a.mjs";
 import { executerGrillePasse1, formaterGrille, digestPourGrille } from "./lib/grille.mjs";
@@ -1019,7 +1021,9 @@ async function lancerFormat({ config, cles, dryRun }) {
 
 async function main() {
   const { commande, dryRun } = analyserArgs(sansOptionProjet(process.argv.slice(2)));
-  const config = lireConfig(projet.dir);
+  const lue = lireConfig(projet.dir);
+  // Un créateur exclu de la veille du compte ne compte plus dans les calculs du banc.
+  const config = existsSync(cheminsCompte(projet.nom).veille) ? sansExclus(lue, lireVeilleCompte(projet.nom)) : lue;
   const cles = chargerCles(racine);
   const t0 = Date.now();
   if (config.type === "format") {

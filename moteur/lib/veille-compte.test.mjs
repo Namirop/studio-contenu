@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { fusionnerConfig, lireVeilleCompte } from "./veille-compte.mjs";
+import { createursExclus, estExclu, fusionnerConfig, lireVeilleCompte, sansExclus } from "./veille-compte.mjs";
 import { lireConfig } from "./config-veille.mjs";
 import { RACINE_STUDIO } from "./chemins.mjs";
 
@@ -38,4 +38,13 @@ test("veille du compte : section manquante ou angle « autre » absent refusés"
     "tiktok: { hashtags: [], mots_cles: [], comptes: [] }",
   ].join("\n"));
   assert.throws(() => lireVeilleCompte("x", f), /autre/);
+});
+
+test("créateurs exclus : reconnus avec ou sans @, sans casse, et retirés des calculs du banc", () => {
+  const veille = { tiktok: { createurs_exclus: [{ createur: "Bambara.Pro", motif: "x" }] } };
+  const exclus = createursExclus(veille);
+  assert.deepEqual([estExclu(exclus, "@bambara.pro"), estExclu(exclus, "Bambara.Pro"), estExclu(exclus, "@autre"), estExclu(exclus, null)], [true, true, false, false]);
+  const config = { niche: 1, pilote: { createurs: ["a", "bambara.pro", "b"], comptesExclus: ["b"] } };
+  assert.deepEqual(sansExclus(config, veille), { niche: 1, pilote: { createurs: ["a", "bambara.pro", "b"], comptesExclus: ["b", "bambara.pro"] } });
+  assert.deepEqual(config.pilote.comptesExclus, ["b"]);
 });

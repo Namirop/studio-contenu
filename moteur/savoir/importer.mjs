@@ -19,6 +19,7 @@ import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 
 import { SAVOIR, cheminsBanc } from "../lib/chemins.mjs";
+import { lireVeilleCompte, sansExclus } from "../lib/veille-compte.mjs";
 import { lireCriteres } from "../sources/gagnants.mjs";
 import { aleatoire, chargerJeuClasse, regrouper, statuerTous, tableauFamilles, tirer } from "../outils/rejouer-criteres.mjs";
 import { ecrireContenu } from "./ecrire.mjs";
@@ -50,6 +51,16 @@ export function parolesACiter(commentaires, n = 3) {
 /** Sections d'une fiche de contenu, écrites depuis les données. Pur. */
 export const NON_COLLECTE = "Non collecté";
 
+/** Section « Ce qu'on en tire » : le niveau de chaque famille d'une fiche. `fiche` : { familles, etiquettes }. Pur. */
+export function lignesNiveaux(fiche, familles) {
+  const tirer = ["hook", "structure", "format"].map((axe) => {
+    const fam = fiche.familles[axe];
+    if (!fam) return `- ${axe} : étiquette « ${fiche.etiquettes[axe]} », sans famille dans la grille.`;
+    return `- ${axe} \`${fam}\` (« ${fiche.etiquettes[axe]} ») : niveau « ${NIVEAUX[familles[`${axe}|${fam}`]] ?? "non mesurable"} » chez les créateurs mesurés.`;
+  });
+  return [...tirer, "- Ces niveaux viennent de vidéos françaises : ils ne s'appliquent pas tels quels à un carrousel."].join("\n");
+}
+
 export function sectionsContenu({ c, brut, niveau3, familles, paroles, derouleEnrichi = null }) {
   const m = brut.metriques;
   const pourquoi = [
@@ -65,22 +76,15 @@ export function sectionsContenu({ c, brut, niveau3, familles, paroles, derouleEn
       ? niveau3.gabarit.map((g) => `- ${String(g.seconde).replace(".", ",")} s : ${humain(g.role)}`).join("\n")
       : `${NON_COLLECTE} : pas de décomposition plan par plan pour ce contenu (structure « ${c.structureFine} »${m.duree ? `, ${Math.round(m.duree)} s` : ""}).`);
 
-  const tirer = ["hook", "structure", "format"].map((axe) => {
-    const fam = c.familles[axe];
-    if (!fam) return `- ${axe} : étiquette « ${c.etiquettes[axe]} », sans famille dans la grille.`;
-    return `- ${axe} \`${fam}\` (« ${c.etiquettes[axe]} ») : niveau « ${NIVEAUX[familles[`${axe}|${fam}`]] ?? "non mesurable"} » chez les créateurs mesurés.`;
-  });
-  tirer.push("- Ces niveaux viennent de vidéos françaises : ils ne s'appliquent pas tels quels à un carrousel.");
-
   const parolesTexte = paroles.length
     ? paroles.map((p) => `- « ${p.texte.replace(/\s+/g, " ").trim()} »${p.likes ? ` (${p.likes} j'aime)` : ""}`).join("\n")
     : `${NON_COLLECTE} : la grosse passe n'a relevé les commentaires que des contenus les plus contrastés.`;
 
-  return { "Pourquoi il gagne": pourquoi.join("\n\n"), "Déroulé": deroule, "Ce qu'on en tire": tirer.join("\n"), "Paroles de spectateurs": parolesTexte };
+  return { "Pourquoi il gagne": pourquoi.join("\n\n"), "Déroulé": deroule, "Ce qu'on en tire": lignesNiveaux(c, familles), "Paroles de spectateurs": parolesTexte };
 }
 
 /** Frontmatter d'une fiche de contenu. Pur. */
-export function donneesContenu({ c, brut, cible, vuLe, hook, texteEcran }) {
+export function donneesContenu({ c, brut, cible, vuLe, hook, texteEcran, langueParlee = null }) {
   const m = brut.metriques;
   return {
     type: "contenu",
@@ -106,6 +110,7 @@ export function donneesContenu({ c, brut, cible, vuLe, hook, texteEcran }) {
     legende: brut.texte?.trim() || null,
     ...(brut.format === "carrousel" ? { slides: brut.slides ?? null } : { duree_s: m.duree ? Math.round(m.duree) : null }),
     decouvert_par: "grosse-passe",
+    ...(langueParlee ? { langue_parlee: langueParlee } : {}),
   };
 }
 
@@ -138,7 +143,7 @@ export async function principal(args = process.argv.slice(2), { cibles = null } 
   const dataDir = resolve(option(args, "--donnees", banc.dataDir));
   const echantillon = args.includes("--echantillon") ? Number(option(args, "--echantillon", "10")) : null;
   const graine = Number(option(args, "--graine", "2026"));
-  const config = lire(join(banc.dir, "config.json"));
+  const config = sansExclus(lire(join(banc.dir, "config.json")), lireVeilleCompte("kairn"));
   const grille = parse(readFileSync(join(SAVOIR, "domaines", DOMAINE, "grille.yaml"), "utf8"));
   const criteres = lireCriteres("kairn");
 
@@ -180,7 +185,7 @@ export async function principal(args = process.argv.slice(2), { cibles = null } 
     const hook = (analyse?.segments_0_3 ?? []).map((s) => s.text).join(" ").trim() || null;
     const texteEcran = (niveau3?.chronologie ?? []).filter((s) => (s.debut_s ?? 0) < 3).map((s) => s.texte_ecran).filter(Boolean).join(" ").trim() || null;
     const vuLe = brut.collecteLe.slice(0, 10);
-    const donnees = donneesContenu({ c, brut, cible: g.cible, vuLe, hook, texteEcran });
+    const donnees = donneesContenu({ c, brut, cible: g.cible, vuLe, hook, texteEcran, langueParlee: analyse?.langue_parlee ?? null });
     const derouleEnrichi = enrichir
       ? await enrichirDeroule({ id: g.id, etiquettes: c.etiquettes, analyse, niveau3, dossierCache: join(dataDir, "savoir-cache") })
       : null;

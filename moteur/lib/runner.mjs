@@ -13,6 +13,7 @@ import { construireMessages, decouperVideo } from "./entrees.mjs";
 import { analyser } from "./extraction.mjs";
 import { taches } from "./taches.mjs";
 import { creerCache } from "./cache.mjs";
+import { codeLangue } from "./langue-parlee.mjs";
 import { segmentsFins } from "./segments.mjs";
 
 const REASONING_HEADROOM = 2500; // marge de sortie pour les tokens de raisonnement (Gemini)
@@ -63,6 +64,7 @@ export async function transcrire(dataDir, contenu, racineVideo) {
     debit,
     musique: mesures.musique,
     backend: mesures.transcription_backend ?? null, // "openrouter" | "groq" | "groq(secours)" | null
+    langue_parlee: codeLangue(mesures.transcription_langue),
     transcription: segs,
     texte_complet: segs.map((s) => s.text).join(" ").trim(),
     segments_0_3,

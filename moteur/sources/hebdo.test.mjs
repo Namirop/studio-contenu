@@ -60,3 +60,10 @@ test("bilan : dépenses par poste, ligne des mots-clés sans gagnant, ou pas enc
   const jeune = { mots: { a: mot({ requete: "jeune", sondes: [{ le: il(3) }] }) } };
   assert.match(bilanMarkdown({ ...base, etat: jeune, sansGagnant: [] }), /pas encore mesurable/);
 });
+
+test("bilan : créateurs proposés à l'exclusion, avec la façon de répondre ; rien à dire sinon", () => {
+  const base = { compte: "kairn", maintenant: new Date(maintenant), passages: [], gagnants: [], sansGagnant: [], sansGagnantJours: 14, proposes: [], enFile: 0, comptes: { comptes: {} }, credit: 1, cibles: [], etat: { mots: {} } };
+  const md = bilanMarkdown({ ...base, aExclure: [{ createur: "x", raison: "parle swahili d'après Whisper", fiches: ["tiktok-1"] }] });
+  assert.match(md, /## Créateurs à exclure \?[^]*`tiktok\.createurs_exclus`[^]*Sans réponse, rien n'est exclu\.[^]*- @x : parle swahili d'après Whisper \(1 fiche : tiktok-1\)/);
+  assert.doesNotMatch(bilanMarkdown(base), /exclure/);
+});

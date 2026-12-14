@@ -30,7 +30,7 @@ import { depenseDuJour, noterDepense } from "../lib/depenses.mjs";
 import { ajouterReleves, derniersReleves, lireReleves, observationDepuisContenu } from "../lib/releves-contenus.mjs";
 import { depuisPhoto, depuisTiktok } from "../lib/sources/tiktok.mjs";
 import { AUCUNE, AUTRE_LANGUE, INCERTAINE, cibleEn, trierParCible } from "../lib/tri-cibles.mjs";
-import { lireVeilleCompte } from "../lib/veille-compte.mjs";
+import { createursExclus, estExclu, lireVeilleCompte } from "../lib/veille-compte.mjs";
 import { RERELEVES_JOURS, TOLERANCE_MS, ecrireVus, enregistrerCollecte, lireVus, rerelevesDus, surveiller } from "../lib/vus.mjs";
 import { STATUTS, lireCriteres, plancherDe, statutsCreateur } from "./gagnants.mjs";
 import { PAYS, accueillirGagnants, completerFile, estGagnant, jugementDe, lireBase, prixMatiere, resumeGagnant, runClockworks, runPhotos, traiterCreateur, versCriteres, versGagnant } from "./gagnants-trouves.mjs";
@@ -344,6 +344,7 @@ export async function executerDecouverte({ compte = "kairn", dryRun = true, main
   const veille = lireVeilleCompte(compte);
   const criteres = lireCriteres(compte);
   const cpt = lireCompte(compte);
+  const exclus = createursExclus(veille);
   const g = await services.gestionnaire(compte);
   const le = maintenant.toISOString();
   let etat = { attente_base: {}, percees: {}, ...p.etat };
@@ -370,7 +371,7 @@ export async function executerDecouverte({ compte = "kairn", dryRun = true, main
       const run = photo ? await services.photos(g, m, n, p.coutPhoto)
         : await services.run(g, m.type === "hashtag" ? { hashtags: [m.requete], resultsPerPage: n } : { searchQueries: [m.requete], searchSection: "/video", resultsPerPage: n }, n, p.coutSonde);
       payer(photo ? "photo" : "sonde", cleMot(m), run.cout);
-      contenus = run.items.map((i) => ({ ...(photo ? depuisPhoto : depuisTiktok)(i, PAYS[m.langue], maintenant), langue: m.langue, motcle: m.requete, mot: cleMot(m) })).filter((c) => !c.publicite);
+      contenus = run.items.map((i) => ({ ...(photo ? depuisPhoto : depuisTiktok)(i, PAYS[m.langue], maintenant), langue: m.langue, motcle: m.requete, mot: cleMot(m) })).filter((c) => !c.publicite && !estExclu(exclus, c.annonceur));
       ajouterReleves(contenus.map((c) => observationDepuisContenu(c, { le, origine: `decouverte:${cleMot(m)}` })));
       const tri = await services.trier({ contenus, compte: cpt, veille, secondAvis: (l) => plancherDe(l, criteres), origine: `decouverte:${cleMot(m)}` });
       const bilan = bilanSonde({ contenus, tri, mot: m, vusAvant, createursConnus });
@@ -396,7 +397,7 @@ export async function executerDecouverte({ compte = "kairn", dryRun = true, main
   // Bases des créateurs inconnus dont un contenu dépasse le plancher, du jour ou en attente ; toute la base est jugée.
   const limite = maintenant.getTime() - reglages.attente_jours * JOUR;
   const expires = Object.values(etat.attente_base).filter((a) => Date.parse(a.depuis) < limite).length;
-  etat.attente_base = Object.fromEntries(Object.entries(etat.attente_base).filter(([, a]) => Date.parse(a.depuis) >= limite));
+  etat.attente_base = Object.fromEntries(Object.entries(etat.attente_base).filter(([, a]) => Date.parse(a.depuis) >= limite && !estExclu(exclus, a.contenu.annonceur)));
   const candidats = Object.values(etat.attente_base).map((a) => a.contenu);
   const bases = basesValides(candidats, maintenant.getTime(), reglages);
   const aAccueillir = [];

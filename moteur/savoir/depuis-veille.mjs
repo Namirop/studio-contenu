@@ -25,7 +25,8 @@ import { appelerTache, reglageTache } from "../lib/modeles.mjs";
 import { jugerMatiere } from "../lib/matiere-douteuse.mjs";
 import { lireSousTitres } from "../lib/sous-titres.mjs";
 import { AUCUNE, AUTRE_LANGUE, INCERTAINE, estPertinent, trierParCible } from "../lib/tri-cibles.mjs";
-import { lireVeilleCompte } from "../lib/veille-compte.mjs";
+import { lireVeilleCompte, sansExclus } from "../lib/veille-compte.mjs";
+import { motifLangue } from "../lib/langue-parlee.mjs";
 import { typeImage } from "../lib/video.mjs";
 import { chargerJeuClasse, regrouper, statuerTous, tableauFamilles } from "../outils/rejouer-criteres.mjs";
 import { lireCriteres, plancherDe } from "../sources/gagnants.mjs";
@@ -180,6 +181,7 @@ export function ficheDepuisMatiere({ matiere, classement, deroule, grille, famil
   const donnees = {
     ...donneesContenu({ c, brut, cible: matiere.cible, vuLe: matiere.le.slice(0, 10), hook: brut.format === "carrousel" ? couverture : accroche(matiere.transcription) ?? couverture, texteEcran: null }),
     langue: matiere.langue, couverture, decouvert_par: matiere.decouvert_par,
+    ...(matiere.langue_parlee ? { langue_parlee: matiere.langue_parlee } : {}),
     ...(matiere.matiere_douteuse ? { matiere_douteuse: matiere.matiere_douteuse } : {}),
   };
   const sections = sectionsContenu({ c, brut, niveau3: null, familles, derouleEnrichi: deroule, paroles: parolesACiter(matiere.commentaires) });
@@ -256,12 +258,13 @@ export async function mettreEnFile(gagnants, { fichier = FICHIER_FILE, dossierIm
 export const incompletes = (fichier = FICHIER_FILE) => Object.values(lireFile(fichier)).filter((m) => !m.complet).sort((a, b) => a.le.localeCompare(b.le) || (b.jugement.ratio ?? 0) - (a.jugement.ratio ?? 0));
 
 /** Ajoute à un gagnant en file sa transcription, ses plans et ses commentaires : il est prêt pour sa fiche. */
-export function completerMatiere(id, { transcription = null, plans = [], commentaires = [] }, { fichier = FICHIER_FILE, dossierImages = DOSSIER_IMAGES } = {}) {
+export function completerMatiere(id, { transcription = null, plans = [], langue_parlee = null, commentaires = [] }, { fichier = FICHIER_FILE, dossierImages = DOSSIER_IMAGES } = {}) {
   const file = lireFile(fichier);
   const m = file[id];
   if (!m) return;
   m.transcription = m.transcription?.length ? m.transcription : transcription;
   if (!m.transcription?.length && plans.length) m.plans = garderPlans(id, plans, dossierImages);
+  if (langue_parlee) m.langue_parlee = langue_parlee;
   m.commentaires = commentaires;
   m.complet = true;
   ecrireFile(file, fichier);
@@ -280,7 +283,7 @@ export function ajouterReleveFiche(chemin, contenu, le, racine = SAVOIR) {
 export function niveauxFamilles(compte, grille) {
   const banc = cheminsBanc(compte);
   if (!existsSync(join(banc.dataDir, "pilote"))) return {};
-  const A = chargerJeuClasse(banc.dataDir, JSON.parse(readFileSync(join(banc.dir, "config.json"), "utf8")));
+  const A = chargerJeuClasse(banc.dataDir, sansExclus(JSON.parse(readFileSync(join(banc.dir, "config.json"), "utf8")), lireVeilleCompte(compte)));
   const statues = statuerTous(A.parCreateur, lireCriteres(compte));
   const classes = Object.fromEntries(Object.entries(statues).map(([k, cs]) => [k, cs.filter((x) => A.classes.has(x.id))]));
   return Object.fromEntries(tableauFamilles(classes, grille).map((f) => [`${f.axe}|${f.famille}`, f.niveauLiftV3]));
@@ -363,7 +366,8 @@ export async function ecrireFichesEnAttente({ compte = "kairn", log = console.lo
         resolus.push(m);
       }
       if (m.matiere_douteuse === undefined && m.transcription?.length) {
-        m.matiere_douteuse = (await jugerMatiere([{ ...m.contenu, id: m.id, transcription: m.transcription, ecrits: m.classement.texte_couverture ?? "" }], { appel }))[m.id] ?? null;
+        // La langue d'abord : elle suffit. Sinon, les paroles ont-elles un sens ?
+        m.matiere_douteuse = motifLangue(m.langue_parlee, { cible: m.cible, langues: cpt.marque.langues, exemptees: lireVeilleCompte(compte).parole.cibles_autre_langue }) ?? (await jugerMatiere([{ ...m.contenu, id: m.id, transcription: m.transcription, ecrits: m.classement.texte_couverture ?? "" }], { appel }))[m.id] ?? null;
         ecrireFile(file, fichier);
       }
       const rediger = (deroule) => { const f = ficheDepuisMatiere({ matiere: m, classement: m.classement, deroule, grille, familles }); f.donnees.domaine = domaine; return f; };

@@ -21,7 +21,7 @@ import { lireCompte } from "../lib/compte.mjs";
 import { depenseDuJour, noterDepense } from "../lib/depenses.mjs";
 import { ajouterReleves, observationDepuisContenu } from "../lib/releves-contenus.mjs";
 import { INCERTAINE, trierParCible } from "../lib/tri-cibles.mjs";
-import { lireVeilleCompte } from "../lib/veille-compte.mjs";
+import { createursExclus, estExclu, lireVeilleCompte } from "../lib/veille-compte.mjs";
 import { ecrireVus, enregistrerCollecte, lireVus, nombreACollecter, surveiller } from "../lib/vus.mjs";
 import { FICHIER_ETAT, lireEtat } from "./decouverte.mjs";
 import { lireCriteres, plancherDe } from "./gagnants.mjs";
@@ -141,7 +141,7 @@ export function etatComptes(compte, maintenant = new Date(), etat = lireComptes(
   const veille = lireVeilleCompte(compte);
   const reglages = veille.quotidien?.comptes_suivis;
   if (!reglages) throw new Error("section quotidien.comptes_suivis absente de veille.yaml");
-  const promu = promouvoir(etat, { suivis: veille.tiktok.comptes, refuses: veille.tiktok.comptes_refuses, maintenant: maintenant.getTime(), reglages, langueDefaut: lireCompte(compte).marque.langues[0] });
+  const promu = promouvoir(etat, { suivis: veille.tiktok.comptes, refuses: [...veille.tiktok.comptes_refuses, ...Object.keys(etat?.comptes ?? {}).concat(veille.tiktok.comptes).filter((c) => estExclu(createursExclus(veille), c))], maintenant: maintenant.getTime(), reglages, langueDefaut: lireCompte(compte).marque.langues[0] });
   return { etat: plafonnerParCase(promu, reglages.max_par_case, maintenant.getTime()), reglages, veille };
 }
 
@@ -150,11 +150,11 @@ export function etatComptes(compte, maintenant = new Date(), etat = lireComptes(
  * du plafond aujourd'hui. `seulement` : comptes à passer même s'ils ne sont pas dus (passage réduit).
  */
 export function planComptes({ compte, maintenant = new Date(), seulement = null }) {
-  const { etat, reglages } = etatComptes(compte, maintenant);
+  const { etat, reglages, veille } = etatComptes(compte, maintenant);
   const vus = lireVus();
   const prix = prixClockworks();
   const plafond = Math.max(0, reglages.plafond_passage_usd - depenseDuJour("comptes_suivis", maintenant).total);
-  const dus = (seulement ?? comptesDus(etat, maintenant.getTime(), reglages)).map((nom) => ({ nom, nombre: nombreACollecter(nom, vus, { premiere: 30, suivantes: reglages.contenus }) }));
+  const dus = (seulement ?? comptesDus(etat, maintenant.getTime(), reglages)).filter((nom) => !estExclu(createursExclus(veille), nom)).map((nom) => ({ nom, nombre: nombreACollecter(nom, vus, { premiere: 30, suivantes: reglages.contenus }) }));
   const gardes = [];
   let cout = 0;
   for (const d of dus) {

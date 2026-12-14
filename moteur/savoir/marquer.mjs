@@ -14,7 +14,10 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { cheminsBanc } from "../lib/chemins.mjs";
+import { lireCompte } from "../lib/compte.mjs";
+import { motifLangue } from "../lib/langue-parlee.mjs";
 import { jugerMatiere } from "../lib/matiere-douteuse.mjs";
+import { lireVeilleCompte } from "../lib/veille-compte.mjs";
 import { prendreVerrou } from "../lib/verrou.mjs";
 import { DOSSIER_MATIERES, cheminMatiere } from "./depuis-veille.mjs";
 import { ecrireAtomique, marquerDouteuse } from "./ecrire.mjs";
@@ -39,11 +42,16 @@ export async function marquerBase({ compte = "kairn", dryRun = false, log = cons
   const parId = new Map(fiches.map((f) => [f.donnees.id, f]));
   const exemples = exemplesGenerateur(dataDir).filter((e) => !parId.has(e.id));
   const analyse = (id) => join(dataDir, "analyse", `${court(id)}.json`);
+  const langueParlee = (id) => [cheminMatiere(court(id)), analyse(id)].filter(existsSync).map((f) => JSON.parse(readFileSync(f, "utf8")).langue_parlee).find(Boolean) ?? null;
   const deja = (d) => Boolean(d.matiere_douteuse) || (existsSync(analyse(d.id)) && Boolean(JSON.parse(readFileSync(analyse(d.id), "utf8")).matiere_douteuse));
   const contenus = [...fiches.map((f) => f.donnees), ...exemples].filter((d) => !deja(d))
-    .map((d) => ({ createur: d.createur, ...(existsSync(cheminMatiere(court(d.id))) ? contenuMatiere(d, lireMatiere(d, DOSSIER_MATIERES)) : contenuGrossePasse(d, dataDir)) }));
+    .map((d) => ({ ...(existsSync(cheminMatiere(court(d.id))) ? contenuMatiere(d, lireMatiere(d, DOSSIER_MATIERES)) : contenuGrossePasse(d, dataDir)), createur: d.createur, cible: d.cible, langue_parlee: langueParlee(d.id) }));
   log(`${contenus.length} contenu(s) à juger : ${fiches.length} fiches et ${exemples.length} exemples du générateur sans fiche, moins ceux déjà marqués. Coût : 0 $.`);
-  const verdicts = await jugerMatiere(contenus, { appel });
+  // La langue que Whisper a entendue suffit quand elle est étrangère au compte ; les autres sont jugées sur leurs paroles.
+  const cpt = lireCompte(compte);
+  const regle = { langues: cpt.marque.langues, exemptees: lireVeilleCompte(compte).parole.cibles_autre_langue };
+  const parLangue = Object.fromEntries(contenus.map((c) => [c.id, motifLangue(c.langue_parlee, { ...regle, cible: c.cible })]).filter(([, m]) => m));
+  const verdicts = { ...(await jugerMatiere(contenus.filter((c) => !parLangue[c.id]), { appel })), ...parLangue };
   const marquees = contenus.filter((c) => verdicts[c.id]).map((c) => ({ id: c.id, createur: c.createur, motif: verdicts[c.id], fiche: parId.get(c.id)?.chemin ?? null }));
   log(`${Object.keys(verdicts).length} transcription(s) jugée(s), ${marquees.length} douteuse(s), dont ${marquees.filter((m) => m.fiche).length} fiche(s).`);
   for (const m of marquees) {

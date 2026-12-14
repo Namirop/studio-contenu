@@ -100,8 +100,8 @@ def _post_stt_mots(endpoint: str, api_key: str, model: str, audio_path: Path) ->
     raise RuntimeError("STT: échec après 4 essais")
 
 
-def transcrire_openrouter(video: str, audio_out: Path, api_key: str) -> tuple[list[dict], list[dict]]:
-    """Rend (segments, mots). `mots` = [{start, end, word}] pour reconstruire les 0–3 s ; vide si
+def transcrire_openrouter(video: str, audio_out: Path, api_key: str) -> tuple[list[dict], list[dict], str | None]:
+    """Rend (segments, mots, langue). `langue` = celle que Whisper entend, telle qu'il la nomme. `mots` = [{start, end, word}] pour reconstruire les 0–3 s ; vide si
     la vidéo dépasse la limite d'upload (découpée en chunks — cas rare pour un TikTok)."""
     audio_path = whisper.extract_audio(video, audio_out)
     if audio_path.stat().st_size <= whisper.MAX_UPLOAD_BYTES:
@@ -113,7 +113,7 @@ def transcrire_openrouter(video: str, audio_out: Path, api_key: str) -> tuple[li
             {"start": round(float(w.get("start") or 0.0), 2), "end": round(float(w.get("end") or 0.0), 2), "word": w.get("word") or ""}
             for w in (data.get("words") or []) if (w.get("word") or "").strip()
         ]
-        return segments, mots
+        return segments, mots, data.get("language")
     duree = whisper.audio_duration(audio_path)
     plan = whisper.plan_chunks(duree, audio_path.stat().st_size, whisper.MAX_UPLOAD_BYTES)
     chunks = whisper.split_audio(audio_path, audio_out.parent / "chunks", plan)
@@ -121,7 +121,7 @@ def transcrire_openrouter(video: str, audio_out: Path, api_key: str) -> tuple[li
         chunks,
         lambda p: whisper._segments_from_response(whisper._post_whisper(OPENROUTER_STT_ENDPOINT, api_key, OPENROUTER_STT_MODEL, p)),
     )
-    return segs, []
+    return segs, [], None
 
 
 def intervalles_sonores(video: str, duree: float) -> list[tuple[float, float]]:
@@ -287,7 +287,7 @@ def main() -> None:
         fenetre_hook = args.plans_hook_secondes if args.plans_hook_secondes is not None else args.hook_secondes
         nb_plans_hook = compter_plans_fenetre(args.video, min(fenetre_hook, duree), args.scene_threshold) if duree else None
 
-        segments, mots, erreur_transcription, backend_transcription = None, [], None, None
+        segments, mots, langue, erreur_transcription, backend_transcription = None, [], None, None, None
         or_key = os.environ.get("MOTEUR_OPENROUTER_API_KEY", "").strip()
         groq_key = os.environ.get("GROQ_API_KEY", "").strip()
         if not meta["has_audio"]:
@@ -301,7 +301,7 @@ def main() -> None:
             erreurs = []
             if or_key:
                 try:
-                    segments, mots = transcrire_openrouter(args.video, travail / "audio.mp3", or_key)
+                    segments, mots, langue = transcrire_openrouter(args.video, travail / "audio.mp3", or_key)
                     backend_transcription = "openrouter"
                 except BaseException as e:  # SystemExit compris (whisper.py sort ainsi en cas d'échec)
                     erreurs.append(f"openrouter: {e}")
@@ -339,6 +339,7 @@ def main() -> None:
         "empreinte": empreinte_premiere_image([f["path"] for f in hook]) if hook else None,
         "transcription": segments,
         "transcription_mots": mots,
+        "transcription_langue": langue,
         "transcription_erreur": erreur_transcription,
         "transcription_backend": backend_transcription,
         **musique,

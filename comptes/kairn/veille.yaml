@@ -122,6 +122,14 @@ tiktok:
   # Mots-clés les plus productifs, avec leur propre volume par recherche.
   volumes_specifiques: {"apprendre l'anglais vocabulaire": 40, "méthode de révision": 40}
   comptes: ["robin.stud", "farida_autrice", "appinglish", "hola_en_francais", "betheone00", "mrmalalenglish", "erina..smr", "tresor.english", "rass.ducation"]
+  # Créateurs que la veille ne doit plus voir. Le bilan hebdomadaire en propose ; seul Romain en ajoute.
+  createurs_exclus:
+    - { createur: "sekoum33", motif: "parle bambara ou dioula sous des légendes françaises (14/12/2026)" }
+
+# Cibles où une vidéo peut être parlée dans une autre langue que celles du compte, parce qu'elle l'enseigne. Ailleurs,
+# une autre langue détectée par Whisper rend la matière douteuse (moteur/lib/langue-parlee.mjs).
+parole:
+  cibles_autre_langue: [langues]
 
 # Découverte par mots-clés (moteur/outils/banc-motscles.mjs trier) : consigne de tri par cible, qui remplace
 # son public dans la consigne du modèle. Écrite d'après les validations de Romain

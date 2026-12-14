@@ -55,11 +55,11 @@ export function chiffrer(n, secondes, couts) {
 }
 
 /** Matière avec sa nouvelle transcription, ou le motif de refus. Pur. */
-export function remplacer(matiere, transcription) {
+export function remplacer(matiere, transcription, langue = null) {
   if (!transcription?.length) return { refus: "pas de transcription rendue (vidéo introuvable ou muette)" };
   if (estGrossiere(transcription)) return { refus: "segments toujours en blocs de trente secondes" };
   if (lettres(transcription) < lettres(matiere.transcription) * LONGUEUR_MIN) return { refus: "nettement plus courte que l'ancienne" };
-  return { matiere: { ...matiere, transcription, transcription_avant: matiere.transcription, ...(matiere.texte_complet !== undefined ? { texte_complet: transcription.map((s) => s.text).join(" ") } : {}) } };
+  return { matiere: { ...matiere, transcription, transcription_avant: matiere.transcription, ...(langue ? { langue_parlee: langue } : {}), ...(matiere.texte_complet !== undefined ? { texte_complet: transcription.map((s) => s.text).join(" ") } : {}) } };
 }
 
 export async function retranscrire({ compte = "kairn", ids = null, lancer = false, plafond = PLAFOND_USD, log = console.log } = {}) {
@@ -88,7 +88,7 @@ export async function retranscrire({ compte = "kairn", ids = null, lancer = fals
     cout += r.cout;
     noterDepense({ le: new Date().toISOString(), poste: "refaire", quoi: "transcription", detail: `${lot.length} fiches`, cout: r.cout });
     for (const x of lot) {
-      const n = remplacer(x.matiere, r.parId[x.id]?.transcription);
+      const n = remplacer(x.matiere, r.parId[x.id]?.transcription, r.parId[x.id]?.langue_parlee);
       if (n.refus) { refus.push({ id: x.id, motif: n.refus }); continue; }
       ecrireAtomique(x.fichier, JSON.stringify(n.matiere, null, 1));
       faites.push(x.id);

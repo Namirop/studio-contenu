@@ -62,6 +62,8 @@ export const SchemaContenu = z.strictObject({
   couverture: z.string().nullable().optional(),
   legende: z.string().nullable().optional(),
   decouvert_par: z.enum(["grosse-passe", "mot-cle", "hashtag", "compte-suivi", "carrousels"]),
+  /** Langue que Whisper entend dans la vidéo, en code ISO ; absente si la transcription vient des sous-titres. */
+  langue_parlee: z.string().regex(/^[a-z]{2,3}$/).optional(),
   /** Motif, quand la transcription est inventée ou illisible (lib/matiere-douteuse.mjs) : la fiche ne sert pas de source. */
   matiere_douteuse: z.string().min(1).optional(),
   empreinte: z.string().regex(/^[0-9a-f]{16}$/),

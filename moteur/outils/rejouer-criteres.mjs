@@ -19,6 +19,7 @@ import { RACINE_STUDIO, cheminsBanc } from "../lib/chemins.mjs";
 import { enrichir } from "../lib/arret-a.mjs";
 import { chargerNiveau1, createursRetenus } from "../lib/pilote.mjs";
 import { mediane } from "../lib/performance.mjs";
+import { lireVeilleCompte, sansExclus } from "../lib/veille-compte.mjs";
 import { AXES, familleDe, replication, tenueCategorie } from "../lib/calcul.mjs";
 import { estGagnante, regrouper as regrouperPubs } from "../lib/pubs.mjs";
 import { STATUTS, STATUTS_GAGNANTS, lireCriteres, statutPub, statutsCreateur } from "../sources/gagnants.mjs";
@@ -469,7 +470,7 @@ export function principal(args = process.argv.slice(2)) {
   const dataDir = resolve(option(args, "--donnees", banc.dataDir));
   const veilleDir = resolve(option(args, "--veille", join(RACINE_STUDIO, "moteur", "donnees")));
   const graine = Number(option(args, "--graine", "2026"));
-  const config = lire(join(banc.dir, "config.json"));
+  const config = sansExclus(lire(join(banc.dir, "config.json")), lireVeilleCompte("kairn"));
   const grille = parseYaml(readFileSync(join(RACINE_STUDIO, "savoir", "domaines", "apprentissage", "grille.yaml"), "utf8"));
   const rnd = aleatoire(graine);
   const criteres = lireCriteres("kairn");

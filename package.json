@@ -18,6 +18,7 @@
     "savoir:check": "node moteur/savoir/check.mjs",
     "savoir:index": "node moteur/savoir/index.mjs",
     "savoir:refaire": "node moteur/savoir/refaire.mjs",
+    "savoir:niveaux": "node moteur/savoir/niveaux.mjs",
     "savoir:marquer": "node moteur/savoir/marquer.mjs",
     "savoir:retranscrire": "node moteur/savoir/retranscrire.mjs",
     "savoir:regrouper": "node moteur/savoir/regrouper.mjs"

@@ -36,7 +36,11 @@ export const SchemaVeilleCompte = z.object({
     comptes: z.array(z.string().regex(/^[^@\s]+$/, "compte sans @ ni espace")),
     // Comptes proposés que Romain a refusés (moteur/sources/comptes-suivis.mjs) : jamais reproposés.
     comptes_refuses: z.array(z.string().regex(/^[^@\s]+$/, "compte sans @ ni espace")).default([]),
+    // Créateurs que la veille ne doit plus voir : ni triés, ni collectés, ni importés, ni comptés dans les niveaux.
+    createurs_exclus: z.array(z.strictObject({ createur: z.string().regex(/^[^@\s]+$/, "compte sans @ ni espace"), motif: Texte })).default([]),
   }),
+  // Parole : cibles où la vidéo peut être dans une autre langue que celles du compte, parce qu'elle l'enseigne.
+  parole: z.strictObject({ cibles_autre_langue: z.array(Cible) }).default({ cibles_autre_langue: [] }),
   // Découverte par mots-clés (outils/banc-motscles.mjs) : consigne de tri par cible, à la place de son public.
   decouverte: z.strictObject({
     actif: z.strictObject({ part_cible_min: Part, nouveaux_createurs_min: z.number().int().nonnegative() }),
@@ -78,6 +82,19 @@ export function lireVeilleCompte(compte, chemin = cheminsCompte(compte).veille) 
   const r = SchemaVeilleCompte.safeParse(parse(readFileSync(chemin, "utf8")) ?? {});
   if (!r.success) throw new Error(`${chemin} invalide :\n${r.error.issues.map((i) => `  - ${i.path.join(".")} : ${i.message}`).join("\n")}`);
   return r.data;
+}
+
+/** Créateurs exclus, en minuscules : Set. Pur. */
+export const createursExclus = (veille) => new Set(veille.tiktok.createurs_exclus.map((x) => x.createur.toLowerCase()));
+
+/** Le contenu vient-il d'un créateur exclu ? `annonceur` : « @nom ». Pur. */
+export const estExclu = (exclus, annonceur) => exclus.has(String(annonceur ?? "").replace(/^@/, "").toLowerCase());
+
+/** Config du banc d'un compte où les créateurs exclus de la veille rejoignent `pilote.comptesExclus`. Pur. */
+export function sansExclus(config, veille) {
+  const exclus = createursExclus(veille);
+  const p = config.pilote;
+  return { ...config, pilote: { ...p, comptesExclus: [...new Set([...(p.comptesExclus ?? []), ...p.createurs.filter((c) => exclus.has(c.toLowerCase()))])] } };
 }
 
 /**

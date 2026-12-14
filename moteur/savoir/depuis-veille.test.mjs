@@ -11,6 +11,7 @@ import { verifier } from "./check.mjs";
 import { ecrireContenu, marquerDouteuse } from "./ecrire.mjs";
 import { lireFiche } from "./fiche.mjs";
 import { listerFiches } from "./index.mjs";
+import { rafraichirNiveaux } from "./niveaux.mjs";
 import { prevoirSeries, regrouper } from "./regrouper.mjs";
 import { aConfirmer, cibleSerie, ciblesApresTri, refaireFiches } from "./refaire.mjs";
 
@@ -332,4 +333,29 @@ test("regrouper : les deux meilleurs ratios gardent leur fiche, les autres devie
   assert.deepEqual([apres.length, serie.fiches, serie.contenus.map((c) => c.id), serie.contenus[0].releves[0].vues], [4, ["tiktok-2", "tiktok-3"], ["tiktok-4", "tiktok-1"], 90000]);
   assert.equal(fichesExistantes(a.racine).size, 5); // aucun gagnant perdu : la veille les reconnaît tous
   assert.equal(prevoirSeries(listerFiches(a.racine)).length, 0);
+});
+
+test("langue parlée étrangère : matière douteuse sans demander au modèle, sauf dans la cible qui enseigne une langue", async () => {
+  const a = atelier();
+  a.etat.matiere = "fiable";
+  const r = await a.gagner("1", { langue_parlee: "sw" });
+  const f = lireFiche(readFileSync(r.ecrites[0], "utf8")).donnees;
+  assert.deepEqual([f.langue_parlee, f.matiere_douteuse, a.appels.deroule], ["sw", "langue parlée : swahili d'après Whisper, hors des langues du compte", 0]);
+  const cours = lireFiche(readFileSync((await a.gagner("2", { cible: "langues", langue_parlee: "ru" })).ecrites[0], "utf8")).donnees;
+  const francais = lireFiche(readFileSync((await a.gagner("3", { langue_parlee: "fr" })).ecrites[0], "utf8")).donnees;
+  assert.deepEqual([cours.langue_parlee, cours.matiere_douteuse, francais.matiere_douteuse], ["ru", undefined, undefined]);
+});
+
+test("niveaux : seule la section des niveaux change, et seulement si un niveau a bougé", async () => {
+  const a = atelier();
+  const chemin = (await a.gagner("1")).ecrites[0];
+  const avant = lireFiche(readFileSync(chemin, "utf8"));
+  assert.deepEqual(rafraichirNiveaux({}, { racine: a.racine }), []);
+  const nouveaux = { "hook|question": "tendance" };
+  assert.deepEqual(rafraichirNiveaux(nouveaux, { racine: a.racine, dryRun: true }), ["tiktok-1"]);
+  assert.equal(lireFiche(readFileSync(chemin, "utf8")).corps, avant.corps);
+  rafraichirNiveaux(nouveaux, { racine: a.racine });
+  const apres = lireFiche(readFileSync(chemin, "utf8"));
+  assert.match(apres.sections["Ce qu'on en tire"], /hook `question` .*niveau « tendance »/);
+  assert.deepEqual([apres.sections["Déroulé"], apres.donnees.releves], [avant.sections["Déroulé"], avant.donnees.releves]);
 });

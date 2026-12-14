@@ -9,6 +9,7 @@ import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { promisify } from "node:util";
 
+import { codeLangue } from "./langue-parlee.mjs";
 import { segmentsFins } from "./segments.mjs";
 
 const executer = promisify(execFile);
@@ -65,6 +66,7 @@ export async function mesurerVideo({ url, racine, id, reglages, entetes, conserv
     return {
       ...mesures,
       transcription: segmentsFins(mesures.transcription, mesures.transcription_mots),
+      langue_parlee: codeLangue(mesures.transcription_langue),
       hook_images: lire(mesures.hook_images),
       plan_images: lire(mesures.plan_images),
       chrono_images: lire(mesures.chrono_images ?? []),

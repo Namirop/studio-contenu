@@ -23,7 +23,7 @@ import { BRUT_TIKTOK, RACINE_STUDIO, cheminsBanc } from "../lib/chemins.mjs";
 import { lireCompte } from "../lib/compte.mjs";
 import { lireVtt } from "../lib/sous-titres.mjs";
 import { AUCUNE, AUTRE_LANGUE, INCERTAINE, cibleEn, trierParCible } from "../lib/tri-cibles.mjs";
-import { lireVeilleCompte } from "../lib/veille-compte.mjs";
+import { lireVeilleCompte, sansExclus } from "../lib/veille-compte.mjs";
 import { lireCriteres, STATUTS_GAGNANTS } from "../sources/gagnants.mjs";
 import { aleatoire, chargerJeuClasse, statuerTous, tirer } from "./rejouer-criteres.mjs";
 import { chargerEnv } from "../lib/config-veille.mjs";
@@ -255,7 +255,7 @@ const FICHIERS = {
 };
 
 function gagnantsCollectes(dataDir) {
-  const config = lireJson(join(cheminsBanc(COMPTE).dir, "config.json"));
+  const config = sansExclus(lireJson(join(cheminsBanc(COMPTE).dir, "config.json")), lireVeilleCompte(COMPTE));
   const grille = lireYaml(join(RACINE_STUDIO, "savoir", "domaines", "apprentissage", "grille.yaml"));
   const criteres = lireCriteres(COMPTE);
   const cibleDe = (sn) => grille.cibles_par_sous_niche?.[sn] ?? null;
