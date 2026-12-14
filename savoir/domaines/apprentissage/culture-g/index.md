@@ -7,6 +7,7 @@ role: Index des fiches apprentissage / culture-g (régénéré par moteur/savoir
 | Publié le | Créateur | Gagnant | Ratio | Hook | Accroche | Fiche |
 |---|---|---|--:|---|---|---|
 | 2026-09-16 | florian_richrd | portée | ×16,0 | contradiction | Si on t'a dit que les protéines c'était juste pour prendre du muscle à la salle… | [tiktok-7686158858812771617](tiktok-7686158858812771617.md) |
+| 2026-09-10 | coachenrusse | portée | ×7,2 | question | Allez | [tiktok-7684011385855954209](tiktok-7684011385855954209.md) |
 | 2026-09-07 | florian_richrd | portée | ×5,1 | contradiction | Cetanimals'estéteint,3ansplustard,ilestrevenuàlaviependant | [tiktok-7682859044092136737](tiktok-7682859044092136737.md) |
 | 2026-09-02 | coachenrusse | portée | ×5,1 | question | PourquoiLéninen'estpastoujoursenterré?Çafait102 | [tiktok-7681019239989316896](tiktok-7681019239989316896.md) |
 | 2026-09-01 | florian_richrd | série de 5 | ×5,2 à ×9,2 | defi | Toutes les réponses commencent par la lettre P. Si t'as plus de 7 sur 10, | [serie-florian-richrd-quiz-ou-defi-interactif-09d4](serie-florian-richrd-quiz-ou-defi-interactif-09d4.md) |

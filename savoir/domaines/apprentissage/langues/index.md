@@ -16,7 +16,6 @@ role: Index des fiches apprentissage / langues (régénéré par moteur/savoir/i
 | 2026-09-18 | mrmalalenglish | portée | ×17,6 | question | Comment demander un service en anglais ? | [tiktok-7686999073500482849](tiktok-7686999073500482849.md) |
 | 2026-09-16 | tulaura.b | portée | ×13,4 | etiquette | Regarde-moi quand je te parle. Look at me when I'm talking to you. | [tiktok-7686185305921146133](tiktok-7686185305921146133.md) |
 | 2026-09-10 | mrmalalenglish | série de 1 | ×8,5 | question | Tu veux parler anglais avec une prononciation plus naturelle? | [serie-mrmalalenglish-question-directe-probleme-ou-benefice-2d2f](serie-mrmalalenglish-question-directe-probleme-ou-benefice-2d2f.md) |
-| 2026-09-10 | coachenrusse | portée | ×7,2 | question | Allez | [tiktok-7684011385855954209](tiktok-7684011385855954209.md) |
 | 2026-09-09 | mister_dura | série de 1 | ×2,2 | promesse | Cinq expressions américaines que tu dois absolument connaître. | [serie-mister-dura-liste-numerotee-annoncee-f9c3](serie-mister-dura-liste-numerotee-annoncee-f9c3.md) |
 | 2026-09-09 | mrmalalenglish | portée | ×50,0 | question | Tu veux améliorer ta prononciation anglaise ? Commence par maîtriser ces six so… | [tiktok-7683462214124162337](tiktok-7683462214124162337.md) |
 | 2026-09-07 | mister_dura | utilité | ×1,5 | question | — | [tiktok-7682688872140115222](tiktok-7682688872140115222.md) |
@@ -40,7 +39,6 @@ role: Index des fiches apprentissage / langues (régénéré par moteur/savoir/i
 | 2026-07-16 | tulaura.b | utilité | ×1,1 | recit | Mais t'es qui toi pour me poser cette question ? ou | [tiktok-7663169904979299605](tiktok-7663169904979299605.md) |
 | 2026-07-15 | robin.stud | portée | ×10,2 | promesse | aujourd'hui je vais te donner 4 méthodes pour être 1 expert en anglais tellemen… | [tiktok-7662734033377414433](tiktok-7662734033377414433.md) |
 | 2026-07-01 | robin.stud | portée | ×8,9 | promesse | Aujourd'hui je vais te donner 4 techniques pour apprendre l'anglais depuis ton… | [tiktok-7657530666363440416](tiktok-7657530666363440416.md) |
-| 2026-06-30 | tulaura.b | portée | ×257,8 | promesse | — | [tiktok-7657238490979093780](tiktok-7657238490979093780.md) |
 | 2026-06-25 | docteuremiazk | utilité | ×4,0 | contradiction | L'Algérie | [tiktok-7655290858060746016](tiktok-7655290858060746016.md) |
 | 2026-06-16 | docteuremiazk | portée | ×8,0 | promesse | Andy Lick, la méthode la plus facile et la plus rapide pour apprendre | [tiktok-7652031166211542304](tiktok-7652031166211542304.md) |
 | 2026-06-15 | mister_dura | portée | ×7,4 | recit | Hello. Hello. Could you introduce yourself please? | [tiktok-7651558079456185633](tiktok-7651558079456185633.md) |
@@ -60,3 +58,9 @@ role: Index des fiches apprentissage / langues (régénéré par moteur/savoir/i
 | 2025-08-03 | rass.ducation | portée | ×1522,9 | etiquette | Mots à bien connaître | [tiktok-7534305652450020664](tiktok-7534305652450020664.md) |
 | 2025-03-13 | coachenrusse | portée | ×57,8 | contradiction | France.T'appellesquelqu'unparsonprénom.EnRussie, | [tiktok-7481353122045103382](tiktok-7481353122045103382.md) |
 | 2024-09-08 | tulaura.b | portée | ×20,6 | promesse | Je te recommande 3 films et séries pour améliorer ton niveau en anglais. | [tiktok-7412344002273348870](tiktok-7412344002273348870.md) |
+
+## Matière douteuse : ne pas utiliser
+
+Transcription inventée ou illisible. Les chiffres sont justes, le texte ne l'est pas.
+
+- [tiktok-7657238490979093780](tiktok-7657238490979093780.md) (tulaura.b) : Texte très haché, fait de fragments isolés et de mots absurdes (« Sois vite, danse »). On ne peut pas en tirer le propos de la vidéo.
