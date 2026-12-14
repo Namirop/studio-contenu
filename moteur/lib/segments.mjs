@@ -3,10 +3,12 @@
 // la relance et la bascule d'une vidéo tombent alors toutes à 0 s. Le même appel rend aussi chaque mot avec sa seconde
 // (video/analyser_video.py), sans surcoût : on recoupe les blocs en phrases à partir des mots. Pur.
 
-/** Au-delà, un segment couvre plusieurs phrases. Groq et les sous-titres TikTok sont déjà plus fins : rien à refaire. */
-const SEGMENT_LONG_S = 12;
+/** Au-delà, un segment couvre plusieurs phrases. Nettement plus que PHRASE_DURE_S : un segment recoupé ne doit jamais l'atteindre. */
+const SEGMENT_LONG_S = 15;
 const PAUSE_S = 0.7;
 const PHRASE_MAX_S = 8;
+/** Sans aucune ponctuation ni pause, on coupe quand même. */
+const PHRASE_DURE_S = 10;
 /** Part des lettres que les mots doivent retrouver pour remplacer les segments : sinon le service a rendu des mots troués. */
 const COUVERTURE_MIN = 0.85;
 
@@ -32,7 +34,7 @@ export function segmentsFins(segments, mots) {
     const avant = lot.at(-1);
     if (avant && debute(m)) {
       const duree = avant.end - lot[0].start;
-      if (/[.!?…]["»”]?\s*$/.test(avant.word) || m.start - avant.end >= PAUSE_S || (duree >= PHRASE_MAX_S && /[,;:]\s*$/.test(avant.word)) || duree >= PHRASE_MAX_S * 1.5) fermer();
+      if (/[.!?…]["»”]?\s*$/.test(avant.word) || m.start - avant.end >= PAUSE_S || (duree >= PHRASE_MAX_S && /[,;:]\s*$/.test(avant.word)) || duree >= PHRASE_DURE_S) fermer();
     }
     lot.push(m);
   }

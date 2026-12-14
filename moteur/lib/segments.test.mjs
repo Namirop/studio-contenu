@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { segmentsFins } from "./segments.mjs";
+import { estGrossiere, segmentsFins } from "./segments.mjs";
 
 const mots = (...l) => l.map(([start, end, word]) => ({ start, end, word }));
 const long = [{ start: 0, end: 29, text: "Le premier, c'est Friends. Il aide les débutants. Et enfin le meilleur" }];
@@ -26,4 +26,10 @@ test("segments gardés tels quels : déjà fins, sans mots, ou mots troués", ()
   assert.equal(segmentsFins(long, []), long);
   assert.equal(segmentsFins(long, M.slice(0, 3)), long);
   assert.equal(segmentsFins(null, M), null);
+});
+
+test("une minute sans ponctuation ni pause se recoupe assez pour ne plus être jugée grossière", () => {
+  const sans = Array.from({ length: 120 }, (_, i) => ({ start: i / 2, end: (i + 1) / 2, word: ` mot${i}` }));
+  const r = segmentsFins([{ start: 0, end: 60, text: sans.map((m) => m.word).join("") }], sans);
+  assert.ok(r.length >= 6 && !estGrossiere(r) && Math.max(...r.map((s) => s.end - s.start)) <= 11, JSON.stringify(r.map((s) => s.end - s.start)));
 });
