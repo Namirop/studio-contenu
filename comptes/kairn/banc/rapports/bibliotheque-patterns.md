@@ -1,6 +1,6 @@
 # Bibliothèque de patterns — moteur de hooks (grosse passe)
 
-Généré depuis `donnees/bibliotheque/patterns.json` du projet (tous les chiffres viennent du code ; la prose vient de Sonnet 5.5, sans chiffre). 60 patterns calculés sur 582 contenus, 19 rédigés.
+Généré depuis `donnees/bibliotheque/patterns.json` du projet (tous les chiffres viennent du code ; la prose vient de Sonnet 5.5, sans chiffre). 59 patterns calculés sur 582 contenus, 18 rédigés.
 
 ## Par où commencer
 
@@ -8,16 +8,68 @@ Patterns de tête (niveaux forts), classés par niveau (déclinant/saturé déca
 
 | # | Pattern | niveau | lift | ↑/↓ | fraîcheur | coms niche | enreg/vues | public | fiche |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | promesse « facilite » | replique | ×1.5 | ↑8/↓3 | stable | 44 % | 2.7 % | cible | [→](#promesse-facilite) |
-| 2 | format « Face caméra gros plan » | replique | ×1.4 | ↑4/↓2 | stable | 40 % | 2.1 % | cible | [→](#format-face-cam-ra-gros-plan) |
-| 3 | public « tres_etroit » | tendance | ×2.0 | ↑4/↓1 | stable | 58 % | 2.6 % | cible | [→](#public-tres-etroit) |
-| 4 | sujet « Organisation, motivation et vie étudiante » | tendance | ×1.8 | ↑3/↓1 | stable | 57 % | 2.2 % | cible | [→](#sujet-organisation-motivation-et-vie-tudiante) |
-| 5 | structure « Paires de vocabulaire rapides » | tendance | ×1.3 | ↑3/↓1 | stable | 51 % | 3.4 % | cible | [→](#structure-paires-de-vocabulaire-rapides) |
-| 6 | promesse « eviter_erreur » | tendance | ×1.1 | ↑3/↓2 | montant | 50 % | 2.0 % | cible | [→](#promesse-eviter-erreur) |
-| 7 | chiffre_hook « true » | tendance | ×1.8 | ↑7/↓4 | stable | 37 % | 2.7 % | cible | [→](#chiffre-hook-true) |
-| 8 | ouverture « question » | tendance | ×1.2 | ↑6/↓3 | stable | 35 % | 1.9 % | cible | [→](#ouverture-question) |
+| 1 | public « tres_etroit » | replique | ×2.0 | ↑4/↓1 | stable | 58 % | 2.6 % | cible | [→](#public-tres-etroit) |
+| 2 | promesse « facilite » | replique | ×1.5 | ↑8/↓3 | stable | 44 % | 2.7 % | cible | [→](#promesse-facilite) |
+| 3 | chiffre_hook « true » | replique | ×1.9 | ↑7/↓3 | stable | 41 % | 2.8 % | cible | [→](#chiffre-hook-true) |
+| 4 | format « Face caméra gros plan » | replique | ×1.4 | ↑4/↓2 | stable | 40 % | 2.1 % | cible | [→](#format-face-cam-ra-gros-plan) |
+| 5 | sujet « Organisation, motivation et vie étudiante » | tendance | ×1.8 | ↑3/↓1 | stable | 57 % | 2.2 % | cible | [→](#sujet-organisation-motivation-et-vie-tudiante) |
+| 6 | structure « Paires de vocabulaire rapides » | tendance | ×1.3 | ↑3/↓1 | stable | 51 % | 3.4 % | cible | [→](#structure-paires-de-vocabulaire-rapides) |
+| 7 | promesse « eviter_erreur » | tendance | ×1.1 | ↑3/↓2 | stable | 50 % | 2.0 % | cible | [→](#promesse-eviter-erreur) |
+| 8 | ouverture « question » | tendance | ×1.4 | ↑5/↓3 | stable | 39 % | 1.9 % | cible | [→](#ouverture-question) |
 
 ## Fiches
+
+### <a id="public-tres-etroit"></a>public — « tres_etroit »
+
+replique · lift ×2.0 · ↑4/↓1 (5 créat.) · stable · coms niche 58 % · enreg/vues 2.6 % · cible · tournable oui
+
+Vidéo face caméra qui nomme une cible scolaire très précise (une cohorte, un examen, un passage de cycle), donne une actualité ou des conseils utiles, puis place un outil ou un produit de révision comme solution naturelle, avec démo écran à l'appui.
+
+**Mécanisme.** La cible est nommée dès la première phrase (cohorte d'élèves, examen imminent, transition d'un cycle à l'autre), donc le spectateur concerné se reconnaît tout de suite [7685449979665665313] [7662392246393703713] [7690552268839472417]. L'urgence est réelle et datée : une info qui vient de tomber, un examen proche, un changement de règles [7685449979665665313] [7656360065426787617] [7687648562640899360]. Le problème est posé avant la solution, puis l'offre arrive comme réponse directe : fiches et sujets chez le professeur [7687648562640899360], application de fiches et de plan de révision chez les créatrices et créateurs [7662392246393703713] [7690552268839472417]. Un changement de plan, du visage vers l'écran (article, application, produit), relance l'attention et sert de preuve [7685449979665665313] [7662392246393703713] [7690552268839472417]. La liste ou les conseils apportent une valeur gratuite immédiate, ce qui rend le placement de produit acceptable [7656360065426787617] [7690552268839472417]. Le format reste facile à tourner seul face caméra avec une capture d'écran, et la niche est presque entièrement de la révision, très proche du public de Kairn.
+
+**Formule.** À tous les [cohorte précise : année de naissance / classe / examen], [info ou conseil utile qui vient de tomber], je vais vous [montrer / donner] [quoi] — ou bien : [N] [éléments à retenir] pour [examen proche] / Le passage [étape A] -> [étape B]
+
+- « A tous les 2012 qui passent le brevet, il y a une info qui vient de tomber, je vais vous le montrer. »
+- « A tous les 2010 qui vont passer en première à la rentrée en septembre, je vais vous donner quelques conseils. »
+- « 10 dates à retenir pour le brevet d'histoire »
+- « Le passage L1 -> L2 »
+
+**Réussi vs raté.** Les ratés ont un hook sans cible nommée ou sans bénéfice clair, une entrée en matière longue, ou trop d'étapes avant la preuve. [7684946432180178209] s'ouvre sur le contexte (dimanche matin) et non sur la cible, puis enchaîne deux appels à l'action (document gratuit, puis cours payant), ce qui dilue la chute, alors que les réussis du même créateur gardent une seule offre et une preuve à l'écran très tôt [7685449979665665313] [7687648562640899360]. [7681947007115660577] passe un très long moment en anecdote derrière un filtre déformant avant de montrer l'outil, et la vidéo s'arrête sur la démo sans conseil ni conclusion, alors que [7662392246393703713] donne des conseils concrets, insère la démo au milieu, puis termine par une réassurance. [7654987958403075360] promet des techniques « illégales » sans cible précise, déroule une très longue vidéo de quatre blocs avec l'outil noyé au milieu, quand [7656360065426787617] et [7690552268839472417] restent courts, avec un sujet daté ou un passage précis nommé à l'écran. Les réussis ont donc une cible nommée, un seul fil, une preuve visuelle rapide et une fin nette.
+
+**Gabarit.** 0-3 s : Visage face caméra et titre à l'écran qui nomme la cible précise (cohorte, examen, passage de cycle) avec une promesse ou une urgence : info qui tombe, conseils, liste à retenir [7685449979665665313] [7662392246393703713] [7656360065426787617] [7690552268839472417]. — 3-10 s : Poser le problème ou l'enjeu en une ou deux phrases, puis montrer une preuve ou lancer la liste : article ou recherche à l'écran, première date, annonce du plan des conseils [7685449979665665313] [7656360065426787617] [7690552268839472417]. — corps : Alterner visage et écran : conseils concrets ou règles qui changent, puis solution présentée comme la suite logique (application avec démo de l'import de cours, fiches, quiz, plan de révision ; ou pack de fiches et sujets). Une seule solution principale par vidéo [7662392246393703713] [7690552268839472417] [7687648562640899360]. — fin : Chute nette : comment obtenir l'outil (profil, lien) ou dernier conseil, puis encouragement chaleureux et court. Pas de deuxième offre qui concurrence la première [7687648562640899360] [7662392246393703713] [7656360065426787617].
+
+**Déclinaisons Kairn :**
+- Révision : à tous les élèves d'une classe ou d'un examen précis, la façon de transformer ses leçons du soir en fiches et en questions de rappel avant le prochain contrôle, avec capture d'écran de Kairn.
+- Mémoire : la liste des notions ou dates qui reviennent le plus à l'examen proche, avec une astuce de rappel espacé et la démo de Kairn pour les réviser en boucle.
+- Langues : à tous ceux qui passent une étape précise (entrée au lycée, examen de langue), les erreurs de vocabulaire à éviter, puis une démo de Kairn pour retenir ses listes de mots.
+
+Exemples réussis : [7687648562640899360](https://www.tiktok.com/@lucasmaths4/video/7687648562640899360) (@lucasmaths4, ×10.0) · [7685449979665665313](https://www.tiktok.com/@lucasmaths4/video/7685449979665665313) (@lucasmaths4, ×10.0) · [7662392246393703713](https://www.tiktok.com/@learnwithlanto/video/7662392246393703713) (@learnwithlanto, ×10.0) · [7656360065426787617](https://www.tiktok.com/@learnwithlanto/video/7656360065426787617) (@learnwithlanto, ×10.0) · [7690552268839472417](https://www.tiktok.com/@tattis.study/video/7690552268839472417) (@tattis.study, ×10.0)
+
+### <a id="chiffre-hook-true"></a>chiffre_hook — « true »
+
+replique · lift ×1.9 · ↑7/↓3 (10 créat.) · stable · coms niche 41 % · enreg/vues 2.8 % · cible · tournable oui
+
+Vidéo dont la première phrase annonce un nombre précis (phrases, piliers, techniques, fiches) rattaché à une cible et à un bénéfice concret, puis qui déroule exactement ce décompte sous forme de liste. Pattern surtout porté par la révision et les langues, nettement moins par la culture générale.
+
+**Mécanisme.** Le nombre annoncé dans la première phrase pose un contrat clair : le spectateur sait ce qu'il va recevoir et quand ce sera fini, ce qui justifie de rester [7686999073500482849] [7547356908122836246]. Le corps suit le décompte avec un titre ou un point numéroté à l'écran à chaque étape, ce qui sert de repère visuel et relance l'attention [7547356908122836246] [7686999073500482849]. En langues, la liste est directement utilisable (phrases à répéter, leçon à sauvegarder), donc le nombre promet un bénéfice qu'on peut garder, et la fin pousse à sauvegarder ou à répondre en commentaire [7686999073500482849] [7623467004418182422]. En révision, le nombre est relié à une échéance précise (le brevet) ou à une transformation personnelle (de moyenne à excellente), ce qui rend la promesse urgente pour un public identifié [7687648562640899360] [7547356908122836246]. Un nombre petit et simple dans l'ouverture (quelques minutes, trois piliers) rend le conseil faisable, donc crédible [7623467004418182422] [7547356908122836246]. En culture générale, le chiffre arrive tard, comme chute de l'anecdote et non comme promesse d'ouverture : le contrat n'existe pas et le pattern perd son effet [7667263193345019169].
+
+**Formule.** [Nombre précis] [éléments utiles : phrases / piliers / minutes / fiches] pour [cible identifiée] qui veut [résultat concret ou échéance], annoncé dès la première phrase puis livré dans l'ordre
+
+- « Si vous apprenez l'anglais, ces 15 phrases vont vous changer la vie. »
+- « N'a-t-elle comme les trois piliers qui m'ont permis de passer d'une étudiante moyenne à excellente jusqu'au doctorat ? »
+- « Tu vas prendre 5 minutes pour parler à haute voix de ce que tu as fait pendant la journée. »
+- « Oh les 2012 ! Oh non mais vous êtes dans une douille internationale avec le brevet 2027 »
+
+**Réussi vs raté.** Dans les réussis, le nombre est lié à une cible et à un enjeu précis dès l'ouverture : apprenants d'anglais avec des phrases à répéter [7686999073500482849], élèves concernés par une échéance d'examen [7687648562640899360], étudiant qui veut progresser [7547356908122836246], apprenant de français avec un geste simple à faire [7623467004418182422]. Le créateur parle à une seule personne, sur un seul sujet. Les ratés de robin.stud reposent sur une promesse générique et transgressive (techniques « illégales ») qui s'adresse à tout le monde et ne nomme pas de bénéfice vérifiable [7654987958403075360] [7652432965426793760]. Les deux ratés sont presque le même script, avec la même accroche, la même séquence douleur puis solutions, et la même intégration d'une application en plein milieu, ce qui donne une impression de recette répétée et de publicité [7654987958403075360] [7652432965426793760]. Les réussis ne sont pas plus courts (le plus long des réussis dure autant que les ratés), donc la longueur seule ne sépare pas : c'est la spécificité de la promesse et l'utilité immédiate du contenu qui comptent [7686999073500482849]. Le raté de culture générale n'a aucun nombre dans son ouverture, qui repose sur une énigme (un code que personne ne lit) ; le chiffre n'apparaît qu'en milieu de vidéo, et la fin est une question ouverte sans action utile [7667263193345019169].
+
+**Gabarit.** 0-3 s : Phrase d'ouverture qui nomme la cible ou l'échéance et annonce le nombre d'éléments, avec un titre à l'écran qui répète la promesse. — 3-10 s : Raison de rester : bénéfice concret, courte preuve de légitimité (parcours personnel, constat sur l'examen) ou consigne simple d'utilisation, sans longue mise en scène du problème. — corps : Éléments livrés dans l'ordre annoncé, un repère visuel par élément (point numéroté, titre, exemple affiché), avec un exemple concret à chaque étape et sans interruption publicitaire. — fin : Clôture qui renvoie à l'action utile : sauvegarder la leçon, répondre à un petit quiz ou terminer une citation en commentaire, ou proposer la suite de la série.
+
+**Déclinaisons Kairn :**
+- Un nombre limité de questions types qui tombent à l'examen pour une matière précise, avec la manière de les mémoriser (révision).
+- Un lot de phrases utiles pour une situation réelle de voyage ou de travail, à répéter à voix haute puis à sauvegarder (langues).
+- Quelques piliers pour retenir durablement un cours, avec un exemple de rappel actif appliqué à un chapitre (mémoire).
+
+Exemples réussis : [7686999073500482849](https://www.tiktok.com/@mrmalalenglish/video/7686999073500482849) (@mrmalalenglish, ×10.0) · [7576336848671313174](https://www.tiktok.com/@lucasmaths4/video/7576336848671313174) (@lucasmaths4, ×10.0) · [7687648562640899360](https://www.tiktok.com/@lucasmaths4/video/7687648562640899360) (@lucasmaths4, ×10.0) · [7547356908122836246](https://www.tiktok.com/@docteuremiazk/video/7547356908122836246) (@docteuremiazk, ×10.0) · [7623467004418182422](https://www.tiktok.com/@docteuremiazk/video/7623467004418182422) (@docteuremiazk, ×10.0)
 
 ### <a id="promesse-facilite"></a>promesse — « facilite »
 
@@ -71,59 +123,6 @@ Un créateur parle seul face caméra en plan serré, sans montage lourd, et dél
 
 Exemples réussis : [7642009435614842145](https://www.tiktok.com/@robin.stud/video/7642009435614842145) (@robin.stud, ×10.0) · [7650861119195630880](https://www.tiktok.com/@tresor.english/video/7650861119195630880) (@tresor.english, ×10.0) · [7649418191357218080](https://www.tiktok.com/@tresor.english/video/7649418191357218080) (@tresor.english, ×10.0) · [7576336848671313174](https://www.tiktok.com/@lucasmaths4/video/7576336848671313174) (@lucasmaths4, ×10.0) · [7547356908122836246](https://www.tiktok.com/@docteuremiazk/video/7547356908122836246) (@docteuremiazk, ×10.0)
 
-### <a id="public-tres-etroit"></a>public — « tres_etroit »
-
-tendance · lift ×2.0 · ↑4/↓1 (5 créat.) · stable · coms niche 58 % · enreg/vues 2.6 % · cible · tournable oui
-
-Vidéos qui interpellent d'emblée un public très étroit (une promotion, un niveau, un passage d'année ou un examen précis) puis livrent un conseil ou une information concrète, avec un outil de révision présenté comme la solution.
-
-**Mécanisme.** Nommer une cohorte exacte dès la première phrase fait que le bon spectateur se sent visé et reste : l'adresse aux collégiens du brevet [7685449979665665313], aux futurs élèves de première [7662392246393703713], ou le passage entre deux années de licence [7690552268839472417]. Le titre à l'écran répète la cible et fixe la promesse [7656360065426787617] [7690552268839472417]. L'enjeu est ensuite rendu crédible par une preuve visuelle, comme l'article de presse sur le brevet [7685449979665665313] ou la capture de recherche [7687648562640899360], ou par un risque réel d'examen proche [7656360065426787617]. Le format alterne le visage et la capture d'écran, ce qui relance l'attention à chaque coupe [7662392246393703713] [7690552268839472417]. Le produit arrive comme réponse directe à un problème déjà nommé : la masse de travail pour l'application de flashcards [7690552268839472417], la difficulté à retenir des dates [7656360065426787617], l'organisation des cours [7662392246393703713]. Une promesse de contenu concret (liste de dates, conseils numérotés) donne une valeur immédiate avant le placement de produit [7656360065426787617].
-
-**Formule.** À tous les [cohorte précise : année de naissance, niveau ou passage d'année] qui [étape ou examen imminent], [info qui vient de tomber ou conseils concrets] pour [enjeu précis]
-
-- « A tous les 2012 qui passent le brevet, il y a une info qui vient de tomber, je vais vous le montrer. »
-- « A tous les 2010 qui vont passer en première à la rentrée en septembre, je vais vous donner quelques conseils. »
-- « On parle beaucoup du passage de la terminale à la L1, mais jamais de la L1 à la L2. »
-- « 10 dates à retenir pour le brevet d'histoire »
-- « Le passage L1 -> L2 »
-
-**Réussi vs raté.** Les réussis nomment la cible et l'enjeu dès la première phrase, avec le titre à l'écran qui la reprend [7685449979665665313] [7662392246393703713] [7656360065426787617] [7690552268839472417]. Les ratés ont une accroche plus floue ou plus bavarde : « dimanche matin » chez [7684946432180178209], une promesse de « techniques illégales » sur un public large (la rentrée à la fac) chez [7654987958403075360], une anecdote de triche avec un filtre déformant chez [7681947007115660577]. Côté rythme, les réussis montrent la preuve ou la démonstration très tôt, et le produit apparaît au milieu comme réponse au problème [7690552268839472417] [7656360065426787617]. Chez les ratés, la valeur tarde : la longue anecdote avant la démonstration [7681947007115660577], le long exposé du problème avant la première solution sur une vidéo de près de trois minutes [7654987958403075360]. Les ratés se terminent aussi sur un parcours d'achat plus lourd, avec deux appels à l'action enchaînés (document gratuit puis cours payant) [7684946432180178209], ou sur une démonstration sans conclusion nette [7681947007115660577]. Les réussis restent resserrés autour d'une seule idée et finissent sur une offre unique ou un encouragement [7685449979665665313] [7656360065426787617] [7690552268839472417].
-
-**Gabarit.** 0-3 s : Interpellation de la cohorte précise (année de naissance, niveau, passage d'année ou examen) avec un titre à l'écran qui reprend la cible et annonce soit une info qui tombe, soit une liste utile. — 3-10 s : Poser l'enjeu qui concerne ce public (changement de règles, échéance proche, transition difficile) et l'étayer vite par une preuve visuelle : article, capture, liste à l'écran. — corps : Livrer du concret en blocs courts : conseils, dates, erreurs à éviter, en alternant le visage et les captures d'écran ; introduire l'outil ou le produit comme réponse au problème déjà nommé, avec une démonstration visible de quelques secondes. — fin : Un seul appel à l'action simple (lien du profil, enregistrer la vidéo) ou un encouragement chaleureux, sans second parcours d'achat.
-
-**Déclinaisons Kairn :**
-- À tous les futurs bacheliers de cette année : les chapitres les plus révisés avant l'épreuve et comment les fixer en fiches de mémorisation, avec une démonstration de l'application
-- Le passage entre deux années d'études supérieures : l'erreur de méthode de révision à ne pas reproduire et le rythme de mémorisation à adopter, avec capture de l'outil
-- Langues : à tous ceux qui passent l'oral d'une langue vivante bientôt, la liste du vocabulaire clé à retenir et la façon de le répéter en quiz
-
-Exemples réussis : [7687648562640899360](https://www.tiktok.com/@lucasmaths4/video/7687648562640899360) (@lucasmaths4, ×10.0) · [7685449979665665313](https://www.tiktok.com/@lucasmaths4/video/7685449979665665313) (@lucasmaths4, ×10.0) · [7662392246393703713](https://www.tiktok.com/@learnwithlanto/video/7662392246393703713) (@learnwithlanto, ×10.0) · [7656360065426787617](https://www.tiktok.com/@learnwithlanto/video/7656360065426787617) (@learnwithlanto, ×10.0) · [7690552268839472417](https://www.tiktok.com/@tattis.study/video/7690552268839472417) (@tattis.study, ×10.0)
-
-### <a id="chiffre-hook-true"></a>chiffre_hook — « true »
-
-tendance · lift ×1.8 · ↑7/↓4 (11 créat.) · stable · coms niche 37 % · enreg/vues 2.7 % · cible · tournable oui
-
-Hooks qui ouvrent sur un nombre précis (phrases à retenir, minutes de pratique, piliers, échéance d'examen) pour annoncer un contenu pédagogique borné et actionnable. Tendance portée surtout par la révision et les langues.
-
-**Mécanisme.** Le nombre transforme une promesse vague en livrable compté : le spectateur sait ce qu'il va recevoir et quand ce sera fini, ce qui retient en début de vidéo [7686999073500482849]. Un nombre accolé à une durée minuscule rend l'action immédiatement faisable et crédible [7623467004418182422]. Un nombre de piliers combiné à une transformation personnelle (moyenne puis excellente) donne une structure en liste que l'on suit jusqu'au bout [7547356908122836246]. Un nombre lié à une échéance d'examen crée l'urgence chez un public précis, collégiens et parents [7687648562640899360]. Dans la révision et les langues, le chiffre annonce un bénéfice direct pour l'apprenant, ce qui explique le meilleur score de ces sous-niches ; en culture générale il sert plutôt de choc de curiosité et performe moins [7667263193345019169].
-
-**Formule.** [Nombre] [objets concrets à retenir ou piliers] pour [résultat d'apprentissage], en [durée courte] ou avant [échéance]
-
-- « Si vous apprenez l'anglais, ces 15 phrases vont vous changer la vie. »
-- « Tu vas prendre 5 minutes pour parler à haute voix de ce que tu as fait pendant la journée. »
-- « N'a-t-elle comme les trois piliers qui m'ont permis de passer d'une étudiante moyenne à excellente jusqu'au doctorat ? »
-- « Oh les 2012 ! Oh non mais vous êtes dans une douille internationale avec le brevet 2027 »
-
-**Réussi vs raté.** Les réussis lient le nombre à un livrable que le spectateur emporte et réutilise : des phrases à répéter à voix haute avec un quiz final [7686999073500482849], une consigne courte et faisable [7623467004418182422], des piliers énoncés puis déroulés dans l'ordre annoncé [7547356908122836246]. Chaque annonce est tenue, et le public visé est identifié dès l'ouverture. Les ratés du même créateur reprennent une formule générique de techniques soi-disant illégales, avec un long préambule de problème avant la première technique, un format très long, et une publicité pour une application insérée au milieu, ce qui casse le rythme [7654987958403075360][7652432965426793760]. Le raté en culture générale mise sur un chiffre choc de trivia, sans bénéfice d'apprentissage ni action à faire, et finit sur une question détachée de l'apprentissage [7667263193345019169]. La longueur seule ne tranche pas, car un réussi est très long [7686999073500482849] : ce qui compte, c'est la promesse tenue vite et sans détour.
-
-**Gabarit.** 0-3 s : Annoncer le nombre, l'objet concret et le bénéfice pour un public nommé, avec le même nombre répété en titre à l'écran. — 3-10 s : Poser la légitimité ou le gain (preuve personnelle, échéance, consigne simple) et dire comment utiliser le contenu, par exemple répéter à voix haute ou sauvegarder. — corps : Dérouler les éléments dans l'ordre annoncé, un par bloc, avec libellé à l'écran et exemple concret ; garder un visage ou une voix constante et éviter le préambule plaintif ou la publicité au milieu. — fin : Clore par un quiz, une question à répondre en commentaire ou une suite annoncée, directement liée au contenu appris.
-
-**Déclinaisons Kairn :**
-- Révision : une liste de phrases ou formules clés à connaître avant un contrôle, avec quiz de rappel actif à la fin.
-- Langues : une courte routine de pratique orale quotidienne présentée avec une durée très réduite et un exemple parlé.
-- Mémoire : un petit nombre de piliers ou principes de mémorisation, chacun illustré par un exemple et un exercice à faire tout de suite.
-
-Exemples réussis : [7686999073500482849](https://www.tiktok.com/@mrmalalenglish/video/7686999073500482849) (@mrmalalenglish, ×10.0) · [7576336848671313174](https://www.tiktok.com/@lucasmaths4/video/7576336848671313174) (@lucasmaths4, ×10.0) · [7687648562640899360](https://www.tiktok.com/@lucasmaths4/video/7687648562640899360) (@lucasmaths4, ×10.0) · [7547356908122836246](https://www.tiktok.com/@docteuremiazk/video/7547356908122836246) (@docteuremiazk, ×10.0) · [7623467004418182422](https://www.tiktok.com/@docteuremiazk/video/7623467004418182422) (@docteuremiazk, ×10.0)
-
 ### <a id="sujet-organisation-motivation-et-vie-tudiante"></a>sujet — « Organisation, motivation et vie étudiante »
 
 tendance · lift ×1.8 · ↑3/↓1 (4 créat.) · stable · coms niche 57 % · enreg/vues 2.2 % · cible · tournable oui
@@ -150,6 +149,59 @@ Vidéos face caméra d'étudiants qui donnent leurs conseils d'organisation ou d
 - Mémoriser un cours entier sans le recopier : ce que je faisais à tort en début d'études et la méthode de rappel actif qui l'a remplacé
 
 Exemples réussis : [7547356908122836246](https://www.tiktok.com/@docteuremiazk/video/7547356908122836246) (@docteuremiazk, ×10.0) · [7662392246393703713](https://www.tiktok.com/@learnwithlanto/video/7662392246393703713) (@learnwithlanto, ×10.0) · [7690552268839472417](https://www.tiktok.com/@tattis.study/video/7690552268839472417) (@tattis.study, ×10.0) · [7683554027937828128](https://www.tiktok.com/@tattis.study/video/7683554027937828128) (@tattis.study, ×10.0) · [7369632880542125345](https://www.tiktok.com/@divinenks/video/7369632880542125345) (@divinenks, ×10.0)
+
+### <a id="ouverture-question"></a>ouverture — « question »
+
+tendance · lift ×1.4 · ↑5/↓3 (8 créat.) · stable · coms niche 39 % · enreg/vues 1.9 % · cible · tournable oui
+
+Ouverture par une question directe adressée au spectateur : soit une question de promesse ou de douleur (« Tu veux… ? »), soit une expression à décoder (« Qu'est-ce que cela veut dire ? »). La question ouvre un manque que la suite de la vidéo comble.
+
+**Mécanisme.** La question crée un écart de savoir immédiat : le spectateur se sent concerné et reste pour obtenir la réponse. En langues, elle prend deux formes qui fonctionnent. La première est la promesse personnelle (« Tu veux parler anglais avec une prononciation plus naturelle ? »). Elle est suivie d'une liste claire où chaque son est annoncé puis illustré, ce qui guide l'apprenant [7683828956621016353] [7683462214124162337]. La seconde est la question de décodage : l'expression est dite deux fois, puis « Qu'est-ce que cela veut dire ? ». Un montage d'extraits de films et séries prouve ensuite que l'expression est réelle, avant l'explication et un exemple traduit [7650861119195630880] [7649418191357218080]. En révision, la question devient un défi lancé à la classe, avec une récompense promise si les élèves trouvent. Cette tension tient pendant tout le cours, avec de l'interaction directe [7683932554122054945]. Une question posée en fin de vidéo peut servir de boucle d'engagement, mais elle n'a pas suffi à sauver un flop de culture générale [7665779139160329504]. Dans tous les réussis, la question est suivie très vite d'une réponse ou d'une démonstration concrète, sans préambule.
+
+**Formule.** « Tu veux [résultat désiré dans la langue ou la matière] ? [Promesse d'une liste ou d'une méthode] » ou « [Expression cible dite deux fois]. Qu'est-ce que cela veut dire ? » ou « [Public visé], [défi à relever] : si vous trouvez, [récompense] »
+
+- « Tu veux parler anglais avec une prononciation plus naturelle? »
+- « Tu veux améliorer ta prononciation anglaise ? »
+- « No guts, no glory. No guts, no glory. Qu'est-ce que cela veut dire? »
+- « You can make me. You can make me. Qu'est-ce que cela veut dire? »
+- « Si vous trouvez La réponse à mon défi là, Je ne vous parle d'un terreau ni cette semaine, ni la semaine prochaine. »
+
+**Réussi vs raté.** Les réussis donnent une réponse ou un objet d'apprentissage précis presque tout de suite, et la question porte sur un contenu que le spectateur peut vérifier. Les exemples sont des sons listés à l'écran et à l'oral [7683828956621016353] [7683462214124162337], une expression avec preuve par extraits de films [7650861119195630880] [7649418191357218080], ou un défi concret au tableau [7683932554122054945]. Les ratés ont une ouverture moins nette. Dans l'un, la question de douleur est générique (« le noir total ») et débouche sur une méthode longue en plusieurs étapes avec placement d'outil, sans preuve visuelle ni exemple concret [7647912249444601120]. Dans le deuxième, l'accroche est un simple titre d'épisode, sans question réellement posée à l'écran ni promesse précise, et la vidéo est une suite d'exemples sans rythme visuel [7668054135610133792]. Dans le troisième, l'ouverture est une affirmation, et la question n'arrive qu'à la toute fin, trop tard pour retenir [7665779139160329504]. La différence observable : question placée dans les premières secondes, objet précis, preuve ou exemple immédiat, et une seule idée par vidéo.
+
+**Gabarit.** 0-3 s : Poser la question ou l'expression à décoder, dite deux fois si c'est une expression, avec le texte à l'écran qui reprend la question ou la liste promise. Parler directement au spectateur en le tutoyant. — 3-10 s : Apporter tout de suite une preuve ou un cadre : montage d'extraits où l'expression est utilisée, ou annonce du nombre d'éléments à venir. Le spectateur comprend qu'il aura une réponse concrète. — corps : Donner la réponse en français clair, puis un exemple en phrase complète avec sa traduction, ou dérouler les éléments un par un avec une annonce répétitive. Garder une seule idée, avec le texte à l'écran en soutien. — fin : Inviter à agir : construire sa propre phrase en commentaire, sauvegarder pour s'entraîner, partager à quelqu'un qui apprend. Garder la partie commerciale courte et après la valeur.
+
+**Déclinaisons Kairn :**
+- Révision : « Tu relis ton cours et tu ne retiens rien ? » avec une démonstration de rappel actif sur feuille blanche
+- Langues : « Cette expression, tu sais ce qu'elle veut dire ? » avec une expression courante de l'oral, des extraits comme preuve puis une phrase d'exemple à reproduire
+- Mémoire : « Tu veux retenir du vocabulaire sans le relire ? » avec une démonstration d'espacement des révisions appliquée à une liste de mots
+
+Exemples réussis : [7683828956621016353](https://www.tiktok.com/@mrmalalenglish/video/7683828956621016353) (@mrmalalenglish, ×10.0) · [7683462214124162337](https://www.tiktok.com/@mrmalalenglish/video/7683462214124162337) (@mrmalalenglish, ×10.0) · [7650861119195630880](https://www.tiktok.com/@tresor.english/video/7650861119195630880) (@tresor.english, ×10.0) · [7649418191357218080](https://www.tiktok.com/@tresor.english/video/7649418191357218080) (@tresor.english, ×10.0) · [7683932554122054945](https://www.tiktok.com/@lucasmaths4/video/7683932554122054945) (@lucasmaths4, ×10.0)
+
+### <a id="structure-question-puis-explication-vulgaris-e"></a>structure — « Question puis explication vulgarisée »
+
+tendance · lift ×1.4 · ↑3/↓1 (4 créat.) · stable · coms niche 8 % · enreg/vues 1.0 % · divertissement · tournable oui
+
+Une question de curiosité ou de défi ouvre la vidéo, puis un créateur incarné y répond en langage simple, étape par étape, avec une image ou une comparaison concrète. La réponse arrive en différé, et le sujet reste concret et proche du spectateur.
+
+**Mécanisme.** La question pose une boucle ouverte que le spectateur veut refermer. Dans [7670549584657026336], la question porte sur un enjeu daté et urgent (ne pas rater l'événement), et l'explication reste suspendue jusqu'à la révélation de la coïncidence entre la Lune et le Soleil. Dans [7675819133342076193], la question est portée par un objet montré à la caméra, et l'humour absurde du geste entretient la curiosité. Dans [7683932554122054945], la question est mise en scène comme un défi avec un enjeu pour le public (pas d'interrogation), et la réponse se construit par essais et erreurs devant les élèves. La vulgarisation tient par des images simples : la comparaison de taille dans le ciel pour [7670549584657026336], les voisins et la cuisine qui sentent le poisson pour [7675819133342076193], l'erreur courante de factorisation corrigée en direct pour [7683932554122054945]. Dans ces trois réussis, le créateur parle face caméra avec de l'énergie et de la personnalité, ce qui crée une relation directe avec le spectateur. Pour Kairn, la sous-niche révision porte le signal le plus fort de la fiche alors que culture générale et langues restent proches de la moyenne : la question doit donc être très incarnée et porter un enjeu, pas seulement informer. Les décompositions de [7576336848671313174] et [7689427375972535585] manquent, on n'en tire donc rien de plus.
+
+**Formule.** [Question directe : Pourquoi / Comment] + [phénomène, objet ou habitude surprenante] + [enjeu personnel pour le spectateur : urgence, défi, récompense ou bénéfice]
+
+- « Pourquoi la prochaine eclipse qui va avoir lieu le 12 août / est particulièrement exceptionnelle / et donc pourquoi faut pas / vraiment la rater ? »
+- « Comment rendre un Russe heureux ? Donnez-lui ça ! Le maquereau ! »
+- « Pourquoi les russes adorent ça ? 🐟 »
+- « Les enfants, vous êtes en classe de ? »
+
+**Réussi vs raté.** Les ratés de ce pattern n'ont pas le même créateur que les réussis, la comparaison reste donc indicative. Premièrement, l'accroche : les réussis [7670549584657026336], [7675819133342076193] et [7683932554122054945] ouvrent sur une vraie question avec un enjeu (urgence, objet intrigant, défi), alors que le raté [7665779139160329504] ouvre sur une affirmation à contre-courant, sans question, et que le raté [7659732329660828961] ouvre sur une promesse générique de facilité. Deuxièmement, la forme : [7659732329660828961] bascule vite en liste d'étapes avec présentation personnelle et demande d'abonnement dès le début, donc l'explication à une question devient un listicle et la boucle ouverte se perd. Troisièmement, la densité : [7650181974727937312] empile définition, étude, expérience, lien clinique et conclusion sur une longue durée, avec un texte à l'écran très fourni, alors que [7675819133342076193] reste sur une seule idée, courte, portée par le jeu du créateur. Quatrièmement, l'incarnation : les ratés [7665779139160329504] et [7650181974727937312] reposent beaucoup sur des vidéos d'illustration génériques et des schémas, alors que les réussis [7675819133342076193] et [7683932554122054945] s'appuient sur la présence, le geste et l'interaction réels. Cinquièmement, la chute : les ratés finissent sur une question de rappel au spectateur ou sur une demande d'abonnement, tandis que les réussis finissent sur une révélation, une valeur perçue ou une transition vers la suite [7670549584657026336] [7683932554122054945].
+
+**Gabarit.** 0-3 s : Question directe à l'oral et à l'écran, dite face caméra ou en tenant un objet intrigant, avec un enjeu clair pour le spectateur (urgence, défi, récompense). Aucune présentation du créateur, aucune demande d'abonnement. — 3-10 s : Une courte mise en contexte qui promet la réponse sans la donner, avec un premier élément concret (objet, situation, erreur courante) et un ton oral et énergique. Une première image simple ancre le sujet. — corps : Une seule idée expliquée en étapes courtes, chacune avec une comparaison ou une image concrète : l'erreur courante ou l'intuition fausse d'abord, puis la règle simple. Le créateur reste incarné (geste, humour, interaction), le texte à l'écran reste léger et les illustrations sont limitées au strict utile. La réponse complète est retardée jusqu'à la fin du corps. — fin : Révélation de la réponse ou de la valeur perçue, puis une phrase qui ouvre vers la suite (prochain chapitre, prochaine question). Pas de liste de rappel ni de demande d'abonnement appuyée.
+
+**Déclinaisons Kairn :**
+- Révision : pourquoi relire son cours ne suffit pas, présenté comme un défi lancé au spectateur (se tester sans regarder), avec la bonne méthode révélée en fin de vidéo.
+- Langues : pourquoi on comprend un mot en lisant mais qu'il disparaît à l'oral, expliqué avec une image concrète du cerveau qui reconnaît sans savoir rappeler.
+- Mémoire : pourquoi on oublie un nom qu'on vient d'entendre, expliqué par une scène du quotidien que le spectateur reconnaît, puis une astuce simple pour le retenir.
+
+Exemples réussis : [7576336848671313174](https://www.tiktok.com/@lucasmaths4/video/7576336848671313174) (@lucasmaths4, ×10.0) · [7683932554122054945](https://www.tiktok.com/@lucasmaths4/video/7683932554122054945) (@lucasmaths4, ×10.0) · [7675819133342076193](https://www.tiktok.com/@coachenrusse/video/7675819133342076193) (@coachenrusse, ×10.0) · [7689427375972535585](https://www.tiktok.com/@coachenrusse/video/7689427375972535585) (@coachenrusse, ×4.8) · [7670549584657026336](https://www.tiktok.com/@zebroloss_yt/video/7670549584657026336) (@zebroloss_yt, ×4.6)
 
 ### <a id="structure-paires-de-vocabulaire-rapides"></a>structure — « Paires de vocabulaire rapides »
 
@@ -178,86 +230,35 @@ Format où le créateur énonce à voix haute des paires de vocabulaire ou de ph
 
 Exemples réussis : [7622695627645783318](https://www.tiktok.com/@mrmalalenglish/video/7622695627645783318) (@mrmalalenglish, ×10.0) · [7690156680398638368](https://www.tiktok.com/@mrmalalenglish/video/7690156680398638368) (@mrmalalenglish, ×10.0) · [7686185305921146133](https://www.tiktok.com/@tulaura.b/video/7686185305921146133) (@tulaura.b, ×10.0) · [7674896173152472342](https://www.tiktok.com/@mister_dura/video/7674896173152472342) (@mister_dura, ×7.2) · [7674896825958272258](https://www.tiktok.com/@mister_dura/video/7674896825958272258) (@mister_dura, ×5.5)
 
-### <a id="hook-question-intrigante-de-curiosit"></a>hook — « Question intrigante de curiosité »
+### <a id="public-large"></a>public — « large »
 
-tendance · lift ×1.3 · ↑3/↓1 (4 créat.) · stable · coms niche 4 % · enreg/vues 1.2 % · divertissement · tournable oui
+tendance · lift ×1.1 · ↑3/↓2 (5 créat.) · stable · coms niche 29 % · enreg/vues 1.6 % · mixte · tournable oui
 
-Vidéo ouverte par une question de curiosité qui porte sur un objet, une chanson ou un événement familier, posée à voix haute et répétée en texte à l'écran. La réponse est livrée par paliers, avec de l'humour, des illustrations et un enjeu personnel pour le spectateur.
+Contenu éducatif grand public où une voix s'adresse directement au spectateur avec une question ou une promesse de bénéfice, puis déroule un savoir structuré (liste, expression expliquée, piliers) jusqu'à une consigne d'action. Il fonctionne surtout en langues, avec une déclinaison possible en révision.
 
-**Mécanisme.** La question lie tout de suite un sujet connu à un mystère simple : le poisson présenté à la caméra dans [7675819133342076193], la chanson connue dont on ignore le sens dans [7684011385855954209], l'événement proche qu'il ne faut pas rater dans [7670549584657026336]. Le spectateur reste pour obtenir la réponse. La question est doublée par le texte à l'écran dès la première seconde dans [7675819133342076193] et [7670549584657026336], donc elle fonctionne même sans le son. La réponse est retardée par une boucle ouverte : le sujet est d'abord montré ou nommé, puis l'explication arrive par paliers dans [7675819133342076193] et [7684011385855954209]. Les visuels spectaculaires ou énigmatiques prolongent la curiosité dans [7687345374578756896] et [7674329785509678369]. Un enjeu concret donne une raison de regarder jusqu'au bout, comme l'urgence d'une date proche dans [7670549584657026336] ou la fierté culturelle assumée avec humour dans [7675819133342076193]. Dans la sous-niche culture générale le signal reste neutre : la question seule ne suffit pas, c'est le sujet incarné et l'enjeu qui font la différence. L'échantillon est faible pour les langues, où le signal paraît plus fort.
+**Mécanisme.** La question posée au spectateur (« Tu veux… ? », « Qu'est-ce que cela veut dire ? ») crée tout de suite un besoin de réponse et un test de compréhension personnel [7683462214124162337][7650861119195630880][7649418191357218080]. La promesse d'un bénéfice concret, comme une prononciation plus naturelle ou le passage d'étudiante moyenne à excellente, annonce ce que le spectateur va gagner [7683828956621016353][7547356908122836246]. La structure répétitive (annonce du son, puis mots, ou annonce du pilier, puis explication) rend la suite prévisible et facile à suivre sans effort, même avec une image fixe [7683828956621016353][7683462214124162337][7547356908122836246]. Le montage d'extraits de séries et de films dans lesquels la phrase est dite apporte une preuve sociale et du contexte avant l'explication [7650861119195630880][7649418191357218080]. Le contenu est utile et réutilisable, ce qui rend la consigne finale naturelle : sauvegarder, partager, ou commenter une phrase construite [7683828956621016353][7683462214124162337][7650861119195630880].
 
-**Formule.** Pourquoi / Comment [sujet familier ou objet désiré] [fait surprenant ou enjeu proche] ? + [objet ou indice montré tout de suite]
+**Formule.** [Question directe au spectateur sur son envie ou sa compréhension] + [promesse d'un bénéfice concret ou expression cible répétée] + [Qu'est-ce que cela veut dire ? / nombre d'éléments à maîtriser]
 
-- « Comment rendre un Russe heureux ? Donnez-lui ça ! Le maquereau ! »
-- « Pourquoi les russes adorent ça ? 🐟 »
-- « Pourquoi la prochaine eclipse qui va avoir lieu le 12 août / est particulièrement exceptionnelle / et donc pourquoi faut pas / vraiment la rater ? »
-
-**Réussi vs raté.** Les réussis posent la question sur un sujet concret, immédiatement visible ou reconnaissable, avec un créateur incarné qui montre, mime ou chante : le poisson dans [7675819133342076193], la chanson dans [7684011385855954209], l'éclipse avec son enjeu de date dans [7670549584657026336]. Les ratés partent d'un concept plus abstrait ou d'un exposé scolaire. Dans [7650181974727937312], la question porte sur un phénomène mental sans objet visible, puis suit une longue chaîne d'explications, d'études et de digressions sur les troubles obsessionnels. Dans [7665779139160329504], l'ouverture est une affirmation à corriger, et la vraie question n'arrive qu'à la fin. Dans [7685367695776222496], la structure est un montage documentaire sans personnage ni mystère, enchaînant problème, solution et preuve. La clôture diffère aussi : les réussis finissent sur une chute personnelle ou une punchline, comme le secret gardé dans [7675819133342076193] et le « rien à rajouter » dans [7684011385855954209]. Les ratés finissent sur une question générique posée au spectateur, comme dans [7665779139160329504] et [7650181974727937312]. La durée seule ne départage pas : certains réussis sont très longs, par exemple [7670549584657026336] et [7687345374578756896].
-
-**Gabarit.** 0-3 s : Poser la question à voix haute et la répéter en texte à l'écran, avec un objet, une image ou un son reconnaissable visible immédiatement, et le créateur face caméra. — 3-10 s : Nommer ou montrer le sujet sans tout révéler, reformuler l'enjeu (pourquoi c'est surprenant ou à ne pas rater) et annoncer implicitement qu'il y a une réponse à attendre. — corps : Expliquer par paliers courts en alternant le visage du créateur et des illustrations. Chaque palier apporte un détail surprenant, avec une touche d'humour ou une démonstration physique (mimer, chanter, comparer). Garder un élément en réserve pour relancer l'attention au milieu. — fin : Conclure par une punchline courte ou une révélation visuelle, ou par une mise en perspective personnelle ou un appel utile, plutôt que par une simple question générique au spectateur.
-
-**Déclinaisons Kairn :**
-- Pourquoi une chanson se retient en quelques écoutes alors qu'un cours s'oublie : la mélodie comme ancre de mémoire, présentée avec un extrait chanté.
-- D'où vient un mot courant d'une langue étrangère, avec son origine surprenante montrée par un objet ou une image concrète.
-- Pourquoi on oublie une leçon la veille d'un examen alors qu'on l'a relue : la courbe de l'oubli expliquée avec une démonstration simple et une astuce à tester.
-
-Exemples réussis : [7675819133342076193](https://www.tiktok.com/@coachenrusse/video/7675819133342076193) (@coachenrusse, ×10.0) · [7687345374578756896](https://www.tiktok.com/@sekoum33/video/7687345374578756896) (@sekoum33, ×10.0) · [7684011385855954209](https://www.tiktok.com/@coachenrusse/video/7684011385855954209) (@coachenrusse, ×7.1) · [7674329785509678369](https://www.tiktok.com/@sekoum33/video/7674329785509678369) (@sekoum33, ×6.0) · [7670549584657026336](https://www.tiktok.com/@zebroloss_yt/video/7670549584657026336) (@zebroloss_yt, ×4.6)
-
-### <a id="structure-question-puis-explication-vulgaris-e"></a>structure — « Question puis explication vulgarisée »
-
-tendance · lift ×1.2 · ↑3/↓2 (5 créat.) · stable · coms niche 7 % · enreg/vues 1.1 % · divertissement · tournable oui
-
-Le créateur pose une question simple, curieuse ou provocante, puis y répond en vulgarisant avec des images concrètes, de l'humour ou de l'interaction. La réponse est différée pour garder une tension jusqu'à la chute.
-
-**Mécanisme.** La question ouvre une boucle de curiosité que le spectateur veut fermer. Chez [7675819133342076193], la question sur le bonheur d'un Russe est posée dès l'ouverture, avec le poisson en main comme réponse visible, puis un « par contre » relance l'attente. Chez [7683932554122054945], la réponse est retardée par des essais d'élèves qui échouent, et le spectateur reste pour voir qui trouvera. Chez [7687345374578756896] et [7674329785509678369], une question ou un animal spectaculaire sert de promesse, tenue par des visuels immersifs et un récit clair, comme un cycle de vie ou un territoire disputé. L'explication reste vulgarisée parce qu'elle passe par un objet, une scène ou une comparaison plutôt que par un cours abstrait [7675819133342076193] [7683932554122054945]. Le public divertissement est plus sensible à l'humour et à l'incarnation qu'au contenu en soi [7675819133342076193].
-
-**Formule.** [Question simple sur un sujet du quotidien ou d'une culture] + [objet ou personne montré tout de suite] + promesse de réponse inattendue
-
-- « Comment rendre un Russe heureux ? Donnez-lui ça ! Le maquereau ! »
-- « Pourquoi les russes adorent ça ? 🐟 »
-- « Les enfants, vous êtes en classe de ? »
-- « Tu connais le phénomène de déjà vu, mais est-ce que tu connais le jamais vu ? »
-
-**Réussi vs raté.** Les réussis gardent la réponse en suspens et s'appuient sur un ancrage humain ou spectaculaire. [7675819133342076193] taquine avec « par contre » et finit sur un secret gardé. [7683932554122054945] fait échouer les élèves avant la démonstration, puis enchaîne sur la suite du cours. [7674329785509678369] suit un récit biologique avec une progression claire. Les ratés donnent la réponse très vite et enchaînent les notions. [7665779139160329504] annonce le mythe, dit « c'est faux » et donne le mécanisme en quelques secondes, puis empile des schémas et des vidéos stock génériques. [7650181974727937312] cumule définition, expérience, cerveau et troubles obsessionnels, ce qui dilue le sujet. Les deux ratés de [7665779139160329504] et [7650181974727937312] finissent sur une question d'engagement au spectateur, sans chute marquante, alors que les réussis finissent sur un dernier tour de force ou une transition. [7685367695776222496] suit un schéma problème, solution, preuve, conclusion, sans tension ni personnage, et sa narration reste difficile à suivre.
-
-**Gabarit.** 0-3 s : Poser la question à voix haute et à l'écran, avec un objet, un lieu ou un personnage visible tout de suite. Ne pas donner la réponse. Le ton est direct, un peu provocateur ou drôle. — 3-10 s : Ouvrir la boucle avec un premier élément partiel, une fausse piste ou un « par contre ». Montrer l'objet ou le problème en détail pour que le spectateur attende la suite. — corps : Avancer par petites étapes concrètes : exemple, comparaison, mime, tentative qui échoue ou visuel marquant. Garder un seul fil conducteur, sans empiler les notions. La réponse vulgarisée arrive tard, dans une image ou une phrase simple. — fin : Terminer sur la chute, le secret gardé ou la transition vers la suite, pas sur une question d'engagement générique. Le dernier plan confirme la promesse du début.
-
-**Déclinaisons Kairn :**
-- Pourquoi relire son cours donne l'impression de le savoir alors qu'on ne le retient pas, expliqué avec un objet du quotidien.
-- Pourquoi on oublie vite un mot de vocabulaire étranger appris la veille : question posée à un apprenant en langues, puis explication vulgarisée de la courbe de l'oubli.
-- Pourquoi retenir un numéro de téléphone est plus facile en le découpant : question de mémoire de travail, expliquée par une comparaison concrète.
-
-Exemples réussis : [7576336848671313174](https://www.tiktok.com/@lucasmaths4/video/7576336848671313174) (@lucasmaths4, ×10.0) · [7683932554122054945](https://www.tiktok.com/@lucasmaths4/video/7683932554122054945) (@lucasmaths4, ×10.0) · [7675819133342076193](https://www.tiktok.com/@coachenrusse/video/7675819133342076193) (@coachenrusse, ×10.0) · [7687345374578756896](https://www.tiktok.com/@sekoum33/video/7687345374578756896) (@sekoum33, ×10.0) · [7674329785509678369](https://www.tiktok.com/@sekoum33/video/7674329785509678369) (@sekoum33, ×6.0)
-
-### <a id="ouverture-question"></a>ouverture — « question »
-
-tendance · lift ×1.2 · ↑6/↓3 (9 créat.) · stable · coms niche 35 % · enreg/vues 1.9 % · cible · tournable oui
-
-Ouverture par une question directe au spectateur (envie de progresser, ou sens d'une expression), posée en même temps qu'un objet concret à l'écran : liste de sons, phrase cible ou exercice au tableau.
-
-**Mécanisme.** La question crée un vide de curiosité que la suite comble tout de suite. Dans [7683828956621016353] et [7683462214124162337], la question sur la prononciation est suivie d'une promesse chiffrée et de la liste complète déjà affichée, donc le spectateur sait ce qu'il va recevoir. Dans [7650861119195630880] et [7649418191357218080], la phrase anglaise est répétée puis la question « qu'est-ce que cela veut dire » force un test mental ; un montage d'extraits de séries joue ensuite la preuve sociale avant la réponse. Dans [7683932554122054945], la question posée à la classe devient un défi avec enjeu (pas d'interro), et le spectateur cherche la réponse avec les élèves. Dans tous ces cas la réponse arrive après un court suspense et reste prévisible, ce qui rassure sur le temps à investir.
-
-**Formule.** « Tu veux [résultat désiré] ? Voici [nombre] [éléments concrets] à [maîtriser] » ou « [phrase cible répétée deux fois]. Qu'est-ce que cela veut dire ? »
-
-- « Tu veux parler anglais avec une prononciation plus naturelle? Voici 5 sons de voyelles langues à maîtriser. »
 - « Tu veux améliorer ta prononciation anglaise ? Commence par maîtriser ces six sons de voyelles courtes. »
-- « You can make me. You can make me. Qu'est-ce que cela veut dire? »
 - « No guts, no glory. No guts, no glory. Qu'est-ce que cela veut dire? »
+- « You can make me. You can make me. Qu'est-ce que cela veut dire? »
+- « N'a-t-elle comme les trois piliers qui m'ont permis de passer d'une étudiante moyenne à excellente jusqu'au doctorat ? »
 
-**Réussi vs raté.** Dans les réussis, la question est liée à un contenu précis visible dès la première seconde (liste de sons dans [7683828956621016353] et [7683462214124162337], phrase affichée dans [7650861119195630880] et [7649418191357218080], exercice au tableau dans [7683932554122054945]) et la réponse suit vite. Les ratés posent une question plus vague ou sans charge visible. [7647912249444601120] ouvre sur une douleur générale (le noir devant la copie) puis déroule une méthode très longue, quasi sans texte à l'écran, avec une démonstration d'outil au milieu. [7668054135610133792] n'a pas de parole d'accroche forte : la question est enfouie dans un titre d'épisode au milieu d'une série, puis vient une énumération de langues qui finit sur une morale réflexive au lieu d'un appel à l'action. [7685367695776222496] n'offre ni texte à l'écran ni question compréhensible pour le public, donc le spectateur ne sait pas ce qu'il va gagner. Les réussis ont aussi une fin d'action nette (sauvegarder, partager, commenter), absente des ratés.
+**Réussi vs raté.** Les réussis ouvrent par une parole adressée au spectateur : question, promesse de bénéfice ou expression à décoder, dite dès la première seconde [7683828956621016353][7683462214124162337][7650861119195630880][7649418191357218080][7547356908122836246]. Les ratés ouvrent sur un titre ou une affirmation portés par le texte à l'écran, sans parole captée dans le hook : un titre d'épisode de série dans [7668054135610133792], une accroche de type « on t'a menti » ou « code que personne ne lit » dans [7649441638229626144] et [7667263193345019169]. Côté fin, les réussis donnent une consigne concrète (sauvegarder, partager, commenter une phrase) ou une promesse de suite [7683828956621016353][7683462214124162337][7650861119195630880][7547356908122836246]. Les ratés finissent sur une question rhétorique ou une réflexion générale, sans geste demandé [7667263193345019169][7649441638229626144][7668054135610133792]. Côté rythme, les réussis s'appuient sur un cadre répétitif et court à retenir, avec une seule expression ou une courte liste [7683462214124162337][7649418191357218080]. Les ratés enchaînent beaucoup de faits ou de langues différentes, sans cadre qui aide à mémoriser [7667263193345019169][7649441638229626144][7668054135610133792].
 
-**Gabarit.** 0-3 s : Question au tutoiement sur un désir précis, ou phrase cible répétée suivie de « qu'est-ce que cela veut dire », avec le contenu clé déjà écrit à l'écran. — 3-10 s : Promesse de ce qui va être appris (nombre d'éléments, niveau) ou preuve sociale rapide, comme un montage d'extraits connus où la phrase est prononcée, pour montrer que c'est du vrai usage. — corps : Réponse donnée élément par élément dans un ordre fixe et répétitif : annonce, exemple, répétition. Traduction ou exemple d'emploi à chaque étape, en gardant le même visuel lisible. — fin : Appel à l'action simple et lié au contenu : écouter et répéter à voix haute, sauvegarder pour s'entraîner, partager à quelqu'un qui apprend, ou écrire une phrase en commentaire. Pas de morale vague ni de longue vente.
+**Gabarit.** 0-3 s : Parole directe au spectateur : question sur son envie ou sur le sens d'une expression, ou promesse de bénéfice, avec le sujet ou l'expression cible affiché à l'écran. — 3-10 s : Contexte ou preuve rapide : annonce du nombre d'éléments à voir, ou courts extraits de séries et films où l'expression est dite, avec une question comme « Tu comprends cette phrase ? ». — corps : Explication simple et répétitive : un élément à la fois, annoncé puis illustré par des exemples, avec la traduction ou le sens en français, une phrase d'exemple concrète et une courte liste visible à l'écran. — fin : Consigne d'action claire : sauvegarder pour s'entraîner, partager avec quelqu'un qui apprend, ou commenter une phrase construite avec l'expression ; puis signature ou promesse de suite.
 
 **Déclinaisons Kairn :**
-- Révision : « Tu relis ton cours et tu ne retiens rien ? » avec à l'écran la liste des étapes d'une méthode de rappel actif, annoncée avec leur nombre.
-- Langues : « Qu'est-ce que cela veut dire ? » sur une expression courante répétée deux fois, suivie d'extraits où elle est utilisée, de la traduction et d'un exemple à reproduire en commentaire.
-- Mémoire : « Tu veux retenir une liste sans la relire ? » avec à l'écran les techniques de mémorisation à tester, présentées une par une avec un exemple concret.
+- Langues : une expression courante de l'oral expliquée en trois temps (question, sens en français, phrase d'exemple), avec une consigne pour écrire sa propre phrase en commentaire.
+- Révision : les trois piliers pour passer d'élève moyen à élève efficace, avec une liste affichée qui se complète au fil des points et la promesse d'une série détaillée sur chaque pilier.
+- Mémoire : une courte liste de mots ou de notions difficiles à retenir, regroupés par sons ou par ressemblances, annoncés puis répétés, avec une consigne de sauvegarde pour s'entraîner plus tard.
 
-Exemples réussis : [7683828956621016353](https://www.tiktok.com/@mrmalalenglish/video/7683828956621016353) (@mrmalalenglish, ×10.0) · [7683462214124162337](https://www.tiktok.com/@mrmalalenglish/video/7683462214124162337) (@mrmalalenglish, ×10.0) · [7650861119195630880](https://www.tiktok.com/@tresor.english/video/7650861119195630880) (@tresor.english, ×10.0) · [7649418191357218080](https://www.tiktok.com/@tresor.english/video/7649418191357218080) (@tresor.english, ×10.0) · [7683932554122054945](https://www.tiktok.com/@lucasmaths4/video/7683932554122054945) (@lucasmaths4, ×10.0)
+Exemples réussis : [7683828956621016353](https://www.tiktok.com/@mrmalalenglish/video/7683828956621016353) (@mrmalalenglish, ×10.0) · [7683462214124162337](https://www.tiktok.com/@mrmalalenglish/video/7683462214124162337) (@mrmalalenglish, ×10.0) · [7650861119195630880](https://www.tiktok.com/@tresor.english/video/7650861119195630880) (@tresor.english, ×10.0) · [7649418191357218080](https://www.tiktok.com/@tresor.english/video/7649418191357218080) (@tresor.english, ×10.0) · [7547356908122836246](https://www.tiktok.com/@docteuremiazk/video/7547356908122836246) (@docteuremiazk, ×10.0)
 
 ### <a id="promesse-eviter-erreur"></a>promesse — « eviter_erreur »
 
-tendance · lift ×1.1 · ↑3/↓2 (5 créat.) · montant · coms niche 50 % · enreg/vues 2.0 % · cible · tournable oui
+tendance · lift ×1.1 · ↑3/↓2 (5 créat.) · stable · coms niche 50 % · enreg/vues 2.0 % · cible · tournable oui
 
 Contenus qui promettent d'éviter une erreur ou un piège avant une échéance (examen, réforme, passage de niveau) : un problème concret est annoncé, prouvé, puis résolu par une méthode ou un outil.
 
@@ -280,6 +281,32 @@ Contenus qui promettent d'éviter une erreur ou un piège avant une échéance (
 - L'erreur de mémoriser une liste de dates ou de définitions sans les associer à des événements ou des images, avec démonstration d'une méthode de rappel actif.
 
 Exemples réussis : [7687648562640899360](https://www.tiktok.com/@lucasmaths4/video/7687648562640899360) (@lucasmaths4, ×10.0) · [7685449979665665313](https://www.tiktok.com/@lucasmaths4/video/7685449979665665313) (@lucasmaths4, ×10.0) · [7656360065426787617](https://www.tiktok.com/@learnwithlanto/video/7656360065426787617) (@learnwithlanto, ×10.0) · [7690836209194634529](https://www.tiktok.com/@tattis.study/video/7690836209194634529) (@tattis.study, ×10.0) · [7690552268839472417](https://www.tiktok.com/@tattis.study/video/7690552268839472417) (@tattis.study, ×10.0)
+
+### <a id="hook-recommandation-ou-offre"></a>hook — « Recommandation ou offre »
+
+signature · lift ×5.4 · ↑1/↓0 (1 créat.) · stable · coms niche 43 % · enreg/vues 1.8 % · cible · tournable oui
+
+Le créateur recommande directement une ressource ou propose une offre (série, film, application, groupe de pratique) à une cible clairement nommée, avec un bénéfice d'apprentissage concret et une action finale simple.
+
+**Mécanisme.** La promesse est lisible dès la première phrase, parce que la recommandation est dite face caméra et reprise en texte écran, avec la cible (débutant, anglophone en devenir) et le bénéfice nommés [7412344002273348870] [7680254531548007700]. La liste de titres nommés, chacun accompagné de son visuel, rythme la vidéo et donne une raison de rester jusqu'au dernier élément [7412344002273348870]. L'offre se déroule en trois temps (problème, solution, appel à l'action) et l'extrait de film ou l'interface de l'application servent de preuve visuelle [7680254531548007700]. La rareté est crédible quand l'offre est ouverte, avec un cadre précis (période, groupe limité, public visé, prix annoncé franchement) [7676941333277199648]. La même mécanique fonctionne hors langues quand l'offre s'appuie sur un récit de légitimité et un produit à révéler [7592294570860219670]. Le ton direct et personnel installe la confiance, avec un public cible déjà demandeur de pratique [7676941333277199648].
+
+**Formule.** [Je te recommande / Voici] [ressource ou offre précise] pour [résultat d'apprentissage] quand tu es [niveau ou situation de la cible]
+
+- « Films et séries à regarder pour améliorer ton anglais »
+- « Si tu débutes en anglais, je te recommande de regarder Leo sur Netflix. »
+- « Si tu veux parler anglais, il faut que tu arrives à pratiquer. »
+- « English Practice Club »
+
+**Réussi vs raté.** Les réussis proposent quelque chose d'immédiatement actionnable : ressources nommées une à une [7412344002273348870], solution à un problème énoncé en début de vidéo [7680254531548007700], offre ouverte avec cadre et prix clairs [7676941333277199648]. Le créateur parle à la caméra et son hook annonce le bénéfice. Chez divinenks, le raté annonce au contraire une offre déjà fermée et déporte l'action vers plus tard, puis enchaîne sur une offre alternative : la vidéo devient longue, l'intention se dilue et la preuve sociale chiffrée prend la place du bénéfice [7682497986525482273]. Chez mister_dura, le raté est une captation de classe sans voix du créateur, avec un texte promotionnel figé, un long extrait de film sans explication et aucune promesse portée à l'oral [7679777585294806305]. Le second raté n'a aucun hook exploitable [7681261257239940385]. En résumé : bénéfice dit et montré, une seule action possible maintenant, un déroulé sans longue digression.
+
+**Gabarit.** 0-3 s : Le créateur parle face caméra et énonce la recommandation ou l'offre avec la cible et le bénéfice. Le texte écran reprend le titre promesse [7412344002273348870] [7680254531548007700]. — 3-10 s : Premier élément concret : titre de la première ressource avec son visuel, ou présentation de l'offre avec son cadre (public, période, taille du groupe), avec une raison simple de pourquoi ça aide [7412344002273348870] [7676941333277199648]. — corps : Enchaînement des autres recommandations avec chacune son visuel et son bénéfice. Ou bien exemple concret d'un problème d'usage, puis présentation de l'outil ou de l'offre qui le résout avec captures d'écran à l'appui [7680254531548007700]. Les détails de l'offre (qui est concerné, ce qu'on obtient, prix) sont dits sans détour [7676941333277199648]. — fin : Une seule action simple et possible tout de suite (lien en bio, formulaire), résumé du bénéfice en une phrase, puis clôture chaleureuse de la présentatrice [7680254531548007700] [7412344002273348870] [7676941333277199648].
+
+**Déclinaisons Kairn :**
+- Trois séries ou films à regarder pour progresser en compréhension orale, avec la raison pour laquelle chacun aide à retenir le vocabulaire
+- Une méthode ou un outil de révision espacée recommandé à un étudiant qui oublie ses cours : problème, démonstration dans Kairn, lien en bio
+- Une offre de pratique pour retenir une langue (défi de mémorisation ou groupe d'entraînement) avec public visé, durée et cadre annoncés clairement
+
+Exemples réussis : [7412344002273348870](https://www.tiktok.com/@tulaura.b/video/7412344002273348870) (@tulaura.b, ×10.0) · [7680254531548007700](https://www.tiktok.com/@tulaura.b/video/7680254531548007700) (@tulaura.b, ×10.0) · [7676941333277199648](https://www.tiktok.com/@divinenks/video/7676941333277199648) (@divinenks, ×10.0) · [7592294570860219670](https://www.tiktok.com/@zebroloss_yt/video/7592294570860219670) (@zebroloss_yt, ×6.8) · [7680217238430862624](https://www.tiktok.com/@tattis.study/video/7680217238430862624) (@tattis.study, ×1.9)
 
 ### <a id="hook-expression-r-p-t-e-puis-question-de-sens"></a>hook — « Expression répétée puis question de sens »
 
@@ -336,79 +363,26 @@ Exemples réussis : [7635647326207446294](https://www.tiktok.com/@docteuremiazk/
 
 signature · lift ×2.2 · ↑1/↓0 (1 créat.) · stable · coms niche 48 % · enreg/vues 5.4 % · cible · tournable oui
 
-Vidéo face caméra qui promet une série de techniques d'apprentissage si efficaces qu'elles paraissent « illégales » ou assimilables à de la triche. Le mot transgressif sert de crochet d'attention, puis le contenu déroule un conseil pratique.
+Le créateur promet une méthode d'apprentissage ou de révision en la qualifiant de « illégale », « interdite » ou de secret, en parole et en titre à l'écran, puis déroule une liste de techniques ou une démo d'application. Le mot transgressif sert de promesse d'efficacité dès la première phrase [7645186818308115745] [7653062748493925665].
 
-**Mécanisme.** Le mot interdit (illégal, triche, pirater) crée un écart de curiosité : le spectateur veut savoir quel raccourci existe, ce qui fonctionne sur le titre à l'écran et la première phrase parlée [7645186818308115745] [7653062748493925665]. Le mot est répété dans le titre affiché et dans la parole, donc le message passe même sans le son [7645186818308115745]. Il est suivi d'une « vérité que personne ne te dit », qui prolonge le côté secret et déplace la faute de la personne vers la méthode, ce qui rassure et retient [7645186818308115745] [7653062748493925665]. Le vocabulaire de piratage se prolonge dans les intitulés des techniques (« pirater les deux premières semaines »), ce qui garde le fil jusqu'au bout [7653062748493925665]. Le même ressort existe en langues avec un secret et une application à découvrir, porté par un montage très rapide [7687713359596227860]. Le mot transgressif a donc surtout été observé en révision, sur un petit nombre de créateurs.
+**Mécanisme.** Le mot « illégal » transforme une simple méthode de révision en raccourci presque interdit, donc en gain de temps jugé exagéré mais tentant [7645186818308115745]. Il est répété à l'oral et en gros titre écrit dès la première image, ce qui double le message pour un public qui regarde sans le son [7653062748493925665]. Il ouvre un schéma stable : promesse, « vérité que personne ne te dit », douleur partagée (réviser la veille, oublier le jour du contrôle), puis « c'est la méthode, pas toi ». Cela rassure l'élève avant de lui donner des solutions [7645186818308115745] [7653062748493925665]. En langues, le même levier passe par le « secret » : une révélation simple, suivie d'une démonstration d'application avec des captures d'écran [7687713359596227860]. Le format liste numérotée, avec un titre rouge par technique, donne des repères et pousse à regarder jusqu'à la dernière technique ou à sauvegarder la vidéo [7645186818308115745] [7653062748493925665].
 
-**Formule.** [Je vais te donner / Aujourd'hui je te donne] N [techniques] pour [résultat scolaire] [tellement vite / de la meilleure des manières] que ça va te paraître [illégal]
+**Formule.** Je vais te donner N [techniques / astuces] pour [résultat d'apprentissage] tellement [vite / facilement] que ça va te paraître [illégal] ; ou : Le [secret] pour [résultat] c'est [geste simple du quotidien]
 
 - « Je vais te donner 4 techniques pour apprendre les maths tellement vite que ça va te paraître illégal. »
 - « Aujourd'hui, je vais te donner 4 techniques illégales pour préparer ta rentrée de la meilleure des manières. »
-- « Je vais te donner 4 techniques pour préparer ta rentrée à la fac tellement facilement que ce qu'elle devrait être illégale. »
-- « Aujourd'hui je vais te donner 4 techniques pour préparer un DS de maths tellement facilement que ça va te paraître illégal. »
+- « Le secret pour améliorer ton anglais c'est de mettre un peu d'anglais dans ta vie de tous les jours. »
 
-**Réussi vs raté.** Les deux ratés de robin.stud reprennent la même mécanique que ses réussis, donc la différence se joue ailleurs. Dans les ratés, la promesse est plus étroite : la rentrée à la fac et le devoir sur table de maths, contre apprendre les maths ou préparer la rentrée en général pour les réussis [7654987958403075360] [7652432965426793760] [7645186818308115745] [7653062748493925665]. Les hooks ratés sont aussi plus lourds : « tellement facilement que ce qu'elle devrait être illégale » est une tournure bancale, alors que les réussis sont directs, soit un adjectif « illégales » collé au chiffre, soit « tellement vite » [7654987958403075360] [7653062748493925665]. Le plus long des ratés s'étire beaucoup, avec un corps dense par technique et un final tardif [7654987958403075360]. Chez learnwithlanto, le raté pose le mot « triche » sous forme de question, puis fait attendre longtemps la démonstration derrière une anecdote familiale, avant l'outil [7681947007115660577]. Les réussis donnent la promesse et le titre à l'écran immédiatement, puis tiennent le rythme par des intitulés visibles pour chaque technique et un insert d'application [7645186818308115745] [7653062748493925665]. Le réussi en langues se distingue par des plans qui changent presque à chaque seconde et par un texte mot à mot qui reprend la parole [7687713359596227860].
+**Réussi vs raté.** Chez le même créateur, la formule du hook est identique entre réussis et ratés, donc la différence vient d'ailleurs. Les réussis visent un besoin large : apprendre les maths ou préparer sa rentrée [7645186818308115745] [7653062748493925665]. Les ratés visent une cible étroite : la rentrée à la fac, ou un devoir précis de maths [7654987958403075360] [7652432965426793760]. La vidéo ratée sur la fac est aussi la plus longue de l'échantillon, avec une quatrième technique d'entraide sociale loin du sujet de la mémorisation [7654987958403075360]. Dans les réussis, chaque technique reste centrée sur la mémorisation (rappel actif, espacement), avec un fil continu jusqu'à l'appel à s'abonner [7645186818308115745]. Chez learnwithlanto, le raté a une accroche qui ressemble à du clickbait, avec une longue anecdote avant la preuve, et le mot « triche » posé en question à l'écran, sans promesse chiffrée ni méthode [7681947007115660577]. Le réussi en langues, lui, montre très vite la preuve visuelle : des captures d'application toutes les secondes ou presque [7687713359596227860]. Pour résumer : un public large, une promesse nette, une liste centrée sur l'apprentissage et une preuve visible battent la cible étroite et l'anecdote qui retarde la preuve.
 
-**Gabarit.** 0-3 s : Plan fixe face caméra, un stylo en main. La phrase parlée donne le nombre de techniques, le résultat visé et le mot transgressif. Le titre à l'écran reprend la promesse en majuscules. — 3-10 s : Enchaîner sur « une vérité que personne ne te dit » : le vrai levier n'est pas le talent ni le travail acharné, c'est la méthode. Rester sur le même plan, avec des gestes de la main pour rythmer. — corps : Faire reconnaître la douleur par un scénario du quotidien (« on a tous déjà vécu ça »), puis retourner la faute : ce n'est pas toi, c'est la méthode. Dérouler ensuite les techniques une par une, chacune introduite par un intitulé numéroté à l'écran. Placer l'outil ou l'application avec un insert écran vers le milieu ou la fin. — fin : Appel à l'action simple : demander en commentaire quelle technique ou quelle situation parle le plus au spectateur, puis inviter à s'abonner pour d'autres astuces.
-
-**Déclinaisons Kairn :**
-- Révision : des techniques de révision tellement efficaces qu'elles paraissent illégales avant un contrôle, avec un intitulé numéroté par technique et un insert de l'app Kairn pour les fiches.
-- Langues : un « secret illégal » pour retenir le vocabulaire d'une langue sans y passer des heures, avec démonstration rapide de l'app et montage très découpé.
-- Mémoire : des astuces de mémorisation qui ressemblent à de la triche (rappel actif, répétition espacée) présentées comme interdites, avec la vérité cachée que ce n'est pas un problème de mémoire mais de méthode.
-
-Exemples réussis : [7687198757678517537](https://www.tiktok.com/@learnwithlanto/video/7687198757678517537) (@learnwithlanto, ×10.0) · [7687713359596227860](https://www.tiktok.com/@tulaura.b/video/7687713359596227860) (@tulaura.b, ×10.0) · [7645186818308115745](https://www.tiktok.com/@robin.stud/video/7645186818308115745) (@robin.stud, ×9.8) · [7653062748493925665](https://www.tiktok.com/@robin.stud/video/7653062748493925665) (@robin.stud, ×8.5) · [7679354017272597793](https://www.tiktok.com/@learnwithlanto/video/7679354017272597793) (@learnwithlanto, ×4.9)
-
-### <a id="public-large"></a>public — « large »
-
-tendance · lift ×1.1 · ↑3/↓2 (5 créat.) · saturé · coms niche 25 % · enreg/vues 1.6 % · mixte · tournable oui
-
-Contenu éducatif grand public où une voix s'adresse directement au spectateur avec une question ou une promesse de bénéfice, puis déroule un savoir structuré (liste, expression expliquée, piliers) jusqu'à une consigne d'action. Il fonctionne surtout en langues, avec une déclinaison possible en révision.
-
-**Mécanisme.** La question posée au spectateur (« Tu veux… ? », « Qu'est-ce que cela veut dire ? ») crée tout de suite un besoin de réponse et un test de compréhension personnel [7683462214124162337][7650861119195630880][7649418191357218080]. La promesse d'un bénéfice concret, comme une prononciation plus naturelle ou le passage d'étudiante moyenne à excellente, annonce ce que le spectateur va gagner [7683828956621016353][7547356908122836246]. La structure répétitive (annonce du son, puis mots, ou annonce du pilier, puis explication) rend la suite prévisible et facile à suivre sans effort, même avec une image fixe [7683828956621016353][7683462214124162337][7547356908122836246]. Le montage d'extraits de séries et de films dans lesquels la phrase est dite apporte une preuve sociale et du contexte avant l'explication [7650861119195630880][7649418191357218080]. Le contenu est utile et réutilisable, ce qui rend la consigne finale naturelle : sauvegarder, partager, ou commenter une phrase construite [7683828956621016353][7683462214124162337][7650861119195630880].
-
-**Formule.** [Question directe au spectateur sur son envie ou sa compréhension] + [promesse d'un bénéfice concret ou expression cible répétée] + [Qu'est-ce que cela veut dire ? / nombre d'éléments à maîtriser]
-
-- « Tu veux améliorer ta prononciation anglaise ? Commence par maîtriser ces six sons de voyelles courtes. »
-- « No guts, no glory. No guts, no glory. Qu'est-ce que cela veut dire? »
-- « You can make me. You can make me. Qu'est-ce que cela veut dire? »
-- « N'a-t-elle comme les trois piliers qui m'ont permis de passer d'une étudiante moyenne à excellente jusqu'au doctorat ? »
-
-**Réussi vs raté.** Les réussis ouvrent par une parole adressée au spectateur : question, promesse de bénéfice ou expression à décoder, dite dès la première seconde [7683828956621016353][7683462214124162337][7650861119195630880][7649418191357218080][7547356908122836246]. Les ratés ouvrent sur un titre ou une affirmation portés par le texte à l'écran, sans parole captée dans le hook : un titre d'épisode de série dans [7668054135610133792], une accroche de type « on t'a menti » ou « code que personne ne lit » dans [7649441638229626144] et [7667263193345019169]. Côté fin, les réussis donnent une consigne concrète (sauvegarder, partager, commenter une phrase) ou une promesse de suite [7683828956621016353][7683462214124162337][7650861119195630880][7547356908122836246]. Les ratés finissent sur une question rhétorique ou une réflexion générale, sans geste demandé [7667263193345019169][7649441638229626144][7668054135610133792]. Côté rythme, les réussis s'appuient sur un cadre répétitif et court à retenir, avec une seule expression ou une courte liste [7683462214124162337][7649418191357218080]. Les ratés enchaînent beaucoup de faits ou de langues différentes, sans cadre qui aide à mémoriser [7667263193345019169][7649441638229626144][7668054135610133792].
-
-**Gabarit.** 0-3 s : Parole directe au spectateur : question sur son envie ou sur le sens d'une expression, ou promesse de bénéfice, avec le sujet ou l'expression cible affiché à l'écran. — 3-10 s : Contexte ou preuve rapide : annonce du nombre d'éléments à voir, ou courts extraits de séries et films où l'expression est dite, avec une question comme « Tu comprends cette phrase ? ». — corps : Explication simple et répétitive : un élément à la fois, annoncé puis illustré par des exemples, avec la traduction ou le sens en français, une phrase d'exemple concrète et une courte liste visible à l'écran. — fin : Consigne d'action claire : sauvegarder pour s'entraîner, partager avec quelqu'un qui apprend, ou commenter une phrase construite avec l'expression ; puis signature ou promesse de suite.
+**Gabarit.** 0-3 s : Une phrase face caméra qui annonce un nombre de techniques et le mot transgressif (illégal, secret), avec le même texte en gros titre à l'écran. Le résultat promis est large et concret [7645186818308115745] [7653062748493925665]. — 3-10 s : Une « vérité que personne ne te dit » : le problème vient de la méthode, pas de l'élève. Ou, en langues, la révélation du secret dans une phrase simple [7653062748493925665] [7687713359596227860]. — corps : Une scène de douleur partagée (« on a tous déjà vécu ça »), puis un changement de perspective. Ensuite les techniques une par une, chacune avec un titre rouge à l'écran, des durées ou des gestes concrets, et un outil ou une application montré à l'écran au milieu [7645186818308115745] [7653062748493925665]. Pour une démo de langues : captures d'écran très rapprochées de l'application [7687713359596227860]. — fin : Un appel à l'action simple : commenter la technique préférée ou son niveau, et s'abonner pour d'autres techniques [7645186818308115745] [7653062748493925665]. En langues, le lien est dans la bio, avec un ton chaleureux [7687713359596227860].
 
 **Déclinaisons Kairn :**
-- Langues : une expression courante de l'oral expliquée en trois temps (question, sens en français, phrase d'exemple), avec une consigne pour écrire sa propre phrase en commentaire.
-- Révision : les trois piliers pour passer d'élève moyen à élève efficace, avec une liste affichée qui se complète au fil des points et la promesse d'une série détaillée sur chaque pilier.
-- Mémoire : une courte liste de mots ou de notions difficiles à retenir, regroupés par sons ou par ressemblances, annoncés puis répétés, avec une consigne de sauvegarde pour s'entraîner plus tard.
+- Révision : quelques techniques « illégales » pour retenir un cours avant un contrôle, centrées sur le rappel actif et l'espacement, avec un public large (lycée et études)
+- Langues : le « secret » pour retenir le vocabulaire d'une langue étrangère en y mettant un peu de la langue dans le quotidien, avec démonstration à l'écran
+- Mémoire : une méthode « interdite » pour ne plus oublier le soir ce qu'on a appris le matin, avec la douleur de l'oubli le jour du contrôle comme scène d'ouverture
 
-Exemples réussis : [7683828956621016353](https://www.tiktok.com/@mrmalalenglish/video/7683828956621016353) (@mrmalalenglish, ×10.0) · [7683462214124162337](https://www.tiktok.com/@mrmalalenglish/video/7683462214124162337) (@mrmalalenglish, ×10.0) · [7650861119195630880](https://www.tiktok.com/@tresor.english/video/7650861119195630880) (@tresor.english, ×10.0) · [7649418191357218080](https://www.tiktok.com/@tresor.english/video/7649418191357218080) (@tresor.english, ×10.0) · [7547356908122836246](https://www.tiktok.com/@docteuremiazk/video/7547356908122836246) (@docteuremiazk, ×10.0)
-
-### <a id="hook-recommandation-ou-offre"></a>hook — « Recommandation ou offre »
-
-signature · lift ×5.4 · ↑1/↓0 (1 créat.) · déclinant · coms niche 43 % · enreg/vues 1.8 % · cible · tournable oui
-
-Le créateur recommande directement une ressource ou propose une offre (série, film, application, groupe de pratique) à une cible clairement nommée, avec un bénéfice d'apprentissage concret et une action finale simple.
-
-**Mécanisme.** La promesse est lisible dès la première phrase, parce que la recommandation est dite face caméra et reprise en texte écran, avec la cible (débutant, anglophone en devenir) et le bénéfice nommés [7412344002273348870] [7680254531548007700]. La liste de titres nommés, chacun accompagné de son visuel, rythme la vidéo et donne une raison de rester jusqu'au dernier élément [7412344002273348870]. L'offre se déroule en trois temps (problème, solution, appel à l'action) et l'extrait de film ou l'interface de l'application servent de preuve visuelle [7680254531548007700]. La rareté est crédible quand l'offre est ouverte, avec un cadre précis (période, groupe limité, public visé, prix annoncé franchement) [7676941333277199648]. La même mécanique fonctionne hors langues quand l'offre s'appuie sur un récit de légitimité et un produit à révéler [7592294570860219670]. Le ton direct et personnel installe la confiance, avec un public cible déjà demandeur de pratique [7676941333277199648].
-
-**Formule.** [Je te recommande / Voici] [ressource ou offre précise] pour [résultat d'apprentissage] quand tu es [niveau ou situation de la cible]
-
-- « Films et séries à regarder pour améliorer ton anglais »
-- « Si tu débutes en anglais, je te recommande de regarder Leo sur Netflix. »
-- « Si tu veux parler anglais, il faut que tu arrives à pratiquer. »
-- « English Practice Club »
-
-**Réussi vs raté.** Les réussis proposent quelque chose d'immédiatement actionnable : ressources nommées une à une [7412344002273348870], solution à un problème énoncé en début de vidéo [7680254531548007700], offre ouverte avec cadre et prix clairs [7676941333277199648]. Le créateur parle à la caméra et son hook annonce le bénéfice. Chez divinenks, le raté annonce au contraire une offre déjà fermée et déporte l'action vers plus tard, puis enchaîne sur une offre alternative : la vidéo devient longue, l'intention se dilue et la preuve sociale chiffrée prend la place du bénéfice [7682497986525482273]. Chez mister_dura, le raté est une captation de classe sans voix du créateur, avec un texte promotionnel figé, un long extrait de film sans explication et aucune promesse portée à l'oral [7679777585294806305]. Le second raté n'a aucun hook exploitable [7681261257239940385]. En résumé : bénéfice dit et montré, une seule action possible maintenant, un déroulé sans longue digression.
-
-**Gabarit.** 0-3 s : Le créateur parle face caméra et énonce la recommandation ou l'offre avec la cible et le bénéfice. Le texte écran reprend le titre promesse [7412344002273348870] [7680254531548007700]. — 3-10 s : Premier élément concret : titre de la première ressource avec son visuel, ou présentation de l'offre avec son cadre (public, période, taille du groupe), avec une raison simple de pourquoi ça aide [7412344002273348870] [7676941333277199648]. — corps : Enchaînement des autres recommandations avec chacune son visuel et son bénéfice. Ou bien exemple concret d'un problème d'usage, puis présentation de l'outil ou de l'offre qui le résout avec captures d'écran à l'appui [7680254531548007700]. Les détails de l'offre (qui est concerné, ce qu'on obtient, prix) sont dits sans détour [7676941333277199648]. — fin : Une seule action simple et possible tout de suite (lien en bio, formulaire), résumé du bénéfice en une phrase, puis clôture chaleureuse de la présentatrice [7680254531548007700] [7412344002273348870] [7676941333277199648].
-
-**Déclinaisons Kairn :**
-- Trois séries ou films à regarder pour progresser en compréhension orale, avec la raison pour laquelle chacun aide à retenir le vocabulaire
-- Une méthode ou un outil de révision espacée recommandé à un étudiant qui oublie ses cours : problème, démonstration dans Kairn, lien en bio
-- Une offre de pratique pour retenir une langue (défi de mémorisation ou groupe d'entraînement) avec public visé, durée et cadre annoncés clairement
-
-Exemples réussis : [7412344002273348870](https://www.tiktok.com/@tulaura.b/video/7412344002273348870) (@tulaura.b, ×10.0) · [7680254531548007700](https://www.tiktok.com/@tulaura.b/video/7680254531548007700) (@tulaura.b, ×10.0) · [7676941333277199648](https://www.tiktok.com/@divinenks/video/7676941333277199648) (@divinenks, ×10.0) · [7592294570860219670](https://www.tiktok.com/@zebroloss_yt/video/7592294570860219670) (@zebroloss_yt, ×6.8) · [7680217238430862624](https://www.tiktok.com/@tattis.study/video/7680217238430862624) (@tattis.study, ×1.9)
+Exemples réussis : [7687713359596227860](https://www.tiktok.com/@tulaura.b/video/7687713359596227860) (@tulaura.b, ×10.0) · [7645186818308115745](https://www.tiktok.com/@robin.stud/video/7645186818308115745) (@robin.stud, ×9.8) · [7653062748493925665](https://www.tiktok.com/@robin.stud/video/7653062748493925665) (@robin.stud, ×8.5) · [7679354017272597793](https://www.tiktok.com/@learnwithlanto/video/7679354017272597793) (@learnwithlanto, ×4.9) · [7687226545190063392](https://www.tiktok.com/@tattis.study/video/7687226545190063392) (@tattis.study, ×3.7)
 
 ### <a id="sujet-quiz-de-culture-g-n-rale"></a>sujet — « Quiz de culture générale »
 
@@ -452,27 +426,27 @@ Exemples réussis : [7671710090570812704](https://www.tiktok.com/@florian_richrd
 
 signature · lift ×3.5 · ↑1/↓0 (1 créat.) · déclinant · coms niche 52 % · enreg/vues 5.7 % · cible · tournable oui
 
-Hook de promesse transgressive : un nombre de techniques d'apprentissage présentées comme si efficaces qu'elles paraîtraient « illégales », annoncé face caméra avec un titre à l'écran, puis déroulé en liste numérotée. Le pattern est surtout présent en révision.
+Le créateur promet une liste de techniques d'étude si efficaces qu'elles « paraîtraient illégales », en répétant le mot interdit à l'oral et à l'écran dès la première phrase. Le reste est un listicle face caméra en plan fixe : scène de douleur, recadrage « c'est ta méthode », techniques numérotées, outil placé au milieu, appel aux commentaires. [7645186818308115745] [7653062748493925665] [7654987958403075360] [7652432965426793760]
 
-**Mécanisme.** Le mot « illégal » donne une promesse de raccourci interdit et de curiosité immédiate, répétée à l'oral et en titre à l'écran dans [7645186818308115745] et [7653062748493925665]. Le nombre annoncé dès la première phrase fixe un contrat clair : le spectateur sait combien de techniques il doit attendre, et le titre rouge de chaque technique rappelle où il en est dans [7645186818308115745] et [7653062748493925665]. La transition « une vérité que personne ne te dit » puis « on a tous déjà vécu ça » crée une identification à la douleur scolaire avant toute solution dans [7645186818308115745] et [7653062748493925665]. Le recadrage « ce n'est pas toi, c'est ta méthode » déculpabilise et rend les techniques désirables dans [7645186818308115745] et [7653062748493925665]. Le plan fixe très simple, un seul locuteur avec un stylo, est facile à reproduire pour un créateur seul, comme le montre [7645186818308115745].
+**Mécanisme.** Le mot « illégal » transforme un conseil scolaire banal en promesse de passe-droit, et l'écart entre le thème (réviser) et le registre (interdit) crée la curiosité dès la première phrase. [7645186818308115745] [7653062748493925665] Le nombre de techniques annoncé dans le titre fixe ce qu'il y a à attendre, donc une raison de rester jusqu'à la dernière. [7645186818308115745] [7653062748493925665] [7652432965426793760] Le texte écran répète la promesse pendant que la voix la dit, ce qui la rend lisible même sans le son. [7645186818308115745] [7654987958403075360] Juste après l'accroche, une « vérité que personne ne te dit » prolonge la tension. [7653062748493925665] [7654987958403075360] [7652432965426793760] La scène de douleur partagée (« on a tous déjà vécu ça », réviser la veille pour le lendemain) fait que le spectateur se reconnaît. [7645186818308115745] [7653062748493925665] [7654987958403075360] [7652432965426793760] Le recadrage « ce n'est pas toi, c'est la méthode » déculpabilise et rend la solution désirable. [7645186818308115745] [7653062748493925665] [7652432965426793760] Les intertitres rouges numérotés donnent un repère visuel à chaque technique. [7645186818308115745] [7654987958403075360] [7652432965426793760] Les mots « pirater » et « hack » dans le corps de la vidéo prolongent le champ lexical de la transgression. [7653062748493925665] [7654987958403075360]
 
-**Formule.** [N] techniques [pour apprendre / préparer + objet scolaire précis] tellement [vite / facilement] que ça va te paraître illégal
+**Formule.** Je vais te donner N techniques [illégales / interdites] pour [résultat scolaire précis] tellement [facilement / vite] que ça va te paraître illégal
 
 - « Je vais te donner 4 techniques pour apprendre les maths tellement vite que ça va te paraître illégal. »
 - « Aujourd'hui, je vais te donner 4 techniques illégales pour préparer ta rentrée de la meilleure des manières. »
-- « Aujourd'hui je vais te donner 4 techniques pour préparer un DS de maths tellement facilement que ça va te paraître illégal. »
 - « Je vais te donner 4 techniques pour préparer ta rentrée à la fac tellement facilement que ce qu'elle devrait être illégale. »
+- « Aujourd'hui je vais te donner 4 techniques pour préparer un DS de maths tellement facilement que ça va te paraître illégal. »
 
-**Réussi vs raté.** Les décompositions disponibles montrent une structure presque identique entre réussis et ratés : même hook, même vérité cachée, même douleur, même placement d'application, même appel à commenter. La différence observable tient donc surtout à la largeur de la promesse et à la netteté du hook. Les réussis visent un sujet large et immédiatement parlant : « apprendre les maths » dans [7645186818308115745] et « préparer ta rentrée » dans [7653062748493925665]. Les ratés restreignent la cible à un contexte étroit : la rentrée à la fac dans [7654987958403075360] et un devoir de maths précis dans [7652432965426793760]. Le hook raté de [7654987958403075360] est en plus grammaticalement bancal (« que ce qu'elle devrait être illégale »), ce qui affaiblit la promesse, alors que les réussis sont fluides. Le réussi [7645186818308115745] ajoute une preuve personnelle (« durant mon master ») avant de présenter l'application, alors que dans [7652432965426793760] et [7654987958403075360] l'outil arrive comme un simple conseil d'utilisation. Côté durée, le raté [7654987958403075360] est le plus long, avec un enchaînement de quatre blocs denses, alors que les réussis restent plus compacts. Les deux autres réussis de learnwithlanto ([7687198757678517537], [7689879150965902625]) n'ont pas de décomposition exploitable, donc aucune comparaison fiable n'est possible sur eux.
+**Réussi vs raté.** La différence est mince, car les quatre vidéos suivent presque le même squelette (accroche, vérité cachée, douleur, recadrage, quatre techniques, outil, appel aux commentaires). Le jeu est petit (deux réussis, deux ratés, un seul créateur), donc ce qui suit reste une piste. Premier écart observable : la portée du sujet. Les réussis visent un public large, « apprendre les maths » [7645186818308115745] et « préparer ta rentrée » [7653062748493925665]. Les ratés visent un sous-segment étroit, la rentrée à la fac [7654987958403075360] et un DS de maths précis [7652432965426793760]. Deuxième écart : les techniques des réussis sont des méthodes transférables à tout le monde (espacer, rappel actif, routine, minuteur) [7645186818308115745] ou un enjeu chiffré qui vaut pour tous les élèves, la réussite de l'année jouée dès les premières semaines [7653062748493925665]. Celles des ratés sont liées à un contexte précis : annales, travaux dirigés, drive commun [7654987958403075360], ou premier coup d'œil sur un devoir et analyse des questions [7652432965426793760]. Troisième écart : la formulation de l'accroche. Dans le premier raté, la phrase est maladroite (« ce qu'elle devrait être illégale ») [7654987958403075360], alors que les réussis disent « ça va te paraître illégal » ou « techniques illégales » directement [7645186818308115745] [7653062748493925665]. La durée ne sépare pas les groupes : le plus long est un raté [7654987958403075360] et le plus court aussi [7652432965426793760]. L'outil est placé au milieu dans les quatre, donc il ne différencie pas non plus. [7645186818308115745] [7653062748493925665] [7654987958403075360] [7652432965426793760]
 
-**Gabarit.** 0-3 s : Plan fixe face caméra, stylo en main. Promesse annoncée d'une phrase : un nombre de techniques sur un sujet large, présentées comme si efficaces qu'elles seraient illégales. Titre en majuscules à l'écran qui répète la promesse. — 3-10 s : Enchaîner directement sur « il y a une vérité que personne ne te dit » : une affirmation choc qui renverse une croyance sur la réussite scolaire, sans introduction ni présentation de soi. — corps : Scénario de douleur reconnaissable (« on a tous déjà vécu ça ») : réviser la veille pour le lendemain, oublier, se croire nul. Puis recadrage : le problème est la méthode, pas le cerveau, avec une analogie simple. Ensuite les techniques une à une, chacune annoncée par un titre rouge numéroté à l'écran, avec une consigne concrète et minutée. Au milieu, un témoignage personnel puis l'outil (application de fiches et de quiz) présenté comme preuve et raccourci. — fin : Résumé d'une phrase, puis appel à commenter avec une question facile à répondre (classe, technique préférée) et à s'abonner pour de nouvelles techniques.
+**Gabarit.** 0-3 s : Plan fixe face caméra, titre rouge en haut qui reprend la promesse : nombre de techniques, mot « illégal », résultat large. La phrase orale dit la même chose. [7645186818308115745] [7653062748493925665] — 3-10 s : Enchaînement immédiat sur « il y a une vérité que personne ne te dit » : la cause du problème est déplacée vers la méthode, sans montrer encore de technique. [7653062748493925665] [7654987958403075360] — corps : Scène de douleur partagée (« on a tous déjà vécu ça », réviser la veille, la panique devant la copie), puis recadrage « ce n'est pas toi, c'est ta méthode ». Ensuite les techniques une par une, chacune avec son intertitre rouge numéroté et une consigne concrète et minutée. Un outil est glissé avant la dernière technique, avec une bannière d'application à l'écran. [7645186818308115745] [7653062748493925665] [7652432965426793760] — fin : Dernière technique présentée comme celle qui tue la procrastination, puis appel à répondre en commentaire (laquelle préfères-tu, quelle classe, quel chapitre) et à s'abonner pour de nouveaux hacks. [7645186818308115745] [7653062748493925665] [7652432965426793760]
 
 **Déclinaisons Kairn :**
-- Révision : techniques pour retenir un chapitre d'histoire ou de sciences sans relire dix fois, présentées comme interdites, avec rappel actif et espacement.
-- Langues : techniques pour mémoriser le vocabulaire d'une langue étrangère tellement vite que ça paraîtrait illégal, avec répétition espacée et phrases à voix haute.
-- Mémoire : techniques pour retenir ce que tu lis ou entends sans prendre de notes interminables, avec palais mental, association d'images et rappel du soir.
+- Révision : techniques « illégales » pour retenir un cours en une seule relecture, avec le rappel actif et l'espacement comme méthodes principales, pour un public large de lycéens et d'étudiants
+- Langues : techniques « illégales » pour retenir un vocabulaire étranger sans le réviser par cœur, en s'appuyant sur le rappel actif et la répétition espacée
+- Mémoire : techniques « illégales » pour ne plus rien oublier après un cours, centrées sur le palais de mémoire, les associations et le rappel à intervalles
 
-Exemples réussis : [7687198757678517537](https://www.tiktok.com/@learnwithlanto/video/7687198757678517537) (@learnwithlanto, ×10.0) · [7645186818308115745](https://www.tiktok.com/@robin.stud/video/7645186818308115745) (@robin.stud, ×9.8) · [7653062748493925665](https://www.tiktok.com/@robin.stud/video/7653062748493925665) (@robin.stud, ×8.5) · [7689879150965902625](https://www.tiktok.com/@learnwithlanto/video/7689879150965902625) (@learnwithlanto, ×0.2)
+Exemples réussis : [7645186818308115745](https://www.tiktok.com/@robin.stud/video/7645186818308115745) (@robin.stud, ×9.8) · [7653062748493925665](https://www.tiktok.com/@robin.stud/video/7653062748493925665) (@robin.stud, ×8.5)
 
 ### <a id="hook-question-directe-probl-me-ou-b-n-fice"></a>hook — « Question directe problème ou bénéfice »
 
@@ -502,37 +476,38 @@ Exemples réussis : [7683828956621016353](https://www.tiktok.com/@mrmalalenglish
 
 ### <a id="hook-liste-num-rot-e-annonc-e"></a>hook — « Liste numérotée annoncée »
 
-non_concluant · lift ×0.8 · ↑0/↓2 (2 créat.) · montant · coms niche 71 % · enreg/vues 2.6 % · cible · tournable oui
+non_concluant · lift ×0.8 · ↑0/↓2 (2 créat.) · montant · coms niche 71 % · enreg/vues 3.1 % · cible · tournable oui
 
-Vidéo face-cam qui annonce d'entrée une liste numérotée (conseils ou erreurs à éviter), puis déroule les points un par un jusqu'à une conclusion. Preuve fragile : un seul réussi est détaillé, et le niveau reste non concluant.
+Vidéo qui annonce d'emblée une liste (conseils énumérés à la voix face caméra, ou vocabulaire affiché en tableau) puis la déroule point par point. Niveau non concluant: un seul réussi est décomposé, les autres réussis n'ont ni hook ni texte écran exploitable.
 
-**Mécanisme.** L'annonce du nombre dans la première phrase crée une promesse de structure claire : le spectateur sait ce qui l'attend et reste pour voir tous les points [7682760664972102945]. Le cadrage négatif (« ce qu'il ne faut surtout pas faire ») ajoute une tension d'évitement de l'erreur, relayée par le texte d'écran fixe [7682760664972102945]. Chaque point est borné par un changement de ton ou de geste (main levée, comptage sur les doigts, expressions exagérées), ce qui relance l'attention d'un item à l'autre [7682760664972102945]. L'insert de démonstration d'une application au milieu de la vidéo apporte une preuve concrète et casse la monotonie du plan unique [7682760664972102945]. Pour les autres réussis (révision, culture générale, autoformation, langues), aucune décomposition n'est disponible : on ne peut pas dire s'ils reposent sur le même mécanisme [7669858250048802081] [7651670568424541473] [7678016272625372438] [7683336048138718486].
+**Mécanisme.** L'annonce du nombre dans la première phrase fixe un contrat clair: le spectateur sait ce qu'il va recevoir et jusqu'où attendre [7682760664972102945]. Le titre à l'écran reste identique du début à la fin et rappelle la promesse à tout moment [7682760664972102945]. Chaque point est introduit par un marqueur oral (déjà, ensuite, et ensuite) qui fait sentir la progression [7682760664972102945]. Le locuteur varie expressions et gestes (yeux écarquillés, doigts qui comptent, main sur le cœur), ce qui entretient l'attention malgré un cadrage unique [7682760664972102945]. Un insert de démonstration (application de cartes mémoire à l'écran) relance l'intérêt au milieu de la liste et sert de preuve concrète [7682760664972102945]. Le cadrage négatif (ce qu'il ne faut pas faire) ajoute une tension que n'a pas un simple inventaire [7682760664972102945]. En langues, le même contrat existe sous forme de vocabulaire thématique annoncé par un titre [7688034452194315552], mais les réussis de langues ne sont pas décrits: leur mécanisme n'est pas établi [7678016272625372438] [7683336048138718486] [7688021003636591904]. Il en va de même pour le réussi d'autoformation [7651670568424541473].
 
-**Formule.** Pour [situation du public], voici les [N] choses qu'il ne faut surtout pas faire [moment ou contexte]. Déjà, [premier item donné tout de suite].
+**Formule.** [Nombre] [choses à ne pas faire / éléments à connaître] pour [contexte ou public précis], puis premier point dès la même phrase
 
 - « Pour rentrer à la fac, voici les 5 choses qu'il ne faut surtout pas faire après l'arrivée à la fac. Déjà, s'inscrire au cours de 8h. »
 - « Les choses à ne pas faire en L1 »
-- « Vous rentrez à la fac ? Voici les cinq choses qu'il ne faut surtout pas faire avant d'arriver à la fac. »
-- « Top 20 des métiers les plus courants »
+- « TOP 20
+DES MÉTIERS LES PLUS COURANTS »
 
-**Réussi vs raté.** Le seul couple réellement comparable oppose un réussi face-cam à un raté en image fixe. Le réussi met en scène un humain expressif, enchaîne des points courts chacun suivi d'une explication, insère une démonstration à l'écran au milieu et finit sur une conclusion chaleureuse [7682760664972102945]. Le raté est une infographie statique avec voix off, qui énumère une très longue liste de vocabulaire sans variation visuelle, sans preuve ni explication, et se termine sur une phrase générique [7688034452194315552]. Le même pattern « liste annoncée » ne suffit donc pas : l'incarnation, le rythme par item et la présence d'une preuve semblent faire la différence. Les autres réussis et ratés n'ont pas de détail exploitable, la comparaison reste partielle [7678016272625372438] [7683336048138718486] [7677628513192660256] [7660629319735069984].
+**Réussi vs raté.** Seul un couple est comparable avec des données. Le réussi est en face caméra avec un locuteur expressif, des changements de rythme (geste, insert de démonstration, retour au visage) et une conclusion chaleureuse adressée au spectateur [7682760664972102945]. Le raté de langues est une image fixe sans aucun mouvement visuel pendant presque toute la durée, avec une voix off qui lit un tableau déjà entièrement affiché, donc sans progression ni surprise, et une chute qui se limite à une phrase générique [7688034452194315552]. La longueur ne sépare pas les deux: les deux sont longs, c'est la variation visuelle et l'incarnation qui diffèrent [7682760664972102945] [7688034452194315552]. Pour les autres ids, aucune donnée de décomposition: aucune différence observable ne peut être affirmée [7651670568424541473] [7678016272625372438] [7683336048138718486] [7688021003636591904] [7677628513192660256] [7660629319735069984].
 
-**Gabarit.** 0-3 s : Face-cam, regard caméra : interpellation du public cible, annonce du nombre d'items et cadrage négatif (ce qu'il ne faut pas faire), puis premier item énoncé dans la même phrase. Titre court en texte d'écran, fixe pendant toute la vidéo. — 3-10 s : Premier item développé : la raison en une ou deux phrases, avec une expression faciale marquée et un geste de la main qui matérialise le compte. — corps : Un item après l'autre, chacun avec une explication courte et un exemple vécu. Un insert de démonstration (écran d'application ou de méthode) au milieu pour apporter une preuve concrète. Même plan serré, rythme porté par la voix, les gestes et les transitions du type « ensuite », « troisième point ». — fin : Dernier item suivi d'une conclusion chaleureuse : phrase d'encouragement personnelle et geste de sympathie, sans appel à l'action lourd.
+**Gabarit.** 0-3 s : Annonce du nombre et de la promesse, avec le public visé et le premier point dans la même phrase; titre fixe à l'écran; visage en gros plan et geste qui montre le nombre [7682760664972102945]. — 3-10 s : Développement du premier point avec sa raison, ton direct et expression marquée, sans introduction superflue [7682760664972102945]. — corps : Points enchaînés avec un marqueur oral clair, chacun justifié par une courte raison; au milieu, un insert de démonstration à l'écran qui sert de preuve et casse le rythme; retour au visage ensuite [7682760664972102945]. — fin : Dernier point, puis conclusion personnelle et chaleureuse qui souhaite bonne réussite au spectateur, avec un geste final [7682760664972102945].
 
 **Déclinaisons Kairn :**
-- Les erreurs à ne pas faire en révisant la veille d'un examen, avec une démonstration rapide d'une méthode de fiches dans l'application
-- Les pièges à éviter quand on apprend le vocabulaire d'une langue, un piège par point, avec un exemple d'oubli puis la bonne méthode
-- Les habitudes qui sabotent la mémoire quand on apprend, présentées une par une avec la raison cognitive et l'alternative à adopter
+- Les erreurs de révision à ne pas faire avant un partiel, chacune avec sa raison et une démonstration de la méthode de rappel actif à l'écran
+- Les habitudes à éviter quand on apprend le vocabulaire d'une langue, avec un insert montrant une révision espacée en application
+- Les pièges de la mémorisation d'un cours (relecture passive, surlignage, bachotage de la veille), présentés en liste négative avec une alternative par point
 
-Exemples réussis : [7682760664972102945](https://www.tiktok.com/@tattis.study/video/7682760664972102945) (@tattis.study, ×10.0) · [7669858250048802081](https://www.tiktok.com/@sekoum33/video/7669858250048802081) (@sekoum33, ×4.9) · [7651670568424541473](https://www.tiktok.com/@docteuremiazk/video/7651670568424541473) (@docteuremiazk, ×3.1) · [7678016272625372438](https://www.tiktok.com/@mister_dura/video/7678016272625372438) (@mister_dura, ×2.7) · [7683336048138718486](https://www.tiktok.com/@mister_dura/video/7683336048138718486) (@mister_dura, ×2.3)
+Exemples réussis : [7682760664972102945](https://www.tiktok.com/@tattis.study/video/7682760664972102945) (@tattis.study, ×10.0) · [7651670568424541473](https://www.tiktok.com/@docteuremiazk/video/7651670568424541473) (@docteuremiazk, ×3.1) · [7678016272625372438](https://www.tiktok.com/@mister_dura/video/7678016272625372438) (@mister_dura, ×2.7) · [7683336048138718486](https://www.tiktok.com/@mister_dura/video/7683336048138718486) (@mister_dura, ×2.3) · [7688021003636591904](https://www.tiktok.com/@tresor.english/video/7688021003636591904) (@tresor.english, ×2.0)
 
 ## Autres patterns (ligne chiffrée seule)
 
 **hook**
 
-- « Promesse, secret ou résultat rapide » — non_concluant · lift ×4.9 · ↑2/↓0 (2 créat.) · montant · coms niche 40 % · enreg/vues 2.6 % · cible · tournable oui
+- « Promesse, secret ou résultat rapide » — non_concluant · lift ×4.9 · ↑2/↓0 (2 créat.) · montant · coms niche 43 % · enreg/vues 2.6 % · cible · tournable oui
 - « Témoignage ou expérience personnelle » — non_concluant · lift ×2.2 · ↑2/↓1 (3 créat.) · stable · coms niche 33 % · enreg/vues 1.3 % · mixte · tournable oui
-- « Correction d'erreur ou idée reçue » — non_concluant · lift ×1.3 · ↑2/↓0 (2 créat.) · montant · coms niche 38 % · enreg/vues 1.5 % · cible · tournable oui
+- « Question intrigante de curiosité » — non_concluant · lift ×1.6 · ↑2/↓1 (3 créat.) · stable · coms niche 5 % · enreg/vues 1.0 % · divertissement · tournable oui
+- « Correction d'erreur ou idée reçue » — non_concluant · lift ×1.3 · ↑2/↓0 (2 créat.) · montant · coms niche 38 % · enreg/vues 1.4 % · cible · tournable oui
 - « Quiz ou défi interactif » — non_concluant · lift ×0.8 · ↑1/↓2 (3 créat.) · stable · coms niche 24 % · enreg/vues 0.6 % · mixte · tournable oui
 - « Interpellation d'un public ciblé et urgence » — non_concluant · lift ×0.5 · ↑1/↓2 (3 créat.) · stable · coms niche 47 % · enreg/vues 2.4 % · cible · tournable oui
 - « Mise en scène humoristique » — non_concluant · lift ×0.5 · ↑0/↓2 (2 créat.) · déclinant · coms niche 13 % · enreg/vues 1.7 % · divertissement · tournable non
@@ -540,27 +515,26 @@ Exemples réussis : [7682760664972102945](https://www.tiktok.com/@tattis.study/v
 **sujet**
 
 - « Outils IA et applications de révision » — non_concluant · lift ×2.0 · ↑1/↓1 (2 créat.) · stable · coms niche 49 % · enreg/vues 2.5 % · cible · tournable oui
-- « Animaux et nature » — non_concluant · lift ×1.8 · ↑1/↓0 (1 créat.) · saturé · coms niche 2 % · enreg/vues 1.5 % · divertissement · tournable non
 - « Anglais : grammaire, prononciation, vocabulaire » — non_concluant · lift ×1.7 · ↑2/↓0 (2 créat.) · stable · coms niche 64 % · enreg/vues 2.8 % · cible · tournable oui
 - « Anglais : expressions et phrases utiles » — non_concluant · lift ×1.4 · ↑2/↓2 (4 créat.) · saturé · coms niche 42 % · enreg/vues 2.2 % · cible · tournable oui
 - « Maths et préparation aux examens » — non_concluant · lift ×1.3 · ↑1/↓0 (1 créat.) · stable · coms niche 32 % · enreg/vues 0.9 % · mixte · tournable oui
 - « Français pour non-francophones (FLE) » — non_concluant · lift ×1.2 · ↑1/↓0 (1 créat.) · montant · coms niche 39 % · enreg/vues 2.5 % · cible · tournable oui
+- « Histoire, société et cultures » — non_concluant · lift ×1.0 · ↑1/↓1 (2 créat.) · déclinant · coms niche 0 % · enreg/vues 0.8 % · divertissement · tournable oui
 - « Méthodes pour apprendre une langue et oser la parler » — non_concluant · lift ×0.8 · ↑2/↓2 (4 créat.) · saturé · coms niche 52 % · enreg/vues 2.0 % · cible · tournable oui
 - « Méthodes de révision et de mémorisation » — non_concluant · lift ×0.8 · ↑1/↓2 (3 créat.) · déclinant · coms niche 47 % · enreg/vues 4.6 % · cible · tournable oui
 - « Langue russe » — non_concluant · lift ×0.7 · ↑0/↓1 (1 créat.) · stable · coms niche 33 % · enreg/vues 1.5 % · mixte · tournable oui
 - « Recommandations de films, séries et lecture » — non_concluant · lift ×0.7 · ↑0/↓1 (1 créat.) · montant · coms niche 35 % · enreg/vues 2.5 % · cible · tournable oui
-- « Histoire, société et cultures » — non_concluant · lift ×0.5 · ↑1/↓2 (3 créat.) · saturé · coms niche 0 % · enreg/vues 0.9 % · divertissement · tournable non
-- « Astronomie et sciences » — non_concluant · lift ×0.4 · ↑0/↓1 (1 créat.) · stable · coms niche 13 % · enreg/vues 1.0 % · divertissement · tournable oui
+- « Astronomie et sciences » — non_concluant · lift ×0.4 · ↑0/↓1 (1 créat.) · stable · coms niche 14 % · enreg/vues 1.0 % · divertissement · tournable oui
 
 **structure**
 
 - « Quiz ou jeu à indices » — non_concluant · lift ×3.0 · ↑2/↓0 (2 créat.) · déclinant · coms niche 25 % · enreg/vues 0.6 % · mixte · tournable oui
-- « Promotion ou offre » — non_concluant · lift ×1.2 · ↑1/↓1 (2 créat.) · déclinant · coms niche 44 % · enreg/vues 1.3 % · cible · tournable oui
+- « Promotion ou offre » — non_concluant · lift ×1.2 · ↑1/↓1 (2 créat.) · saturé · coms niche 44 % · enreg/vues 1.3 % · cible · tournable oui
 - « Liste numérotée de techniques ou conseils » — non_concluant · lift ×1.2 · ↑4/↓3 (7 créat.) · stable · coms niche 50 % · enreg/vues 3.9 % · cible · tournable oui
-- « Explication vulgarisée d'un fait » — non_concluant · lift ×0.9 · ↑0/↓3 (3 créat.) · saturé · coms niche 8 % · enreg/vues 1.0 % · divertissement · tournable non
 - « Correction d'erreur puis règle » — non_concluant · lift ×0.8 · ↑1/↓2 (3 créat.) · déclinant · coms niche 45 % · enreg/vues 1.5 % · cible · tournable oui
 - « Problème puis solution avec outil » — non_concluant · lift ×0.7 · ↑1/↓2 (3 créat.) · stable · coms niche 39 % · enreg/vues 2.4 % · cible · tournable oui
-- « autre » — non_concluant · lift ×0.7 · ↑0/↓1 (1 créat.) · déclinant · coms niche 35 % · enreg/vues 2.1 % · cible · tournable oui
+- « autre » — non_concluant · lift ×0.7 · ↑0/↓1 (1 créat.) · déclinant · coms niche 42 % · enreg/vues 2.1 % · cible · tournable oui
+- « Explication vulgarisée d'un fait » — non_concluant · lift ×0.6 · ↑0/↓2 (2 créat.) · déclinant · coms niche 13 % · enreg/vues 1.0 % · divertissement · tournable oui
 - « Sketch humoristique court » — non_concluant · lift ×0.3 · ↑0/↓1 (1 créat.) · déclinant · coms niche 20 % · enreg/vues 1.4 % · mixte · tournable non
 
 **format**
@@ -569,7 +543,7 @@ Exemples réussis : [7682760664972102945](https://www.tiktok.com/@tattis.study/v
 - « Screen-recording » — non_concluant · lift ×1.2 · ↑1/↓0 (1 créat.) · — · coms niche 23 % · enreg/vues 1.6 % · mixte · tournable oui
 - « Voix off sur images ou vidéos » — non_concluant · lift ×0.9 · ↑0/↓1 (1 créat.) · déclinant · coms niche 53 % · enreg/vues 1.4 % · cible · tournable oui
 - « Carrousel » — non_concluant · lift ×0.4 · ↑0/↓1 (1 créat.) · — · coms niche — · enreg/vues 1.0 % · mixte · tournable oui
-- « Split-screen » — non_concluant · lift ×0.4 · ↑0/↓1 (1 créat.) · saturé · coms niche 4 % · enreg/vues 1.3 % · divertissement · tournable non
+- « Split-screen » — non_concluant · lift ×0.4 · ↑0/↓1 (1 créat.) · déclinant · coms niche 9 % · enreg/vues 0.4 % · divertissement · tournable non
 - « Mise en scène ou sketch » — non_concluant · lift ×0.3 · ↑0/↓1 (1 créat.) · déclinant · coms niche 23 % · enreg/vues 2.1 % · mixte · tournable non
 
 **public**
@@ -582,7 +556,7 @@ Exemples réussis : [7682760664972102945](https://www.tiktok.com/@tattis.study/v
 
 **ouverture**
 
-- « affirmation » — non_concluant · lift ×1.2 · ↑7/↓7 (14 créat.) · saturé · coms niche 31 % · enreg/vues 1.9 % · mixte · tournable oui
+- « affirmation » — non_concluant · lift ×1.3 · ↑7/↓6 (13 créat.) · saturé · coms niche 34 % · enreg/vues 2.0 % · mixte · tournable oui
 - « injonction » — non_concluant · lift ×1.1 · ↑3/↓3 (6 créat.) · déclinant · coms niche 44 % · enreg/vues 2.1 % · cible · tournable oui
 
 ## Carrousels : données insuffisantes
@@ -608,10 +582,10 @@ Exemples réussis : [7682760664972102945](https://www.tiktok.com/@tattis.study/v
 | Pattern | créat. | ↑/↓ | lift | coms niche |
 |---|---|---|---|---|
 | structure « Fiche expression : traduction puis exemple » | 4 | ↑1/↓3 | ×0.5 | 40 % |
-| promesse « aucune » | 9 | ↑1/↓8 | ×0.7 | 22 % |
+| promesse « aucune » | 9 | ↑1/↓8 | ×0.7 | 27 % |
 | hook « Titre ou fiche pédagogique » | 6 | ↑2/↓4 | ×0.7 | 38 % |
-| adresse_tu « true » | 11 | ↑4/↓7 | ×0.7 | 36 % |
-| hook « Affirmation choc ou fait surprenant » | 6 | ↑2/↓4 | ×0.8 | 20 % |
+| adresse_tu « true » | 11 | ↑4/↓7 | ×0.7 | 37 % |
+| hook « Affirmation choc ou fait surprenant » | 5 | ↑2/↓3 | ×0.9 | 30 % |
 
 ## Comparatif des sous-niches (niveau vidéo)
 
@@ -619,8 +593,8 @@ Exemples réussis : [7682760664972102945](https://www.tiktok.com/@tattis.study/v
 |---|---|---|---|---|---|
 | lecture | 1 | 1 | 100 % | 1.7 % | — |
 | revision | 162 | 7 | 57 % | 2.6 % | 49 % |
+| culture_g | 86 | 5 | 54 % | 0.7 % | 8 % |
 | langues | 273 | 9 | 54 % | 2.2 % | 45 % |
-| culture_g | 128 | 6 | 51 % | 1.0 % | 6 % |
 | adjacent_productivite | 4 | 3 | 50 % | 1.7 % | 13 % |
 | autoformation | 2 | 2 | 50 % | 2.3 % | 6 % |
 | autre_niche | 3 | 3 | 33 % | 1.2 % | 0 % |
