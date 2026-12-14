@@ -58,6 +58,6 @@ pour les appels aux modèles.
 
 ## Comptes gratuits
 
-Apify tourne sur des comptes gratuits : 5 $ de crédit par mois, parfois plus (le plafond de chaque clé est lu sur l'API).
+Apify tourne sur des comptes gratuits : 5 $ de crédit par mois, parfois plus (plafond de chaque clé lu sur l'API).
 Les clés de rotation sont décrites dans `.env.example` ; leur ordre d'usage est dans `comptes/<nom>/compte.yaml`,
 `apify.ordre_cles` (et, pour un banc, dans `comptes/<nom>/banc/config.json`, `apify.ordreCles`).
