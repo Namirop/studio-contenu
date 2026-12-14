@@ -97,3 +97,5 @@ le message de commit ou le document cité.
   décident. « incertaine » passe entre les deux. Même ordre au réglage fixe et au budget adaptatif.
 - 2026-12-14 — La matière de chaque fiche est gardée après son écriture : elle était effacée, et une fiche ne pouvait
   pas être réécrite. Une fiche du 14/12 (tiktok-7707607584257117473) a perdu sa transcription.
+- 2026-12-14 — Rapport des pubs Meta ajouté au commit automatique, à côté de `savoir/`. Le bilan hebdomadaire, les comptes
+  et les mots-clés proposés restent hors git : ils donnent crédit et dépenses, ou changent à chaque passage.

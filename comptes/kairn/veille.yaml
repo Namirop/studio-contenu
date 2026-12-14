@@ -222,7 +222,7 @@ quotidien:
   suspendus: []
   # Au-delà, les postes restants sont reportés au lendemain et une alerte est posée.
   duree_max_min: 120
-  # Les fiches d'un passage sont commitées (savoir/ seulement). `pousser` : les envoyer aussi sur origin/main.
+  # Les fiches d'un passage et le rapport des pubs Meta sont commités (savoir/ et moteur/rapports/ datés). `pousser` : les envoyer aussi sur origin/main.
   commit_fiches: { pousser: true }
   # Un lundi sur deux à partir de `depuis`. `transcription_usd` : part de Whisper (OpenRouter), seul appel payant à un
   # modèle de ce passage ; 0 = les vidéos sont analysées sur leurs images et leur texte, sans la voix.
