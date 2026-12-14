@@ -97,3 +97,7 @@ le message de commit ou le document cité.
   décident. « incertaine » passe entre les deux. Même ordre au réglage fixe et au budget adaptatif.
 - 2026-12-14 — La matière de chaque fiche est gardée après son écriture : elle était effacée, et une fiche ne pouvait
   pas être réécrite. Une fiche du 14/12 (tiktok-7707607584257117473) a perdu sa transcription.
+- 2026-12-14 — La mécanique d'une fiche reste dans sa section « Déroulé », en sous-section : une cinquième section aurait
+  rendu invalides les fiches déjà écrites. Ses citations sont contrôlées en code contre la transcription, avec une
+  tolérance d'un mot sur cinq, parce que le modèle rétablit la ponctuation et les nombres ; un contrôle au mot près
+  refuserait des citations justes.

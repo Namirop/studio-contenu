@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { accroche, ajouterReleveFiche, completerMatiere, consigneClassement, demandeClassement, ecrireFichesEnAttente, fichesExistantes, incompletes, lireFile, lireGagnants, mettreEnFile } from "./depuis-veille.mjs";
+import { accroche, ajouterReleveFiche, completerMatiere, consigneClassement, demandeClassement, derouleCarrousel, deroulePlans, ecrireFichesEnAttente, fichesExistantes, incompletes, lireFile, lireGagnants, mettreEnFile, schemaClassement } from "./depuis-veille.mjs";
 import { RACINE_STUDIO } from "../lib/chemins.mjs";
 import { lireSousTitres, lireVtt } from "../lib/sous-titres.mjs";
 import { verifier } from "./check.mjs";
@@ -144,6 +144,27 @@ test("classement : sous-titres incrustés et légende ne comptent ni pour la cou
   assert.match(s, /chiffre_hook : .*couverture ou l'accroche parlée seulement/);
   assert.match(s, /Ignore les sous-titres incrustés/);
   assert.match(demandeClassement({ contenu: contenu(), langue: "fr", transcription: lireVtt(VTT) }, []), /Accroche parlée : tu révises sûrement très mal voilà/);
+});
+
+test("carrousel : rôle de chaque slide, gabarit répété non recopié, mécanique rendue par slide ou par plan", () => {
+  const marque = { nom: "kairn", sujet: "les révisions" };
+  assert.doesNotMatch(consigneClassement(grilleFine, false), /MÉCANIQUE/);
+  const s = consigneClassement(grilleFine, true, marque);
+  assert.match(s, /d'abord son rôle \(couverture, item/);
+  assert.match(s, /cite deux exemples en tout/);
+  assert.match(s, /garde l'ordre des fichiers et note la pagination lue/);
+  assert.match(s, /pour les révisions .*concurrent de kairn/);
+  assert.ok(schemaClassement(grilleFine, true).required.includes("mecanique"));
+  assert.ok(!schemaClassement(grilleFine, false).properties.mecanique);
+
+  const slides = [{ n: 1, description: "Couverture : titre." }, { n: 2, description: "Item : un mot." }];
+  const mecanique = { gabarit_hook: "Les mots [thème] à ne plus confondre", appel_action: { slide: 2, type: "enregistrer", citation: "Enregistre ce post" }, placement: { slide: null, produit: "Appli X", role: "fait des quiz", amene_par: "la légende", concurrent: true } };
+  assert.equal(derouleCarrousel(slides), "- slide 1 : Couverture : titre.\n- slide 2 : Item : un mot.");
+  const md = derouleCarrousel(slides, mecanique, marque);
+  assert.match(md, /### Mécanique\n\n- gabarit du hook : Les mots \[thème\]/);
+  assert.match(md, /- appel à l'action, slide 2 \(enregistrer\) : « Enregistre ce post »/);
+  assert.match(md, /- placement de produit, légende : Appli X, fait des quiz ; amené par : la légende ; concurrent de kairn\./);
+  assert.match(deroulePlans(slides, [{ t: 0 }, { t: 7.5 }], mecanique, marque), /- 7,5 s : Item[^]*appel à l'action, 7,5 s/);
 });
 
 /** Environnement d'écriture jetable, avec un canal simulé qui compte ses appels. */

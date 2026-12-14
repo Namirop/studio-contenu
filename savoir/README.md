@@ -1,6 +1,17 @@
 Base de savoir partagée entre comptes : fiches de contenus gagnants et leurs index, écrites par `moteur/savoir/`,
 jamais à la main. Contrôle : `npm run savoir:check` à la racine du studio.
 
+## Déroulé et mécanique
+
+La section « Déroulé » d'une fiche liste les étapes du contenu (à leur seconde, ou par slide), chacune précédée de son
+rôle, puis une sous-section « Mécanique » : le gabarit du hook avec ses parties variables entre crochets, la relance et
+la bascule d'une vidéo citées depuis la transcription, l'appel à l'action et son type, le placement de produit s'il y en
+a un. Un placement est noté « concurrent » de la marque quand le produit relève du sujet de sa niche
+(`comptes/<compte>/veille.yaml`, `niche.sujet_commentaires`). Un nom douteux dans une transcription est écrit entre
+crochets avec un point d'interrogation, jamais corrigé. Consignes : `moteur/savoir/enrichir.mjs` (vidéo) et
+`moteur/savoir/depuis-veille.mjs` (carrousel, vidéo lue par ses plans). Une fiche écrite avant cette consigne n'a pas de
+mécanique tant qu'elle n'est pas réécrite.
+
 ## Fiches série
 
 Une recette = même créateur, même cible, même étiquette de hook et même étiquette de structure (étiquettes fines de la
