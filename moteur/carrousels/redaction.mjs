@@ -63,7 +63,7 @@ export function gabaritScience(langue, nb, produit) {
   return `Structure imposée (${nombreSlides("science", nb)} slides, dans cet ordre) :
 - slide 1 "couverture" : { "type":"couverture", "titre":[<1-3 lignes courtes>] }
 ${avant} : { "type":"mecanisme", "numero":<n>, "nom":"<nom court du mécanisme>", "titre":[<1-2 lignes>], "corps":"<2-3 phrases, 2 à 4 *mots soulignés*>", "refs":["<id de la bibliographie>", ...] } — le #${r} est le mécanisme que Kairn fait à ta place (se tester, revenir dessus au bon moment).
-- slide ${p} "produit" : { "type":"produit", "renvoi":${r}, "titre":[<« Kairn fait le #${r} à ta place. »>], "rate":"<tu te trompes : la question revient plus tôt>", "reussi":"<tu as juste : elle revient plus tard>" }${apres}
+- slide ${p} "produit" : { "type":"produit", "renvoi":${r}, "titre":[<« ${langue.code === "fr" ? `Kairn t'évite le #${r}.` : `Kairn helps you avoid #${r}.`} »>], "rate":"<tu te trompes : la question revient plus tôt>", "reussi":"<tu as juste : elle revient plus tard>" }${apres}
 - slide ${nombreSlides("science", nb)} "fin" : { "type":"fin", "titre":[<la phrase de conclusion, 1-3 lignes>], "lien":"${langue.lien}" } — une seule phrase courte, sans Kairn ; elle ne redit pas la slide produit.${promesse}`;
 }
 

@@ -40,7 +40,8 @@ produit, 3 ou 4 mécanismes.
    - `refs` : 1 ou 2 identifiants pris **uniquement** dans la bibliographie fournie
      (`science/references.json`). La référence courte est affichée sur la slide par le gabarit.
 3. `produit` (position donnée) : `renvoi` = le numéro du mécanisme repris (#1 pour un sujet du plan) ; `titre` =
-   « Kairn fait le #1 à ta place. » ; puis la règle de planification en deux lignes, exacte (FSRS, voir
+   « Kairn t'évite le #1. », « Kairn helps you avoid #1. » (la slide reprise décrit une erreur : jamais
+   « Kairn fait le #1 ») ; puis la règle de planification en deux lignes, exacte (FSRS, voir
    PRODUCT.md de l'app) : `rate` (« Tu te trompes : la question revient plus tôt. ») et `reussi`
    (« Tu as juste : elle revient plus tard. »). Aucun chiffre, aucune promesse de résultat, aucun
    prix. Écris chacune en « cas : suite », avec un seul deux-points. Le téléphone, l'étiquette (« Tu colles

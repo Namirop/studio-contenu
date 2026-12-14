@@ -181,7 +181,9 @@ export async function rendreCarrousel(carrousel, { formats = ["tiktok", "instagr
   const trait = traitementDe(traitement);
   const langue = lireLangue(RACINE, carrousel.langue || "fr");
   const science = carrousel.gabarit === "science";
-  const produit = slideProduit("kairn", langue.code, carrousel.cible);
+  const reglages = slideProduit("kairn", langue.code, carrousel.cible);
+  const capture = carrousel.slides.find(estSlideProduit)?.capture; // choisie pour ce carrousel (ex. une question de code)
+  const produit = capture ? { ...reglages, captures: { ...reglages.captures, question: capture } } : reglages;
   const captures = science && carrousel.slides.some(estSlideProduit) ? capturesProduit(produit, langue.code) : {};
   const fichiers = [];
   const navigateur = await chromium.launch();

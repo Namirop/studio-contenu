@@ -282,22 +282,34 @@
   ]
  },
  {
-  "sujet": "Pourquoi tu dois tout réapprendre avant chaque contrôle",
+  "sujet": "T'enregistres plein de vidéos pour plus tard et tu les regardes jamais ? 4 erreurs",
   "type": "science",
-  "date": "2026-12-12",
-  "dossier": "sorties/fr/2026-12-12-pourquoi-tu-dois-tout-reapprendre-avant-chaque-controle",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-12-t-enregistres-plein-de-videos-pour-plus-tard-et-tu-les",
   "refs": [
-   "kornell-2009",
+   "ebbinghaus-1885",
+   "murre-dros-2015",
+   "storm-stone-2015",
    "cepeda-2006",
-   "rawson-dunlosky-2011",
+   "eskritt-ma-2014"
+  ]
+ },
+ {
+  "sujet": "4 erreurs à arrêter pour retenir ce que t'apprends en code",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-14-4-erreurs-a-arreter-pour-retenir-ce-que-t-apprends-en-code",
+  "refs": [
+   "karpicke-blunt-2011",
    "rohrer-taylor-2007",
-   "bjork-1994"
+   "kardas-obrien-2018",
+   "bastani-2025"
   ]
  },
  {
   "sujet": "Où est passé tout l'espagnol que t'as appris au lycée ?",
   "type": "science",
-  "date": "2026-12-12",
+  "date": "2026-12-14",
   "dossier": "sorties/fr/2026-12-12-ou-est-passe-tout-l-espagnol-que-t-as-appris-au-lycee",
   "refs": [
    "ebbinghaus-1885",
@@ -310,7 +322,7 @@
  {
   "sujet": "4 erreurs à éviter pour vraiment apprendre l'anglais avec tes séries",
   "type": "science",
-  "date": "2026-12-12",
+  "date": "2026-12-14",
   "dossier": "sorties/fr/2026-12-12-4-erreurs-a-eviter-pour-vraiment-apprendre-l-anglais-avec",
   "refs": [
    "karpicke-roediger-2008",
@@ -320,21 +332,22 @@
   ]
  },
  {
-  "sujet": "Tu fais de l'anglais tous les jours sur ton appli et t'oublies quand même ?",
+  "sujet": "Pourquoi tu dois tout réapprendre avant chaque contrôle",
   "type": "science",
-  "date": "2026-12-12",
-  "dossier": "sorties/fr/2026-12-12-tu-fais-de-l-anglais-tous-les-jours-sur-ton-appli-et-t",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-12-pourquoi-tu-dois-tout-reapprendre-avant-chaque-controle",
   "refs": [
+   "kornell-2009",
    "cepeda-2006",
    "rawson-dunlosky-2011",
-   "mazza-2016",
-   "nakata-2015"
+   "rohrer-taylor-2007",
+   "bjork-1994"
   ]
  },
  {
   "sujet": "Tu connais le mot en anglais mais il sort pas à l'oral ? 4 erreurs",
   "type": "science",
-  "date": "2026-12-12",
+  "date": "2026-12-14",
   "dossier": "sorties/fr/2026-12-12-tu-connais-le-mot-en-anglais-mais-il-sort-pas-a-l-oral-4",
   "refs": [
    "pyc-rawson-2009",
@@ -344,9 +357,21 @@
   ]
  },
  {
+  "sujet": "Tu fais de l'anglais tous les jours sur ton appli et t'oublies quand même ?",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-12-tu-fais-de-l-anglais-tous-les-jours-sur-ton-appli-et-t",
+  "refs": [
+   "cepeda-2006",
+   "rawson-dunlosky-2011",
+   "mazza-2016",
+   "nakata-2015"
+  ]
+ },
+ {
   "sujet": "Plus t'apprends de mots d'anglais, plus t'en oublies ? 4 autres erreurs",
   "type": "science",
-  "date": "2026-12-12",
+  "date": "2026-12-14",
   "dossier": "sorties/fr/2026-12-12-plus-t-apprends-de-mots-d-anglais-plus-t-en-oublies-4-autres",
   "refs": [
    "underwood-1957",
@@ -359,7 +384,7 @@
  {
   "sujet": "4 pièges qui te font croire que tu progresses en anglais",
   "type": "science",
-  "date": "2026-12-12",
+  "date": "2026-12-14",
   "dossier": "sorties/fr/2026-12-12-4-pieges-qui-te-font-croire-que-tu-progresses-en-anglais",
   "refs": [
    "karpicke-roediger-2008",
@@ -372,7 +397,7 @@
  {
   "sujet": "4 erreurs à éviter si tu veux parler anglais pendant ton prochain voyage",
   "type": "science",
-  "date": "2026-12-12",
+  "date": "2026-12-14",
   "dossier": "sorties/fr/2026-12-12-4-erreurs-a-eviter-si-tu-veux-parler-anglais-pendant-ton",
   "refs": [
    "cepeda-2008",
@@ -384,100 +409,13 @@
  {
   "sujet": "Pourquoi tu oublies les livres que t'as adorés",
   "type": "science",
-  "date": "2026-12-12",
+  "date": "2026-12-14",
   "dossier": "sorties/fr/2026-12-12-pourquoi-tu-oublies-les-livres-que-t-as-adores",
   "refs": [
    "roediger-karpicke-2006",
    "callender-mcdaniel-2009",
    "smallwood-2008",
    "koh-2018"
-  ]
- },
- {
-  "sujet": "4 erreurs à arrêter pour retenir ce que t'écoutes en podcast",
-  "type": "science",
-  "date": "2026-12-12",
-  "dossier": "sorties/fr/2026-12-12-4-erreurs-a-arreter-pour-retenir-ce-que-t-ecoutes-en-podcast",
-  "refs": [
-   "johnson-mayer-2009",
-   "murphy-2022",
-   "dewar-2012",
-   "mcgeoch-1932",
-   "rogowsky-2015"
-  ]
- },
- {
-  "sujet": "T'as lu un super livre et quelques semaines après il t'en reste rien ?",
-  "type": "science",
-  "date": "2026-12-12",
-  "dossier": "sorties/fr/2026-12-12-t-as-lu-un-super-livre-et-quelques-semaines-apres-il-t-en",
-  "refs": [
-   "ebbinghaus-1885",
-   "murre-dros-2015",
-   "richland-kornell-kao-2009",
-   "mcgeoch-1932",
-   "diekelmann-born-2010"
-  ]
- },
- {
-  "sujet": "4 erreurs à arrêter si tu surlignes tes livres pour mieux les retenir",
-  "type": "science",
-  "date": "2026-12-12",
-  "dossier": "sorties/fr/2026-12-12-4-erreurs-a-arreter-si-tu-surlignes-tes-livres-pour-mieux",
-  "refs": [
-   "roediger-karpicke-2006",
-   "dunlosky-2013",
-   "karpicke-blunt-2011",
-   "chi-1994",
-   "rawson-kintsch-2005"
-  ]
- },
- {
-  "sujet": "4 pièges qui te font croire que t'as compris un livre",
-  "type": "science",
-  "date": "2026-12-12",
-  "dossier": "sorties/fr/2026-12-12-4-pieges-qui-te-font-croire-que-t-as-compris-un-livre",
-  "refs": [
-   "roediger-karpicke-2006",
-   "glenberg-1982",
-   "rozenblit-keil-2002",
-   "fiorella-mayer-2013"
-  ]
- },
- {
-  "sujet": "Pourquoi tu lis autant de livres et t'en retiens aussi peu",
-  "type": "science",
-  "date": "2026-12-12",
-  "dossier": "sorties/fr/2026-12-12-pourquoi-tu-lis-autant-de-livres-et-t-en-retiens-aussi-peu",
-  "refs": [
-   "rawson-dunlosky-2011",
-   "richland-kornell-kao-2009",
-   "smallwood-2008",
-   "delgado-2018"
-  ]
- },
- {
-  "sujet": "On te demande de quoi parle ton livre et tu bloques ? 4 erreurs",
-  "type": "science",
-  "date": "2026-12-12",
-  "dossier": "sorties/fr/2026-12-12-on-te-demande-de-quoi-parle-ton-livre-et-tu-bloques-4",
-  "refs": [
-   "karpicke-blunt-2011",
-   "koh-2018",
-   "nestojko-2014",
-   "chi-1994"
-  ]
- },
- {
-  "sujet": "4 autres idées reçues sur la lecture qui ont l'air vraies",
-  "type": "science",
-  "date": "2026-12-12",
-  "dossier": "sorties/fr/2026-12-12-4-autres-idees-recues-sur-la-lecture-qui-ont-l-air-vraies",
-  "refs": [
-   "karpicke-blunt-2011",
-   "rogowsky-2015",
-   "fiorella-mayer-2013",
-   "mcgeoch-1932"
   ]
  },
  {
@@ -490,6 +428,93 @@
    "glenberg-1982",
    "delgado-2018",
    "diekelmann-born-2010"
+  ]
+ },
+ {
+  "sujet": "4 erreurs à arrêter pour retenir ce que t'écoutes en podcast",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-12-4-erreurs-a-arreter-pour-retenir-ce-que-t-ecoutes-en-podcast",
+  "refs": [
+   "johnson-mayer-2009",
+   "murphy-2022",
+   "dewar-2012",
+   "mcgeoch-1932",
+   "rogowsky-2015"
+  ]
+ },
+ {
+  "sujet": "T'as lu un super livre et quelques semaines après il t'en reste rien ?",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-12-t-as-lu-un-super-livre-et-quelques-semaines-apres-il-t-en",
+  "refs": [
+   "ebbinghaus-1885",
+   "murre-dros-2015",
+   "richland-kornell-kao-2009",
+   "mcgeoch-1932",
+   "diekelmann-born-2010"
+  ]
+ },
+ {
+  "sujet": "4 erreurs à arrêter si tu surlignes tes livres pour mieux les retenir",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-12-4-erreurs-a-arreter-si-tu-surlignes-tes-livres-pour-mieux",
+  "refs": [
+   "roediger-karpicke-2006",
+   "dunlosky-2013",
+   "karpicke-blunt-2011",
+   "chi-1994",
+   "rawson-kintsch-2005"
+  ]
+ },
+ {
+  "sujet": "4 pièges qui te font croire que t'as compris un livre",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-12-4-pieges-qui-te-font-croire-que-t-as-compris-un-livre",
+  "refs": [
+   "roediger-karpicke-2006",
+   "glenberg-1982",
+   "rozenblit-keil-2002",
+   "fiorella-mayer-2013"
+  ]
+ },
+ {
+  "sujet": "Pourquoi tu lis autant de livres et t'en retiens aussi peu",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-12-pourquoi-tu-lis-autant-de-livres-et-t-en-retiens-aussi-peu",
+  "refs": [
+   "rawson-dunlosky-2011",
+   "richland-kornell-kao-2009",
+   "smallwood-2008",
+   "delgado-2018"
+  ]
+ },
+ {
+  "sujet": "On te demande de quoi parle ton livre et tu bloques ? 4 erreurs",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-12-on-te-demande-de-quoi-parle-ton-livre-et-tu-bloques-4",
+  "refs": [
+   "karpicke-blunt-2011",
+   "koh-2018",
+   "nestojko-2014",
+   "chi-1994"
+  ]
+ },
+ {
+  "sujet": "4 autres idées reçues sur la lecture qui ont l'air vraies",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-12-4-autres-idees-recues-sur-la-lecture-qui-ont-l-air-vraies",
+  "refs": [
+   "karpicke-blunt-2011",
+   "rogowsky-2015",
+   "fiorella-mayer-2013",
+   "mcgeoch-1932"
   ]
  },
  {
@@ -518,16 +543,15 @@
   ]
  },
  {
-  "sujet": "T'enregistres plein de vidéos pour plus tard et tu les regardes jamais ? 4 erreurs",
+  "sujet": "4 erreurs à arrêter pour vraiment apprendre quelque chose avec un tuto",
   "type": "science",
   "date": "2026-12-14",
-  "dossier": "sorties/fr/2026-12-12-t-enregistres-plein-de-videos-pour-plus-tard-et-tu-les",
+  "dossier": "sorties/fr/2026-12-12-4-erreurs-a-arreter-pour-vraiment-apprendre-quelque-chose",
   "refs": [
-   "ebbinghaus-1885",
-   "murre-dros-2015",
-   "storm-stone-2015",
-   "cepeda-2006",
-   "eskritt-ma-2014"
+   "johnson-mayer-2009",
+   "kardas-obrien-2018",
+   "kornell-hays-bjork-2009",
+   "mcgeoch-1932"
   ]
  },
  {
@@ -540,6 +564,18 @@
    "bastani-2025",
    "storm-2017",
    "koh-2018"
+  ]
+ },
+ {
+  "sujet": "Pourquoi t'as l'impression de savoir un truc alors que tu l'as juste enregistré",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-14-pourquoi-t-as-l-impression-de-savoir-un-truc-alors-que-tu-l",
+  "refs": [
+   "roediger-karpicke-2006",
+   "fisher-2015",
+   "rozenblit-keil-2002",
+   "bjork-1994"
   ]
  },
  {
@@ -566,18 +602,6 @@
   ]
  },
  {
-  "sujet": "4 erreurs à arrêter pour retenir ce que t'apprends en code",
-  "type": "science",
-  "date": "2026-12-14",
-  "dossier": "sorties/fr/2026-12-14-4-erreurs-a-arreter-pour-retenir-ce-que-t-apprends-en-code",
-  "refs": [
-   "karpicke-blunt-2011",
-   "rohrer-taylor-2007",
-   "kardas-obrien-2018",
-   "bastani-2025"
-  ]
- },
- {
   "sujet": "T'as tout compris en cours et le soir tu comprends plus rien ? 4 erreurs",
   "type": "science",
   "date": "2026-12-14",
@@ -587,30 +611,6 @@
    "callender-mcdaniel-2009",
    "kornell-hays-bjork-2009",
    "smallwood-2008"
-  ]
- },
- {
-  "sujet": "4 erreurs à arrêter pour vraiment apprendre quelque chose avec un tuto",
-  "type": "science",
-  "date": "2026-12-14",
-  "dossier": "sorties/fr/2026-12-12-4-erreurs-a-arreter-pour-vraiment-apprendre-quelque-chose",
-  "refs": [
-   "johnson-mayer-2009",
-   "kardas-obrien-2018",
-   "kornell-hays-bjork-2009",
-   "mcgeoch-1932"
-  ]
- },
- {
-  "sujet": "Pourquoi t'as l'impression de savoir un truc alors que tu l'as juste enregistré",
-  "type": "science",
-  "date": "2026-12-14",
-  "dossier": "sorties/fr/2026-12-14-pourquoi-t-as-l-impression-de-savoir-un-truc-alors-que-tu-l",
-  "refs": [
-   "roediger-karpicke-2006",
-   "fisher-2015",
-   "rozenblit-keil-2002",
-   "bjork-1994"
   ]
  }
 ]

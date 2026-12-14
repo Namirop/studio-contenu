@@ -86,7 +86,8 @@ const Mecanisme = z.object({
 const KairnScience = z.object({
   type: z.enum(TYPES_PRODUIT),
   renvoi: z.number().int().min(1).max(9), // numéro du mécanisme que Kairn fait à ta place
-  titre: Lignes, // « Kairn fait le #2 à ta place. »
+  titre: Lignes, // « Kairn t'évite le #1. »
+  capture: z.string().min(1).optional(), // capture de la banque propre à ce carrousel, à la place de celle de la cible
   depot: z.string().min(1).optional(),
   question: z.string().min(1).optional(),
   rate: z.string().min(1), // ce qui se passe quand on se trompe

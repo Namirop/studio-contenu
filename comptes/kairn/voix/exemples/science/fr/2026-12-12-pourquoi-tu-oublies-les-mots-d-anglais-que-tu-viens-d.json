@@ -43,7 +43,7 @@
       "type": "produit",
       "renvoi": 2,
       "titre": [
-        "Kairn fait le #2 à ta place."
+        "Kairn t'évite le #2."
       ],
       "rate": "Tu te trompes : le mot revient *plus tôt*.",
       "reussi": "Tu as juste : il revient *plus tard*."

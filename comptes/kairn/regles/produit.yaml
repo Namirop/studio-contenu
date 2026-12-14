@@ -130,7 +130,9 @@ slide_produit:
       fr:
         etiquette: Tu colles un post enregistré
         captures:
-          question: enregistreurs-fr-question-cadree-mobile.png
+          # Le dépôt « enregistreurs » FR porte sur git : trop technique hors d'un carrousel sur le code, qui le
+          # demande par `capture` dans sa slide produit. Ici, la question sur le sommeil du dépôt « lecteurs ».
+          question: lecteurs-fr-question-cadree-mobile.png
       en:
         etiquette: You paste a post you saved
         captures:

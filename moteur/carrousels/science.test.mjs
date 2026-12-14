@@ -285,8 +285,15 @@ test("slide produit : le texte de l'app n'est jamais plus petit que le corps des
   for (const l of ["fr", "en"]) for (const c of ["langues", "lecteurs", "enregistreurs", "etudiants"]) {
     const p = slideProduit("kairn", l, c);
     assert.ok(p.etiquette.length <= 34, `${c} ${l} : étiquette trop longue`);
-    assert.equal(p.captures.question, `${c}-${l}-question-cadree-mobile.png`);
+    // Enregistreurs FR : le dépôt parle de git, la slide prend la question grand public des lecteurs (produit.yaml).
+    const serie = c === "enregistreurs" && l === "fr" ? "lecteurs" : c;
+    assert.equal(p.captures.question, `${serie}-${l}-question-cadree-mobile.png`);
   }
+});
+
+test("slide produit : un carrousel peut demander sa propre capture, gardée par le schéma", () => {
+  const c = validerCarrousel(science([meca(1), kairnSlide(1, { capture: "enregistreurs-fr-question-cadree-mobile.png" }), meca(2), meca(3)]));
+  assert.equal(c.slides[2].capture, "enregistreurs-fr-question-cadree-mobile.png");
 });
 
 test("contrôle : la conclusion ne nomme pas Kairn et signale une redite de la slide produit", () => {
