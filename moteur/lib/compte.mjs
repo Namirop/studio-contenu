@@ -41,6 +41,8 @@ const Cible = z
   .object({
     // observation : la cible sert à la veille et à la base de savoir, jamais au calendrier ni au registre des posts.
     statut: z.enum(["test", "historique", "observation"]),
+    // La découverte la traite au rang des cibles en test, quel que soit son statut de publication.
+    priorite_veille: z.boolean().default(false),
     geste: ParLangue,
     public: ParLangue,
     promesse: ParLangue,
@@ -120,8 +122,8 @@ export function cibleDuCompte(compte, cible) {
   return c[cible];
 }
 
-/** Cibles que le compte met à l'épreuve, par opposition au témoin et aux cibles d'observation. */
-export const ciblesEnTest = (compte) => new Set(Object.entries(compte.cibles).filter(([, c]) => c.statut === "test").map(([id]) => id));
+/** Cibles que la veille sert d'abord : celles en test, et celles que le compte marque `priorite_veille`. */
+export const ciblesPrioritaires = (compte) => new Set(Object.entries(compte.cibles).filter(([, c]) => c.statut === "test" || c.priorite_veille).map(([id]) => id));
 
 /** Photos à écarter pour une cible (classement, requêtes d'images). Cible absente ou inconnue : liste vide. */
 export function imagesAEviter(compte, cible) {

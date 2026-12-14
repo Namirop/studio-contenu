@@ -7,11 +7,22 @@
 //     n'est plus jamais jugé, un contenu « incertaine » continue dans l'entonnoir s'il dépasse le plancher de vues ;
 // et la langue du public, indépendante de la cible : une vidéo en anglais trouvée par un mot-clé français part du côté
 // anglais. Consignes par cible : veille.yaml (decouverte.consignes_cibles), à défaut public et geste de compte.yaml.
+// Règle de fond (Romain, 14/12/2026) : le tri range selon le public et le sujet, jamais selon l'intérêt du contenu ;
+// l'intérêt se décide ensuite, par le critère gagnant puis par la fiche.
+// Second avis : « aucune » est définitif. Un contenu « aucune » au-dessus du plancher de vues de sa langue est donc relu
+// par un autre modèle (tâche « tri-second-avis ») ; s'il y voit une cible ou « incertaine », le contenu continue.
+// Chaque tri de la veille est noté dans donnees/brut/tiktok/tris.jsonl (avec la légende et les paroles lues) : le bilan
+// hebdomadaire y compte les repêchées, et un échantillon à faire juger s'y tire sans rien collecter.
 // Utilisé par la découverte, les comptes suivis, les fiches (second tri, sur le contenu complet) et le banc d'essai.
 
+import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+
+import { BRUT_TIKTOK } from "./chemins.mjs";
 import { appelerTache } from "./modeles.mjs";
 import { lireParoles } from "./sous-titres.mjs";
 
+export const FICHIER_TRIS = join(BRUT_TIKTOK, "tris.jsonl");
 export const AUCUNE = "aucune";
 export const INCERTAINE = "incertaine";
 export const AUTRE_LANGUE = "autre";
@@ -31,6 +42,7 @@ export function consigneTri({ cibles, langues, exclusions, consignesCibles = {} 
   const decrire = (id, c) => consignesCibles[id] ?? `${c.public.fr ?? Object.values(c.public)[0]} (geste : ${c.geste.fr ?? Object.values(c.geste)[0]})`;
   return [
     "Tu ranges des vidéos TikTok dans la cible qu'elles servent, d'après tout ce qui est fourni : créateur, légende, hashtags, et paroles ou textes à l'écran quand ils sont là.",
+    "Range chaque vidéo selon son public et son sujet, jamais selon l'intérêt, la qualité ou l'originalité de son contenu : une vidéo banale ou une simple liste qui parle du sujet d'une cible va dans cette cible, sauf exclusion ci-dessous.",
     "Cibles :", ...Object.entries(cibles).map(([id, c]) => `- ${id} : ${decrire(id, c)}`),
     `- ${AUCUNE} : la vidéo est clairement hors sujet d'après ce que tu vois, ou tombe dans une exclusion.`,
     `- ${INCERTAINE} : ce que tu vois ne suffit pas à dire de quoi parle la vidéo, ou à choisir entre une cible et « ${AUCUNE} ». Ne devine pas, et ne réponds jamais « ${AUCUNE} » faute d'information.`,
@@ -75,30 +87,61 @@ export const cibleEn = (t, langue) => (!t ? null : !t.langue || t.langue === lan
 /** Un contenu trié sert-il une cible du compte, dans une de ses langues ? Pur. */
 export const estPertinent = (t) => Boolean(t) && ![AUCUNE, INCERTAINE].includes(t.cible) && t.langue !== AUTRE_LANGUE;
 
+/** Contenus « aucune » à faire relire : au-dessus du plancher de vues de la langue de leur public. Pur. */
+export const aRelire = (contenus, tri, plancher) => contenus.filter((c) => tri[c.id]?.cible === AUCUNE && tri[c.id].langue !== AUTRE_LANGUE && (c.metriques?.vues ?? 0) >= plancher(tri[c.id].langue));
+
+/** Ligne du journal des tris : le verdict, et ce que le modèle a lu. Pur. */
+export const ligneTri = (c, t, { le, origine }) => ({
+  le, origine, id: c.id, createur: c.annonceur, lien: c.lien ?? null, vues: c.metriques?.vues ?? null, cible: t.cible, langue: t.langue, vu: t.vu, ...(t.relu ? { relu: true } : {}),
+  texte: couper(c.texte, LEGENDE_MAX), hashtags: c.hashtags ?? [], paroles: couper(paroleDe(c), PAROLES_MAX),
+});
+
+/** Journal des tris depuis `depuisMs`. */
+export function lireTris(depuisMs = 0, fichier = FICHIER_TRIS) {
+  if (!existsSync(fichier)) return [];
+  return readFileSync(fichier, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)).filter((l) => Date.parse(l.le) >= depuisMs);
+}
+
 /**
  * Range `contenus` ({ id, annonceur, texte, hashtags, sousTitres?, transcription? }). Lit d'abord leurs sous-titres et
- * les pose sur chacun (`transcription`). Rend { id: { cible, langue, vu } }. `surLot(partiel)` est appelé après
- * chaque lot ; `parallele` : lots menés de front ; `complet` : second tri, sur le contenu entier. `appel` : canal simulé en test.
+ * les pose sur chacun (`transcription`). Rend { id: { cible, langue, vu, relu? } }. `surLot(partiel)` est appelé après
+ * chaque lot ; `parallele` : lots menés de front ; `complet` : second tri, sur le contenu entier. `secondAvis` :
+ * fonction langue → plancher de vues, au-dessus duquel un « aucune » est relu ; un second avis en échec laisse
+ * « aucune ». `origine` : ce qui a amené ces contenus, noté au journal (`fichier`). `appel` : canal simulé en test.
  */
-export async function trierParCible({ contenus, compte, veille, surLot = () => {}, parallele = 1, complet = false, appel = null, sousTitres }) {
+export async function trierParCible({ contenus, compte, veille, surLot = () => {}, parallele = 1, complet = false, secondAvis = null, origine = null, appel = null, sousTitres, fichier = FICHIER_TRIS }) {
   await lireParoles(contenus, sousTitres);
   const cibles = [...Object.keys(compte.cibles), AUCUNE, INCERTAINE];
   const langues = compte.marque.langues;
   const schema = { type: "object", additionalProperties: false, required: ["resultats"], properties: { resultats: { type: "array", items: { type: "object", additionalProperties: false, required: ["n", "cible", "langue"], properties: { n: { type: "integer" }, cible: { type: "string", enum: cibles }, langue: { type: "string", enum: [...langues, AUTRE_LANGUE] } } } } } };
   const systeme = consigneTri({ cibles: compte.cibles, langues, exclusions: exclusionsDe(veille), consignesCibles: veille.decouverte?.consignes_cibles });
+  /** Un lot par la tâche donnée. Un contenu que le modèle a oublié reste « incertaine » : il n'est pas jeté sans avoir été lu. */
+  const trierLot = async (tache, lot) => {
+    const { resultat } = await appelerTache(tache, { systeme, consigne: lot.map((c, i) => blocContenu(c, i + 1, complet)).join("\n\n"), schema }, { simuler: appel && ((d) => appel({ ...d, tache })) });
+    const partiel = Object.fromEntries(lot.map((c) => [c.id, { cible: INCERTAINE, langue: c.langue ?? langues[0], vu: vuPar(c, complet) }]));
+    for (const r of resultat.resultats) { const c = lot[r.n - 1]; if (c) partiel[c.id] = { cible: r.cible, langue: r.langue, vu: vuPar(c, complet) }; }
+    return partiel;
+  };
   const tri = {};
   const file = lots(contenus, complet ? 1 : TAILLE_LOT);
   const mener = async () => {
     while (file.length) {
-      const lot = file.shift();
-      const { resultat } = await appelerTache("tri", { systeme, consigne: lot.map((c, i) => blocContenu(c, i + 1, complet)).join("\n\n"), schema }, { simuler: appel });
-      // Un contenu que le modèle a oublié reste « incertaine » : il n'est pas jeté sans avoir été lu.
-      const partiel = Object.fromEntries(lot.map((c) => [c.id, { cible: INCERTAINE, langue: c.langue ?? langues[0], vu: vuPar(c, complet) }]));
-      for (const r of resultat.resultats) { const c = lot[r.n - 1]; if (c) partiel[c.id] = { cible: r.cible, langue: r.langue, vu: vuPar(c, complet) }; }
+      const partiel = await trierLot("tri", file.shift());
       Object.assign(tri, partiel);
       surLot(partiel);
     }
   };
   await Promise.all(Array.from({ length: Math.max(1, parallele) }, mener));
+  for (const lot of secondAvis ? lots(aRelire(contenus, tri, secondAvis), complet ? 1 : TAILLE_LOT) : []) {
+    try {
+      const avis = await trierLot("tri-second-avis", lot);
+      for (const [id, t] of Object.entries(avis)) tri[id] = { ...(t.cible === AUCUNE ? tri[id] : t), relu: true };
+    } catch (e) { console.error(`  second avis : échec sur ${lot.length} contenus, laissés en « ${AUCUNE} » (${String(e.message).slice(0, 120)})`); }
+  }
+  if (origine && contenus.length) {
+    mkdirSync(dirname(fichier), { recursive: true });
+    const le = new Date().toISOString();
+    appendFileSync(fichier, [...new Map(contenus.map((c) => [c.id, c])).values()].map((c) => `${JSON.stringify(ligneTri(c, tri[c.id], { le, origine }))}\n`).join(""));
+  }
   return tri;
 }

@@ -24,7 +24,7 @@ import { INCERTAINE, trierParCible } from "../lib/tri-cibles.mjs";
 import { lireVeilleCompte } from "../lib/veille-compte.mjs";
 import { ecrireVus, enregistrerCollecte, lireVus, nombreACollecter, surveiller } from "../lib/vus.mjs";
 import { FICHIER_ETAT, lireEtat } from "./decouverte.mjs";
-import { lireCriteres } from "./gagnants.mjs";
+import { lireCriteres, plancherDe } from "./gagnants.mjs";
 import { DOSSIER_BASES, accueillirGagnants, completerFile, lireBase, partDomaineBase, prixMatiere, resumeGagnant, runClockworks, traiterCreateur } from "./gagnants-trouves.mjs";
 import { estimer, gestionnaire, prixClockworks } from "./nos-posts.mjs";
 
@@ -175,6 +175,7 @@ export async function promouvoirComptes({ compte = "kairn", gagnants = [], maint
   const avant = enregistrerGagnants(lireComptes(), gagnants);
   const { reglages, veille } = etatComptes(compte, maintenant, avant);
   const cpt = lireCompte(compte);
+  const criteres = lireCriteres(compte);
   for (const [nom, c] of Object.entries(avant.comptes)) {
     const assez = gagnantsDepuis(c, maintenant.getTime() - reglages.proposition.fenetre_jours * JOUR).length >= reglages.proposition.gagnants_min;
     const base = lireBase(nom);
@@ -182,7 +183,7 @@ export async function promouvoirComptes({ compte = "kairn", gagnants = [], maint
     // La base a été triée à sa collecte ; seuls des contenus d'avant ce tri peuvent encore manquer de cible.
     const aTrier = base.contenus.slice(0, 30).filter((x) => !x.cible).map((x) => ({ ...x, transcription: null }));
     if (aTrier.length) {
-      const tri = await trierParCible({ contenus: aTrier, compte: cpt, veille });
+      const tri = await trierParCible({ contenus: aTrier, compte: cpt, veille, secondAvis: (l) => plancherDe(l, criteres), origine: `promotion:${nom}` });
       for (const x of base.contenus) if (tri[x.id]) Object.assign(x, { cible: tri[x.id].cible, public: tri[x.id].langue });
       ecrireJson(join(DOSSIER_BASES, `${nom}.json`), base);
     }

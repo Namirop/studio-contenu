@@ -12,8 +12,9 @@ import { join } from "node:path";
 import { parse, stringify } from "yaml";
 
 import { RACINE_STUDIO, cheminsBanc } from "../lib/chemins.mjs";
-import { lireCompte } from "../lib/compte.mjs";
+import { ciblesPrioritaires, lireCompte } from "../lib/compte.mjs";
 import { appelerTache, bilanTaches, lireAppels } from "../lib/modeles.mjs";
+import { AUCUNE, lireTris } from "../lib/tri-cibles.mjs";
 import { lireVeilleCompte } from "../lib/veille-compte.mjs";
 import { lireFile, lireGagnants } from "../savoir/depuis-veille.mjs";
 import { lireComptes } from "./comptes-suivis.mjs";
@@ -51,8 +52,21 @@ export function motsSansGagnant(etat, maintenant, jours) {
 const normaliser = (t) => String(t ?? "").toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[’']/g, " ").replace(/^#/, "").replace(/\s+/g, " ").trim();
 const motsDe = (t) => normaliser(t).match(/[\p{L}\p{N}]+/gu) ?? [];
 
-/** Cases langue × cible ouvertes à la recherche : celles qui ont des mots-clés, hors cibles en surveillance seule. */
-export const casesOuvertes = (etat, surveillanceSeule = {}) => new Set(Object.values(etat.mots).filter((m) => !surveillanceSeule[m.cible]).map((m) => `${m.langue}|${m.cible}`));
+/**
+ * Cases langue × cible ouvertes à la recherche : celles qui ont des mots-clés, et toutes celles des cibles
+ * `prioritaires` dans les `langues` du compte (une cible neuve n'a pas encore de mot-clé) ; hors surveillance seule. Pur.
+ */
+export const casesOuvertes = (etat, surveillanceSeule = {}, { prioritaires = [], langues = [] } = {}) => new Set([
+  ...Object.values(etat.mots), ...[...prioritaires].flatMap((cible) => langues.map((langue) => ({ langue, cible }))),
+].filter((m) => !surveillanceSeule[m.cible]).map((m) => `${m.langue}|${m.cible}`));
+
+/** Second avis sur « aucune » (lib/tri-cibles.mjs) : contenus relus et repêchés, une fois chacun, et lesquels ont gagné. Pur. */
+export function bilanSecondAvis(tris, gagnants) {
+  const relus = [...new Map(tris.filter((t) => t.relu).map((t) => [t.id, t])).values()];
+  const repeches = relus.filter((t) => t.cible !== AUCUNE);
+  const ids = new Set(gagnants.map((g) => g.id));
+  return { relus: relus.length, repeches, gagnants: repeches.filter((t) => ids.has(t.id)).length };
+}
 
 /**
  * Propositions acceptées : case ouverte et présente dans la matière, requête de 1 à 6 mots jamais vue ni exclue, dont
@@ -91,7 +105,7 @@ const nomMot = (m) => `${m.type === "hashtag" ? "#" : ""}${m.requete}${m.type ==
 const usd = (x) => `${x.toFixed(2).replace(".", ",")} $`;
 
 /** Bilan hebdomadaire en Markdown. */
-export function bilanMarkdown({ compte, maintenant, passages, gagnants, etat, sansGagnant, sansGagnantJours, proposes, enFile, comptes, credit, cibles, modeles = [], aRevoir = [] }) {
+export function bilanMarkdown({ compte, maintenant, passages, gagnants, etat, sansGagnant, sansGagnantJours, proposes, enFile, comptes, credit, cibles, modeles = [], aRevoir = [], secondAvis = null }) {
   const L = ["---", "role: Bilan hebdomadaire de la veille (écrit par moteur/sources/hebdo.mjs ; ne pas modifier à la main).", "---", "", `# Veille ${compte} — semaine ${semaineIso(maintenant)}`, "", `Sur les 7 jours qui finissent le ${maintenant.toISOString().slice(0, 10)}.`, ""];
   L.push("## Dépenses", "", "| Poste | Passages | Coût | Erreurs |", "|---|--:|--:|--:|");
   const postes = [...Map.groupBy(passages.filter((p) => !["fiches", "promotion", "hebdo", "commit_fiches", "facture"].includes(p.poste)), (p) => p.poste)];
@@ -112,6 +126,12 @@ export function bilanMarkdown({ compte, maintenant, passages, gagnants, etat, sa
   for (const [c, gs] of Map.groupBy(gagnants, (g) => `${g.langue} / ${g.cible}`)) L.push(`- ${c} : ${gs.length} (${gs.map((g) => `[@${g.createur}](${g.lien})`).join(", ")})`);
   L.push("", `Gagnants en attente de fiche : ${enFile}.`, "");
   if (aRevoir.length) L.push(`Sans cible après lecture complète, donc sans fiche : ${aRevoir.map((x) => `[@${x.createur}](${x.lien}) (${x.cible})`).join(", ")}.`, "");
+  if (secondAvis?.relus) {
+    const parCible = [...Map.groupBy(secondAvis.repeches, (t) => t.cible)].map(([c, ts]) => `${c} ${ts.length}`).join(", ");
+    L.push("## Second avis sur « aucune »", "", `${secondAvis.relus} vidéos au-dessus du plancher relues, ${secondAvis.repeches.length} repêchées${parCible ? ` (${parCible})` : ""}, dont ${secondAvis.gagnants} devenues gagnantes.`, "");
+    for (const t of secondAvis.repeches.slice(0, 20)) L.push(`- ${t.cible} : [${t.createur}](${t.lien})`);
+    if (secondAvis.repeches.length) L.push("");
+  } else L.push("Second avis sur « aucune » : aucune vidéo relue.", "");
   const n = (s) => Object.values(etat.mots).filter((m) => m.statut === s).length;
   L.push("## Mots-clés", "", `${n("actif")} actifs, ${n("surveille")} surveillés, ${n("candidat")} candidats, ${n("retire")} retirés.`, "");
   const ages = Object.values(etat.mots).filter((m) => m.statut !== "retire" && m.sondes?.length).map((m) => Date.parse(m.sondes[0].le));
@@ -158,13 +178,14 @@ export function demandePropositions({ gagnants, etat, exclus, cases, cibles, max
 export async function proposerMotsCles({ compte = "kairn", gagnants, log = console.log, appel = null, le, ecrire = true }) {
   const veille = lireVeilleCompte(compte);
   const etat = etatDuCompte(compte);
-  const cases = casesOuvertes(etat, veille.decouverte?.surveillance_seule);
+  const cpt = lireCompte(compte);
+  const cases = casesOuvertes(etat, veille.decouverte?.surveillance_seule, { prioritaires: ciblesPrioritaires(cpt), langues: cpt.marque.langues });
   const utiles = gagnants.filter((g) => cases.has(`${g.langue}|${g.cible}`));
   if (!utiles.length) { log("  aucun gagnant de la semaine dans une case ouverte : pas de proposition."); return []; }
   const max = veille.quotidien.hebdo.propositions_max_par_case;
   const lireYaml = (f) => (existsSync(f) ? parse(readFileSync(f, "utf8")) ?? {} : {});
   const { exclus } = lireYaml(join(RACINE_STUDIO, "comptes", compte, "mots-cles.yaml"));
-  const { resultat } = await appelerTache("hebdo", { systeme: SYSTEME, consigne: demandePropositions({ gagnants: utiles, etat, exclus, cases, cibles: lireCompte(compte).cibles, max }), schema: SCHEMA }, { simuler: appel });
+  const { resultat } = await appelerTache("hebdo", { systeme: SYSTEME, consigne: demandePropositions({ gagnants: utiles, etat, exclus, cases, cibles: cpt.cibles, max }), schema: SCHEMA }, { simuler: appel });
   const { retenues, refusees } = filtrerPropositions(resultat.propositions, { gagnants: utiles, etat, exclus, cases, max });
   for (const r of refusees) log(`  écartée : « ${r.requete} » (${r.refus})`);
   if (retenues.length && ecrire) {
@@ -186,7 +207,7 @@ export async function executerHebdo({ compte = "kairn", maintenant = new Date(),
   const jours = lireVeilleCompte(compte).quotidien.hebdo.sans_gagnant_jours;
   const recents = passages.filter((p) => Date.parse(p.le) > depuis);
   const md = bilanMarkdown({
-    compte, maintenant, passages: recents, modeles: bilanTaches(lireAppels(depuis), 7), aRevoir: recents.filter((p) => p.poste === "fiches").flatMap((p) => p.details?.ecartes ?? []), gagnants, etat, sansGagnant: motsSansGagnant(etat, maintenant.getTime(), jours), sansGagnantJours: jours,
+    compte, maintenant, passages: recents, modeles: bilanTaches(lireAppels(depuis), 7), secondAvis: bilanSecondAvis(lireTris(depuis), gagnants), aRevoir: recents.filter((p) => p.poste === "fiches").flatMap((p) => p.details?.ecartes ?? []), gagnants, etat, sansGagnant: motsSansGagnant(etat, maintenant.getTime(), jours), sansGagnantJours: jours,
     proposes, enFile: Object.keys(lireFile()).length, comptes: lireComptes(), credit, cibles: Object.keys(lireCompte(compte).cibles),
   });
   const fichier = join(cheminsBanc(compte).rapportsDir, `bilan-veille-${semaineIso(maintenant)}.md`);

@@ -77,7 +77,7 @@ test("bases à demander et statut v3 avec la base du créateur", () => {
   // Une cible en test passe avant le témoin, même bien plus vu ; une incertaine, entre les deux ; puis les vues.
   const de = (cible, x) => ({ ...x, cible });
   const file = [de("etudiants", c("20", "temoin", 900000)), de("incertaine", c("21", "doute", 400000)), de("lecteurs", c("22", "lecteur", 15000)), de("langues", c("23", "langue", 60000)), de("langues", c("24", "temoin", 12000)), de("lecteurs", c("25", "petit", 9000))];
-  const ordre = (max) => basesADemander({ pertinents: file, bases: {}, maintenant, criteres, validiteJours: 30, max, enTest: new Set(["langues", "lecteurs"]) }).map((x) => x.createur);
+  const ordre = (max) => basesADemander({ pertinents: file, bases: {}, maintenant, criteres, validiteJours: 30, max, prioritaires: new Set(["langues", "lecteurs"]) }).map((x) => x.createur);
   assert.deepEqual(ordre(9), ["langue", "lecteur", "temoin", "doute"]);
   assert.deepEqual(ordre(1), ["langue"]);
   const bases = { a: { contenus: [c("10", "a", 10000, 30), c("11", "a", 12000, 40), c("12", "a", 8000, 50)] } };

@@ -8,7 +8,7 @@
 //   3. pour un contenu jamais vu qui sert une cible, ou qui pourrait en servir une (« incertaine »), au-dessus du
 //      plancher de vues : collecter la base de son créateur s'il est inconnu. Toute la base est triée et jugée aux
 //      critères v3 (sources/gagnants-trouves.mjs, traiterCreateur), pas seulement la vidéo trouvée. Les créateurs des
-//      cibles en test (compte.yaml, statut) passent d'abord, quel que soit le réglage du budget. Sans budget, le
+//      cibles prioritaires (compte.yaml : en test, ou priorite_veille) passent d'abord, quel que soit le réglage du budget. Sans budget, le
 //      contenu attend son tour, `attente_jours` au plus ;
 //   4. re-relever par URL les contenus en train de percer, à J+2 et J+7 (lib/vus.mjs), et les juger à nouveau ;
 //   5. compléter les gagnants en file (Whisper, commentaires) avec ce qui leur est réservé.
@@ -24,7 +24,7 @@ import { join } from "node:path";
 import { parse } from "yaml";
 
 import { BRUT_TIKTOK, RACINE_STUDIO, cheminsBanc } from "../lib/chemins.mjs";
-import { ciblesEnTest, lireCompte } from "../lib/compte.mjs";
+import { ciblesPrioritaires, lireCompte } from "../lib/compte.mjs";
 import { depenseDuJour, noterDepense } from "../lib/depenses.mjs";
 import { ajouterReleves, derniersReleves, lireReleves, observationDepuisContenu } from "../lib/releves-contenus.mjs";
 import { depuisPhoto, depuisTiktok } from "../lib/sources/tiktok.mjs";
@@ -175,12 +175,12 @@ export const apresSonde = (mot, bilan, { le, cout, nouveauxGagnants = 0 }, seuil
 
 /**
  * Créateurs dont il faut collecter la base : auteurs d'un contenu pertinent jamais vu qui dépasse le plancher de
- * vues de sa langue, sans base encore valide ; `max` au plus. Une cible en test (`enTest`) passe d'abord, puis
+ * vues de sa langue, sans base encore valide ; `max` au plus. Une cible prioritaire passe d'abord, puis
  * « incertaine », qui peut en être une, puis les autres ; à rang égal, le plus vu. `bases` : { créateur: { le } }.
  */
-export function basesADemander({ pertinents, bases, maintenant, criteres, validiteJours, max, enTest = new Set() }) {
+export function basesADemander({ pertinents, bases, maintenant, criteres, validiteJours, max, prioritaires = new Set() }) {
   const valide = (b) => b && maintenant - Date.parse(b.le) < validiteJours * JOUR;
-  const rang = (c) => (enTest.has(c.cible) ? 0 : c.cible === INCERTAINE ? 1 : 2);
+  const rang = (c) => (prioritaires.has(c.cible) ? 0 : c.cible === INCERTAINE ? 1 : 2);
   const ordre = (x, y) => rang(x) - rang(y) || y.metriques.vues - x.metriques.vues;
   const parCreateur = new Map();
   for (const c of pertinents) {
@@ -366,7 +366,7 @@ export async function executerDecouverte({ compte = "kairn", dryRun = true, main
       payer(photo ? "photo" : "sonde", cleMot(m), run.cout);
       contenus = run.items.map((i) => ({ ...(photo ? depuisPhoto : depuisTiktok)(i, PAYS[m.langue], maintenant), langue: m.langue, motcle: m.requete, mot: cleMot(m) })).filter((c) => !c.publicite);
       ajouterReleves(contenus.map((c) => observationDepuisContenu(c, { le, origine: `decouverte:${cleMot(m)}` })));
-      const tri = await services.trier({ contenus, compte: cpt, veille });
+      const tri = await services.trier({ contenus, compte: cpt, veille, secondAvis: (l) => plancherDe(l, criteres), origine: `decouverte:${cleMot(m)}` });
       const bilan = bilanSonde({ contenus, tri, mot: m, vusAvant, createursConnus });
       etat.mots[cleMot(m)] = apresSonde(m, bilan, { le, cout: run.cout }, veille.decouverte);
       for (const c of contenus.filter((x) => poursuit(tri[x.id]) && !vusAvant.has(x.id))) {
@@ -396,7 +396,7 @@ export async function executerDecouverte({ compte = "kairn", dryRun = true, main
   const aAccueillir = [];
   const percees = [];
   const enVeille = (c) => { percees.push(c.id); etat.percees[c.id] = compact(c); };
-  for (const { createur, langue } of basesADemander({ pertinents: candidats, bases, maintenant: maintenant.getTime(), criteres, validiteJours: reglages.base_validite_jours, max: p.basesMax, enTest: ciblesEnTest(cpt) })) {
+  for (const { createur, langue } of basesADemander({ pertinents: candidats, bases, maintenant: maintenant.getTime(), criteres, validiteJours: reglages.base_validite_jours, max: p.basesMax, prioritaires: ciblesPrioritaires(cpt) })) {
     try {
       const run = await services.run(g, { profiles: [createur], resultsPerPage: reglages.base_contenus, profileSorting: "latest" }, reglages.base_contenus, p.coutBase);
       payer("base", createur, run.cout);

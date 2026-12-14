@@ -101,3 +101,14 @@ le message de commit ou le document cité.
   rendu invalides les fiches déjà écrites. Ses citations sont contrôlées en code contre la transcription, avec une
   tolérance d'un mot sur cinq, parce que le modèle rétablit la ponctuation et les nombres ; un contrôle au mot près
   refuserait des citations justes.
+- 2026-12-14 — Rapport des pubs Meta ajouté au commit automatique, à côté de `savoir/`. Le bilan hebdomadaire, les comptes
+  et les mots-clés proposés restent hors git : ils donnent crédit et dépenses, ou changent à chaque passage.
+- 2026-12-14 — Règle de fond du tri : une vidéo se range selon son public et son sujet, pas selon l'intérêt de son contenu
+  pour nous. L'intérêt se décide ensuite, par le critère gagnant puis par la fiche. Les listes de chaînes YouTube ou de
+  podcasts « pour se cultiver » vont donc en culture-g.
+- 2026-12-14 — Tri par Haiku 5.5 au lieu de Haiku 4.5 : 24,7 accords sur 35 contre 22, plus stable ; Sonnet 5.5 (25) ne
+  fait pas mieux de façon visible.
+- 2026-12-14 — « Retrouver une vidéo enregistrée » va dans enregistreurs ; les autres astuces d'application restent « aucune ».
+- 2026-12-14 — Cible « memoire » : techniques de mémorisation générales, sans public précis. Pas de publication au cycle 1,
+  mais au rang des cibles en test pour la veille (`priorite_veille`).
+- 2026-12-14 — Second avis : « aucune » est définitif, donc relu par Sonnet 5.5 au-dessus du plancher de vues de la langue.

@@ -26,7 +26,7 @@ import { AUCUNE, AUTRE_LANGUE, INCERTAINE, estPertinent, trierParCible } from ".
 import { lireVeilleCompte } from "../lib/veille-compte.mjs";
 import { typeImage } from "../lib/video.mjs";
 import { chargerJeuClasse, regrouper, statuerTous, tableauFamilles } from "../outils/rejouer-criteres.mjs";
-import { lireCriteres } from "../sources/gagnants.mjs";
+import { lireCriteres, plancherDe } from "../sources/gagnants.mjs";
 import { ecrireAtomique, ecrireContenu, ecrireSerie } from "./ecrire.mjs";
 import { REGLES_LECTURE, consigneMecanique, enrichirDeroule, marqueDe, mecaniqueMarkdown, schemaMecanique } from "./enrichir.mjs";
 import { lireFiche, rendreCorps } from "./fiche.mjs";
@@ -347,7 +347,7 @@ export async function ecrireFichesEnAttente({ compte = "kairn", log = console.lo
       ecrireFile(file, fichier);
       if (m.cible === INCERTAINE) {
         const complet = { ...m.contenu, annonceur: m.contenu.annonceur ?? `@${m.createur}`, langue: m.langue, transcription: m.transcription ?? null, ecrits: [m.classement.texte_couverture, aDecrire(m) ? await deroulerMatiere(m, { dossierCache }) : null].filter(Boolean).join("\n") };
-        const t = (await trierParCible({ contenus: [complet], compte: cpt, veille: lireVeilleCompte(compte), complet: true, appel }))[m.id];
+        const t = (await trierParCible({ contenus: [complet], compte: cpt, veille: lireVeilleCompte(compte), complet: true, appel, ...(appel ? {} : { secondAvis: (l) => plancherDe(l, lireCriteres(compte)), origine: "fiche" }) }))[m.id];
         if (!estPertinent(t)) {
           ecartes.push({ id: m.id, createur: m.createur, lien: m.contenu.lien, cible: t.langue === AUTRE_LANGUE ? AUTRE_LANGUE : t.cible });
           log(`  ${m.id} (@${m.createur}) : ${t.cible === AUCUNE ? "hors sujet" : t.langue === AUTRE_LANGUE ? "autre langue" : "toujours incertaine"} après lecture complète, pas de fiche`);

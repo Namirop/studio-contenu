@@ -1,8 +1,8 @@
 // moteur/savoir/commit.mjs
-// Commit des fiches écrites par un passage de la commande quotidienne : seulement savoir/, message fixe daté, jamais
-// forcé. Le dossier où tourne la tâche sert aussi à d'autres travaux, d'où les refus :
+// Commit de ce qu'un passage de la commande quotidienne a écrit : les fiches de savoir/ et les rapports datés des pubs
+// Meta (moteur/rapports/AAAA-MM-JJ.md et .csv), rien d'autre ; message fixe daté, jamais forcé. Le dossier où tourne la tâche sert aussi à d'autres travaux, d'où les refus :
 //   - pas sur main, fusion ou rebase en cours, fichiers déjà indexés par quelqu'un d'autre : rien n'est commité ;
-//   - commits de quelqu'un d'autre pas encore poussés, ou qui touchent autre chose que savoir/ : le commit est fait, pas
+//   - commits de quelqu'un d'autre pas encore poussés, ou qui touchent d'autres fichiers : le commit est fait, pas
 //     le push, qui les publierait aussi. Seul le commit contrôlé est envoyé, pas ce qui arriverait entre-temps ;
 //   - rebase en conflit : il est annulé, le commit reste local.
 // Le commit précède `git pull --rebase` : git refuse de rebaser tant que les index de savoir/ sont modifiés. Le push est
@@ -27,6 +27,10 @@ function gitDans(racine) {
   };
 }
 
+/** Ce que le passage a le droit de commiter et de pousser, en motifs git et en test sur un chemin. */
+const MOTIFS = ["savoir", "moteur/rapports/20*.md", "moteur/rapports/20*.csv"];
+const permis = (f) => f.startsWith("savoir/") || /^moteur\/rapports\/\d{4}-\d{2}-\d{2}\.(md|csv)$/.test(f);
+
 const lignes = (t) => t.split("\n").map((l) => l.trim()).filter(Boolean);
 
 /** L'accès en écriture au dépôt distant, éprouvé sans rien envoyer. */
@@ -36,34 +40,38 @@ export function essayerPush(racine = RACINE_STUDIO) {
 }
 
 /**
- * Commite savoir/, puis pousse si `pousser`. Rend { lance, message, erreur } : `erreur` part dans l'alerte du Bureau.
+ * Commite les fiches et les rapports du passage, puis pousse si `pousser`. Rend { lance, message, erreur } : `erreur` part dans l'alerte du Bureau.
  * `verifierSavoir` : contrôle de la base avant le commit (savoir:check), remplaçable en test.
  */
 export function commiterFiches({ jour, pousser = false, dryRun = false, racine = RACINE_STUDIO, verifierSavoir = () => verifier(join(racine, "savoir"), racine) }) {
   const git = gitDans(racine);
   const refus = (erreur) => ({ lance: true, message: `rien n'est ${/push/.test(erreur) ? "poussé" : "commité"} : ${erreur}`, erreur: `commit des fiches : ${erreur}` });
-  const modifies = lignes(git("status", "--porcelain", "--", "savoir").sortie);
+  // Un motif sans fichier ferait échouer git add : seuls servent ceux qui ont du nouveau.
+  const parMotif = MOTIFS.map((m) => [m, lignes(git("status", "--porcelain", "--", m).sortie)]).filter(([, l]) => l.length);
+  const chemins = parMotif.map(([m]) => m);
+  const modifies = parMotif.flatMap(([, l]) => l);
+  const quoi = chemins.some((m) => m !== "savoir") ? "savoir/ et des rapports de veille" : "savoir/";
   // Commits de fiches qu'un passage précédent n'a pas pu pousser.
   const enRetard = pousser ? lignes(git("log", "--format=%s", "origin/main..HEAD").sortie).filter((m) => m.startsWith(PREFIXE)).length : 0;
   if (!modifies.length && !enRetard) return { lance: false, message: "aucune fiche nouvelle ou modifiée." };
   const reste = enRetard ? `${enRetard} commit(s) de fiches en attente de push` : "";
-  if (dryRun) return { lance: false, message: [modifies.length ? `${modifies.length} fichier(s) de savoir/ seraient commités${pousser ? " et poussés" : ", sans push"}` : "", reste].filter(Boolean).join(" ; ") + "." };
+  if (dryRun) return { lance: false, message: [modifies.length ? `${modifies.length} fichier(s) de ${quoi} seraient commités${pousser ? " et poussés" : ", sans push"}` : "", reste].filter(Boolean).join(" ; ") + "." };
 
   const branche = git("rev-parse", "--abbrev-ref", "HEAD").sortie;
   if (branche !== "main") return refus(`le dossier est sur la branche « ${branche} », pas sur main`);
   const dossierGit = resolve(racine, git("rev-parse", "--git-dir").sortie);
   if (["MERGE_HEAD", "rebase-merge", "rebase-apply", "CHERRY_PICK_HEAD"].some((f) => existsSync(join(dossierGit, f)))) return refus("une fusion ou un rebase est en cours dans le dossier");
-  const indexes = lignes(git("diff", "--cached", "--name-only").sortie).filter((f) => !f.startsWith("savoir/"));
-  if (indexes.length) return refus(`des fichiers hors de savoir/ sont déjà indexés (${indexes.slice(0, 3).join(", ")})`);
+  const indexes = lignes(git("diff", "--cached", "--name-only").sortie).filter((f) => !permis(f));
+  if (indexes.length) return refus(`des fichiers hors de savoir/ et des rapports sont déjà indexés (${indexes.slice(0, 3).join(", ")})`);
   const ecarts = verifierSavoir();
   if (ecarts.length) return refus(`savoir:check signale ${ecarts.length} écart(s), dont ${ecarts[0].fichier} : ${ecarts[0].ecart}`);
 
   if (modifies.length) {
-    git("add", "--", "savoir");
-    const c = git("commit", "-m", `${PREFIXE}${jour}`, "--", "savoir");
+    git("add", "--", ...chemins);
+    const c = git("commit", "-m", `${PREFIXE}${jour}`, "--", ...chemins);
     if (!c.ok) return refus(`git commit a échoué (${c.erreur})`);
   }
-  const fait = modifies.length ? `${modifies.length} fichier(s) de savoir/ commités` : reste;
+  const fait = modifies.length ? `${modifies.length} fichier(s) de ${quoi} commités` : reste;
   if (!pousser) return { lance: true, message: `${fait} en local (push désactivé, veille.yaml quotidien.commit_fiches).` };
 
   const pasPousse = (raison) => ({ lance: true, message: `${fait}, push non fait : ${raison}`, erreur: `push des fiches non fait : ${raison}` });
@@ -71,8 +79,8 @@ export function commiterFiches({ jour, pousser = false, dryRun = false, racine =
   const duTravailDAutrui = (ref) => {
     const autres = lignes(git("log", "--format=%s", `origin/main..${ref}`).sortie).filter((m) => !m.startsWith(PREFIXE));
     if (autres.length) return `${autres.length} autre(s) commit(s) de main ne sont pas encore poussés (« ${autres[0].slice(0, 60)} »)`;
-    const ailleurs = lignes(git("diff", "--name-only", `origin/main...${ref}`).sortie).filter((f) => !f.startsWith("savoir/"));
-    return ailleurs.length ? `des commits locaux touchent autre chose que savoir/ (${ailleurs.slice(0, 3).join(", ")})` : null;
+    const ailleurs = lignes(git("diff", "--name-only", `origin/main...${ref}`).sortie).filter((f) => !permis(f));
+    return ailleurs.length ? `des commits locaux touchent autre chose que savoir/ et les rapports (${ailleurs.slice(0, 3).join(", ")})` : null;
   };
   for (let essai = 1; essai <= 2; essai++) {
     const f = git("fetch", "origin", "main");

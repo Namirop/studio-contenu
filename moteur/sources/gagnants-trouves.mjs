@@ -18,7 +18,7 @@ import { depuisTiktok, tiktok } from "../lib/sources/tiktok.mjs";
 import { AUCUNE, AUTRE_LANGUE, INCERTAINE, trierParCible } from "../lib/tri-cibles.mjs";
 import { mesurerVideo } from "../lib/video.mjs";
 import { ajouterReleveFiche, completerMatiere, fichesExistantes, incompletes, lireFile, mettreEnFile } from "../savoir/depuis-veille.mjs";
-import { STATUTS, STATUTS_GAGNANTS, statutsCreateur } from "./gagnants.mjs";
+import { STATUTS, STATUTS_GAGNANTS, plancherDe, statutsCreateur } from "./gagnants.mjs";
 
 export const DOSSIER_BASES = join(BRUT_TIKTOK, "bases");
 export const PAYS = { fr: "FR", en: "US" };
@@ -116,7 +116,7 @@ export async function traiterCreateur({ createur, langue, items, le, maintenant,
   const contenus = items.map((i) => ({ ...depuisTiktok(i, PAYS[langue], maintenant), isPinned: Boolean(i.isPinned), langue }));
   const connus = new Map((avant?.contenus ?? []).filter((x) => x.cible).map((x) => [x.id, x]));
   const aTrier = contenus.filter((x) => !connus.has(x.id));
-  const tri = aTrier.length ? await trier({ contenus: aTrier, compte, veille }) : {};
+  const tri = aTrier.length ? await trier({ contenus: aTrier, compte, veille, secondAvis: (l) => plancherDe(l, criteres), origine: `${decouvertPar}:${createur}` }) : {};
   for (const c of aTrier) if (tri[c.id]) Object.assign(c, { cible: tri[c.id].cible, public: tri[c.id].langue });
   const base = fusionnerBase(avant, contenus, { createur, langue, le });
   ecrire(base);
