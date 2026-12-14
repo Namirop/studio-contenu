@@ -14,7 +14,8 @@
 //   5. compléter les gagnants en file (Whisper, commentaires) avec ce qui leur est réservé.
 // Une cible « aucune » ou un public d'une autre langue que celles du compte arrête un contenu ; rien d'autre.
 // Point de départ des mots-clés : comptes/<compte>/banc/mots-cles-valides.yaml (banc d'essai), plus les candidats
-// proposés chaque semaine (mots-cles-proposes.yaml, sources/hebdo.mjs), moins les `exclus` de mots-cles.yaml. État dans
+// proposés chaque semaine (mots-cles-proposes.yaml, sources/hebdo.mjs), moins les `exclus` de mots-cles.yaml,
+// plus ses mots-clés `sans_banc`. État dans
 // donnees/brut/tiktok/decouverte.json ; bases des créateurs dans donnees/brut/tiktok/bases/<créateur>.json.
 // Les fonctions de décision sont pures ; executerDecouverte seule appelle Apify et claude -p, et seulement hors
 // dry-run. Chaque dépense est notée (lib/depenses.mjs) : un second passage le même jour n'a que le reste.
@@ -69,6 +70,11 @@ export function fusionnerValides(etat, valides, leBanc) {
   }
   return { ...(etat ?? {}), mots };
 }
+
+/** Mots-clés de mots-cles.yaml marqués `sans_banc` : { langue: { cible: [{ requete, type }] } }, sans statut, donc candidats. Pur. */
+export const motsSansBanc = ({ exclus: _exclus, ...langues } = {}) => Object.fromEntries(Object.entries(langues).map(([langue, cibles]) => [
+  langue, Object.fromEntries(Object.entries(cibles ?? {}).map(([cible, liste]) => [cible, (liste ?? []).filter((m) => m.sans_banc).map(({ requete, type }) => ({ requete, type }))])),
+]));
 
 /** Rendement d'un mot-clé sur ses 2 dernières sondes quotidiennes (la sonde du banc compte pour « moyen »). */
 export function rendement(sondes) {
@@ -246,9 +252,9 @@ export function etatDuCompte(compte) {
   // Date du sondage du banc : le dernier relevé d'origine « banc: ».
   const leBanc = lireReleves().filter((o) => o.origine?.startsWith("banc:")).map((o) => o.le).sort().at(-1) ?? new Date().toISOString();
   const lireYaml = (f) => (existsSync(f) ? parse(readFileSync(f, "utf8")) ?? {} : {});
-  const { exclus } = lireYaml(join(RACINE_STUDIO, "comptes", compte, "mots-cles.yaml"));
+  const manuelle = lireYaml(join(RACINE_STUDIO, "comptes", compte, "mots-cles.yaml"));
   const proposes = lireYaml(join(cheminsBanc(compte).dir, "mots-cles-proposes.yaml"));
-  return appliquerExclus(avecPhotos(fusionnerValides(fusionnerValides(lireEtat(), lireYaml(fichier), leBanc), proposes, leBanc)), exclus);
+  return appliquerExclus(avecPhotos([lireYaml(fichier), motsSansBanc(manuelle), proposes].reduce((etat, mots) => fusionnerValides(etat, mots, leBanc), lireEtat())), manuelle.exclus);
 }
 
 /** Crédite leurs mots-clés des gagnants « incertaine » à qui le second tri vient de donner une cible. */

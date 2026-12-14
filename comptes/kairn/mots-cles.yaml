@@ -3,7 +3,8 @@
 # solides. Les candidats tirés des gagnants déjà collectés sont dans comptes/kairn/banc/mots-cles-extraits.yaml
 # (généré). `type: hashtag` cherche le hashtag au lieu d'une recherche par mots.
 # Origine : plan (§6.5), douleur (formulation de douleur du §6.5), carrousels (pour trouver des comptes de
-# carrousels français, docs/a-faire.md).
+# carrousels français, docs/a-faire.md), romain.
+# `sans_banc: true` : validé par Romain sans passer par le banc ; la découverte le sonde directement comme candidat.
 
 fr:
   langues:
@@ -41,6 +42,10 @@ fr:
   culture-g:
     - { requete: le saviez-vous, origine: carrousels }
     - { requete: culture générale, origine: carrousels }
+  memoire:
+    - { requete: répétition espacée, origine: romain, sans_banc: true }
+    - { requete: courbe de l'oubli, origine: romain, sans_banc: true }
+    - { requete: technique de mémorisation, origine: romain, sans_banc: true }
 
 en:
   langues:
@@ -67,6 +72,10 @@ en:
     - { requete: saved videos never watch, origine: plan }
     - { requete: learn to code retention, origine: plan }
     - { requete: i save everything and never watch it, origine: douleur }
+  memoire:
+    - { requete: spaced repetition, origine: romain, sans_banc: true }
+    - { requete: how to remember anything, origine: romain, sans_banc: true }
+    - { requete: memory palace, origine: romain, sans_banc: true }
 
 # Élagage de Romain avant le sondage : ces requêtes n'entrent pas, même tirées des gagnants (raison en trois mots).
 exclus:

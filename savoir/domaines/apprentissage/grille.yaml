@@ -77,7 +77,8 @@ cibles_par_sous_niche:
   langues: langues
   lecture: lecteurs
   revision: etudiants
-  memoire: memoire
+  # Reste etudiants tant que savoir:refaire ne sait pas déplacer une fiche (docs/a-faire.md) : elle serait en double.
+  memoire: etudiants
   autoformation: enregistreurs
   adjacent_productivite: enregistreurs
   culture_g: culture-g
