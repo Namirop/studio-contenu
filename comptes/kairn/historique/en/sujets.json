@@ -418,18 +418,6 @@
   ]
  },
  {
-  "sujet": "Saved doesn't mean learned: 4 illusions",
-  "type": "science",
-  "date": "2026-12-12",
-  "dossier": "sorties/en/2026-12-12-saved-doesn-t-mean-learned-4-illusions",
-  "refs": [
-   "roediger-karpicke-2006",
-   "fisher-2015",
-   "rozenblit-keil-2002",
-   "bjork-1994"
-  ]
- },
- {
   "sujet": "4 study myths that sound true",
   "type": "science",
   "date": "2026-12-12",
@@ -487,6 +475,30 @@
    "fisher-2015",
    "kornell-hays-bjork-2009",
    "storm-2017"
+  ]
+ },
+ {
+  "sujet": "4 myths about your memory in the phone era",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/en/2026-12-14-4-myths-about-your-memory-in-the-phone-era",
+  "refs": [
+   "murre-dros-2015",
+   "henkel-2014",
+   "storm-stone-2015",
+   "eskritt-ma-2014"
+  ]
+ },
+ {
+  "sujet": "Saved doesn't mean learned: 4 illusions",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/en/2026-12-12-saved-doesn-t-mean-learned-4-illusions",
+  "refs": [
+   "roediger-karpicke-2006",
+   "fisher-2015",
+   "rozenblit-keil-2002",
+   "bjork-1994"
   ]
  }
 ]
