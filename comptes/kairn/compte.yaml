@@ -28,7 +28,7 @@ canaux:
     compte: "@inonear.outtheother"
     lien_court: kairn.me/en/tt
     arrivee: tt-en
-    heures: ["18:30", "21:15"]
+    heures: ["18:30", "23:30"]
     hashtags: { nombre: 4 }
   instagram-fr:
     plateforme: instagram
@@ -44,7 +44,7 @@ canaux:
     compte: null
     lien_court: kairn.me/en/ig
     arrivee: ig-en
-    heures: ["18:30", "21:15"]
+    heures: ["18:30", "23:30"]
     hashtags: { nombre: 4 }
 
 # Cibles définies par un geste (CADRAGE-2026-12 §3). `etudiants` n'est plus testée : gardée pour les posts

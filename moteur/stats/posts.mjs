@@ -24,6 +24,12 @@ export function isoParis(d = new Date()) {
   return `${parts.year}-${parts.month}-${parts.day}T${parts.hour === "24" ? "00" : parts.hour}:${parts.minute}:00${decalage}`;
 }
 
+/**
+ * Jour de publication (AAAA-MM-JJ, Paris) d'un post : avant 5 h, c'est encore la veille. Un post prévu à 23 h 30 et parti
+ * après minuit serait sinon rapproché du premier post du lendemain.
+ */
+export const jourDePublication = (d) => isoParis(new Date(d.getTime() - 5 * 36e5)).slice(0, 10);
+
 /** « AAAA-MM-JJTHH:MM » sans fuseau = heure de Paris ; une date avec fuseau passe telle quelle. */
 export function versIso(v) {
   if (/([+-]\d{2}:\d{2}|Z)$/.test(v)) return v;
@@ -99,7 +105,7 @@ async function cmdPublier(compte, opts, aBlanc) {
   let posts = lireRegistre(compte);
   // Du plus ancien au plus récent : deux liens du même canal et du même jour prennent les posts prévus dans l'ordre.
   for (const url of liens.sort((a, b) => (dateDepuisUrl(a) ?? 0) - (dateDepuisUrl(b) ?? 0))) {
-    const { post, le } = postDuLien(url, { posts, canaux: lireCompte(compte).canaux, jourDe: (d) => isoParis(d).slice(0, 10) });
+    const { post, le } = postDuLien(url, { posts, canaux: lireCompte(compte).canaux, jourDe: jourDePublication });
     const p = publier(post.id, url, isoParis(le));
     posts = posts.map((x) => (x.id === p.id ? p : x));
   }
