@@ -81,7 +81,7 @@ déclaré dans `SOURCES` de `veille.mjs`.
 `node veille.mjs quotidien [--dry-run]` lance ce qui est dû, sous un plafond par poste (`veille.yaml`, `quotidien`) :
 
 - découverte (`sources/decouverte.mjs`) : sondes de mots-clés et de posts photo, tri par cible relu sur « aucune »
-  (`lib/tri-cibles.mjs`), base des créateurs (cibles prioritaires d'abord), re-relevés ; budget : `docs/regles/couts.md` ;
+  (`lib/tri-cibles.mjs`), base des créateurs (cibles prioritaires d'abord), re-relevés ; budget `docs/regles/couts.md` ;
 - comptes suivis à leurs jours, puis promotion (`sources/comptes-suivis.mjs`) : proposés dans
   `banc/rapports/comptes-proposes.md` du compte, réponse dans `veille.yaml` (`comptes` ou `comptes_refuses`) ;
 - fiches (`moteur/savoir/depuis-veille.mjs`) : chaque gagnant entre dans `savoir/`, commité et poussé
