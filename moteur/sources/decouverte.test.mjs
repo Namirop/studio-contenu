@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 import { STATUTS } from "./gagnants.mjs";
-import { appliquerExclus, apresSonde, avecPhotos, poursuit, basesADemander, bilanSonde, crediterMots, fusionnerValides, planDecouverte, prochaineSonde, rendement, statuerPertinents, statutApresSonde } from "./decouverte.mjs";
+import { motsSansBanc, appliquerExclus, apresSonde, avecPhotos, poursuit, basesADemander, bilanSonde, crediterMots, fusionnerValides, planDecouverte, prochaineSonde, rendement, statuerPertinents, statutApresSonde } from "./decouverte.mjs";
 
 const JOUR = 86_400_000;
 const rotation = { fort: 2, moyen: 4, nul: 7, surveille: 7 };
@@ -15,6 +15,13 @@ test("fusion des mots-clés validés : statut du banc, sonde « banc », état e
   assert.deepEqual(e.mots["fr|b"].sondes, [{ le: "2026-12-11T00:00:00Z", origine: "banc", part: null }]);
   assert.equal(e.mots["en|c"].statut, "candidat");
   assert.deepEqual(e.mots["en|c"].sondes, []);
+});
+
+test("mots-clés sans banc : seuls ceux marqués entrent, comme candidats, avec leur case", () => {
+  const manuelle = { fr: { memoire: [{ requete: "répétition espacée", sans_banc: true }], langues: [{ requete: "jamais sondé" }] }, exclus: [{ langue: "fr", requete: "x" }] };
+  const e = fusionnerValides({ mots: {} }, motsSansBanc(manuelle), "2026-12-11T00:00:00Z");
+  assert.deepEqual(Object.entries(e.mots).map(([k, m]) => [k, m.cible, m.statut, m.type, m.sondes]), [["fr|répétition espacée", "memoire", "candidat", "motcle", []]]);
+  assert.deepEqual(motsSansBanc({}), {});
 });
 
 test("rendement et prochaine sonde selon la rotation", () => {

@@ -27,6 +27,16 @@ role: Une ligne par reste à faire hors du plan de décembre ; une ligne supprim
     d'apprentissage des langues qui mêle deux langues ;
   - Langla passe sous quatre noms de page et contourne le plafond de 3 lignes par annonceur
     (`moteur/lib/rapport.mjs`, `repartir`) : regrouper les pages d'une même marque.
+- Avant de lancer `npm run savoir:refaire` sur l'ancienne base (après validation de la nouvelle consigne des fiches) : y
+  **ajouter le tri de la cible**. Il ne le fait pas : `moteur/savoir/refaire.mjs` garde la cible de la fiche, et celles
+  de la grosse passe la reçoivent de `grille.yaml` (`cibles_par_sous_niche`). Sans cela, les fiches sur la mémoire
+  restent dans `etudiants`. À faire :
+  - passer chaque contenu par `trierParCible` en lecture complète, avec la consigne du moment et le second avis ;
+  - si la cible change, déplacer la fiche : relevés et jugement gardés, ancien fichier supprimé, index régénérés (écrire
+    dans le nouveau dossier seul laisserait un doublon) ;
+  - si le tri rend « aucune », « incertaine » ou une autre langue, garder l'ancienne cible et le signaler ;
+  - une série suit la cible de ses contenus ; `--dry-run` liste les changements de cible avant d'écrire ;
+  - ensuite, passer `memoire` à `memoire` dans `cibles_par_sous_niche`.
 - `kairn/polices/` reste dans `kairn/` : `montage/planche-rendu.py` le lit en dur. Il rejoint
   `donnees/medias/` avec le montage (étape H, lot 4).
 - **Entre le 24 et le 29/12/2026** — Mesurer le tri sur des vidéos neuves : tirer 30 vidéos des vrais passages de la
