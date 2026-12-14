@@ -45,6 +45,12 @@ export function ecarts(carrousel, post, couverture, images) {
   return e;
 }
 
+/** Auteurs d'images sous licence CC BY que la légende ne cite pas : le crédit est obligatoire à la publication. */
+export function creditsManquants(carrousel, legende) {
+  const images = carrousel.slides.map((s) => (s.image?.candidates ?? []).find((c) => c.id === s.image?.choisie)).filter(Boolean);
+  return [...new Set(images.filter((c) => /^cc[ -]by|^attribution$/i.test(c.licence ?? "") && !legende.includes(c.auteur)).map((c) => c.auteur))];
+}
+
 /** Dossier de sortie rendu pour un sujet du plan dans une langue (le plus récent s'il y en a plusieurs). */
 function sortieDe(sujet, langue) {
   const base = join(cheminsCompte(COMPTE).sorties, langue);
@@ -96,6 +102,7 @@ export async function main(argv = process.argv.slice(2)) {
     if (!p.sortie) { fautes.push(`${p.sujet} ${p.langue} : pas de carrousel rendu`); continue; }
     const carrousel = JSON.parse(readFileSync(join(p.sortie, "slides.json"), "utf8"));
     for (const e of ecarts(carrousel, p, p.couverture, pngs(join(p.sortie, p.plateforme)).length)) fautes.push(`${p.sujet} ${p.langue} (${p.canal}) : ${e}`);
+    for (const a of creditsManquants(carrousel, readFileSync(join(p.sortie, "description.txt"), "utf8"))) fautes.push(`${p.sujet} ${p.langue} : crédit CC BY absent de la légende (${a}) ; relancer carrousel.mjs images`);
   }
   if (fautes.length) throw new Error(`livraison arrêtée :\n${[...new Set(fautes)].map((f) => `  - ${f}`).join("\n")}`);
 

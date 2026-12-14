@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { join } from "node:path";
-import { dossierPost, ecarts, postsDuBloc } from "./livrer.mjs";
+import { creditsManquants, dossierPost, ecarts, postsDuBloc } from "./livrer.mjs";
 import { lireCycle } from "../carrousels/plan.mjs";
 
 test("postsDuBloc : un post par canal, position produit du jour, condition gardée", () => {
@@ -20,4 +20,11 @@ test("ecarts : couverture, position produit, cible et nombre d'images comparés 
   assert.deepEqual(ecarts(c, post, "Un titre", 4), []);
   const e = ecarts(c, { ...post, produit: 4, cible: "lecteurs" }, "Autre titre", 3).join("\n");
   for (const motif of [/au lieu de « Autre titre »/, /slide produit en 3/, /cible langues/, /3 image\(s\) tiktok pour 4 slides/]) assert.match(e, motif);
+});
+
+test("creditsManquants : une image CC BY doit être créditée dans la légende, pas une image du domaine public", () => {
+  const c = (licence) => ({ slides: [{ image: { choisie: "a", candidates: [{ id: "a", auteur: "Wellcome Collection", licence }] } }, { type: "fin" }] });
+  assert.deepEqual(creditsManquants(c("CC BY 4.0"), "Une question ?"), ["Wellcome Collection"]);
+  assert.deepEqual(creditsManquants(c("CC BY 4.0"), "Illustrations : Wellcome Collection (CC BY 4.0)."), []);
+  assert.deepEqual(creditsManquants(c("Public domain"), "Une question ?"), []);
 });

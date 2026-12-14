@@ -394,18 +394,6 @@
   ]
  },
  {
-  "sujet": "Every tutorial watched, still stuck: 4 mistakes",
-  "type": "science",
-  "date": "2026-12-12",
-  "dossier": "sorties/en/2026-12-12-every-tutorial-watched-still-stuck-4-mistakes",
-  "refs": [
-   "johnson-mayer-2009",
-   "kardas-obrien-2018",
-   "kornell-hays-bjork-2009",
-   "mcgeoch-1932"
-  ]
- },
- {
   "sujet": "AI is doing your learning for you: 4 mistakes",
   "type": "science",
   "date": "2026-12-12",
@@ -586,6 +574,18 @@
    "callender-mcdaniel-2009",
    "kornell-hays-bjork-2009",
    "smallwood-2008"
+  ]
+ },
+ {
+  "sujet": "Every tutorial watched, still stuck: 4 mistakes",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/en/2026-12-12-every-tutorial-watched-still-stuck-4-mistakes",
+  "refs": [
+   "johnson-mayer-2009",
+   "kardas-obrien-2018",
+   "kornell-hays-bjork-2009",
+   "mcgeoch-1932"
   ]
  }
 ]

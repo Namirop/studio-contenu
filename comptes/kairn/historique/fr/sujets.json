@@ -531,18 +531,6 @@
   ]
  },
  {
-  "sujet": "4 erreurs à arrêter pour vraiment apprendre quelque chose avec un tuto",
-  "type": "science",
-  "date": "2026-12-14",
-  "dossier": "sorties/fr/2026-12-12-4-erreurs-a-arreter-pour-vraiment-apprendre-quelque-chose",
-  "refs": [
-   "johnson-mayer-2009",
-   "kardas-obrien-2018",
-   "kornell-hays-bjork-2009",
-   "mcgeoch-1932"
-  ]
- },
- {
   "sujet": "4 erreurs à éviter pour apprendre avec l'IA sans devenir accro",
   "type": "science",
   "date": "2026-12-14",
@@ -552,18 +540,6 @@
    "bastani-2025",
    "storm-2017",
    "koh-2018"
-  ]
- },
- {
-  "sujet": "Pourquoi t'as l'impression de savoir un truc alors que tu l'as juste enregistré",
-  "type": "science",
-  "date": "2026-12-14",
-  "dossier": "sorties/fr/2026-12-14-pourquoi-t-as-l-impression-de-savoir-un-truc-alors-que-tu-l",
-  "refs": [
-   "roediger-karpicke-2006",
-   "fisher-2015",
-   "rozenblit-keil-2002",
-   "bjork-1994"
   ]
  },
  {
@@ -611,6 +587,30 @@
    "callender-mcdaniel-2009",
    "kornell-hays-bjork-2009",
    "smallwood-2008"
+  ]
+ },
+ {
+  "sujet": "4 erreurs à arrêter pour vraiment apprendre quelque chose avec un tuto",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-12-4-erreurs-a-arreter-pour-vraiment-apprendre-quelque-chose",
+  "refs": [
+   "johnson-mayer-2009",
+   "kardas-obrien-2018",
+   "kornell-hays-bjork-2009",
+   "mcgeoch-1932"
+  ]
+ },
+ {
+  "sujet": "Pourquoi t'as l'impression de savoir un truc alors que tu l'as juste enregistré",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-14-pourquoi-t-as-l-impression-de-savoir-un-truc-alors-que-tu-l",
+  "refs": [
+   "roediger-karpicke-2006",
+   "fisher-2015",
+   "rozenblit-keil-2002",
+   "bjork-1994"
   ]
  }
 ]
