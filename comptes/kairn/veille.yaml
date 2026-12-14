@@ -208,7 +208,7 @@ quotidien:
   commit_fiches: { pousser: false }
   # Un lundi sur deux à partir de `depuis`. `transcription_usd` : part de Whisper (OpenRouter), seul appel payant à un
   # modèle de ce passage ; 0 = les vidéos sont analysées sur leurs images et leur texte, sans la voix.
-  pubs_meta: { depuis: "2026-12-14", intervalle_jours: 14, plafond_passage_usd: 1.5, transcription_usd: 0 }
+  pubs_meta: { depuis: "2026-12-14", intervalle_jours: 14, plafond_passage_usd: 1.5, transcription_usd: 0.05 }
   # Une fois par semaine (premier passage de la semaine) : bilan de la veille et nouveaux mots-clés candidats,
   # tirés des gagnants des 7 derniers jours. Un mot-clé sans gagnant depuis `sans_gagnant_jours` est signalé.
   hebdo: { propositions_max_par_case: 3, sans_gagnant_jours: 14 }

@@ -77,4 +77,4 @@ le message de commit ou le document cité.
 - 2026-12-13 — Pubs Meta un lundi sur deux à partir du 14/12/2026 ; une échéance manquée se rattrape dans la semaine sans
   décaler les suivantes.
 - 2026-12-13 — Pubs Meta : tri et analyse par `claude -p` au lieu de l'API (trois vraies vidéos, 33 à 63 s chacune ; 90
-  verdicts de tri sur 100 identiques à ceux de septembre). Whisper coupé sur ce poste tant que Romain ne l'a pas validé.
+  verdicts de tri sur 100 identiques à ceux de septembre). Whisper y est gardé, validé par Romain le 14/12 : 0,05 $ au plus par passage.
