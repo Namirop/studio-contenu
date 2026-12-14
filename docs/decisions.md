@@ -90,3 +90,10 @@ le message de commit ou le document cité.
 - 2026-12-14 — @rass.ducation suivi : premier compte promu par la découverte (3 gagnants, 100 % dans le domaine).
 - 2026-12-14 — Fiches commitées et poussées seules sur `main` ; jamais avec le commit d'une autre session.
 - 2026-12-14 — Pubs Meta : plus de limite de 15 analyses par passage, elles sont gratuites ; seule la durée du passage borne.
+- 2026-12-14 — Fiches « série » : même créateur, même cible, mêmes étiquettes fines de hook et de structure. Les deux
+  premiers gagnants ont leur fiche, les suivants un relevé. La cible compte, pour qu'un gagnant d'une cible en test ne
+  disparaisse pas dans la série d'une autre ; une fiche déjà écrite n'est pas fondue dans une série.
+- 2026-12-14 — Bases à payer : les cibles au statut « test » passent avant le témoin et la culture G, puis les vues
+  décident. « incertaine » passe entre les deux. Même ordre au réglage fixe et au budget adaptatif.
+- 2026-12-14 — La matière de chaque fiche est gardée après son écriture : elle était effacée, et une fiche ne pouvait
+  pas être réécrite. Une fiche du 14/12 (tiktok-7707607584257117473) a perdu sa transcription.

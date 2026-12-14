@@ -10,6 +10,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { appelerTache, reglageTache } from "../lib/modeles.mjs";
+import { nombresEnChiffres, nombresEnLettres } from "../lib/nombres.mjs";
 
 const TACHE = "fiche-deroule";
 const VERSION = "deroule-1";
@@ -54,22 +55,20 @@ export function consigneDeroule({ etiquettes, src }) {
   ].join("\n");
 }
 
-const nombres = (t) => (t.match(/\d+(?:[.,]\d+)?/g) ?? []).map((n) => n.replace(",", "."));
-
 /**
  * Écarts d'un déroulé face à ses sources : étape hors de la durée, ordre non croissant, chiffre absent des sources
- * (les nombres écrits en lettres dans la transcription ne valent pas pour des chiffres). Pur ; [] si tout va bien.
+ * (un nombre que la source écrit en lettres vaut ses chiffres). Pur ; [] si tout va bien.
  */
 export function ecartsDeroule(sortie, src) {
   const ecarts = [];
   const texteSources = [...src.transcription.map((l) => l.replace(/^\[[^\]]*\]\s*/, "")), ...src.plans.map((l) => l.replace(/^\[[^\]]*\]\s*/, ""))].join(" ");
-  const permis = new Set(nombres(texteSources));
+  const permis = new Set([...nombresEnChiffres(texteSources), ...nombresEnLettres(texteSources).map(String)]);
   let avant = -1;
   for (const e of sortie.etapes) {
     if (src.duree && e.debut_s > src.duree + 1) ecarts.push(`étape à ${e.debut_s} s après la fin (${Math.round(src.duree)} s)`);
     if (e.debut_s < avant) ecarts.push(`étape à ${e.debut_s} s avant la précédente`);
     avant = e.debut_s;
-    for (const n of nombres(e.description)) if (!permis.has(n)) ecarts.push(`chiffre « ${n} » absent des sources`);
+    for (const n of nombresEnChiffres(e.description)) if (!permis.has(n)) ecarts.push(`chiffre « ${n} » absent des sources`);
   }
   return ecarts;
 }

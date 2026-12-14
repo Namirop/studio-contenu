@@ -81,7 +81,7 @@ déclaré dans `SOURCES` de `veille.mjs`.
 `node veille.mjs quotidien [--dry-run]` lance ce qui est dû, sous un plafond par poste (`veille.yaml`, `quotidien`) :
 
 - découverte (`sources/decouverte.mjs`) : sondes de mots-clés et de posts photo, tri par cible (`lib/tri-cibles.mjs`),
-  base du créateur entièrement triée et jugée, re-relevés à J+2 et J+7 ; budget fixe ou calculé sur le crédit Apify ;
+  base des créateurs (cibles en test d'abord), re-relevés à J+2 et J+7 ; budget fixe ou calculé sur le crédit Apify ;
 - comptes suivis à leurs jours, puis promotion (`sources/comptes-suivis.mjs`) : proposés dans
   `banc/rapports/comptes-proposes.md` du compte, réponse dans `veille.yaml` (`comptes` ou `comptes_refuses`) ;
 - fiches (`moteur/savoir/depuis-veille.mjs`) : chaque gagnant entre dans `savoir/`, commité et poussé
@@ -225,7 +225,7 @@ au registre en « prévu » et écrit la planche du bloc. Rien n'est publié.
 
 `savoir/` : fiches de contenus gagnants (`savoir/domaines/<domaine>/<cible>/<plateforme>-<id>.md`) et leurs index,
 écrites par `moteur/savoir/` seulement (`ecrire.mjs` valide, fusionne et écrit de façon atomique). La grille du
-domaine (`savoir/domaines/<domaine>/grille.yaml`) porte les familles et la cible de chaque sous-niche.
+domaine (`grille.yaml`) porte les familles et les cibles. Séries, réécriture d'une fiche : `savoir/README.md`.
 
 ```bash
 node moteur/savoir/importer.mjs --echantillon 10   # amorçage gratuit depuis la grosse passe (sans --echantillon : tout)

@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 
 import { RACINE_STUDIO, SAVOIR } from "../lib/chemins.mjs";
-import { CHAMPS_INTERDITS, SECTIONS_CONTENU, SchemaContenu, empreinte, lireFiche } from "./fiche.mjs";
+import { CHAMPS_INTERDITS, empreinte, lireFiche, schemaDe, sectionsDe } from "./fiche.mjs";
 import { construireIndex, listerFiches } from "./index.mjs";
 
 /** Cibles déclarées par au moins un compte (comptes/<compte>/compte.yaml, clé cibles). */
@@ -67,7 +67,7 @@ export function verifier(racine = SAVOIR, racineStudio = RACINE_STUDIO) {
     const d = fiche.donnees;
     if (!fiche.enTete) signaler(chemin, "en-tête « généré » absent (8)");
     if (d.empreinte !== empreinte(fiche.corps)) signaler(chemin, "corps modifié hors du script : empreinte différente (8)");
-    const r = SchemaContenu.safeParse(d);
+    const r = schemaDe(d).safeParse(d);
     if (!r.success) for (const i of r.error.issues) signaler(chemin, `schéma : ${i.path.join(".")} : ${i.message} (1)`);
     if (basename(chemin, ".md") !== d.id) signaler(chemin, `nom de fichier différent de l'id ${d.id} (2)`);
     if (!cibles.has(d.cible)) signaler(chemin, `cible « ${d.cible} » absente des compte.yaml (3)`);
@@ -77,7 +77,7 @@ export function verifier(racine = SAVOIR, racineStudio = RACINE_STUDIO) {
       const v = d.patterns?.[axe];
       if (v != null && !familles[axe]?.has(v)) signaler(chemin, `famille de ${axe} « ${v} » absente de la grille (3)`);
     }
-    for (const s of SECTIONS_CONTENU) if (!fiche.sections[s]) signaler(chemin, `section « ${s} » manquante ou vide (4)`);
+    for (const s of sectionsDe(d)) if (!fiche.sections[s]) signaler(chemin, `section « ${s} » manquante ou vide (4)`);
     for (const c of champsInterdits(d)) signaler(chemin, `champ interdit : ${c} (5)`);
     for (const l of liensMorts(fiche.corps, dirname(chemin))) signaler(chemin, `lien mort : ${l} (6)`);
   }

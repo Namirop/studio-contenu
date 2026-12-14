@@ -7,8 +7,7 @@ role: Index des fiches apprentissage / langues (régénéré par moteur/savoir/i
 | Publié le | Créateur | Gagnant | Ratio | Hook | Accroche | Fiche |
 |---|---|---|--:|---|---|---|
 | 2026-11-27 | rass.ducation | portée | ×89,7 | promesse | Ces phrases vont augmenter ton anglais | [tiktok-7712762327333932294](tiktok-7712762327333932294.md) |
-| 2026-11-26 | rass.ducation | utilité | ×13,6 | promesse | Les Mots Essentiels en Anglais
-Ne plus jamais les confondre. | [tiktok-7712455323738443015](tiktok-7712455323738443015.md) |
+| 2026-11-26 | rass.ducation | utilité | ×13,6 | promesse | Les Mots Essentiels en Anglais Ne plus jamais les confondre. | [tiktok-7712455323738443015](tiktok-7712455323738443015.md) |
 | 2026-09-23 | mister_dura | utilité | ×2,0 | etiquette | C'est très facile. It's a breeze. It's a breeze. | [tiktok-7688540181435010326](tiktok-7688540181435010326.md) |
 | 2026-09-23 | tulaura.b | utilité | ×2,0 | recit | Pourquoi tu mens ? | [tiktok-7688765313071975686](tiktok-7688765313071975686.md) |
 | 2026-09-20 | tulaura.b | portée | ×13,6 | promesse | Le secret pour améliorer ton anglais, c'est de mettre un peu | [tiktok-7687713359596227860](tiktok-7687713359596227860.md) |

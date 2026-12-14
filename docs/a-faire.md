@@ -19,6 +19,14 @@ role: Une ligne par reste à faire hors du plan de décembre ; une ligne supprim
   s'y retrouve sans relire le code.
 - Mots-clés de la découverte : élaguer après deux semaines de rotation (vers le 28/12/2026), d'après la ligne
   « Mots-clés sans gagnant depuis 14 jours » du bilan hebdomadaire.
+- Pubs Meta, avant le passage du 28/12/2026 (constats sur le rapport du 14/12) :
+  - l'angle « Méthode » couvre 35 gagnants sur 62 et ne trie plus rien : le découper ou resserrer sa définition
+    (`veille.yaml`, `angles`) ;
+  - deux vidéos en arabe (LangBoost, App AI) sont passées : le tri lit la langue du texte de la pub, et la langue relue
+    à l'analyse n'écarte que l'organique (`moteur/veille.mjs`, `horsLangue`). Ne pas écarter pour autant une pub
+    d'apprentissage des langues qui mêle deux langues ;
+  - Langla passe sous quatre noms de page et contourne le plafond de 3 lignes par annonceur
+    (`moteur/lib/rapport.mjs`, `repartir`) : regrouper les pages d'une même marque.
 - `kairn/polices/` reste dans `kairn/` : `montage/planche-rendu.py` le lit en dur. Il rejoint
   `donnees/medias/` avec le montage (étape H, lot 4).
 - Banque d'assets Kairn : reprendre les quatre captures de la landing (`commun-*-landing-*`) quand Romain aura corrigé

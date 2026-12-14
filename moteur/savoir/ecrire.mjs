@@ -7,9 +7,9 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "
 import { dirname, join } from "node:path";
 
 import { SAVOIR } from "../lib/chemins.mjs";
-import { SchemaContenu, fusionner, lireFiche, rendreFiche } from "./fiche.mjs";
+import { fusionner, lireFiche, rendreFiche, schemaDe } from "./fiche.mjs";
 
-/** Chemin d'une fiche de contenu : domaines/<domaine>/<cible>/<id>.md sous la racine du savoir. */
+/** Chemin d'une fiche, contenu ou série : domaines/<domaine>/<cible>/<id>.md sous la racine du savoir. */
 export const cheminContenu = (d, racine = SAVOIR) => join(racine, "domaines", d.domaine, d.cible, `${d.id}.md`);
 
 /** Écriture atomique : fichier temporaire puis renommage. */
@@ -27,10 +27,16 @@ export function ecrireAtomique(chemin, texte) {
 export function ecrireContenu(fiche, racine = SAVOIR) {
   const chemin = cheminContenu(fiche.donnees, racine);
   const existante = existsSync(chemin) ? lireFiche(readFileSync(chemin, "utf8")) : null;
-  const finale = fusionner(existante, fiche);
-  const brouillon = rendreFiche(finale.donnees, finale.corps);
-  const r = SchemaContenu.safeParse(lireFiche(brouillon).donnees);
-  if (!r.success) throw new Error(`fiche ${fiche.donnees.id} invalide :\n${r.error.issues.map((i) => `  - ${i.path.join(".")} : ${i.message}`).join("\n")}`);
+  return valider(fusionner(existante, fiche), chemin);
+}
+
+/** Écrit une fiche série (savoir/serie.mjs), déjà complète : elle remplace la précédente. Rend le chemin écrit. */
+export const ecrireSerie = (serie, racine = SAVOIR) => valider(serie, cheminContenu(serie.donnees, racine));
+
+function valider({ donnees, corps }, chemin) {
+  const brouillon = rendreFiche(donnees, corps);
+  const r = schemaDe(donnees).safeParse(lireFiche(brouillon).donnees);
+  if (!r.success) throw new Error(`fiche ${donnees.id} invalide :\n${r.error.issues.map((i) => `  - ${i.path.join(".")} : ${i.message}`).join("\n")}`);
   ecrireAtomique(chemin, brouillon);
   return chemin;
 }

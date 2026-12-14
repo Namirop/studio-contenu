@@ -16,6 +16,7 @@
     "posts": "node moteur/stats/posts.mjs",
     "livrer": "node moteur/outils/livrer.mjs",
     "savoir:check": "node moteur/savoir/check.mjs",
-    "savoir:index": "node moteur/savoir/index.mjs"
+    "savoir:index": "node moteur/savoir/index.mjs",
+    "savoir:refaire": "node moteur/savoir/refaire.mjs"
   }
 }

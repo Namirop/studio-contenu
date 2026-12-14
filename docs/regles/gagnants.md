@@ -27,6 +27,9 @@ voisins, la base est faible : le contenu n'est ni gagnant ni flop. Le ratio vaut
 | neutre | âge ≥ 7 jours, aucun des cas précédents |
 | plancher | 10 000 vues en français, 25 000 en anglais |
 
+Le gagnant d'utilité passe donc sous ×5 et sous le plancher : en français, ×1 et 5 000 vues suffisent si les
+enregistrements ou les partages sont hauts. Les comptes suivis et la découverte se jugent avec les mêmes fonctions.
+
 Un contenu qui coche la portée et l'utilité reste « gagnant de portée », avec le drapeau `aussiUtilite`. Les
 médianes d'enregistrements et de partages du créateur se lisent sur les mêmes voisins que la base.
 

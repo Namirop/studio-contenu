@@ -19,7 +19,7 @@ export const MAX_LIGNES = 200;
 const ROLE = (quoi) => `---\nrole: ${quoi} (régénéré par moteur/savoir/index.mjs, ne pas modifier à la main).\n---\n`;
 const LIBELLE_GAGNANT = { portee: "portée", utilite: "utilité" };
 
-/** Fiches de contenu sous `racine` : [{ chemin, donnees }]. Les index ne sont pas des fiches. */
+/** Fiches sous `racine`, contenus et séries : [{ chemin, donnees }]. Les index ne sont pas des fiches. */
 export function listerFiches(racine = SAVOIR) {
   const dom = join(racine, "domaines");
   if (!existsSync(dom)) return [];
@@ -35,7 +35,7 @@ export function listerFiches(racine = SAVOIR) {
   return out;
 }
 
-const court = (s, n) => (!s ? "—" : s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s).replace(/\|/g, "/");
+const court = (s, n) => (!s ? "—" : s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s).replace(/\s+/g, " ").replace(/\|/g, "/");
 const ratio = (x) => `×${x.toFixed(1).replace(".", ",")}`;
 const trimestre = (d) => `${d.slice(0, 4)}-T${Math.ceil(Number(d.slice(5, 7)) / 3)}`;
 const compter = (xs) => [...xs.reduce((m, x) => m.set(x, (m.get(x) ?? 0) + 1), new Map())].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
@@ -43,6 +43,12 @@ const compter = (xs) => [...xs.reduce((m, x) => m.set(x, (m.get(x) ?? 0) + 1), n
 function tableCible(fiches) {
   const L = ["| Publié le | Créateur | Gagnant | Ratio | Hook | Accroche | Fiche |", "|---|---|---|--:|---|---|---|"];
   for (const { donnees: d } of [...fiches].sort((a, b) => b.donnees.publie_le.localeCompare(a.donnees.publie_le) || a.donnees.id.localeCompare(b.donnees.id))) {
+    if (d.type === "serie") {
+      const [bas, haut] = [Math.min, Math.max].map((f) => ratio(f(...d.contenus.map((c) => c.gagnant.ratio))));
+      const recent = d.contenus.find((c) => c.publie_le === d.publie_le);
+      L.push(`| ${d.publie_le} | ${d.createur} | série de ${d.contenus.length} | ${bas === haut ? bas : `${bas} à ${haut}`} | ${d.patterns.hook ?? "—"} | ${court(recent.hook ?? recent.couverture, 80)} | [${d.id}](${d.id}.md) |`);
+      continue;
+    }
     L.push(`| ${d.publie_le} | ${d.createur} | ${LIBELLE_GAGNANT[d.gagnant.type]} | ${ratio(d.gagnant.ratio)} | ${d.patterns.hook ?? "—"} | ${court(d.hook, 80)} | [${d.id}](${d.id}.md) |`);
   }
   return L;
@@ -63,7 +69,7 @@ export function construireIndex(fiches, racine = SAVOIR) {
     const L = [ROLE(`Index du domaine ${domaine}`), `# Domaine ${domaine}`, "", "| Cible | Fiches | Dernière vue | Index |", "|---|--:|---|---|"];
     for (const [cible, cs] of [...parCible].sort()) L.push(`| ${cible} | ${cs.length} | ${derniere(cs)} | [index](${cible}/index.md) |`);
     for (const axe of ["hook", "structure", "format"]) {
-      L.push("", `Familles de ${axe} les plus représentées : ${compter(fs.map((f) => f.donnees.patterns[axe] ?? "sans famille")).slice(0, 6).map(([v, n]) => `\`${v}\` ${n}`).join(" · ")}.`);
+      L.push("", `Familles de ${axe} les plus représentées : ${compter(fs.filter((f) => f.donnees.type !== "serie").map((f) => f.donnees.patterns[axe] ?? "sans famille")).slice(0, 6).map(([v, n]) => `\`${v}\` ${n}`).join(" · ")}.`);
     }
     out.set(join(racine, "domaines", domaine, "index.md"), L.join("\n") + "\n");
 

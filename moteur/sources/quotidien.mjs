@@ -203,7 +203,7 @@ export async function executerQuotidien({ compte = "kairn", dryRun = true, maint
       if (dryRun) { log(`  ${Object.keys(lireFile()).length} gagnant(s) en file ; une fiche par nouveau gagnant hors dry-run, 0 $.`); return {}; }
       const r = await ecrireFichesEnAttente({ compte, log, echeance: echeance - RESERVE_MIN * MINUTE });
       if (r.resolus.length) crediterEtat(r.resolus.map(resumeGagnant));
-      return { cout: 0, resolus: r.resolus, details: { ecrites: r.ecrites.length, ecartes: r.ecartes, en_attente: r.enAttente }, erreurs: r.echecs.map((e) => `fiche ${e.id} : ${e.erreur}`) };
+      return { cout: 0, resolus: r.resolus, details: { ecrites: r.ecrites.length, en_serie: r.enSerie.length, ecartes: r.ecartes, en_attente: r.enAttente }, erreurs: r.echecs.map((e) => `fiche ${e.id} : ${e.erreur}`) };
     });
     await poste("promotion", async () => {
       if (dryRun) { log("  liste des proposés régénérée hors dry-run, 0 $."); return {}; }

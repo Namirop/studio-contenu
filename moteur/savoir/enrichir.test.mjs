@@ -17,6 +17,12 @@ test("écarts : chiffre absent des sources, étape après la fin, ordre", () => 
   assert.match(e.join(" "), /« 95 » absent/);
 });
 
+test("écarts : un nombre que la source écrit en lettres vaut ses chiffres", () => {
+  const src = sources({ analyse: { duree_s: 90, transcription: [{ start: 54, end: 60, text: "Technique trois, la règle du quatre-vingt-vingt, sur vingt pour cent du cours." }] } });
+  assert.deepEqual(ecartsDeroule({ etapes: [{ debut_s: 54, description: "Technique 3 : la règle du 80-20, sur 20 % du cours." }] }, src), []);
+  assert.equal(ecartsDeroule({ etapes: [{ debut_s: 54, description: "Gagne 30 % de temps." }] }, src).length, 1);
+});
+
 test("enrichir : relance une fois sur un écart, met en cache, ne rappelle pas", async () => {
   const dossierCache = mkdtempSync(join(tmpdir(), "deroule-"));
   const reponses = [

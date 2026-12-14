@@ -101,6 +101,7 @@ export function donneesContenu({ c, brut, cible, vuLe, hook, texteEcran }) {
     etiquettes: c.etiquettes,
     hook,
     texte_ecran: texteEcran,
+    legende: brut.texte?.trim() || null,
     ...(brut.format === "carrousel" ? { slides: brut.slides ?? null } : { duree_s: m.duree ? Math.round(m.duree) : null }),
     decouvert_par: "grosse-passe",
   };

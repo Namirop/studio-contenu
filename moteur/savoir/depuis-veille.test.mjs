@@ -1,12 +1,15 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync } from "node:fs";
+import { cpSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { accroche, ajouterReleveFiche, completerMatiere, ecrireFichesEnAttente, fichesExistantes, incompletes, lireFile, lireGagnants, mettreEnFile } from "./depuis-veille.mjs";
+import { accroche, ajouterReleveFiche, completerMatiere, consigneClassement, demandeClassement, ecrireFichesEnAttente, fichesExistantes, incompletes, lireFile, lireGagnants, mettreEnFile } from "./depuis-veille.mjs";
+import { RACINE_STUDIO } from "../lib/chemins.mjs";
 import { lireSousTitres, lireVtt } from "../lib/sous-titres.mjs";
+import { verifier } from "./check.mjs";
 import { lireFiche } from "./fiche.mjs";
+import { refaireFiches } from "./refaire.mjs";
 
 const VTT = "WEBVTT\n\n\n00:00:00.200 --> 00:00:01.800\ntu révises sûrement très mal\n\n00:00:02.500 --> 00:00:04.000\nvoilà ce que tu fais\n\n00:01:05.000 --> 00:01:06.000\n<c>à la fin</c>\n";
 const contenu = (o = {}) => ({ id: "42", annonceur: "@prof", texte: "Réviser #revision", debut: "2026-12-01", jours: 13, format: "video", lien: "https://www.tiktok.com/@prof/video/42", hashtags: ["revision"], images: [], imageUrl: null, sousTitres: "https://x/vtt", metriques: { vues: 90000, likes: 10, partages: 5, enregistrements: 4000, abonnes: 100, duree: 66 }, ...o });
@@ -35,7 +38,7 @@ test("un gagnant en file devient une fiche avec déroulé, index régénérés, 
   assert.equal(await mettreEnFile([gagnant()], { fichier, dossierImages: join(d, "img"), lire: reponse(VTT) }), 1);
   assert.equal(await mettreEnFile([gagnant()], { fichier, dossierImages: join(d, "img"), lire: reponse(VTT) }), 0);
   const appel = async ({ schema }) => ({ resultat: schema.properties.etapes ? etapes : classement });
-  const base = { fichier, dossierImages: join(d, "img"), dossierCache: join(d, "cache"), archive: join(d, "gagnants.jsonl"), racine, grille, grilleFine, familles: {}, log: () => {} };
+  const base = { fichier, dossierImages: join(d, "img"), dossierCache: join(d, "cache"), dossierMatieres: join(d, "matieres"), archive: join(d, "gagnants.jsonl"), racine, grille, grilleFine, familles: {}, log: () => {} };
   const r = await ecrireFichesEnAttente({ ...base, appel });
   assert.equal(r.ecrites.length, 1, JSON.stringify(r.echecs));
   assert.deepEqual(lireFile(fichier), {});
@@ -56,7 +59,7 @@ test("un gagnant en file devient une fiche avec déroulé, index régénérés, 
 test("un échec garde le gagnant en file ; sans sous-titres, le déroulé dit « Non collecté »", async () => {
   const d = dossier();
   const fichier = join(d, "file.json");
-  const base = { fichier, dossierImages: join(d, "img"), dossierCache: join(d, "cache"), archive: join(d, "gagnants.jsonl"), racine: join(d, "savoir"), grille, grilleFine, familles: {}, log: () => {} };
+  const base = { fichier, dossierImages: join(d, "img"), dossierCache: join(d, "cache"), dossierMatieres: join(d, "matieres"), archive: join(d, "gagnants.jsonl"), racine: join(d, "savoir"), grille, grilleFine, familles: {}, log: () => {} };
   await mettreEnFile([gagnant({ contenu: contenu({ sousTitres: null }) })], { fichier, dossierImages: join(d, "img"), lire: reponse("") });
   const r = await ecrireFichesEnAttente({ ...base, appel: async () => { throw new Error("limite atteinte"); } });
   assert.deepEqual([r.ecrites.length, r.echecs.length, r.enAttente, lireFile(fichier)["42"].essais], [0, 1, 1, 1]);
@@ -72,7 +75,7 @@ test("carrousel : le déroulé décrit chaque slide lue", async () => {
   await mettreEnFile([gagnant({ contenu: c })], { fichier, dossierImages: join(d, "img"), lire: async () => ({ ok: true, arrayBuffer: async () => jpeg }) });
   let vu;
   const appel = async (a) => { vu = a; return { resultat: { ...classement, slides: [{ n: 1, description: "Titre sur fond blanc." }, { n: 2, description: "Première méthode." }] } }; };
-  const r = await ecrireFichesEnAttente({ fichier, dossierImages: join(d, "img"), dossierCache: join(d, "cache"), archive: join(d, "gagnants.jsonl"), racine: join(d, "savoir"), grille, grilleFine, familles: {}, log: () => {}, appel });
+  const r = await ecrireFichesEnAttente({ fichier, dossierImages: join(d, "img"), dossierCache: join(d, "cache"), dossierMatieres: join(d, "matieres"), archive: join(d, "gagnants.jsonl"), racine: join(d, "savoir"), grille, grilleFine, familles: {}, log: () => {}, appel });
   assert.deepEqual(vu.outils, ["Read"]);
   assert.match(vu.consigne, /01\.jpg, 02\.jpg/);
   const f = lireFiche(readFileSync(r.ecrites[0], "utf8"));
@@ -87,7 +90,7 @@ test("vidéo sans parole : le déroulé décrit ses plans, à leur seconde", asy
   await mettreEnFile([gagnant({ contenu: contenu({ sousTitres: null }), plans })], { fichier, dossierImages: join(d, "img"), lire: reponse("") });
   let vu;
   const appel = async (a) => { vu = a; return { resultat: { ...classement, slides: [{ n: 1, description: "Un cahier ouvert." }, { n: 2, description: "Le texte change." }, { n: 9, description: "Hors liste." }] } }; };
-  const r = await ecrireFichesEnAttente({ fichier, dossierImages: join(d, "img"), dossierCache: join(d, "cache"), archive: join(d, "gagnants.jsonl"), racine: join(d, "savoir"), grille, grilleFine, familles: {}, log: () => {}, appel });
+  const r = await ecrireFichesEnAttente({ fichier, dossierImages: join(d, "img"), dossierCache: join(d, "cache"), dossierMatieres: join(d, "matieres"), archive: join(d, "gagnants.jsonl"), racine: join(d, "savoir"), grille, grilleFine, familles: {}, log: () => {}, appel });
   assert.match(vu.consigne, /plan-01\.jpg, plan-02\.jpg/);
   assert.equal(lireFiche(readFileSync(r.ecrites[0], "utf8")).sections["Déroulé"], "- 0 s : Un cahier ouvert.\n- 4,3 s : Le texte change.");
 });
@@ -95,7 +98,7 @@ test("vidéo sans parole : le déroulé décrit ses plans, à leur seconde", asy
 test("file à trois temps : sans matière payante, le gagnant attend ; complété, il a sa fiche et entre dans l'archive", async () => {
   const d = dossier();
   const o = { fichier: join(d, "file.json"), dossierImages: join(d, "img") };
-  const base = { ...o, dossierCache: join(d, "cache"), archive: join(d, "g.jsonl"), racine: join(d, "savoir"), grille, grilleFine, familles: {}, log: () => {} };
+  const base = { ...o, dossierCache: join(d, "cache"), dossierMatieres: join(d, "matieres"), archive: join(d, "g.jsonl"), racine: join(d, "savoir"), grille, grilleFine, familles: {}, log: () => {} };
   const { commentaires: _payants, ...sans } = gagnant();
   await mettreEnFile([sans, { ...sans, id: "43", le: "2026-12-13T07:00:00.000Z", contenu: contenu({ id: "43" }) }], { ...o, lire: reponse(VTT) });
   assert.deepEqual(incompletes(o.fichier).map((m) => m.id), ["43", "42"]); // les plus anciens d'abord
@@ -110,7 +113,7 @@ test("file à trois temps : sans matière payante, le gagnant attend ; complét�
 test("incertaine : le second tri, sur le contenu complet, donne sa cible à la fiche ou l'écarte", async () => {
   const d = dossier();
   const o = { fichier: join(d, "file.json"), dossierImages: join(d, "img") };
-  const base = { ...o, dossierCache: join(d, "cache"), archive: join(d, "g.jsonl"), racine: join(d, "savoir"), grille, grilleFine, familles: {}, log: () => {} };
+  const base = { ...o, dossierCache: join(d, "cache"), dossierMatieres: join(d, "matieres"), archive: join(d, "g.jsonl"), racine: join(d, "savoir"), grille, grilleFine, familles: {}, log: () => {} };
   const appelTri = (cible, langue) => { const vus = []; return { vus, appel: async (a) => { if (a.schema.properties.resultats) { vus.push(a.consigne); return { resultat: { resultats: [{ n: 1, cible, langue }] } }; } return { resultat: a.schema.properties.etapes ? etapes : classement }; } }; };
   await mettreEnFile([gagnant({ cible: "incertaine" })], { ...o, lire: reponse(VTT) });
   const oui = appelTri("lecteurs", "en");
@@ -124,4 +127,88 @@ test("incertaine : le second tri, sur le contenu complet, donne sa cible à la f
     const x = await ecrireFichesEnAttente({ ...base, appel: appelTri(cible, langue).appel });
     assert.deepEqual([x.ecrites.length, x.ecartes.length, Object.keys(lireFile(o.fichier)).length], [0, 1, 0]);
   }
+});
+
+test("accroche : première phrase quand Whisper rend un segment de plusieurs phrases ; sinon tout le début", () => {
+  const long = (text) => accroche([{ start: 0, end: 30, text }]);
+  assert.equal(long("Aujourd'hui, 4 techniques pour reprendre ton année. Si depuis la rentrée tu te dis « demain »,  le problème est ailleurs. Donc, commence."), "Aujourd'hui, 4 techniques pour reprendre ton année.");
+  assert.equal(long("Stop ! Tu révises très mal. Voilà pourquoi."), "Stop ! Tu révises très mal.");
+  assert.equal(long("Gagne 2.5 points au bac sans rien relire. Comment ?"), "Gagne 2.5 points au bac sans rien relire.");
+  assert.ok(long("mot ".repeat(200)).length <= 200);
+  assert.equal(accroche([{ start: 0, end: 2, text: "Tu lis." }, { start: 2, end: 4, text: "Tu oublies." }, { start: 4, end: 6, text: "Voilà." }]), "Tu lis. Tu oublies.");
+  assert.equal(accroche([]), null);
+});
+
+test("classement : sous-titres incrustés et légende ne comptent ni pour la couverture ni pour le chiffre du hook", () => {
+  const s = consigneClassement(grilleFine, false);
+  assert.match(s, /chiffre_hook : .*couverture ou l'accroche parlée seulement/);
+  assert.match(s, /Ignore les sous-titres incrustés/);
+  assert.match(demandeClassement({ contenu: contenu(), langue: "fr", transcription: lireVtt(VTT) }, []), /Accroche parlée : tu révises sûrement très mal voilà/);
+});
+
+/** Environnement d'écriture jetable, avec un canal simulé qui compte ses appels. */
+function atelier() {
+  const d = dossier();
+  const o = { fichier: join(d, "file.json"), dossierImages: join(d, "img") };
+  const appels = { classement: 0, deroule: 0 };
+  const etat = { classement, etapes };
+  const appel = async ({ schema }) => { const deroule = Boolean(schema.properties.etapes); appels[deroule ? "deroule" : "classement"]++; return { resultat: deroule ? etat.etapes : etat.classement }; };
+  const racine = join(d, "savoir");
+  const base = { ...o, dossierCache: join(d, "cache"), dossierMatieres: join(d, "matieres"), archive: join(d, "g.jsonl"), racine, grille, grilleFine, familles: {}, log: () => {}, appel };
+  const gagner = async (id, x = {}) => { await mettreEnFile([gagnant({ id, contenu: contenu({ id, lien: `https://www.tiktok.com/@prof/video/${id}` }), ...x })], { ...o, lire: reponse(VTT) }); return ecrireFichesEnAttente(base); };
+  return { d, base, appels, etat, racine, gagner };
+}
+
+test("série : le troisième gagnant d'une même recette rejoint une fiche série, sans déroulé", async () => {
+  const a = atelier();
+  await a.gagner("1");
+  await a.gagner("2");
+  const r = await a.gagner("3");
+  assert.deepEqual([r.ecrites.length, r.enSerie.length, a.appels.deroule], [0, 1, 2], JSON.stringify(r.echecs));
+  const s = lireFiche(readFileSync(r.enSerie[0], "utf8"));
+  assert.deepEqual([s.donnees.type, s.donnees.fiches, s.donnees.contenus.map((c) => c.id)], ["serie", ["tiktok-1", "tiktok-2"], ["tiktok-3"]]);
+  assert.match(s.corps, /\[tiktok-1\]\(tiktok-1\.md\)/);
+  assert.match(readFileSync(join(a.racine, "domaines", "apprentissage", "etudiants", "index.md"), "utf8"), /série de 1 \| ×9,0/);
+
+  // Le suivant s'y ajoute ; une autre cible, une autre recette ou une étiquette « autre » gardent leur propre fiche.
+  assert.equal((await a.gagner("4", { jugement: { ...gagnant().jugement, ratio: 6 } })).enSerie.length, 1);
+  assert.equal((await a.gagner("5", { cible: "langues" })).ecrites.length, 1);
+  a.etat.classement = { ...classement, structure: "autre" };
+  for (const id of ["6", "7", "8"]) assert.equal((await a.gagner(id)).ecrites.length, 1);
+
+  // Revu plus tard, un contenu de la série y met ses chiffres à jour.
+  const chemin = fichesExistantes(a.racine).get("3");
+  assert.equal(chemin, r.enSerie[0]);
+  ajouterReleveFiche(chemin, contenu({ id: "3", metriques: { ...contenu().metriques, vues: 120000 } }), "2026-12-18T07:00:00.000Z", a.racine);
+  const revue = lireFiche(readFileSync(chemin, "utf8"));
+  assert.deepEqual(revue.donnees.contenus.map((c) => c.releves.map((x) => x.vues)), [[90000, 120000], [90000]]);
+  assert.match(revue.corps, /de ×6,0 à ×9,0/);
+  cpSync(join(RACINE_STUDIO, "savoir", "domaines", "apprentissage", "grille.yaml"), join(a.racine, "domaines", "apprentissage", "grille.yaml"));
+  assert.deepEqual(verifier(a.racine).filter((e) => !/famille de/.test(e.ecart)), []);
+});
+
+test("refaire : une fiche se réécrit depuis sa matière, sans appel si rien n'a changé, relevés gardés", async () => {
+  const a = atelier();
+  const chemin = (await a.gagner("1")).ecrites[0];
+  const avant = readFileSync(chemin, "utf8");
+  assert.equal(lireFiche(avant).donnees.legende, "Réviser #revision");
+  ajouterReleveFiche(chemin, contenu({ id: "1", metriques: { ...contenu().metriques, vues: 120000 } }), "2026-12-18T07:00:00.000Z", a.racine);
+  const { grille: g, grilleFine: gf, familles, racine, dossierMatieres, dossierImages, dossierCache, appel, log } = a.base;
+  const o = { grilles: { grille: g, grilleFine: gf, familles }, racine, dossierMatieres, dossierImages, dossierCache, appel, log, dataDir: a.d };
+  assert.deepEqual((await refaireFiches({ ...o, choix: { ids: ["tiktok-1"] } })).refaites, ["tiktok-1"]);
+  assert.deepEqual(a.appels, { classement: 1, deroule: 1 });
+  assert.equal(lireFiche(readFileSync(chemin, "utf8")).corps, lireFiche(avant).corps);
+
+  // Une grille dont la consigne change fait relire la matière ; la cible et les relevés restent.
+  a.etat.classement = { ...classement, texte_couverture: "RÉVISER MIEUX" };
+  o.grilles.grilleFine = { ...gf, traits: { ...gf.traits, adresse_tu: { desc: "nouvelle définition" } } };
+  await refaireFiches({ ...o, choix: { depuis: "2026-12-01" } });
+  const f = lireFiche(readFileSync(chemin, "utf8")).donnees;
+  assert.deepEqual([a.appels.classement, f.couverture, f.cible, f.releves.length], [2, "RÉVISER MIEUX", "etudiants", 2]);
+
+  // Sans matière sur le disque, la fiche reste telle quelle et elle est signalée.
+  const sans = await refaireFiches({ ...o, dossierMatieres: join(a.d, "vide"), choix: { tout: true } });
+  assert.deepEqual([sans.refaites, sans.sansMatiere], [[], ["tiktok-1"]]);
+  await assert.rejects(refaireFiches({ ...o, choix: {} }), /préciser/);
+  await assert.rejects(refaireFiches({ ...o, choix: { ids: ["99"] } }), /aucune fiche pour : 99/);
 });

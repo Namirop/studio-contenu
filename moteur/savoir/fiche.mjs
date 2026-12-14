@@ -11,6 +11,7 @@ import { z } from "zod";
 export const EN_TETE = "# Généré par moteur/savoir — ne pas modifier à la main";
 
 export const SECTIONS_CONTENU = ["Pourquoi il gagne", "Déroulé", "Ce qu'on en tire", "Paroles de spectateurs"];
+export const SECTIONS_SERIE = ["La recette", "Relevés"];
 
 /** Champs qui n'entrent jamais dans savoir/ : stats de nos posts, coûts, champs du registre des posts. */
 export const CHAMPS_INTERDITS = ["vues_nous", "cout", "cout_usd", "canal", "cadre", "position_produit", "entonnoir", "inscriptions", "essais"];
@@ -21,9 +22,18 @@ const releve = z.strictObject({
   enregistrements: z.number().int().min(0), abonnes: z.number().int().min(0).nullable(),
 });
 
+const gagnant = z.strictObject({
+  type: z.enum(["portee", "utilite"]),
+  statut: z.enum(["confirme", "en_train_de_percer"]),
+  ratio: z.number().positive(),
+  base: z.number().int().positive(),
+  critere: z.literal(3),
+});
+const idContenu = z.string().regex(/^[a-z]+-\d+$/);
+
 export const SchemaContenu = z.strictObject({
   type: z.literal("contenu"),
-  id: z.string().regex(/^[a-z]+-\d+$/),
+  id: idContenu,
   plateforme: z.enum(["tiktok", "instagram"]),
   format: z.enum(["video", "carrousel"]),
   url: z.url(),
@@ -33,13 +43,7 @@ export const SchemaContenu = z.strictObject({
   cible: z.string().min(1),
   publie_le: date,
   vu_le: date,
-  gagnant: z.strictObject({
-    type: z.enum(["portee", "utilite"]),
-    statut: z.enum(["confirme", "en_train_de_percer"]),
-    ratio: z.number().positive(),
-    base: z.number().int().positive(),
-    critere: z.literal(3),
-  }),
+  gagnant,
   releves: z.array(releve).min(1),
   patterns: z.strictObject({
     hook: z.string().nullable(),
@@ -56,9 +60,35 @@ export const SchemaContenu = z.strictObject({
   duree_s: z.number().positive().nullable().optional(),
   slides: z.number().int().positive().nullable().optional(),
   couverture: z.string().nullable().optional(),
+  legende: z.string().nullable().optional(),
   decouvert_par: z.enum(["grosse-passe", "mot-cle", "hashtag", "compte-suivi", "carrousels"]),
   empreinte: z.string().regex(/^[0-9a-f]{16}$/),
 });
+
+/** Fiche « série » : les gagnants d'une recette déjà décrite par assez de fiches détaillées (savoir/serie.mjs). */
+export const SchemaSerie = z.strictObject({
+  type: z.literal("serie"),
+  id: z.string().regex(/^serie-[a-z0-9-]+$/),
+  plateforme: z.enum(["tiktok", "instagram"]),
+  createur: z.string().min(1),
+  langue: z.string().regex(/^[a-z]{2}$/),
+  domaine: z.string().min(1),
+  cible: z.string().min(1),
+  publie_le: date,
+  vu_le: date,
+  patterns: z.strictObject({ hook: z.string().nullable(), structure: z.string().nullable() }),
+  etiquettes: z.strictObject({ hook: z.string(), structure: z.string() }),
+  fiches: z.array(idContenu).min(1),
+  contenus: z.array(z.strictObject({
+    id: idContenu, url: z.url(), format: z.enum(["video", "carrousel"]), publie_le: date, vu_le: date, gagnant,
+    releves: z.array(releve).min(1), hook: z.string().nullable(), couverture: z.string().nullable(),
+  })).min(1),
+  empreinte: z.string().regex(/^[0-9a-f]{16}$/),
+});
+
+/** Schéma et sections obligatoires d'une fiche, selon son type. */
+export const schemaDe = (donnees) => (donnees?.type === "serie" ? SchemaSerie : SchemaContenu);
+export const sectionsDe = (donnees) => (donnees?.type === "serie" ? SECTIONS_SERIE : SECTIONS_CONTENU);
 
 /** Empreinte du corps (16 premiers caractères du SHA-256, fins de ligne normalisées). */
 export const empreinte = (corps) => createHash("sha256").update(corps.replace(/\r\n/g, "\n").trim()).digest("hex").slice(0, 16);
