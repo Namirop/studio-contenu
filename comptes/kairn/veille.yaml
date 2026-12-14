@@ -162,6 +162,8 @@ decouverte:
       actif, palais de la mémoire et autres techniques de mémorisation, comment marche la mémoire, pourquoi on oublie.
       Dès que la vidéo s'adresse à un public précis, elle va chez lui : cours et examens, « etudiants » ; mots d'une
       langue étrangère, « langues » ; livres et podcasts, « lecteurs » ; posts enregistrés et tutos, « enregistreurs ».
+      Une technique de mémorisation générale reste ici même sous #culturegenerale, et même si la vidéo montre une
+      appli de fiches : c'est le sujet qui compte.
       La mémoire d'un téléphone ou d'une IA, les souvenirs, les troubles et maladies n'en sont pas.
     etudiants: >-
       des élèves et étudiants qui révisent ou apprennent pour leurs cours : méthodes de révision, fiches,
@@ -170,8 +172,8 @@ decouverte:
       d'examen va dans « memoire ». Une astuce d'IA sans lien avec un cours n'en est pas.
     culture-g: >-
       des curieux qui testent ou enrichissent leur culture générale : quiz, questions de culture, listes de
-      choses à savoir, listes de chaînes YouTube ou de podcasts pour se cultiver, vidéos qui se présentent comme de la
-      culture générale (#culturegenerale). Une anecdote isolée de vulgarisation sur un métier ou un domaine précis
+      choses à savoir, listes de chaînes YouTube ou de podcasts pour se cultiver, vidéos dont le propos est la
+      culture générale. Le seul #culturegenerale n'en fait pas : une méthode pour mémoriser va dans « memoire ». Une anecdote isolée de vulgarisation sur un métier ou un domaine précis
       (bâtiment, bricolage, insectes, ingénierie) n'en est pas : « aucune ».
 
 # Commande quotidienne (moteur/veille.mjs quotidien, PLAN-2026-12 §6.5 et §6.6). Montants en dollars, estimés au prix

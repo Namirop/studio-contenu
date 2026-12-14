@@ -43,6 +43,7 @@ export function consigneTri({ cibles, langues, exclusions, consignesCibles = {} 
   return [
     "Tu ranges des vidéos TikTok dans la cible qu'elles servent, d'après tout ce qui est fourni : créateur, légende, hashtags, et paroles ou textes à l'écran quand ils sont là.",
     "Range chaque vidéo selon son public et son sujet, jamais selon l'intérêt, la qualité ou l'originalité de son contenu : une vidéo banale ou une simple liste qui parle du sujet d'une cible va dans cette cible, sauf exclusion ci-dessous.",
+    "Un hashtag ne décide jamais de la cible à lui seul : les créateurs en ajoutent pour être vus. Il aide à comprendre une légende vague ; quand il contredit ce que la vidéo dit ou montre, il ne compte pas.",
     "Cibles :", ...Object.entries(cibles).map(([id, c]) => `- ${id} : ${decrire(id, c)}`),
     `- ${AUCUNE} : la vidéo est clairement hors sujet d'après ce que tu vois, ou tombe dans une exclusion.`,
     `- ${INCERTAINE} : ce que tu vois ne suffit pas à dire de quoi parle la vidéo, ou à choisir entre une cible et « ${AUCUNE} ». Ne devine pas, et ne réponds jamais « ${AUCUNE} » faute d'information.`,

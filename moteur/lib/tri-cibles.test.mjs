@@ -19,6 +19,7 @@ test("consigne : cibles du compte, « incertaine » faute d'information, jamais 
   assert.match(c, /ignore les paroles et juge sur la légende/);
   assert.match(c, /\(fr, en ou autre\)/);
   assert.match(c, /selon son public et son sujet, jamais selon l'intérêt/);
+  assert.match(c, /Un hashtag ne décide jamais de la cible à lui seul/);
 });
 
 test("le modèle voit la légende jusqu'à 2 000 caractères, les hashtags et 1 500 caractères de paroles", () => {
