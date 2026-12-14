@@ -6,10 +6,11 @@ role: Index du domaine apprentissage (régénéré par moteur/savoir/index.mjs, 
 
 | Cible | Fiches | Dernière vue | Index |
 |---|--:|---|---|
-| culture-g | 27 | 2026-12-13 | [index](culture-g/index.md) |
+| culture-g | 26 | 2026-09-30 | [index](culture-g/index.md) |
 | enregistreurs | 1 | 2026-09-30 | [index](enregistreurs/index.md) |
 | etudiants | 43 | 2026-12-13 | [index](etudiants/index.md) |
 | langues | 61 | 2026-12-13 | [index](langues/index.md) |
+| memoire | 1 | 2026-12-13 | [index](memoire/index.md) |
 
 Familles de hook les plus représentées : `promesse` 37 · `question` 23 · `defi` 21 · `etiquette` 20 · `contradiction` 18 · `recit` 13.
 

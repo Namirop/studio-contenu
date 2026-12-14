@@ -27,7 +27,6 @@ role: Index des fiches apprentissage / culture-g (régénéré par moteur/savoir
 | 2026-08-03 | florian_richrd | portée | ×11,2 | contradiction | Ça, c'est une île d'un kilomètre carré perdue dans l'océan Indien. 80 | [tiktok-7669865767558532385](tiktok-7669865767558532385.md) |
 | 2026-07-22 | florian_richrd | portée | ×25,7 | defi | Toutes les réponses commencent par la lettre M. Si t'as plus de 7/10, | [tiktok-7665409217116884257](tiktok-7665409217116884257.md) |
 | 2026-07-17 | florian_richrd | portée | ×7,7 | defi | Devinelepaysenmoinsde10indices,c'estparti!Premier | [tiktok-7663553691248643361](tiktok-7663553691248643361.md) |
-| 2026-07-16 | robin.stud | portée | ×6,1 | promesse | aujourd'hui je vais te donner 4 techniques pour hacker ta mémoire tellement fac… | [tiktok-7663146856725105953](tiktok-7663146856725105953.md) |
 | 2026-07-15 | florian_richrd | portée | ×23,3 | defi | Toutes les réponses commencent par la lettre L. Si t'as plus de 7 sur 10, | [tiktok-7662798680365305120](tiktok-7662798680365305120.md) |
 | 2026-06-26 | zebroloss_yt | portée | ×10,0 | contradiction | Regarde ça. Ça, c'est l'impact où se serait écrasé l'astéroïde | [tiktok-7655800948530416928](tiktok-7655800948530416928.md) |
 | 2026-06-24 | florian_richrd | portée | ×5,8 | defi | TouteslesréponsescommencentparlalettreJ.Sit'asplusde7sur10, | [tiktok-7655027209769471265](tiktok-7655027209769471265.md) |
