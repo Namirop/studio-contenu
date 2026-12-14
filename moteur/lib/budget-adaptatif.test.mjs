@@ -100,10 +100,10 @@ test("répartition : socle, puis bases des créateurs en attente, puis d'autres 
   proche(fini.inutilise, 2 - 0.142);
 });
 
-test("crédit d'un compte : le plus petit du plafond et du crédit mensuel, date de fin de cycle", () => {
+test("crédit d'un compte : son plafond d'usage (10 $ pour l'un d'eux), date de fin de cycle", () => {
   const moi = { username: "x", plan: { maxMonthlyUsageUsd: 10, monthlyUsageCreditsUsd: 5 } };
   const limites = { limits: { maxMonthlyUsageUsd: 10 }, current: { monthlyUsageUsd: 0.4 }, monthlyUsageCycle: { endAt: fin(3) } };
-  assert.deepEqual(lireCredit(moi, limites), { compte: "x", utilise: 0.4, limite: 5, reste: 4.6, fin: fin(3) });
+  assert.deepEqual(lireCredit(moi, limites), { compte: "x", utilise: 0.4, limite: 10, reste: 9.6, fin: fin(3) });
   assert.equal(lireCredit(moi, undefined).reste, null);
   assert.equal(lireCredit(undefined, undefined).compte, null);
 });

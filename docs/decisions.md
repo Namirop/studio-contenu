@@ -86,4 +86,6 @@ le message de commit ou le document cité.
   fixes sur les seules clés pas encore renouvelées, qui laissait dormir près d'un tiers du budget.
 - 2026-12-13 — Enregistreurs : « je consomme du contenu pour apprendre et je n'en retiens rien », « tutorial hell »
   compris, et plus seulement « j'enregistre sans revoir ». Une astuce d'IA sans lien avec la mémorisation reste « aucune ».
+- 2026-12-14 — Budget adaptatif activé par Romain. La clé Apify 8 compte pour 10 $ par mois, les autres pour 5 $.
+- 2026-12-14 — @rass.ducation suivi : premier compte promu par la découverte (3 gagnants, 100 % dans le domaine).
 - 2026-12-14 — Fiches commitées et poussées seules sur `main` ; jamais avec le commit d'une autre session.

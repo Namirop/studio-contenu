@@ -121,7 +121,7 @@ tiktok:
     - "répétition espacée"
   # Mots-clés les plus productifs, avec leur propre volume par recherche.
   volumes_specifiques: {"apprendre l'anglais vocabulaire": 40, "méthode de révision": 40}
-  comptes: ["robin.stud", "farida_autrice", "appinglish", "hola_en_francais", "betheone00", "mrmalalenglish", "erina..smr", "tresor.english"]
+  comptes: ["robin.stud", "farida_autrice", "appinglish", "hola_en_francais", "betheone00", "mrmalalenglish", "erina..smr", "tresor.english", "rass.ducation"]
 
 # Découverte par mots-clés (moteur/outils/banc-motscles.mjs trier) : consigne de tri par cible, qui remplace
 # son public dans la consigne du modèle. Écrite d'après les validations de Romain
@@ -183,7 +183,7 @@ quotidien:
     # ce qu'un bug peut dépenser au pire en un passage. Le budget paie d'abord `socle`, puis les bases (avec
     # `fiche_par_base_usd` de matière), puis d'autres sondes.
     adaptatif:
-      actif: false
+      actif: true
       marge_par_cle_usd: 0.50
       plafond_jour_usd: 2.00
       fiche_par_base_usd: 0.03
