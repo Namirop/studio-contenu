@@ -193,6 +193,28 @@ cibles:
     hashtags:
       fr: { toujours: [], suggestions: ["#culturegenerale", "#lesaviezvous", "#anecdote"] }
       en: { toujours: [], suggestions: ["#didyouknow", "#funfacts", "#trivia"] }
+  # Observation : techniques de mémorisation générales, sans public précis. Pas de publication, mais la découverte la
+  # traite au rang des cibles en test (`priorite_veille`) : c'est le sujet même de l'app.
+  memoire:
+    statut: observation
+    priorite_veille: true
+    geste:
+      fr: vouloir mieux retenir, en général, et chercher comment marche la mémoire
+      en: wanting a better memory and looking up how it works
+    public:
+      fr: ceux qui s'intéressent à la mémoire et aux techniques pour retenir (répétition espacée, rappel actif), quel que soit le sujet
+      en: people into memory and how to remember things (spaced repetition, active recall), whatever they're learning
+    promesse:
+      fr: Colle ce que tu veux retenir. kairn te le repose juste avant que tu l'oublies.
+      en: Paste what you want to remember. kairn asks you again right before you forget it.
+    voix:
+      fr:
+        lecteur: curieux de la mémoire qui veut des techniques pour retenir, sans examen ni langue en tête
+      en:
+        lecteur: someone curious about memory who wants techniques that stick, with no test or language in mind
+    hashtags:
+      fr: { toujours: [], suggestions: ["#memoire", "#memorisation", "#cerveau"] }
+      en: { toujours: [], suggestions: ["#memory", "#brain", "#learning"] }
 formats: [carrousel, video]
 cadres:
   4-erreurs: liste de 4 erreurs, mythes ou idées reçues ; couverture = promesse sans la réponse

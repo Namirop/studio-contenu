@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { ajouterPropositions, bilanMarkdown, casesOuvertes, filtrerPropositions, hebdoDu, motsSansGagnant, semaineIso } from "./hebdo.mjs";
+import { ajouterPropositions, bilanMarkdown, bilanSecondAvis, casesOuvertes, filtrerPropositions, hebdoDu, motsSansGagnant, semaineIso } from "./hebdo.mjs";
 
 const maintenant = Date.parse("2026-12-28T07:00:00Z");
 const il = (j) => new Date(maintenant - j * 86_400_000).toISOString();
@@ -30,6 +30,8 @@ test("propositions : case ouverte, requête nouvelle, mots présents dans la mat
   const gagnants = [{ langue: "fr", cible: "langues", texte: "Les faux-amis en anglais, phrases utiles", hashtags: ["fauxamis"], commentaires: ["mes élèves adorent"] }, { langue: "fr", cible: "enregistreurs", texte: "vidéos sauvegardées" }];
   const cases = casesOuvertes(etat, { enregistreurs: { max: 3 } });
   assert.deepEqual([...cases], ["fr|langues", "fr|lecteurs"]);
+  // Une cible prioritaire neuve s'ouvre sans mot-clé ; la surveillance seule reste fermée.
+  assert.deepEqual([...casesOuvertes(etat, { enregistreurs: { max: 3 } }, { prioritaires: ["memoire", "enregistreurs"], langues: ["fr", "en"] })], ["fr|langues", "fr|lecteurs", "fr|memoire", "en|memoire"]);
   const p = (requete, o = {}) => ({ langue: "fr", cible: "langues", requete, type: "motcle", raison: "r", ...o });
   const r = filtrerPropositions([
     p("faux amis anglais"), p("#fauxamis", { type: "hashtag" }), p("Vocabulaire Anglais"), p("grammaire allemande"), p("exclu anglais"),
@@ -50,6 +52,11 @@ test("bilan : dépenses par poste, ligne des mots-clés sans gagnant, ou pas enc
   const avec = bilanMarkdown({ ...base, etat, sansGagnant: [], modeles: [m], aRevoir: [{ createur: "x", lien: "https://t/1", cible: "incertaine" }] });
   assert.match(avec, /\| tri \| claude-cli \| claude-haiku-4-5 \| 70 \| 1 \| 50 min \| 2,10 \$ \| 9,00 \$ \| 0,00 \$ \|/);
   assert.match(avec, /Sans cible après lecture complète, donc sans fiche : \[@x\]/);
+  assert.match(avec, /Second avis sur « aucune » : aucune vidéo relue/);
+  const tris = [{ id: "1", relu: true, cible: "aucune" }, { id: "2", relu: true, cible: "memoire", createur: "@y", lien: "l2" }, { id: "2", relu: true, cible: "memoire", createur: "@y", lien: "l2" }, { id: "3", cible: "langues" }];
+  const secondAvis = bilanSecondAvis(tris, [{ id: "2" }]);
+  assert.deepEqual([secondAvis.relus, secondAvis.repeches.length, secondAvis.gagnants], [2, 1, 1]);
+  assert.match(bilanMarkdown({ ...base, etat, sansGagnant: [], secondAvis }), /2 vidéos au-dessus du plancher relues, 1 repêchées \(memoire 1\), dont 1 devenues gagnantes\.\n\n- memoire : \[@y\]\(l2\)/);
   const jeune = { mots: { a: mot({ requete: "jeune", sondes: [{ le: il(3) }] }) } };
   assert.match(bilanMarkdown({ ...base, etat: jeune, sansGagnant: [] }), /pas encore mesurable/);
 });

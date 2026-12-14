@@ -1,7 +1,8 @@
 {
   "_lire": "Une ligne par tâche : le canal et le modèle. Lu par lib/modeles.mjs, seul point d'entrée des modèles. Canaux : claude-cli (claude -p, abonnement, 0 $), api-anthropic (payant, ANTHROPIC_API_KEY), openrouter (payant, MOTEUR_OPENROUTER_API_KEY). Changer de canal = changer la ligne ; aucun canal n'en remplace un autre tout seul. « appelant » : le modèle est choisi par l'appelant (comparaisons de candidats du banc).",
   "taches": {
-    "tri": { "canal": "claude-cli", "modele": "claude-haiku-4-5" },
+    "tri": { "canal": "claude-cli", "modele": "claude-haiku-5-5" },
+    "tri-second-avis": { "canal": "claude-cli", "modele": "claude-sonnet-5-5" },
     "fiche-classement": { "canal": "claude-cli", "modele": "claude-sonnet-5" },
     "fiche-deroule": { "canal": "claude-cli", "modele": "claude-sonnet-5" },
     "hebdo": { "canal": "claude-cli", "modele": "claude-sonnet-5" },

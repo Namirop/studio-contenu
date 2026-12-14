@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { hashtagsCible, listesFermees, lireCompte, validerCompte } from "./compte.mjs";
+import { ciblesPrioritaires, hashtagsCible, listesFermees, lireCompte, validerCompte } from "./compte.mjs";
 
 test("compte kairn : 4 canaux, 3 cibles en test + etudiants pour l'historique", () => {
   const c = lireCompte("kairn");
@@ -64,5 +64,8 @@ test("cible en observation : lue par le compte, absente des listes du registre d
   const c = lire("kairn");
   assert.equal(c.cibles["culture-g"].statut, "observation");
   assert.ok(!listes(c).cibles.includes("culture-g"));
+  // « memoire » ne se publie pas, mais la veille la sert au rang des cibles en test.
+  assert.ok(!listes(c).cibles.includes("memoire"));
+  assert.deepEqual([...ciblesPrioritaires(c)].sort(), ["enregistreurs", "langues", "lecteurs", "memoire"]);
   assert.ok(listes(c).cibles.includes("langues"));
 });

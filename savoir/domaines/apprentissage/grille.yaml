@@ -77,7 +77,7 @@ cibles_par_sous_niche:
   langues: langues
   lecture: lecteurs
   revision: etudiants
-  memoire: etudiants
+  memoire: memoire
   autoformation: enregistreurs
   adjacent_productivite: enregistreurs
   culture_g: culture-g

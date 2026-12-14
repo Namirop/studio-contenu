@@ -29,3 +29,8 @@ role: Une ligne par reste à faire hors du plan de décembre ; une ligne supprim
     (`moteur/lib/rapport.mjs`, `repartir`) : regrouper les pages d'une même marque.
 - `kairn/polices/` reste dans `kairn/` : `montage/planche-rendu.py` le lit en dur. Il rejoint
   `donnees/medias/` avec le montage (étape H, lot 4).
+- **Entre le 24 et le 29/12/2026** — Mesurer le tri sur des vidéos neuves : tirer 30 vidéos des vrais passages de la
+  découverte dans `donnees/brut/tiktok/tris.jsonl` (0 $, déjà collectées), dont 8 à 10 « aucune » et toutes les
+  repêchées (`relu`), une ligne par créateur au plus ; tableau par `moteur/outils/tableur-banc.py` pour Romain, puis
+  accord global, par cible et sur les « aucune ». Les 125 vidéos déjà jugées ont servi à écrire les règles : elles ne
+  mesurent plus rien.

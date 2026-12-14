@@ -125,7 +125,8 @@ tiktok:
 
 # Découverte par mots-clés (moteur/outils/banc-motscles.mjs trier) : consigne de tri par cible, qui remplace
 # son public dans la consigne du modèle. Écrite d'après les validations de Romain
-# (60 résultats le 11/12/2026, 30 le 12/12/2026).
+# (60 résultats le 11/12/2026, 30 le 12/12/2026, 35 le 14/12/2026). La règle de fond, public et sujet mais jamais
+# intérêt, est dans la consigne commune (moteur/lib/tri-cibles.mjs).
 decouverte:
   # Mot-clé actif : part de ses résultats dans la cible visée, et créateurs jamais vus parmi ces résultats
   # (décision de Romain du 11/12/2026 : pas de condition d'âge, la recherche rend surtout des vidéos anciennes).
@@ -147,22 +148,31 @@ decouverte:
       sous #studytok ou #studytips : c'est la lecture qui compte, pas le statut d'étudiant. Un extrait de podcast
       sur un autre sujet (deuil, religion, faits divers) n'en est pas : « aucune ».
     enregistreurs: >-
-      des gens qui consomment du contenu pour apprendre et n'en retiennent rien. En sont : les posts, vidéos et captures
-      enregistrés (favoris, sauvegardes) puis jamais rouverts, même dit sur le ton de la blague ; les tutos enchaînés
-      sans rien savoir refaire (« tutorial hell »), quel que soit le sujet appris ; les formations en ligne suivies puis
-      oubliées ; apprendre avec ChatGPT ou une autre IA, seulement si la vidéo parle de retenir ce qu'on apprend. N'en
-      sont pas, « aucune » : un prompt, une astuce ou un outil d'IA qui ne parle pas de retenir ; la mémoire ou le
-      second cerveau d'un assistant (c'est l'outil qui se souvient, pas la personne) ; une démo d'outil de notes ; une
-      pub de cours ou de certification en ligne ; une leçon de code ; un réglage de l'application (vider l'historique,
-      retrouver une vidéo vue, libérer de la place).
+      des gens qui enregistrent ou consomment du contenu pour apprendre et n'en retiennent rien. En sont : les posts,
+      vidéos et captures enregistrés (favoris, sauvegardes) puis jamais rouverts, même dit sur le ton de la blague ;
+      comment retrouver une vidéo enregistrée, aimée ou déjà vue ; les tutos enchaînés sans rien savoir refaire
+      (« tutorial hell »), quel que soit le sujet appris ; les formations en ligne suivies puis oubliées ; apprendre avec
+      ChatGPT ou une autre IA, seulement si la vidéo parle de retenir ce qu'on apprend. N'en sont pas, « aucune » : un
+      prompt, une astuce ou un outil d'IA qui ne parle pas de retenir ; la mémoire ou le second cerveau d'un assistant
+      (c'est l'outil qui se souvient, pas la personne) ; une démo d'outil de notes ; une pub de cours ou de certification
+      en ligne ; une leçon de code ; une astuce d'application sans lien avec ce qu'on enregistre ou regarde pour le revoir
+      (vider son historique, libérer de la place, gagner des abonnés).
+    memoire: >-
+      des gens qui veulent mieux retenir, en général, sans public précis : répétition espacée, courbe de l'oubli, rappel
+      actif, palais de la mémoire et autres techniques de mémorisation, comment marche la mémoire, pourquoi on oublie.
+      Dès que la vidéo s'adresse à un public précis, elle va chez lui : cours et examens, « etudiants » ; mots d'une
+      langue étrangère, « langues » ; livres et podcasts, « lecteurs » ; posts enregistrés et tutos, « enregistreurs ».
+      La mémoire d'un téléphone ou d'une IA, les souvenirs, les troubles et maladies n'en sont pas.
     etudiants: >-
       des élèves et étudiants qui révisent ou apprennent pour leurs cours : méthodes de révision, fiches,
       mémorisation des cours, prise de notes en cours, organisation des études, IA utilisée pour étudier.
-      Prendre des notes de lecture n'en est pas : « lecteurs ». Une astuce d'IA sans lien avec un cours n'en est pas.
+      Prendre des notes de lecture n'en est pas : « lecteurs ». Une technique de mémorisation qui ne parle ni de cours ni
+      d'examen va dans « memoire ». Une astuce d'IA sans lien avec un cours n'en est pas.
     culture-g: >-
       des curieux qui testent ou enrichissent leur culture générale : quiz, questions de culture, listes de
-      choses à savoir, vidéos qui se présentent comme de la culture générale (#culturegenerale). Une anecdote isolée de vulgarisation sur un métier ou un domaine précis (bâtiment,
-      bricolage, insectes, ingénierie) n'en est pas : « aucune ».
+      choses à savoir, listes de chaînes YouTube ou de podcasts pour se cultiver, vidéos qui se présentent comme de la
+      culture générale (#culturegenerale). Une anecdote isolée de vulgarisation sur un métier ou un domaine précis
+      (bâtiment, bricolage, insectes, ingénierie) n'en est pas : « aucune ».
 
 # Commande quotidienne (moteur/veille.mjs quotidien, PLAN-2026-12 §6.5 et §6.6). Montants en dollars, estimés au prix
 # clockworks de moteur/config.json ; le dry-run imprime le plan et son coût avant toute dépense.
