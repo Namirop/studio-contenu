@@ -6,6 +6,9 @@ role: Index des fiches apprentissage / langues (régénéré par moteur/savoir/i
 
 | Publié le | Créateur | Gagnant | Ratio | Hook | Accroche | Fiche |
 |---|---|---|--:|---|---|---|
+| 2026-11-27 | rass.ducation | portée | ×89,7 | promesse | Ces phrases vont augmenter ton anglais | [tiktok-7712762327333932294](tiktok-7712762327333932294.md) |
+| 2026-11-26 | rass.ducation | utilité | ×13,6 | promesse | Les Mots Essentiels en Anglais
+Ne plus jamais les confondre. | [tiktok-7712455323738443015](tiktok-7712455323738443015.md) |
 | 2026-09-23 | mister_dura | utilité | ×2,0 | etiquette | C'est très facile. It's a breeze. It's a breeze. | [tiktok-7688540181435010326](tiktok-7688540181435010326.md) |
 | 2026-09-23 | tulaura.b | utilité | ×2,0 | recit | Pourquoi tu mens ? | [tiktok-7688765313071975686](tiktok-7688765313071975686.md) |
 | 2026-09-20 | tulaura.b | portée | ×13,6 | promesse | Le secret pour améliorer ton anglais, c'est de mettre un peu | [tiktok-7687713359596227860](tiktok-7687713359596227860.md) |
@@ -38,6 +41,7 @@ role: Index des fiches apprentissage / langues (régénéré par moteur/savoir/i
 | 2026-07-23 | divinenks | portée | ×14,8 | etiquette | To say, c'est dire. "To tell" c | [tiktok-7665606243867692320](tiktok-7665606243867692320.md) |
 | 2026-07-20 | tulaura.b | utilité | ×1,8 | etiquette | Bonjour,t'asbiendormi?Goodmorning, | [tiktok-7664683409356131605](tiktok-7664683409356131605.md) |
 | 2026-07-16 | tulaura.b | utilité | ×1,1 | recit | Mais t'es qui toi pour me poser cette question ? ou | [tiktok-7663169904979299605](tiktok-7663169904979299605.md) |
+| 2026-07-15 | robin.stud | portée | ×10,2 | promesse | aujourd'hui je vais te donner 4 méthodes pour être 1 expert en anglais tellemen… | [tiktok-7662734033377414433](tiktok-7662734033377414433.md) |
 | 2026-07-06 | tresor.english | portée | ×20,3 | question | I'm rooting for you. Then I'm rooting for you. Don't tell anybody, but I'm root… | [tiktok-7659442867303189793](tiktok-7659442867303189793.md) |
 | 2026-07-01 | robin.stud | portée | ×8,9 | promesse | Aujourd'hui je vais te donner 4 techniques pour apprendre l'anglais depuis ton… | [tiktok-7657530666363440416](tiktok-7657530666363440416.md) |
 | 2026-06-30 | tulaura.b | portée | ×257,8 | promesse | — | [tiktok-7657238490979093780](tiktok-7657238490979093780.md) |
@@ -60,5 +64,6 @@ role: Index des fiches apprentissage / langues (régénéré par moteur/savoir/i
 | 2026-03-18 | divinenks | portée | ×6,1 | recit | the languages I speak and how I learned them all. English. | [tiktok-7618642406195383574](tiktok-7618642406195383574.md) |
 | 2026-02-08 | docteuremiazk | utilité | ×4,6 | promesse | Meriomanateestlameilleuretechniquepourparlerenfrançaisplus | [tiktok-7604559043465710870](tiktok-7604559043465710870.md) |
 | 2026-01-12 | docteuremiazk | portée | ×6,9 | promesse | C'estcommelatechniquelaplussimplepourcommenceràparlerlefrançais, | [tiktok-7594607998354476310](tiktok-7594607998354476310.md) |
+| 2025-08-03 | rass.ducation | portée | ×1522,9 | etiquette | Mots à bien connaître | [tiktok-7534305652450020664](tiktok-7534305652450020664.md) |
 | 2025-03-13 | coachenrusse | portée | ×57,8 | contradiction | France.T'appellesquelqu'unparsonprénom.EnRussie, | [tiktok-7481353122045103382](tiktok-7481353122045103382.md) |
 | 2024-09-08 | tulaura.b | portée | ×20,6 | promesse | Je te recommande 3 films et séries pour améliorer ton niveau en anglais. | [tiktok-7412344002273348870](tiktok-7412344002273348870.md) |

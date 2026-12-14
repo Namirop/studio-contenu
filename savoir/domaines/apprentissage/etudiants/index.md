@@ -6,6 +6,7 @@ role: Index des fiches apprentissage / etudiants (régénéré par moteur/savoir
 
 | Publié le | Créateur | Gagnant | Ratio | Hook | Accroche | Fiche |
 |---|---|---|--:|---|---|---|
+| 2026-11-13 | robin.stud | utilité | ×4,9 | promesse | Si tu n'as jamais rien compris aux fonctions en maths, je vais t'expliquer un t… | [tiktok-7707607584257117473](tiktok-7707607584257117473.md) |
 | 2026-09-23 | lucasmaths4 | utilité | ×1,6 | defi | A tous les élèves de 5e, c'est-à-dire les 2014 qui viennent | [tiktok-7688692842553773344](tiktok-7688692842553773344.md) |
 | 2026-09-20 | tattis.study | portée | ×25,5 | recit | Quand je suis arrivé en L1, j'avais un cours où il y avait 200 pages à apprendre | [tiktok-7687515300564127008](tiktok-7687515300564127008.md) |
 | 2026-09-20 | lucasmaths4 | portée | ×6,8 | defi | Oh les 2012, oh non mais vous êtes dans une douille | [tiktok-7687648562640899360](tiktok-7687648562640899360.md) |
@@ -15,6 +16,7 @@ role: Index des fiches apprentissage / etudiants (régénéré par moteur/savoir
 | 2026-09-16 | lucasmaths4 | utilité | ×2,6 | defi | Les évaluations nationales arrivent pour les 6e, | [tiktok-7686159710889807137](tiktok-7686159710889807137.md) |
 | 2026-09-14 | lucasmaths4 | portée | ×8,5 | defi | A tous les 2012 qui passent le brevet, il y a une info qui vient de tomber, | [tiktok-7685449979665665313](tiktok-7685449979665665313.md) |
 | 2026-09-12 | learnwithlanto | portée | ×11,9 | promesse | Je vais vous montrer comment je fais mes fiches en 5 minutes top chrono. Et oui, | [tiktok-7684685569925893409](tiktok-7684685569925893409.md) |
+| 2026-09-11 | robin.stud | utilité | ×2,9 | promesse | Aujourd'hui, je vais te présenter 4 techniques illégales pour reprendre ton ann… | [tiktok-7684253696292556064](tiktok-7684253696292556064.md) |
 | 2026-09-10 | lucasmaths4 | portée | ×20,0 | defi | Les enfants, vous êtes en classe de ? Vous voyez ? C'est le combien | [tiktok-7683932554122054945](tiktok-7683932554122054945.md) |
 | 2026-09-09 | learnwithlanto | portée | ×1104,5 | question | De 23h jusqu | [tiktok-7683538123434790177](tiktok-7683538123434790177.md) |
 | 2026-09-09 | tattis.study | portée | ×68,0 | recit | Je vous jure, quand je suis arrivé à la fac, j'ai fait des choses, mais genre t… | [tiktok-7683554027937828128](tiktok-7683554027937828128.md) |
@@ -31,6 +33,8 @@ role: Index des fiches apprentissage / etudiants (régénéré par moteur/savoir
 | 2026-08-21 | learnwithlanto | portée | ×53,2 | defi | Je suis désolée pour les 2008, mais je viens d'apprendre qu'on aurait pu connaî… | [tiktok-7676508121962908961](tiktok-7676508121962908961.md) |
 | 2026-08-18 | learnwithlanto | portée | ×6,7 | promesse | Voicicommentsurvivreàla3èmeaprèslesvacancesd'été.Parceque | [tiktok-7675419523054308641](tiktok-7675419523054308641.md) |
 | 2026-08-17 | learnwithlanto | portée | ×17,6 | defi | Si tu rentres en 3ème à la rentrée en septembre, fais une chose avant la rentré… | [tiktok-7675062475057876256](tiktok-7675062475057876256.md) |
+| 2026-07-16 | robin.stud | portée | ×6,1 | promesse | aujourd'hui je vais te donner 4 techniques pour hacker ta mémoire tellement fac… | [tiktok-7663146856725105953](tiktok-7663146856725105953.md) |
+| 2026-07-14 | robin.stud | portée | ×7,9 | promesse | aujourd'hui j'vais te donner 4 techniques pour réussir ta prépa tellement facil… | [tiktok-7662352118438743328](tiktok-7662352118438743328.md) |
 | 2026-07-14 | learnwithlanto | portée | ×133,6 | defi | A tous les 2010 qui vont passer en première à la rentrée en septembre, je | [tiktok-7662392246393703713](tiktok-7662392246393703713.md) |
 | 2026-07-12 | docteuremiazk | utilité | ×1,8 | recit | Quifêche-mel'Algérie,j'aifaitundoubledoctoratenFranceeten | [tiktok-7661545995876044064](tiktok-7661545995876044064.md) |
 | 2026-06-28 | learnwithlanto | portée | ×98,6 | defi | Le brevet d'histoire géographie c'est lundi, voici 10 dates à retenir | [tiktok-7656360065426787617](tiktok-7656360065426787617.md) |
