@@ -10,7 +10,6 @@ role: Index des fiches apprentissage / etudiants (régénéré par moteur/savoir
 | 2026-09-23 | lucasmaths4 | utilité | ×1,6 | defi | A tous les élèves de 5e, c'est-à-dire les 2014 qui viennent | [tiktok-7688692842553773344](tiktok-7688692842553773344.md) |
 | 2026-09-20 | tattis.study | portée | ×25,5 | recit | Quand je suis arrivé en L1, j'avais un cours où il y avait 200 pages à apprendre | [tiktok-7687515300564127008](tiktok-7687515300564127008.md) |
 | 2026-09-20 | lucasmaths4 | portée | ×6,8 | defi | Oh les 2012, oh non mais vous êtes dans une douille | [tiktok-7687648562640899360](tiktok-7687648562640899360.md) |
-| 2026-09-19 | learnwithlanto | portée | ×10,3 | promesse | — | [tiktok-7687198757678517537](tiktok-7687198757678517537.md) |
 | 2026-09-18 | lucasmaths4 | utilité | ×1,4 | contradiction | Bon,là,c'estvraimentofficiel.Lebacetlebrevet2027seront | [tiktok-7686905114606570784](tiktok-7686905114606570784.md) |
 | 2026-09-16 | lucasmaths4 | utilité | ×1,5 | defi | Tous les élèves de la 6ème à la terminale, je vous conseille d'utiliser | [tiktok-7686078482027187489](tiktok-7686078482027187489.md) |
 | 2026-09-16 | lucasmaths4 | utilité | ×2,6 | defi | Les évaluations nationales arrivent pour les 6e, | [tiktok-7686159710889807137](tiktok-7686159710889807137.md) |
@@ -49,3 +48,9 @@ role: Index des fiches apprentissage / etudiants (régénéré par moteur/savoir
 | 2026-05-20 | robin.stud | portée | ×13,5 | contradiction | Je ne comprends pas pourquoi les profs ne nous apprennent pas à apprendre alors… | [tiktok-7642009435614842145](tiktok-7642009435614842145.md) |
 | 2025-11-24 | lucasmaths4 | portée | ×90,6 | recit | Les enfants, je viens de m'acheter une voiture de luxe D'après vous, qu'est-ce… | [tiktok-7576336848671313174](tiktok-7576336848671313174.md) |
 | 2025-09-07 | docteuremiazk | portée | ×16,3 | promesse | N'a-t-ellecommelestroispiliersquim'ontpermisdepasser | [tiktok-7547356908122836246](tiktok-7547356908122836246.md) |
+
+## Matière douteuse : ne pas utiliser
+
+Transcription inventée ou illisible. Les chiffres sont justes, le texte ne l'est pas.
+
+- [tiktok-7687198757678517537](tiktok-7687198757678517537.md) (learnwithlanto) : aucune parole dans la transcription : musique ou générique seulement
