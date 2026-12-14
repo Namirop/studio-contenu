@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { ratioLift, liftsCreateurChamp, hookParSujet, declinabilite, hookDominant, liftsTraitStratifie, deuxMoities, replication, liftParFenetre, etiquetteFraicheur, familleDe, tenueCategorie } from "./calcul.mjs";
+import { ratioLift, liftsCreateurChamp, hookParSujet, declinabilite, hookDominant, liftsTraitStratifie, deuxMoities, replication, liftParFenetre, etiquetteFraicheur, familleDe, tenueCategorie, replicationSansUn } from "./calcul.mjs";
 
 const c = (id, lift, hook, sujet, adresse_tu) => ({ id, lift, hook, sujet, traits: { adresse_tu } });
 
@@ -214,4 +214,21 @@ test("familleDe et tenueCategorie", () => {
   const par = { a: cree(10, 5), b: cree(10, 5), c: [...cree(3, 3), { hook: "question", lift: null }] };
   assert.deepEqual(tenueCategorie(par, "hook", "question", regle), { contenus: 13, createurs: 3, mesurables: 2, tient: true });
   assert.equal(tenueCategorie(par, "hook", "question", { ...regle, createurs_mesurables_min: 3 }).tient, false);
+});
+
+test("aucun créateur seul ne décide d'un niveau : il redescend s'il ne survit pas à un retrait", () => {
+  // Chaque créateur : 5 contenus X au lift donné, 5 autres à 1.
+  const jeu = (lifts) => Object.fromEntries(Object.entries(lifts).map(([c, l]) => [c, [...Array(5)].flatMap(() => [{ hook: "X", lift: l }, { hook: "Y", lift: 1 }])]));
+  const x = (lifts) => { const r = replicationSansUn(jeu(lifts), "hook").find((o) => o.valeur === "X"); return [r.niveauBrut, r.niveau, r.decisifs]; };
+  // 3 créateurs sur 5 au-dessus : sans l'un d'eux, 2 sur 4 ne suffisent plus.
+  assert.deepEqual(x({ a: 3, b: 3, c: 3, d: 0.5, e: 0.5 }), ["tendance", "non concluant", ["a", "b", "c"]]);
+  // Un volume énorme chez un créateur ne change pas son poids : toujours une voix.
+  const gros = jeu({ a: 0.5, b: 3, c: 3, d: 3, e: 3, f: 3, g: 3 });
+  gros.a = Array(40).fill(gros.a).flat();
+  assert.equal(replicationSansUn(gros, "hook").find((o) => o.valeur === "X").niveau, replicationSansUn(jeu({ a: 0.5, b: 3, c: 3, d: 3, e: 3, f: 3, g: 3 }), "hook").find((o) => o.valeur === "X").niveau);
+  // Unanimité large : tient.
+  assert.deepEqual(x({ a: 3, b: 3, c: 3, d: 3, e: 3, f: 3 }), ["réplique", "réplique", []]);
+  // Sous la moyenne chez tous : tient ; à un créateur près : ne tient pas.
+  assert.deepEqual(x({ a: 0.5, b: 0.5, c: 0.5, d: 0.5, e: 0.5 }).slice(0, 2), ["sous_moyenne", "sous_moyenne"]);
+  assert.deepEqual(x({ a: 3, b: 3, c: 0.5, d: 0.5, e: 0.5 }).slice(0, 2), ["sous_moyenne", "non concluant"]);
 });

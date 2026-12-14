@@ -18,7 +18,8 @@ import { AXES, replication, liftParFenetre, etiquetteFraicheur } from "./calcul.
 import {
   rassembler, comparatifSousNiches, enregParVue, partageParVue, partCommentairesNiche,
 } from "./rapport-c.mjs";
-import { appelerTache, reglageTache } from "./modeles.mjs";
+import { appelerTache, estPayante, reglageTache } from "./modeles.mjs";
+import { createursRetenus } from "./pilote.mjs";
 import { creerCache } from "./cache.mjs";
 import { usd } from "./budget-projet.mjs";
 import { ErreurDisjoncteur } from "./disjoncteur.mjs";
@@ -126,10 +127,23 @@ export function pertinenceKairn(pattern, contenus) {
 }
 
 /** Construit toutes les fiches chiffrées (calcul pur). Rend { patterns, sousNiches, carrousels }. */
+/** Date du jeu : sa dernière collecte. La fraîcheur se compte depuis elle : recalculer plus tard ne vieillit pas les patterns. */
+function dateDuJeu(dataDir, config) {
+  const dates = createursRetenus(config).map((c) => join(dataDir, "pilote", `${c}.json`)).filter(existsSync).map((f) => Date.parse(JSON.parse(readFileSync(f, "utf8")).collecteLe));
+  return Math.max(...dates.filter(Number.isFinite), 0) || Date.now();
+}
+
+/** Contenus dont la transcription est inexploitable (savoir/marquer.mjs) : ils comptent dans les chiffres, jamais en exemple. */
+function idsDouteux(dataDir, contenus) {
+  const douteux = (id) => { const f = join(dataDir, "analyse", `${id}.json`); return existsSync(f) && Boolean(JSON.parse(readFileSync(f, "utf8")).matiere_douteuse); };
+  return new Set(contenus.map((c) => c.id).filter(douteux));
+}
+
 export function construireFiches(dataDir, config) {
   const { parCreateur, nContenus } = rassembler(dataDir, config);
   const tous = Object.values(parCreateur).flat();
-  const aujourdhuiMs = Date.now();
+  const aujourdhuiMs = dateDuJeu(dataDir, config);
+  const douteux = idsDouteux(dataDir, tous);
   const sousNichePrincipaleParCompte = Object.fromEntries(
     Object.entries(parCreateur).map(([compte, cs]) => [compte, sousNichePrincipale(cs)]),
   );
@@ -149,6 +163,7 @@ export function construireFiches(dataDir, config) {
     for (const rep of reps) {
       const cont = tous.filter((c) => valeurDe(c, champ) === rep.valeur);
       const contCap = cont.map((c) => ({ ...c, lift: plafonnerLift(c.lift) })); // lifts winsorisés (§3.1)
+      const sains = contCap.filter((c) => !douteux.has(c.id));
       const fen = liftParFenetre(contCap, aujourdhuiMs);
       const repanduRecent = recentParVal[rep.valeur] > medRecent;
       // sous-niches (n ≥ 5)
@@ -179,8 +194,8 @@ export function construireFiches(dataDir, config) {
         qualite: { enreg_vues: arr4(enregParVue(cont)), partages_vues: arr4(partageParVue(cont)), coms_niche: arr2(partCommentairesNiche(cont).part) },
         sous_niches, formats, declinabilite: { n_sujets: sujetsReussis.length, sujets: sujetsReussis },
         comptes,
-        exemples_reussis: choisirExemples(contCap, { ordre: "desc", max: 5 }).map((c) => exempleFiche(dataDir, c)),
-        exemples_rates: choisirExemples(contCap.filter((c) => c.statut === "flop"), { ordre: "asc", max: 3 }).map((c) => exempleFiche(dataDir, c)),
+        exemples_reussis: choisirExemples(sains, { ordre: "desc", max: 5 }).map((c) => exempleFiche(dataDir, c)),
+        exemples_rates: choisirExemples(sains.filter((c) => c.statut === "flop"), { ordre: "asc", max: 3 }).map((c) => exempleFiche(dataDir, c)),
       };
       pattern.pertinence_kairn = pertinenceKairn(pattern, cont);
       patterns.push(pattern);
@@ -295,10 +310,19 @@ function empreinteEntrees(pattern, exemplesDecompo) {
   return createHash("sha256").update(JSON.stringify([pattern.axe, pattern.valeur, pattern.niveau, proj])).digest("hex").slice(0, 32);
 }
 
+const entrees = (p) => JSON.stringify([p.axe, p.valeur, p.niveau, p.exemples_reussis.map((e) => e.id), p.exemples_rates.map((e) => e.id)]);
+/** Reprend la prose des patterns dont ni le niveau ni les exemples n'ont changé. Mute `patterns` ; rend le nombre de reprises. Pur. */
+export function reprendreRedactions(patterns, anciens) {
+  const prose = new Map(anciens.filter((p) => p.redaction?.statut === "ok").map((p) => [entrees(p), p.redaction]));
+  let n = 0;
+  for (const p of patterns) if (estARediger(p) && prose.has(entrees(p))) { p.redaction = prose.get(entrees(p)); n++; }
+  return n;
+}
+
 /** Rédige tous les patterns éligibles. Mute `patterns` (ajoute `.redaction`). Rend { rédigés, aVerifier }. */
 export async function redigerPatterns({ dataDir, config, cle, budget, disjoncteur, patterns, estimationParAppel, appeler = appelerTache }) {
   const cache = creerCache(dataDir);
-  const aRediger = patterns.filter(estARediger);
+  const aRediger = patterns.filter((p) => estARediger(p) && !p.redaction);
   let rédigés = 0, aVerifier = 0;
   for (const p of aRediger) {
     const exemples = [
@@ -448,8 +472,12 @@ function gabaritsDepuisPatterns(patterns) {
  */
 export async function executerSynthese({ dataDir, config, cles, budget, disjoncteur, docsDir, dryRun }) {
   const fiches = construireFiches(dataDir, config);
-  const aRediger = fiches.patterns.filter(estARediger);
-  const estimationParAppel = config.pilote.synthese?.estimationUsdParPattern ?? 0.12;
+  const dir = join(dataDir, "bibliotheque");
+  const ancien = join(dir, "patterns.json");
+  const reprises = existsSync(ancien) ? reprendreRedactions(fiches.patterns, JSON.parse(readFileSync(ancien, "utf8"))) : 0;
+  fiches.reprises = reprises;
+  const aRediger = fiches.patterns.filter((p) => estARediger(p) && !p.redaction);
+  const estimationParAppel = estPayante(TACHE) ? config.pilote.synthese?.estimationUsdParPattern ?? 0.12 : 0;
   if (dryRun) {
     return { ...fiches, nEligibles: aRediger.length, estimationUsd: aRediger.length * estimationParAppel, estimationParAppel };
   }
@@ -463,7 +491,6 @@ export async function executerSynthese({ dataDir, config, cles, budget, disjonct
   }
   const rédigés = fiches.patterns.filter((p) => p.redaction?.statut === "ok").length;
   const aVerifier = fiches.patterns.filter((p) => p.redaction?.statut === "a_verifier").length;
-  const dir = join(dataDir, "bibliotheque");
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "patterns.json"), JSON.stringify(fiches.patterns, null, 1));
   writeFileSync(join(dir, "gabarits.json"), JSON.stringify(gabaritsDepuisPatterns(fiches.patterns), null, 1));

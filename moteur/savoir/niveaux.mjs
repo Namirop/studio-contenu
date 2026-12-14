@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import { SAVOIR } from "../lib/chemins.mjs";
 import { lireCompte } from "../lib/compte.mjs";
 import { prendreVerrou } from "../lib/verrou.mjs";
-import { lireGrilles } from "./depuis-veille.mjs";
+import { detailFamilles, lireGrilles } from "./depuis-veille.mjs";
 import { ecrireContenu } from "./ecrire.mjs";
 import { lireFiche, rendreCorps } from "./fiche.mjs";
 import { lignesNiveaux } from "./importer.mjs";
@@ -39,8 +39,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const i = args.indexOf("--compte");
   const compte = i >= 0 ? args[i + 1] : "kairn";
   const dryRun = args.includes("--dry-run");
-  const { familles } = lireGrilles(compte, lireCompte(compte).marque.domaine_savoir);
-  for (const [k, n] of Object.entries(familles)) console.log(`  ${k.replace("|", " ")} : ${n}`);
+  const { familles, grille } = lireGrilles(compte, lireCompte(compte).marque.domaine_savoir);
+  for (const f of detailFamilles(compte, grille)) console.log(`  ${f.axe} ${f.famille} : ${f.niveauLiftV3}${f.niveauBrut !== f.niveauLiftV3 ? ` (${f.niveauBrut} avant retrait ; tient à ${f.decisifs.join(", ")})` : ""}`);
   const verrou = dryRun ? null : prendreVerrou();
   try { console.log(`${rafraichirNiveaux(familles, { dryRun }).length} fiche(s) ${dryRun ? "à mettre" : "mises"} à jour.`); } finally { verrou?.rendre(); }
 }

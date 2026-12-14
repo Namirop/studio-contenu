@@ -20,7 +20,7 @@ import { enrichir } from "../lib/arret-a.mjs";
 import { chargerNiveau1, createursRetenus } from "../lib/pilote.mjs";
 import { mediane } from "../lib/performance.mjs";
 import { lireVeilleCompte, sansExclus } from "../lib/veille-compte.mjs";
-import { AXES, familleDe, replication, tenueCategorie } from "../lib/calcul.mjs";
+import { AXES, familleDe, replication, replicationSansUn, tenueCategorie } from "../lib/calcul.mjs";
 import { estGagnante, regrouper as regrouperPubs } from "../lib/pubs.mjs";
 import { STATUTS, STATUTS_GAGNANTS, lireCriteres, statutPub, statutsCreateur } from "../sources/gagnants.mjs";
 
@@ -205,9 +205,10 @@ export const ecartTaux = (dans, hors) => {
  *  - `liftV3` : lift = ratio v3 (base de 30), contenus évaluables seulement ;
  *  - `statutsV3` : écart de taux de gagnants v3 (portée ou utilité) dans la catégorie et hors d'elle.
  * `contenus` : les classés, avec liftAncien, ratio, statut. `champs` et `valeurDe` permettent de passer
- * les familles au lieu des étiquettes fines.
+ * les familles au lieu des étiquettes fines. `sansUn` : le niveau `liftV3` doit tenir au retrait de n'importe quel créateur
+ * (replicationSansUn) ; `brut` et `decisifs` disent ce qu'il valait et qui le portait.
  */
-export function niveauxPatterns(parCreateur, champs) {
+export function niveauxPatterns(parCreateur, champs, { sansUn = false } = {}) {
   const avec = (f) => Object.fromEntries(Object.entries(parCreateur).map(([c, cs]) => [c, cs.map((x) => ({ ...x, lift: f(x) }))]));
   const mesures = {
     avant: { par: avec((x) => x.liftAncien), opts: {} },
@@ -217,10 +218,12 @@ export function niveauxPatterns(parCreateur, champs) {
   const parCle = new Map();
   for (const champ of champs) {
     for (const [nom, m] of Object.entries(mesures)) {
-      for (const r of replication(m.par, champ, { minEffectif: MIN_EFFECTIF, ...m.opts })) {
+      const robuste = sansUn && nom === "liftV3";
+      for (const r of (robuste ? replicationSansUn : replication)(m.par, champ, { minEffectif: MIN_EFFECTIF, ...m.opts })) {
         const cle = `${champ}|${r.valeur}`;
         if (!parCle.has(cle)) parCle.set(cle, { champ, valeur: String(r.valeur) });
         parCle.get(cle)[nom] = r.niveau;
+        if (robuste) Object.assign(parCle.get(cle), { brut: r.niveauBrut, decisifs: r.decisifs });
         parCle.get(cle)[`${nom}Createurs`] = r.nCreateurs;
         parCle.get(cle)[`${nom}Mesure`] = r.ratioMedian;
       }
@@ -245,7 +248,7 @@ export function regrouper(contenu, grille) {
 export function tableauFamilles(parCreateur, grille) {
   const regroupe = Object.fromEntries(Object.entries(parCreateur).map(([c, cs]) => [c, cs.map((x) => regrouper(x, grille))]));
   const evalV3 = Object.fromEntries(Object.entries(regroupe).map(([c, cs]) => [c, cs.map((x) => ({ ...x, lift: evaluable(x) ? x.ratio : null }))]));
-  const niveaux = new Map(niveauxPatterns(regroupe, ["hook", "structure", "format"]).map((p) => [`${p.champ}|${p.valeur}`, p]));
+  const niveaux = new Map(niveauxPatterns(regroupe, ["hook", "structure", "format"], { sansUn: Boolean(grille.regle_tenue?.sans_un_createur) }).map((p) => [`${p.champ}|${p.valeur}`, p]));
   const out = [];
   for (const axe of ["hook", "structure", "format"]) {
     for (const famille of Object.keys(grille.axes[axe])) {
@@ -256,6 +259,7 @@ export function tableauFamilles(parCreateur, grille) {
         axe, famille, contenusClasses: tous.length, ...tenue,
         gagnantsV3: tous.filter(estGagnantV3).length,
         niveauLiftV3: tenue.tient ? n.liftV3 : "non mesurable",
+        niveauBrut: tenue.tient ? n.brut ?? n.liftV3 : "non mesurable", decisifs: tenue.tient ? n.decisifs ?? [] : [],
         niveauStatutsV3: tenue.tient ? n.statutsV3 : "non mesurable",
         niveauAvant: n.avant,
       });

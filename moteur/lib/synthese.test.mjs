@@ -4,10 +4,8 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import {
-  niveauNormalise, choisirExemples, verifierFiche, estARediger, redigerPatterns,
-  rendreMarkdown, parOuCommencer,
-} from "./synthese.mjs";
+import { niveauNormalise, choisirExemples, verifierFiche, estARediger, redigerPatterns,
+  rendreMarkdown, parOuCommencer, reprendreRedactions } from "./synthese.mjs";
 import { creerBudget } from "./budget-projet.mjs";
 import { creerDisjoncteur } from "./disjoncteur.mjs";
 
@@ -136,4 +134,13 @@ test("rendreMarkdown : régénéré depuis le JSON, chiffres identiques", () => 
   assert.ok(md.includes("Techniques illégales"));
   assert.ok(md.includes("Langue russe")); // pattern non rédigé en ligne chiffrée
   assert.equal(parOuCommencer([p, autre]).length, 1); // seul le niveau fort entre dans « par où commencer »
+});
+
+test("prose reprise seulement si le niveau et les exemples n'ont pas bougé", () => {
+  const p = (valeur, o = {}) => ({ axe: "hook", valeur, niveau: "tendance", qualite: {}, exemples_reussis: [{ id: "1" }], exemples_rates: [], ...o });
+  const ok = { statut: "ok", description: "d" };
+  const anciens = [p("a", { redaction: ok }), p("b", { redaction: ok }), p("c", { redaction: ok }), p("d", { redaction: { statut: "a_verifier" } })];
+  const neufs = [p("a"), p("b", { niveau: "replique" }), p("c", { exemples_reussis: [{ id: "2" }] }), p("d")];
+  assert.equal(reprendreRedactions(neufs, anciens), 1);
+  assert.deepEqual(neufs.map((x) => x.redaction), [ok, undefined, undefined, undefined]);
 });

@@ -20,7 +20,7 @@ import { telechargerMedias, chargerContenusParId } from "./lib/media.mjs";
 import { analyser } from "./lib/extraction.mjs";
 import { tiktok } from "./lib/sources/tiktok.mjs";
 import { planAsec, contenusParTache } from "./lib/emission.mjs";
-import { appelerTache } from "./lib/modeles.mjs";
+import { appelerTache, estPayante, reglageTache } from "./lib/modeles.mjs";
 import { construireMessages, decouperVideo } from "./lib/entrees.mjs";
 import { schemaT2, promptT2 } from "./lib/taches.mjs";
 import { emettreTache, transcrire, framesT3 } from "./lib/runner.mjs";
@@ -553,11 +553,12 @@ async function synthese({ config, cles, dryRun }) {
   const docsDir = projet.rapportsDir;
   if (dryRun) {
     const r = await executerSynthese({ dataDir, config, cles, budget, disjoncteur: null, docsDir, dryRun: true });
-    console.log(`Synthèse — ${r.patterns.length} patterns calculés, ${r.nEligibles} à rédiger (Sonnet 5.5). Reste ${usd(budget.reste())}.`);
+    const { canal, modele } = reglageTache("banc-patterns");
+    console.log(`Synthèse — ${r.patterns.length} patterns calculés, ${r.reprises} proses reprises, ${r.nEligibles} à rédiger (${modele}, ${canal}). Reste ${usd(budget.reste())}.`);
     console.log(`Dry-run : ~${usd(r.estimationUsd)} (${usd(r.estimationParAppel)}/pattern, plafond dur ${usd(plafondSynthese)}). Aucun fichier écrit. --emettre pour lancer.`);
     return;
   }
-  if (!cles.openrouter) { console.error("MOTEUR_OPENROUTER_API_KEY absente. Arrêt."); process.exitCode = 1; return; }
+  if (estPayante("banc-patterns") && !cles.openrouter) { console.error("MOTEUR_OPENROUTER_API_KEY absente. Arrêt."); process.exitCode = 1; return; }
   const disjoncteur = creerDisjoncteur(config.disjoncteur);
   const r = await executerSynthese({ dataDir, config, cles, budget, disjoncteur, docsDir, dryRun: false });
   journaliserCouts(dataDir, { date, lignes: budget.lignes });

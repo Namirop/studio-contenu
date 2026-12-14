@@ -100,6 +100,31 @@ export function replication(parCreateur, champ, { minEffectif = 5, ecart = ratio
   return out.sort((x, y) => RANG[y.niveau] - RANG[x.niveau] || (y.ratioMedian ?? 0) - (x.ratioMedian ?? 0));
 }
 
+const SENS = { réplique: 2, tendance: 1, "non concluant": 0, sous_moyenne: -1 };
+
+/**
+ * Niveau d'une catégorie qui ne dépend d'aucun créateur seul : on refait le calcul en retirant chaque créateur à son tour.
+ *   - au-dessus de la moyenne : le plus haut niveau que tous les retraits laissent tenir (une réplique qu'un retrait ramène à
+ *     tendance devient tendance), sinon « non concluant » ;
+ *   - « sous_moyenne » : gardé si tous les retraits le confirment, sinon « non concluant ».
+ * Un plafond sur la part des contenus d'un créateur n'y suffit pas : dans `replication`, chacun a déjà une voix, quel que
+ * soit son nombre de vidéos ; c'est une voix qui fait passer un seuil. Rend les lignes de `replication`, avec `niveau`
+ * remplacé, `niveauBrut`, et `decisifs` : les créateurs dont le retrait affaiblit le niveau brut. « signature » (un seul
+ * créateur, par définition) ne change pas. Pur.
+ */
+export function replicationSansUn(parCreateur, champ, opts = {}) {
+  const createurs = Object.keys(parCreateur);
+  const retraits = createurs.map((c) => [c, new Map(replication(Object.fromEntries(Object.entries(parCreateur).filter(([k]) => k !== c)), champ, opts).map((r) => [r.valeur, r.niveau]))]);
+  return replication(parCreateur, champ, opts).map((r) => {
+    const brut = SENS[r.niveau];
+    if (!brut) return { ...r, niveauBrut: r.niveau, decisifs: [] }; // non concluant, ou signature
+    const apres = retraits.map(([c, m]) => [c, SENS[m.get(r.valeur)] ?? 0]);
+    const affaiblit = (s) => (brut > 0 ? s < brut : s >= 0);
+    const tenu = brut > 0 ? Math.max(0, Math.min(brut, ...apres.map(([, s]) => s))) : apres.some(([, s]) => affaiblit(s)) ? 0 : brut;
+    return { ...r, niveau: Object.keys(SENS).find((n) => SENS[n] === tenu), niveauBrut: r.niveau, decisifs: apres.filter(([, s]) => affaiblit(s)).map(([c]) => c) };
+  });
+}
+
 /** Croisé hook × sujet : effectif et lift médian par couple, pour repérer un hook qui marche sur des sujets variés. */
 export function hookParSujet(contenus) {
   const m = new Map();

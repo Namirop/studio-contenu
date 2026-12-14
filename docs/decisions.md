@@ -111,6 +111,14 @@ le message de commit ou le document cité.
   fausses alertes), un doute étant rejugé seul. Compter les répétitions est écarté : les vidéos d'anglais répètent exprès.
 - 2026-12-14 — Whisper rend des blocs de trente secondes, mais aussi chaque mot à sa seconde dans le même appel : les
   segments sont recoupés depuis les mots, sans surcoût. Les mots d'avant cette date n'ont pas été gardés.
+- 2026-12-14 — Aucun créateur seul ne décide du niveau d'une famille : il doit tenir au retrait de chacun. Un plafond sur la
+  part de contenus a été mesuré et écarté : chaque créateur a déjà une seule voix, il ne changeait aucun niveau. Les
+  patterns fins du générateur gardent leur règle d'origine (« signature » repose sur un seul créateur, par définition).
+- 2026-12-14 — Langue étrangère détectée par Whisper : fiche douteuse et créateur proposé à l'exclusion, jamais exclu
+  d'office. Whisper range une langue qu'il ignore sous une voisine, parfois l'anglais : deux transcriptions inexploitables
+  suffisent donc aussi pour proposer un créateur.
+- 2026-12-14 — Patterns du générateur rédigés par `claude -p`, même modèle que par OpenRouter. La fraîcheur se compte
+  depuis la dernière collecte, pas depuis le jour du calcul : recalculer vieillissait tous les patterns.
 - 2026-12-14 — Rapport des pubs Meta ajouté au commit automatique, à côté de `savoir/`. Le bilan hebdomadaire, les comptes
   et les mots-clés proposés restent hors git : ils donnent crédit et dépenses, ou changent à chaque passage.
 - 2026-12-14 — Règle de fond du tri : une vidéo se range selon son public et son sujet, pas selon l'intérêt de son contenu

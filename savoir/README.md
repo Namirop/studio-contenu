@@ -27,6 +27,15 @@ son frontmatter. Ses chiffres sont justes, pas son texte : l'index la met à par
 saute et le générateur de scripts ne prend pas ce contenu en exemple. Elle n'est pas supprimée. Les nouvelles fiches sont
 contrôlées à l'écriture ; `npm run savoir:marquer` contrôle la base existante. Code : `moteur/lib/matiere-douteuse.mjs`.
 
+La langue que Whisper entend est gardée (`langue_parlee`). Si ce n'est pas une langue du compte, et que la cible n'enseigne
+pas une langue (`parole.cibles_autre_langue` de `veille.yaml`), la matière est douteuse et le créateur est proposé à
+l'exclusion dans le bilan hebdomadaire. Pour l'exclure : `tiktok.createurs_exclus`. Code : `moteur/lib/langue-parlee.mjs`.
+
+## Niveaux des familles
+
+La section « Ce qu'on en tire » dépend de toute la base, pas de la fiche. Après un changement de grille, de règle ou
+d'exclusion, `npm run savoir:niveaux` la remet à jour partout, sans modèle.
+
 ## Réécrire une fiche
 
 La matière de chaque fiche de la veille (transcription, commentaires, jugement) est gardée dans

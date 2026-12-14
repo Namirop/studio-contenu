@@ -280,13 +280,16 @@ export function ajouterReleveFiche(chemin, contenu, le, racine = SAVOIR) {
 }
 
 /** Niveau de chaque famille de la grille, depuis le jeu classé de la grosse passe ; {} s'il n'est pas sur le disque. */
-export function niveauxFamilles(compte, grille) {
+export const niveauxFamilles = (compte, grille) => Object.fromEntries(detailFamilles(compte, grille).map((f) => [`${f.axe}|${f.famille}`, f.niveauLiftV3]));
+
+/** Tableau des familles de la grille (tenue, niveau, créateurs décisifs) ; [] sans le jeu classé sur le disque. */
+export function detailFamilles(compte, grille) {
   const banc = cheminsBanc(compte);
-  if (!existsSync(join(banc.dataDir, "pilote"))) return {};
+  if (!existsSync(join(banc.dataDir, "pilote"))) return [];
   const A = chargerJeuClasse(banc.dataDir, sansExclus(JSON.parse(readFileSync(join(banc.dir, "config.json"), "utf8")), lireVeilleCompte(compte)));
   const statues = statuerTous(A.parCreateur, lireCriteres(compte));
   const classes = Object.fromEntries(Object.entries(statues).map(([k, cs]) => [k, cs.filter((x) => A.classes.has(x.id))]));
-  return Object.fromEntries(tableauFamilles(classes, grille).map((f) => [`${f.axe}|${f.famille}`, f.niveauLiftV3]));
+  return tableauFamilles(classes, grille);
 }
 
 /** Données de grille d'un compte : familles et cibles (grille.yaml), étiquettes fines, niveaux mesurés. */

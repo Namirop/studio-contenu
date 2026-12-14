@@ -54,6 +54,11 @@ calcule sur le lift v3 : vues ÷ base du créateur, contenus évaluables seuleme
   que leurs autres familles. Ce n'est pas un jugement absolu.
 - **Portée** : ces niveaux viennent de vidéos françaises (grosse passe, 582 contenus dont 11 carrousels). Ils ne
   s'appliquent pas tels quels aux carrousels, qui ont leur propre grille, construite sur la source « carrousels ».
+- **Aucun créateur seul ne décide** : un niveau ne tient que s'il survit au retrait de chaque créateur, un par un
+  (`replicationSansUn`, clé `sans_un_createur` de `grille.yaml`). Sinon il redescend : une réplique à tendance,
+  le reste à non concluant. Chaque créateur a déjà une seule voix, quel que soit son nombre de vidéos.
+- Les créateurs de `tiktok.createurs_exclus` (`comptes/<compte>/veille.yaml`) n'entrent pas dans le calcul. Après un
+  changement, `npm run savoir:niveaux` remet les fiches à jour.
 - Une famille ne reçoit un niveau que si elle passe la règle de tenue de `grille.yaml` ; sinon elle est affichée
   « non mesurable ».
 

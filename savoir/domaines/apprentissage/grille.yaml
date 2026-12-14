@@ -14,6 +14,9 @@ regle_tenue:
   createurs_min: 6
   createurs_mesurables_min: 4   # créateurs avec au moins effectif_cote contenus dans la famille ET hors
   effectif_cote: 5
+  # Un niveau doit tenir au retrait de n'importe quel créateur, sinon il redescend (replicationSansUn, moteur/lib/calcul.mjs).
+  # Chaque créateur a déjà une seule voix : limiter sa part de contenus ne changerait aucun niveau.
+  sans_un_createur: true
 
 axes:
   hook:
