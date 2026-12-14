@@ -13,6 +13,7 @@ import { construireMessages, decouperVideo } from "./entrees.mjs";
 import { analyser } from "./extraction.mjs";
 import { taches } from "./taches.mjs";
 import { creerCache } from "./cache.mjs";
+import { segmentsFins } from "./segments.mjs";
 
 const REASONING_HEADROOM = 2500; // marge de sortie pour les tokens de raisonnement (Gemini)
 
@@ -48,8 +49,8 @@ export async function transcrire(dataDir, contenu, racineVideo) {
     racineVideo,
     reglages: { transcrire: true },
   });
-  const segs = mesures.transcription ?? [];
   const mots = mesures.transcription_mots ?? [];
+  const segs = segmentsFins(mesures.transcription ?? [], mots);
   // Hook 0–3 s : depuis les mots horodatés si on les a (OpenRouter segmente en blocs de ~30 s, trop
   // grossier), sinon depuis les segments (Groq les rend déjà fins). Segment unique {0,3,texte}.
   const texte03 = mots.length ? texte0_3DepuisMots(mots) : null;

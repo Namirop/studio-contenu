@@ -9,6 +9,8 @@ import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { promisify } from "node:util";
 
+import { segmentsFins } from "./segments.mjs";
+
 const executer = promisify(execFile);
 
 async function telecharger(url, chemin, tailleMaxMo, entetes) {
@@ -62,6 +64,7 @@ export async function mesurerVideo({ url, racine, id, reglages, entetes, conserv
       images.map((i) => ({ t: i.t, base64: readFileSync(i.chemin).toString("base64") }));
     return {
       ...mesures,
+      transcription: segmentsFins(mesures.transcription, mesures.transcription_mots),
       hook_images: lire(mesures.hook_images),
       plan_images: lire(mesures.plan_images),
       chrono_images: lire(mesures.chrono_images ?? []),
