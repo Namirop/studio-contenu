@@ -10,8 +10,11 @@
 // La matière vient de donnees/brut/tiktok/matieres/ (fiches de la veille) ou de donnees/banc/<compte>/ (grosse passe,
 // par savoir/importer.mjs). Une fiche sans matière est laissée telle quelle et signalée.
 // Cible : chaque contenu repasse par le tri des cibles (lib/tri-cibles.mjs) en lecture complète, avec la consigne du
-// moment et le second avis. Si la cible change, la fiche est déplacée (relevés et jugement gardés, ancien fichier
-// supprimé). Si le tri rend « aucune », « incertaine » ou une autre langue, la fiche garde sa cible et c'est signalé.
+// moment et le second avis. Une nouvelle cible ne tient que si un deuxième tri, lancé sur ces seules fiches, rend la même :
+// un cas limite change d'avis d'un passage à l'autre. La fiche est alors déplacée (relevés et jugement gardés, ancien
+// fichier supprimé). Si les deux tris ne s'accordent pas, ou si le tri rend « aucune », « incertaine » ou une autre langue,
+// la fiche garde sa cible et c'est signalé.
+// Une fiche « matiere_douteuse » (savoir/marquer.mjs) est laissée telle quelle : il n'y a rien de juste à en tirer.
 // Une série suit la cible de ses fiches détaillées quand elles sont toutes passées sous la même ; son corps se recalcule
 // en code. --dry-run fait le tri et liste les changements de cible sans rien écrire.
 // Ne bougent pas : les relevés, le jugement. Le passage quotidien suivant commite les fiches.
@@ -58,28 +61,37 @@ export function origineMatiere(d, { dossierMatieres, dataDir }) {
   return d.decouvert_par === "grosse-passe" && existsSync(join(dataDir, "analyse", `${court(d.id)}.json`)) ? "grosse-passe" : null;
 }
 
-const lireMatiere = (d, dossierMatieres) => JSON.parse(readFileSync(cheminMatiere(court(d.id), dossierMatieres), "utf8"));
+export const lireMatiere = (d, dossierMatieres) => JSON.parse(readFileSync(cheminMatiere(court(d.id), dossierMatieres), "utf8"));
 
 /** Contenu complet d'une fiche de la veille, tel que le tri le lit : légende, paroles, textes lus sur les images. */
-function contenuMatiere(d, m) {
+export function contenuMatiere(d, m) {
   const lus = m.classement ? [m.classement.texte_couverture, ...(m.classement.slides ?? []).map((s) => s.description)] : [];
   return { ...m.contenu, id: d.id, annonceur: m.contenu.annonceur ?? `@${m.createur}`, langue: m.langue, transcription: m.transcription ?? null, ecrits: lus.filter(Boolean).join("\n") };
 }
 
+const verdict = (t) => (!t ? "non triée" : t.langue === AUTRE_LANGUE ? "autre langue" : t.cible);
+
+/** Fiches que le premier tri enverrait sous une autre cible : celles à trier une deuxième fois. Pur. */
+export const aConfirmer = (fiches, tri) => fiches.filter((d) => estPertinent(tri[d.id]) && tri[d.id].cible !== d.cible);
+
 /**
- * Cible de chaque fiche après le tri (`tri` : { id: { cible, langue } }). Rend { cibles (id → cible), deplacees
- * [{ id, de, vers }], gardees [{ id, cible, motif }] } : un tri qui ne rend pas une cible du compte dans une de ses
- * langues laisse l'ancienne. Pur.
+ * Cible de chaque fiche après le tri (`tri` et `second` : { id: { cible, langue } }, `second` pour les fiches de
+ * `aConfirmer`). Rend { cibles (id → cible), deplacees [{ id, de, vers }], gardees [{ id, cible, motif }] } : sans cible
+ * du compte dans une de ses langues, ou sans accord des deux tris, l'ancienne reste. Pur.
  */
-export function ciblesApresTri(fiches, tri) {
+export function ciblesApresTri(fiches, tri, second = {}) {
   const cibles = new Map();
   const deplacees = [];
   const gardees = [];
   for (const d of fiches) {
     const t = tri[d.id];
-    if (!estPertinent(t)) gardees.push({ id: d.id, cible: d.cible, motif: !t ? "non triée" : t.langue === AUTRE_LANGUE ? "autre langue" : t.cible });
-    else if (t.cible !== d.cible) deplacees.push({ id: d.id, de: d.cible, vers: t.cible });
-    cibles.set(d.id, estPertinent(t) ? t.cible : d.cible);
+    const s = second[d.id];
+    const change = estPertinent(t) && t.cible !== d.cible;
+    const confirme = change && estPertinent(s) && s.cible === t.cible;
+    if (!estPertinent(t)) gardees.push({ id: d.id, cible: d.cible, motif: verdict(t) });
+    else if (confirme) deplacees.push({ id: d.id, de: d.cible, vers: t.cible });
+    else if (change) gardees.push({ id: d.id, cible: d.cible, motif: `${verdict(t)}, puis ${verdict(s)}` });
+    cibles.set(d.id, confirme ? t.cible : d.cible);
   }
   return { cibles, deplacees, gardees };
 }
@@ -91,11 +103,14 @@ export function cibleSerie(d, cibleDe) {
 }
 
 /**
- * Rend { refaites, sansMatiere, echecs, deplacees, gardees } : ids, et pour le tri les changements de cible et les
+ * Rend { refaites, sansMatiere, douteuses, echecs, deplacees, gardees } : ids, et pour le tri les changements de cible et les
  * fiches qui gardent la leur faute de verdict. `appel`, `grilles` et les dossiers sont remplaçables en test.
  */
 export async function refaireFiches({ compte = "kairn", choix, dryRun = false, log = console.log, appel = null, racine = SAVOIR, dossierMatieres = DOSSIER_MATIERES, dossierImages = DOSSIER_IMAGES, dossierCache = DOSSIER_CACHE, dataDir = cheminsBanc(compte).dataDir, grilles = null } = {}) {
-  const visees = choisir(listerFiches(racine), choix).map((f) => ({ d: f.donnees, chemin: f.chemin, origine: origineMatiere(f.donnees, { dossierMatieres, dataDir }) }));
+  const choisies = choisir(listerFiches(racine), choix);
+  const douteuses = choisies.filter((f) => f.donnees.matiere_douteuse).map((f) => f.donnees.id);
+  if (douteuses.length) log(`${douteuses.length} fiche(s) à la matière douteuse, laissées telles quelles : ${douteuses.join(", ")}`);
+  const visees = choisies.filter((f) => !f.donnees.matiere_douteuse).map((f) => ({ d: f.donnees, chemin: f.chemin, origine: origineMatiere(f.donnees, { dossierMatieres, dataDir }) }));
   const sansMatiere = visees.filter((v) => !v.origine).map((v) => v.d.id);
   const n = (o) => visees.filter((v) => v.origine === o).length;
   log(`${visees.length} fiche(s) : ${n("matiere")} depuis la matière de la veille, ${n("grosse-passe")} depuis la grosse passe, ${n("serie")} série(s), ${sansMatiere.length} sans matière. Coût : 0 $.`);
@@ -105,14 +120,18 @@ export async function refaireFiches({ compte = "kairn", choix, dryRun = false, l
   const aTrier = visees.filter((v) => v.origine === "matiere" || v.origine === "grosse-passe");
   for (const v of aTrier) if (v.origine === "matiere") v.m = lireMatiere(v.d, dossierMatieres);
   const contenus = aTrier.map((v) => (v.m ? contenuMatiere(v.d, v.m) : contenuGrossePasse(v.d, dataDir)));
-  const tri = contenus.length
-    ? await trierParCible({ contenus, compte: lireCompte(compte), veille: lireVeilleCompte(compte), complet: true, parallele: TRIS_DE_FRONT, appel, ...(appel ? {} : { secondAvis: (l) => plancherDe(l, lireCriteres(compte)) }) })
-    : {};
-  const { cibles, deplacees, gardees } = ciblesApresTri(aTrier.map((v) => v.d), tri);
-  log(`Tri de la cible : ${deplacees.length} fiche(s) changent de cible, ${gardees.length} gardent la leur faute de verdict.`);
+  const trier = async (lot) => (lot.length
+    ? trierParCible({ contenus: lot, compte: lireCompte(compte), veille: lireVeilleCompte(compte), complet: true, parallele: TRIS_DE_FRONT, appel, ...(appel ? {} : { secondAvis: (l) => plancherDe(l, lireCriteres(compte)) }) })
+    : {});
+  const fiches = aTrier.map((v) => v.d);
+  const tri = await trier(contenus);
+  const changent = new Set(aConfirmer(fiches, tri).map((d) => d.id));
+  const second = await trier(contenus.filter((c) => changent.has(c.id)));
+  const { cibles, deplacees, gardees } = ciblesApresTri(fiches, tri, second);
+  log(`Tri de la cible : ${deplacees.length} fiche(s) changent de cible, ${gardees.length} gardent la leur faute de verdict ou d'accord.`);
   for (const x of deplacees) log(`  ${x.id} : ${x.de} → ${x.vers}`);
   for (const x of gardees) log(`  ${x.id} : reste ${x.cible} (tri : ${x.motif})`);
-  if (dryRun) return { refaites: [], sansMatiere, echecs: [], deplacees, gardees };
+  if (dryRun) return { refaites: [], sansMatiere, douteuses, echecs: [], deplacees, gardees };
 
   const refaites = [];
   const echecs = [];
@@ -158,7 +177,7 @@ export async function refaireFiches({ compte = "kairn", choix, dryRun = false, l
   }
   if (refaites.length || deplacees.length) ecrireIndex(racine);
   log(`${refaites.length} réécrite(s), ${echecs.length} échec(s), ${sansMatiere.length} sans matière.`);
-  return { refaites, sansMatiere, echecs, deplacees, gardees };
+  return { refaites, sansMatiere, douteuses, echecs, deplacees, gardees };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

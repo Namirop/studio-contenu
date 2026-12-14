@@ -17,6 +17,8 @@
     "livrer": "node moteur/outils/livrer.mjs",
     "savoir:check": "node moteur/savoir/check.mjs",
     "savoir:index": "node moteur/savoir/index.mjs",
-    "savoir:refaire": "node moteur/savoir/refaire.mjs"
+    "savoir:refaire": "node moteur/savoir/refaire.mjs",
+    "savoir:marquer": "node moteur/savoir/marquer.mjs",
+    "savoir:regrouper": "node moteur/savoir/regrouper.mjs"
   }
 }

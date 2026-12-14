@@ -9,7 +9,8 @@
 //      (claude -p, 0 $). Un gagnant « incertaine » passe d'abord par un second tri, sur son contenu entier : c'est lui
 //      qui fait foi. Sans cible à l'arrivée, pas de fiche. Un échec laisse le gagnant en file ; après ESSAIS_MAX
 //      échecs il y reste, signalé, sans être retenté. Le gagnant d'une recette déjà décrite par assez de fiches rejoint
-//      sa fiche série (savoir/serie.mjs), sans déroulé.
+//      sa fiche série (savoir/serie.mjs), sans déroulé. Un gagnant dont la transcription est inventée ou illisible
+//      (lib/matiere-douteuse.mjs) a une fiche marquée « matiere_douteuse », sans déroulé, hors de toute série.
 // Une fois la fiche écrite, toute sa matière est gardée dans donnees/brut/tiktok/matieres/<id>.json : savoir/refaire.mjs
 // la réécrit quand une consigne change, sans rien repayer.
 
@@ -21,6 +22,7 @@ import { parse } from "yaml";
 import { BRUT_TIKTOK, SAVOIR, cheminsBanc } from "../lib/chemins.mjs";
 import { lireCompte } from "../lib/compte.mjs";
 import { appelerTache, reglageTache } from "../lib/modeles.mjs";
+import { jugerMatiere } from "../lib/matiere-douteuse.mjs";
 import { lireSousTitres } from "../lib/sous-titres.mjs";
 import { AUCUNE, AUTRE_LANGUE, INCERTAINE, estPertinent, trierParCible } from "../lib/tri-cibles.mjs";
 import { lireVeilleCompte } from "../lib/veille-compte.mjs";
@@ -178,9 +180,11 @@ export function ficheDepuisMatiere({ matiere, classement, deroule, grille, famil
   const donnees = {
     ...donneesContenu({ c, brut, cible: matiere.cible, vuLe: matiere.le.slice(0, 10), hook: brut.format === "carrousel" ? couverture : accroche(matiere.transcription) ?? couverture, texteEcran: null }),
     langue: matiere.langue, couverture, decouvert_par: matiere.decouvert_par,
+    ...(matiere.matiere_douteuse ? { matiere_douteuse: matiere.matiere_douteuse } : {}),
   };
   const sections = sectionsContenu({ c, brut, niveau3: null, familles, derouleEnrichi: deroule, paroles: parolesACiter(matiere.commentaires) });
-  if (!deroule) sections["Déroulé"] = `${NON_COLLECTE} : ni transcription ni images n'ont pu être relevées pour ce contenu.`;
+  if (matiere.matiere_douteuse) sections["Déroulé"] = `Non écrit : matière douteuse. ${matiere.matiere_douteuse}`;
+  else if (!deroule) sections["Déroulé"] = `${NON_COLLECTE} : ni transcription ni images n'ont pu être relevées pour ce contenu.`;
   if (!parolesACiter(matiere.commentaires).length) sections["Paroles de spectateurs"] = `${NON_COLLECTE} : aucun commentaire exploitable relevé.`;
   return { donnees, corps: rendreCorps(sections) };
 }
@@ -358,18 +362,22 @@ export async function ecrireFichesEnAttente({ compte = "kairn", log = console.lo
         Object.assign(m, { cible: t.cible, langue: t.langue, trie_par: t.vu });
         resolus.push(m);
       }
+      if (m.matiere_douteuse === undefined && m.transcription?.length) {
+        m.matiere_douteuse = (await jugerMatiere([{ ...m.contenu, id: m.id, transcription: m.transcription, ecrits: m.classement.texte_couverture ?? "" }], { appel }))[m.id] ?? null;
+        ecrireFile(file, fichier);
+      }
       const rediger = (deroule) => { const f = ficheDepuisMatiere({ matiere: m, classement: m.classement, deroule, grille, familles }); f.donnees.domaine = domaine; return f; };
       const { donnees } = rediger(null);
-      const serie = seriePour(donnees, listerFiches(racine));
+      const serie = m.matiere_douteuse ? null : seriePour(donnees, listerFiches(racine));
       let bilan;
       if (serie) {
         const s = ajouterALaSerie(serie, donnees);
         enSerie.push(ecrireSerie(s, racine));
         bilan = `ajouté à ${s.donnees.id}`;
       } else {
-        const deroule = await deroulerMatiere(m, { dossierCache, appel });
+        const deroule = m.matiere_douteuse ? null : await deroulerMatiere(m, { dossierCache, appel });
         ecrites.push(ecrireContenu(rediger(deroule), racine));
-        bilan = `déroulé ${deroule ? "écrit" : "non collecté"}`;
+        bilan = m.matiere_douteuse ? `matière douteuse (${m.matiere_douteuse})` : `déroulé ${deroule ? "écrit" : "non collecté"}`;
       }
       garderMatiere(m, dossierMatieres);
       mkdirSync(join(archive, ".."), { recursive: true });

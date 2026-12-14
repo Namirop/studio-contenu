@@ -8,8 +8,11 @@ import { accroche, ajouterReleveFiche, completerMatiere, consigneClassement, dem
 import { RACINE_STUDIO } from "../lib/chemins.mjs";
 import { lireSousTitres, lireVtt } from "../lib/sous-titres.mjs";
 import { verifier } from "./check.mjs";
+import { ecrireContenu, marquerDouteuse } from "./ecrire.mjs";
 import { lireFiche } from "./fiche.mjs";
-import { cibleSerie, ciblesApresTri, refaireFiches } from "./refaire.mjs";
+import { listerFiches } from "./index.mjs";
+import { prevoirSeries, regrouper } from "./regrouper.mjs";
+import { aConfirmer, cibleSerie, ciblesApresTri, refaireFiches } from "./refaire.mjs";
 
 const VTT = "WEBVTT\n\n\n00:00:00.200 --> 00:00:01.800\ntu révises sûrement très mal\n\n00:00:02.500 --> 00:00:04.000\nvoilà ce que tu fais\n\n00:01:05.000 --> 00:01:06.000\n<c>à la fin</c>\n";
 const contenu = (o = {}) => ({ id: "42", annonceur: "@prof", texte: "Réviser #revision", debut: "2026-12-01", jours: 13, format: "video", lien: "https://www.tiktok.com/@prof/video/42", hashtags: ["revision"], images: [], imageUrl: null, sousTitres: "https://x/vtt", metriques: { vues: 90000, likes: 10, partages: 5, enregistrements: 4000, abonnes: 100, duree: 66 }, ...o });
@@ -19,6 +22,9 @@ const axe = (nom) => [{ nom, definition: "d" }, { nom: "autre", definition: "d" 
 const grilleFine = { axes: { hook: axe("Question directe problème ou bénéfice"), structure: axe("Classement ou comparatif"), format: axe("Face caméra gros plan") }, traits: { public: { valeurs: ["large", "cible"], desc: "" }, promesse: { valeurs: ["aucune"], desc: "" }, ouverture: { valeurs: ["affirmation"], desc: "" }, chiffre_hook: { desc: "" }, adresse_tu: { desc: "" } } };
 const classement = { hook: "Question directe problème ou bénéfice", structure: "Classement ou comparatif", format: "autre", public: "large", promesse: "aucune", ouverture: "affirmation", chiffre_hook: false, adresse_tu: true, texte_couverture: null };
 const etapes = { etapes: [{ debut_s: 0, description: "Elle dit que l'on révise mal." }, { debut_s: 2.5, description: "Elle montre ce que l'on fait." }] };
+/** Appel du contrôle de la matière (lib/matiere-douteuse.mjs) : il demande un verdict, le tri demande une cible. */
+const estMatiere = (schema) => Boolean(schema.properties.resultats?.items.properties.verdict);
+const fiable = { resultat: { resultats: [{ n: 1, verdict: "fiable", motif: "on comprend tout" }] } };
 const dossier = () => mkdtempSync(join(tmpdir(), "savoir-veille-"));
 const reponse = (texte) => async () => ({ ok: true, text: async () => texte, arrayBuffer: async () => new ArrayBuffer(0) });
 
@@ -37,7 +43,7 @@ test("un gagnant en file devient une fiche avec déroulé, index régénérés, 
   const racine = join(d, "savoir");
   assert.equal(await mettreEnFile([gagnant()], { fichier, dossierImages: join(d, "img"), lire: reponse(VTT) }), 1);
   assert.equal(await mettreEnFile([gagnant()], { fichier, dossierImages: join(d, "img"), lire: reponse(VTT) }), 0);
-  const appel = async ({ schema }) => ({ resultat: schema.properties.etapes ? etapes : classement });
+  const appel = async ({ schema }) => (estMatiere(schema) ? fiable : { resultat: schema.properties.etapes ? etapes : classement });
   const base = { fichier, dossierImages: join(d, "img"), dossierCache: join(d, "cache"), dossierMatieres: join(d, "matieres"), archive: join(d, "gagnants.jsonl"), racine, grille, grilleFine, familles: {}, log: () => {} };
   const r = await ecrireFichesEnAttente({ ...base, appel });
   assert.equal(r.ecrites.length, 1, JSON.stringify(r.echecs));
@@ -102,7 +108,7 @@ test("file à trois temps : sans matière payante, le gagnant attend ; complét�
   const { commentaires: _payants, ...sans } = gagnant();
   await mettreEnFile([sans, { ...sans, id: "43", le: "2026-12-13T07:00:00.000Z", contenu: contenu({ id: "43" }) }], { ...o, lire: reponse(VTT) });
   assert.deepEqual(incompletes(o.fichier).map((m) => m.id), ["43", "42"]); // les plus anciens d'abord
-  const appel = async ({ schema }) => ({ resultat: schema.properties.etapes ? etapes : classement });
+  const appel = async ({ schema }) => (estMatiere(schema) ? fiable : { resultat: schema.properties.etapes ? etapes : classement });
   assert.deepEqual([(await ecrireFichesEnAttente({ ...base, appel })).ecrites.length, Object.keys(lireFile(o.fichier)).length], [0, 2]);
   completerMatiere("42", { commentaires: [{ texte: "merci ça m'aide vraiment pour le bac", likes: 12 }] }, o);
   assert.equal((await ecrireFichesEnAttente({ ...base, appel, echeance: 0 })).ecrites.length, 0); // durée du passage atteinte
@@ -114,7 +120,7 @@ test("incertaine : le second tri, sur le contenu complet, donne sa cible à la f
   const d = dossier();
   const o = { fichier: join(d, "file.json"), dossierImages: join(d, "img") };
   const base = { ...o, dossierCache: join(d, "cache"), dossierMatieres: join(d, "matieres"), archive: join(d, "g.jsonl"), racine: join(d, "savoir"), grille, grilleFine, familles: {}, log: () => {} };
-  const appelTri = (cible, langue) => { const vus = []; return { vus, appel: async (a) => { if (a.schema.properties.resultats) { vus.push(a.consigne); return { resultat: { resultats: [{ n: 1, cible, langue }] } }; } return { resultat: a.schema.properties.etapes ? etapes : classement }; } }; };
+  const appelTri = (cible, langue) => { const vus = []; return { vus, appel: async (a) => { if (estMatiere(a.schema)) return fiable; if (a.schema.properties.resultats) { vus.push(a.consigne); return { resultat: { resultats: [{ n: 1, cible, langue }] } }; } return { resultat: a.schema.properties.etapes ? etapes : classement }; } }; };
   await mettreEnFile([gagnant({ cible: "incertaine" })], { ...o, lire: reponse(VTT) });
   const oui = appelTri("lecteurs", "en");
   const r = await ecrireFichesEnAttente({ ...base, appel: oui.appel });
@@ -172,8 +178,8 @@ function atelier() {
   const d = dossier();
   const o = { fichier: join(d, "file.json"), dossierImages: join(d, "img") };
   const appels = { classement: 0, deroule: 0 };
-  const etat = { classement, etapes, tri: { cible: "etudiants", langue: "fr" } };
-  const appel = async ({ schema }) => { if (schema.properties.resultats) return { resultat: { resultats: [{ n: 1, ...etat.tri }] } }; const deroule = Boolean(schema.properties.etapes); appels[deroule ? "deroule" : "classement"]++; return { resultat: deroule ? etat.etapes : etat.classement }; };
+  const etat = { classement, etapes, tri: { cible: "etudiants", langue: "fr" }, matiere: "fiable" };
+  const appel = async ({ schema }) => { if (estMatiere(schema)) return { resultat: { resultats: [{ n: 1, verdict: etat.matiere, motif: "suite de syllabes" }] } }; if (schema.properties.resultats) return { resultat: { resultats: [{ n: 1, ...etat.tri }] } }; const deroule = Boolean(schema.properties.etapes); appels[deroule ? "deroule" : "classement"]++; return { resultat: deroule ? etat.etapes : etat.classement }; };
   const racine = join(d, "savoir");
   const base = { ...o, dossierCache: join(d, "cache"), dossierMatieres: join(d, "matieres"), archive: join(d, "g.jsonl"), racine, grille, grilleFine, familles: {}, log: () => {}, appel };
   const gagner = async (id, x = {}) => { await mettreEnFile([gagnant({ id, contenu: contenu({ id, lien: `https://www.tiktok.com/@prof/video/${id}` }), ...x })], { ...o, lire: reponse(VTT) }); return ecrireFichesEnAttente(base); };
@@ -265,11 +271,65 @@ test("refaire : le tri déplace la fiche sous sa nouvelle cible, relevés gardé
 
 test("cibles après le tri : autre langue et verdict manquant gardent la cible ; une série suit ses fiches quand elles s'accordent", () => {
   const fiches = [{ id: "a", cible: "etudiants" }, { id: "b", cible: "etudiants" }, { id: "c", cible: "langues" }, { id: "d", cible: "langues" }];
-  const r = ciblesApresTri(fiches, { a: { cible: "memoire", langue: "fr" }, b: { cible: "etudiants", langue: "fr" }, c: { cible: "langues", langue: "autre" } });
+  const tri = { a: { cible: "memoire", langue: "fr" }, b: { cible: "etudiants", langue: "fr" }, c: { cible: "langues", langue: "autre" } };
+  assert.deepEqual(aConfirmer(fiches, tri).map((d) => d.id), ["a"]);
+  const r = ciblesApresTri(fiches, tri, { a: { cible: "memoire", langue: "fr" } });
   assert.deepEqual(r.deplacees, [{ id: "a", de: "etudiants", vers: "memoire" }]);
   assert.deepEqual(r.gardees, [{ id: "c", cible: "langues", motif: "autre langue" }, { id: "d", cible: "langues", motif: "non triée" }]);
   assert.deepEqual([...r.cibles], [["a", "memoire"], ["b", "etudiants"], ["c", "langues"], ["d", "langues"]]);
   const serie = { cible: "etudiants", fiches: ["a", "b"] };
   assert.equal(cibleSerie(serie, new Map([["a", "memoire"], ["b", "memoire"]])), "memoire");
   assert.equal(cibleSerie(serie, new Map([["a", "memoire"], ["b", "etudiants"]])), "etudiants");
+});
+
+test("refaire : deux tris en désaccord ne déplacent pas la fiche, et c'est signalé", () => {
+  const fiches = [{ id: "a", cible: "etudiants" }];
+  const premier = { a: { cible: "memoire", langue: "fr" } };
+  for (const [second, motif] of [[{ cible: "culture-g", langue: "fr" }, "memoire, puis culture-g"], [{ cible: "etudiants", langue: "fr" }, "memoire, puis etudiants"], [undefined, "memoire, puis non triée"]]) {
+    const r = ciblesApresTri(fiches, premier, { a: second });
+    assert.deepEqual([r.deplacees, r.gardees, r.cibles.get("a")], [[], [{ id: "a", cible: "etudiants", motif }], "etudiants"]);
+  }
+});
+
+test("matière douteuse : fiche marquée, sans déroulé, hors série, à part dans l'index, laissée par refaire", async () => {
+  const a = atelier();
+  a.etat.matiere = "douteuse";
+  for (const id of ["1", "2", "3"]) assert.deepEqual([(await a.gagner(id)).ecrites.length, a.appels.deroule], [1, 0]);
+  const chemin = fichesExistantes(a.racine).get("1");
+  const f = lireFiche(readFileSync(chemin, "utf8"));
+  assert.equal(f.donnees.matiere_douteuse, "suite de syllabes");
+  assert.match(f.sections["Déroulé"], /^Non écrit : matière douteuse\. suite de syllabes/);
+  const index = readFileSync(join(a.racine, "domaines", "apprentissage", "etudiants", "index.md"), "utf8");
+  assert.match(index.split("## Matière douteuse")[1], /\[tiktok-1\]/);
+  assert.doesNotMatch(index.split("## Matière douteuse")[0], /\[tiktok-1\]/);
+  a.etat.matiere = "fiable";
+  assert.equal((await a.gagner("4")).ecrites.length, 1); // les douteuses ne comptent pas dans la recette
+  const { grille: g, grilleFine: gf, familles, racine, dossierMatieres, dossierImages, dossierCache, appel, log } = a.base;
+  const r = await refaireFiches({ grilles: { grille: g, grilleFine: gf, familles }, racine, dossierMatieres, dossierImages, dossierCache, appel, log, dataDir: a.d, choix: { tout: true } });
+  assert.deepEqual([r.douteuses.sort(), r.refaites], [["tiktok-1", "tiktok-2", "tiktok-3"], ["tiktok-4"]]);
+});
+
+test("regrouper : les deux meilleurs ratios gardent leur fiche, les autres deviennent des lignes de série, dry-run d'abord", async () => {
+  const a = atelier();
+  const ratio = (r) => ({ jugement: { ...gagnant().jugement, ratio: r } });
+  // Cinq fiches de la même recette, écrites sans passer par la règle des séries, comme celles de la grosse passe.
+  a.etat.classement = { ...classement, structure: "autre" };
+  for (const [id, r] of [["1", 3], ["2", 12], ["3", 7], ["4", 5], ["5", 90]]) await a.gagner(id, ratio(r));
+  for (const f of fichesExistantes(a.racine).values()) {
+    const { donnees, corps } = lireFiche(readFileSync(f, "utf8"));
+    ecrireContenu({ donnees: { ...donnees, etiquettes: { ...donnees.etiquettes, structure: "Classement ou comparatif" } }, corps }, a.racine);
+  }
+  marquerDouteuse(fichesExistantes(a.racine).get("5"), "inventée"); // le meilleur ratio, mais hors jeu
+  const ids = (xs) => xs.map((f) => f.donnees.id.slice(7));
+  const [prevu, ...reste] = prevoirSeries(listerFiches(a.racine));
+  assert.deepEqual([reste.length, ids(prevu.gardees), ids(prevu.regroupees)], [0, ["2", "3"], ["4", "1"]]);
+
+  regrouper({ racine: a.racine, log: () => {} });
+  assert.equal(listerFiches(a.racine).length, 5);
+  regrouper({ racine: a.racine, log: () => {}, ecrire: true });
+  const apres = listerFiches(a.racine).map((f) => f.donnees);
+  const serie = apres.find((d) => d.type === "serie");
+  assert.deepEqual([apres.length, serie.fiches, serie.contenus.map((c) => c.id), serie.contenus[0].releves[0].vues], [4, ["tiktok-2", "tiktok-3"], ["tiktok-4", "tiktok-1"], 90000]);
+  assert.equal(fichesExistantes(a.racine).size, 5); // aucun gagnant perdu : la veille les reconnaît tous
+  assert.equal(prevoirSeries(listerFiches(a.racine)).length, 0);
 });

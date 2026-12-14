@@ -62,6 +62,8 @@ export const SchemaContenu = z.strictObject({
   couverture: z.string().nullable().optional(),
   legende: z.string().nullable().optional(),
   decouvert_par: z.enum(["grosse-passe", "mot-cle", "hashtag", "compte-suivi", "carrousels"]),
+  /** Motif, quand la transcription est inventée ou illisible (lib/matiere-douteuse.mjs) : la fiche ne sert pas de source. */
+  matiere_douteuse: z.string().min(1).optional(),
   empreinte: z.string().regex(/^[0-9a-f]{16}$/),
 });
 

@@ -105,6 +105,12 @@ le message de commit ou le document cité.
   « incertaine », autre langue) garde sa cible au lieu d'être supprimée : un gagnant déjà décrit vaut plus qu'un verdict
   de tri, et une suppression ne se décide pas en lot. Ces tris ne sont pas notés dans `tris.jsonl`, pour ne pas fausser
   le compte des repêchées du bilan hebdomadaire.
+- 2026-12-14 — Une fiche ne change de cible que si deux tris de suite s'accordent : d'un passage à l'autre, 7 verdicts
+  sur 132 changeaient. Seule la réécriture est concernée ; la découverte trie des milliers de vidéos, une fois chacune.
+- 2026-12-14 — Transcriptions inventées : jugées par Sonnet 5.5 (12 sur 12 retrouvées, contre 10 par Haiku 5.5 avec deux
+  fausses alertes), un doute étant rejugé seul. Compter les répétitions est écarté : les vidéos d'anglais répètent exprès.
+- 2026-12-14 — Whisper rend des blocs de trente secondes, mais aussi chaque mot à sa seconde dans le même appel : les
+  segments sont recoupés depuis les mots, sans surcoût. Les mots d'avant cette date n'ont pas été gardés.
 - 2026-12-14 — Rapport des pubs Meta ajouté au commit automatique, à côté de `savoir/`. Le bilan hebdomadaire, les comptes
   et les mots-clés proposés restent hors git : ils donnent crédit et dépenses, ou changent à chaque passage.
 - 2026-12-14 — Règle de fond du tri : une vidéo se range selon son public et son sujet, pas selon l'intérêt de son contenu

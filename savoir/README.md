@@ -17,7 +17,15 @@ mécanique tant qu'elle n'est pas réécrite.
 Une recette = même créateur, même cible, même étiquette de hook et même étiquette de structure (étiquettes fines de la
 grille, pas leurs familles ; « autre » n'est pas une recette). Ses deux premiers gagnants ont chacun leur fiche. À partir
 du suivant, le gagnant ajoute un relevé (chiffres, accroche, lien) à `serie-<créateur>-….md`, sans déroulé. Une fiche
-déjà écrite n'est jamais fondue dans une série. Code : `moteur/savoir/serie.mjs`.
+déjà écrite n'y est fondue que par `npm run savoir:regrouper`, qui garde les deux meilleurs ratios de chaque recette et
+liste ce qu'il ferait tant qu'on n'ajoute pas `-- --ecrire`. Code : `moteur/savoir/serie.mjs`, `moteur/savoir/regrouper.mjs`.
+
+## Matière douteuse
+
+Une transcription peut être inventée par Whisper ou illisible. La fiche porte alors `matiere_douteuse` (le motif) dans
+son frontmatter. Ses chiffres sont justes, pas son texte : l'index la met à part, les séries l'ignorent, la réécriture la
+saute et le générateur de scripts ne prend pas ce contenu en exemple. Elle n'est pas supprimée. Les nouvelles fiches sont
+contrôlées à l'écriture ; `npm run savoir:marquer` contrôle la base existante. Code : `moteur/lib/matiere-douteuse.mjs`.
 
 ## Réécrire une fiche
 
@@ -34,8 +42,9 @@ npm run savoir:refaire -- --tout --dry-run       # liste sans rien écrire
 Les relevés et le jugement ne bougent pas. Une fiche sans matière est laissée telle quelle et signalée.
 
 La cible est refaite : chaque contenu repasse par le tri des cibles (`moteur/lib/tri-cibles.mjs`) en lecture complète,
-avec la consigne du moment et le second avis. Si elle change, la fiche est déplacée dans le dossier de sa nouvelle
-cible, avec ses relevés, et l'ancien fichier est supprimé. Si le tri rend « aucune », « incertaine » ou une autre langue,
-la fiche garde sa cible et la commande le signale. Une série suit ses fiches détaillées quand elles sont toutes passées
+avec la consigne du moment et le second avis. Elle ne change que si deux tris de suite rendent la même nouvelle cible ;
+la fiche est alors déplacée dans le dossier de sa nouvelle
+cible, avec ses relevés, et l'ancien fichier est supprimé. Si les deux tris ne s'accordent pas, ou s'ils rendent
+« aucune », « incertaine » ou une autre langue, la fiche garde sa cible et la commande le signale. Une série suit ses fiches détaillées quand elles sont toutes passées
 sous la même cible. `--dry-run` fait le tri et liste les changements de cible sans rien écrire. Un nouvel import de la
 grosse passe (`moteur/savoir/importer.mjs`) laisse une fiche déjà écrite sous sa cible.

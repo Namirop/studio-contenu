@@ -44,6 +44,12 @@ export function deplacerContenu(chemin, cible, racine = SAVOIR) {
   return nouveau;
 }
 
+/** Marque une fiche « matière douteuse », sans toucher à son corps. */
+export function marquerDouteuse(chemin, motif) {
+  const { donnees, corps } = lireFiche(readFileSync(chemin, "utf8"));
+  return valider({ donnees: { ...donnees, matiere_douteuse: motif }, corps }, chemin);
+}
+
 /** Déplace une fiche série, déjà recalculée pour sa nouvelle cible : l'ancien fichier est supprimé. Rend le chemin écrit. */
 export function deplacerSerie(chemin, serie, racine = SAVOIR) {
   const nouveau = ecrireSerie(serie, racine);

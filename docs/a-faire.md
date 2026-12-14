@@ -27,6 +27,10 @@ role: Une ligne par reste à faire hors du plan de décembre ; une ligne supprim
     d'apprentissage des langues qui mêle deux langues ;
   - Langla passe sous quatre noms de page et contourne le plafond de 3 lignes par annonceur
     (`moteur/lib/rapport.mjs`, `repartir`) : regrouper les pages d'une même marque.
+- **Lot 3** — Horodatages fins des anciennes fiches : 86 fiches sur 132 ont des segments de plus de 12 s (118 minutes de
+  vidéo), donc une accroche, une relance et une bascule toutes à 0 s. Les nouvelles vidéos sont recoupées par phrase
+  (`moteur/lib/segments.mjs`) ; celles-ci demandent de retélécharger et de retranscrire : 0,08 $ si apidojo rend toutes
+  les vidéos, 0,60 $ si tout passe par le secours clockworks. Puis `npm run savoir:refaire`.
 - `kairn/polices/` reste dans `kairn/` : `montage/planche-rendu.py` le lit en dur. Il rejoint
   `donnees/medias/` avec le montage (étape H, lot 4).
 - **Entre le 24 et le 29/12/2026** — Mesurer le tri sur des vidéos neuves : tirer 30 vidéos des vrais passages de la

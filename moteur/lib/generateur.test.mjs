@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import {
+  chargerBibliotheque,
   composerLot, inferSousNiche, verifierScript, utilisable, compterMots,
   chargerRegistre, ecrireRegistre, marquerScript, texteParle, phraseKairn, accesPour, consigneBase, promptScript,
 } from "./generateur.mjs";
@@ -178,4 +179,14 @@ test("verifierScript : variété kairn — mention d'accès ignorée, reformulat
   assert.equal(verifierScript(s3, opts(s3, [s1, s5])).ok, true);
   assert.equal(verifierScript(s5, opts(s5, [s1, s3])).ok, true);
   assert.match(verifierScript(s1, opts(s1, [s1])).raison, /reprise/); // copie conforme : rejetée
+});
+
+test("bibliothèque : un exemple à la matière douteuse est retiré des exemples réussis", () => {
+  const d = mkdtempSync(join(tmpdir(), "biblio-"));
+  const ecrire = (f, x) => { mkdirSync(join(d, f, ".."), { recursive: true }); writeFileSync(join(d, f), JSON.stringify(x)); };
+  ecrire("bibliotheque/patterns.json", [{ valeur: "x", exemples_reussis: [{ id: "1" }, { id: "2" }, { id: "3" }] }, { valeur: "y" }]);
+  ecrire("bibliotheque/gabarits.json", []);
+  ecrire("analyse/1.json", { duree_s: 30, matiere_douteuse: "inventée" });
+  ecrire("analyse/2.json", { duree_s: 30 });
+  assert.deepEqual(chargerBibliotheque(d).patterns.map((p) => p.exemples_reussis.map((e) => e.id)), [["2", "3"], []]);
 });

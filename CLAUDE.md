@@ -40,6 +40,7 @@ Les fiches de `savoir/` sont écrites par `moteur/savoir/` seulement, jamais à 
 | écrire pour une cible | `savoir/domaines/<domaine>/<cible>/index.md`, puis 5 fiches au plus | tout le dossier |
 | savoir ce qui a marché pour nous | `comptes/<compte>/` (registre des posts) | `savoir/` |
 
+Une fiche `matiere_douteuse` ne sert jamais de source : l'index la liste à part.
 Les niveaux des familles viennent de vidéos françaises : ils ne s'appliquent pas tels quels aux carrousels.
 
 ## Règles qui valent partout

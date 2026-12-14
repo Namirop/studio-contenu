@@ -3,7 +3,8 @@
 // Amorçage de la base de savoir (PLAN-2026-12 §6.7) depuis la grosse passe, GRATUIT : aucune analyse n'est
 // relancée. Seuls les contenus gagnants aux critères validés (comptes/kairn/veille.yaml, section gagnants)
 // entrent, et seulement si leur sous-niche a une cible (grille.yaml, cibles_par_sous_niche). Une fiche déjà écrite
-// garde sa cible : c'est le tri de savoir/refaire.mjs qui la change, jamais un nouvel import. Les sections sont
+// garde sa cible : c'est le tri de savoir/refaire.mjs qui la change, jamais un nouvel import. Un gagnant déjà dans une
+// fiche série n'en reçoit pas une à lui. Les sections sont
 // écrites en code depuis les données déjà payées : chiffres du rejeu, décomposition plan par plan (niveau 3)
 // quand elle existe, hook transcrit, commentaires les plus aimés.
 //
@@ -152,7 +153,8 @@ export async function principal(args = process.argv.slice(2), { cibles = null } 
     .filter((c) => c.statut === "gagnant_portee" || c.statut === "gagnant_utilite")
     .map((c) => ({ ...c, cible: cibles?.get(c.id) ?? enPlace.get(c.id) ?? grille.cibles_par_sous_niche?.[c.sousNiche] ?? null }));
   const sansCible = gagnants.filter((c) => !c.cible);
-  const eligibles = gagnants.filter((c) => c.cible).sort((a, b) => a.id.localeCompare(b.id));
+  const enSerie = new Set(listerFiches().filter((f) => f.donnees.type === "serie").flatMap((f) => f.donnees.contenus.map((c) => c.id.replace(/^tiktok-/, ""))));
+  const eligibles = gagnants.filter((c) => c.cible && !enSerie.has(c.id)).sort((a, b) => a.id.localeCompare(b.id));
   const ids = option(args, "--ids", null)?.split(",").map((x) => x.replace(/^tiktok-/, ""));
   const choisis = ids ? eligibles.filter((c) => ids.includes(c.id)) : echantillon ? tirer(eligibles, echantillon, aleatoire(graine)) : eligibles;
   const enrichir = args.includes("--enrichir");

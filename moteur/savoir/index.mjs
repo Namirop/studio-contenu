@@ -63,6 +63,18 @@ function tableCible(fiches) {
   return L;
 }
 
+const estDouteuse = (f) => Boolean(f.donnees.matiere_douteuse);
+
+/** Table d'une cible, suivie des fiches à ne pas utiliser : qui lit l'index pour choisir ses fiches ne doit pas les prendre. */
+function corpsCible(fiches) {
+  const douteuses = fiches.filter(estDouteuse).sort((a, b) => a.donnees.id.localeCompare(b.donnees.id));
+  return [
+    ...tableCible(fiches.filter((f) => !estDouteuse(f))),
+    ...(douteuses.length ? ["", "## Matière douteuse : ne pas utiliser", "", "Transcription inventée ou illisible. Les chiffres sont justes, le texte ne l'est pas.", "",
+      ...douteuses.map(({ donnees: d }) => `- [${d.id}](${d.id}.md) (${d.createur}) : ${court(d.matiere_douteuse, 200)}`)] : []),
+  ];
+}
+
 /** Tous les index attendus : Map chemin absolu → texte. Pur (à partir des fiches lues). */
 export function construireIndex(fiches, racine = SAVOIR) {
   const out = new Map();
@@ -78,22 +90,22 @@ export function construireIndex(fiches, racine = SAVOIR) {
     const L = [ROLE(`Index du domaine ${domaine}`), `# Domaine ${domaine}`, "", "| Cible | Fiches | Dernière vue | Index |", "|---|--:|---|---|"];
     for (const [cible, cs] of [...parCible].sort()) L.push(`| ${cible} | ${cs.length} | ${derniere(cs)} | [index](${cible}/index.md) |`);
     for (const axe of ["hook", "structure", "format"]) {
-      L.push("", `Familles de ${axe} les plus représentées : ${compter(fs.filter((f) => f.donnees.type !== "serie").map((f) => f.donnees.patterns[axe] ?? "sans famille")).slice(0, 6).map(([v, n]) => `\`${v}\` ${n}`).join(" · ")}.`);
+      L.push("", `Familles de ${axe} les plus représentées : ${compter(fs.filter((f) => f.donnees.type !== "serie" && !estDouteuse(f)).map((f) => f.donnees.patterns[axe] ?? "sans famille")).slice(0, 6).map(([v, n]) => `\`${v}\` ${n}`).join(" · ")}.`);
     }
     out.set(join(racine, "domaines", domaine, "index.md"), L.join("\n") + "\n");
 
     for (const [cible, cs] of parCible) {
       const dossier = join(racine, "domaines", domaine, cible);
       const titre = [ROLE(`Index des fiches ${domaine} / ${cible}`), `# ${domaine} / ${cible}`, ""];
-      if (cs.length + titre.length + 2 <= MAX_LIGNES) {
-        out.set(join(dossier, "index.md"), [...titre, ...tableCible(cs)].join("\n") + "\n");
+      if (cs.length + titre.length + 8 <= MAX_LIGNES) {
+        out.set(join(dossier, "index.md"), [...titre, ...corpsCible(cs)].join("\n") + "\n");
         continue;
       }
       const parT = Map.groupBy(cs, (f) => trimestre(f.donnees.publie_le));
       const L2 = [...titre, "| Trimestre | Fiches | Index |", "|---|--:|---|"];
       for (const [t, ts] of [...parT].sort().reverse()) {
         L2.push(`| ${t} | ${ts.length} | [index](index-${t}.md) |`);
-        out.set(join(dossier, `index-${t}.md`), [ROLE(`Index des fiches ${domaine} / ${cible}, ${t}`), `# ${domaine} / ${cible} — ${t}`, "", ...tableCible(ts)].join("\n") + "\n");
+        out.set(join(dossier, `index-${t}.md`), [ROLE(`Index des fiches ${domaine} / ${cible}, ${t}`), `# ${domaine} / ${cible} — ${t}`, "", ...corpsCible(ts)].join("\n") + "\n");
       }
       out.set(join(dossier, "index.md"), L2.join("\n") + "\n");
     }

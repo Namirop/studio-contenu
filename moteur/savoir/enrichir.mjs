@@ -68,6 +68,7 @@ export function marqueDe(compte = "kairn") {
 export const REGLES_LECTURE = [
   "PERSONNE. Rien ne dit qui parle : ne déduis ni le genre ni l'âge. Écris sans sujet (« Promet 4 techniques… », « Compare la mémoire à… ») ; ni « il », ni « elle », ni « le créateur », ni « la créatrice ».",
   "TEXTE DOUTEUX. Une transcription est automatique. Un nom propre, un nom d'appli ou de marque, ou une formule qui semble mal transcrit se recopie tel quel entre crochets avec un point d'interrogation, par exemple [« Jon et Aï » ?] : jamais comme un fait, jamais corrigé de mémoire. Un nombre déformé (« quatre-vingt-vingt » pour 80-20) s'écrit comme il se comprend seulement si la phrase autour le confirme ; sinon entre crochets.",
+  "RIEN DE COMPLÉTÉ. Un titre, un nom ou une citation s'écrit tel qu'il est dit ou écrit à l'écran, ni plus ni moins : un titre de film dit à moitié reste à moitié, même si tu connais le titre entier. Quand la parole et l'écran diffèrent, l'écran fait foi pour l'orthographe d'un nom."
 ];
 
 /**

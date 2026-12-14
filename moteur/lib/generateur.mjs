@@ -35,10 +35,12 @@ const faitsAutorises = (kairn) => [kairn.fait, ...Object.values(kairn.acces ?? {
 /** Affirmations autorisées du produit, version française (le générateur écrit des scripts FR pour kairn). */
 export const chargerKairn = () => produitPourLangue("kairn", "fr");
 
+/** Patterns et gabarits. Un exemple à la matière douteuse (savoir/marquer.mjs) est retiré : son hook est inventé. */
 export function chargerBibliotheque(dataDir) {
   const dir = join(dataDir, "bibliotheque");
+  const sain = (e) => !lireAnalyse(dataDir, e.id)?.matiere_douteuse;
   return {
-    patterns: JSON.parse(readFileSync(join(dir, "patterns.json"), "utf8")),
+    patterns: JSON.parse(readFileSync(join(dir, "patterns.json"), "utf8")).map((p) => ({ ...p, exemples_reussis: (p.exemples_reussis ?? []).filter(sain) })),
     gabarits: JSON.parse(readFileSync(join(dir, "gabarits.json"), "utf8")),
   };
 }
