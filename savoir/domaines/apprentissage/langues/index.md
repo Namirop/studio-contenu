@@ -7,7 +7,7 @@ role: Index des fiches apprentissage / langues (régénéré par moteur/savoir/i
 | Publié le | Créateur | Gagnant | Ratio | Hook | Accroche | Fiche |
 |---|---|---|--:|---|---|---|
 | 2026-11-27 | rass.ducation | portée | ×89,7 | promesse | Ces phrases vont augmenter ton anglais | [tiktok-7712762327333932294](tiktok-7712762327333932294.md) |
-| 2026-11-26 | rass.ducation | utilité | ×13,6 | promesse | Les Mots Essentiels en Anglais Ne plus jamais les confondre. | [tiktok-7712455323738443015](tiktok-7712455323738443015.md) |
+| 2026-11-26 | rass.ducation | utilité | ×13,6 | etiquette | Les Mots Essentiels en Anglais. Ne plus jamais les confondre. | [tiktok-7712455323738443015](tiktok-7712455323738443015.md) |
 | 2026-09-23 | mister_dura | utilité | ×2,0 | etiquette | C'est très facile. It's a breeze. It's a breeze. | [tiktok-7688540181435010326](tiktok-7688540181435010326.md) |
 | 2026-09-23 | tulaura.b | utilité | ×2,0 | recit | Pourquoi tu mens ? | [tiktok-7688765313071975686](tiktok-7688765313071975686.md) |
 | 2026-09-20 | tulaura.b | portée | ×13,6 | promesse | Le secret pour améliorer ton anglais, c'est de mettre un peu | [tiktok-7687713359596227860](tiktok-7687713359596227860.md) |
@@ -18,6 +18,7 @@ role: Index des fiches apprentissage / langues (régénéré par moteur/savoir/i
 | 2026-09-16 | tulaura.b | portée | ×13,4 | etiquette | Regarde-moi quand je te parle. Look at me when I'm talking to you. | [tiktok-7686185305921146133](tiktok-7686185305921146133.md) |
 | 2026-09-13 | tresor.english | portée | ×12,0 | question | Day in and day out. | [tiktok-7685055913803205921](tiktok-7685055913803205921.md) |
 | 2026-09-10 | mrmalalenglish | portée | ×8,5 | question | Tu veux parler anglais avec une prononciation plus naturelle? | [tiktok-7683828956621016353](tiktok-7683828956621016353.md) |
+| 2026-09-10 | coachenrusse | portée | ×7,2 | question | Allez | [tiktok-7684011385855954209](tiktok-7684011385855954209.md) |
 | 2026-09-09 | mister_dura | utilité | ×2,2 | promesse | Cinq expressions américaines que tu dois absolument connaître. | [tiktok-7683336048138718486](tiktok-7683336048138718486.md) |
 | 2026-09-09 | mrmalalenglish | portée | ×50,0 | question | Tu veux améliorer ta prononciation anglaise ? Commence par maîtriser ces six so… | [tiktok-7683462214124162337](tiktok-7683462214124162337.md) |
 | 2026-09-07 | mister_dura | utilité | ×1,5 | question | — | [tiktok-7682688872140115222](tiktok-7682688872140115222.md) |

@@ -33,7 +33,6 @@ role: Index des fiches apprentissage / etudiants (régénéré par moteur/savoir
 | 2026-08-21 | learnwithlanto | portée | ×53,2 | defi | Je suis désolée pour les 2008, mais je viens d'apprendre qu'on aurait pu connaî… | [tiktok-7676508121962908961](tiktok-7676508121962908961.md) |
 | 2026-08-18 | learnwithlanto | portée | ×6,7 | promesse | Voicicommentsurvivreàla3èmeaprèslesvacancesd'été.Parceque | [tiktok-7675419523054308641](tiktok-7675419523054308641.md) |
 | 2026-08-17 | learnwithlanto | portée | ×17,6 | defi | Si tu rentres en 3ème à la rentrée en septembre, fais une chose avant la rentré… | [tiktok-7675062475057876256](tiktok-7675062475057876256.md) |
-| 2026-07-16 | robin.stud | portée | ×6,1 | promesse | aujourd'hui je vais te donner 4 techniques pour hacker ta mémoire tellement fac… | [tiktok-7663146856725105953](tiktok-7663146856725105953.md) |
 | 2026-07-14 | robin.stud | portée | ×7,9 | promesse | aujourd'hui j'vais te donner 4 techniques pour réussir ta prépa tellement facil… | [tiktok-7662352118438743328](tiktok-7662352118438743328.md) |
 | 2026-07-14 | learnwithlanto | portée | ×133,6 | defi | A tous les 2010 qui vont passer en première à la rentrée en septembre, je | [tiktok-7662392246393703713](tiktok-7662392246393703713.md) |
 | 2026-07-12 | docteuremiazk | utilité | ×1,8 | recit | Quifêche-mel'Algérie,j'aifaitundoubledoctoratenFranceeten | [tiktok-7661545995876044064](tiktok-7661545995876044064.md) |
