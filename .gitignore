@@ -26,6 +26,10 @@ comptes/*/photos-perso/*
 !comptes/*/photos-perso/README.md
 !comptes/*/photos-perso/index.exemple.json
 
+# Écrits par la commande quotidienne à chaque passage : suivis, ils bloqueraient le `git pull --rebase` des fiches.
+comptes/*/banc/mots-cles-proposes.yaml
+comptes/*/banc/rapports/comptes-proposes.md
+comptes/*/banc/rapports/bilan-veille-*.md
 # Archives de sauvegarde locales (ex. veille.rar) — jamais versionnées.
 *.rar
 *.zip

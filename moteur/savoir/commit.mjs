@@ -2,10 +2,11 @@
 // Commit des fiches écrites par un passage de la commande quotidienne : seulement savoir/, message fixe daté, jamais
 // forcé. Le dossier où tourne la tâche sert aussi à d'autres travaux, d'où les refus :
 //   - pas sur main, fusion ou rebase en cours, fichiers déjà indexés par quelqu'un d'autre : rien n'est commité ;
-//   - commits de quelqu'un d'autre pas encore poussés : le commit est fait, pas le push, qui les publierait aussi ;
+//   - commits de quelqu'un d'autre pas encore poussés, ou qui touchent autre chose que savoir/ : le commit est fait, pas
+//     le push, qui les publierait aussi. Seul le commit contrôlé est envoyé, pas ce qui arriverait entre-temps ;
 //   - rebase en conflit : il est annulé, le commit reste local.
 // Le commit précède `git pull --rebase` : git refuse de rebaser tant que les index de savoir/ sont modifiés. Le push est
-// réglé par veille.yaml (quotidien.commit_fiches.pousser).
+// réglé par veille.yaml (quotidien.commit_fiches.pousser) ; un commit de fiches resté local repart au passage suivant.
 
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -42,8 +43,11 @@ export function commiterFiches({ jour, pousser = false, dryRun = false, racine =
   const git = gitDans(racine);
   const refus = (erreur) => ({ lance: true, message: `rien n'est ${/push/.test(erreur) ? "poussé" : "commité"} : ${erreur}`, erreur: `commit des fiches : ${erreur}` });
   const modifies = lignes(git("status", "--porcelain", "--", "savoir").sortie);
-  if (!modifies.length) return { lance: false, message: "aucune fiche nouvelle ou modifiée." };
-  if (dryRun) return { lance: false, message: `${modifies.length} fichier(s) de savoir/ seraient commités${pousser ? " et poussés" : ", sans push"}.` };
+  // Commits de fiches qu'un passage précédent n'a pas pu pousser.
+  const enRetard = pousser ? lignes(git("log", "--format=%s", "origin/main..HEAD").sortie).filter((m) => m.startsWith(PREFIXE)).length : 0;
+  if (!modifies.length && !enRetard) return { lance: false, message: "aucune fiche nouvelle ou modifiée." };
+  const reste = enRetard ? `${enRetard} commit(s) de fiches en attente de push` : "";
+  if (dryRun) return { lance: false, message: [modifies.length ? `${modifies.length} fichier(s) de savoir/ seraient commités${pousser ? " et poussés" : ", sans push"}` : "", reste].filter(Boolean).join(" ; ") + "." };
 
   const branche = git("rev-parse", "--abbrev-ref", "HEAD").sortie;
   if (branche !== "main") return refus(`le dossier est sur la branche « ${branche} », pas sur main`);
@@ -54,25 +58,37 @@ export function commiterFiches({ jour, pousser = false, dryRun = false, racine =
   const ecarts = verifierSavoir();
   if (ecarts.length) return refus(`savoir:check signale ${ecarts.length} écart(s), dont ${ecarts[0].fichier} : ${ecarts[0].ecart}`);
 
-  git("add", "--", "savoir");
-  const c = git("commit", "-m", `${PREFIXE}${jour}`, "--", "savoir");
-  if (!c.ok) return refus(`git commit a échoué (${c.erreur})`);
-  const fait = `${modifies.length} fichier(s) de savoir/ commités`;
+  if (modifies.length) {
+    git("add", "--", "savoir");
+    const c = git("commit", "-m", `${PREFIXE}${jour}`, "--", "savoir");
+    if (!c.ok) return refus(`git commit a échoué (${c.erreur})`);
+  }
+  const fait = modifies.length ? `${modifies.length} fichier(s) de savoir/ commités` : reste;
   if (!pousser) return { lance: true, message: `${fait} en local (push désactivé, veille.yaml quotidien.commit_fiches).` };
 
   const pasPousse = (raison) => ({ lance: true, message: `${fait}, push non fait : ${raison}`, erreur: `push des fiches non fait : ${raison}` });
+  /** Pourquoi pousser `ref` publierait autre chose que des fiches ; null sinon. */
+  const duTravailDAutrui = (ref) => {
+    const autres = lignes(git("log", "--format=%s", `origin/main..${ref}`).sortie).filter((m) => !m.startsWith(PREFIXE));
+    if (autres.length) return `${autres.length} autre(s) commit(s) de main ne sont pas encore poussés (« ${autres[0].slice(0, 60)} »)`;
+    const ailleurs = lignes(git("diff", "--name-only", `origin/main...${ref}`).sortie).filter((f) => !f.startsWith("savoir/"));
+    return ailleurs.length ? `des commits locaux touchent autre chose que savoir/ (${ailleurs.slice(0, 3).join(", ")})` : null;
+  };
   for (let essai = 1; essai <= 2; essai++) {
     const f = git("fetch", "origin", "main");
     if (!f.ok) return pasPousse(`git fetch a échoué (${f.erreur})`);
-    const autres = lignes(git("log", "--format=%s", "origin/main..HEAD").sortie).filter((m) => !m.startsWith(PREFIXE));
-    if (autres.length) return pasPousse(`${autres.length} autre(s) commit(s) de main ne sont pas encore poussés (« ${autres[0].slice(0, 60)} »)`);
+    const avant = duTravailDAutrui("HEAD");
+    if (avant) return pasPousse(avant);
     if (git("rev-list", "--count", "HEAD..origin/main").sortie !== "0") {
       if (lignes(git("diff", "--name-only").sortie).length) return pasPousse("des fichiers suivis sont modifiés dans le dossier, git ne peut pas rebaser");
       const r = git("pull", "--rebase", "origin", "main");
       if (!r.ok) { git("rebase", "--abort"); return pasPousse(`git pull --rebase a échoué et a été annulé (${r.erreur})`); }
     }
-    const p = git("push", "origin", "HEAD:main");
-    if (p.ok) return { lance: true, message: `${fait} et poussés sur main.` };
+    const tete = git("rev-parse", "HEAD").sortie;
+    const apres = duTravailDAutrui(tete);
+    if (apres) return pasPousse(apres);
+    const p = git("push", "origin", `${tete}:refs/heads/main`);
+    if (p.ok) return { lance: true, message: `${fait} ${modifies.length ? "et poussés sur main" : ": poussés sur main"}.` };
     if (essai === 2 || !/rejected|fetch first|non-fast-forward/.test(p.erreur)) return pasPousse(`git push a échoué (${p.erreur})`);
   }
   return pasPousse("git push a échoué deux fois");

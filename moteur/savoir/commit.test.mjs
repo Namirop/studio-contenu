@@ -55,6 +55,20 @@ test("commit des fiches : push désactivé, ou refusé quand il publierait le tr
   assert.equal(git(a, "log", "--format=%s", "-1"), "chore(savoir): fiches du passage du 2026-12-15");
 });
 
+test("commit des fiches : resté local, il part au passage suivant ; un commit au bon titre mais hors de savoir/ bloque", () => {
+  const { a, git } = depots();
+  fiche(a);
+  commit(a, { pousser: false });
+  assert.match(commit(a, { dryRun: true }).message, /^1 commit\(s\) de fiches en attente de push\.$/);
+  assert.equal(commit(a, { pousser: false }).lance, false);
+  const r = commit(a);
+  assert.equal(r.erreur, undefined, r.message);
+  assert.equal(git(a, "log", "--format=%s", "-1", "origin/main"), "chore(savoir): fiches du passage du 2026-12-15");
+  writeFileSync(join(a, "autre.txt"), "9\n"); git(a, "commit", "-q", "-am", "chore(savoir): fiches du passage du 2026-12-16");
+  fiche(a, "g.md");
+  assert.match(commit(a).erreur, /touchent autre chose que savoir\/ \(autre\.txt\)/);
+});
+
 test("commit des fiches : conflit annulé, rien de forcé ; branche, index et contrôle du savoir vérifiés avant", () => {
   const { a, b, git } = depots();
   fiche(b, "index.md", "b\n"); git(b, "commit", "-q", "-am", "index de b"); git(b, "push", "-q", "origin", "main");
