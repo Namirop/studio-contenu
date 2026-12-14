@@ -541,5 +541,76 @@
    "kornell-hays-bjork-2009",
    "mcgeoch-1932"
   ]
+ },
+ {
+  "sujet": "4 erreurs à éviter pour apprendre avec l'IA sans devenir accro",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-12-4-erreurs-a-eviter-pour-apprendre-avec-l-ia-sans-devenir",
+  "refs": [
+   "roediger-karpicke-2006",
+   "bastani-2025",
+   "storm-2017",
+   "koh-2018"
+  ]
+ },
+ {
+  "sujet": "Pourquoi t'as l'impression de savoir un truc alors que tu l'as juste enregistré",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-14-pourquoi-t-as-l-impression-de-savoir-un-truc-alors-que-tu-l",
+  "refs": [
+   "roediger-karpicke-2006",
+   "fisher-2015",
+   "rozenblit-keil-2002",
+   "bjork-1994"
+  ]
+ },
+ {
+  "sujet": "Tu fais des captures d'écran de tout et tu les rouvres jamais ? 4 erreurs",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-14-tu-fais-des-captures-d-ecran-de-tout-et-tu-les-rouvres",
+  "refs": [
+   "rawson-dunlosky-2011",
+   "henkel-2014",
+   "soares-storm-2018"
+  ]
+ },
+ {
+  "sujet": "T'as fini une formation en ligne et t'en as presque rien retenu ? 4 erreurs",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-14-t-as-fini-une-formation-en-ligne-et-t-en-as-presque-rien",
+  "refs": [
+   "szpunar-2013",
+   "murphy-2022",
+   "cepeda-2006",
+   "fiorella-mayer-2013"
+  ]
+ },
+ {
+  "sujet": "4 erreurs à arrêter pour retenir ce que t'apprends en code",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-14-4-erreurs-a-arreter-pour-retenir-ce-que-t-apprends-en-code",
+  "refs": [
+   "karpicke-blunt-2011",
+   "rohrer-taylor-2007",
+   "kardas-obrien-2018",
+   "bastani-2025"
+  ]
+ },
+ {
+  "sujet": "T'as tout compris en cours et le soir tu comprends plus rien ? 4 erreurs",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-14-t-as-tout-compris-en-cours-et-le-soir-tu-comprends-plus-rien",
+  "refs": [
+   "ebbinghaus-1885",
+   "callender-mcdaniel-2009",
+   "kornell-hays-bjork-2009",
+   "smallwood-2008"
+  ]
  }
 ]

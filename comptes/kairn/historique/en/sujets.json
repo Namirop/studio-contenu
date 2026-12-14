@@ -500,5 +500,92 @@
    "rozenblit-keil-2002",
    "bjork-1994"
   ]
+ },
+ {
+  "sujet": "4 vocab tips that are quietly wasting your time",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/en/2026-12-12-4-vocab-tips-that-are-quietly-wasting-your-time",
+  "refs": [
+   "kornell-2009",
+   "barcroft-2004",
+   "atkinson-raugh-1975",
+   "dunlosky-2013",
+   "macedonia-knosche-2011"
+  ]
+ },
+ {
+  "sujet": "Where did your high school Spanish go? 4 mistakes",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/en/2026-12-14-where-did-your-high-school-spanish-go-4-mistakes",
+  "refs": [
+   "ebbinghaus-1885",
+   "murre-dros-2015",
+   "bahrick-1984",
+   "rawson-dunlosky-2011",
+   "bahrick-1993"
+  ]
+ },
+ {
+  "sujet": "Get more words out of your shows: 4 mistakes",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/en/2026-12-14-get-more-words-out-of-your-shows-4-mistakes",
+  "refs": [
+   "karpicke-roediger-2008",
+   "mitterer-mcqueen-2009",
+   "peters-webb-2018",
+   "kornell-hays-bjork-2009"
+  ]
+ },
+ {
+  "sujet": "The word won't come out: 4 mistakes",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/en/2026-12-14-the-word-won-t-come-out-4-mistakes",
+  "refs": [
+   "pyc-rawson-2009",
+   "macleod-2010",
+   "karpicke-roediger-2007",
+   "slamecka-graf-1978"
+  ]
+ },
+ {
+  "sujet": "You practice every day and still forget: 4 mistakes",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/en/2026-12-14-you-practice-every-day-and-still-forget-4-mistakes",
+  "refs": [
+   "cepeda-2006",
+   "rawson-dunlosky-2011",
+   "mazza-2016",
+   "nakata-2015"
+  ]
+ },
+ {
+  "sujet": "4 more habits that make you lose new words",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/en/2026-12-14-4-more-habits-that-make-you-lose-new-words",
+  "refs": [
+   "underwood-1957",
+   "cepeda-2006",
+   "mazza-2016",
+   "pyc-rawson-2009",
+   "carpenter-olson-2012"
+  ]
+ },
+ {
+  "sujet": "Made sense in class, gone by tonight: 4 mistakes",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/en/2026-12-14-made-sense-in-class-gone-by-tonight-4-mistakes",
+  "refs": [
+   "ebbinghaus-1885",
+   "callender-mcdaniel-2009",
+   "kornell-hays-bjork-2009",
+   "smallwood-2008"
+  ]
  }
 ]
