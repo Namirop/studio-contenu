@@ -7,9 +7,10 @@
 const API = "https://api.apify.com/v2";
 
 /**
- * Crédit restant d'une clé : { compte, utilise, limite, reste, fin }. `fin` : fin du cycle, à laquelle le crédit non
+ * Crédit restant d'une clé : { compte, utilise, limite, renouvele, reste, fin }. `fin` : fin du cycle, à laquelle le crédit non
  * dépensé se perd et l'usage repart à zéro. `limite` : plafond d'usage mensuel du compte, qui peut dépasser
- * les 5 $ du plan gratuit. Null ou `reste` null si illisible.
+ * les 5 $ du plan gratuit (bonus d'un compte). `renouvele` : crédit que le plan redonne à chaque cycle ; rien ne dit
+ * qu'un bonus revient. Null ou `reste` null si illisible.
  */
 export async function creditApify(token) {
   try {
@@ -31,7 +32,7 @@ export function lireCredit(moi, limites) {
   const limite = limites?.limits?.maxMonthlyUsageUsd ?? moi?.plan?.maxMonthlyUsageUsd;
   const fin = limites?.monthlyUsageCycle?.endAt ?? null;
   if (typeof utilise !== "number" || typeof limite !== "number") return { compte, reste: null, fin };
-  return { compte, utilise, limite, reste: Math.max(0, limite - utilise), fin };
+  return { compte, utilise, limite, renouvele: Math.min(limite, moi?.plan?.monthlyUsageCreditsUsd ?? limite), reste: Math.max(0, limite - utilise), fin };
 }
 
 /**

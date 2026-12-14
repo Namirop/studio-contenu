@@ -24,7 +24,7 @@ export const joursRestants = (fin, maintenant) => Math.max(1, jourUtc(fin) - jou
 export const clesIllisibles = (cles, maintenant) => cles.filter((c) => c.reste == null || !c.fin || Number.isNaN(Date.parse(c.fin)) || Date.parse(c.fin) < new Date(maintenant).getTime()).map((c) => c.nom);
 
 /**
- * Budget du jour. `cles` : [{ nom, reste, limite, fin }], `limite` = crédit d'un cycle entier ; `charges` : coût des
+ * Budget du jour. `cles` : [{ nom, reste, renouvele, fin }], `renouvele` = crédit du plan au cycle suivant, sans bonus ; `charges` : coût des
  * postes fixes par jour, aujourd'hui d'abord ([{ nos_posts, comptes_suivis, pubs_meta }]). Rend { cles: [{ nom, reste,
  * fin, jours, marge, reserves, libre, part }], credit, marge, reserves, libre, nonCouvert, brut, budget }. Pur.
  */
@@ -33,7 +33,7 @@ export function budgetDuJour({ cles, charges, margeParCle, plafondJour, maintena
     const marge = Math.min(c.reste, margeParCle);
     const jours = joursRestants(c.fin, maintenant);
     const libre = c.reste - marge;
-    return { nom: c.nom, reste: c.reste, fin: c.fin, jours, marge, reserves: {}, libre, debit: libre / jours, debitApres: Math.max(0, (c.limite ?? c.reste) - margeParCle) / CYCLE_JOURS };
+    return { nom: c.nom, reste: c.reste, fin: c.fin, jours, marge, reserves: {}, libre, debit: libre / jours, debitApres: Math.max(0, (c.renouvele ?? c.limite ?? c.reste) - margeParCle) / CYCLE_JOURS };
   }).sort((a, b) => a.jours - b.jours || b.reste - a.reste);
   let nonCouvert = 0;
   const reserver = (l, poste, montant) => { l.reserves[poste] = (l.reserves[poste] ?? 0) + montant; l.libre -= montant; };

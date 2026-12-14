@@ -4,7 +4,8 @@
 //   prevoir  --canal <c> --cible <c> --cadre <c> --hook-famille <f> --hook "<texte>" --sujet "<sujet>"
 //            [--le AAAA-MM-JJTHH:MM] [--format carrousel] [--slides N] [--position-produit N] [--angle "…"]
 //            [--variantes a,b] [--sortie <dossier>] [--cycle <id>] [--bloc <id>]     ajoute un post « prevu »
-//   publier  <id> <url> [--le <date ISO>]                                            passe un post à « publie »
+//   publier  "<url>" ["<url>" …]      passe à « publie » les posts prévus que ces liens TikTok désignent (compte, heure)
+//   publier  <id> "<url>" [--le <date ISO>]           le même, post nommé : Instagram, ou lien rapproché du mauvais post
 //   relever  <id> --vues N [--likes N --commentaires N --partages N --enregistrements N --passage-slide 78,53]
 //            [--le <date ISO>]                                                       relevé manuel d'un post
 //   relever  [--dry-run]                                  relevé automatique des posts dus (sources/nos-posts.mjs)
@@ -12,7 +13,7 @@
 //   etat                                                  posts par canal et statut, relevés dus
 //
 // Options communes : --compte <nom> (défaut kairn), --a-blanc (valide et affiche, n'écrit rien).
-import { ajouterPosts, ajouterReleves, idDepuisUrl, infosSortie, lireRegistre, lireReleves, modifierPost, prochainId, relevesDus } from "./registre.mjs";
+import { ajouterPosts, ajouterReleves, dateDepuisUrl, idDepuisUrl, infosSortie, lireRegistre, lireReleves, modifierPost, postDuLien, prochainId, relevesDus } from "./registre.mjs";
 import { lireCompte } from "../lib/compte.mjs";
 
 /** Date ISO locale avec le décalage de Paris, à la minute (ex. 2026-12-14T18:30:00+01:00). */
@@ -75,12 +76,33 @@ function cmdPrevoir(compte, opts, aBlanc) {
   console.log(`${aBlanc ? "[à blanc] " : ""}prévu : ${p.id} (${p.canal}, ${p.cible}, ${p.cadre}) le ${p.prevu_le}`);
 }
 
-function cmdPublier(compte, opts, aBlanc) {
-  const [id, url] = opts._;
-  if (!id || !url) throw new Error("usage : publier <id> <url> [--le <date>]");
-  const le = versIso(opts.le && opts.le !== true ? opts.le : isoParis());
-  const p = modifierPost(compte, id, (x) => ({ ...x, statut: "publie", publie_le: le, url, id_plateforme: idDepuisUrl(url) }), { aBlanc });
-  console.log(`${aBlanc ? "[à blanc] " : ""}publié : ${p.id} le ${p.publie_le} → ${p.url}`);
+/** Lien complet et sans paramètres ; un lien court (vm.tiktok.com, tiktok.com/t/…) est d'abord suivi. */
+async function lienComplet(brut) {
+  const suivi = /\/\/(?:vm|vt)\.tiktok\.com\/|tiktok\.com\/t\//.test(brut) ? (await fetch(brut)).url : brut;
+  return suivi.split(/[?#]/)[0];
+}
+
+async function cmdPublier(compte, opts, aBlanc) {
+  const usage = 'usage : publier "<url>" ["<url>" …], ou publier <id> "<url>" [--le <date>]';
+  const estLien = (x) => /^https?:\/\//.test(x);
+  const id = opts._.length && !estLien(opts._[0]) ? opts._[0] : null;
+  const liens = await Promise.all(opts._.slice(id ? 1 : 0).map((x) => { if (!estLien(x)) throw new Error(usage); return lienComplet(x); }));
+  if (!liens.length || (id && liens.length > 1)) throw new Error(usage);
+  const publier = (post, url, le) => {
+    // Sans identifiant, le relevé ne pourrait pas rattacher les compteurs au post : il serait payé pour rien.
+    if (!idDepuisUrl(url)) throw new Error(`${url} : lien sans identifiant de post (attendu : …/video/<id>, …/photo/<id>, ou /p/<code> sur Instagram)`);
+    const p = modifierPost(compte, post, (x) => ({ ...x, statut: "publie", publie_le: le, url, id_plateforme: idDepuisUrl(url) }), { aBlanc });
+    console.log(`${aBlanc ? "[à blanc] " : ""}publié : ${p.id} le ${p.publie_le} « ${p.hook.texte} » → ${p.url}`);
+    return p;
+  };
+  if (id) return void publier(id, liens[0], opts.le && opts.le !== true ? versIso(opts.le) : isoParis(dateDepuisUrl(liens[0]) ?? new Date()));
+  let posts = lireRegistre(compte);
+  // Du plus ancien au plus récent : deux liens du même canal et du même jour prennent les posts prévus dans l'ordre.
+  for (const url of liens.sort((a, b) => (dateDepuisUrl(a) ?? 0) - (dateDepuisUrl(b) ?? 0))) {
+    const { post, le } = postDuLien(url, { posts, canaux: lireCompte(compte).canaux, jourDe: (d) => isoParis(d).slice(0, 10) });
+    const p = publier(post.id, url, isoParis(le));
+    posts = posts.map((x) => (x.id === p.id ? p : x));
+  }
 }
 
 function cmdReleverManuel(compte, opts, aBlanc) {

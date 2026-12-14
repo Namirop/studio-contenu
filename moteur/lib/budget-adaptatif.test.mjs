@@ -103,7 +103,7 @@ test("répartition : socle, puis bases des créateurs en attente, puis d'autres 
 test("crédit d'un compte : son plafond d'usage (10 $ pour l'un d'eux), date de fin de cycle", () => {
   const moi = { username: "x", plan: { maxMonthlyUsageUsd: 10, monthlyUsageCreditsUsd: 5 } };
   const limites = { limits: { maxMonthlyUsageUsd: 10 }, current: { monthlyUsageUsd: 0.4 }, monthlyUsageCycle: { endAt: fin(3) } };
-  assert.deepEqual(lireCredit(moi, limites), { compte: "x", utilise: 0.4, limite: 10, reste: 9.6, fin: fin(3) });
+  assert.deepEqual(lireCredit(moi, limites), { compte: "x", utilise: 0.4, limite: 10, renouvele: 5, reste: 9.6, fin: fin(3) }); // le bonus compte dans le solde, pas au cycle suivant
   assert.equal(lireCredit(moi, undefined).reste, null);
   assert.equal(lireCredit(undefined, undefined).compte, null);
 });

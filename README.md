@@ -243,7 +243,7 @@ cadre, famille de hook, variantes), écriture atomique, option `--a-blanc`.
 ```bash
 npm run posts -- prevoir --canal tiktok-fr --cible langues --cadre 4-erreurs --hook-famille contradiction \
   --hook "…" --sujet "…" [--le 2026-12-14T18:30] [--sortie fr/<dossier>] [--slides 7] [--position-produit 4]
-npm run posts -- publier <id> <url>               # le post passe à « publie »
+npm run posts -- publier "<url>" ["<url>" …]      # « publie », post TikTok retrouvé seul (Instagram : <id> "<url>")
 npm run posts -- relever <id> --vues N [--likes N …] # relevé manuel
 npm run posts -- relever --dry-run                # posts dus (J+1, J+2, J+7, J+30) et coût du relevé
 npm run posts -- etat

@@ -186,6 +186,30 @@ export function idDepuisUrl(url) {
   return m ? m[1] : null;
 }
 
+/** Heure de publication d'un post TikTok, portée par son identifiant (secondes Unix sur les 32 bits hauts) ; null sinon. */
+export function dateDepuisUrl(url) {
+  const id = String(url).match(/tiktok\.com\/.*\/(?:video|photo)\/(\d{17,20})/)?.[1];
+  return id ? new Date(Number(BigInt(id) >> 32n) * 1000) : null;
+}
+
+/**
+ * Post prévu auquel correspond un lien TikTok : son compte donne le canal, son heure le jour ; s'il en reste plusieurs
+ * ce jour-là, le premier prévu. `jourDe` : date → AAAA-MM-JJ. Une erreur dit quoi faire quand rien ne correspond. Pur.
+ */
+export function postDuLien(url, { posts, canaux, jourDe }) {
+  const le = dateDepuisUrl(url);
+  const arobase = String(url).match(/tiktok\.com\/(@[\w.-]+)/)?.[1]?.toLowerCase();
+  const aLaMain = "indiquer le post : publier <id> <url>";
+  if (!le || !arobase) throw new Error(`${url} : le lien ne dit ni le compte ni l'heure ; ${aLaMain}`);
+  const canal = Object.entries(canaux).find(([, c]) => c.plateforme === "tiktok" && c.compte?.toLowerCase() === arobase)?.[0];
+  if (!canal) throw new Error(`${arobase} n'est pas un canal du compte`);
+  const deja = posts.find((p) => p.id_plateforme === idDepuisUrl(url));
+  if (deja) throw new Error(`${url} est déjà au registre (${deja.id})`);
+  const prevus = posts.filter((p) => p.canal === canal && p.statut === "prevu" && p.prevu_le.slice(0, 10) === jourDe(le)).sort((a, b) => a.prevu_le.localeCompare(b.prevu_le));
+  if (!prevus.length) throw new Error(`aucun post prévu sur ${canal} le ${jourDe(le)} ; ${aLaMain}`);
+  return { post: prevus[0], le };
+}
+
 /** Ajoute des relevés. Refuse un post inconnu et des vues en baisse par rapport au dernier relevé du post. */
 export function ajouterReleves(compte, releves, { aBlanc = false, dossier } = {}) {
   const { Releve } = schemas(compte);

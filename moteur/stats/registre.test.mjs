@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { ajouterEntonnoir, ajouterPosts, ajouterReleves, idDepuisUrl, infosSortie, lireRegistre, modifierPost, prochainId, relevesDus } from "./registre.mjs";
+import { ajouterEntonnoir, ajouterPosts, ajouterReleves, idDepuisUrl, infosSortie, lireRegistre, modifierPost, prochainId, relevesDus, dateDepuisUrl, postDuLien } from "./registre.mjs";
 import { cheminsCompte } from "../lib/chemins.mjs";
 import { isoParis, versIso } from "./posts.mjs";
 
@@ -53,6 +53,23 @@ test("ajouterReleves : post inconnu refusé, vues en baisse refusées, passage d
   assert.throws(() => ajouterReleves("kairn", [{ ...r, le: "2026-10-20T17:00:00+02:00", vues: 10 }], { dossier }), /vues </);
   assert.throws(() => ajouterReleves("kairn", [{ ...r, le: "2026-10-21T17:00:00+02:00", prive: { ...r.prive, passage_slide: [50, 60] } }], { dossier }), /décroît/);
 }));
+
+test("postDuLien : le lien TikTok donne le canal et l'heure, le premier post prévu du jour répond", () => {
+  const lien = (compte, iso) => `https://www.tiktok.com/${compte}/photo/${(BigInt(Date.parse(iso) / 1000) << 32n) + 7n}`;
+  const prevu = (id, canal, prevu_le) => ({ id, canal, statut: "prevu", prevu_le, id_plateforme: null });
+  const posts = [prevu("b", "tiktok-fr", "2026-12-14T18:30:00+01:00"), prevu("a", "tiktok-fr", "2026-12-14T14:00:00+01:00"), prevu("c", "tiktok-en", "2026-12-14T18:30:00+01:00")];
+  const canaux = { "tiktok-fr": { plateforme: "tiktok", compte: "@moi" }, "tiktok-en": { plateforme: "tiktok", compte: "@me" }, "instagram-fr": { plateforme: "instagram", compte: null } };
+  const trouver = (url, p = posts) => postDuLien(url, { posts: p, canaux, jourDe: (d) => d.toISOString().slice(0, 10) });
+  const url = lien("@moi", "2026-12-14T13:21:05Z");
+  assert.deepEqual([trouver(url).post.id, trouver(url).le.toISOString()], ["a", "2026-12-14T13:21:05.000Z"]);
+  assert.equal(trouver(lien("@Me", "2026-12-14T17:31:00Z")).post.id, "c");
+  assert.equal(trouver(url, posts.filter((p) => p.id !== "a")).post.id, "b");
+  assert.throws(() => trouver(url, [{ ...posts[1], id_plateforme: idDepuisUrl(url), statut: "publie" }]), /déjà au registre/);
+  assert.throws(() => trouver(lien("@moi", "2026-12-19T13:00:00Z")), /aucun post prévu sur tiktok-fr le 2026-12-19/);
+  assert.throws(() => trouver(lien("@autre", "2026-12-14T13:00:00Z")), /pas un canal/);
+  assert.throws(() => trouver("https://www.instagram.com/p/Abc/"), /publier <id> <url>/);
+  assert.equal(dateDepuisUrl("https://www.tiktok.com/@x/video/7696193480837598496").toISOString(), "2026-10-13T16:41:21.000Z");
+});
 
 test("ajouterEntonnoir : un jour et une source une fois, source connue", avecDossier((dossier) => {
   ajouterEntonnoir("kairn", [{ jour: "2026-12-16", arrivee: "tt-fr", visites: 41, essais: 6, inscriptions: 1 }], { dossier });
