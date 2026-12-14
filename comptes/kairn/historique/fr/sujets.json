@@ -394,18 +394,6 @@
   ]
  },
  {
-  "sujet": "4 idées reçues sur la lecture qui ont l'air vraies",
-  "type": "science",
-  "date": "2026-12-12",
-  "dossier": "sorties/fr/2026-12-12-4-idees-recues-sur-la-lecture-qui-ont-l-air-vraies",
-  "refs": [
-   "rawson-kintsch-2005",
-   "glenberg-1982",
-   "delgado-2018",
-   "diekelmann-born-2010"
-  ]
- },
- {
   "sujet": "4 erreurs à arrêter pour retenir ce que t'écoutes en podcast",
   "type": "science",
   "date": "2026-12-12",
@@ -429,19 +417,6 @@
    "richland-kornell-kao-2009",
    "mcgeoch-1932",
    "diekelmann-born-2010"
-  ]
- },
- {
-  "sujet": "4 idées reçues sur les révisions qui ont l'air vraies",
-  "type": "science",
-  "date": "2026-12-12",
-  "dossier": "sorties/fr/2026-12-12-4-idees-recues-sur-les-revisions-qui-ont-l-air-vraies",
-  "refs": [
-   "karpicke-blunt-2011",
-   "rogowsky-2015",
-   "pashler-2008",
-   "chi-1994",
-   "nestojko-2014"
   ]
  },
  {
@@ -502,6 +477,68 @@
    "karpicke-blunt-2011",
    "rogowsky-2015",
    "fiorella-mayer-2013",
+   "mcgeoch-1932"
+  ]
+ },
+ {
+  "sujet": "4 idées reçues sur la lecture qui ont l'air vraies",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-12-4-idees-recues-sur-la-lecture-qui-ont-l-air-vraies",
+  "refs": [
+   "rawson-kintsch-2005",
+   "glenberg-1982",
+   "delgado-2018",
+   "diekelmann-born-2010"
+  ]
+ },
+ {
+  "sujet": "4 idées reçues sur les révisions qui ont l'air vraies",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-12-4-idees-recues-sur-les-revisions-qui-ont-l-air-vraies",
+  "refs": [
+   "karpicke-blunt-2011",
+   "rogowsky-2015",
+   "pashler-2008",
+   "chi-1994",
+   "nestojko-2014"
+  ]
+ },
+ {
+  "sujet": "4 erreurs à éviter pour ne pas gâcher ta dernière semaine de révisions",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-14-4-erreurs-a-eviter-pour-ne-pas-gacher-ta-derniere-semaine-de",
+  "refs": [
+   "cepeda-2008",
+   "yoo-2007",
+   "roediger-karpicke-2006",
+   "diekelmann-born-2010"
+  ]
+ },
+ {
+  "sujet": "T'enregistres plein de vidéos pour plus tard et tu les regardes jamais ? 4 erreurs",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-12-t-enregistres-plein-de-videos-pour-plus-tard-et-tu-les",
+  "refs": [
+   "ebbinghaus-1885",
+   "murre-dros-2015",
+   "storm-stone-2015",
+   "cepeda-2006",
+   "eskritt-ma-2014"
+  ]
+ },
+ {
+  "sujet": "4 erreurs à arrêter pour vraiment apprendre quelque chose avec un tuto",
+  "type": "science",
+  "date": "2026-12-14",
+  "dossier": "sorties/fr/2026-12-12-4-erreurs-a-arreter-pour-vraiment-apprendre-quelque-chose",
+  "refs": [
+   "johnson-mayer-2009",
+   "kardas-obrien-2018",
+   "kornell-hays-bjork-2009",
    "mcgeoch-1932"
   ]
  }
