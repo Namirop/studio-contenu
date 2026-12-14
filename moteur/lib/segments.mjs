@@ -10,11 +10,14 @@ const PHRASE_MAX_S = 8;
 /** Part des lettres que les mots doivent retrouver pour remplacer les segments : sinon le service a rendu des mots troués. */
 const COUVERTURE_MIN = 0.85;
 
+/** Une transcription a-t-elle un bloc de plusieurs phrases ? */
+export const estGrossiere = (segments) => Boolean(segments?.some((s) => s.end - s.start > SEGMENT_LONG_S));
+
 const lettres = (t) => (t.match(/[\p{L}\p{N}]/gu) ?? []).length;
 
 /** `segments` [{ start, end, text }], `mots` [{ start, end, word }] (espace de tête gardée). Rend des segments. */
 export function segmentsFins(segments, mots) {
-  if (!segments?.length || !mots?.length || !segments.some((s) => s.end - s.start > SEGMENT_LONG_S)) return segments;
+  if (!mots?.length || !estGrossiere(segments)) return segments;
   // Un mot sans espace de tête prolonge le précédent (« n » + « 'est ») ; un service qui n'en met aucune rend des mots entiers.
   const colles = mots.some((m) => /^\s/.test(m.word));
   const debute = (m) => !colles || /^\s/.test(m.word);
