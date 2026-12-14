@@ -11,7 +11,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { coutRun, lancerRun } from "../lib/apify.mjs";
-import { creerBudget } from "../lib/budget-veille.mjs";
+import { creerBudget, prixTranscription } from "../lib/budget-veille.mjs";
 import { BRUT_TIKTOK, RACINE_STUDIO } from "../lib/chemins.mjs";
 import { lireConfig } from "../lib/config-veille.mjs";
 import { depuisTiktok, tiktok } from "../lib/sources/tiktok.mjs";
@@ -165,7 +165,7 @@ export async function regarderVideos({ compte, gagnants, gestionnaire, plafond }
     if (!r.videoUrl || !budget.peut(stt)) continue;
     try {
       const m = await mesurerVideo({ url: r.videoUrl, racine: moteur, id: r.id, reglages: config.video, entetes: r.mediaApify ? { Authorization: `Bearer ${gestionnaire.courante().token}` } : undefined });
-      if (m.transcription) budget.ajouter("groq", stt);
+      budget.ajouter("groq", prixTranscription(m, config.couts));
       parId[r.id] = { transcription: m.transcription?.length ? m.transcription.map(({ start, end, text }) => ({ start, end, text })) : null, plans: m.plan_images };
     } catch (e) { console.error(`  vidéo ${r.id} : échec (${String(e.message).slice(0, 120)})`); }
   }

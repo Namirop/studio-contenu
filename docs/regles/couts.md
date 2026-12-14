@@ -45,9 +45,9 @@ Canal et modèle de chaque tâche : `moteur/modeles.json`. `claude-cli` passe pa
 `api-anthropic` et `openrouter` se paient. Un canal en échec n'est jamais remplacé par un autre : rien ne devient
 payant sans changer la table. Le bilan hebdomadaire de la veille donne le prix catalogue de chaque tâche.
 
-Whisper (transcription, OpenRouter puis Groq, 0,111 $ l'heure d'audio) est hors de cette table : la CLI ne lit pas le
-son. Il se paie dans la matière des fiches, et dans les pubs Meta sous `quotidien.pubs_meta.transcription_usd`
-(0 = aucune transcription).
+Whisper (transcription par OpenRouter à 0,00045 $ la minute, Groq en secours à 0,00185 $) est hors de cette table : la
+CLI ne lit pas le son. Il se paie dans la matière des fiches, et dans les pubs Meta sous
+`quotidien.pubs_meta.transcription_usd` (0 = aucune transcription).
 
 ## Journal des coûts
 

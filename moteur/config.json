@@ -35,7 +35,7 @@
   },
   "analyse": {
     "effort": "medium",
-    "maxPubsParExecution": 15
+    "maxPubsParExecution": 100
   },
   "rapport": { "lignesParAnnonceur": 3, "angleValideAnnonceurs": 3 },
   "video": {
@@ -56,6 +56,7 @@
       "officiel": { "parPub": 0.0058, "parRun": 0 }
     },
     "groqUsdParHeure": 0.111,
+    "openrouterSttUsdParHeure": 0.027,
     "estimationsUsd": {
       "video": 0.042,
       "image": 0.01,

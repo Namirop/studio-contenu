@@ -47,6 +47,8 @@ const MINUTE = 60_000;
 const RATTRAPAGE_JOURS = 6;
 /** Temps gardé après les fiches pour les postes qui suivent (pubs Meta, nos posts, bilan, commit). */
 const RESERVE_MIN = 40;
+/** Temps laissé à la veille Meta pour finir l'analyse en cours et écrire son rapport. */
+const MARGE_META_MIN = 10;
 /** Le gardien n'arrête le processus que si un appel bloque au-delà de la durée maximale. */
 const MARGE_GARDIEN_MIN = 45;
 
@@ -109,7 +111,7 @@ async function preparerBudget({ compte, q, maintenant, passages, dryRun, erreurs
 }
 
 /** Arguments de la veille complète lancée pour les pubs Meta : une seule source, sous le plafond du passage. Pur. */
-export const argumentsPubsMeta = ({ compte, plafond, transcription, dryRun }) => ["--sources", "meta_ads", "--plafond", String(plafond), "--transcription-max", String(transcription), "--compte", compte, ...(dryRun ? ["--dry-run"] : [])];
+export const argumentsPubsMeta = ({ compte, plafond, transcription, minutes, dryRun }) => ["--sources", "meta_ads", "--plafond", String(plafond), "--transcription-max", String(transcription), "--minutes-max", String(minutes), "--compte", compte, ...(dryRun ? ["--dry-run"] : [])];
 
 /** Ce que les exécutions de la veille complète ont inscrit au journal des coûts (donnees/couts.json). */
 function lignesCouts(compte) {
@@ -215,7 +217,7 @@ export async function executerQuotidien({ compte = "kairn", dryRun = true, maint
         if (!meta.dues) { log(`  pas dues : prochain passage le ${meta.prochaine} (un lundi sur deux depuis le ${r.depuis}).`); return { lance: false }; }
         log(`  dues (échéance du ${meta.echeance}) : veille des pubs Meta, plafond ${r.plafond_passage_usd} $ tous services confondus.`);
         const avant = lignesCouts(compte).length;
-        const p = spawnSync(process.execPath, [join(RACINE_STUDIO, "moteur", "veille.mjs"), ...argumentsPubsMeta({ compte, plafond: r.plafond_passage_usd, transcription: r.transcription_usd, dryRun })], { stdio: "inherit", timeout: Math.max(MINUTE, echeance - Date.now()) });
+        const p = spawnSync(process.execPath, [join(RACINE_STUDIO, "moteur", "veille.mjs"), ...argumentsPubsMeta({ compte, plafond: r.plafond_passage_usd, transcription: r.transcription_usd, minutes: Math.max(1, Math.floor((echeance - Date.now()) / MINUTE) - MARGE_META_MIN), dryRun })], { stdio: "inherit", timeout: Math.max(MINUTE, echeance - Date.now()) });
         const depense = lignesCouts(compte).slice(avant).reduce((s, l) => s + (l.apify ?? 0) + (l.claude ?? 0) + (l.groq ?? 0), 0);
         return { cout: depense, erreurs: p.status === 0 ? [] : [`veille.mjs --sources meta_ads a rendu ${p.status ?? p.error?.message}`] };
       });

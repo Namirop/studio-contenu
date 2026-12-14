@@ -34,6 +34,9 @@ export function estimerAnalyse(format, couts, videoActive, { payante = true, tra
   return e.texte;
 }
 
+/** Prix de la transcription d'une vidéo mesurée (lib/video.mjs), au tarif du service qui l'a faite. Pur. */
+export const prixTranscription = (mesures, couts) => (!mesures?.transcription ? 0 : (mesures.duree_s / 3600) * (mesures.transcription_backend === "openrouter" ? couts.openrouterSttUsdParHeure : couts.groqUsdParHeure));
+
 /** Ajoute l'exécution au journal des coûts et rend le cumul du mois en cours. */
 export function journaliserCouts(racine, { date, lignes, inscrire = true }) {
   const chemin = join(racine, "donnees", "couts.json");

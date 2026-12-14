@@ -94,7 +94,9 @@ const Config = z
     couts: z.object({
       plafondUsdParExecution: z.number().positive(),
       apify: z.object({ economique: PrixActor, officiel: PrixActor }),
+      // Transcription Whisper, par heure d'audio : Groq (secours, sert aux plafonds) et OpenRouter (en service).
       groqUsdParHeure: z.number().min(0),
+      openrouterSttUsdParHeure: z.number().min(0),
       // Coûts moyens mesurés par analyse (Claude + Groq) quand le modèle passe par un canal payant, pour le dry-run ;
       // `transcription` : Whisper seul, pour une vidéo d'une minute.
       estimationsUsd: z.object({

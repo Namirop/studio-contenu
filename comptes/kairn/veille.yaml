@@ -183,7 +183,7 @@ quotidien:
     # ce qu'un bug peut dépenser au pire en un passage. Le budget paie d'abord `socle`, puis les bases (avec
     # `fiche_par_base_usd` de matière), puis d'autres sondes.
     adaptatif:
-      actif: true
+      actif: false
       marge_par_cle_usd: 0.50
       plafond_jour_usd: 2.00
       fiche_par_base_usd: 0.03

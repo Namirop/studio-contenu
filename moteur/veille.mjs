@@ -12,6 +12,7 @@
 //             --pays FR,US (Meta)  --recollecter  --sans-video
 //             --plafond <usd> (abaisse le plafond de l'exécution, ne le relève jamais)
 //             --transcription-max <usd> (part de Whisper dans ce plafond ; 0 = aucune vidéo transcrite)
+//             --minutes-max <n> (au-delà, les analyses restantes sont reportées et le rapport est écrit)
 //             --compte <nom> (compte par défaut de lib/projet.mjs ; tout compte qui a une veille.yaml)
 //   node veille.mjs scripts …        générateur de scripts (moteur, compte par défaut uniquement)
 //   node veille.mjs quotidien        ce qui est dû ce jour (sources/quotidien.mjs) ; options :
@@ -25,7 +26,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
 import { analyserPub } from "./lib/analyse.mjs";
-import { creerBudget, estimerAnalyse, journaliserCouts, usd } from "./lib/budget-veille.mjs";
+import { creerBudget, estimerAnalyse, journaliserCouts, prixTranscription, usd } from "./lib/budget-veille.mjs";
 import { collecter } from "./lib/collecte-veille.mjs";
 import { chargerEnv, lireConfig } from "./lib/config-veille.mjs";
 import { ecrireFiche, produirePlanche } from "./lib/fiche.mjs";
@@ -135,6 +136,7 @@ const { values: options } = parseArgs({
     pays: { type: "string" },
     plafond: { type: "string" },
     "transcription-max": { type: "string" },
+    "minutes-max": { type: "string" },
     compte: { type: "string", default: PROJET_DEFAUT },
     projet: { type: "string" },
   },
@@ -164,6 +166,8 @@ const plafondDemande = options.plafond === undefined ? Infinity : Number(options
 if (!(plafondDemande > 0)) throw new Error(`--plafond « ${options.plafond} » : montant en dollars attendu`);
 const transcriptionMax = options["transcription-max"] === undefined ? Infinity : Number(options["transcription-max"]);
 if (!(transcriptionMax >= 0)) throw new Error(`--transcription-max « ${options["transcription-max"]} » : montant en dollars attendu`);
+const finAnalyses = options["minutes-max"] === undefined ? Infinity : Date.now() + Number(options["minutes-max"]) * 60_000;
+if (Number.isNaN(finAnalyses)) throw new Error(`--minutes-max « ${options["minutes-max"]} » : nombre de minutes attendu`);
 const budget = creerBudget(Math.min(config.couts.plafondUsdParExecution, plafondDemande));
 const couts = { tri: 0, paroles: 0 };
 mkdirSync(join(DOSSIER, "donnees"), { recursive: true });
@@ -402,9 +406,11 @@ if (ecartes.langue || ecartes.horsSujet.length) {
   console.log(`  écartés : ${ecartes.langue} messages dans une autre langue, ${ecartes.horsSujet.length} hors sujet`);
 }
 
+// Analyse gratuite d'une pub : il ne reste que Whisper, qui ne dépasse pas sa part.
+const borner = (source, cout) => (payante || source.id === "tiktok_organique" ? cout : Math.min(cout, transcriptionMax));
 let estimationSuite = estimationTri;
 for (const { source, aAnalyser, notes } of parSource.values()) {
-  estimationSuite += aAnalyser.reduce((s, g) => s + estimerGagnant(source, g), 0);
+  estimationSuite += borner(source, aAnalyser.reduce((s, g) => s + estimerGagnant(source, g), 0));
   if (sansDepenseSelection && notes?.estimation) estimationSuite += notes.estimation;
 }
 if (!collecteConnue) {
@@ -412,7 +418,7 @@ if (!collecteConnue) {
   for (const source of aCollecter) {
     const t = config.tiktok.surperformance;
     const pire = { representante: { format: "video" } };
-    estimationSuite += limiteAnalyses(source) * estimerGagnant(source, pire);
+    estimationSuite += borner(source, limiteAnalyses(source) * estimerGagnant(source, pire));
     if (source.id === "tiktok_organique") {
       const p = config.couts.apifyTiktok.clockworks;
       estimationSuite += p.parRun + t.medianesMaxParExecution * t.videosMediane * p.parVideo;
@@ -465,6 +471,7 @@ async function preparerTiktok(g) {
 }
 
 let plafondAtteint = false;
+let dureeAtteinte = false;
 for (const { source, aAnalyser } of parSource.values()) {
   if (!aAnalyser.length) continue;
   await source.completer?.({ gagnants: aAnalyser, config, cles, budget, aujourdhui });
@@ -474,6 +481,11 @@ for (const { source, aAnalyser } of parSource.values()) {
   for (const [n, g] of aAnalyser.entries()) {
     const pub = g.representante;
     const prefixe = `  [${n + 1}/${aAnalyser.length}] ${pub.annonceur} (${g.pays}), ${pub.format}`;
+    if (Date.now() > finAnalyses) {
+      dureeAtteinte = true;
+      g.erreur = "durée maximale atteinte, reporté";
+      continue;
+    }
     if (plafondAtteint || !budget.peut(estimerGagnant(source, g))) {
       plafondAtteint = true;
       g.erreur = "plafond de coût atteint, reporté";
@@ -491,7 +503,7 @@ for (const { source, aAnalyser } of parSource.values()) {
           return null;
         });
       }
-      if (mesures?.transcription) budget.ajouter("groq", (mesures.duree_s / 3600) * config.couts.groqUsdParHeure);
+      budget.ajouter("groq", prixTranscription(mesures, config.couts));
       if (!mesures && !images?.length && pub.imageUrl) image = await telechargerImage(pub.imageUrl).catch(() => null);
 
       const { analyse, coutUsd: cout } = await analyserPub({
@@ -560,6 +572,7 @@ for (const { source, aAnalyser } of parSource.values()) {
   }
   historique.sauver();
 }
+if (dureeAtteinte) console.log("  durée maximale atteinte : les analyses restantes passeront à la prochaine exécution");
 if (plafondAtteint) {
   console.log(`  plafond de ${usd(budget.plafond)} atteint : arrêt propre, les restants passeront à la prochaine exécution`);
 }
