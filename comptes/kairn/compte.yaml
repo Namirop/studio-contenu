@@ -205,9 +205,10 @@ familles_hook: [question, promesse, contradiction, defi, etiquette, recit]
 # couverture-promesse / couverture-scene : type du texte de couverture (docs/regles/redaction.md), comparé au bilan.
 variantes: [couverture-gravure, couverture-figure, couverture-photo, couverture-3d, couverture-animee, couverture-promesse, couverture-scene]
 
-# Clés Apify des collectes du compte (noms de variables du .env), dans l'ordre d'usage.
+# Clés Apify des collectes du compte (noms de variables du .env), dans l'ordre d'usage : la plus créditée d'abord
+# (soldes du 13/12/2026).
 apify:
-  ordre_cles: [APIFY_TOKEN_5, APIFY_TOKEN_6, APIFY_TOKEN_8, APIFY_TOKEN_1, APIFY_TOKEN_4, APIFY_TOKEN_3, APIFY_TOKEN_7, APIFY_TOKEN_2]
+  ordre_cles: [APIFY_TOKEN_9, APIFY_TOKEN_10, APIFY_TOKEN_5, APIFY_TOKEN_6, APIFY_TOKEN_1, APIFY_TOKEN_4, APIFY_TOKEN_8, APIFY_TOKEN_3, APIFY_TOKEN_7, APIFY_TOKEN_2]
 
 # Plafonds des commandes du compte qui ne sont pas réglés ailleurs (docs/regles/couts.md).
 plafonds:
