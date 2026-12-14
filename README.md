@@ -81,11 +81,11 @@ déclaré dans `SOURCES` de `veille.mjs`.
 `node veille.mjs quotidien [--dry-run]` lance ce qui est dû, sous un plafond par poste (`veille.yaml`, `quotidien`) :
 
 - découverte (`sources/decouverte.mjs`) : sondes de mots-clés et de posts photo, tri par cible (`lib/tri-cibles.mjs`),
-  base du créateur entièrement triée et jugée, re-relevés à J+2 et J+7 ;
+  base du créateur entièrement triée et jugée, re-relevés à J+2 et J+7 ; budget fixe ou calculé sur le crédit Apify ;
 - comptes suivis à leurs jours, puis promotion (`sources/comptes-suivis.mjs`) : proposés dans
   `banc/rapports/comptes-proposes.md` du compte, réponse dans `veille.yaml` (`comptes` ou `comptes_refuses`) ;
-- fiches (`moteur/savoir/depuis-veille.mjs`) : chaque gagnant entre dans `savoir/`, commité seul
-  (`moteur/savoir/commit.mjs`) ; sans budget ou en échec, il attend le passage suivant ;
+- fiches (`moteur/savoir/depuis-veille.mjs`) : chaque gagnant entre dans `savoir/`, commité et poussé
+  seul (`moteur/savoir/commit.mjs`) ; sans budget ou en échec, il attend le passage suivant ;
 - pubs Meta un lundi sur deux, nos posts chaque jour, bilan et mots-clés candidats chaque semaine (`hebdo.mjs`).
 
 `--dry-run` chiffre le plan (`--date` pour un autre jour), `--reduit` fait un passage surveillé. Journaux dans

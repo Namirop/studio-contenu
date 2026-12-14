@@ -77,4 +77,13 @@ le message de commit ou le document cité.
 - 2026-12-13 — Pubs Meta un lundi sur deux à partir du 14/12/2026 ; une échéance manquée se rattrape dans la semaine sans
   décaler les suivantes.
 - 2026-12-13 — Pubs Meta : tri et analyse par `claude -p` au lieu de l'API (trois vraies vidéos, 33 à 63 s chacune ; 90
-  verdicts de tri sur 100 identiques à ceux de septembre). Whisper y est gardé, validé par Romain le 14/12 : 0,05 $ au plus par passage.
+  verdicts de tri sur 100 identiques à ceux de septembre). Whisper y est
+  gardé, validé par Romain le 14/12 : 0,05 $ au plus par passage.
+- 2026-12-13 — Découverte, réglage fixe : 2 sondes, 1 recherche de photos et 3 bases par jour dans 0,60 $ (au lieu de 5, 1
+  et 2) : le goulot est la base, pas la sonde. Il devient le secours du budget adaptatif.
+- 2026-12-13 — Budget adaptatif à la place du plafond fixe : le crédit Apify gratuit se perd à chaque renouvellement.
+  Marge de 0,50 $ par clé (5 $ sur dix clés, le seuil d'alerte), plafond de 2 $ par jour. Écarté : réserver les postes
+  fixes sur les seules clés pas encore renouvelées, qui laissait dormir près d'un tiers du budget.
+- 2026-12-13 — Enregistreurs : « je consomme du contenu pour apprendre et je n'en retiens rien », « tutorial hell »
+  compris, et plus seulement « j'enregistre sans revoir ». Une astuce d'IA sans lien avec la mémorisation reste « aucune ».
+- 2026-12-14 — Fiches commitées et poussées seules sur `main` ; jamais avec le commit d'une autre session.

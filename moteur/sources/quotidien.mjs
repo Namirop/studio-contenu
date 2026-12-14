@@ -1,7 +1,8 @@
 // moteur/sources/quotidien.mjs
 // Commande quotidienne de la veille (PLAN-2026-12 §6.6, tâche 2.8), lancée par `node veille.mjs quotidien`. Elle
 // décide ce qui est dû ce jour et le lance, chaque poste sous son plafond :
-//   - découverte par mots-clés : chaque jour (sources/decouverte.mjs) ;
+//   - découverte par mots-clés : chaque jour (sources/decouverte.mjs), sous le budget que permet le crédit Apify
+//     (sources/budget-jour.mjs) ou, à défaut, sous son réglage fixe ;
 //   - comptes suivis : leurs jours de passage, mardi et vendredi par défaut (sources/comptes-suivis.mjs) ;
 //   - fiches : chaque nouveau gagnant devient une fiche de savoir/, gratuite (savoir/depuis-veille.mjs) ;
 //   - promotion des comptes : gratuite, liste des proposés régénérée ;
@@ -34,6 +35,7 @@ import { prendreVerrou } from "../lib/verrou.mjs";
 import { commiterFiches, essayerPush } from "../savoir/commit.mjs";
 import { ecrireFichesEnAttente, lireFile } from "../savoir/depuis-veille.mjs";
 import { executerComptesSuivis, promouvoirComptes } from "./comptes-suivis.mjs";
+import { afficherBudget, budgetDecouverte, noterBudget } from "./budget-jour.mjs";
 import { crediterEtat, executerDecouverte } from "./decouverte.mjs";
 import { resumeGagnant } from "./gagnants-trouves.mjs";
 import { executerHebdo, hebdoDu } from "./hebdo.mjs";
@@ -79,6 +81,31 @@ export function lirePassages(fichier = FICHIER_PASSAGES) {
 function journaliser(ligne, fichier = FICHIER_PASSAGES) {
   mkdirSync(join(fichier, ".."), { recursive: true });
   appendFileSync(fichier, `${JSON.stringify(ligne)}\n`);
+}
+
+/** Les pubs Meta passeront-elles le jour de `date` ? Aujourd'hui selon ce qui est dû, ensuite aux échéances. Pur. */
+export function pubsMetaPrevues(date, maintenant, reglages, passages) {
+  const m = pubsMetaDues(date, reglages, passages);
+  return jourDe(date) === jourDe(maintenant) ? m.dues : m.echeance === jourDe(date);
+}
+
+/**
+ * Calcule et affiche le budget adaptatif, et le note au premier passage du jour. Rend les parts à appliquer, ou null :
+ * réglage fixe de veille.yaml, parce que l'adaptatif est inactif ou que le calcul est impossible (alors une alerte).
+ */
+async function preparerBudget({ compte, q, maintenant, passages, dryRun, erreurs, log }) {
+  const { adaptatif, plafond_usd: fixe } = q.decouverte;
+  log("\n— budget");
+  let b;
+  try {
+    b = budgetDecouverte({ compte, maintenant, credits: await credits(compte), metaDues: (d) => !q.suspendus.includes("pubs_meta") && pubsMetaPrevues(d, maintenant, q.pubs_meta, passages) });
+  } catch (e) {
+    b = { actif: adaptatif.actif, calcul: null, parts: null, motif: String(e.message).slice(0, 160) };
+  }
+  for (const l of afficherBudget(b, { plafondJour: adaptatif.plafond_jour_usd, fixe })) log(`  ${l}`);
+  if (b.actif && b.motif) erreurs.push(`budget adaptatif impossible (${b.motif}) : réglage fixe de ${fixe} $ appliqué`);
+  if (b.parts && !dryRun && !b.note && !q.suspendus.includes("decouverte")) noterBudget({ jour: jourDe(maintenant), le: maintenant.toISOString(), budget: b.calcul.budget, credit: b.calcul.credit, marge: b.calcul.marge, reserves: b.calcul.reserves, parts: b.parts });
+  return b.parts;
 }
 
 /** Arguments de la veille complète lancée pour les pubs Meta : une seule source, sous le plafond du passage. Pur. */
@@ -167,7 +194,8 @@ export async function executerQuotidien({ compte = "kairn", dryRun = true, maint
       }
     };
 
-    await poste("decouverte", () => executerDecouverte({ compte, dryRun, maintenant, log, ...(reduit ? { limites: reduit, forcer: true } : {}) }));
+    const parts = reduit ? null : await preparerBudget({ compte, q, maintenant, passages, dryRun, erreurs, log });
+    await poste("decouverte", () => executerDecouverte({ compte, dryRun, maintenant, log, parts, ...(reduit ? { limites: reduit, forcer: true } : {}) }));
     await poste("comptes_suivis", () => executerComptesSuivis({ compte, dryRun, maintenant, log, ...(reduit ? { seulement: reduit.suivis } : {}) }));
     const fiches = await poste("fiches", async () => {
       if (dryRun) { log(`  ${Object.keys(lireFile()).length} gagnant(s) en file ; une fiche par nouveau gagnant hors dry-run, 0 $.`); return {}; }
