@@ -73,12 +73,12 @@ axes:
 
 # Cible d'un contenu (clé `cibles` des compte.yaml) selon sa sous-niche (jugement niveau 1 de la grosse passe).
 # culture-g est une cible en observation (veille et savoir, jamais publiée) ; autre_niche la rejoint faute de mieux.
+# Ne vaut que pour une fiche jamais écrite : ensuite, c'est le tri de savoir:refaire qui décide de sa cible.
 cibles_par_sous_niche:
   langues: langues
   lecture: lecteurs
   revision: etudiants
-  # Reste etudiants tant que savoir:refaire ne sait pas déplacer une fiche (docs/a-faire.md) : elle serait en double.
-  memoire: etudiants
+  memoire: memoire
   autoformation: enregistreurs
   adjacent_productivite: enregistreurs
   culture_g: culture-g

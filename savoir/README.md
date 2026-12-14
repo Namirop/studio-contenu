@@ -31,4 +31,11 @@ npm run savoir:refaire -- --depuis 2026-12-13    # les fiches vues ce jour-là o
 npm run savoir:refaire -- --tout --dry-run       # liste sans rien écrire
 ```
 
-Les relevés, la cible et le jugement ne bougent pas. Une fiche sans matière est laissée telle quelle et signalée.
+Les relevés et le jugement ne bougent pas. Une fiche sans matière est laissée telle quelle et signalée.
+
+La cible est refaite : chaque contenu repasse par le tri des cibles (`moteur/lib/tri-cibles.mjs`) en lecture complète,
+avec la consigne du moment et le second avis. Si elle change, la fiche est déplacée dans le dossier de sa nouvelle
+cible, avec ses relevés, et l'ancien fichier est supprimé. Si le tri rend « aucune », « incertaine » ou une autre langue,
+la fiche garde sa cible et la commande le signale. Une série suit ses fiches détaillées quand elles sont toutes passées
+sous la même cible. `--dry-run` fait le tri et liste les changements de cible sans rien écrire. Un nouvel import de la
+grosse passe (`moteur/savoir/importer.mjs`) laisse une fiche déjà écrite sous sa cible.

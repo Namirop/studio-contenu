@@ -7,7 +7,7 @@
 //
 //   node savoir/index.mjs        (ou npm run savoir:index à la racine)
 
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -33,6 +33,15 @@ export function listerFiches(racine = SAVOIR) {
     }
   }
   return out;
+}
+
+/** Index présents dans les dossiers de cible. */
+function indexDeCibles(racine) {
+  const dom = join(racine, "domaines");
+  if (!existsSync(dom)) return [];
+  return readdirSync(dom, { withFileTypes: true }).filter((e) => e.isDirectory())
+    .flatMap((d) => readdirSync(join(dom, d.name), { withFileTypes: true }).filter((e) => e.isDirectory()).map((c) => join(dom, d.name, c.name)))
+    .flatMap((dossier) => readdirSync(dossier).filter((x) => x.startsWith("index") && x.endsWith(".md")).map((x) => join(dossier, x)));
 }
 
 const court = (s, n) => (!s ? "—" : s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s).replace(/\s+/g, " ").replace(/\|/g, "/");
@@ -95,6 +104,9 @@ export function construireIndex(fiches, racine = SAVOIR) {
 export function ecrireIndex(racine = SAVOIR) {
   const index = construireIndex(listerFiches(racine), racine);
   for (const [chemin, texte] of index) ecrireAtomique(chemin, texte);
+  // Un dossier de cible vidé par un déplacement garderait un index qui pointe sur des fiches parties.
+  const attendus = new Set([...index.keys()].map((c) => resolve(c)));
+  for (const perime of indexDeCibles(racine).filter((c) => !attendus.has(resolve(c)))) rmSync(perime);
   return [...index.keys()].map((c) => relative(racine, c));
 }
 

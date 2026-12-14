@@ -2,7 +2,8 @@
 // moteur/savoir/importer.mjs
 // Amorçage de la base de savoir (PLAN-2026-12 §6.7) depuis la grosse passe, GRATUIT : aucune analyse n'est
 // relancée. Seuls les contenus gagnants aux critères validés (comptes/kairn/veille.yaml, section gagnants)
-// entrent, et seulement si leur sous-niche a une cible (grille.yaml, cibles_par_sous_niche). Les sections sont
+// entrent, et seulement si leur sous-niche a une cible (grille.yaml, cibles_par_sous_niche). Une fiche déjà écrite
+// garde sa cible : c'est le tri de savoir/refaire.mjs qui la change, jamais un nouvel import. Les sections sont
 // écrites en code depuis les données déjà payées : chiffres du rejeu, décomposition plan par plan (niveau 3)
 // quand elle existe, hook transcrit, commentaires les plus aimés.
 //
@@ -20,7 +21,7 @@ import { SAVOIR, cheminsBanc } from "../lib/chemins.mjs";
 import { lireCriteres } from "../sources/gagnants.mjs";
 import { aleatoire, chargerJeuClasse, regrouper, statuerTous, tableauFamilles, tirer } from "../outils/rejouer-criteres.mjs";
 import { ecrireContenu } from "./ecrire.mjs";
-import { ecrireIndex } from "./index.mjs";
+import { ecrireIndex, listerFiches } from "./index.mjs";
 import { rendreCorps } from "./fiche.mjs";
 import { enrichirDeroule } from "./enrichir.mjs";
 
@@ -107,12 +108,31 @@ export function donneesContenu({ c, brut, cible, vuLe, hook, texteEcran }) {
   };
 }
 
+const pilotes = new Map();
+/**
+ * Contenu complet d'une fiche de la grosse passe, tel que le tri des cibles le lit : légende, paroles transcrites,
+ * textes lus à l'écran plan par plan. `d` : frontmatter de la fiche.
+ */
+export function contenuGrossePasse(d, dataDir) {
+  const id = d.id.replace(/^tiktok-/, "");
+  const fichier = join(dataDir, "pilote", `${d.createur}.json`);
+  if (!pilotes.has(fichier)) pilotes.set(fichier, existsSync(fichier) ? lire(fichier).contenus : []);
+  const brut = pilotes.get(fichier).find((x) => String(x.id) === id) ?? { texte: d.legende ?? "", format: d.format, metriques: {} };
+  const niveau3 = lireSi(join(dataDir, "sorties", "niveau3", `${id}.json`));
+  return {
+    ...brut, id: d.id, annonceur: brut.annonceur ?? `@${d.createur}`, langue: d.langue,
+    transcription: lireSi(join(dataDir, "analyse", `${id}.json`))?.transcription ?? null,
+    ecrits: (niveau3?.chronologie ?? []).map((s) => s.texte_ecran).filter(Boolean).join("\n"),
+  };
+}
+
 function option(args, nom, defaut) {
   const i = args.indexOf(nom);
   return i >= 0 && args[i + 1] ? args[i + 1] : defaut;
 }
 
-export async function principal(args = process.argv.slice(2)) {
+/** `cibles` (Map id sans préfixe → cible) : cibles décidées par l'appelant, qui passent avant celles des fiches en place. */
+export async function principal(args = process.argv.slice(2), { cibles = null } = {}) {
   const banc = cheminsBanc("kairn");
   const dataDir = resolve(option(args, "--donnees", banc.dataDir));
   const echantillon = args.includes("--echantillon") ? Number(option(args, "--echantillon", "10")) : null;
@@ -126,10 +146,11 @@ export async function principal(args = process.argv.slice(2)) {
   const classes = Object.fromEntries(Object.entries(statues).map(([k, cs]) => [k, cs.filter((x) => A.classes.has(x.id))]));
   const familles = Object.fromEntries(tableauFamilles(classes, grille).map((f) => [`${f.axe}|${f.famille}`, f.niveauLiftV3]));
   const commentaires = lireSi(join(dataDir, "commentaires-pilote.json")) ?? {};
+  const enPlace = new Map(listerFiches().filter((f) => f.donnees.type === "contenu").map((f) => [f.donnees.id.replace(/^tiktok-/, ""), f.donnees.cible]));
 
   const gagnants = Object.values(classes).flat()
     .filter((c) => c.statut === "gagnant_portee" || c.statut === "gagnant_utilite")
-    .map((c) => ({ ...c, cible: grille.cibles_par_sous_niche?.[c.sousNiche] ?? null }));
+    .map((c) => ({ ...c, cible: cibles?.get(c.id) ?? enPlace.get(c.id) ?? grille.cibles_par_sous_niche?.[c.sousNiche] ?? null }));
   const sansCible = gagnants.filter((c) => !c.cible);
   const eligibles = gagnants.filter((c) => c.cible).sort((a, b) => a.id.localeCompare(b.id));
   const ids = option(args, "--ids", null)?.split(",").map((x) => x.replace(/^tiktok-/, ""));

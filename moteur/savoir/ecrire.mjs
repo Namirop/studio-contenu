@@ -1,9 +1,9 @@
 // moteur/savoir/ecrire.mjs
 // Seul module qui écrit une fiche de la base de savoir (PLAN-2026-12 §6.7) : il valide le frontmatter, fusionne
-// avec la fiche existante (un relevé ajouté ne réécrit pas le reste) et écrit de façon atomique. Les index sont
-// régénérés à part (savoir/index.mjs), jamais écrits à la main.
+// avec la fiche existante (un relevé ajouté ne réécrit pas le reste) et écrit de façon atomique. Il est aussi le seul
+// à déplacer une fiche sous une autre cible. Les index sont régénérés à part (savoir/index.mjs), jamais écrits à la main.
 
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 import { SAVOIR } from "../lib/chemins.mjs";
@@ -28,6 +28,27 @@ export function ecrireContenu(fiche, racine = SAVOIR) {
   const chemin = cheminContenu(fiche.donnees, racine);
   const existante = existsSync(chemin) ? lireFiche(readFileSync(chemin, "utf8")) : null;
   return valider(fusionner(existante, fiche), chemin);
+}
+
+/**
+ * Déplace une fiche de contenu sous une autre cible : même texte, mêmes relevés, ancien fichier supprimé. Écrire dans
+ * le nouveau dossier seul laisserait la fiche en double. Rend le nouveau chemin.
+ */
+export function deplacerContenu(chemin, cible, racine = SAVOIR) {
+  const { donnees, corps } = lireFiche(readFileSync(chemin, "utf8"));
+  const nouveau = cheminContenu({ ...donnees, cible }, racine);
+  if (nouveau === chemin) return chemin;
+  if (existsSync(nouveau)) throw new Error(`fiche ${donnees.id} déjà présente sous ${cible}`);
+  valider({ donnees: { ...donnees, cible }, corps }, nouveau);
+  rmSync(chemin);
+  return nouveau;
+}
+
+/** Déplace une fiche série, déjà recalculée pour sa nouvelle cible : l'ancien fichier est supprimé. Rend le chemin écrit. */
+export function deplacerSerie(chemin, serie, racine = SAVOIR) {
+  const nouveau = ecrireSerie(serie, racine);
+  if (nouveau !== chemin) rmSync(chemin);
+  return nouveau;
 }
 
 /** Écrit une fiche série (savoir/serie.mjs), déjà complète : elle remplace la précédente. Rend le chemin écrit. */

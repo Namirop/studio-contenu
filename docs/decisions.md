@@ -101,6 +101,10 @@ le message de commit ou le document cité.
   rendu invalides les fiches déjà écrites. Ses citations sont contrôlées en code contre la transcription, avec une
   tolérance d'un mot sur cinq, parce que le modèle rétablit la ponctuation et les nombres ; un contrôle au mot près
   refuserait des citations justes.
+- 2026-12-14 — `savoir:refaire` refait le tri de la cible. Une fiche que le tri ne sait plus ranger (« aucune »,
+  « incertaine », autre langue) garde sa cible au lieu d'être supprimée : un gagnant déjà décrit vaut plus qu'un verdict
+  de tri, et une suppression ne se décide pas en lot. Ces tris ne sont pas notés dans `tris.jsonl`, pour ne pas fausser
+  le compte des repêchées du bilan hebdomadaire.
 - 2026-12-14 — Rapport des pubs Meta ajouté au commit automatique, à côté de `savoir/`. Le bilan hebdomadaire, les comptes
   et les mots-clés proposés restent hors git : ils donnent crédit et dépenses, ou changent à chaque passage.
 - 2026-12-14 — Règle de fond du tri : une vidéo se range selon son public et son sujet, pas selon l'intérêt de son contenu
