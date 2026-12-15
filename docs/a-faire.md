@@ -34,6 +34,6 @@ role: Une ligne par reste à faire hors du plan de décembre ; une ligne supprim
   repêchées (`relu`), une ligne par créateur au plus ; tableau par `moteur/outils/tableur-banc.py` pour Romain, puis
   accord global, par cible et sur les « aucune ». Les 125 vidéos déjà jugées ont servi à écrire les règles : elles ne
   mesurent plus rien.
-- Carrousel anglais de secours : « 4 reading myths that sound true », passé le 14/12/2026 sur TikTok et pas encore sorti.
+- Carrousel anglais de secours : « 4 reading myths that sound true », sauté le 14/12/2026 sur TikTok, pas encore sorti.
   Prêt dans `donnees/a-publier/cycle-01/2026-12-14/`. S'il part sur TikTok :
   `npm run posts -- publier kairn-tiktok-en-20261214-2 "<url>"`.
