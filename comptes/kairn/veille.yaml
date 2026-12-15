@@ -204,7 +204,7 @@ quotidien:
     # `fiche_par_base_usd` de matière), puis d'autres sondes. Les cibles prioritaires sont jugées le jour même : leurs bases
     # peuvent dépasser le rythme du crédit, jusqu'à ce plafond ; les autres cibles prennent ce qui reste au rythme.
     adaptatif:
-      actif: false
+      actif: true
       marge_par_cle_usd: 0.50
       plafond_jour_usd: 3.00
       fiche_par_base_usd: 0.03
