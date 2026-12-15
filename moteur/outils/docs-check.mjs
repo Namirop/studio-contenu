@@ -33,6 +33,7 @@ export const CARTE = {
   "docs/regles/gagnants.md": [
     "moteur/sources/gagnants.mjs", "comptes/*/veille.yaml", "savoir/domaines/apprentissage/grille.yaml", "moteur/outils/rejouer-criteres.mjs",
   ],
+  "docs/regles/veille.md": ["comptes/*/regards.md"],
   "docs/decisions.md": [],
   "docs/a-faire.md": [],
   "PLAN-2026-12.md": [],
@@ -49,6 +50,7 @@ export const DOCS_TENUS = {
   "docs/regles/donnees.md": { maxLignes: 200, maxCaracteres: 120, auPresent: true },
   "docs/regles/redaction.md": { maxLignes: 200, maxCaracteres: 120, auPresent: true },
   "docs/regles/gagnants.md": { maxLignes: 200, maxCaracteres: 120, auPresent: true },
+  "docs/regles/veille.md": { maxLignes: 200, maxCaracteres: 120, auPresent: true },
   "docs/a-faire.md": { maxLignes: 200, maxCaracteres: 120 },
 };
 

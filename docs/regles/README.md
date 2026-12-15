@@ -16,5 +16,6 @@ qui porte la règle. `npm run docs:check` vérifie l'en-tête, les chemins cité
 | `docs/regles/donnees.md` | classes de données, ce qui est suivi par git, sauvegarde |
 | `docs/regles/redaction.md` | langue d'écriture (jamais traduire), couverture qui se comprend seule, registre |
 | `docs/regles/gagnants.md` | critères « gagnant » (contenus, pubs Meta), seuils dans `veille.yaml`, portée des niveaux de patterns |
+| `docs/regles/veille.md` | regard manuel sur le Creative Center de TikTok : quoi, quand, où le noter |
 
-Les règles `veille`, `carrousels` et `savoir` s'écrivent avec les lots 1 et 2.
+Les règles `carrousels` et `savoir` s'écrivent avec les lots 1 et 2.

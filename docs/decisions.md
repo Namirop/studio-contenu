@@ -148,3 +148,10 @@ le message de commit ou le document cité.
 - 2026-12-15 — Vidéos du banc des mots-clés reprises : retriées avec la consigne du moment, leurs créateurs lecteurs,
   enregistreurs et memoire au-dessus du plancher entrent dans la file des bases. La découverte les croyait déjà vues.
   Ceux des langues et des étudiants restent dehors, leur file est assez pleine.
+- 2026-12-15 — Pubs Meta : la langue qui compte est celle dans laquelle la pub s'adresse au spectateur, relue par un modèle
+  après l'analyse. La langue entendue par Whisper est écartée : elle sortirait une pub anglaise qui fait répéter un mot
+  allemand. Une pub indécise reste.
+- 2026-12-15 — Pages Meta d'une même marque : même premier mot propre et même texte ou même création. Le nom seul aurait
+  réuni « The Rundown » et « The Nation », le texte seul des affiliés sans lien entre eux.
+- 2026-12-15 — Creative Center : regard manuel un lundi sur deux, jamais collecté. Sans connexion il montre trois lignes par
+  page ; ses pages de sons et de mots-clés n'existent plus, celle des créateurs est annoncée « bientôt ».

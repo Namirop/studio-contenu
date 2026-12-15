@@ -57,11 +57,10 @@ Collecte les contenus d'acteurs proches et garde ceux qui réussissent ; n'écri
   créateur, ou ses vues 5 fois la médiane de ses 10 dernières vidéos.
 
 Chaîne : collecte (cache 3 jours) → tri pertinence et langue (Haiku) → regroupement par création →
-sélection → analyse des gagnants (Sonnet, vidéo mesurée par `video/analyser_video.py`) → pour les pubs, langue dans
-laquelle elles s'adressent au spectateur et pages d'une même marque réunies (`lib/langue-adressee.mjs`,
-`lib/marques.mjs`) → rapport Markdown et CSV dans `rapports/`. Niche, consigne de pertinence, angles, annonceurs, mots-clés et comptes suivis :
-`comptes/<compte>/veille.yaml` (`lib/veille-compte.mjs`) ; volumes, prix et fenêtres : `config.json`. `--compte <nom>`
-lance la veille d'un autre compte, qui écrit ses données sous `donnees/veille/<compte>/`.
+sélection → analyse des gagnants (Sonnet, vidéo mesurée par `video/analyser_video.py`) → pour les pubs, langue parlée
+au spectateur (`lib/langue-adressee.mjs`) et pages d'une même marque réunies (`lib/marques.mjs`) → rapport dans
+`rapports/`. Niche, pertinence, angles, mots-clés et comptes suivis : `comptes/<compte>/veille.yaml` ; volumes, prix et
+fenêtres : `config.json`. `--compte <nom>` lance la veille d'un autre compte, sous `donnees/veille/<compte>/`.
 
 ```bash
 node veille.mjs --dry-run          # aucun appel payant : volumes et coûts estimés
