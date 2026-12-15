@@ -56,5 +56,7 @@ test("nos comptes : lus dans compte.yaml, hors de toute collecte ; un canal sans
   assert.equal(nous.size, new Set(canaux.map((c) => c.compte.toLowerCase())).size);
   const hors = horsCollecte({ tiktok: { createurs_exclus: [{ createur: "Autre", motif: "x" }] } });
   for (const c of canaux) assert.equal(estExclu(hors, c.compte), true);
+  // Un même nom sur deux plateformes garde ses deux canaux.
+  assert.deepEqual(nous.get("jretiensrien"), { compte: "kairn", canaux: { tiktok: "tiktok-fr", instagram: "instagram-fr" } });
   assert.deepEqual([estExclu(hors, "@autre"), estExclu(hors, "@inconnu")], [true, false]);
 });

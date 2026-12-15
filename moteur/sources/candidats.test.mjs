@@ -28,7 +28,7 @@ test("rythme : la facture remplace les estimations, les pubs Meta s'ajoutent, le
   const p = (jour, poste, cout, o = {}) => ({ le: le(jour), poste, cout, ...o });
   const passages = [p(10, "decouverte", 9), p(13, "decouverte", 0.3), p(13, "comptes_suivis", 0.1), p(16, "decouverte", 0.5), p(16, "pubs_meta", 0.6), p(16, "facture", 0, { details: { total: 0.45 } })];
   const depenses = [{ le: le(13), poste: "decouverte", quoi: "sonde", cout: 0.08 }, { le: le(16), poste: "decouverte", quoi: "photo", cout: 0.02 }, { le: le(16), poste: "decouverte", quoi: "base", cout: 0.3 }];
-  const r = rythme({ passages, depenses, evenements: [e("arrive", "langues"), e("juge", "langues", { cout: 0.1 })], depuis: le(12), maintenant: le(17, "20") });
+  const r = rythme({ passages, depenses, evenements: [e("arrive", "langues"), e("arrive", "memoire", { banc: true }), e("juge", "langues", { cout: 0.1 })], depuis: le(12), maintenant: le(17, "20") });
   assert.deepEqual([r.jours, r.passages, r.candidats, r.bases, r.candidatsParPassage], [5, 2, 1, 1, 0.5]);
   assert.ok(Math.abs(r.cout - (0.4 + 0.45 + 0.6)) < 1e-9);
   assert.ok(Math.abs(r.sondesUsdParPassage - 0.05) < 1e-9);

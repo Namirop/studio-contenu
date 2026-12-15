@@ -277,8 +277,8 @@ export function crediterMots(etat, gagnants) {
 export function apparitionsDeNosPosts(contenus, mot, { le, nous, postDe = () => null }) {
   return contenus.flatMap((c, i) => {
     const n = nous.get(sansArobase(c.annonceur).toLowerCase());
-    if (!n) return [];
-    return [{ proprietaire: n.compte, apparition: { le, post: postDe(n.compte, c.id), id_plateforme: c.id, url: c.lien, canal: n.canal, motcle: mot.requete, langue: mot.langue, recherche: mot.type === "motcle" || !mot.type ? "video" : mot.type, position: i + 1, resultats: contenus.length, vues: c.metriques?.vues ?? 0 } }];
+    if (!n?.canaux.tiktok) return [];
+    return [{ proprietaire: n.compte, apparition: { le, post: postDe(n.compte, c.id), id_plateforme: c.id, url: c.lien, canal: n.canaux.tiktok, motcle: mot.requete, langue: mot.langue, recherche: mot.type === "motcle" || !mot.type ? "video" : mot.type, position: i + 1, resultats: contenus.length, vues: c.metriques?.vues ?? 0 } }];
   });
 }
 
@@ -396,6 +396,9 @@ const compact = (c) => ({
   sousTitres: c.sousTitres ?? null, metriques: c.metriques, langue: c.langue, cible: c.cible, public: c.public ?? c.langue, vu: c.vu ?? null, motcle: c.motcle ?? null, mot: c.mot ?? null, ...(c.decouvert_par ? { decouvert_par: c.decouvert_par } : {}),
 });
 
+/** Entrée de l'attente de base pour un contenu trié, arrivé à la date `le`. Pur. */
+export const enAttenteDeBase = (c, le) => ({ depuis: le, contenu: compact(c), transcription: c.transcription ?? null });
+
 /** Appels extérieurs du passage, remplaçables en test. */
 const servicesReels = { run: runClockworks, photos: runPhotos, gestionnaire, trier: trierParCible, traiterCreateur, accueillir: accueillirGagnants, completer: completerFile };
 
@@ -481,7 +484,7 @@ export async function executerDecouverte({ compte = "kairn", dryRun = true, main
         Object.assign(c, { cible: tri[c.id].cible, langue: tri[c.id].langue, public: tri[c.id].langue, vu: tri[c.id].vu });
         // Sans base et sous le plancher de sa langue, il ne peut pas être gagnant de portée : on n'attend pas sa base.
         if (!lireBase(sansArobase(c.annonceur)) && (c.metriques?.vues ?? 0) < plancherDe(c.langue, criteres)) continue;
-        etat.attente_base[c.id] = { depuis: le, contenu: compact(c), transcription: c.transcription ?? null };
+        etat.attente_base[c.id] = enAttenteDeBase(c, le);
       }
       const arrives = enFile().filter((c) => !connusEnFile.has(c.createur));
       for (const c of arrives) connusEnFile.add(c.createur);

@@ -125,6 +125,9 @@ tiktok:
   # Créateurs que la veille ne doit plus voir. Le bilan hebdomadaire en propose ; seul Romain en ajoute.
   createurs_exclus:
     - { createur: "sekoum33", motif: "parle bambara ou dioula sous des légendes françaises (14/12/2026)" }
+    # Nos comptes, mêmes noms sur TikTok et Instagram ; les canaux de compte.yaml les écartent aussi.
+    - { createur: "jretiensrien", motif: "notre compte français" }
+    - { createur: "inonear.outtheother", motif: "notre compte anglais" }
 
 # Cibles où une vidéo peut être parlée dans une autre langue que celles du compte, parce qu'elle l'enseigne. Ailleurs,
 # une autre langue détectée par Whisper rend la matière douteuse (moteur/lib/langue-parlee.mjs).
@@ -236,12 +239,12 @@ quotidien:
     max_par_case: 15
     proposition: { gagnants_min: 2, fenetre_jours: 90, part_domaine_min: 0.6 }
     mise_en_veille: { sans_contenu_jours: 45, part_domaine_min: 0.3, sans_gagnant_jours: 90 }
-  # Commentaires relevés par gagnant (0,0005 $ pièce) ; une fiche en cite trois, le bilan hebdomadaire en lit dix.
-  commentaires_par_fiche: 15
-  # Actors, dans l'ordre d'essai : scrapeforge (0,0005 $ le commentaire) puis clockworks (0,00125 $) pour les posts restés
+  # Commentaires relevés par gagnant ; une fiche en cite trois, le bilan hebdomadaire en lit dix.
+  commentaires_par_fiche: 10
+  # Actors, dans l'ordre d'essai : clockworks (0,00125 $ le commentaire) puis scrapeforge (0,0005 $) pour les posts restés
   # sans commentaire. Le premier est coupé après `delai_max_min`. Mesuré du 10 au 15/12/2026 : scrapeforge met environ une
   # minute par post et en laisse un sur quatre vide ; clockworks répond en moins d'une minute.
-  commentaires: { ordre: [scrapeforge, clockworks], delai_max_min: 5 }
+  commentaires: { ordre: [clockworks, scrapeforge], delai_max_min: 5 }
   # Postes en pause : decouverte, comptes_suivis, fiches, promotion, pubs_meta, nos_posts, hebdo, commit_fiches.
   # Le passage réduit (`--reduit`) ignore les pauses.
   suspendus: []

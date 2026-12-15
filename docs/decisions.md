@@ -141,4 +141,10 @@ le message de commit ou le document cité.
 - 2026-12-15 — Nos propres comptes sont hors des bases et des fiches ; quand une recherche rend un de nos posts, il est noté
   dans `comptes/<compte>/posts/apparitions.jsonl`, comme mesure de visibilité.
 - 2026-12-15 — Commentaires : premier actor coupé à 5 minutes (19 minutes pour 15 posts le 15/12, dont 5 sans rien).
+  clockworks passe en premier (moins d'une minute par run, tous les posts servis), avec 10 commentaires par post au lieu de
+  15 pour en contenir le prix ; scrapeforge devient le secours.
 - 2026-12-15 — @raw.anglaise suivi : promu par la découverte (2 gagnants, 100 % dans le domaine).
+- 2026-12-15 — Plafond par recette gardé à 8 fiches ; à réévaluer au bilan du 21/12/2026.
+- 2026-12-15 — Vidéos du banc des mots-clés reprises : retriées avec la consigne du moment, leurs créateurs lecteurs,
+  enregistreurs et memoire au-dessus du plancher entrent dans la file des bases. La découverte les croyait déjà vues.
+  Ceux des langues et des étudiants restent dehors, leur file est assez pleine.

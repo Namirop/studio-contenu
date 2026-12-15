@@ -33,7 +33,7 @@ canaux:
   instagram-fr:
     plateforme: instagram
     langue: fr
-    compte: null
+    compte: "@jretiensrien"
     lien_court: kairn.me/ig
     arrivee: ig-fr
     heures: ["14:00", "18:30"]
@@ -41,7 +41,7 @@ canaux:
   instagram-en:
     plateforme: instagram
     langue: en
-    compte: null
+    compte: "@inonear.outtheother"
     lien_court: kairn.me/en/ig
     arrivee: ig-en
     heures: ["18:30", "23:30"]

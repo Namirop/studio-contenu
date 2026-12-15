@@ -110,8 +110,8 @@ export function lireCompte(compte = "kairn") {
 }
 
 /**
- * Nos propres comptes de plateforme, tous comptes du studio confondus : Map nom (sans @, en minuscules) → { compte, canal,
- * plateforme }. Leurs stats n'entrent jamais dans la base de savoir partagée. Un canal sans nom (`compte: null`) n'y est pas.
+ * Nos propres comptes de plateforme, tous comptes du studio confondus : Map nom (sans @, en minuscules) → { compte,
+ * canaux: { <plateforme>: <canal> } }, un même nom pouvant servir sur plusieurs plateformes. Leurs stats n'entrent jamais dans la base de savoir partagée. Un canal sans nom (`compte: null`) n'y est pas.
  */
 export function nosComptes(racine = RACINE_STUDIO) {
   const out = new Map();
@@ -119,7 +119,9 @@ export function nosComptes(racine = RACINE_STUDIO) {
     const f = join(racine, "comptes", d.name, "compte.yaml");
     if (!existsSync(f)) continue;
     for (const [canal, c] of Object.entries(parse(readFileSync(f, "utf8"))?.canaux ?? {})) {
-      if (c.compte) out.set(c.compte.replace(/^@/, "").toLowerCase(), { compte: d.name, canal, plateforme: c.plateforme });
+      if (!c.compte) continue;
+      const nom = c.compte.replace(/^@/, "").toLowerCase();
+      out.set(nom, { compte: d.name, canaux: { ...out.get(nom)?.canaux, [c.plateforme]: canal } });
     }
   }
   return out;

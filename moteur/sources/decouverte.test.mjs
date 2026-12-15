@@ -152,7 +152,7 @@ test("fiches comptées par cible et par case : les complètes seulement, hors ma
 
 test("nos posts dans une recherche : position dans tous les résultats, sans tenir compte de la casse", () => {
   const c = (id, annonceur) => ({ id, annonceur, lien: `https://www.tiktok.com/${annonceur}/photo/${id}`, metriques: { vues: 653 } });
-  const nous = new Map([["nous.fr", { compte: "kairn", canal: "tiktok-fr" }]]);
+  const nous = new Map([["nous.fr", { compte: "kairn", canaux: { instagram: "instagram-fr", tiktok: "tiktok-fr" } }]]);
   const r = apparitionsDeNosPosts([c("1", "@a"), c("2", "@b"), c("3", "@Nous.FR")], { langue: "fr", requete: "retenir", type: "photo" }, { le: "2026-12-15T10:00:00.000Z", nous, postDe: (compte, id) => `${compte}-${id}` });
   assert.deepEqual(r, [{ proprietaire: "kairn", apparition: { le: "2026-12-15T10:00:00.000Z", post: "kairn-3", id_plateforme: "3", url: "https://www.tiktok.com/@Nous.FR/photo/3", canal: "tiktok-fr", motcle: "retenir", langue: "fr", recherche: "photo", position: 3, resultats: 3, vues: 653 } }]);
 });

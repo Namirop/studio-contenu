@@ -57,7 +57,8 @@ export const lignesCandidats = (bilan) => [
  * Rythme d'une période, d'après les journaux : { jours, passages, cout, coutParJour, candidats, candidatsParPassage,
  * bases, sondesUsd, sondesUsdParPassage }. `jours` : jours du calendrier, de `depuis` ou du premier passage connu s'il est plus récent,
  * jusqu'à `maintenant` compris. Le coût d'un passage est sa facture Apify quand elle est notée, plus les pubs Meta (un
- * autre processus), sinon la somme de ses postes. Null s'il n'y a aucun passage. Pur.
+ * autre processus), sinon la somme de ses postes. `candidats` : ceux des sondes, pas ceux repris du banc des mots-clés
+ * (`banc`), arrivés une seule fois. Null s'il n'y a aucun passage. Pur.
  */
 export function rythme({ passages, depenses, evenements, depuis, maintenant }) {
   const dans = (x) => jourDe(x.le) >= jourDe(depuis) && Date.parse(x.le) <= new Date(maintenant).getTime();
@@ -74,7 +75,7 @@ export function rythme({ passages, depenses, evenements, depuis, maintenant }) {
   }
   const decouvertes = utiles.filter((p) => p.poste === "decouverte").length;
   const evts = evenements.filter(dans);
-  const candidats = evts.filter((e) => e.evenement === "arrive").length;
+  const candidats = evts.filter((e) => e.evenement === "arrive" && !e.banc).length;
   const sondesUsd = depenses.filter((d) => dans(d) && d.poste === "decouverte" && ["sonde", "photo"].includes(d.quoi)).reduce((s, d) => s + d.cout, 0);
   const parPassage = (x) => (decouvertes ? x / decouvertes : 0);
   return {
