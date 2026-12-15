@@ -8,6 +8,7 @@ import { join, relative } from "node:path";
 
 import { FORMATS_TIKTOK, FORMATS_VIDEO } from "./analyse.mjs";
 import { usd } from "./budget-veille.mjs";
+import { acteurDe } from "./marques.mjs";
 
 const cellule = (v) => String(v ?? "—").replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ").trim() || "—";
 const court = (v, n = 160) => {
@@ -109,7 +110,9 @@ export function ecrireRapport({ racine, date, sections, contexte }) {
         ...legende(),
         "",
       );
-      if (annexe.length) md.push(`${annexe.length} autre(s) gagnant(s), au-delà de ${reglages.lignesParAnnonceur} par annonceur : voir l'annexe.`, "");
+      const reunies = Map.groupBy(s.lignes.filter((l) => l.marque && l.marque !== l.annonceur), (l) => l.marque);
+      for (const [marque, ls] of reunies) md.push(`Pages comptées comme une seule marque, ${marque} : ${[...new Set(ls.map((l) => l.annonceur))].join(", ")}.`, "");
+      if (annexe.length) md.push(`${annexe.length} autre(s) gagnant(s), au-delà de ${reglages.lignesParAnnonceur} par marque : voir l'annexe.`, "");
       const videos = principal.filter((l) => l.analyse?.video);
       if (videos.length) {
         md.push("### Détail des vidéos", "");
@@ -145,7 +148,7 @@ export function ecrireRapport({ racine, date, sections, contexte }) {
   const parAngle = Map.groupBy(analysees, (l) => libelleAngle(l.analyse, angles));
   if (parAngle.size) {
     const recap = [...parAngle].map(([angle, ls]) => {
-      const acteurs = [...new Set(ls.map((l) => l.annonceur))];
+      const acteurs = [...new Set(ls.map(acteurDe))];
       const parSource = Object.fromEntries(idsSources.map((id) => [id, ls.filter((l) => l.source === id).length]));
       const sourcesTouchees = idsSources.filter((id) => parSource[id] > 0).length;
       return {
@@ -279,14 +282,16 @@ export function ecrireRapport({ racine, date, sections, contexte }) {
   return { cheminMd, cheminCsv };
 }
 
-function repartir(lignes, parAnnonceur) {
+/** Les `parAnnonceur` premières lignes de chaque marque, et le reste en annexe. Pur. */
+export function repartir(lignes, parAnnonceur) {
   const principal = [];
   const annexe = [];
   const vus = new Map();
   for (const l of lignes) {
-    const n = vus.get(l.annonceur) ?? 0;
+    const acteur = acteurDe(l);
+    const n = vus.get(acteur) ?? 0;
     (n < parAnnonceur ? principal : annexe).push(l);
-    vus.set(l.annonceur, n + 1);
+    vus.set(acteur, n + 1);
   }
   return { principal, annexe };
 }

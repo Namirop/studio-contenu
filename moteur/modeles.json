@@ -15,6 +15,7 @@
     "pertinence": { "canal": "claude-cli", "modele": "claude-haiku-4-5" },
     "paroles": { "canal": "claude-cli", "modele": "claude-haiku-4-5" },
     "analyse": { "canal": "claude-cli", "modele": "claude-sonnet-5" },
+    "langue-adressee": { "canal": "claude-cli", "modele": "claude-sonnet-5-5" },
 
     "carrousels-lecture": { "canal": "openrouter", "modele": "qwen/qwen3-vl-235b-a22b-instruct" },
     "scripts-redaction": { "canal": "openrouter", "modele": "anthropic/claude-sonnet-5.5", "reasoning": true },

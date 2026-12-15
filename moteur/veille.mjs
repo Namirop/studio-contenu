@@ -32,6 +32,8 @@ import { collecter } from "./lib/collecte-veille.mjs";
 import { chargerEnv, lireConfig } from "./lib/config-veille.mjs";
 import { ecrireFiche, produirePlanche } from "./lib/fiche.mjs";
 import { absoudre, estDue, ouvrirHistorique } from "./lib/historique.mjs";
+import { langueEcartee, languesAdressees } from "./lib/langue-adressee.mjs";
+import { marquesDesPages } from "./lib/marques.mjs";
 import { lireMesTests } from "./lib/mestests.mjs";
 import { estPayante, reglageTache } from "./lib/modeles.mjs";
 import { quitter } from "./lib/quitter.mjs";
@@ -390,8 +392,8 @@ for (const source of aCollecter) {
     // Des extras passés, seuls les produits de l'analyse reviennent ; les chiffres (vues,
     // surperformance) sont ceux de la semaine.
     // fiche/archive sont stockés relatifs à la racine : on les rend absolus pour le rapport.
-    const { paroles, fiche, archive } = connu?.extras ?? {};
-    Object.assign(g, { paroles, fiche: absoudre(DOSSIER, fiche), archive: absoudre(DOSSIER, archive) });
+    const { paroles, fiche, archive, langueAdressee } = connu?.extras ?? {};
+    Object.assign(g, { paroles, langueAdressee, fiche: absoudre(DOSSIER, fiche), archive: absoudre(DOSSIER, archive) });
     g.nouveau = !connu?.premiereFoisGagnante || connu.premiereFoisGagnante === date;
     g.langue = triDe(g)?.langue ?? null;
   }
@@ -480,6 +482,12 @@ async function preparerTiktok(g) {
   return { mesures, images: null, archive };
 }
 
+/** Un contenu dans une autre langue sort du rapport, et le tri s'en souvient pour la prochaine collecte. */
+function ecarterLangue(g, langue) {
+  historique.noterTri(g, { pertinent: g.tri?.pertinent ?? true, langue, critere: CRITERE_VERSION, date });
+  g.horsLangue = langue;
+}
+
 let plafondAtteint = false;
 let dureeAtteinte = false;
 for (const { source, aAnalyser } of parSource.values()) {
@@ -526,12 +534,8 @@ for (const { source, aAnalyser } of parSource.values()) {
         const { hook_images, plan_images, chrono_images, ...reste } = mesures;
         g.mesures = reste;
       }
-      // La légende disait « français » (ou rien) mais le contenu parle une autre langue : écarté,
-      // et le tri s'en souviendra.
-      if (organique && analyse.langue_contenu && analyse.langue_contenu !== config.langues[g.pays]) {
-        historique.noterTri(g, { pertinent: g.tri?.pertinent ?? true, langue: analyse.langue_contenu, critere: CRITERE_VERSION, date });
-        g.horsLangue = analyse.langue_contenu;
-      }
+      // La légende disait « français » (ou rien) mais le contenu parle une autre langue.
+      if (organique && analyse.langue_contenu && analyse.langue_contenu !== config.langues[g.pays]) ecarterLangue(g, analyse.langue_contenu);
       historique.noterGagnant(g, { analyse, mesures: g.mesures, date });
       historique.sauver();
       vus = marquerAnalyses(vus, [g.representante.id], date);
@@ -582,6 +586,26 @@ for (const { source, aAnalyser } of parSource.values()) {
   }
   historique.sauver();
 }
+
+// Pubs : langue dans laquelle elles s'adressent au spectateur, une fois par pub, analyses d'un passage précédent comprises.
+const langueALire = sansAnalyse ? [] : (parSource.get(metaAds.id)?.gagnants ?? []).filter((g) => g.analyse && !g.langueAdressee);
+if (langueALire.length) {
+  console.log(`\nLangue adressée de ${langueALire.length} pubs (${reglageTache("langue-adressee").modele})…`);
+  const { langues, coutUsd } = await languesAdressees(langueALire);
+  budget.ajouter("claude", coutUsd);
+  langueALire.forEach((g, i) => {
+    if (!langues[i]) return;
+    g.langueAdressee = langues[i];
+    historique.noterGagnant(g, { date, extras: { langueAdressee: langues[i] } });
+  });
+  historique.sauver();
+}
+for (const g of parSource.get(metaAds.id)?.gagnants ?? []) {
+  const langue = langueEcartee(g.langueAdressee, Object.values(config.langues));
+  if (!langue) continue;
+  ecarterLangue(g, langue);
+  console.log(`  ${g.annonceur} (${g.pays}) écartée : s'adresse au spectateur en ${langue}`);
+}
 if (dureeAtteinte) console.log("  durée maximale atteinte : les analyses restantes passeront à la prochaine exécution");
 if (plafondAtteint) {
   console.log(`  plafond de ${usd(budget.plafond)} atteint : arrêt propre, les restants passeront à la prochaine exécution`);
@@ -598,7 +622,12 @@ for (const source of actives) {
     continue;
   }
   let lignes = ps.gagnants.filter((g) => !g.horsLangue);
-  if (source.id === "meta_ads") lignes = classer(fusionnerParEmpreinte(lignes), config.selection);
+  for (const g of ps.gagnants.filter((g) => g.horsLangue)) { ecartes.langue++; ecartes.languesVues.add(g.horsLangue); }
+  if (source.id === "meta_ads") {
+    lignes = classer(fusionnerParEmpreinte(lignes), config.selection);
+    const marques = marquesDesPages(retenus.filter((c) => c.source === source.id));
+    for (const g of lignes) g.marque = marques.get(g.pageId) ?? g.annonceur;
+  }
   for (const g of lignes) {
     if (!g.analyse && !g.erreur) {
       g.erreur = sansAnalyse ? "pas analysé à cette exécution (--sans-analyse)" : `reporté (limite de ${limiteAnalyses(source)} analyses par exécution)`;
