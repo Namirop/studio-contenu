@@ -18,6 +18,13 @@ regle_tenue:
   # Chaque créateur a déjà une seule voix : limiter sa part de contenus ne changerait aucun niveau.
   sans_un_createur: true
 
+# Pérennité d'un pattern (moteur/savoir/perennite.mjs) : en dessous de `createurs_min`, rien n'est tranché ; durable à
+# partir de `duree_durable_mois` entre la première et la dernière vue, tendance si tout tient en `duree_tendance_mois`.
+perennite:
+  createurs_min: 4
+  duree_tendance_mois: 3
+  duree_durable_mois: 9
+
 axes:
   hook:
     question:

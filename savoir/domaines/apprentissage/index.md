@@ -17,3 +17,5 @@ Familles de hook les plus représentées : `promesse` 31 · `question` 20 · `et
 Familles de structure les plus représentées : `liste` 46 · `probleme-solution` 19 · `explication` 16 · `recit-jeu` 15 · `fiche` 8 · `sans famille` 3.
 
 Familles de format les plus représentées : `face-camera` 77 · `hors-camera` 23 · `carrousel` 6 · `sans famille` 1.
+
+Depuis quand chaque pattern gagne, et chez combien de créateurs : [pérennité](perennite.md).

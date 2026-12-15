@@ -10,7 +10,7 @@ import { lireSousTitres, lireVtt } from "../lib/sous-titres.mjs";
 import { verifier } from "./check.mjs";
 import { ecrireContenu, marquerDouteuse } from "./ecrire.mjs";
 import { lireFiche } from "./fiche.mjs";
-import { listerFiches } from "./index.mjs";
+import { ecrireIndex, listerFiches } from "./index.mjs";
 import { rafraichirNiveaux } from "./niveaux.mjs";
 import { FICHES_PAR_RECETTE_COMMUNE, effetPlafond } from "./recette.mjs";
 import { prevoirSeries, regrouper } from "./regrouper.mjs";
@@ -212,6 +212,7 @@ test("recette commune : au-delà du plafond, tous créateurs confondus, un gagna
   const revue = lireFiche(readFileSync(chemin, "utf8")).donnees;
   assert.deepEqual(revue.contenus.map((c) => c.releves.map((x) => x.vues)), [[90000, 120000], [90000]]);
   cpSync(join(RACINE_STUDIO, "savoir", "domaines", "apprentissage", "grille.yaml"), join(a.racine, "domaines", "apprentissage", "grille.yaml"));
+  ecrireIndex(a.racine); // la grille arrive après les fiches : sa page de pérennité manque encore
   assert.deepEqual(verifier(a.racine).filter((e) => !/famille de/.test(e.ecart)), []);
   const effet = effetPlafond(listerFiches(a.racine).map((x) => x.donnees), 5);
   assert.deepEqual([effet[0].completes, effet[0].enTrop, effet[0].createurs], [N, N - 5, N]);
@@ -242,6 +243,7 @@ test("série : le troisième gagnant d'une même recette rejoint une fiche séri
   assert.deepEqual(revue.donnees.contenus.map((c) => c.releves.map((x) => x.vues)), [[90000, 120000], [90000]]);
   assert.match(revue.corps, /de ×6,0 à ×9,0/);
   cpSync(join(RACINE_STUDIO, "savoir", "domaines", "apprentissage", "grille.yaml"), join(a.racine, "domaines", "apprentissage", "grille.yaml"));
+  ecrireIndex(a.racine); // la grille arrive après les fiches : sa page de pérennité manque encore
   assert.deepEqual(verifier(a.racine).filter((e) => !/famille de/.test(e.ecart)), []);
 });
 
@@ -291,6 +293,7 @@ test("refaire : le tri déplace la fiche sous sa nouvelle cible, relevés gardé
   assert.equal(JSON.parse(readFileSync(join(dossierMatieres, "1.json"), "utf8")).cible, "memoire");
   assert.match(readFileSync(join(cible("memoire"), "index.md"), "utf8"), /\[tiktok-1\]\(tiktok-1\.md\)/);
   cpSync(join(RACINE_STUDIO, "savoir", "domaines", "apprentissage", "grille.yaml"), join(cible(".."), "apprentissage", "grille.yaml"));
+  ecrireIndex(racine);
   assert.deepEqual(verifier(racine).filter((e) => !/famille de/.test(e.ecart)), []);
 
   // « aucune », « incertaine » ou une autre langue : la fiche reste où elle est, et c'est signalé.

@@ -62,7 +62,7 @@ test("check : une base propre passe ; chaque règle attrape son écart", () => {
   const r = racineTemp();
   ecrireContenu({ donnees: donnees(), corps }, r);
   const avant = verifier(r);
-  assert.equal(avant.length, 3);
+  assert.equal(avant.length, 4);
   assert.ok(avant.every((e) => /index absent/.test(e.ecart)));
   ecrireIndex(r);
   assert.deepEqual(verifier(r), []);

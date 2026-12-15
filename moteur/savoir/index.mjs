@@ -3,6 +3,7 @@
 //   - savoir/index.md : domaines, nombre de fiches, date de la dernière ;
 //   - savoir/domaines/<domaine>/index.md : cibles, familles les plus représentées ;
 //   - savoir/domaines/<domaine>/<cible>/index.md : une ligne par fiche, la plus récente en tête.
+//   - savoir/domaines/<domaine>/perennite.md : ancienneté des patterns (savoir/perennite.mjs), si la grille a des seuils.
 // Un index de cible ne dépasse pas MAX_LIGNES : au-delà, il se découpe par trimestre de publication.
 //
 //   node savoir/index.mjs        (ou npm run savoir:index à la racine)
@@ -14,6 +15,7 @@ import { fileURLToPath } from "node:url";
 import { SAVOIR } from "../lib/chemins.mjs";
 import { ecrireAtomique } from "./ecrire.mjs";
 import { lireFiche, regroupePlusieurs } from "./fiche.mjs";
+import { FICHIER as PERENNITE, lireSeuils, perennite, rendrePerennite } from "./perennite.mjs";
 
 export const MAX_LIGNES = 200;
 const ROLE = (quoi) => `---\nrole: ${quoi} (régénéré par moteur/savoir/index.mjs, ne pas modifier à la main).\n---\n`;
@@ -91,6 +93,11 @@ export function construireIndex(fiches, racine = SAVOIR) {
     for (const [cible, cs] of [...parCible].sort()) L.push(`| ${cible} | ${cs.length} | ${derniere(cs)} | [index](${cible}/index.md) |`);
     for (const axe of ["hook", "structure", "format"]) {
       L.push("", `Familles de ${axe} les plus représentées : ${compter(fs.filter((f) => !regroupePlusieurs(f.donnees) && !estDouteuse(f)).map((f) => f.donnees.patterns[axe] ?? "sans famille")).slice(0, 6).map(([v, n]) => `\`${v}\` ${n}`).join(" · ")}.`);
+    }
+    const seuils = lireSeuils(domaine, racine);
+    if (seuils) {
+      L.push("", `Depuis quand chaque pattern gagne, et chez combien de créateurs : [pérennité](${PERENNITE}).`);
+      out.set(join(racine, "domaines", domaine, PERENNITE), rendrePerennite(domaine, perennite(fs.map((f) => f.donnees), seuils), seuils));
     }
     out.set(join(racine, "domaines", domaine, "index.md"), L.join("\n") + "\n");
 
