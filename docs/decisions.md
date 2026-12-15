@@ -155,3 +155,9 @@ le message de commit ou le document cité.
   réuni « The Rundown » et « The Nation », le texte seul des affiliés sans lien entre eux.
 - 2026-12-15 — Creative Center : regard manuel un lundi sur deux, jamais collecté. Sans connexion il montre trois lignes par
   page ; ses pages de sons et de mots-clés n'existent plus, celle des créateurs est annoncée « bientôt ».
+- 2026-12-15 — Pérennité des patterns : mesurée sur les gagnants de la base, pas sur tous les contenus collectés ; un
+  pattern souvent publié n'est pas un pattern qui gagne. Seuils proposés : 4 créateurs, 9 mois pour « durable ». À 6 mois,
+  11 familles sur 14 l'étaient et l'étiquette ne triait plus rien.
+- 2026-12-15 — Pubs Meta, proposé : second tri sur le contenu entier après l'analyse. Le premier ne lit que le texte
+  d'accompagnement : « learn faster » suffisait à faire passer une pub de maquettes. Une pub sort si deux lectures
+  s'accordent.

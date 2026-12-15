@@ -27,6 +27,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
 import { analyserPub } from "./lib/analyse.mjs";
+import { classerAngles } from "./lib/angles.mjs";
 import { creerBudget, estimerAnalyse, journaliserCouts, prixTranscription, usd } from "./lib/budget-veille.mjs";
 import { collecter } from "./lib/collecte-veille.mjs";
 import { chargerEnv, lireConfig } from "./lib/config-veille.mjs";
@@ -39,7 +40,7 @@ import { estPayante, reglageTache } from "./lib/modeles.mjs";
 import { quitter } from "./lib/quitter.mjs";
 import { ouvrirMotsCles } from "./lib/motscles.mjs";
 import { extraireParoles } from "./lib/paroles.mjs";
-import { trierPertinence } from "./lib/pertinence.mjs";
+import { trierComplet, trierPertinence } from "./lib/pertinence.mjs";
 import { lireVeilleCompte } from "./lib/veille-compte.mjs";
 import { PROJET_DEFAUT } from "./lib/projet.mjs";
 import { dossierVeille } from "./lib/chemins.mjs";
@@ -392,8 +393,8 @@ for (const source of aCollecter) {
     // Des extras passés, seuls les produits de l'analyse reviennent ; les chiffres (vues,
     // surperformance) sont ceux de la semaine.
     // fiche/archive sont stockés relatifs à la racine : on les rend absolus pour le rapport.
-    const { paroles, fiche, archive, langueAdressee } = connu?.extras ?? {};
-    Object.assign(g, { paroles, langueAdressee, fiche: absoudre(DOSSIER, fiche), archive: absoudre(DOSSIER, archive) });
+    const { paroles, fiche, archive, langueAdressee, relecture } = connu?.extras ?? {};
+    Object.assign(g, { paroles, langueAdressee, relecture: relecture?.critere === CRITERE_VERSION ? relecture : null, fiche: absoudre(DOSSIER, fiche), archive: absoudre(DOSSIER, archive) });
     g.nouveau = !connu?.premiereFoisGagnante || connu.premiereFoisGagnante === date;
     g.langue = triDe(g)?.langue ?? null;
   }
@@ -607,6 +608,38 @@ for (const g of parSource.get(metaAds.id)?.gagnants ?? []) {
   ecarterLangue(g, langue);
   console.log(`  ${g.annonceur} (${g.pays}) écartée : s'adresse au spectateur en ${langue}`);
 }
+
+// Pubs : second tri sur le contenu entier (le premier ne lit que le texte d'accompagnement), puis angle des analyses faites
+// sous une liste d'angles qui a changé.
+const pubsGardees = sansAnalyse ? [] : (parSource.get(metaAds.id)?.gagnants ?? []).filter((g) => g.analyse && !g.horsLangue);
+const aRelire = pubsGardees.filter((g) => !g.relecture);
+if (aRelire.length) {
+  console.log(`\nSecond tri de ${aRelire.length} pubs sur leur contenu (${reglageTache("pertinence-complete").modele})…`);
+  const { avis, coutUsd } = await trierComplet({ gagnants: aRelire, consigne: veilleCompte.pertinence.consigne });
+  budget.ajouter("claude", coutUsd);
+  aRelire.forEach((g, i) => {
+    if (!avis[i]) return;
+    g.relecture = { ...avis[i], critere: CRITERE_VERSION };
+    historique.noterGagnant(g, { date, extras: { relecture: g.relecture } });
+  });
+}
+for (const g of pubsGardees.filter((g) => g.relecture && !g.relecture.pertinent)) {
+  historique.noterTri(g, { pertinent: false, langue: g.tri?.langue ?? "xx", critere: CRITERE_VERSION, date });
+  g.horsSujet = g.relecture.motif ?? "hors sujet";
+  ecartes.horsSujet.push(g);
+  console.log(`  ${g.annonceur} (${g.pays}) écartée : ${g.relecture.motif}`);
+}
+const aReclasser = pubsGardees.filter((g) => !g.horsSujet && !(g.analyse.angle in veilleCompte.angles));
+if (aReclasser.length) {
+  console.log(`\nAngle de ${aReclasser.length} pubs analysées sous une autre liste (${reglageTache("angles").modele})…`);
+  (await classerAngles(aReclasser, veilleCompte.angles)).forEach((angle, i) => {
+    if (!angle) return;
+    const g = aReclasser[i];
+    g.analyse = { ...g.analyse, angle, angle_precision: null };
+    historique.noterGagnant(g, { analyse: g.analyse, date });
+  });
+}
+historique.sauver();
 if (dureeAtteinte) console.log("  durée maximale atteinte : les analyses restantes passeront à la prochaine exécution");
 if (plafondAtteint) {
   console.log(`  plafond de ${usd(budget.plafond)} atteint : arrêt propre, les restants passeront à la prochaine exécution`);
@@ -622,7 +655,7 @@ for (const source of actives) {
     sections.push({ source, lignes: instantane?.lignes ?? [], reprise: true, reprisDu: instantane?.date ?? null, notes: null });
     continue;
   }
-  let lignes = ps.gagnants.filter((g) => !g.horsLangue);
+  let lignes = ps.gagnants.filter((g) => !g.horsLangue && !g.horsSujet);
   for (const g of ps.gagnants.filter((g) => g.horsLangue)) { ecartes.langue++; ecartes.languesVues.add(g.horsLangue); }
   if (source.id === "meta_ads") {
     lignes = classer(fusionnerParEmpreinte(lignes), config.selection);

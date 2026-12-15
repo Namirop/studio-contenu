@@ -9,9 +9,9 @@ role: Une ligne par reste à faire hors du plan de décembre ; une ligne supprim
   sur disque. À reprendre ou à archiver le jour où un projet « format » revient.
 - `Desktop/kairn/CLAUDE.md` (local, hors git de l'app) : à réécrire depuis une session lancée dans
   l'app (Next 16, cible alignée sur le cadrage, commits selon le CONTRIBUTING de l'app).
-- Aucun modèle de rédaction française pour les carrousels : toute l'inspiration est américaine. La découverte
-  cherche aussi des posts photo depuis le 13/12/2026 ; en tirer 8 à 10 comptes à suivre dans la source
-  « carrousels ».
+- Aucun modèle de rédaction française pour les carrousels : toute l'inspiration est américaine. Romain choisit 8 à 10
+  comptes dans `comptes/kairn/carrousels-proposes.md`. Compléter ensuite memoire et enregistreurs : aucune recherche de
+  photos n'y avait tourné au 15/12/2026.
 - DA de carrousel n° 2 : à tester au cycle 2, pas avant. Romain fournira 5 à 10 comptes (FR ou US) avec une DA
   différente comme base. Le rejeu mensuel des carrousels signale les DA qui reviennent chez plusieurs comptes.
 - À la toute fin du chantier : un document court et clair qui explique toute la logique du workflow (veille en
@@ -19,9 +19,14 @@ role: Une ligne par reste à faire hors du plan de décembre ; une ligne supprim
   s'y retrouve sans relire le code.
 - Mots-clés de la découverte : élaguer après deux semaines de rotation (vers le 28/12/2026), d'après la ligne
   « Mots-clés sans gagnant depuis 14 jours » du bilan hebdomadaire.
-- Pubs Meta, avant le passage du 28/12/2026 (constats sur le rapport du 14/12) :
-  - l'angle « Méthode » couvre 35 gagnants sur 62 et ne trie plus rien : le découper ou resserrer sa définition
-    (`veille.yaml`, `angles`).
+- Pubs Meta, avant le passage du 28/12/2026 : choisir le découpage de l'angle « Méthode »
+  (`comptes/kairn/angles-proposes.yaml`, essai à blanc par `node outils/reclasser-pubs.mjs --angles <fichier>` dans
+  `moteur/`). Au oui de Romain : recopier `angles` et l'exclusion dans `comptes/kairn/veille.yaml`, incrémenter
+  `pertinence.version`, supprimer le fichier de proposition. Les analyses gardées sous « methode » se reclassent seules.
+- Reels Instagram (tâche 2.10), test en attente d'accord, 0,30 $ au plus : `apify/instagram-reel-scraper` (référence,
+  par compte seulement), `deepmine/instagram-reels-search` (recherche par mots, transcription comprise) et
+  `data-slayer/instagram-post-details` (seul à annoncer les enregistrements).
+  `moteur/scripts/comparer-actors.mjs` ne compare que des pubs Meta : il faudra un script à part.
 - `kairn/polices/` reste dans `kairn/` : `montage/planche-rendu.py` le lit en dur. Il rejoint
   `donnees/medias/` avec le montage (étape H, lot 4).
 - **Entre le 24 et le 29/12/2026** — Mesurer le tri sur des vidéos neuves : tirer 30 vidéos des vrais passages de la

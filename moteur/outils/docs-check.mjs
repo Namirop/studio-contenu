@@ -31,7 +31,7 @@ export const CARTE = {
   "docs/regles/donnees.md": [".gitignore", "donnees/README.md", "moteur/outils/sauvegarde.mjs", "moteur/outils/donnees-check.mjs"],
   "docs/regles/redaction.md": ["comptes/*/voix/", "moteur/carrousels/redaction.mjs"],
   "docs/regles/gagnants.md": [
-    "moteur/sources/gagnants.mjs", "comptes/*/veille.yaml", "savoir/domaines/apprentissage/grille.yaml", "moteur/outils/rejouer-criteres.mjs",
+    "moteur/sources/gagnants.mjs", "comptes/*/veille.yaml", "savoir/domaines/apprentissage/grille.yaml", "moteur/savoir/perennite.mjs", "moteur/outils/rejouer-criteres.mjs",
   ],
   "docs/regles/veille.md": ["comptes/*/regards.md"],
   "docs/decisions.md": [],

@@ -62,6 +62,16 @@ calcule sur le lift v3 : vues ÷ base du créateur, contenus évaluables seuleme
 - Une famille ne reçoit un niveau que si elle passe la règle de tenue de `grille.yaml` ; sinon elle est affichée
   « non mesurable ».
 
+## Pérennité des patterns
+
+`savoir/domaines/<domaine>/perennite.md` dit depuis quand une famille ou une recette gagne, et chez combien de créateurs
+(`moteur/savoir/perennite.mjs`, seuils dans `grille.yaml`, clé `perennite`). Elle se régénère avec les index.
+
+- Sous le minimum de créateurs, ou quand l'étiquette tombe au retrait d'un seul, rien n'est tranché.
+- La première vue est la plus ancienne que nous ayons, pas la naissance du pattern : nos collectes prennent surtout les
+  derniers contenus de chaque créateur.
+- `node moteur/savoir/perennite.mjs` affiche ce que donneraient d'autres seuils.
+
 ## Rejouer
 
 `node outils/rejouer-criteres.mjs` (dans `moteur/`) rejoue les critères sur les données collectées, sans appel
