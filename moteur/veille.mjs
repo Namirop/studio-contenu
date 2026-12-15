@@ -588,10 +588,11 @@ for (const { source, aAnalyser } of parSource.values()) {
 }
 
 // Pubs : langue dans laquelle elles s'adressent au spectateur, une fois par pub, analyses d'un passage précédent comprises.
+const languesAttendues = Object.values(config.langues);
 const langueALire = sansAnalyse ? [] : (parSource.get(metaAds.id)?.gagnants ?? []).filter((g) => g.analyse && !g.langueAdressee);
 if (langueALire.length) {
   console.log(`\nLangue adressée de ${langueALire.length} pubs (${reglageTache("langue-adressee").modele})…`);
-  const { langues, coutUsd } = await languesAdressees(langueALire);
+  const { langues, coutUsd } = await languesAdressees(langueALire, { attendues: languesAttendues });
   budget.ajouter("claude", coutUsd);
   langueALire.forEach((g, i) => {
     if (!langues[i]) return;
@@ -601,7 +602,7 @@ if (langueALire.length) {
   historique.sauver();
 }
 for (const g of parSource.get(metaAds.id)?.gagnants ?? []) {
-  const langue = langueEcartee(g.langueAdressee, Object.values(config.langues));
+  const langue = langueEcartee(g.langueAdressee, languesAttendues);
   if (!langue) continue;
   ecarterLangue(g, langue);
   console.log(`  ${g.annonceur} (${g.pays}) écartée : s'adresse au spectateur en ${langue}`);
