@@ -23,7 +23,12 @@ const Cible = z.string().regex(/^[a-z][a-z0-9-]*$/);
 /** Sections de la veille lues ici ; les autres (carrousels, gagnants) ont leur propre lecteur. */
 export const SchemaVeilleCompte = z.object({
   niche: z.strictObject({ domaine: Texte, sujet_commentaires: Texte, exemples_douleurs: Texte }),
-  pertinence: z.strictObject({ version: z.number().int().positive(), consigne: Texte }),
+  pertinence: z.strictObject({
+    version: z.number().int().positive(), consigne: Texte,
+    // Second tri des pubs, sur leur contenu (lib/pertinence.mjs) : exclusions en plus de la consigne. Sa version est à part :
+    // changer une exclusion ici relit les gagnantes, sans retrier sur leur texte seul les messages déjà jugés.
+    contenu: z.strictObject({ version: z.number().int().positive(), exclusions: z.array(Texte) }).default({ version: 1, exclusions: [] }),
+  }),
   angles: z.record(z.string().regex(/^[a-z_]+$/), z.strictObject({ libelle: Texte, exemple: Texte }))
     .refine((a) => "autre" in a, { message: "l'angle « autre » est obligatoire (repli du modèle)" }),
   meta: z.strictObject({

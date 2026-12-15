@@ -2,9 +2,12 @@
 #   node outils/reclasser-pubs.mjs --angles ../comptes/kairn/angles-proposes.yaml     (dans moteur/, gratuit)
 # La veille ne lit pas ce fichier. Il disparaît quand Romain a tranché.
 
-# Exclusion à ajouter à la consigne `pertinence` de veille.yaml (second tri sur le contenu complet).
-exclusions:
-  - "si le produit sert d'abord à faire son travail et non à apprendre (ouvrage ou calculateur de référence, aide à la décision, assistant de rédaction ou de code), même s'il est aussi proposé à des étudiants"
+# À mettre sous `pertinence` dans veille.yaml : exclusions du second tri, sur le contenu complet. La version du premier tri
+# ne bouge pas : il juge sur le texte seul, et change d'avis d'une fois sur l'autre.
+contenu:
+  version: 2
+  exclusions:
+    - "si le produit sert d'abord à faire son travail et non à apprendre (application ou ouvrage de référence d'un métier, calculateur, aide à la décision, assistant de rédaction ou de code), même s'il vise aussi des étudiants et contient quelques fiches ou mini-leçons ; une app faite pour réviser un examen, même professionnel, reste pertinente"
 angles:
   douleur: { libelle: Douleur, exemple: "part d'un problème vécu : oublier ce qu'on lit, perdre du temps, ne pas finir ses livres" }
   identite: { libelle: Identité, exemple: "l'accroche nomme ou vise un type de personne : « les gens qui lisent… », « si tu es étudiant… », « tu prépares le DCG ? »" }

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // moteur/outils/reclasser-pubs.mjs
 // Essaie, à blanc, une liste d'angles et le second tri sur les pubs gagnantes du dernier passage, à partir des analyses
-// gardées. Le fichier porte `angles` (même forme que dans veille.yaml) et, au besoin, `exclusions` à ajouter à la consigne
-// de pertinence. Aucun appel payant (tâches par claude -p), rien n'est écrit dans les données ni dans veille.yaml.
+// gardées. Le fichier porte `angles` (même forme que dans veille.yaml) et, au besoin, `contenu` (exclusions du
+// second tri, clé pertinence.contenu). Aucun appel payant (tâches par claude -p), rien n'est écrit dans les données ni dans veille.yaml.
 //
 //   node outils/reclasser-pubs.mjs --angles <fichier.yaml> [--passages 2] [--gagnants <meta_ads.json>] [--json <sortie>]
 //
@@ -18,7 +18,7 @@ import { dossierVeille } from "../lib/chemins.mjs";
 import { lireCompte } from "../lib/compte.mjs";
 import { langueEcartee, languesAdressees } from "../lib/langue-adressee.mjs";
 import { estPayante } from "../lib/modeles.mjs";
-import { trierComplet } from "../lib/pertinence.mjs";
+import { consigneComplete, trierComplet } from "../lib/pertinence.mjs";
 import { PROJET_DEFAUT } from "../lib/projet.mjs";
 import { SchemaVeilleCompte, lireVeilleCompte } from "../lib/veille-compte.mjs";
 
@@ -27,7 +27,7 @@ for (const t of ["angles", "pertinence-complete", "langue-adressee"]) if (estPay
 const veille = lireVeilleCompte(o.compte);
 const propose = o.angles ? parse(readFileSync(o.angles, "utf8")) : {};
 const angles = propose.angles ? SchemaVeilleCompte.shape.angles.parse(propose.angles) : veille.angles;
-const consigne = [veille.pertinence.consigne.trim(), ...(propose.exclusions ?? []).map((e) => `- ${e} ;`)].join("\n");
+const consigne = consigneComplete({ ...veille.pertinence, ...(propose.contenu ? { contenu: propose.contenu } : {}) });
 const fichier = o.gagnants ?? join(dossierVeille(o.compte, PROJET_DEFAUT), "donnees", "gagnants", "meta_ads.json");
 const { date, lignes } = JSON.parse(readFileSync(fichier, "utf8"));
 const pubs = lignes.filter((l) => l.analyse);

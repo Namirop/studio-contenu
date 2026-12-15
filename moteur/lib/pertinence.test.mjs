@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { classerAngles, repartition } from "./angles.mjs";
-import { trierComplet } from "./pertinence.mjs";
+import { consigneComplete, trierComplet } from "./pertinence.mjs";
 
 const pub = (annonceur) => ({ annonceur, representante: { texte: "Learn faster", titre: "", cta: "" }, analyse: { hook: "A racing simulator", promesse: "piloter une voiture", cible: "bricoleurs", video: null }, mesures: null });
 
@@ -18,6 +18,11 @@ test("second tri : hors sujet à la première lecture, pas à la seconde : la pu
   const reponses = [false, true];
   const appel = async () => { const pertinent = reponses.shift(); return { resultat: { resultats: [{ n: 1, sujet: "x", pertinent, motif: pertinent ? null : "outil" }] } }; };
   assert.deepEqual((await trierComplet({ gagnants: [pub("a")], consigne: "x", appel })).avis, [{ pertinent: true, motif: null }]);
+});
+
+test("second tri : les exclusions propres au contenu s'ajoutent à la consigne", () => {
+  assert.equal(consigneComplete({ consigne: "BASE\n", contenu: { version: 1, exclusions: [] } }), "BASE");
+  assert.equal(consigneComplete({ consigne: "BASE", contenu: { version: 2, exclusions: ["outil de travail"] } }), "BASE\n- outil de travail ;");
 });
 
 test("second tri : un échec garde les pubs", async () => {

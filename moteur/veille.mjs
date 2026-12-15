@@ -40,7 +40,7 @@ import { estPayante, reglageTache } from "./lib/modeles.mjs";
 import { quitter } from "./lib/quitter.mjs";
 import { ouvrirMotsCles } from "./lib/motscles.mjs";
 import { extraireParoles } from "./lib/paroles.mjs";
-import { trierComplet, trierPertinence } from "./lib/pertinence.mjs";
+import { consigneComplete, trierComplet, trierPertinence } from "./lib/pertinence.mjs";
 import { lireVeilleCompte } from "./lib/veille-compte.mjs";
 import { PROJET_DEFAUT } from "./lib/projet.mjs";
 import { dossierVeille } from "./lib/chemins.mjs";
@@ -394,7 +394,7 @@ for (const source of aCollecter) {
     // surperformance) sont ceux de la semaine.
     // fiche/archive sont stockés relatifs à la racine : on les rend absolus pour le rapport.
     const { paroles, fiche, archive, langueAdressee, relecture } = connu?.extras ?? {};
-    Object.assign(g, { paroles, langueAdressee, relecture: relecture?.critere === CRITERE_VERSION ? relecture : null, fiche: absoudre(DOSSIER, fiche), archive: absoudre(DOSSIER, archive) });
+    Object.assign(g, { paroles, langueAdressee, relecture: relecture?.critere === veilleCompte.pertinence.contenu.version ? relecture : null, fiche: absoudre(DOSSIER, fiche), archive: absoudre(DOSSIER, archive) });
     g.nouveau = !connu?.premiereFoisGagnante || connu.premiereFoisGagnante === date;
     g.langue = triDe(g)?.langue ?? null;
   }
@@ -615,16 +615,15 @@ const pubsGardees = sansAnalyse ? [] : (parSource.get(metaAds.id)?.gagnants ?? [
 const aRelire = pubsGardees.filter((g) => !g.relecture);
 if (aRelire.length) {
   console.log(`\nSecond tri de ${aRelire.length} pubs sur leur contenu (${reglageTache("pertinence-complete").modele})…`);
-  const { avis, coutUsd } = await trierComplet({ gagnants: aRelire, consigne: veilleCompte.pertinence.consigne });
+  const { avis, coutUsd } = await trierComplet({ gagnants: aRelire, consigne: consigneComplete(veilleCompte.pertinence) });
   budget.ajouter("claude", coutUsd);
   aRelire.forEach((g, i) => {
     if (!avis[i]) return;
-    g.relecture = { ...avis[i], critere: CRITERE_VERSION };
+    g.relecture = { ...avis[i], critere: veilleCompte.pertinence.contenu.version };
     historique.noterGagnant(g, { date, extras: { relecture: g.relecture } });
   });
 }
 for (const g of pubsGardees.filter((g) => g.relecture && !g.relecture.pertinent)) {
-  historique.noterTri(g, { pertinent: false, langue: g.tri?.langue ?? "xx", critere: CRITERE_VERSION, date });
   g.horsSujet = g.relecture.motif ?? "hors sujet";
   ecartes.horsSujet.push(g);
   console.log(`  ${g.annonceur} (${g.pays}) écartée : ${g.relecture.motif}`);

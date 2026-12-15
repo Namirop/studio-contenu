@@ -72,6 +72,9 @@ const ENVELOPPE_COMPLET = [
 /** Un gagnant tel que le lisent la relecture et le classement par angle : contenu, promesse et cible. Pur. */
 export const blocComplet = (g, n) => [blocPub(g, n), `promesse : ${g.analyse?.promesse ?? "(inconnue)"}`, `cible : ${g.analyse?.cible ?? "(inconnue)"}`].join("\n");
 
+/** Consigne du second tri : celle du compte, et ses exclusions propres au contenu. `pertinence` : section de veille.yaml. Pur. */
+export const consigneComplete = ({ consigne, contenu }) => [consigne.trim(), ...contenu.exclusions.map((e) => `- ${e} ;`)].join("\n");
+
 /** Un lot relu par le modèle : { pertinent, motif } par pub, null pour une pub oubliée ou un lot en échec. */
 async function relireLot(lot, consigne, appel) {
   try {

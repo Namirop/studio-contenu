@@ -21,8 +21,10 @@ role: Une ligne par reste à faire hors du plan de décembre ; une ligne supprim
   « Mots-clés sans gagnant depuis 14 jours » du bilan hebdomadaire.
 - Pubs Meta, avant le passage du 28/12/2026 : choisir le découpage de l'angle « Méthode »
   (`comptes/kairn/angles-proposes.yaml`, essai à blanc par `node outils/reclasser-pubs.mjs --angles <fichier>` dans
-  `moteur/`). Au oui de Romain : recopier `angles` et l'exclusion dans `comptes/kairn/veille.yaml`, incrémenter
-  `pertinence.version`, supprimer le fichier de proposition. Les analyses gardées sous « methode » se reclassent seules.
+  `moteur/`). Au oui de Romain : recopier `angles` et `contenu` (sous `pertinence`) dans `comptes/kairn/veille.yaml`,
+  sans toucher à `pertinence.version`, puis supprimer le fichier. Les analyses gardées sous « methode » se reclassent.
+- Premier tri des pubs Meta : sur le texte seul, Haiku change d'avis d'une fois sur l'autre (Speechify écarté deux fois
+  sur trois). Une fois le second tri en service, lui demander de garder dans le doute.
 - Reels Instagram (tâche 2.10), test en attente d'accord, 0,30 $ au plus : `apify/instagram-reel-scraper` (référence,
   par compte seulement), `deepmine/instagram-reels-search` (recherche par mots, transcription comprise) et
   `data-slayer/instagram-post-details` (seul à annoncer les enregistrements).
