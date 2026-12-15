@@ -33,6 +33,8 @@ import { DOSSIER_CACHE, DOSSIER_IMAGES, DOSSIER_MATIERES, cheminMatiere, classer
 import { deplacerContenu, deplacerSerie, ecrireContenu, ecrireSerie } from "./ecrire.mjs";
 import { contenuGrossePasse, principal as importer } from "./importer.mjs";
 import { ecrireIndex, listerFiches } from "./index.mjs";
+import { regroupePlusieurs } from "./fiche.mjs";
+import { corpsRecette } from "./recette.mjs";
 import { corpsSerie } from "./serie.mjs";
 
 /** Tris menés de front : un contenu par appel, en lecture complète. */
@@ -54,9 +56,9 @@ export function choisir(fiches, { ids = null, depuis = null, tout = false }) {
   throw new Error("préciser --ids <id,id>, --depuis AAAA-MM-JJ ou --tout");
 }
 
-/** D'où vient la matière d'une fiche : « serie », « matiere », « grosse-passe », ou null si elle n'est plus sur le disque. */
+/** D'où vient la matière d'une fiche : « serie » (série ou recette), « matiere », « grosse-passe », ou null si elle n'est plus sur le disque. */
 export function origineMatiere(d, { dossierMatieres, dataDir }) {
-  if (d.type === "serie") return "serie";
+  if (regroupePlusieurs(d)) return "serie";
   if (existsSync(cheminMatiere(court(d.id), dossierMatieres))) return "matiere";
   return d.decouvert_par === "grosse-passe" && existsSync(join(dataDir, "analyse", `${court(d.id)}.json`)) ? "grosse-passe" : null;
 }
@@ -166,7 +168,7 @@ export async function refaireFiches({ compte = "kairn", choix, dryRun = false, l
   for (const { d, chemin } of visees.filter((v) => v.origine === "serie")) {
     try {
       const donnees = { ...d, cible: cibleSerie(d, cibleDe) };
-      const serie = { donnees, corps: corpsSerie(donnees) };
+      const serie = { donnees, corps: (d.type === "recette" ? corpsRecette : corpsSerie)(donnees) };
       if (donnees.cible !== d.cible) { deplacerSerie(chemin, serie, racine); deplacees.push({ id: d.id, de: d.cible, vers: donnees.cible }); } else ecrireSerie(serie, racine);
       refaites.push(d.id);
       log(`  ${d.id} : série recalculée (${refaites.length}/${visees.length - sansMatiere.length})`);

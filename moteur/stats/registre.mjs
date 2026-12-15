@@ -1,8 +1,9 @@
 // moteur/stats/registre.mjs
-// Seul module qui écrit le registre des posts d'un compte (PLAN-2026-12 §5.3), trois fichiers JSON Lines suivis
+// Seul module qui écrit le registre des posts d'un compte (PLAN-2026-12 §5.3), quatre fichiers JSON Lines suivis
 // par git dans comptes/<compte>/posts/ :
 //   registre.jsonl   une ligne par post : identité et étiquettes (réécrit quand un post change de statut) ;
 //   releves.jsonl    une ligne par relevé de compteurs, jamais réécrite ;
+//   apparitions.jsonl  une ligne par post à nous rendu par une recherche de la veille : mot-clé, position, vues ;
 //   entonnoir.jsonl  une ligne par jour et par source d'arrivée, tirée de l'export de l'app.
 // Chaque écriture valide la ligne (Zod + listes fermées de compte.yaml), écrit dans un fichier temporaire puis
 // le renomme (écriture atomique), et accepte { aBlanc: true } pour ne rien écrire.
@@ -28,6 +29,7 @@ export function infosSortie(compte, sortie) {
 export const ECHEANCES_J = [1, 2, 7, 30];
 
 const DateIso = z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?([+-]\d{2}:\d{2}|Z)$/, "date ISO avec fuseau");
+const DateIsoZ = z.iso.datetime();
 const Entier = z.number().int().min(0);
 const Texte = z.string().min(1);
 const Pct = z.number().min(0).max(100);
@@ -116,13 +118,19 @@ function schemas(compte) {
     arrivee: dans(arrivees, "arrivée"),
     visites: Entier, essais: Entier, inscriptions: Entier,
   }).strict();
-  return { Post, Releve, Entonnoir };
+  // Un de nos posts trouvé par une recherche de la découverte : mesure de visibilité, jamais une fiche de savoir/.
+  const Apparition = z.object({
+    le: DateIsoZ, post: Texte.nullable(), id_plateforme: Texte, url: z.url(), canal: dans(l.canaux, "canal"),
+    motcle: Texte, langue: z.enum(["fr", "en"]), recherche: z.enum(["video", "hashtag", "photo"]),
+    position: z.number().int().min(1), resultats: z.number().int().min(1), vues: Entier,
+  }).strict();
+  return { Post, Releve, Entonnoir, Apparition };
 }
 
 /** `dossier` ne sert qu'aux tests : par défaut comptes/<compte>/posts/. */
 const fichiers = (compte, dossier) => {
   const d = dossier ?? cheminsCompte(compte).posts;
-  return { dossier: d, registre: join(d, "registre.jsonl"), releves: join(d, "releves.jsonl"), entonnoir: join(d, "entonnoir.jsonl") };
+  return { dossier: d, registre: join(d, "registre.jsonl"), releves: join(d, "releves.jsonl"), entonnoir: join(d, "entonnoir.jsonl"), apparitions: join(d, "apparitions.jsonl") };
 };
 
 const lireJsonl = (f) => (existsSync(f) ? readFileSync(f, "utf8").split("\n").filter((l) => l.trim()).map((l, i) => {
@@ -145,6 +153,19 @@ function valider(schema, ligne, quoi) {
 export const lireRegistre = (compte = "kairn", { dossier } = {}) => lireJsonl(fichiers(compte, dossier).registre);
 export const lireReleves = (compte = "kairn", { dossier } = {}) => lireJsonl(fichiers(compte, dossier).releves);
 export const lireEntonnoir = (compte = "kairn", { dossier } = {}) => lireJsonl(fichiers(compte, dossier).entonnoir);
+
+export const lireApparitions = (compte = "kairn", { dossier } = {}) => lireJsonl(fichiers(compte, dossier).apparitions);
+
+/** Ajoute des apparitions de nos posts dans la découverte (une par date, post et recherche). Rend celles écrites. */
+export function ajouterApparitions(compte, apparitions, { dossier } = {}) {
+  const { Apparition } = schemas(compte);
+  const existantes = lireApparitions(compte, { dossier });
+  const cle = (a) => [a.le, a.id_plateforme, a.langue, a.motcle, a.recherche].join("|");
+  const vues = new Set(existantes.map(cle));
+  const neuves = apparitions.map((a) => valider(Apparition, a, `apparition de ${a.id_plateforme}`)).filter((a) => !vues.has(cle(a)));
+  if (neuves.length) ecrireAtomique(fichiers(compte, dossier).apparitions, [...existantes, ...neuves]);
+  return neuves;
+}
 
 /** Prochain id libre pour un canal et un jour (AAAA-MM-JJ). */
 export function prochainId(compte, canal, jour, existants = lireRegistre(compte)) {

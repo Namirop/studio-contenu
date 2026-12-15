@@ -21,7 +21,7 @@ import { lireCompte } from "../lib/compte.mjs";
 import { depenseDuJour, noterDepense } from "../lib/depenses.mjs";
 import { ajouterReleves, observationDepuisContenu } from "../lib/releves-contenus.mjs";
 import { INCERTAINE, trierParCible } from "../lib/tri-cibles.mjs";
-import { createursExclus, estExclu, lireVeilleCompte } from "../lib/veille-compte.mjs";
+import { estExclu, horsCollecte, lireVeilleCompte } from "../lib/veille-compte.mjs";
 import { ecrireVus, enregistrerCollecte, lireVus, nombreACollecter, surveiller } from "../lib/vus.mjs";
 import { FICHIER_ETAT, lireEtat } from "./decouverte.mjs";
 import { lireCriteres, plancherDe } from "./gagnants.mjs";
@@ -141,7 +141,7 @@ export function etatComptes(compte, maintenant = new Date(), etat = lireComptes(
   const veille = lireVeilleCompte(compte);
   const reglages = veille.quotidien?.comptes_suivis;
   if (!reglages) throw new Error("section quotidien.comptes_suivis absente de veille.yaml");
-  const promu = promouvoir(etat, { suivis: veille.tiktok.comptes, refuses: [...veille.tiktok.comptes_refuses, ...Object.keys(etat?.comptes ?? {}).concat(veille.tiktok.comptes).filter((c) => estExclu(createursExclus(veille), c))], maintenant: maintenant.getTime(), reglages, langueDefaut: lireCompte(compte).marque.langues[0] });
+  const promu = promouvoir(etat, { suivis: veille.tiktok.comptes, refuses: [...veille.tiktok.comptes_refuses, ...Object.keys(etat?.comptes ?? {}).concat(veille.tiktok.comptes).filter((c) => estExclu(horsCollecte(veille), c))], maintenant: maintenant.getTime(), reglages, langueDefaut: lireCompte(compte).marque.langues[0] });
   return { etat: plafonnerParCase(promu, reglages.max_par_case, maintenant.getTime()), reglages, veille };
 }
 
@@ -154,7 +154,7 @@ export function planComptes({ compte, maintenant = new Date(), seulement = null 
   const vus = lireVus();
   const prix = prixClockworks();
   const plafond = Math.max(0, reglages.plafond_passage_usd - depenseDuJour("comptes_suivis", maintenant).total);
-  const dus = (seulement ?? comptesDus(etat, maintenant.getTime(), reglages)).filter((nom) => !estExclu(createursExclus(veille), nom)).map((nom) => ({ nom, nombre: nombreACollecter(nom, vus, { premiere: 30, suivantes: reglages.contenus }) }));
+  const dus = (seulement ?? comptesDus(etat, maintenant.getTime(), reglages)).filter((nom) => !estExclu(horsCollecte(veille), nom)).map((nom) => ({ nom, nombre: nombreACollecter(nom, vus, { premiere: 30, suivantes: reglages.contenus }) }));
   const gardes = [];
   let cout = 0;
   for (const d of dus) {
@@ -251,7 +251,7 @@ export async function executerComptesSuivis({ compte = "kairn", dryRun = true, m
     } catch (e) { echec(`@${d.nom}`, e); }
   }
   try {
-    const f = await services.completer({ compte, gestionnaire: g, plafond: p.fichesUsd, nombre: veille.quotidien.commentaires_par_fiche, prix: prixMatiere() });
+    const f = await services.completer({ compte, gestionnaire: g, plafond: p.fichesUsd, nombre: veille.quotidien.commentaires_par_fiche, prix: prixMatiere(veille.quotidien.commentaires.ordre) });
     payer("fiche", `${f.completes} gagnants`, f.cout);
     if (f.completes || f.enAttente) log(`  matière des fiches : ${f.completes} gagnants complétés, ${f.enAttente} attendent le passage suivant`);
   } catch (e) { echec("matière des fiches", e); }

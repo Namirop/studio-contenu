@@ -194,9 +194,10 @@ const estUnePubMeta = (i) => i.adArchiveID ?? i.ad_archive_id;
 /**
  * Lance un actor, attend la fin du run et lit son dataset. `garder` écarte les lignes qui ne
  * sont pas des résultats (l'actor Meta officiel rend une ligne « totalCount » pour une recherche
- * vide, par exemple).
+ * vide, par exemple). `couperMs` : au-delà, le run est arrêté chez Apify et ce qu'il a déjà rendu est lu (`coupe`
+ * vaut vrai dans le résultat), au lieu d'attendre `delaiMaxMs` et d'échouer.
  */
-export async function lancerRun({ token, gestionnaire, actor, entree, maxItems, plafondUsd, delaiMaxMs = 20 * 60_000, garder = estUnePubMeta }) {
+export async function lancerRun({ token, gestionnaire, actor, entree, maxItems, plafondUsd, delaiMaxMs = 20 * 60_000, couperMs = null, garder = estUnePubMeta }) {
   const parametres = new URLSearchParams({
     maxItems: String(maxItems),
     maxTotalChargeUsd: plafondUsd.toFixed(4),
@@ -231,11 +232,17 @@ export async function lancerRun({ token, gestionnaire, actor, entree, maxItems, 
 
   const entetes = { Authorization: `Bearer ${cle.token}` };
   const debut = Date.now();
+  let coupe = false;
   while (!ETATS_FINAUX.has(run.status)) {
+    if (couperMs != null && !coupe && Date.now() - debut >= couperMs) {
+      coupe = true;
+      await avecReprise(() => fetch(`${API}/actor-runs/${run.id}/abort`, { method: "POST", headers: entetes })).catch(() => {});
+    }
     if (Date.now() - debut > delaiMaxMs) {
       throw new Error(`run Apify ${run.id} non terminé après ${delaiMaxMs / 60_000} min`);
     }
-    await attendre(5000);
+    // Au plus tard à l'heure de la coupure ; un run arrêté finit en une ou deux secondes.
+    await attendre(coupe ? 1000 : couperMs == null ? 5000 : Math.min(5000, Math.max(0, couperMs - (Date.now() - debut))));
     try {
       const etat = await fetch(`${API}/actor-runs/${run.id}`, { headers: entetes });
       if (etat.ok) run = (await etat.json()).data ?? run;
@@ -250,7 +257,7 @@ export async function lancerRun({ token, gestionnaire, actor, entree, maxItems, 
   );
   if (!dataset.ok) throw new Error(`dataset du run ${run.id} illisible (HTTP ${dataset.status})`);
   const items = await dataset.json();
-  return { statut: run.status, runId: run.id, items: items.filter(garder), cle: cle.nom };
+  return { statut: run.status, runId: run.id, items: items.filter(garder), cle: cle.nom, coupe };
 }
 
 /**

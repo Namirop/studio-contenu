@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { ajouterEntonnoir, ajouterPosts, ajouterReleves, idDepuisUrl, infosSortie, lireRegistre, modifierPost, prochainId, relevesDus, dateDepuisUrl, postDuLien } from "./registre.mjs";
+import { ajouterEntonnoir, ajouterPosts, ajouterReleves, idDepuisUrl, infosSortie, lireRegistre, modifierPost, prochainId, relevesDus, dateDepuisUrl, postDuLien, ajouterApparitions, lireApparitions } from "./registre.mjs";
 import { cheminsCompte } from "../lib/chemins.mjs";
 import { isoParis, versIso } from "./posts.mjs";
 
@@ -100,3 +100,11 @@ test("infosSortie : nombre de slides et position du produit lus dans slides.json
   assert.deepEqual(infosSortie("kairn", SORTIE_20_10), { slides: 7, position: 4 });
   assert.equal(infosSortie("kairn", "fr/n-existe-pas"), null);
 });
+
+test("apparitions de nos posts : une ligne par date, post et recherche ; canal inconnu refusé", avecDossier((dossier) => {
+  const a = { le: "2026-12-15T10:00:00.000Z", post: null, id_plateforme: "1", url: "https://www.tiktok.com/@x/photo/1", canal: "tiktok-fr", motcle: "retenir", langue: "fr", recherche: "photo", position: 4, resultats: 10, vues: 653 };
+  assert.equal(ajouterApparitions("kairn", [a], { dossier }).length, 1);
+  assert.equal(ajouterApparitions("kairn", [a, { ...a, motcle: "autre" }], { dossier }).length, 1);
+  assert.deepEqual(lireApparitions("kairn", { dossier }).map((x) => x.motcle), ["retenir", "autre"]);
+  assert.throws(() => ajouterApparitions("kairn", [{ ...a, canal: "inconnu", id_plateforme: "2" }], { dossier }), /canal/);
+}));

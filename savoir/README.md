@@ -20,6 +20,16 @@ du suivant, le gagnant ajoute un relevé (chiffres, accroche, lien) à `serie-<c
 déjà écrite n'y est fondue que par `npm run savoir:regrouper`, qui garde les deux meilleurs ratios de chaque recette et
 liste ce qu'il ferait tant qu'on n'ajoute pas `-- --ecrire`. Code : `moteur/savoir/serie.mjs`, `moteur/savoir/regrouper.mjs`.
 
+## Fiches recette
+
+Même idée, tous créateurs confondus : quand huit fiches complètes décrivent la même recette (langue, cible, étiquettes
+fines de hook et de structure), le gagnant suivant ajoute une ligne à `recette-<langue>-….md` (chiffres, accroche, lien,
+créateur), sans déroulé. Une autre recette garde sa fiche complète, même dans une cible abondante. Un gagnant dont le
+créateur a déjà une série y va. Les fiches déjà écrites ne bougent pas. `node moteur/savoir/recette.mjs [--max N]` liste
+les recettes de la base et ce qu'un plafond changerait, sans rien écrire. Code : `moteur/savoir/recette.mjs`.
+
+Un post d'un de nos comptes n'entre jamais ici : la veille l'écarte, et `npm run savoir:check` le refuse.
+
 ## Matière douteuse
 
 Une transcription peut être inventée par Whisper ou illisible. La fiche porte alors `matiere_douteuse` (le motif) dans

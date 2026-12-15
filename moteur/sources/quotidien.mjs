@@ -28,7 +28,8 @@ import { factureDesRuns, runsLances } from "../lib/apify.mjs";
 import { RACINE_STUDIO, dossierVeille } from "../lib/chemins.mjs";
 import { appelerTache } from "../lib/modeles.mjs";
 import { lireCompte } from "../lib/compte.mjs";
-import { jourDe } from "../lib/depenses.mjs";
+import { FICHIER_DEPENSES, jourDe } from "../lib/depenses.mjs";
+import { alerteCredit, clesAAjouter } from "../lib/budget-adaptatif.mjs";
 import { PROJET_DEFAUT } from "../lib/projet.mjs";
 import { lireVeilleCompte } from "../lib/veille-compte.mjs";
 import { prendreVerrou } from "../lib/verrou.mjs";
@@ -36,9 +37,10 @@ import { commiterFiches, essayerPush } from "../savoir/commit.mjs";
 import { ecrireFichesEnAttente, lireFile } from "../savoir/depuis-veille.mjs";
 import { executerComptesSuivis, promouvoirComptes } from "./comptes-suivis.mjs";
 import { afficherBudget, budgetDecouverte, noterBudget } from "./budget-jour.mjs";
-import { crediterEtat, executerDecouverte } from "./decouverte.mjs";
+import { besoinPourTout, bilanCandidats, lignesCandidats, lireCandidats, rythme } from "./candidats.mjs";
+import { crediterEtat, executerDecouverte, fileDesBases } from "./decouverte.mjs";
 import { resumeGagnant } from "./gagnants-trouves.mjs";
-import { executerHebdo, hebdoDu } from "./hebdo.mjs";
+import { executerHebdo, hebdoDu, phraseBesoin } from "./hebdo.mjs";
 import { credits, releverPostsDus } from "./nos-posts.mjs";
 
 export const FICHIER_PASSAGES = join(RACINE_STUDIO, "donnees", "journaux", "passages.jsonl");
@@ -99,15 +101,69 @@ async function preparerBudget({ compte, q, maintenant, passages, dryRun, erreurs
   const { adaptatif, plafond_usd: fixe } = q.decouverte;
   log("\n— budget");
   let b;
+  let lus = [];
   try {
-    b = budgetDecouverte({ compte, maintenant, credits: await credits(compte), metaDues: (d) => !q.suspendus.includes("pubs_meta") && pubsMetaPrevues(d, maintenant, q.pubs_meta, passages) });
+    lus = await credits(compte);
+    b = budgetDecouverte({ compte, maintenant, credits: lus, metaDues: (d) => !q.suspendus.includes("pubs_meta") && pubsMetaPrevues(d, maintenant, q.pubs_meta, passages) });
   } catch (e) {
     b = { actif: adaptatif.actif, calcul: null, parts: null, motif: String(e.message).slice(0, 160) };
   }
   for (const l of afficherBudget(b, { plafondJour: adaptatif.plafond_jour_usd, fixe })) log(`  ${l}`);
   if (b.actif && b.motif) erreurs.push(`budget adaptatif impossible (${b.motif}) : réglage fixe de ${fixe} $ appliqué`);
-  if (b.parts && !dryRun && !b.note && !q.suspendus.includes("decouverte")) noterBudget({ jour: jourDe(maintenant), le: maintenant.toISOString(), budget: b.calcul.budget, credit: b.calcul.credit, marge: b.calcul.marge, reserves: b.calcul.reserves, parts: b.parts });
-  return b.parts;
+  if (b.parts && !dryRun && !b.note && !q.suspendus.includes("decouverte")) noterBudget({ jour: jourDe(maintenant), le: maintenant.toISOString(), budget: b.calcul.budget, plafond_prioritaire: b.plafondPrioritaire, credit: b.calcul.credit, marge: b.calcul.marge, reserves: b.calcul.reserves, parts: b.parts });
+  if (b.calcul) {
+    const bilan = bilanSemaine({ compte, maintenant, budget: b, passages, credits: lus });
+    log("  Candidats des 7 derniers jours, et file d'attente avant ce passage :");
+    for (const l of lignesCandidats(bilan.parCible)) log(`  ${l}`);
+    log(`  ${phraseBesoin(bilan.besoin)}`);
+  }
+  return { parts: b.parts, budget: b.calcul ? b : null };
+}
+
+const lireJsonl = (f) => (existsSync(f) ? readFileSync(f, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []);
+
+/** Candidats par cible sur `jours` jours, rythme mesuré, et clés qu'il faudrait pour juger tout le monde. N'écrit rien. */
+function bilanSemaine({ compte, maintenant, budget, passages, credits: lus, jours = 7 }) {
+  const depuis = new Date(maintenant.getTime() - (jours - 1) * JOUR);
+  const debut = Date.parse(`${jourDe(depuis)}T00:00:00`);
+  const mesure = rythme({ passages, depenses: lireJsonl(FICHIER_DEPENSES), evenements: lireCandidats(debut), depuis, maintenant });
+  const enAttente = fileDesBases({ compte, maintenant });
+  return { mesure, parCible: bilanCandidats({ evenements: lireCandidats(debut), enAttente, cibles: Object.keys(lireCompte(compte).cibles) }), besoin: besoinDe({ compte, maintenant, budget, mesure, enAttente: enAttente.length, credits: lus }) };
+}
+
+/** besoinPourTout avec les coûts du budget du jour : base et matière d'un candidat, moyenne des postes fixes à venir. */
+const besoinDe = ({ compte, maintenant, budget, mesure, enAttente, credits: lus }) => besoinPourTout({
+  mesure, enAttente, credits: lus, maintenant, coutCandidat: budget.coutCandidat, margeParCle: lireVeilleCompte(compte).quotidien.decouverte.adaptatif.marge_par_cle_usd,
+  fixesParJour: budget.charges.slice(0, 28).reduce((s, c) => s + Object.values(c).reduce((x, y) => x + y, 0), 0) / Math.min(28, budget.charges.length),
+});
+
+/** Budget du jour d'après les journaux et le crédit des clés, avec les pubs Meta à venir. */
+const budgetAJour = ({ compte, maintenant, passages, credits: lus, q }) => budgetDecouverte({ compte, maintenant, credits: lus, metaDues: (d) => !q.suspendus.includes("pubs_meta") && pubsMetaPrevues(d, maintenant, q.pubs_meta, passages) });
+
+/**
+ * Point sur une période, gratuit (`veille.mjs point --depuis AAAA-MM-JJ`) : moyenne par jour des candidats, des bases et du
+ * coût, et clés à ajouter pour tenir 30 jours, au rythme mesuré puis pour juger tout le monde. Rend les lignes.
+ */
+export async function pointVeille({ compte = "kairn", depuis, maintenant = new Date() }) {
+  const q = lireVeilleCompte(compte).quotidien;
+  const marge = q.decouverte.adaptatif.marge_par_cle_usd;
+  const passages = lirePassages();
+  const debut = Date.parse(`${depuis}T00:00:00`);
+  const evenements = lireCandidats(debut);
+  const mesure = rythme({ passages, depenses: lireJsonl(FICHIER_DEPENSES), evenements, depuis: new Date(debut), maintenant });
+  if (!mesure) return [`Aucun passage depuis le ${depuis}.`];
+  const parJour = (x, d = 1) => (x / mesure.jours).toFixed(d).replace(".", ",");
+  const L = [`Veille ${compte}, du ${depuis} au ${jourDe(maintenant)} : ${mesure.jours} jours, ${mesure.passages} passages.`];
+  L.push(`Par jour : ${parJour(mesure.candidats)} candidats, ${parJour(mesure.bases)} bases payées, ${parJour(mesure.cout, 2)} $ (en tout : ${mesure.candidats} candidats, ${mesure.bases} bases, ${mesure.cout.toFixed(2)} $).`);
+  const enAttente = fileDesBases({ compte, maintenant });
+  L.push(...lignesCandidats(bilanCandidats({ evenements, enAttente, cibles: Object.keys(lireCompte(compte).cibles) })));
+  const lus = (await credits(compte)).filter((c) => c.reste != null && c.fin);
+  L.push(`Crédit Apify : ${creditTotal(lus)?.toFixed(2)} $ sur ${lus.length} clés lisibles, marge ${(marge * lus.length).toFixed(2)} $.`);
+  const tenir = clesAAjouter({ cles: lus, parJour: mesure.coutParJour, margeParCle: marge, maintenant });
+  L.push(`À ce rythme, 30 jours : ${tenir.sousMargeLe ? `crédit sous la marge le ${tenir.sousMargeLe}, ${tenir.cles ?? "plus de 60"} clé(s) à 5 $ à ajouter` : "le crédit tient, aucune clé à ajouter"}.`);
+  const budget = budgetAJour({ compte, maintenant, passages, credits: lus, q });
+  if (budget.calcul) L.push(phraseBesoin(besoinDe({ compte, maintenant, budget, mesure, enAttente: enAttente.length, credits: lus })));
+  return L;
 }
 
 /** Arguments de la veille complète lancée pour les pubs Meta : une seule source, sous le plafond du passage. Pur. */
@@ -196,7 +252,7 @@ export async function executerQuotidien({ compte = "kairn", dryRun = true, maint
       }
     };
 
-    const parts = reduit ? null : await preparerBudget({ compte, q, maintenant, passages, dryRun, erreurs, log });
+    const { parts = null } = reduit ? {} : await preparerBudget({ compte, q, maintenant, passages, dryRun, erreurs, log });
     await poste("decouverte", () => executerDecouverte({ compte, dryRun, maintenant, log, parts, ...(reduit ? { limites: reduit, forcer: true } : {}) }));
     await poste("comptes_suivis", () => executerComptesSuivis({ compte, dryRun, maintenant, log, ...(reduit ? { seulement: reduit.suivis } : {}) }));
     const fiches = await poste("fiches", async () => {
@@ -228,11 +284,16 @@ export async function executerQuotidien({ compte = "kairn", dryRun = true, maint
       });
     }
 
-    const credit = creditTotal(await credits(compte).catch(() => []));
+    const soldes = await credits(compte).catch(() => []);
+    const credit = creditTotal(soldes);
     if (!reduit) await poste("hebdo", async () => {
       if (!semaineDue) { log("  déjà fait cette semaine."); return { lance: false }; }
       if (dryRun) { log("  dû : bilan de la veille et propositions de mots-clés, 0 $."); return {}; }
-      return executerHebdo({ compte, maintenant, passages: lirePassages(), credit, log });
+      const lus = soldes.filter((c) => c.reste != null && c.fin);
+      const aJour = lirePassages();
+      const budget = budgetAJour({ compte, maintenant, passages: aJour, credits: lus, q });
+      const besoin = budget.calcul ? bilanSemaine({ compte, maintenant, budget, passages: aJour, credits: lus }).besoin : null;
+      return executerHebdo({ compte, maintenant, passages: aJour, credit, besoin, log });
     });
     await poste("commit_fiches", async () => {
       const r = commiterFiches({ jour: jourDe(maintenant), pousser: q.commit_fiches.pousser, dryRun });
@@ -248,6 +309,11 @@ export async function executerQuotidien({ compte = "kairn", dryRun = true, maint
     const seuil = q.alerte_credit_usd;
     log(`\nCrédit Apify restant, toutes clés : ${credit == null ? "illisible" : `${credit.toFixed(2)} $`} (alerte sous ${seuil} $).`);
     const motifs = motifsAlerte({ credit, seuil, erreurs });
+    const depuis = new Date(maintenant.getTime() - 6 * JOUR);
+    const mesure = rythme({ passages: lirePassages(), depenses: [], evenements: [], depuis, maintenant });
+    const aVenir = mesure && alerteCredit({ cles: soldes.filter((c) => c.reste != null && c.fin), parJour: mesure.coutParJour, margeParCle: q.decouverte.adaptatif.marge_par_cle_usd, maintenant });
+    if (mesure) log(`Rythme des 7 derniers jours : ${mesure.coutParJour.toFixed(2)} $ par jour (${mesure.cout.toFixed(2)} $ sur ${mesure.jours} jours).`);
+    if (aVenir) motifs.push(aVenir);
     for (const m of motifs) log(`ALERTE : ${m}`);
     if (!dryRun) poserAlerte(motifs, { le, journal: journaux });
 

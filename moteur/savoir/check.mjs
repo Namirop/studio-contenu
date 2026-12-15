@@ -7,7 +7,8 @@
 //   5. un champ interdit (stats de nos posts, coûts, champs du registre) ;
 //   6. un lien interne mort ;
 //   7. un index qui diffère de celui qu'on régénère ;
-//   8. un fichier sans l'en-tête « généré », ou dont le corps ne correspond plus à son empreinte.
+//   8. un fichier sans l'en-tête « généré », ou dont le corps ne correspond plus à son empreinte ;
+//   9. un gagnant d'un de nos propres comptes.
 // Code de sortie 1 au moindre écart.
 //
 //   node savoir/check.mjs        (ou npm run savoir:check à la racine)
@@ -18,6 +19,7 @@ import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 
 import { RACINE_STUDIO, SAVOIR } from "../lib/chemins.mjs";
+import { nosComptes } from "../lib/compte.mjs";
 import { CHAMPS_INTERDITS, empreinte, lireFiche, schemaDe, sectionsDe } from "./fiche.mjs";
 import { construireIndex, listerFiches } from "./index.mjs";
 
@@ -59,6 +61,7 @@ export function verifier(racine = SAVOIR, racineStudio = RACINE_STUDIO) {
   const ecarts = [];
   const signaler = (chemin, ecart) => ecarts.push({ fichier: relative(racine, chemin), ecart });
   const cibles = ciblesConnues(racineStudio);
+  const nous = nosComptes(racineStudio);
   let fiches = [];
   try { fiches = listerFiches(racine); } catch (e) { signaler(racine, `lecture des fiches : ${e.message}`); return ecarts; }
 
@@ -79,6 +82,7 @@ export function verifier(racine = SAVOIR, racineStudio = RACINE_STUDIO) {
     }
     for (const s of sectionsDe(d)) if (!fiche.sections[s]) signaler(chemin, `section « ${s} » manquante ou vide (4)`);
     for (const c of champsInterdits(d)) signaler(chemin, `champ interdit : ${c} (5)`);
+    for (const c of [d, ...(d.contenus ?? [])]) if (nous.has(String(c.createur ?? "").replace(/^@/, "").toLowerCase())) signaler(chemin, `contenu de notre compte ${c.createur} (9)`);
     for (const l of liensMorts(fiche.corps, dirname(chemin))) signaler(chemin, `lien mort : ${l} (6)`);
   }
 

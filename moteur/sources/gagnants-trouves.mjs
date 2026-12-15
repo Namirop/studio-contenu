@@ -14,8 +14,10 @@ import { coutRun, lancerRun } from "../lib/apify.mjs";
 import { creerBudget, prixTranscription } from "../lib/budget-veille.mjs";
 import { BRUT_TIKTOK, RACINE_STUDIO } from "../lib/chemins.mjs";
 import { lireConfig } from "../lib/config-veille.mjs";
-import { depuisTiktok, tiktok } from "../lib/sources/tiktok.mjs";
+import { nosComptes } from "../lib/compte.mjs";
+import { actorCommentaires, depuisTiktok, tiktok } from "../lib/sources/tiktok.mjs";
 import { AUCUNE, AUTRE_LANGUE, INCERTAINE, trierParCible } from "../lib/tri-cibles.mjs";
+import { estExclu, lireVeilleCompte } from "../lib/veille-compte.mjs";
 import { mesurerVideo } from "../lib/video.mjs";
 import { ajouterReleveFiche, completerMatiere, fichesExistantes, incompletes, lireFile, mettreEnFile } from "../savoir/depuis-veille.mjs";
 import { STATUTS, STATUTS_GAGNANTS, plancherDe, statutsCreateur } from "./gagnants.mjs";
@@ -143,7 +145,8 @@ export async function releverCommentaires({ compte, gagnants, gestionnaire, plaf
   const budget = creerBudget(plafond);
   const config = lireConfig(join(RACINE_STUDIO, "moteur"), compte);
   config.tiktok.commentairesParVideo = nombre;
-  const parPost = await tiktok.commentaires({ gagnants: gagnants.map((g) => ({ representante: { id: g.id, lien: g.contenu.lien } })), config, cles: {}, budget, gestionnaire })
+  const { ordre, delai_max_min } = lireVeilleCompte(compte).quotidien.commentaires;
+  const parPost = await tiktok.commentaires({ gagnants: gagnants.map((g) => ({ representante: { id: g.id, lien: g.contenu.lien } })), config, cles: {}, budget, gestionnaire, ordre, delaiPremierMs: delai_max_min * 60_000 })
     .catch((e) => (console.error(`  commentaires : échec (${String(e.message).slice(0, 120)})`), new Map()));
   return { parId: Object.fromEntries([...parPost].map(([id, cs]) => [id, cs.map((c) => ({ texte: c.text, likes: c.diggCount }))])), cout: budget.total() };
 }
@@ -172,13 +175,16 @@ export async function regarderVideos({ compte, gagnants, gestionnaire, plafond }
   return { parId, cout: budget.total() };
 }
 
-const services = { fiches: fichesExistantes, file: lireFile, relever: ajouterReleveFiche, mettreEnFile, videos: regarderVideos, commentaires: releverCommentaires, incompletes, completerMatiere };
+const services = { nous: nosComptes, fiches: fichesExistantes, file: lireFile, relever: ajouterReleveFiche, mettreEnFile, videos: regarderVideos, commentaires: releverCommentaires, incompletes, completerMatiere };
 
 /**
  * Accueille des gagnants { id, createur, langue, cible, decouvert_par, le, jugement, contenu, transcription? }, sans
- * rien payer. Rend ceux qui n'avaient ni fiche ni place dans la file.
+ * rien payer. Un post d'un de nos comptes n'entre jamais dans la base partagée. Rend ceux qui n'avaient ni fiche ni place
+ * dans la file.
  */
 export async function accueillirGagnants(gagnants, s = services) {
+  const nous = s.nous?.() ?? new Map();
+  gagnants = gagnants.filter((g) => !estExclu(nous, g.createur));
   if (!gagnants.length) return [];
   const fiches = s.fiches();
   const file = s.file();
@@ -216,8 +222,8 @@ export async function completerFile({ compte, gestionnaire, plafond, nombre, pri
   return { completes: lot.length, enAttente: attente.length - lot.length, cout: vues.cout + paroles.cout };
 }
 
-/** Prix dont `completerFile` a besoin (moteur/config.json). */
-export function prixMatiere() {
+/** Prix dont `completerFile` a besoin (moteur/config.json) ; les commentaires au prix du premier actor de `ordre`. */
+export function prixMatiere(ordre) {
   const c = JSON.parse(readFileSync(join(RACINE_STUDIO, "moteur", "config.json"), "utf8")).couts;
-  return { commentaire: c.apifyTiktok.commentaire, apidojo: c.apifyTiktok.apidojo, sttUsdParHeure: c.groqUsdParHeure };
+  return { commentaire: actorCommentaires(ordre[0], c.apifyTiktok).prix, apidojo: c.apifyTiktok.apidojo, sttUsdParHeure: c.groqUsdParHeure };
 }

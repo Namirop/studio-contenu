@@ -81,7 +81,7 @@ déclaré dans `SOURCES` de `veille.mjs`.
 `node veille.mjs quotidien [--dry-run]` lance ce qui est dû, sous un plafond par poste (`veille.yaml`, `quotidien`) :
 
 - découverte (`sources/decouverte.mjs`) : sondes de mots-clés et de posts photo, tri par cible relu sur « aucune »
-  (`lib/tri-cibles.mjs`), base des créateurs (cibles prioritaires d'abord), re-relevés ; budget `docs/regles/couts.md` ;
+  (`lib/tri-cibles.mjs`), base des créateurs (cibles à tour de rôle), re-relevés ; budget `docs/regles/couts.md` ;
 - comptes suivis à leurs jours, puis promotion (`sources/comptes-suivis.mjs`) : proposés dans
   `banc/rapports/comptes-proposes.md` du compte, réponse dans `veille.yaml` (`comptes` ou `comptes_refuses`) ;
 - fiches (`moteur/savoir/depuis-veille.mjs`) : chaque gagnant entre dans `savoir/`, commité et poussé
@@ -236,9 +236,9 @@ npm run savoir:check                               # schéma, familles, cibles, 
 ## Registre des posts
 
 `comptes/<compte>/posts/` (suivi) : `registre.jsonl` (un post, ses étiquettes), `releves.jsonl` (un relevé de
-compteurs, jamais réécrit), `entonnoir.jsonl` (visites, essais, inscriptions par jour et par source).
-Seul `moteur/stats/registre.mjs` les écrit : schéma Zod, listes fermées de `compte.yaml` (canal, cible,
-cadre, famille de hook, variantes), écriture atomique, option `--a-blanc`.
+compteurs, jamais réécrit), `entonnoir.jsonl` (visites, essais, inscriptions par jour et par source),
+`apparitions.jsonl` (nos posts vus en recherche). Seul `moteur/stats/registre.mjs` les écrit : schéma Zod, listes
+fermées de `compte.yaml` (canal, cible, cadre, famille de hook, variantes), écriture atomique, option `--a-blanc`.
 
 ```bash
 npm run posts -- prevoir --canal tiktok-fr --cible langues --cadre 4-erreurs --hook-famille contradiction \

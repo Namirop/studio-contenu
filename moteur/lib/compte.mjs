@@ -1,10 +1,11 @@
 // moteur/lib/compte.mjs
 // Seul module qui lit comptes/<compte>/compte.yaml : marque, canaux, cibles, listes fermées du registre des posts,
 // plafonds. Le schéma refuse une config incohérente (canal dans une langue que la marque n'a pas, liste vide…).
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
-import { cheminsCompte } from "./chemins.mjs";
+import { RACINE_STUDIO, cheminsCompte } from "./chemins.mjs";
 
 const Langue = z.enum(["fr", "en"]);
 const ParLangue = z.object({ fr: z.string().min(1), en: z.string().min(1) });
@@ -106,6 +107,22 @@ export function lireCompte(compte = "kairn") {
     cache.set(compte, validerCompte(parse(readFileSync(chemin, "utf8")), `comptes/${compte}/compte.yaml`));
   }
   return cache.get(compte);
+}
+
+/**
+ * Nos propres comptes de plateforme, tous comptes du studio confondus : Map nom (sans @, en minuscules) → { compte, canal,
+ * plateforme }. Leurs stats n'entrent jamais dans la base de savoir partagée. Un canal sans nom (`compte: null`) n'y est pas.
+ */
+export function nosComptes(racine = RACINE_STUDIO) {
+  const out = new Map();
+  for (const d of readdirSync(join(racine, "comptes"), { withFileTypes: true }).filter((e) => e.isDirectory() && !e.name.startsWith("_"))) {
+    const f = join(racine, "comptes", d.name, "compte.yaml");
+    if (!existsSync(f)) continue;
+    for (const [canal, c] of Object.entries(parse(readFileSync(f, "utf8"))?.canaux ?? {})) {
+      if (c.compte) out.set(c.compte.replace(/^@/, "").toLowerCase(), { compte: d.name, canal, plateforme: c.plateforme });
+    }
+  }
+  return out;
 }
 
 /** Lien court du canal d'une plateforme dans une langue (ex. instagram + en → kairn.me/en/ig). */

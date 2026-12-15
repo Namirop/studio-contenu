@@ -121,7 +121,7 @@ tiktok:
     - "répétition espacée"
   # Mots-clés les plus productifs, avec leur propre volume par recherche.
   volumes_specifiques: {"apprendre l'anglais vocabulaire": 40, "méthode de révision": 40}
-  comptes: ["robin.stud", "farida_autrice", "appinglish", "hola_en_francais", "betheone00", "mrmalalenglish", "erina..smr", "tresor.english", "rass.ducation"]
+  comptes: ["robin.stud", "farida_autrice", "appinglish", "hola_en_francais", "betheone00", "mrmalalenglish", "erina..smr", "tresor.english", "rass.ducation", "raw.anglaise"]
   # Créateurs que la veille ne doit plus voir. Le bilan hebdomadaire en propose ; seul Romain en ajoute.
   createurs_exclus:
     - { createur: "sekoum33", motif: "parle bambara ou dioula sous des légendes françaises (14/12/2026)" }
@@ -201,16 +201,17 @@ quotidien:
     # Budget du jour calculé sur le crédit Apify restant (moteur/sources/budget-jour.mjs) : le crédit d'une clé se perd à
     # son renouvellement. `marge_par_cle_usd` : jamais budgété ; sur 10 clés, 5 $, le seuil d'alerte. `plafond_jour_usd` :
     # ce qu'un bug peut dépenser au pire en un passage. Le budget paie d'abord `socle`, puis les bases (avec
-    # `fiche_par_base_usd` de matière), puis d'autres sondes.
+    # `fiche_par_base_usd` de matière), puis d'autres sondes. Les cibles prioritaires sont jugées le jour même : leurs bases
+    # peuvent dépasser le rythme du crédit, jusqu'à ce plafond ; les autres cibles prennent ce qui reste au rythme.
     adaptatif:
       actif: false
       marge_par_cle_usd: 0.50
-      plafond_jour_usd: 2.00
+      plafond_jour_usd: 3.00
       fiche_par_base_usd: 0.03
-      # Mesuré le 13/12/2026 : 9 créateurs au-dessus du plancher pour 3 sondes.
-      createurs_par_sonde: 3
+      # Mesuré les 13 et 15/12/2026 : 21 créateurs au-dessus du plancher, sans base, pour 6 sondes.
+      createurs_par_sonde: 4
       socle: { sondes: 2, photos: 1 }
-      max_jour: { sondes: 8, photos: 4, bases: 12 }
+      max_jour: { sondes: 8, photos: 4, bases: 24 }
     resultats_par_sonde: 10
     candidats_max: 2
     # Base d'un créateur inconnu, gardée `base_validite_jours`. Trente contenus : à vingt, un tiers des créateurs reste en
@@ -237,6 +238,10 @@ quotidien:
     mise_en_veille: { sans_contenu_jours: 45, part_domaine_min: 0.3, sans_gagnant_jours: 90 }
   # Commentaires relevés par gagnant (0,0005 $ pièce) ; une fiche en cite trois, le bilan hebdomadaire en lit dix.
   commentaires_par_fiche: 15
+  # Actors, dans l'ordre d'essai : scrapeforge (0,0005 $ le commentaire) puis clockworks (0,00125 $) pour les posts restés
+  # sans commentaire. Le premier est coupé après `delai_max_min`. Mesuré du 10 au 15/12/2026 : scrapeforge met environ une
+  # minute par post et en laisse un sur quatre vide ; clockworks répond en moins d'une minute.
+  commentaires: { ordre: [scrapeforge, clockworks], delai_max_min: 5 }
   # Postes en pause : decouverte, comptes_suivis, fiches, promotion, pubs_meta, nos_posts, hebdo, commit_fiches.
   # Le passage réduit (`--reduit`) ignore les pauses.
   suspendus: []

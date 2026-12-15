@@ -53,6 +53,8 @@ test("accueil, gratuit : une fiche existante reçoit un relevé, un nouveau entr
   const s = { fiches: () => new Map([["9", "f9.md"]]), file: () => ({ 8: {} }), relever: (chemin) => vu.releves.push(chemin), mettreEnFile: async (l) => vu.file.push(...l) };
   const nouveaux = await accueillirGagnants([g("1"), g("1"), g("8"), g("9")], s);
   assert.deepEqual([nouveaux.map((x) => x.id), vu.releves, vu.file.map((x) => x.id)], [["1"], ["f9.md"], ["1"]]);
+  // Un post d'un de nos comptes n'y entre jamais.
+  assert.deepEqual(await accueillirGagnants([g("5", { createur: "Nous" })], { ...s, nous: () => new Map([["nous", {}]]) }), []);
 });
 
 test("matière payante : les plus anciens d'abord, sous le plafond ; le reste attend sans être perdu", async () => {

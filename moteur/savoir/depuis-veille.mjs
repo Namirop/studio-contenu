@@ -9,8 +9,8 @@
 //      (claude -p, 0 $). Un gagnant « incertaine » passe d'abord par un second tri, sur son contenu entier : c'est lui
 //      qui fait foi. Sans cible à l'arrivée, pas de fiche. Un échec laisse le gagnant en file ; après ESSAIS_MAX
 //      échecs il y reste, signalé, sans être retenté. Le gagnant d'une recette déjà décrite par assez de fiches rejoint
-//      sa fiche série (savoir/serie.mjs), sans déroulé. Un gagnant dont la transcription est inventée ou illisible
-//      (lib/matiere-douteuse.mjs) a une fiche marquée « matiere_douteuse », sans déroulé, hors de toute série.
+//      sa fiche série (même créateur, savoir/serie.mjs) ou recette (tous créateurs, savoir/recette.mjs), sans déroulé. Un gagnant dont la transcription est inventée ou illisible
+//      (lib/matiere-douteuse.mjs) a une fiche marquée « matiere_douteuse », sans déroulé, hors de tout regroupement.
 // Une fois la fiche écrite, toute sa matière est gardée dans donnees/brut/tiktok/matieres/<id>.json : savoir/refaire.mjs
 // la réécrit quand une consigne change, sans rien repayer.
 
@@ -32,9 +32,10 @@ import { chargerJeuClasse, regrouper, statuerTous, tableauFamilles } from "../ou
 import { lireCriteres, plancherDe } from "../sources/gagnants.mjs";
 import { ecrireAtomique, ecrireContenu, ecrireSerie } from "./ecrire.mjs";
 import { REGLES_LECTURE, consigneMecanique, enrichirDeroule, marqueDe, mecaniqueMarkdown, schemaMecanique } from "./enrichir.mjs";
-import { lireFiche, rendreCorps } from "./fiche.mjs";
+import { lireFiche, regroupePlusieurs, rendreCorps } from "./fiche.mjs";
 import { NON_COLLECTE, donneesContenu, parolesACiter, sectionsContenu } from "./importer.mjs";
 import { ecrireIndex, listerFiches } from "./index.mjs";
+import { ajouterALaRecette, recettePour, releverDansRecette } from "./recette.mjs";
 import { ajouterALaSerie, releverDansSerie, seriePour } from "./serie.mjs";
 
 export const FICHIER_FILE = join(BRUT_TIKTOK, "fiches-en-attente.json");
@@ -231,9 +232,9 @@ function garderPlans(id, plans, dossier) {
 
 const sansPrefixe = (id) => id.replace(/^tiktok-/, "");
 
-/** Ids (sans préfixe) des contenus qui ont déjà une fiche ou une ligne dans une série, avec le chemin de la fiche. */
+/** Ids (sans préfixe) des contenus qui ont déjà une fiche ou une ligne dans une série ou une recette, avec le chemin de la fiche. */
 export const fichesExistantes = (racine = SAVOIR) => new Map(listerFiches(racine)
-  .flatMap(({ chemin, donnees: d }) => (d.type === "serie" ? d.contenus : [d]).map((c) => [sansPrefixe(c.id), chemin])));
+  .flatMap(({ chemin, donnees: d }) => (regroupePlusieurs(d) ? d.contenus : [d]).map((c) => [sansPrefixe(c.id), chemin])));
 
 /**
  * Met des gagnants en file. `gagnants` : [{ id, createur, langue, cible, decouvert_par, le, jugement, contenu,
@@ -270,12 +271,12 @@ export function completerMatiere(id, { transcription = null, plans = [], langue_
   ecrireFile(file, fichier);
 }
 
-/** Ajoute un relevé à une fiche existante, sans toucher à son corps ni à ses étiquettes, ou à sa ligne dans une série. */
+/** Ajoute un relevé à une fiche existante, sans toucher à son corps ni à ses étiquettes, ou à sa ligne dans une série ou une recette. */
 export function ajouterReleveFiche(chemin, contenu, le, racine = SAVOIR) {
   const f = lireFiche(readFileSync(chemin, "utf8"));
   const m = contenu.metriques;
   const releve = { le: le.slice(0, 10), vues: m.vues, likes: m.likes, partages: m.partages, enregistrements: m.enregistrements, abonnes: m.abonnes ?? null };
-  if (f.donnees.type === "serie") return ecrireSerie(releverDansSerie(f.donnees, `tiktok-${contenu.id}`, releve), racine);
+  if (regroupePlusieurs(f.donnees)) return ecrireSerie((f.donnees.type === "recette" ? releverDansRecette : releverDansSerie)(f.donnees, `tiktok-${contenu.id}`, releve), racine);
   return ecrireContenu({ donnees: { ...f.donnees, releves: [releve] }, corps: f.corps }, racine);
 }
 
@@ -329,7 +330,7 @@ export function garderMatiere({ essais: _e, erreur: _r, complet: _c, ...m }, dos
 }
 
 /**
- * Écrit une fiche par gagnant complet en file, ou l'ajoute à la série de sa recette, puis régénère les index.
+ * Écrit une fiche par gagnant complet en file, ou l'ajoute à sa série ou à sa recette, puis régénère les index.
  * `echeance` (ms) arrête la boucle à l'heure dite : le reste attend. Rend { ecrites, enSerie, echecs, ecartes, resolus,
  * enAttente } : `resolus` sont les gagnants « incertaine » à qui le second tri a donné une cible, `ecartes` ceux qui
  * n'en ont pas. `appel` : canal simulé en test, comme les racines et les données de grille.
@@ -375,10 +376,12 @@ export async function ecrireFichesEnAttente({ compte = "kairn", log = console.lo
       }
       const rediger = (deroule) => { const f = ficheDepuisMatiere({ matiere: m, classement: m.classement, deroule, grille, familles }); f.donnees.domaine = domaine; return f; };
       const { donnees } = rediger(null);
-      const serie = m.matiere_douteuse ? null : seriePour(donnees, listerFiches(racine));
+      const presentes = m.matiere_douteuse ? [] : listerFiches(racine);
+      const serie = m.matiere_douteuse ? null : seriePour(donnees, presentes);
+      const recette = m.matiere_douteuse || serie ? null : recettePour(donnees, presentes);
       let bilan;
-      if (serie) {
-        const s = ajouterALaSerie(serie, donnees);
+      if (serie || recette) {
+        const s = serie ? ajouterALaSerie(serie, donnees) : ajouterALaRecette(recette, donnees);
         enSerie.push(ecrireSerie(s, racine));
         bilan = `ajouté à ${s.donnees.id}`;
       } else {

@@ -69,6 +69,12 @@ export const SchemaContenu = z.strictObject({
   empreinte: z.string().regex(/^[0-9a-f]{16}$/),
 });
 
+/** Un gagnant réduit à une ligne dans une fiche qui en regroupe plusieurs. */
+const regroupe = {
+  id: idContenu, url: z.url(), format: z.enum(["video", "carrousel"]), publie_le: date, vu_le: date, gagnant,
+  releves: z.array(releve).min(1), hook: z.string().nullable(), couverture: z.string().nullable(),
+};
+
 /** Fiche « série » : les gagnants d'une recette déjà décrite par assez de fiches détaillées (savoir/serie.mjs). */
 export const SchemaSerie = z.strictObject({
   type: z.literal("serie"),
@@ -83,16 +89,32 @@ export const SchemaSerie = z.strictObject({
   patterns: z.strictObject({ hook: z.string().nullable(), structure: z.string().nullable() }),
   etiquettes: z.strictObject({ hook: z.string(), structure: z.string() }),
   fiches: z.array(idContenu).min(1),
-  contenus: z.array(z.strictObject({
-    id: idContenu, url: z.url(), format: z.enum(["video", "carrousel"]), publie_le: date, vu_le: date, gagnant,
-    releves: z.array(releve).min(1), hook: z.string().nullable(), couverture: z.string().nullable(),
-  })).min(1),
+  contenus: z.array(z.strictObject(regroupe)).min(1),
+  empreinte: z.string().regex(/^[0-9a-f]{16}$/),
+});
+
+/** Fiche « recette » : les gagnants, tous créateurs confondus, d'une recette très reprise (savoir/recette.mjs). */
+export const SchemaRecette = z.strictObject({
+  type: z.literal("recette"),
+  id: z.string().regex(/^recette-[a-z0-9-]+$/),
+  plateforme: z.enum(["tiktok", "instagram"]),
+  langue: z.string().regex(/^[a-z]{2}$/),
+  domaine: z.string().min(1),
+  cible: z.string().min(1),
+  publie_le: date,
+  vu_le: date,
+  patterns: z.strictObject({ hook: z.string().nullable(), structure: z.string().nullable() }),
+  etiquettes: z.strictObject({ hook: z.string(), structure: z.string() }),
+  fiches: z.array(idContenu).min(1),
+  contenus: z.array(z.strictObject({ ...regroupe, createur: z.string().min(1) })).min(1),
   empreinte: z.string().regex(/^[0-9a-f]{16}$/),
 });
 
 /** Schéma et sections obligatoires d'une fiche, selon son type. */
-export const schemaDe = (donnees) => (donnees?.type === "serie" ? SchemaSerie : SchemaContenu);
-export const sectionsDe = (donnees) => (donnees?.type === "serie" ? SECTIONS_SERIE : SECTIONS_CONTENU);
+export const schemaDe = (donnees) => ({ serie: SchemaSerie, recette: SchemaRecette })[donnees?.type] ?? SchemaContenu;
+/** La fiche regroupe-t-elle plusieurs gagnants (série d'un créateur, recette commune) ? */
+export const regroupePlusieurs = (donnees) => ["serie", "recette"].includes(donnees?.type);
+export const sectionsDe = (donnees) => (regroupePlusieurs(donnees) ? SECTIONS_SERIE : SECTIONS_CONTENU);
 
 /** Empreinte du corps (16 premiers caractères du SHA-256, fins de ligne normalisées). */
 export const empreinte = (corps) => createHash("sha256").update(corps.replace(/\r\n/g, "\n").trim()).digest("hex").slice(0, 16);

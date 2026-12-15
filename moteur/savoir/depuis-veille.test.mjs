@@ -12,6 +12,7 @@ import { ecrireContenu, marquerDouteuse } from "./ecrire.mjs";
 import { lireFiche } from "./fiche.mjs";
 import { listerFiches } from "./index.mjs";
 import { rafraichirNiveaux } from "./niveaux.mjs";
+import { FICHES_PAR_RECETTE_COMMUNE, effetPlafond } from "./recette.mjs";
 import { prevoirSeries, regrouper } from "./regrouper.mjs";
 import { aConfirmer, cibleSerie, ciblesApresTri, refaireFiches } from "./refaire.mjs";
 
@@ -186,6 +187,35 @@ function atelier() {
   const gagner = async (id, x = {}) => { await mettreEnFile([gagnant({ id, contenu: contenu({ id, lien: `https://www.tiktok.com/@prof/video/${id}` }), ...x })], { ...o, lire: reponse(VTT) }); return ecrireFichesEnAttente(base); };
   return { d, base, appels, etat, racine, gagner };
 }
+
+test("recette commune : au-delà du plafond, tous créateurs confondus, un gagnant n'ajoute qu'une ligne", async () => {
+  const a = atelier();
+  const N = FICHES_PAR_RECETTE_COMMUNE;
+  for (let i = 1; i <= N; i++) assert.equal((await a.gagner(String(i), { createur: `c${i}` })).ecrites.length, 1);
+  const r = await a.gagner("100", { createur: "nouveau" });
+  assert.deepEqual([r.ecrites.length, r.enSerie.length, a.appels.deroule], [0, 1, N], JSON.stringify(r.echecs));
+  const f = lireFiche(readFileSync(r.enSerie[0], "utf8"));
+  assert.deepEqual([f.donnees.type, f.donnees.fiches.length, f.donnees.contenus.map((c) => [c.id, c.createur])], ["recette", N, [["tiktok-100", "nouveau"]]]);
+  assert.match(f.corps, /\| nouveau \| portée \| ×9,0 \| 90 000 \|/);
+  assert.match(readFileSync(join(a.racine, "domaines", "apprentissage", "etudiants", "index.md"), "utf8"), /1 créateurs? \| recette de 1 \| ×9,0/);
+  // La même recette dans une autre langue ou une autre cible, et une autre recette, gardent leur fiche complète.
+  assert.equal((await a.gagner("101", { createur: "d1", cible: "langues" })).ecrites.length, 1);
+  assert.equal((await a.gagner("102", { createur: "d2", langue: "en" })).ecrites.length, 1);
+  a.etat.classement = { ...classement, structure: "autre" };
+  assert.equal((await a.gagner("103", { createur: "d3" })).ecrites.length, 1);
+  a.etat.classement = classement;
+  assert.equal((await a.gagner("104", { createur: "nouveau" })).enSerie[0], r.enSerie[0]);
+  // Revu plus tard : ses chiffres se mettent à jour dans la fiche recette.
+  const chemin = fichesExistantes(a.racine).get("100");
+  assert.equal(chemin, r.enSerie[0]);
+  ajouterReleveFiche(chemin, contenu({ id: "100", metriques: { ...contenu().metriques, vues: 120000 } }), "2026-12-18T07:00:00.000Z", a.racine);
+  const revue = lireFiche(readFileSync(chemin, "utf8")).donnees;
+  assert.deepEqual(revue.contenus.map((c) => c.releves.map((x) => x.vues)), [[90000, 120000], [90000]]);
+  cpSync(join(RACINE_STUDIO, "savoir", "domaines", "apprentissage", "grille.yaml"), join(a.racine, "domaines", "apprentissage", "grille.yaml"));
+  assert.deepEqual(verifier(a.racine).filter((e) => !/famille de/.test(e.ecart)), []);
+  const effet = effetPlafond(listerFiches(a.racine).map((x) => x.donnees), 5);
+  assert.deepEqual([effet[0].completes, effet[0].enTrop, effet[0].createurs], [N, N - 5, N]);
+});
 
 test("série : le troisième gagnant d'une même recette rejoint une fiche série, sans déroulé", async () => {
   const a = atelier();

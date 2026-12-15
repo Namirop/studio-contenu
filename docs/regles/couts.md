@@ -32,13 +32,28 @@ remplace, quand il est actif, le plafond fixe de la découverte par un budget du
 
 - chaque clé garde une marge et réserve sa part des postes fixes (nos posts, comptes suivis, pubs Meta) jusqu'à son
   renouvellement ; le reste se répartit sur ses jours restants ;
-- la somme, sous un plafond par jour, paie un socle de sondes, puis les bases des créateurs en attente, puis d'autres
+- la somme est le rythme du jour : elle paie un socle de sondes, puis les bases des créateurs en attente, puis d'autres
   sondes et recherches de photos ;
+- les créateurs des cibles prioritaires (`compte.yaml` : en test, ou `priorite_veille`) sont jugés le jour même : leurs
+  bases peuvent dépasser le rythme jusqu'à `plafond_jour_usd`, sans toucher à la marge ni aux postes fixes. Les autres
+  cibles prennent ce qui reste au rythme ;
 - le budget d'un jour est fixé à son premier passage (`donnees/journaux/budgets.jsonl`) ; les runs partent sur la clé
   qui se renouvelle le plus tôt ;
 - une clé illisible, ou sans date de renouvellement, remet le réglage fixe et pose une alerte.
 
-`node veille.mjs quotidien --dry-run` affiche le calcul complet, même quand il est inactif.
+`node veille.mjs quotidien --dry-run` affiche le calcul complet, même quand il est inactif : candidats arrivés, jugés,
+en attente et expirés par cible (`moteur/sources/candidats.mjs`), bases par cible, clés à 5 $ à ajouter pour juger
+tout le monde. `node veille.mjs point --depuis AAAA-MM-JJ` donne les moyennes par jour d'une période, gratuitement.
+
+Alerte sur le Bureau quand, au rythme des 7 derniers jours, le crédit passerait sous la marge avant le prochain
+renouvellement d'une clé : date prévue et clés à ajouter (`alerteCredit`, `moteur/lib/budget-adaptatif.mjs`).
+
+## Commentaires des gagnants
+
+Deux actors, dans l'ordre de `quotidien.commentaires` (`veille.yaml`) : le premier est coupé après `delai_max_min`, ses
+résultats gardés, et le second prend les posts restés sans commentaire. Budget court : moins de commentaires par post,
+jamais moins de trois. Sans commentaire, une fiche perd sa section « Paroles de spectateurs » et le bilan hebdomadaire
+des mots pour ses propositions ; jugement, déroulé et classement n'en dépendent pas.
 
 ## Modèles
 

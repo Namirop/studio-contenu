@@ -4,7 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { createursExclus, estExclu, fusionnerConfig, lireVeilleCompte, sansExclus } from "./veille-compte.mjs";
+import { lireCompte, nosComptes } from "./compte.mjs";
+import { createursExclus, estExclu, fusionnerConfig, horsCollecte, lireVeilleCompte, sansExclus } from "./veille-compte.mjs";
 import { lireConfig } from "./config-veille.mjs";
 import { RACINE_STUDIO } from "./chemins.mjs";
 
@@ -47,4 +48,13 @@ test("créateurs exclus : reconnus avec ou sans @, sans casse, et retirés des c
   const config = { niche: 1, pilote: { createurs: ["a", "bambara.pro", "b"], comptesExclus: ["b"] } };
   assert.deepEqual(sansExclus(config, veille), { niche: 1, pilote: { createurs: ["a", "bambara.pro", "b"], comptesExclus: ["b", "bambara.pro"] } });
   assert.deepEqual(config.pilote.comptesExclus, ["b"]);
+});
+
+test("nos comptes : lus dans compte.yaml, hors de toute collecte ; un canal sans nom n'y est pas", () => {
+  const nous = nosComptes();
+  const canaux = Object.values(lireCompte("kairn").canaux).filter((c) => c.compte);
+  assert.equal(nous.size, new Set(canaux.map((c) => c.compte.toLowerCase())).size);
+  const hors = horsCollecte({ tiktok: { createurs_exclus: [{ createur: "Autre", motif: "x" }] } });
+  for (const c of canaux) assert.equal(estExclu(hors, c.compte), true);
+  assert.deepEqual([estExclu(hors, "@autre"), estExclu(hors, "@inconnu")], [true, false]);
 });

@@ -18,6 +18,7 @@
 //   node veille.mjs quotidien        ce qui est dû ce jour (sources/quotidien.mjs) ; options :
 //     --dry-run [--date AAAA-MM-JJ]  plan et coût, au besoin pour un autre jour
 //     --essai                        dry-run, un appel claude -p et un push à blanc : éprouve la tâche planifiée
+//   node veille.mjs point --depuis AAAA-MM-JJ   moyennes par jour et clés Apify à ajouter, gratuit
 //     --reduit [--sondes 2] [--photos 1] [--bases 1] [--suivis nom,nom]  passage surveillé, même ce qui n'est pas dû
 
 import { mkdirSync } from "node:fs";
@@ -74,6 +75,15 @@ if (process.argv[2] === "quotidien") {
   const reduit = v.reduit ? { sondes: Number(v.sondes), photos: Number(v.photos), bases: Number(v.bases), suivis: v.suivis.split(",").map((x) => x.trim()).filter(Boolean) } : null;
   const r = v.essai ? await essayerQuotidien({ compte: v.compte }) : await executerQuotidien({ compte: v.compte, dryRun: v["dry-run"], maintenant, reduit });
   await quitter(r.erreurs.length ? 1 : 0);
+}
+
+// Sous-commande « point » : moyennes par jour depuis une date et clés Apify à ajouter, gratuit, rien n'est écrit.
+if (process.argv[2] === "point") {
+  const { values: v } = parseArgs({ args: process.argv.slice(3), options: { depuis: { type: "string" }, compte: { type: "string", default: PROJET_DEFAUT } } });
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v.depuis ?? "")) throw new Error("--depuis AAAA-MM-JJ attendu");
+  const { pointVeille } = await import("./sources/quotidien.mjs");
+  for (const l of await pointVeille({ compte: v.compte, depuis: v.depuis })) console.log(l);
+  await quitter(0);
 }
 
 async function lancerScripts(racineVeille, args) {

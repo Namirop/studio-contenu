@@ -31,6 +31,13 @@ const ACTORS = {
 };
 // clockworks refuse un plafond de run sous 0,50 $ : c'est une borne, la facture reste à la vidéo.
 const PLAFOND_MIN_CLOCKWORKS = 0.5;
+/** Une fiche cite trois paroles : en dessous, un relevé de commentaires ne vaut pas son run. */
+const COMMENTAIRES_MIN = 3;
+/** Actor de commentaires par nom : son identifiant, son prix au commentaire, son plafond de run le plus bas. */
+export const actorCommentaires = (nom, prix) => ({
+  scrapeforge: { actor: ACTORS.commentaires, prix: prix.commentaire, plafondMin: 0.05 },
+  clockworks: { actor: ACTORS.commentairesSecours, prix: prix.commentaireSecours, plafondMin: PLAFOND_MIN_CLOCKWORKS },
+})[nom];
 const JOUR_MS = 86_400_000;
 /** Un hashtag ou un profil se demande borné dans le temps, ce que clockworks facture en plus ; une recherche, non. */
 const prixParResultat = (p, type) => p.parVideo + (["hashtag", "compte"].includes(type) ? p.filtreDate ?? 0 : 0);
@@ -412,56 +419,47 @@ export const tiktok = {
    * commentaire). Les deux partagent le même schéma d'entrée ; la sortie est ramenée à la forme
    * commune par `depuisCommentaire`.
    */
-  async commentaires({ gagnants, config, cles, budget, gestionnaire, tailleLot = 15 }) {
+  async commentaires({ gagnants, config, cles, budget, gestionnaire, tailleLot = 15, ordre = ["scrapeforge", "clockworks"], delaiPremierMs = null }) {
     const n = config.tiktok.commentairesParVideo;
-    // Multi-clés (comme les vidéos) : clé courante de l'ordre (clé 5 en tête) + bascule auto sur quota
-    // épuisé (402), sinon la seule cles.apify. Évite de buter sur une clé de base déjà à sec.
+    // Multi-clés (comme les vidéos) : clé courante de l'ordre + bascule auto sur quota épuisé (402), sinon la seule
+    // cles.apify. Évite de buter sur une clé de base déjà à sec.
     const token = gestionnaire ? gestionnaire.courante()?.token : cles?.apify;
     if (!gagnants.length || !token) return new Map();
-    const prix = config.couts.apifyTiktok;
     const garder = (i) => Boolean((i.commentId ?? i.cid) && i.text);
     // Lots : scrapeforge plafonne le nb de posts traités par run (mesuré le 30/09 : ~26 posts sur 190
-    // en un seul run, le reste rendu vide). On découpe en lots, échec de lot VISIBLE, puis secours
-    // clockworks sur les posts encore sans commentaire (comme la résolution vidéo).
+    // en un seul run, le reste rendu vide).
     const enLots = (arr) => { const o = []; for (let i = 0; i < arr.length; i += tailleLot) o.push(arr.slice(i, i + tailleLot)); return o; };
     const items = [];
+    let manquants = gagnants;
 
-    for (const [i, groupe] of enLots(gagnants).entries()) {
-      const coutLot = groupe.length * n * prix.commentaire;
-      if (!budget.peut(coutLot)) { console.error(`[commentaires] budget insuffisant, arrêt au lot ${i + 1}.`); break; }
-      try {
-        const run = await lancerRun({
-          token, gestionnaire, actor: ACTORS.commentaires, garder,
-          entree: { postURLs: groupe.map((g) => g.representante.lien), commentsPerPost: n, maxRepliesPerComment: 0 },
-          maxItems: groupe.length * n, plafondUsd: Math.max(0.05, coutLot * 1.5),
-        });
-        items.push(...run.items);
-        budget.ajouter("apify", run.items.length * prix.commentaire);
-      } catch (e) {
-        console.error(`[commentaires] lot ${i + 1} en échec : ${(e.message ?? "").slice(0, 200)}`);
-      }
-    }
-
-    // Secours clockworks pour les posts qui n'ont toujours aucun commentaire (par lots aussi).
-    const vus = new Set(items.map((it) => String(depuisCommentaire(it).videoId)));
-    const manquants = gagnants.filter((g) => !vus.has(String(g.representante.id)));
-    if (manquants.length) {
-      console.error(`[commentaires] ${manquants.length}/${gagnants.length} posts sans commentaire après scrapeforge → secours clockworks.`);
+    // Chaque actor ne reçoit que les posts encore sans commentaire. Le premier est coupé après `delaiPremierMs`, tous
+    // ses lots compris : ce qu'il a déjà rendu est gardé, le reste passe au suivant.
+    for (const [rang, nom] of ordre.entries()) {
+      if (!manquants.length) break;
+      const { actor, prix, plafondMin } = actorCommentaires(nom, config.couts.apifyTiktok);
+      if (rang) console.error(`[commentaires] ${manquants.length}/${gagnants.length} posts sans commentaire → secours ${nom}.`);
+      const fin = rang === 0 && delaiPremierMs != null ? Date.now() + delaiPremierMs : null;
       for (const [i, groupe] of enLots(manquants).entries()) {
-        const coutLot = groupe.length * n * prix.commentaireSecours;
-        if (!budget.peut(coutLot)) break;
+        if (fin != null && Date.now() >= fin) break;
+        // Budget court : moins de commentaires par post plutôt que des posts sans aucun.
+        const parPost = Math.min(n, Math.floor((budget.reste() + 1e-9) / (groupe.length * prix)));
+        if (parPost < Math.min(n, COMMENTAIRES_MIN)) { console.error(`[commentaires] ${nom} : budget insuffisant (${budget.reste().toFixed(3)} $), ${manquants.length - i * tailleLot} posts restent sans commentaire.`); break; }
+        const max = groupe.length * parPost;
         try {
           const run = await lancerRun({
-            token, gestionnaire, actor: ACTORS.commentairesSecours, garder,
-            entree: { postURLs: groupe.map((g) => g.representante.lien), commentsPerPost: n, maxRepliesPerComment: 0 },
-            maxItems: groupe.length * n, plafondUsd: Math.max(PLAFOND_MIN_CLOCKWORKS, coutLot),
+            token, gestionnaire, actor, garder,
+            entree: { postURLs: groupe.map((g) => g.representante.lien), commentsPerPost: parPost, maxRepliesPerComment: 0 },
+            maxItems: max, plafondUsd: Math.max(plafondMin, max * prix), couperMs: fin == null ? null : Math.max(0, fin - Date.now()),
           });
           items.push(...run.items);
-          budget.ajouter("apify", run.items.length * prix.commentaireSecours);
+          budget.ajouter("apify", run.items.length * prix);
+          if (run.coupe) console.error(`[commentaires] ${nom} coupé après ${Math.round(delaiPremierMs / 60_000)} min : ${run.items.length} commentaires gardés.`);
         } catch (e) {
-          console.error(`[commentaires secours] lot ${i + 1} en échec : ${(e.message ?? "").slice(0, 150)}`);
+          console.error(`[commentaires] ${nom}, lot ${i + 1} en échec : ${(e.message ?? "").slice(0, 200)}`);
         }
       }
+      const servis = new Set(items.map((it) => String(depuisCommentaire(it).videoId)));
+      manquants = gagnants.filter((g) => !servis.has(String(g.representante.id)));
     }
 
     const normalises = items.map(depuisCommentaire);

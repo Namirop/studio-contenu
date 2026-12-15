@@ -9,6 +9,7 @@ import { parse } from "yaml";
 import { z } from "zod";
 
 import { cheminsCompte } from "./chemins.mjs";
+import { nosComptes } from "./compte.mjs";
 
 const Pays = z.string().regex(/^[A-Z]{2}$/);
 const Texte = z.string().min(1);
@@ -68,6 +69,8 @@ export const SchemaVeilleCompte = z.object({
     }),
     // Commentaires relevés par gagnant ; postes en pause ; durée maximale d'un passage, en minutes.
     commentaires_par_fiche: Entier,
+    // Actors de commentaires, dans l'ordre d'essai ; le premier est coupé après `delai_max_min` et le suivant prend le relais.
+    commentaires: z.strictObject({ ordre: z.array(z.enum(["scrapeforge", "clockworks"])).min(1), delai_max_min: Entier }),
     suspendus: z.array(z.enum(["decouverte", "comptes_suivis", "fiches", "promotion", "pubs_meta", "nos_posts", "hebdo", "commit_fiches"])).default([]),
     duree_max_min: Entier,
     commit_fiches: z.strictObject({ pousser: z.boolean() }),
@@ -86,6 +89,9 @@ export function lireVeilleCompte(compte, chemin = cheminsCompte(compte).veille) 
 
 /** Créateurs exclus, en minuscules : Set. Pur. */
 export const createursExclus = (veille) => new Set(veille.tiktok.createurs_exclus.map((x) => x.createur.toLowerCase()));
+
+/** Créateurs dont rien ne se collecte, ne se juge ni n'entre dans la base : les exclus de la veille et nos propres comptes. */
+export const horsCollecte = (veille, nous = nosComptes()) => new Set([...createursExclus(veille), ...nous.keys()]);
 
 /** Le contenu vient-il d'un créateur exclu ? `annonceur` : « @nom ». Pur. */
 export const estExclu = (exclus, annonceur) => exclus.has(String(annonceur ?? "").replace(/^@/, "").toLowerCase());

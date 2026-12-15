@@ -5,7 +5,7 @@
 //     recherche, requête inconnue et non exclue, mots réellement employés dans la matière. Elles entrent comme
 //     « candidats » (comptes/<compte>/banc/mots-cles-proposes.yaml) et la découverte les sonde ;
 //   - bilan de la veille : comptes/<compte>/banc/rapports/bilan-veille-<AAAA>-S<SS>.md (dépenses, gagnants, fiches,
-//     mots-clés, dont ceux sans gagnant depuis 14 jours, comptes proposés, crédit Apify). Écrit par le code seul.
+//     mots-clés, dont ceux sans gagnant depuis 14 jours, comptes proposés, crédit Apify, candidats et matière par cible, apparitions de nos posts). Écrit par le code seul.
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -15,12 +15,14 @@ import { RACINE_STUDIO, cheminsBanc } from "../lib/chemins.mjs";
 import { ciblesPrioritaires, lireCompte } from "../lib/compte.mjs";
 import { appelerTache, bilanTaches, lireAppels } from "../lib/modeles.mjs";
 import { AUCUNE, lireTris } from "../lib/tri-cibles.mjs";
-import { createursExclus, lireVeilleCompte } from "../lib/veille-compte.mjs";
+import { horsCollecte, lireVeilleCompte } from "../lib/veille-compte.mjs";
 import { createursAExclure } from "../lib/langue-parlee.mjs";
 import { lireFile, lireGagnants } from "../savoir/depuis-veille.mjs";
 import { listerFiches } from "../savoir/index.mjs";
+import { lireApparitions } from "../stats/registre.mjs";
 import { lireComptes } from "./comptes-suivis.mjs";
-import { etatDuCompte } from "./decouverte.mjs";
+import { bilanCandidats, lireCandidats } from "./candidats.mjs";
+import { etatDuCompte, fileDesBases } from "./decouverte.mjs";
 
 const JOUR = 86_400_000;
 
@@ -103,11 +105,27 @@ export function ajouterPropositions(fichier, retenues, le) {
   return out;
 }
 
-const nomMot = (m) => `${m.type === "hashtag" ? "#" : ""}${m.requete}${m.type === "photo" ? " (photos)" : ""}`;
+/** Fiches complètes, lignes de recette et lignes de série de chaque cible, depuis `depuis` (AAAA-MM-JJ) et en tout. Pur. */
+export function matiereParCible(donnees, cible, depuis) {
+  const ds = donnees.filter((d) => d.cible === cible);
+  const compter = (l) => ({ semaine: l.filter((x) => x.vu_le >= depuis).length, total: l.length });
+  const lignes = (type) => compter(ds.filter((d) => d.type === type).flatMap((d) => d.contenus));
+  return { fiches: compter(ds.filter((d) => d.type === "contenu")), recettes: lignes("recette"), series: lignes("serie") };
+}
+
 const usd = (x) => `${x.toFixed(2).replace(".", ",")} $`;
 
+/** Clés Apify qu'il faudrait pour ne plus rien laisser expirer. `besoin` : besoinPourTout (sources/candidats.mjs). Pur. */
+export function phraseBesoin(besoin) {
+  if (!besoin) return "Clés Apify pour juger tout le monde : pas encore mesurable.";
+  const cles = besoin.cles == null ? "plus de 60 clés à 5 $" : besoin.cles ? `${besoin.cles} clé${besoin.cles > 1 ? "s" : ""} à 5 $ de plus` : "aucune clé de plus";
+  return `Pour juger tous les candidats pendant 30 jours : ${usd(besoin.parJour)} par jour, soit ${cles}${besoin.sousMargeLe ? ` (sans elles, crédit sous la marge le ${besoin.sousMargeLe})` : ""}. Ensuite, sans crédit bonus : ${besoin.clesRegime ? `${besoin.clesRegime} clé${besoin.clesRegime > 1 ? "s" : ""} de plus en tout` : "aucune"}.`;
+}
+
+const nomMot = (m) => `${m.type === "hashtag" ? "#" : ""}${m.requete}${m.type === "photo" ? " (photos)" : ""}`;
+
 /** Bilan hebdomadaire en Markdown. */
-export function bilanMarkdown({ compte, maintenant, passages, gagnants, etat, sansGagnant, sansGagnantJours, proposes, enFile, comptes, credit, cibles, modeles = [], aRevoir = [], secondAvis = null, aExclure = [] }) {
+export function bilanMarkdown({ compte, maintenant, passages, gagnants, etat, sansGagnant, sansGagnantJours, proposes, enFile, comptes, credit, cibles, modeles = [], aRevoir = [], secondAvis = null, aExclure = [], parCible = [], besoin = null, apparitions = [] }) {
   const L = ["---", "role: Bilan hebdomadaire de la veille (écrit par moteur/sources/hebdo.mjs ; ne pas modifier à la main).", "---", "", `# Veille ${compte} — semaine ${semaineIso(maintenant)}`, "", `Sur les 7 jours qui finissent le ${maintenant.toISOString().slice(0, 10)}.`, ""];
   L.push("## Dépenses", "", "| Poste | Passages | Coût | Erreurs |", "|---|--:|--:|--:|");
   const postes = [...Map.groupBy(passages.filter((p) => !["fiches", "promotion", "hebdo", "commit_fiches", "facture"].includes(p.poste)), (p) => p.poste)];
@@ -122,6 +140,20 @@ export function bilanMarkdown({ compte, maintenant, passages, gagnants, etat, sa
     const total = (k) => modeles.reduce((t, m) => t + m[k], 0);
     for (const m of modeles) L.push(ligne(m));
     L.push(`| **Total** | | | ${total("appels")} | ${total("echecs")} | ${Math.round(total("duree_s") / 60)} min | ${usd(total("catalogue"))} | ${usd(total("projection"))} | ${usd(total("paye"))} |`, "");
+  }
+  if (parCible.length) {
+    L.push("## Par cible", "", "Candidats : créateurs trouvés au-dessus du plancher, sans base encore valide. Fiches et lignes : la semaine, puis le total.", "");
+    L.push("| Cible | Arrivés | Jugés | Bases payées | En attente | Expirés | Fiches complètes | Lignes de recette | Lignes de série |", "|---|--:|--:|--:|--:|--:|--:|--:|--:|");
+    const deux = (x) => `${x.semaine} / ${x.total}`;
+    for (const c of parCible) L.push(`| ${c.cible} | ${c.arrives} | ${c.juges} | ${c.payes} | ${c.attente} | ${c.expires} | ${deux(c.fiches)} | ${deux(c.recettes)} | ${deux(c.series)} |`);
+    L.push("", phraseBesoin(besoin), "");
+  }
+  L.push("## Nos posts dans la découverte", "");
+  if (!apparitions.length) L.push("Aucun de nos posts n'est sorti dans les recherches de la semaine.", "");
+  else {
+    L.push("| Date | Post | Recherche | Position | Vues |", "|---|---|---|--:|--:|");
+    for (const a of apparitions) L.push(`| ${a.le.slice(0, 10)} | [${a.canal}](${a.url}) | ${a.langue} « ${a.motcle} »${a.recherche === "photo" ? " (photos)" : ""} | ${a.position} sur ${a.resultats} | ${a.vues} |`);
+    L.push("");
   }
   L.push("## Nouveaux gagnants", "");
   if (!gagnants.length) L.push("Aucun.");
@@ -204,7 +236,7 @@ export async function proposerMotsCles({ compte = "kairn", gagnants, log = conso
 }
 
 /** Passage hebdomadaire : propositions puis bilan. `passages` : tout le journal ; `credit` : total restant ou null. */
-export async function executerHebdo({ compte = "kairn", maintenant = new Date(), passages, credit = null, log = console.log, appel = null }) {
+export async function executerHebdo({ compte = "kairn", maintenant = new Date(), passages, credit = null, besoin = null, log = console.log, appel = null }) {
   const depuis = maintenant.getTime() - 7 * JOUR;
   const gagnants = lireGagnants().filter((g) => Date.parse(g.le) > depuis);
   let proposes = [];
@@ -214,10 +246,15 @@ export async function executerHebdo({ compte = "kairn", maintenant = new Date(),
   const veille = lireVeilleCompte(compte);
   const jours = veille.quotidien.hebdo.sans_gagnant_jours;
   const recents = passages.filter((p) => Date.parse(p.le) > depuis);
+  const cibles = Object.keys(lireCompte(compte).cibles);
+  const donnees = listerFiches().map((f) => f.donnees);
+  const jourDepuis = new Date(depuis).toISOString().slice(0, 10);
+  const parCible = bilanCandidats({ evenements: lireCandidats(depuis), enAttente: fileDesBases({ compte, etat, maintenant }), cibles }).map((c) => ({ ...c, ...matiereParCible(donnees, c.cible, jourDepuis) }));
   const md = bilanMarkdown({
+    parCible, besoin, apparitions: lireApparitions(compte).filter((a) => Date.parse(a.le) > depuis),
     compte, maintenant, passages: recents, modeles: bilanTaches(lireAppels(depuis), 7), secondAvis: bilanSecondAvis(lireTris(depuis), gagnants), aRevoir: recents.filter((p) => p.poste === "fiches").flatMap((p) => p.details?.ecartes ?? []), gagnants, etat, sansGagnant: motsSansGagnant(etat, maintenant.getTime(), jours), sansGagnantJours: jours,
     proposes, enFile: Object.keys(lireFile()).length, comptes: lireComptes(), credit,
-    aExclure: createursAExclure(listerFiches().map((f) => f.donnees), { langues: lireCompte(compte).marque.langues, exemptees: veille.parole.cibles_autre_langue, exclus: createursExclus(veille) }), cibles: Object.keys(lireCompte(compte).cibles),
+    aExclure: createursAExclure(donnees, { langues: lireCompte(compte).marque.langues, exemptees: veille.parole.cibles_autre_langue, exclus: horsCollecte(veille) }), cibles,
   });
   const fichier = join(cheminsBanc(compte).rapportsDir, `bilan-veille-${semaineIso(maintenant)}.md`);
   writeFileSync(fichier, md);

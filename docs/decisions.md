@@ -130,3 +130,14 @@ le message de commit ou le document cité.
 - 2026-12-14 — Cible « memoire » : techniques de mémorisation générales, sans public précis. Pas de publication au cycle 1,
   mais au rang des cibles en test pour la veille (`priorite_veille`).
 - 2026-12-14 — Second avis : « aucune » est définitif, donc relu par Sonnet 5.5 au-dessus du plancher de vues de la langue.
+- 2026-12-15 — Bases à tour de rôle entre cibles prioritaires, la moins fournie en fiches d'abord ; les vues ne départagent
+  qu'à l'intérieur d'une cible. Sans cela, les langues (174 vidéos triées sur 248, 3 bases sur 3) passaient toujours devant.
+  Même logique pour les sondes, par case langue × cible, sur un tour de 7 jours.
+- 2026-12-15 — Fiche « recette » : au-delà de 8 fiches complètes pour une même recette dans une cible et une langue, tous
+  créateurs confondus, un gagnant n'ajoute qu'une ligne. Les langues restent collectées : leur abondance est une information.
+- 2026-12-15 — Budget adaptatif : juger presque tout plutôt que faire attendre. Les cibles prioritaires sont jugées le jour
+  même, au-delà du rythme du crédit s'il le faut ; le plafond de 3 $ par jour n'arrête qu'un bug.
+- 2026-12-15 — Nos propres comptes sont hors des bases et des fiches ; quand une recherche rend un de nos posts, il est noté
+  dans `comptes/<compte>/posts/apparitions.jsonl`, comme mesure de visibilité.
+- 2026-12-15 — Commentaires : premier actor coupé à 5 minutes (19 minutes pour 15 posts le 15/12, dont 5 sans rien).
+- 2026-12-15 — @raw.anglaise suivi : promu par la découverte (2 gagnants, 100 % dans le domaine).

@@ -24,7 +24,7 @@ import { lireCriteres } from "../sources/gagnants.mjs";
 import { aleatoire, chargerJeuClasse, regrouper, statuerTous, tableauFamilles, tirer } from "../outils/rejouer-criteres.mjs";
 import { ecrireContenu } from "./ecrire.mjs";
 import { ecrireIndex, listerFiches } from "./index.mjs";
-import { rendreCorps } from "./fiche.mjs";
+import { regroupePlusieurs, rendreCorps } from "./fiche.mjs";
 import { enrichirDeroule } from "./enrichir.mjs";
 
 const DOMAINE = "apprentissage";
@@ -158,7 +158,7 @@ export async function principal(args = process.argv.slice(2), { cibles = null } 
     .filter((c) => c.statut === "gagnant_portee" || c.statut === "gagnant_utilite")
     .map((c) => ({ ...c, cible: cibles?.get(c.id) ?? enPlace.get(c.id) ?? grille.cibles_par_sous_niche?.[c.sousNiche] ?? null }));
   const sansCible = gagnants.filter((c) => !c.cible);
-  const enSerie = new Set(listerFiches().filter((f) => f.donnees.type === "serie").flatMap((f) => f.donnees.contenus.map((c) => c.id.replace(/^tiktok-/, ""))));
+  const enSerie = new Set(listerFiches().filter((f) => regroupePlusieurs(f.donnees)).flatMap((f) => f.donnees.contenus.map((c) => c.id.replace(/^tiktok-/, ""))));
   const eligibles = gagnants.filter((c) => c.cible && !enSerie.has(c.id)).sort((a, b) => a.id.localeCompare(b.id));
   const ids = option(args, "--ids", null)?.split(",").map((x) => x.replace(/^tiktok-/, ""));
   const choisis = ids ? eligibles.filter((c) => ids.includes(c.id)) : echantillon ? tirer(eligibles, echantillon, aleatoire(graine)) : eligibles;

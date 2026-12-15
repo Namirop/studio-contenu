@@ -78,14 +78,17 @@ export function budgetDecouverte({ compte, maintenant = new Date(), credits, met
   });
   const calcul = budgetDuJour({ cles: credits, charges, margeParCle: a.marge_par_cle_usd, plafondJour: a.plafond_jour_usd, maintenant });
   if (note) calcul.budget = note.budget;
+  // Les cibles prioritaires sont jugées le jour même, au-delà du rythme s'il le faut : jusqu'au plafond de sécurité, sans
+  // toucher à la marge ni aux postes fixes.
+  const plafondPrioritaire = note?.plafond_prioritaire ?? Math.max(calcul.budget, Math.min(a.plafond_jour_usd, calcul.libre));
   const b = besoinsDuJour({ compte, maintenant });
-  const enFile = incompletes().reduce((s, m) => s + coutMatiere(m, { prix: prixMatiere(), nombre: veille.quotidien.commentaires_par_fiche }), 0);
+  const enFile = incompletes().reduce((s, m) => s + coutMatiere(m, { prix: prixMatiere(veille.quotidien.commentaires.ordre), nombre: veille.quotidien.commentaires_par_fiche }), 0);
   const repartition = repartir({
-    budget: calcul.budget, coutSonde: b.coutSonde, coutPhoto: b.coutPhoto, coutBase: b.coutBase, rereleves: b.coutRereleves, fichesEnAttente: enFile,
+    budget: calcul.budget, plafondPrioritaire, prioritairesEnAttente: b.prioritairesEnAttente, coutSonde: b.coutSonde, coutPhoto: b.coutPhoto, coutBase: b.coutBase, rereleves: b.coutRereleves, fichesEnAttente: enFile,
     ficheParBase: a.fiche_par_base_usd, createursEnAttente: b.createursEnAttente, createursParSonde: a.createurs_par_sonde,
     socle: a.socle, sondesDues: Math.min(b.sondesDues, a.max_jour.sondes), photosDues: Math.min(b.photosDues, a.max_jour.photos), basesMax: a.max_jour.bases,
   });
-  return { actif: a.actif, calcul, repartition, parts: a.actif ? repartition.parts : null, motif: null, createursEnAttente: b.createursEnAttente, note: Boolean(note), suivis: suivis.length };
+  return { actif: a.actif, calcul, repartition, parts: a.actif ? repartition.parts : null, motif: null, createursEnAttente: b.createursEnAttente, prioritairesEnAttente: b.prioritairesEnAttente, plafondPrioritaire, charges, coutCandidat: b.coutBase + a.fiche_par_base_usd, note: Boolean(note), suivis: suivis.length };
 }
 
 const usd = (n, d = 2) => `${n.toFixed(d)} $`;
@@ -105,7 +108,8 @@ export function afficherBudget(b, { plafondJour, fixe }) {
   const fixes = Object.values(c.reserves).reduce((s, x) => s + x, 0);
   L.push(`  total : crédit ${usd(c.credit)} − marge ${usd(c.marge)} − postes fixes ${usd(fixes)} (${Object.entries(c.reserves).filter(([, m]) => m > 0).map(([p, m]) => `${NOMS[p]} ${usd(m)}`).join(", ") || "aucun"} ; ${b.suivis} comptes suivis) = ${usd(c.libre)}.`);
   if (c.nonCouvert > 0.005) L.push(`  ${usd(c.nonCouvert)} de postes fixes ne sont pas couverts par le crédit restant avant renouvellement.`);
-  L.push(`  budget du jour : ${usd(c.brut)} par jour, plafond ${usd(plafondJour)} → ${usd(c.budget)}${b.note ? " (fixé au premier passage du jour)" : ""}.`);
-  L.push(`  répartition : ${r.bases} bases ${usd(r.parts.bases_usd)}, ${r.sondes} sondes ${usd(r.parts.sondes_usd)}, ${r.photos} recherches de photos ${usd(r.parts.photos_usd)}, re-relevés ${usd(r.parts.rereleves_usd)}, matière des fiches ${usd(r.parts.fiches_usd)}, non affecté ${usd(Math.max(0, r.inutilise))} (${b.createursEnAttente} créateurs en attente de base).`);
+  L.push(`  budget du jour : rythme de ${usd(c.brut)} par jour → ${usd(c.budget)}${b.note ? " (fixé au premier passage du jour)" : ""} ; les cibles prioritaires peuvent aller jusqu'à ${usd(b.plafondPrioritaire)} en tout (plafond de sécurité ${usd(plafondJour)}).`);
+  L.push(`  répartition au rythme : ${r.bases} bases ${usd(r.parts.bases_usd)}, ${r.sondes} sondes ${usd(r.parts.sondes_usd)}, ${r.photos} recherches de photos ${usd(r.parts.photos_usd)}, re-relevés ${usd(r.parts.rereleves_usd)}, matière des fiches ${usd(r.parts.fiches_usd)}, non affecté ${usd(Math.max(0, r.inutilise))} (${b.createursEnAttente} créateurs en attente de base, dont ${b.prioritairesEnAttente} prioritaires).`);
+  if (r.basesPrevues > r.bases) L.push(`  au-delà du rythme : ${r.basesPrevues - r.bases} bases de plus pour juger aujourd'hui toutes les cibles prioritaires en attente.`);
   return L;
 }

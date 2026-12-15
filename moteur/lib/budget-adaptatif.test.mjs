@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { lireCredit, parRenouvellement } from "./apify-cles.mjs";
-import { budgetDuJour, clesIllisibles, joursRestants, repartir } from "./budget-adaptatif.mjs";
+import { alerteCredit, budgetDuJour, clesAAjouter, clesIllisibles, joursRestants, rejouerCredit, repartir } from "./budget-adaptatif.mjs";
 
 const maintenant = new Date("2026-12-14T07:00:00Z");
 const fin = (j) => new Date(Date.UTC(2026, 11, 14 + j, 23, 59, 59, 999)).toISOString(); // fin de cycle dans j jours
@@ -110,4 +110,34 @@ test("crédit d'un compte : son plafond d'usage (10 $ pour l'un d'eux), date de 
 
 test("ordre d'usage : renouvellement le plus proche d'abord, clés presque vides à la fin", () => {
   assert.deepEqual(parRenouvellement([cle("a", 5, 20), cle("b", 0.1, 1), cle("c", 4, 5), cle("d", 5, 5)], 0.5).map((c) => c.nom), ["d", "c", "a", "b"]);
+});
+
+test("cibles prioritaires : jugées le jour même au-delà du rythme, jusqu'au plafond de sécurité ; les autres non", () => {
+  const r = repartir({ ...couts, budget: 1.4, plafondPrioritaire: 3, prioritairesEnAttente: 15 });
+  assert.deepEqual([r.bases, r.basesPrevues], [9, 15]);
+  assert.equal(r.basesPrioritaires, Math.floor((3 - 0.101) / 0.142));
+  assert.deepEqual([r.parts.plafond_usd, r.parts.plafond_prioritaire_usd, r.parts.fiche_par_base_usd], [1.4, 3, 0.03]);
+  // Sans file prioritaire, rien ne dépasse le rythme.
+  assert.equal(repartir({ ...couts, budget: 1.4, plafondPrioritaire: 3 }).basesPrevues, 9);
+});
+
+test("crédit rejoué : date où la marge est entamée, clés à ajouter ; un renouvellement relance une clé", () => {
+  const o = { margeParCle: 0.5, maintenant };
+  // 4 $ au-dessus de la marge à 1 $ par jour : quatre jours payés (15 au 18), le 19 ne l'est plus.
+  assert.deepEqual(rejouerCredit({ cles: [cle("a", 4.5, 29)], parJour: 1, ...o }), { sousMargeLe: "2026-12-19", renouvellement: "2027-01-13" });
+  // Renouvelée le 18, elle repart avec 4,50 $.
+  assert.equal(rejouerCredit({ cles: [cle("a", 4.5, 3)], parJour: 1, ...o }).sousMargeLe, "2026-12-22");
+  assert.equal(rejouerCredit({ cles: [cle("a", 5, 29), cle("b", 5, 29)], parJour: 0.3, ...o }).sousMargeLe, null);
+  assert.equal(clesAAjouter({ cles: [cle("a", 5, 29), cle("b", 5, 29)], parJour: 0.3, ...o }).cles, 0);
+  const n = clesAAjouter({ cles: [cle("a", 5, 29), cle("b", 5, 29)], parJour: 1, ...o }).cles;
+  assert.equal(n, 5); // 30 $ à payer, 4,50 $ utiles par clé : sept clés
+  assert.equal(clesAAjouter({ cles: [], parJour: 1000, ...o }).cles, null);
+});
+
+test("alerte anticipée : seulement si la marge est entamée avant le prochain renouvellement", () => {
+  const o = { margeParCle: 0.5, maintenant };
+  assert.match(alerteCredit({ cles: [cle("a", 4.5, 29)], parJour: 1, ...o }), /1\.00 \$ par jour.*sous la marge le 2026-12-19, avant le prochain renouvellement d'une clé \(2027-01-13\).*30 jours : 6\.$/);
+  assert.equal(alerteCredit({ cles: [cle("a", 4.5, 2)], parJour: 1, ...o }), null);
+  assert.equal(alerteCredit({ cles: [cle("a", 4.5, 29)], parJour: 0, ...o }), null);
+  assert.equal(alerteCredit({ cles: [], parJour: 1, ...o }), null);
 });

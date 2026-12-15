@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { nosComptes } from "../lib/compte.mjs";
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -77,6 +78,10 @@ test("check : une base propre passe ; chaque règle attrape son écart", () => {
   assert.match(ecarts, /cible « inconnue »/);
   assert.match(ecarts, /famille de hook « fantome »/);
   assert.match(ecarts, /lien mort : absente.md/);
+  // Les stats de nos comptes n'entrent jamais dans la base partagée.
+  const [nous] = nosComptes().keys();
+  writeFileSync(chemin, rendreFiche(donnees("tiktok-1", { createur: `@${nous.toUpperCase()}` }), corps));
+  assert.ok(verifier(r).some((e) => /notre compte/.test(e.ecart)));
 });
 
 test("check : section vide, nom de fichier et champ interdit", () => {

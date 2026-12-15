@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { ajouterPropositions, bilanMarkdown, bilanSecondAvis, casesOuvertes, filtrerPropositions, hebdoDu, motsSansGagnant, semaineIso } from "./hebdo.mjs";
+import { ajouterPropositions, bilanMarkdown, bilanSecondAvis, casesOuvertes, filtrerPropositions, hebdoDu, matiereParCible, motsSansGagnant, phraseBesoin, semaineIso } from "./hebdo.mjs";
 
 const maintenant = Date.parse("2026-12-28T07:00:00Z");
 const il = (j) => new Date(maintenant - j * 86_400_000).toISOString();
@@ -66,4 +66,20 @@ test("bilan : créateurs proposés à l'exclusion, avec la façon de répondre ;
   const md = bilanMarkdown({ ...base, aExclure: [{ createur: "x", raison: "parle swahili d'après Whisper", fiches: ["tiktok-1"] }] });
   assert.match(md, /## Créateurs à exclure \?[^]*`tiktok\.createurs_exclus`[^]*Sans réponse, rien n'est exclu\.[^]*- @x : parle swahili d'après Whisper \(1 fiche : tiktok-1\)/);
   assert.doesNotMatch(bilanMarkdown(base), /exclure/);
+});
+
+test("bilan : une ligne par cible, clés qu'il faudrait, apparitions de nos posts", () => {
+  const f = (type, vu_le, o = {}) => ({ type, cible: "langues", vu_le, ...o });
+  const donnees = [f("contenu", "2026-12-27"), f("contenu", "2026-11-01"), f("recette", "2026-12-27", { contenus: [{ vu_le: "2026-12-27" }, { vu_le: "2026-12-01" }] }), f("serie", "2026-12-01", { contenus: [{ vu_le: "2026-12-01" }] }), f("contenu", "2026-12-27", { cible: "memoire" })];
+  const m = matiereParCible(donnees, "langues", "2026-12-21");
+  assert.deepEqual(m, { fiches: { semaine: 1, total: 2 }, recettes: { semaine: 1, total: 2 }, series: { semaine: 0, total: 1 } });
+  const base = { compte: "kairn", maintenant: new Date(maintenant), passages: [], gagnants: [], sansGagnant: [], sansGagnantJours: 14, proposes: [], enFile: 0, comptes: { comptes: {} }, credit: 1, cibles: [], etat: { mots: {} } };
+  const a = { le: il(1), canal: "tiktok-fr", url: "https://t/1", langue: "fr", motcle: "retenir", recherche: "photo", position: 4, resultats: 10, vues: 653 };
+  const md = bilanMarkdown({ ...base, parCible: [{ cible: "langues", arrives: 9, juges: 5, payes: 4, attente: 3, expires: 1, ...m }], besoin: { parJour: 2.1, cles: 4, sousMargeLe: "2027-01-08", clesRegime: 5 }, apparitions: [a] });
+  assert.match(md, /\| langues \| 9 \| 5 \| 4 \| 3 \| 1 \| 1 \/ 2 \| 1 \/ 2 \| 0 \/ 1 \|/);
+  assert.match(md, /2,10 \$ par jour, soit 4 clés à 5 \$ de plus \(sans elles, crédit sous la marge le 2027-01-08\)\. Ensuite, sans crédit bonus : 5 clés de plus en tout\./);
+  assert.match(md, /\| 2026-12-27 \| \[tiktok-fr\]\(https:\/\/t\/1\) \| fr « retenir » \(photos\) \| 4 sur 10 \| 653 \|/);
+  assert.match(bilanMarkdown(base), /Aucun de nos posts n'est sorti/);
+  assert.match(phraseBesoin(null), /pas encore mesurable/);
+  assert.match(phraseBesoin({ parJour: 1, cles: 0, sousMargeLe: null, clesRegime: 0 }), /aucune clé de plus\. Ensuite, sans crédit bonus : aucune\.$/);
 });
