@@ -4,7 +4,7 @@ role: Pérennité des patterns du domaine apprentissage (régénéré par moteur
 
 # Pérennité des patterns : apprentissage
 
-D'après 179 gagnants de la base, à leur date de publication.
+D'après 167 gagnants de la base, à leur date de publication.
 
 **À lire avant de s'en servir : la première vue est la plus ancienne que nous ayons dans la base, pas la naissance du pattern.** Nos collectes prennent surtout les derniers contenus de chaque créateur : un pattern ancien peut paraître récent, jamais l'inverse. Une étiquette dit depuis quand ça gagne chez ceux que nous suivons, pas que ça gagnera encore.
 
@@ -16,29 +16,29 @@ D'après 179 gagnants de la base, à leur date de publication.
 
 | Famille | Gagnants | Créateurs | Plateformes | Première vue | Dernière vue | Étiquette |
 |---|--:|--:|---|---|---|---|
-| promesse | 46 | 18 | tiktok | 2022-08-04 | 2026-11-27 | **durable** |
-| etiquette | 39 | 16 | tiktok | 2022-06-07 | 2026-11-26 | **durable** |
-| question | 36 | 16 | tiktok | 2024-05-14 | 2026-12-05 | **durable** |
-| contradiction | 16 | 12 | tiktok | 2025-03-13 | 2026-10-27 | **durable** |
-| recit | 17 | 9 | tiktok | 2025-11-24 | 2026-12-07 | non tranché : durable seulement avec lucasmaths4 |
-| defi | 25 | 8 | tiktok | 2022-08-19 | 2026-12-06 | non tranché : durable seulement avec cesar_cultureg |
+| promesse | 43 | 16 | tiktok | 2022-08-04 | 2026-11-27 | **durable** |
+| etiquette | 38 | 16 | tiktok | 2022-06-07 | 2026-11-26 | **durable** |
+| question | 35 | 16 | tiktok | 2024-05-14 | 2026-12-05 | **durable** |
+| contradiction | 15 | 12 | tiktok | 2025-03-13 | 2026-10-27 | **durable** |
+| defi | 24 | 8 | tiktok | 2022-08-19 | 2026-12-06 | non tranché : durable seulement avec cesar_cultureg |
+| recit | 12 | 8 | tiktok | 2025-11-24 | 2026-12-01 | non tranché : durable seulement avec lucasmaths4 |
 
 ## Familles de structure
 
 | Famille | Gagnants | Créateurs | Plateformes | Première vue | Dernière vue | Étiquette |
 |---|--:|--:|---|---|---|---|
-| liste | 81 | 22 | tiktok | 2022-08-04 | 2026-12-05 | **durable** |
-| explication | 24 | 13 | tiktok | 2025-03-13 | 2026-11-25 | **durable** |
-| recit-jeu | 26 | 12 | tiktok | 2022-08-19 | 2026-12-07 | **durable** |
+| liste | 79 | 20 | tiktok | 2022-08-04 | 2026-12-05 | **durable** |
+| explication | 21 | 13 | tiktok | 2025-03-13 | 2026-11-25 | **durable** |
 | probleme-solution | 26 | 11 | tiktok | 2022-06-07 | 2026-10-17 | non tranché : durable seulement avec libraryofamber |
+| recit-jeu | 21 | 10 | tiktok | 2022-08-19 | 2026-12-06 | non tranché : durable seulement avec cesar_cultureg |
 | fiche | 16 | 9 | tiktok | 2024-05-14 | 2026-11-26 | **durable** |
 
 ## Familles de format
 
 | Famille | Gagnants | Créateurs | Plateformes | Première vue | Dernière vue | Étiquette |
 |---|--:|--:|---|---|---|---|
-| face-camera | 95 | 25 | tiktok | 2022-08-04 | 2026-12-07 | **durable** |
-| hors-camera | 35 | 17 | tiktok | 2022-06-07 | 2026-12-05 | **durable** |
+| face-camera | 87 | 23 | tiktok | 2022-08-04 | 2026-12-06 | **durable** |
+| hors-camera | 31 | 15 | tiktok | 2022-06-07 | 2026-12-05 | **durable** |
 | carrousel | 11 | 5 | tiktok | 2025-08-03 | 2026-11-27 | **durable** |
 
 ## Recettes
@@ -49,18 +49,18 @@ Même langue, même cible, mêmes étiquettes de hook et de structure.
 |---|--:|--:|---|---|---|---|
 | fr · langues · Titre ou fiche pédagogique · Paires de vocabulaire rapides | 23 | 8 | tiktok | 2024-05-25 | 2026-11-13 | **durable** |
 | fr · langues · Question directe problème ou bénéfice · Paires de vocabulaire rapides | 7 | 4 | tiktok | 2024-07-23 | 2026-12-05 | non tranché : durable seulement avec vocabulityfr |
-| fr · culture-g · Question intrigante de curiosité · Question puis explication vulgarisée | 4 | 3 | tiktok | 2026-05-27 | 2026-09-02 | non tranché : 3 sur 4 créateurs |
+| fr · culture-g · Question intrigante de curiosité · Question puis explication vulgarisée | 3 | 3 | tiktok | 2026-05-27 | 2026-09-02 | non tranché : 3 sur 4 créateurs |
+| fr · etudiants · Question directe problème ou bénéfice · Problème puis solution avec outil | 3 | 3 | tiktok | 2026-05-29 | 2026-10-08 | non tranché : 3 sur 4 créateurs |
 | fr · langues · Titre ou fiche pédagogique · Fiche expression : traduction puis exemple | 3 | 3 | tiktok | 2024-05-19 | 2026-11-26 | non tranché : 3 sur 4 créateurs |
 | fr · culture-g · Quiz ou défi interactif · Quiz ou jeu à indices | 10 | 2 | tiktok | 2022-08-19 | 2026-12-06 | non tranché : 2 sur 4 créateurs |
 | fr · langues · Expression répétée puis question de sens · Fiche expression : traduction puis exemple | 8 | 2 | tiktok | 2024-05-14 | 2026-09-18 | non tranché : 2 sur 4 créateurs |
 | fr · etudiants · Interpellation d'un public ciblé et urgence · Problème puis solution avec outil | 4 | 2 | tiktok | 2026-08-17 | 2026-09-16 | non tranché : 2 sur 4 créateurs |
-| fr · etudiants · Témoignage ou expérience personnelle · Récit personnel | 4 | 2 | tiktok | 2026-06-09 | 2026-09-09 | non tranché : 2 sur 4 créateurs |
 | fr · culture-g · Affirmation choc ou fait surprenant · Explication vulgarisée d'un fait | 3 | 2 | tiktok | 2026-06-26 | 2026-09-07 | non tranché : 2 sur 4 créateurs |
 | fr · etudiants · Promesse, secret ou résultat rapide · Liste numérotée de techniques ou conseils | 3 | 2 | tiktok | 2025-09-07 | 2026-09-06 | non tranché : 2 sur 4 créateurs |
 | fr · etudiants · Promesse, secret ou résultat rapide · Problème puis solution avec outil | 3 | 2 | tiktok | 2026-08-18 | 2026-09-12 | non tranché : 2 sur 4 créateurs |
 | fr · langues · Promesse, secret ou résultat rapide · Liste numérotée de techniques ou conseils | 3 | 2 | tiktok | 2026-01-12 | 2026-10-03 | non tranché : 2 sur 4 créateurs |
 | fr · etudiants · Affirmation choc ou fait surprenant · Problème puis solution avec outil | 2 | 2 | tiktok | 2026-05-20 | 2026-08-26 | non tranché : 2 sur 4 créateurs |
-| fr · etudiants · Question directe problème ou bénéfice · Problème puis solution avec outil | 2 | 2 | tiktok | 2026-05-29 | 2026-09-09 | non tranché : 2 sur 4 créateurs |
+| fr · etudiants · Témoignage ou expérience personnelle · Récit personnel | 2 | 2 | tiktok | 2026-07-12 | 2026-09-09 | non tranché : 2 sur 4 créateurs |
 | fr · langues · Affirmation choc ou fait surprenant · Explication vulgarisée d'un fait | 2 | 2 | tiktok | 2025-03-13 | 2026-02-01 | non tranché : 2 sur 4 créateurs |
 | fr · langues · Correction d'erreur ou idée reçue · Correction d'erreur puis règle | 2 | 2 | tiktok | 2026-09-03 | 2026-09-19 | non tranché : 2 sur 4 créateurs |
 | fr · langues · Liste numérotée annoncée · Liste numérotée de techniques ou conseils | 2 | 2 | tiktok | 2026-07-25 | 2026-11-12 | non tranché : 2 sur 4 créateurs |
@@ -69,4 +69,4 @@ Même langue, même cible, mêmes étiquettes de hook et de structure.
 | fr · langues · Témoignage ou expérience personnelle · Récit personnel | 2 | 2 | tiktok | 2026-03-18 | 2026-05-03 | non tranché : 2 sur 4 créateurs |
 | fr · langues · Titre ou fiche pédagogique · Récit personnel | 2 | 2 | tiktok | 2026-05-25 | 2026-09-05 | non tranché : 2 sur 4 créateurs |
 
-61 autres recettes n'ont qu'un créateur : non tranché, 1 sur 4.
+53 autres recettes n'ont qu'un créateur : non tranché, 1 sur 4.

@@ -201,3 +201,7 @@ le message de commit ou le document cité.
   5 au moins au hasard parmi toutes celles que Romain n'a jamais jugées. Le relecteur et les règles apprises restent inactifs.
 - 2026-12-16 — Comptes proposés : gagnants comptés sur 365 jours de publication, au lieu de 90 ; la règle des 45 jours sans
   publication reste. vocabulityfr retiré des comptes suivis, sans être refusé.
+- 2026-12-16 — Tri complet en service, sans le relecteur. Une anecdote de vulgarisation grand public est de la culture
+  générale. À l'essai, la définition corrigée fait 111,5 sur 145 contre 113 : Romain la garde, l'écart est dans le bruit.
+- 2026-12-16 — Garder une vidéo en trop est moins grave qu'en perdre une bonne : dans le doute, le tri garde. Plus aucun essai
+  ni changement de consigne avant la mesure du 24 au 29/12/2026.

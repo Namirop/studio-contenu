@@ -1,5 +1,5 @@
 ---
-role: Essai à blanc du tri complet et du relecteur sur toute la base, le 16/12/2026. Rien n'a été appliqué.
+role: Essai à blanc du tri complet et du relecteur sur toute la base, le 16/12/2026. Suites en fin de page.
 ---
 
 # Essai du relecteur, 16/12/2026
@@ -109,7 +109,7 @@ du jour, 145 cas. Haiku 5.5, deux passages par consigne ; l'ancienne consigne es
 | version 2 | 135 sur 139 | 113 |
 | version 3, culture-g corrigée | 137 sur 139 | 111,5 |
 
-L'accord baisse : rien n'a été appliqué aux fiches.
+L'accord baisse, l'application s'est arrêtée là en attendant Romain.
 
 - Réparés, deux passages sur deux : 7655800948530416928, 7670549584657026336 et 7682859044092136737 (astéroïde, éclipse,
   bouquetin).
@@ -119,3 +119,21 @@ L'accord baisse : rien n'a été appliqué aux fiches.
   de trois mots sur une autre cible.
 - Neuf autres cas changent à un passage sur deux, dont sept sans lien avec la culture générale. Entre les deux versions
   précédentes, l'écart était de 2 points : 1,5 point est du même ordre que ce bruit.
+
+## Décisions de Romain et application, 16/12/2026
+
+La version 3 est gardée : la baisse est dans le bruit. 7704323839055908128 (moustiques) devient culture-g, 7681366903750806817
+(fautes de français) reste langues. Seize fiches ont changé : douze hors sujet, quatre vers une autre cible. Les 86 idées à
+reprendre sont dans `comptes/kairn/relecture/a-reprendre.jsonl`.
+
+| Cible | Avant | Après |
+|---|--:|--:|
+| culture-g | 15 | 12 |
+| enregistreurs | 3 | 1 |
+| etudiants | 35 | 32 |
+| langues | 71 | 72 |
+| lecteurs | 6 | 4 |
+| memoire | 9 | 6 |
+| hors sujet | 0 | 12 |
+
+Fiches détaillées à la matière saine. Plus aucun essai ni changement de consigne avant la mesure du 24 au 29/12.
