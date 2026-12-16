@@ -48,7 +48,8 @@ Les repères viennent du rush de la vidéo 1, qui se monte bien. Ce qui est à c
 
 ## Déposer et monter
 
-1. `npm run monter -- 2` crée `kairn/videos/<n>/`, avec un `script.md` à remplir.
+1. `npm run monter -- 2` crée `kairn/videos/<n>/`, avec un `script.md` à remplir. Avant de tourner,
+   `npm run monter -- 2 --avant-tournage` montre ce qu'on verra sur chaque ligne.
 2. Déposer le fichier **d'origine du téléphone** dans `kairn/videos/<n>/rush/`, par câble ou par un partage sans
    perte. Pas d'export depuis CapCut ou TikTok, pas de messagerie : le rush de la vidéo 1 avait déjà été recompressé.
 3. Relancer `npm run monter -- 2`. La suite est dans `docs/regles/montage.md`.

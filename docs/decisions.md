@@ -192,3 +192,10 @@ le message de commit ou le document cité.
   vers `moteur/montage/` (tâche 4.3) attend. Textes plus étroits que sur la vidéo 1 (756 px, centrés à 510) : « D'ENREGISTRER »
   passait sous les boutons de droite, et les sous-titres sous la capture étaient cachés par le titre sur YouTube.
 - 2026-12-16 — DA de montage : des données de compte (`comptes/kairn/da/montage/`), une seule pour l'instant, d'autres à tester.
+- 2026-12-16 — Vidéos face caméra : une image montre ce que dit la voix au moment où elle le dit, sinon le visage seul
+  (Romain). Un seul exemple par vidéo, réellement déposé dans l'app ; la banque des carrousels n'y sert plus par défaut.
+  Les animations de la vidéo 1 sont des types de visuels. « kairn.me » derrière la tête n'est plus proposé que si
+  l'adresse est dite.
+- 2026-12-16 — Ligne du temps : 7 jours et demain, lus sur l'ordonnanceur de l'app. Les 12 jours de la vidéo 1 ne
+  correspondaient à aucun retour d'une question bien répondue deux fois. Elle passe en écran coupé : au-dessus de la tête,
+  ses libellés tombaient sous le bandeau de YouTube et d'Instagram.

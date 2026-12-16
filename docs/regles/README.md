@@ -17,7 +17,7 @@ qui porte la règle. `npm run docs:check` vérifie l'en-tête, les chemins cité
 | `docs/regles/redaction.md` | langue d'écriture (jamais traduire), couverture qui se comprend seule, registre |
 | `docs/regles/gagnants.md` | critères « gagnant » (contenus, pubs Meta), seuils dans `veille.yaml`, portée des niveaux de patterns |
 | `docs/regles/tournage.md` | se filmer : cadrage, lumière, son, réglages du téléphone, dépôt du rush |
-| `docs/regles/montage.md` | `npm run monter` : du rush à la vidéo, corriger `plan.json`, changer de DA |
+| `docs/regles/montage.md` | `npm run monter` : du rush à la vidéo, l'exemple suivi, corriger `plan.json`, changer de DA |
 | `docs/regles/veille.md` | regard manuel sur le Creative Center de TikTok : quoi, quand, où le noter |
 
 Les règles `carrousels` et `savoir` s'écrivent avec les lots 1 et 2.
