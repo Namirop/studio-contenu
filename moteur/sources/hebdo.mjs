@@ -6,8 +6,8 @@
 //     « candidats » (comptes/<compte>/banc/mots-cles-proposes.yaml) et la découverte les sonde ;
 //   - bilan de la veille : comptes/<compte>/banc/rapports/bilan-veille-<AAAA>-S<SS>.md (dépenses, gagnants, fiches,
 //     mots-clés, dont ceux sans gagnant depuis 14 jours, comptes proposés, crédit Apify, candidats et
-//     matière par cible, apparitions de nos posts, et si elle est active la relecture des fiches,
-//     savoir/bilan-relecture.mjs). Écrit par le code seul.
+//     matière par cible, apparitions de nos posts, comptes suivis à sortir (savoir/sorties-comptes.mjs), et si elle est
+//     active la relecture des fiches, savoir/bilan-relecture.mjs). Écrit par le code seul.
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -22,6 +22,7 @@ import { createursAExclure } from "../lib/langue-parlee.mjs";
 import { lireFile, lireGagnants } from "../savoir/depuis-veille.mjs";
 import { relectureDue, relectureHebdo } from "../savoir/bilan-relecture.mjs";
 import { listerFiches } from "../savoir/index.mjs";
+import { proposerSorties, rendreSorties } from "../savoir/sorties-comptes.mjs";
 import { cibleCourante } from "../savoir/ranger.mjs";
 import { lireApparitions } from "../stats/registre.mjs";
 import { lireComptes } from "./comptes-suivis.mjs";
@@ -129,7 +130,7 @@ export function phraseBesoin(besoin) {
 const nomMot = (m) => `${m.type === "hashtag" ? "#" : ""}${m.requete}${m.type === "photo" ? " (photos)" : ""}`;
 
 /** Bilan hebdomadaire en Markdown. */
-export function bilanMarkdown({ compte, maintenant, passages, gagnants, etat, sansGagnant, sansGagnantJours, proposes, enFile, comptes, credit, cibles, modeles = [], aRevoir = [], secondAvis = null, aExclure = [], parCible = [], besoin = null, apparitions = [], relecture = null }) {
+export function bilanMarkdown({ compte, maintenant, passages, gagnants, etat, sansGagnant, sansGagnantJours, proposes, enFile, comptes, credit, cibles, modeles = [], aRevoir = [], secondAvis = null, aExclure = [], parCible = [], besoin = null, apparitions = [], relecture = null, sorties = [] }) {
   const L = ["---", "role: Bilan hebdomadaire de la veille (écrit par moteur/sources/hebdo.mjs ; ne pas modifier à la main).", "---", "", `# Veille ${compte} — semaine ${semaineIso(maintenant)}`, "", `Sur les 7 jours qui finissent le ${maintenant.toISOString().slice(0, 10)}.`, ""];
   L.push("## Dépenses", "", "| Poste | Passages | Coût | Erreurs |", "|---|--:|--:|--:|");
   const postes = [...Map.groupBy(passages.filter((p) => !["fiches", "promotion", "hebdo", "commit_fiches", "facture"].includes(p.poste)), (p) => p.poste)];
@@ -179,6 +180,7 @@ export function bilanMarkdown({ compte, maintenant, passages, gagnants, etat, sa
   L.push(`Nouveaux candidats proposés : ${proposes.length ? proposes.map((p) => `${nomMot(p)} (${p.langue} / ${p.cible})`).join(", ") : "aucun"}. Pour en refuser un, l'ajouter à \`exclus\` de \`comptes/${compte}/mots-cles.yaml\`.`, "");
   const proposesComptes = Object.entries(comptes.comptes ?? {}).filter(([, c]) => c.statut === "propose").map(([nom]) => `@${nom}`);
   L.push("## Comptes", "", `Proposés, en attente de réponse : ${proposesComptes.join(", ") || "aucun"}${proposesComptes.length ? " (détail dans `comptes-proposes.md`)" : ""}.`, "");
+  L.push(...rendreSorties(sorties));
   if (aExclure.length) {
     L.push("## Créateurs à exclure ?", "", `Leurs vidéos ne se laissent pas transcrire. Pour en exclure un, l'ajouter à \`tiktok.createurs_exclus\` de \`comptes/${compte}/veille.yaml\`. Sans réponse, rien n'est exclu.`, "");
     for (const x of aExclure) L.push(`- @${x.createur} : ${x.raison} (${x.fiches.length} fiche${x.fiches.length > 1 ? "s" : ""} : ${x.fiches.slice(0, 5).join(", ")}${x.fiches.length > 5 ? "…" : ""})`);
@@ -259,7 +261,7 @@ export async function executerHebdo({ compte = "kairn", maintenant = new Date(),
   const parCible = bilanCandidats({ evenements: lireCandidats(depuis), enAttente: fileDesBases({ compte, etat, maintenant }), cibles }).map((c) => ({ ...c, ...matiereParCible(donnees, c.cible, jourDepuis) }));
   const relecture = relectureDue(veille.quotidien.relecture) ? await relectureHebdo({ compte, semaine: semaineIso(maintenant), maintenant, log, appel }) : null;
   const md = bilanMarkdown({
-    relecture: relecture?.texte ?? null, parCible, besoin, apparitions: lireApparitions(compte).filter((a) => Date.parse(a.le) > depuis),
+    relecture: relecture?.texte ?? null, sorties: proposerSorties(compte, veille), parCible, besoin, apparitions: lireApparitions(compte).filter((a) => Date.parse(a.le) > depuis),
     compte, maintenant, passages: recents, modeles: bilanTaches(lireAppels(depuis), 7), secondAvis: bilanSecondAvis(lireTris(depuis), gagnants), aRevoir: recents.filter((p) => p.poste === "fiches").flatMap((p) => p.details?.ecartes ?? []), gagnants, etat, sansGagnant: motsSansGagnant(etat, maintenant.getTime(), jours), sansGagnantJours: jours,
     proposes, enFile: Object.keys(lireFile()).length, comptes: lireComptes(), credit,
     aExclure: createursAExclure(donnees, { langues: lireCompte(compte).marque.langues, exemptees: veille.parole.cibles_autre_langue, exclus: horsCollecte(veille) }), cibles,

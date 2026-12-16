@@ -232,8 +232,10 @@ quotidien:
   # modèle de ce passage ; 0 = les vidéos sont analysées sur leurs images et leur texte, sans la voix.
   pubs_meta: { depuis: "2026-12-14", intervalle_jours: 14, plafond_passage_usd: 1.5, transcription_usd: 0.05 }
   # Une fois par semaine (premier passage de la semaine) : bilan de la veille et nouveaux mots-clés candidats,
-  # tirés des gagnants des 7 derniers jours. Un mot-clé sans gagnant depuis `sans_gagnant_jours` est signalé.
-  hebdo: { propositions_max_par_case: 3, sans_gagnant_jours: 14 }
+  # tirés des gagnants des 7 derniers jours. Un mot-clé sans gagnant depuis `sans_gagnant_jours` est signalé. Un compte
+  # suivi dont `sortie_fiches_min` fiches au moins ont été regardées pour nos scripts, sans jamais servir, est proposé à la
+  # sortie (npm run veille:sortir).
+  hebdo: { propositions_max_par_case: 3, sans_gagnant_jours: 14, sortie_fiches_min: 5 }
   # Relecture des fiches, trois interrupteurs indépendants (docs/regles/relecture.md). `actif` : le relecteur, un autre
   # modèle que le tri, sur les fiches vues à partir de `depuis`, et ses avis sur les comptes. `controle.actif` : chaque
   # semaine, `fiches` fiches pour Romain, dont `hasard_min` au moins tirées au hasard ; `cibles_rares` passent d'abord.

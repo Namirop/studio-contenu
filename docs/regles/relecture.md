@@ -69,6 +69,7 @@ npm run savoir:etape -- 2                            # ou 1 ; sans argument, dit
   semaine au plus. Chacune est éprouvée sur tout le registre des cas jugés, deux tris avant et deux après. Elle est
   rejetée si elle casse un cas jugé par Romain, ou si elle n'en répare pas plus qu'elle n'en casse.
 - **Comptes proposés** : avis du relecteur, oui ou non, comparé aux réponses de Romain. Rien n'est ajouté tout seul.
+- **Comptes suivis à sortir** : ceux dont aucune fiche ne sert jamais à nos scripts (`docs/regles/scripts.md`).
 
 ## Étapes d'autonomie
 

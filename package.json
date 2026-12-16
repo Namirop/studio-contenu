@@ -23,6 +23,7 @@
     "savoir:annuler": "node moteur/savoir/corriger.mjs annuler",
     "savoir:regle": "node moteur/savoir/apprendre.mjs",
     "savoir:etape": "node moteur/savoir/autonomie.mjs",
+    "veille:sortir": "node moteur/savoir/sorties-comptes.mjs",
     "savoir:niveaux": "node moteur/savoir/niveaux.mjs",
     "savoir:marquer": "node moteur/savoir/marquer.mjs",
     "savoir:retranscrire": "node moteur/savoir/retranscrire.mjs",

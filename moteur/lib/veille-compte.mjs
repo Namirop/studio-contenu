@@ -13,6 +13,7 @@ import { z } from "zod";
 
 import { cheminsCompte } from "./chemins.mjs";
 import { nosComptes } from "./compte.mjs";
+import { comptesSortis, lireSorties, sansSortis } from "./sorties.mjs";
 
 const Pays = z.string().regex(/^[A-Z]{2}$/);
 const Texte = z.string().min(1);
@@ -87,7 +88,7 @@ export const SchemaVeilleCompte = z.object({
     duree_max_min: Entier,
     commit_fiches: z.strictObject({ pousser: z.boolean() }),
     pubs_meta: z.strictObject({ depuis: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), intervalle_jours: Entier, plafond_passage_usd: Usd, transcription_usd: z.number().nonnegative() }),
-    hebdo: z.strictObject({ propositions_max_par_case: Entier, sans_gagnant_jours: Entier }),
+    hebdo: z.strictObject({ propositions_max_par_case: Entier, sans_gagnant_jours: Entier, sortie_fiches_min: Entier }),
     // Relecture des fiches, trois interrupteurs indépendants : `actif`, le relecteur (savoir/relire.mjs, fiches vues à
     // partir de `depuis`) et ses avis sur les comptes ; `controle.actif`, les fiches que Romain vérifie chaque semaine ;
     // `regles.actif`, les règles apprises et l'étape d'autonomie. Section absente : rien de tout cela ne tourne.
@@ -114,13 +115,16 @@ export function lireConsignes(compte, chemin = cheminsCompte(compte).consignesTr
   return r.data;
 }
 
-/** Veille d'un compte, validée ; une section absente ou invalide arrête la veille avec la liste des écarts. */
+/**
+ * Veille d'un compte, validée ; une section absente ou invalide arrête la veille avec la liste des écarts. Les comptes que
+ * Romain a sortis (relecture/sorties-comptes.jsonl) ne sont plus parmi les suivis, même s'ils restent dans veille.yaml.
+ */
 export function lireVeilleCompte(compte, chemin = cheminsCompte(compte).veille) {
   const r = SchemaVeilleCompte.safeParse(parse(readFileSync(chemin, "utf8")) ?? {});
   if (!r.success) throw new Error(`${chemin} invalide :\n${r.error.issues.map((i) => `  - ${i.path.join(".")} : ${i.message}`).join("\n")}`);
   const consignes = r.data.decouverte && lireConsignes(compte, join(dirname(chemin), "consignes-tri.yaml"));
   if (consignes) Object.assign(r.data.decouverte, { consignes_cibles: consignes.cibles });
-  return r.data;
+  return { ...r.data, tiktok: sansSortis(r.data.tiktok, comptesSortis(lireSorties(compte, join(dirname(chemin), "relecture", "sorties-comptes.jsonl")))) };
 }
 
 /** Créateurs exclus, en minuscules : Set. Pur. */
