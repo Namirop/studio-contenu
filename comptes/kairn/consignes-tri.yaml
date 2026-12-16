@@ -4,7 +4,7 @@
 # `version` : à augmenter à chaque changement de texte. `longueur_max` : caractères par cible, au plus. Une consigne qui
 # s'allonge à chaque erreur finit par se contredire : on corrige ou on retire avant d'ajouter.
 # La commande savoir:regle écrit ici une règle acceptée (moteur/savoir/apprendre.mjs).
-version: 2
+version: 3
 longueur_max: 1100
 cibles:
   langues: >-
@@ -46,6 +46,7 @@ cibles:
   culture-g: >-
     des curieux qui testent ou enrichissent leur culture générale : quiz, questions de culture, listes de choses à
     savoir, listes de chaînes YouTube ou de podcasts pour se cultiver, vidéos dont le propos est la culture générale.
-    Le seul #culturegenerale n'en fait pas : une méthode pour mémoriser va dans « memoire ». Une anecdote isolée de
-    vulgarisation sur un métier ou un domaine précis (bâtiment, bricolage, insectes, ingénierie) n'en est pas : «
-    aucune ».
+    Une anecdote de vulgarisation grand public en fait partie, même isolée et sans #culturegenerale : histoire,
+    géographie, espace, animaux, sciences, arts. Le seul #culturegenerale n'en fait pas : une méthode pour mémoriser
+    va dans « memoire ». N'en sont pas, « aucune » : l'explication d'un désagrément du quotidien, ou d'une technique
+    de métier (bâtiment, bricolage, ingénierie).

@@ -98,3 +98,24 @@ complet, 1 min pour le relecteur. Le lundi, une règle à éprouver prend enviro
 
 4 accords sur 6 avec les réponses de Romain. Écarts : @vocabulityfr (non : rien publié depuis le 10/12/2025) et
 @.isabellagrace0 (non : surtout du booktok). Sans réponse : @cesar_cultureg oui, @libraryofamber non.
+
+## Second essai, définition culture-g corrigée
+
+Demande de Romain : une anecdote de vulgarisation grand public est de la culture générale. Registre complété de ses décisions
+du jour, 145 cas. Haiku 5.5, deux passages par consigne ; l'ancienne consigne est recomptée sur les mêmes cas.
+
+| Consigne | Stable sur la base | Accord avec Romain, 145 cas |
+|---|--:|--:|
+| version 2 | 135 sur 139 | 113 |
+| version 3, culture-g corrigée | 137 sur 139 | 111,5 |
+
+L'accord baisse : rien n'a été appliqué aux fiches.
+
+- Réparés, deux passages sur deux : 7655800948530416928, 7670549584657026336 et 7682859044092136737 (astéroïde, éclipse,
+  bouquetin).
+- Cassés, deux passages sur deux : 7704323839055908128 (pourquoi les moustiques piquent ; Romain : aucune, le tri : culture-g)
+  et 7681366903750806817 (fautes de français ; Romain : langues, le tri : aucune).
+- Le premier vient de la correction. Le second avait déjà basculé entre les deux versions précédentes, qui ne différaient que
+  de trois mots sur une autre cible.
+- Neuf autres cas changent à un passage sur deux, dont sept sans lien avec la culture générale. Entre les deux versions
+  précédentes, l'écart était de 2 points : 1,5 point est du même ordre que ce bruit.
