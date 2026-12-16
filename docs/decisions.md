@@ -168,6 +168,15 @@ le message de commit ou le document cité.
 - 2026-12-16 — Modèles de la CLI toujours en 5.5, sans alias : un test le vérifie.
 - 2026-12-16 — Photos : memoire et enregistreurs passent en premier, à tour égal, sans budget de plus.
 - 2026-12-16 — Comptes de carrousels français : aucun ajouté ; parjeanne et lamiapolitique écartés de la liste.
-- 2026-12-16 — Essai des reels Instagram (0,166 $) : deepmine donne les mêmes vues que l'actor officiel (22 reels sur 23 à
-  0,1 % près) pour quatre fois moins cher, mais il faut borner l'âge, sinon il rend des reels de dix mois. Seul
-  data-slayer donne enregistrements et partages : 13 reels sur 13 au-dessus de 1 000 vues, rarement en dessous.
+- 2026-12-16 — Reels Instagram : rien n'est branché pour l'instant. Langues et étudiants sont déjà les cibles les plus
+  fournies, la recherche ne trouve rien sur lecteurs, memoire et enregistreurs n'ont pas été testés. Essai de trois actors,
+  0,166 $, prix du plan Apify gratuit (`moteur/outils/comparer-reels.mjs`) :
+  - `deepmine/instagram-reels-search`, 0,00065 $ le reel : recherche par mots ou par compte ; vues, mentions J'aime, date,
+    légende, transcription gratuite quand Instagram en a une ; jamais de partages sur l'essai, ni enregistrements, ni
+    carrousels. Le filtre d'âge est nécessaire : sans lui, des reels de 9 à 11 mois ; à 90 jours, 20 reels récents, presque
+    tous dans le sujet. 0 résultat pour « retenir ce que je lis » et « retenir un livre ».
+  - `apify/instagram-reel-scraper` (officiel), 0,0026 $ le reel et 0,001 $ par run : par compte seulement. Mêmes vues que
+    deepmine sur 22 reels sur 23, à 0,1 % près. L'option partages (0,007 $) n'a rien rendu sur 5 reels.
+  - `data-slayer/instagram-post-details`, 0,0025 $ le post et 0,002 $ par run : part d'un lien ; seul à rendre
+    enregistrements et partages, sur 13 reels sur 13 au-dessus de 1 000 vues. En dessous, enregistrements sur 4 des 7, aucun
+    partage. Ses vues Instagram et ses vues totales peuvent différer du simple au triple.

@@ -21,8 +21,8 @@ role: Une ligne par reste à faire hors du plan de décembre ; une ligne supprim
 - Pérennité des patterns : revoir les seuils mi-janvier 2027, avec les nouveaux créateurs
   (`savoir/domaines/apprentissage/grille.yaml`, clé `perennite`). Au 16/12, 11 familles sur 14 sont déjà durables.
   D'ici là, le générateur ne lit pas la page.
-- Reels Instagram (tâche 2.10) : décider de brancher ou non `deepmine/instagram-reels-search` (recherche et bases) et
-  `data-slayer/instagram-post-details` (enregistrements et partages des seuls gagnants). Rien n'est branché.
+- Reels Instagram (tâche 2.10) : à reprendre pour un compte client sur Instagram, ou quand le relecteur des fiches sera en
+  service. Tester alors memoire et enregistreurs (résultats du premier essai : `docs/decisions.md`, 16/12/2026).
 - `kairn/polices/` reste dans `kairn/` : `montage/planche-rendu.py` le lit en dur. Il rejoint
   `donnees/medias/` avec le montage (étape H, lot 4).
 - **Entre le 24 et le 29/12/2026** — Mesurer le tri sur des vidéos neuves : tirer 30 vidéos des vrais passages de la
