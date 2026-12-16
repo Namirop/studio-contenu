@@ -14,7 +14,7 @@
     "budgetSondeUsd": 0.5
   },
   "collecte": {
-    "sourceUE": "auto",
+    "sourceUE": "apify",
     "actor": "economique",
     "pubsParAnnonceur": { "FR": 40, "US": 15 },
     "pubsParMotCle": 20,

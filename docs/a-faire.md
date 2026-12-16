@@ -23,6 +23,10 @@ role: Une ligne par reste à faire hors du plan de décembre ; une ligne supprim
   D'ici là, le générateur ne lit pas la page.
 - Reels Instagram (tâche 2.10) : à reprendre pour un compte client sur Instagram, ou quand le relecteur des fiches sera
   en service. Tester alors memoire et enregistreurs (résultats du premier essai : `docs/decisions.md`, 16/12/2026).
+- API officielle de Meta (tâche 2.9) : mise de côté. Gratuite pour la France, elle ajoute le nombre de personnes
+  touchées par pub. À reprendre pour un client qui suit ses concurrents en France. Il faudra que Romain confirme son
+  identité, crée une app Meta et renouvelle le jeton environ tous les 60 jours, puis tester la collecte avant de
+  l'activer (`moteur/config.json`, `collecte.sourceUE`, sur « apify » d'ici là).
 - `kairn/polices/` reste dans `kairn/` : `montage/planche-rendu.py` le lit en dur. Il rejoint
   `donnees/medias/` avec le montage (étape H, lot 4).
 - **Entre le 24 et le 29/12/2026** — Mesurer le tri sur des vidéos neuves : tirer 30 vidéos des vrais passages de la
