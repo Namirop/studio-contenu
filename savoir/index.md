@@ -6,4 +6,4 @@ role: Index de la base de savoir (régénéré par moteur/savoir/index.mjs, ne p
 
 | Domaine | Fiches | Dernière vue | Index |
 |---|--:|---|---|
-| apprentissage | 121 | 2026-12-15 | [index](domaines/apprentissage/index.md) |
+| apprentissage | 160 | 2026-12-16 | [index](domaines/apprentissage/index.md) |
