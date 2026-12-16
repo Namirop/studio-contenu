@@ -1,0 +1,37 @@
+# Données de compte du montage face caméra, lues par kairn/montage/monter.mjs.
+
+da: bleu-nuit            # fichier de da/montage/
+cible: enregistreurs     # cible par défaut ; une vidéo la change dans son plan.json
+
+marque: Kairn            # mot qui désigne la phrase produit dans le script
+texte_derriere_tete:
+  fr: kairn.me
+  en: kairn.me/en
+
+# Écrans de l'app actuelle (banque donnees/assets/kairn/). {cible} et {langue} sont remplacés. haut et bas : bande
+# gardée, en px de la capture. mots : débuts de mots du script qui appellent cet écran.
+ecrans:
+  depot:
+    fichier: "{cible}-{langue}-depot-mobile.png"
+    haut: 246
+    bas: 1235
+    mots: { fr: [colle, dépose, note, mets, ajoute, importe], en: [paste, drop, add, put] }
+  concepts:
+    fichier: "{cible}-{langue}-concepts-mobile.png"
+    haut: 250
+    bas: 1150
+    mots: { fr: [concept, notion, découpe, transforme], en: [concept, pull, idea] }
+  question:
+    fichier: "{cible}-{langue}-question-cadree-mobile.png"
+    mots: { fr: [question, repose, redemande, interroge, revient, revoir], en: [question, quiz, ask] }
+  aujourdhui:
+    fichier: "{cible}-{langue}-aujourdhui-mobile.png"
+    haut: 300
+    bas: 965
+    mots: { fr: [minute, jour, session], en: [minute, day, session] }
+
+# Le dépôt « enregistreurs » en français porte sur git, trop technique hors d'une vidéo sur le code : on montre celui
+# des lecteurs (un podcast sur le sommeil), comme regles/produit.yaml le fait pour les carrousels.
+cibles_captures:
+  fr: { enregistreurs: lecteurs, memoire: lecteurs, culture-g: lecteurs }
+  en: { memoire: lecteurs, culture-g: lecteurs }

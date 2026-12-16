@@ -1,0 +1,22 @@
+{
+  "role": "DA de montage validée le 09/10/2026 (vidéo 1). Une DA = un fichier de ce dossier ; plan.json la choisit par son nom. Emplacements en px sur 1080 × 1920 : les textes tiennent dans la zone commune de kairn/montage/plateformes.json (vérifié par lib/plan.test.mjs).",
+  "couleurs": {
+    "accent": "#1b4fc4",
+    "accentSurVideo": "#86b7f0",
+    "nuit": "#0d2236",
+    "nuitProfonde": "#040b14",
+    "papier": "#eef5f7",
+    "encre": "#ffffff"
+  },
+  "polices": { "titre": "Unbounded", "texte": "Satoshi", "marque": "Bricolage Grotesque", "mono": "Geist Mono" },
+  "cadrages": { "normal": 1, "serre": 1.12 },
+  "contourFlou": { "flou": 12, "bord": 7 },
+  "titre": { "centreX": 510, "largeur": 756, "y": 940, "bas": 1245, "tailleMax": 92, "maxCar": 16, "maxLignes": 5 },
+  "sousTitres": { "style": "ligne", "centreX": 510, "largeur": 756, "y": 1075, "tailleMax": 74, "maxCar": 18, "maxMots": 5 },
+  "capture": { "x": 110, "y": 262, "largeur": 860, "hauteur": 728 },
+  "ecranCoupe": {
+    "capture": { "x": 110, "y": 215, "largeur": 860, "hauteur": 680 },
+    "etapes": { "haut": 290, "bas": 890, "max": 3 }
+  },
+  "derriereTete": { "largeur": 940, "chevauchement": 82, "basMin": 440 }
+}

@@ -35,7 +35,7 @@ def main():
     a.add_argument("--duree", type=float)
     o = a.parse_args()
     o.entree, o.sortie = str(Path(o.entree).resolve()), str(Path(o.sortie).resolve())
-    ici = MODELE_RNN.parent
+    ici = MODELE_RNN.parent if o.reglage == "C" else None
 
     coupe = (["-ss", str(o.debut)] if o.debut is not None else []) + ["-i", o.entree] + (["-t", str(o.duree)] if o.duree is not None else [])
     pre = chaine(o.reglage)

@@ -9,7 +9,9 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "npm test --prefix moteur",
+    "test": "npm test --prefix moteur && npm run test:montage",
+    "test:montage": "node --test \"kairn/montage/lib/*.test.mjs\" \"kairn/montage/remotion/src/lib/*.test.ts\"",
+    "monter": "node kairn/montage/monter.mjs",
     "docs:check": "node moteur/outils/docs-check.mjs",
     "donnees:check": "node moteur/outils/donnees-check.mjs",
     "sauvegarde": "node moteur/outils/sauvegarde.mjs",

@@ -1,0 +1,6 @@
+{
+  "role": "Bandes couvertes par l'interface de chaque plateforme, en px sur 1080 × 1920. Aucune ne publie de mesure officielle pour une vidéo ordinaire : on prend la plus sévère des valeurs relevées le 16/12/2026 (consignes publicitaires de YouTube et de Meta reprises par plusieurs guides, relevés de guides pour TikTok).",
+  "youtube": { "nom": "YouTube Shorts", "haut": 288, "bas": 672, "gauche": 48, "droite": 192 },
+  "tiktok": { "nom": "TikTok", "haut": 200, "bas": 370, "gauche": 60, "droite": 164 },
+  "instagram": { "nom": "Instagram Reels", "haut": 269, "bas": 672, "gauche": 65, "droite": 120 }
+}

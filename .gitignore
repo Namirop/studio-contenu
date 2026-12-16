@@ -58,3 +58,7 @@ kairn/inspirations/**/*.png
 
 # kairn montage : audio brut extrait au dérush (régénérable).
 kairn/videos/*/derush/audio.raw
+
+# kairn montage : travail intermédiaire de monter.mjs (régénérable) et planches de contrôle.
+kairn/videos/*/travail/
+kairn/videos/*/sortie/

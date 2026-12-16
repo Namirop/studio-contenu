@@ -29,11 +29,16 @@ export const SousTitre: React.FC<{
   decalage?: number;
   motCle?: string;
   style?: StyleSousTitre;
-}> = ({ mots, y, decalage = 0, motCle, style: styleProp }) => {
+  /** Style « ligne » : largeur utile (px), taille la plus grande, longueur des groupes. */
+  largeur?: number;
+  tailleMax?: number;
+  maxMots?: number;
+  maxCar?: number;
+}> = ({ mots, y, decalage = 0, motCle, style: styleProp, largeur = 900, tailleMax = 74, maxMots = 4, maxCar = 20 }) => {
   const styleVideo = useContext(StyleSousTitres);
   const style = styleProp ?? styleVideo;
   const s = useCurrentFrame() / FPS + decalage;
-  const groupes = style === "ligne" ? decouper(mots, { maxMots: 4, maxCar: 20 }) : decouper(mots);
+  const groupes = style === "ligne" ? decouper(mots, { maxMots, maxCar }) : decouper(mots);
   const i = groupes.reduce((acc, g, j) => (s >= g[0].debut - 0.05 ? j : acc), -1);
   if (i < 0) return null;
   const g = groupes[i];
@@ -70,10 +75,10 @@ export const SousTitre: React.FC<{
   if (style === "ligne") {
     const visibles = g.filter((m) => !/^[:;]$/.test(m.mot)).map((m) => ({ ...m, mot: m.mot.replace(/\s*:$/, "") }));
     const texte = visibles.map((m) => m.mot).join(" ").toUpperCase();
-    const taille = Math.min(74, Math.floor((900 / largeurTexte(texte, "800 100px Unbounded")) * 100));
+    const taille = Math.min(tailleMax, Math.floor((largeur / largeurTexte(texte, `800 100px ${polices.titre}`)) * 100));
     return (
       <div style={{ ...boite, whiteSpace: "nowrap" }}>
-        <span style={{ fontFamily: "Unbounded", fontWeight: 800, fontSize: taille, lineHeight: 1.2, textTransform: "uppercase", color: couleurs.encre }}>
+        <span style={{ fontFamily: polices.titre, fontWeight: 800, fontSize: taille, lineHeight: 1.2, textTransform: "uppercase", color: couleurs.encre }}>
           {visibles.map((m, j) => {
             const [, coeur, ponct] = /^(.*?)([.,!?;:]*)$/.exec(m.mot) ?? [m.mot, m.mot, ""];
             const surligne = cle(m) ? interpolate(s, [m.debut - 0.03, m.debut + 0.17], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: courbe }) : 0;
@@ -139,7 +144,7 @@ export const SousTitre: React.FC<{
   const fort = g[k].mot.replace(/[.,:;]$/, "");
   // Le mot fort tient toujours sur une ligne : Unbounded 900 en capitales ≈ 0,8 em par caractère, 940 px utiles
   const tailleFort = Math.min(98, Math.floor(940 / (fort.length * 0.8)));
-  const petit: React.CSSProperties = { fontFamily: "Unbounded", fontWeight: 800, fontSize: 46, letterSpacing: "0.01em", color: couleurs.encre, textShadow: ombre, textTransform: "uppercase", lineHeight: 1.25 };
+  const petit: React.CSSProperties = { fontFamily: polices.titre, fontWeight: 800, fontSize: 46, letterSpacing: "0.01em", color: couleurs.encre, textShadow: ombre, textTransform: "uppercase", lineHeight: 1.25 };
   return (
     <div style={boite}>
       {amorce && <div style={petit}>{amorce}</div>}

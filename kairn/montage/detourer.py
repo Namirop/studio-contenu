@@ -2,7 +2,7 @@
 
 Usage : python montage/detourer.py <video> <debut_s> <duree_s> <dossier_sortie> [--modele mobilenetv3|resnet50]
                                    [--ratio 0.25] [--apercu]
-Écrit <dossier_sortie>/NNNN.png : masque de la personne (blanc, transparence = matte), à la taille de la vidéo, une image
+Écrit <dossier_sortie>/NNNN.png : masque de la personne (blanc, transparence = matte), à la taille de la vidéo (ou réduit par --echelle), une image
 par image de la vidéo à partir de <debut_s>. RVM est récurrent (il garde un état d'une image à l'autre) : le contour ne
 scintille pas, contrairement à un détourage image par image. --apercu écrit aussi apercu.mp4 (la personne sur fond
 magenta) pour juger les bords.
@@ -20,6 +20,13 @@ from PIL import Image
 MODELES = Path(__file__).resolve().parent / "modeles"
 
 
+def session(modele="resnet50", dossier=None):
+    """Session ONNX du modèle ; les modèles sont hors git, `dossier` désigne ceux du dossier principal."""
+    options = ort.SessionOptions()
+    options.enable_cpu_mem_arena = False  # rend la mémoire entre deux images : la machine n'en a pas de reste
+    return ort.InferenceSession(str(Path(dossier or MODELES) / f"rvm_{modele}_fp32.onnx"), options, providers=["CPUExecutionProvider"])
+
+
 def taille(video):
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
                         "-of", "csv=p=0", str(video)], capture_output=True, text=True, check=True).stdout
@@ -35,18 +42,20 @@ def main():
     a.add_argument("sortie")
     a.add_argument("--modele", default="resnet50")
     a.add_argument("--ratio", type=float, default=0.25)
+    a.add_argument("--modeles", help="dossier des modèles (défaut : modeles/ à côté du script)")
+    a.add_argument("--echelle", type=float, default=1.0, help="taille de calcul et des masques (0.5 : quatre fois moins de mémoire)")
     a.add_argument("--apercu", action="store_true")
     o = a.parse_args()
 
-    w, h = taille(o.video)
+    w, h = (round(v * o.echelle / 2) * 2 for v in taille(o.video))
     sortie = Path(o.sortie)
     sortie.mkdir(parents=True, exist_ok=True)
-    sess = ort.InferenceSession(str(MODELES / f"rvm_{o.modele}_fp32.onnx"), providers=["CPUExecutionProvider"])
+    sess = session(o.modele, o.modeles)
     rec = [np.zeros([1, 1, 1, 1], np.float32)] * 4
-    ratio = np.array([o.ratio], np.float32)
+    ratio = np.array([min(1, o.ratio / o.echelle)], np.float32)
 
     lecteur = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{o.debut:.3f}", "-i", o.video, "-t", f"{o.duree:.3f}",
-                                "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+                                "-vf", f"scale={w}:{h}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     apercu = None
     if o.apercu:
         apercu = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}",

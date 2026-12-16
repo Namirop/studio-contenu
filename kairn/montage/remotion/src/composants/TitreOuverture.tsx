@@ -1,6 +1,6 @@
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
-import { couleurs, courbe, FPS } from "../da";
+import { couleurs, courbe, FPS, polices } from "../da";
 
 export type MotTitre = { texte: string; t: number; accent?: boolean };
 
@@ -25,7 +25,7 @@ export const TitreOuverture: React.FC<{ mots: MotTitre[]; fin: number; y?: numbe
               visibility: s >= m.t ? "visible" : "hidden",
               opacity: Math.min(1, p * 2),
               transform: `scale(${1.3 - 0.3 * p})`,
-              fontFamily: "Unbounded",
+              fontFamily: polices.titre,
               fontWeight: 900,
               fontSize: taille,
               lineHeight: 1.12,

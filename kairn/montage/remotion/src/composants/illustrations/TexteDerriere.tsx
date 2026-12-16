@@ -1,5 +1,5 @@
 import React from "react";
-import { couleurs } from "../../da";
+import { couleurs, polices } from "../../da";
 import { largeurTexte } from "../../lib/mesure";
 
 /**
@@ -8,7 +8,7 @@ import { largeurTexte } from "../../lib/mesure";
  * devant le bas des lettres, la plus grande partie reste lisible.
  */
 export const TexteDerriere: React.FC<{ texte: string; basY?: number; largeur?: number }> = ({ texte, basY = 455, largeur = 940 }) => {
-  const taille = Math.min(230, Math.floor((largeur / largeurTexte(texte, "900 100px Unbounded")) * 100));
+  const taille = Math.min(230, Math.floor((largeur / largeurTexte(texte, `900 100px ${polices.titre}`)) * 100));
   const tranche = Array.from({ length: 9 }, (_, k) => `${k + 1}px ${k + 1}px 0 ${couleurs.nuit}`).join(", ");
   return (
     <div
@@ -18,7 +18,7 @@ export const TexteDerriere: React.FC<{ texte: string; basY?: number; largeur?: n
         right: 0,
         top: basY - taille,
         textAlign: "center",
-        fontFamily: "Unbounded",
+        fontFamily: polices.titre,
         fontWeight: 900,
         fontSize: taille,
         lineHeight: 1,

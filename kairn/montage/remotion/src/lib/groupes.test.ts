@@ -17,7 +17,7 @@ test("un bloc trop long est recoupé là où le mot de gauche n'est pas un mot o
 });
 
 test("aucune fin de groupe sur un mot outil sur les 9 lignes de la vidéo 1", () => {
-  const edl = JSON.parse(readFileSync(new URL("../../public/video1/edl.json", import.meta.url), "utf8"));
+  const edl = JSON.parse(readFileSync(new URL("../../../../videos/1/derush/edl.json", import.meta.url), "utf8"));
   for (const l of edl.lignes) {
     const groupes = grouper(l.mots.map((m: { mot: string }) => m.mot));
     console.log(l.numero, groupes.map((x) => x.join(" ")).join(" | "));
