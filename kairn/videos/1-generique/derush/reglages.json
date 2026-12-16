@@ -1,0 +1,7 @@
+{
+ "note": "Réglages à la main du dérush. raccourcirFin : secondes retirées à la fin d'une ligne (ici : le regard part vers l'écran en fin de phrase ; moitié du rallongement de la v2).",
+ "raccourcirFin": {
+  "1": 0.05,
+  "2": 0.11
+ }
+}

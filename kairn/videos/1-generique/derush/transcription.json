@@ -1,0 +1,809 @@
+{
+ "modele": "whisper-large-v3",
+ "duree": 88.484806656,
+ "texte": " Arrête d'enregistrer tes TikToks. Enregistrer, ce n'est pas apprendre, c'est reporter. Ce qui fait retenir, c'est de voir l'info. Ce qui fait retenir, c'est de revoir l'info au bon moment, pas de la stocker. Donc à la place, tu vas faire ça. Dès qu'un TikTok t'apprend un truc, tu colles l'idée dans Kern. Une simple phrase suffit. Kern, il te la transforme en question et il te les repose juste avant que tu l'oublies. Kern, il la transforme en question et il te les repose juste avant que tu l'oublies Kern, il la transforme en question et il te les repose juste avant que tu l'oublies Tu réponds bien, il attend plus longtemps avant de revenir, tu te plantes, il revient plus vite 5 minutes par jour. Et ce que tu as vu, tu le gardes. Allez, je t'autorise un dernier enregistrement, cette vidéo. Mais cette fois-ci, reviens-y.",
+ "mots": [
+  {
+   "mot": "Arrête",
+   "debut": 1.78,
+   "fin": 2.24
+  },
+  {
+   "mot": "d'enregistrer",
+   "debut": 2.24,
+   "fin": 3.08
+  },
+  {
+   "mot": "tes",
+   "debut": 3.08,
+   "fin": 3.5
+  },
+  {
+   "mot": "TikToks.",
+   "debut": 3.5,
+   "fin": 6.28
+  },
+  {
+   "mot": "Enregistrer,",
+   "debut": 6.28,
+   "fin": 6.86
+  },
+  {
+   "mot": "ce",
+   "debut": 6.86,
+   "fin": 7.18
+  },
+  {
+   "mot": "n'est",
+   "debut": 7.18,
+   "fin": 7.3
+  },
+  {
+   "mot": "pas",
+   "debut": 7.3,
+   "fin": 7.5
+  },
+  {
+   "mot": "apprendre,",
+   "debut": 7.5,
+   "fin": 8.24
+  },
+  {
+   "mot": "c'est",
+   "debut": 8.24,
+   "fin": 8.32
+  },
+  {
+   "mot": "reporter.",
+   "debut": 8.32,
+   "fin": 9.24
+  },
+  {
+   "mot": "Ce",
+   "debut": 11.82,
+   "fin": 11.9
+  },
+  {
+   "mot": "qui",
+   "debut": 11.9,
+   "fin": 12.04
+  },
+  {
+   "mot": "fait",
+   "debut": 12.04,
+   "fin": 12.18
+  },
+  {
+   "mot": "retenir,",
+   "debut": 12.18,
+   "fin": 12.82
+  },
+  {
+   "mot": "c'est",
+   "debut": 12.82,
+   "fin": 12.92
+  },
+  {
+   "mot": "de",
+   "debut": 12.92,
+   "fin": 13.04
+  },
+  {
+   "mot": "voir",
+   "debut": 13.04,
+   "fin": 13.12
+  },
+  {
+   "mot": "l'info.",
+   "debut": 13.12,
+   "fin": 15.08
+  },
+  {
+   "mot": "Ce",
+   "debut": 15.08,
+   "fin": 15.18
+  },
+  {
+   "mot": "qui",
+   "debut": 15.18,
+   "fin": 15.28
+  },
+  {
+   "mot": "fait",
+   "debut": 15.28,
+   "fin": 15.48
+  },
+  {
+   "mot": "retenir,",
+   "debut": 15.48,
+   "fin": 16.02
+  },
+  {
+   "mot": "c'est",
+   "debut": 16.02,
+   "fin": 16.06
+  },
+  {
+   "mot": "de",
+   "debut": 16.06,
+   "fin": 16.2
+  },
+  {
+   "mot": "revoir",
+   "debut": 16.2,
+   "fin": 16.36
+  },
+  {
+   "mot": "l'info",
+   "debut": 16.36,
+   "fin": 16.78
+  },
+  {
+   "mot": "au",
+   "debut": 16.78,
+   "fin": 17.02
+  },
+  {
+   "mot": "bon",
+   "debut": 16.24,
+   "fin": 17.26
+  },
+  {
+   "mot": "moment,",
+   "debut": 17.26,
+   "fin": 18
+  },
+  {
+   "mot": "pas",
+   "debut": 18,
+   "fin": 18.12
+  },
+  {
+   "mot": "de",
+   "debut": 18.12,
+   "fin": 18.24
+  },
+  {
+   "mot": "la",
+   "debut": 18.24,
+   "fin": 18.34
+  },
+  {
+   "mot": "stocker.",
+   "debut": 18.34,
+   "fin": 21.02
+  },
+  {
+   "mot": "Donc",
+   "debut": 21.02,
+   "fin": 21.2
+  },
+  {
+   "mot": "à",
+   "debut": 21.2,
+   "fin": 21.36
+  },
+  {
+   "mot": "la",
+   "debut": 21.36,
+   "fin": 21.48
+  },
+  {
+   "mot": "place,",
+   "debut": 21.48,
+   "fin": 21.86
+  },
+  {
+   "mot": "tu",
+   "debut": 21.86,
+   "fin": 22.1
+  },
+  {
+   "mot": "vas",
+   "debut": 22.1,
+   "fin": 22.2
+  },
+  {
+   "mot": "faire",
+   "debut": 22.2,
+   "fin": 22.36
+  },
+  {
+   "mot": "ça.",
+   "debut": 22.36,
+   "fin": 22.58
+  },
+  {
+   "mot": "Dès",
+   "debut": 26.98,
+   "fin": 27.14
+  },
+  {
+   "mot": "qu'un",
+   "debut": 27.14,
+   "fin": 27.32
+  },
+  {
+   "mot": "TikTok",
+   "debut": 27.32,
+   "fin": 27.5
+  },
+  {
+   "mot": "t'apprend",
+   "debut": 27.5,
+   "fin": 27.86
+  },
+  {
+   "mot": "un",
+   "debut": 27.86,
+   "fin": 28.02
+  },
+  {
+   "mot": "truc,",
+   "debut": 28.02,
+   "fin": 28.52
+  },
+  {
+   "mot": "tu",
+   "debut": 28.52,
+   "fin": 28.62
+  },
+  {
+   "mot": "colles",
+   "debut": 28.62,
+   "fin": 28.98
+  },
+  {
+   "mot": "l'idée",
+   "debut": 28.98,
+   "fin": 29.26
+  },
+  {
+   "mot": "dans",
+   "debut": 29.26,
+   "fin": 29.54
+  },
+  {
+   "mot": "Kern.",
+   "debut": 29.54,
+   "fin": 29.92
+  },
+  {
+   "mot": "Une",
+   "debut": 29.92,
+   "fin": 30.18
+  },
+  {
+   "mot": "simple",
+   "debut": 30.18,
+   "fin": 30.54
+  },
+  {
+   "mot": "phrase",
+   "debut": 30.54,
+   "fin": 30.8
+  },
+  {
+   "mot": "suffit.",
+   "debut": 30.8,
+   "fin": 31.74
+  },
+  {
+   "mot": "Kern,",
+   "debut": 34.78,
+   "fin": 35.38
+  },
+  {
+   "mot": "il",
+   "debut": 35.38,
+   "fin": 35.4
+  },
+  {
+   "mot": "te",
+   "debut": 35.4,
+   "fin": 35.46
+  },
+  {
+   "mot": "la",
+   "debut": 35.46,
+   "fin": 35.52
+  },
+  {
+   "mot": "transforme",
+   "debut": 35.52,
+   "fin": 35.9
+  },
+  {
+   "mot": "en",
+   "debut": 35.9,
+   "fin": 36.02
+  },
+  {
+   "mot": "question",
+   "debut": 36.02,
+   "fin": 36.36
+  },
+  {
+   "mot": "et",
+   "debut": 36.36,
+   "fin": 36.94
+  },
+  {
+   "mot": "il",
+   "debut": 36.94,
+   "fin": 37.02
+  },
+  {
+   "mot": "te",
+   "debut": 37.02,
+   "fin": 37.04
+  },
+  {
+   "mot": "les",
+   "debut": 37.04,
+   "fin": 37.16
+  },
+  {
+   "mot": "repose",
+   "debut": 37.16,
+   "fin": 37.62
+  },
+  {
+   "mot": "juste",
+   "debut": 37.62,
+   "fin": 44.2
+  },
+  {
+   "mot": "avant",
+   "debut": 44.2,
+   "fin": 44.52
+  },
+  {
+   "mot": "que",
+   "debut": 44.52,
+   "fin": 44.64
+  },
+  {
+   "mot": "tu",
+   "debut": 44.64,
+   "fin": 44.78
+  },
+  {
+   "mot": "l'oublies.",
+   "debut": 44.78,
+   "fin": 45.04
+  },
+  {
+   "mot": "Kern,",
+   "debut": 48.74,
+   "fin": 49.34
+  },
+  {
+   "mot": "il",
+   "debut": 49.34,
+   "fin": 49.36
+  },
+  {
+   "mot": "la",
+   "debut": 49.36,
+   "fin": 49.42
+  },
+  {
+   "mot": "transforme",
+   "debut": 49.42,
+   "fin": 49.82
+  },
+  {
+   "mot": "en",
+   "debut": 49.82,
+   "fin": 49.94
+  },
+  {
+   "mot": "question",
+   "debut": 49.94,
+   "fin": 50.26
+  },
+  {
+   "mot": "et",
+   "debut": 50.26,
+   "fin": 50.82
+  },
+  {
+   "mot": "il",
+   "debut": 50.82,
+   "fin": 50.92
+  },
+  {
+   "mot": "te",
+   "debut": 50.92,
+   "fin": 51.02
+  },
+  {
+   "mot": "les",
+   "debut": 51.02,
+   "fin": 51.1
+  },
+  {
+   "mot": "repose",
+   "debut": 51.1,
+   "fin": 51.5
+  },
+  {
+   "mot": "juste",
+   "debut": 51.5,
+   "fin": 51.9
+  },
+  {
+   "mot": "avant",
+   "debut": 51.9,
+   "fin": 52.14
+  },
+  {
+   "mot": "que",
+   "debut": 52.14,
+   "fin": 52.22
+  },
+  {
+   "mot": "tu",
+   "debut": 52.22,
+   "fin": 52.36
+  },
+  {
+   "mot": "l'oublies",
+   "debut": 52.36,
+   "fin": 52.58
+  },
+  {
+   "mot": "Kern,",
+   "debut": 56.22,
+   "fin": 56.86
+  },
+  {
+   "mot": "il",
+   "debut": 56.86,
+   "fin": 56.9
+  },
+  {
+   "mot": "la",
+   "debut": 56.9,
+   "fin": 57.02
+  },
+  {
+   "mot": "transforme",
+   "debut": 57.02,
+   "fin": 59.54
+  },
+  {
+   "mot": "en",
+   "debut": 59.54,
+   "fin": 59.66
+  },
+  {
+   "mot": "question",
+   "debut": 59.66,
+   "fin": 59.98
+  },
+  {
+   "mot": "et",
+   "debut": 59.98,
+   "fin": 60.58
+  },
+  {
+   "mot": "il",
+   "debut": 60.58,
+   "fin": 60.7
+  },
+  {
+   "mot": "te",
+   "debut": 60.7,
+   "fin": 60.78
+  },
+  {
+   "mot": "les",
+   "debut": 60.78,
+   "fin": 60.88
+  },
+  {
+   "mot": "repose",
+   "debut": 60.88,
+   "fin": 61.28
+  },
+  {
+   "mot": "juste",
+   "debut": 61.28,
+   "fin": 61.66
+  },
+  {
+   "mot": "avant",
+   "debut": 61.66,
+   "fin": 61.88
+  },
+  {
+   "mot": "que",
+   "debut": 61.88,
+   "fin": 62
+  },
+  {
+   "mot": "tu",
+   "debut": 62,
+   "fin": 62.14
+  },
+  {
+   "mot": "l'oublies",
+   "debut": 62.14,
+   "fin": 62.38
+  },
+  {
+   "mot": "Tu",
+   "debut": 68.82,
+   "fin": 68.9
+  },
+  {
+   "mot": "réponds",
+   "debut": 68.9,
+   "fin": 69.14
+  },
+  {
+   "mot": "bien,",
+   "debut": 69.14,
+   "fin": 69.82
+  },
+  {
+   "mot": "il",
+   "debut": 69.82,
+   "fin": 69.92
+  },
+  {
+   "mot": "attend",
+   "debut": 69.92,
+   "fin": 70.14
+  },
+  {
+   "mot": "plus",
+   "debut": 70.14,
+   "fin": 70.3
+  },
+  {
+   "mot": "longtemps",
+   "debut": 70.3,
+   "fin": 70.54
+  },
+  {
+   "mot": "avant",
+   "debut": 70.54,
+   "fin": 70.68
+  },
+  {
+   "mot": "de",
+   "debut": 70.68,
+   "fin": 70.76
+  },
+  {
+   "mot": "revenir,",
+   "debut": 70.76,
+   "fin": 71.38
+  },
+  {
+   "mot": "tu",
+   "debut": 71.38,
+   "fin": 71.48
+  },
+  {
+   "mot": "te",
+   "debut": 71.48,
+   "fin": 71.62
+  },
+  {
+   "mot": "plantes,",
+   "debut": 71.62,
+   "fin": 72.3
+  },
+  {
+   "mot": "il",
+   "debut": 72.3,
+   "fin": 72.42
+  },
+  {
+   "mot": "revient",
+   "debut": 72.42,
+   "fin": 72.58
+  },
+  {
+   "mot": "plus",
+   "debut": 72.58,
+   "fin": 72.76
+  },
+  {
+   "mot": "vite",
+   "debut": 72.76,
+   "fin": 72.96
+  },
+  {
+   "mot": "5",
+   "debut": 76.1,
+   "fin": 76.36
+  },
+  {
+   "mot": "minutes",
+   "debut": 76.36,
+   "fin": 76.66
+  },
+  {
+   "mot": "par",
+   "debut": 76.66,
+   "fin": 76.9
+  },
+  {
+   "mot": "jour.",
+   "debut": 76.9,
+   "fin": 77.64
+  },
+  {
+   "mot": "Et",
+   "debut": 77.64,
+   "fin": 77.72
+  },
+  {
+   "mot": "ce",
+   "debut": 77.72,
+   "fin": 77.76
+  },
+  {
+   "mot": "que",
+   "debut": 77.76,
+   "fin": 77.88
+  },
+  {
+   "mot": "tu",
+   "debut": 77.88,
+   "fin": 77.98
+  },
+  {
+   "mot": "as",
+   "debut": 77.98,
+   "fin": 78.04
+  },
+  {
+   "mot": "vu,",
+   "debut": 78.04,
+   "fin": 78.52
+  },
+  {
+   "mot": "tu",
+   "debut": 78.52,
+   "fin": 78.62
+  },
+  {
+   "mot": "le",
+   "debut": 78.62,
+   "fin": 78.76
+  },
+  {
+   "mot": "gardes.",
+   "debut": 78.76,
+   "fin": 79
+  },
+  {
+   "mot": "Allez,",
+   "debut": 81.82,
+   "fin": 82.26
+  },
+  {
+   "mot": "je",
+   "debut": 82.26,
+   "fin": 82.38
+  },
+  {
+   "mot": "t'autorise",
+   "debut": 82.38,
+   "fin": 82.76
+  },
+  {
+   "mot": "un",
+   "debut": 82.76,
+   "fin": 82.9
+  },
+  {
+   "mot": "dernier",
+   "debut": 82.9,
+   "fin": 83.42
+  },
+  {
+   "mot": "enregistrement,",
+   "debut": 83.42,
+   "fin": 84.66
+  },
+  {
+   "mot": "cette",
+   "debut": 84.66,
+   "fin": 84.76
+  },
+  {
+   "mot": "vidéo.",
+   "debut": 84.76,
+   "fin": 85.52
+  },
+  {
+   "mot": "Mais",
+   "debut": 85.64,
+   "fin": 85.76
+  },
+  {
+   "mot": "cette",
+   "debut": 85.76,
+   "fin": 85.94
+  },
+  {
+   "mot": "fois-ci,",
+   "debut": 85.94,
+   "fin": 86.8
+  },
+  {
+   "mot": "reviens-y.",
+   "debut": 86.8,
+   "fin": 87.08
+  }
+ ],
+ "segments": [
+  {
+   "debut": 0,
+   "fin": 8.76,
+   "texte": "Arrête d'enregistrer tes TikToks. Enregistrer, ce n'est pas apprendre, c'est reporter."
+  },
+  {
+   "debut": 8.76,
+   "fin": 16.74,
+   "texte": "Ce qui fait retenir, c'est de voir l'info. Ce qui fait retenir, c'est de revoir l'info au"
+  },
+  {
+   "debut": 16.74,
+   "fin": 22.439999,
+   "texte": "bon moment, pas de la stocker. Donc à la place, tu vas faire ça."
+  },
+  {
+   "debut": 22.439999,
+   "fin": 31.259998,
+   "texte": "Dès qu'un TikTok t'apprend un truc, tu colles l'idée dans Kern. Une simple phrase suffit."
+  },
+  {
+   "debut": 34.6,
+   "fin": 45.059998,
+   "texte": "Kern, il te la transforme en question et il te les repose juste avant que tu l'oublies."
+  },
+  {
+   "debut": 45.059998,
+   "fin": 52.62,
+   "texte": "Kern, il la transforme en question et il te les repose juste avant que tu l'oublies"
+  },
+  {
+   "debut": 52.62,
+   "fin": 62.399998,
+   "texte": "Kern, il la transforme en question et il te les repose juste avant que tu l'oublies"
+  },
+  {
+   "debut": 68.46,
+   "fin": 72.979996,
+   "texte": "Tu réponds bien, il attend plus longtemps avant de revenir, tu te plantes, il revient plus vite"
+  },
+  {
+   "debut": 72.979996,
+   "fin": 77.21999,
+   "texte": "5 minutes par jour."
+  },
+  {
+   "debut": 77.64,
+   "fin": 79.03999,
+   "texte": "Et ce que tu as vu, tu le gardes."
+  },
+  {
+   "debut": 81.53999,
+   "fin": 85.03999,
+   "texte": "Allez, je t'autorise un dernier enregistrement, cette vidéo."
+  },
+  {
+   "debut": 85.63999,
+   "fin": 87.1,
+   "texte": "Mais cette fois-ci, reviens-y."
+  }
+ ]
+}
