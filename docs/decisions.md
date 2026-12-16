@@ -158,6 +158,16 @@ le message de commit ou le document cité.
 - 2026-12-15 — Pérennité des patterns : mesurée sur les gagnants de la base, pas sur tous les contenus collectés ; un
   pattern souvent publié n'est pas un pattern qui gagne. Seuils proposés : 4 créateurs, 9 mois pour « durable ». À 6 mois,
   11 familles sur 14 l'étaient et l'étiquette ne triait plus rien.
-- 2026-12-15 — Pubs Meta, proposé : second tri sur le contenu entier après l'analyse. Le premier ne lit que le texte
-  d'accompagnement : « learn faster » suffisait à faire passer une pub de maquettes. Une pub sort si deux lectures
-  s'accordent.
+- 2026-12-16 — Pubs Meta, second tri en service : sur le contenu entier, après l'analyse ; une pub sort si deux lectures
+  s'accordent. Le premier ne lit que le texte d'accompagnement : « learn faster » suffisait à faire passer une maquette.
+- 2026-12-16 — Premier tri des pubs : Haiku 5.5, garde dans le doute, ne juge plus la pertinence des annonceurs suivis. Trois
+  passages sur les 250 messages du 14/12 : 7 verdicts changeants, contre 13 avec Haiku 4.5 et 10 avec Sonnet 5.5. La
+  langue du texte reste filtrée pour tous : sans elle, 18 pubs d'annonceurs suivis dans d'autres langues revenaient.
+- 2026-12-16 — « Méthode » remplacé par quatre angles (rapide et facile, technique, démonstration, extrait de leçon). Toutes
+  les pubs gardées sont classées par la même tâche, et reclassées quand `angles_version` change.
+- 2026-12-16 — Modèles de la CLI toujours en 5.5, sans alias : un test le vérifie.
+- 2026-12-16 — Photos : memoire et enregistreurs passent en premier, à tour égal, sans budget de plus.
+- 2026-12-16 — Comptes de carrousels français : aucun ajouté ; parjeanne et lamiapolitique écartés de la liste.
+- 2026-12-16 — Essai des reels Instagram (0,166 $) : deepmine donne les mêmes vues que l'actor officiel (22 reels sur 23 à
+  0,1 % près) pour quatre fois moins cher, mais il faut borner l'âge, sinon il rend des reels de dix mois. Seul
+  data-slayer donne enregistrements et partages : 13 reels sur 13 au-dessus de 1 000 vues, rarement en dessous.

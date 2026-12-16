@@ -45,10 +45,16 @@ niche:
   sujet_commentaires: l'apprentissage, la lecture ou les révisions
   exemples_douleurs: oublier, ne rien retenir, procrastiner, ne pas finir
 
-# Tri de pertinence des messages collectés (lib/pertinence.mjs). Changer la consigne demande d'incrémenter
-# `version` : les verdicts rendus sous une version précédente sont ignorés et les messages retriés.
+# Tri de pertinence des pubs (lib/pertinence.mjs), en deux temps : le premier sur le texte d'accompagnement, qui n'écarte
+# que l'évident et épargne les annonceurs suivis ; le second sur le contenu des gagnantes, avec les exclusions de
+# `contenu` en plus de la consigne. Chaque étage a sa `version`, à incrémenter quand son texte change : les verdicts
+# rendus sous une version précédente sont ignorés.
 pertinence:
-  version: 2
+  version: 3
+  contenu:
+    version: 2
+    exclusions:
+      - "si le produit sert d'abord à faire son travail et non à apprendre (application ou ouvrage de référence d'un métier, calculateur, aide à la décision, assistant de rédaction ou de code), même s'il vise aussi des étudiants et contient quelques fiches ou mini-leçons ; une app faite pour réviser un examen, même professionnel, reste pertinente"
   consigne: |
     Tu tries des publicités pour une veille concurrentielle.
 
@@ -62,12 +68,17 @@ pertinence:
     - si elle porte sur l'orientation professionnelle, la recherche d'emploi ou d'alternance, ou si c'est un webinaire carrière ;
     - si le produit n'a rien à voir avec apprendre ou retenir, même quand le texte emploie « oublier », « retenir » ou « réviser » (voyage, alimentation, banque, bricolage, entretien auto, mode, outil bureautique généraliste…).
 
-# Angles d'un contenu gagnant (un seul, le dominant) : clé, libellé court, exemple pour la consigne et la légende.
+# Angles d'un contenu gagnant (un seul, le dominant) : clé, libellé court, exemple pour la consigne et la légende. Toute
+# modification demande d'incrémenter `angles_version` : les pubs gardées sont alors toutes reclassées.
+angles_version: 2
 angles:
   douleur: { libelle: Douleur, exemple: "part d'un problème vécu : oublier ce qu'on lit, perdre du temps, ne pas finir ses livres" }
-  identite: { libelle: Identité, exemple: "s'adresse à un type de personne : « les gens qui lisent… », « si tu es étudiant… »" }
-  preuve_chiffree: { libelle: Preuve chiffrée, exemple: "s'appuie sur un chiffre : nombre d'utilisateurs, % de rétention, note" }
-  methode: { libelle: Méthode, exemple: "explique un mécanisme ou une technique : répétition espacée, résumés en 15 min" }
+  identite: { libelle: Identité, exemple: "l'accroche nomme ou vise un type de personne : « les gens qui lisent… », « si tu es étudiant… », « tu prépares le DCG ? »" }
+  preuve_chiffree: { libelle: Preuve chiffrée, exemple: "s'appuie sur un chiffre de résultat ou de popularité : nombre d'utilisateurs, % de rétention, note, témoignage avec classement ; une durée d'apprentissage n'en est pas une" }
+  rapidite: { libelle: Rapide et facile, exemple: "l'accroche ou l'essentiel de la pub promet d'aller vite ou de faire peu d'effort : « en 7 heures », « en 60 jours », « sans vraiment lire » ; un « 10 minutes par jour » glissé à la fin ne suffit pas" }
+  technique: { libelle: Technique expliquée, exemple: "nomme une technique et dit comment elle marche, au point qu'on pourrait l'appliquer sans le produit : rappel actif, système en 6 étapes, 5 habitudes" }
+  demonstration: { libelle: Démonstration, exemple: "l'argument, c'est le produit lui-même : la pub le montre en marche ou fait la liste de ce qu'il contient, sans partir d'un problème, d'un public nommé, d'un chiffre ni d'une promesse de vitesse" }
+  extrait: { libelle: Extrait de leçon, exemple: "la pub est déjà un bout de leçon : un mot à répéter, une liste de phrases, une fiche de cours" }
   comparaison: { libelle: Comparaison, exemple: "se compare à une autre solution : lire le livre entier, Anki, prendre des notes" }
   curiosite: { libelle: Curiosité, exemple: "ouvre une question ou un secret sans donner la réponse" }
   transformation: { libelle: Transformation, exemple: "avant/après, ce que devient l'utilisateur" }
@@ -223,6 +234,8 @@ quotidien:
     base_validite_jours: 30
     # Un contenu pertinent dont la base n'a pas pu être collectée ce jour (budget) attend son tour.
     attente_jours: 30
+    # Recherches de photos : ces cibles passent devant les autres dans la rotation, parce qu'aucune n'y avait tourné.
+    photos_en_premier: [memoire, enregistreurs]
     # Intervalle de re-sonde en jours : actif selon son rendement (fort = un nouveau gagnant aux 2 dernières
     # sondes, moyen = un nouveau contenu pertinent, nul = rien), et surveillé.
     rotation: { fort: 2, moyen: 4, nul: 7, surveille: 7 }

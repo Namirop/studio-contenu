@@ -22,6 +22,14 @@ test("table : la vraie est valide ; canal et forme du modèle vont ensemble ; un
   assert.throws(avec({ canal: "api-anthropic", modele: "claude-x" }), /prix manquant/);
 });
 
+test("modeles.json : aucune tâche de la CLI sous la version 5.5, ni d'alias sans version", () => {
+  const anciens = Object.entries(lireTable().taches).filter(([, r]) => r.canal === "claude-cli").filter(([, r]) => {
+    const m = r.modele.match(/^claude-[a-z]+-(\d+)(?:-(\d+))?$/);
+    return !m || Number(m[1]) * 100 + Number(m[2] ?? 0) < 505;
+  });
+  assert.deepEqual(anciens.map(([tache, r]) => `${tache} : ${r.modele}`), []);
+});
+
 test("un seul point d'entrée : aucun autre module n'appelle la CLI, l'API ou OpenRouter", () => {
   const moteur = join(RACINE_STUDIO, "moteur");
   const permis = new Set(["lib/modeles.mjs", "lib/claude-cli.mjs", "lib/openrouter.mjs"]);

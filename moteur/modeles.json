@@ -6,15 +6,15 @@
     "fiche-classement": { "canal": "claude-cli", "modele": "claude-sonnet-5-5" },
     "fiche-deroule": { "canal": "claude-cli", "modele": "claude-sonnet-5-5" },
     "fiche-matiere": { "canal": "claude-cli", "modele": "claude-sonnet-5-5" },
-    "hebdo": { "canal": "claude-cli", "modele": "claude-sonnet-5" },
-    "captures": { "canal": "claude-cli", "modele": "opus" },
-    "essai": { "canal": "claude-cli", "modele": "claude-haiku-4-5" },
-    "carrousel-redaction": { "canal": "claude-cli", "modele": "claude-sonnet-5" },
-    "carrousel-classement": { "canal": "claude-cli", "modele": "claude-haiku-4-5" },
+    "hebdo": { "canal": "claude-cli", "modele": "claude-sonnet-5-5" },
+    "captures": { "canal": "claude-cli", "modele": "claude-opus-5-5" },
+    "essai": { "canal": "claude-cli", "modele": "claude-haiku-5-5" },
+    "carrousel-redaction": { "canal": "claude-cli", "modele": "claude-sonnet-5-5" },
+    "carrousel-classement": { "canal": "claude-cli", "modele": "claude-haiku-5-5" },
 
-    "pertinence": { "canal": "claude-cli", "modele": "claude-haiku-4-5" },
-    "paroles": { "canal": "claude-cli", "modele": "claude-haiku-4-5" },
-    "analyse": { "canal": "claude-cli", "modele": "claude-sonnet-5" },
+    "pertinence": { "canal": "claude-cli", "modele": "claude-haiku-5-5" },
+    "paroles": { "canal": "claude-cli", "modele": "claude-haiku-5-5" },
+    "analyse": { "canal": "claude-cli", "modele": "claude-sonnet-5-5" },
     "pertinence-complete": { "canal": "claude-cli", "modele": "claude-sonnet-5-5" },
     "angles": { "canal": "claude-cli", "modele": "claude-sonnet-5-5" },
     "langue-adressee": { "canal": "claude-cli", "modele": "claude-sonnet-5-5" },
@@ -42,8 +42,8 @@
     "format-communs": { "canal": "openrouter", "modele": "anthropic/claude-sonnet-5.5", "reasoning": true }
   },
   "prixUsdParMTok": {
-    "claude-sonnet-5": { "entree": 2, "sortie": 10 },
-    "claude-haiku-4-5": { "entree": 1, "sortie": 5 },
-    "claude-opus-5": { "entree": 5, "sortie": 25 }
+    "claude-opus-5-5": { "entree": 4, "sortie": 20 },
+    "claude-sonnet-5-5": { "entree": 2, "sortie": 10 },
+    "claude-haiku-5-5": { "entree": 0.1, "sortie": 0.5 }
   }
 }

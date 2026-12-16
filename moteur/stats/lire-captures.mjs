@@ -20,7 +20,6 @@ import { lireCompte } from "../lib/compte.mjs";
 import { ajouterPosts, ajouterReleves, idDepuisUrl, infosSortie, lireRegistre, lireReleves, prochainId } from "./registre.mjs";
 import { isoParis, versIso } from "./posts.mjs";
 
-const MODELE = "opus";
 const ECRANS = ["metriques", "retention", "trafic", "spectateurs", "age", "engagement", "autre"];
 const n = { type: ["number", "null"] };
 const s = { type: ["string", "null"] };

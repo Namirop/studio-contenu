@@ -44,7 +44,7 @@ import { consigneComplete, trierComplet, trierPertinence } from "./lib/pertinenc
 import { lireVeilleCompte } from "./lib/veille-compte.mjs";
 import { PROJET_DEFAUT } from "./lib/projet.mjs";
 import { dossierVeille } from "./lib/chemins.mjs";
-import { classer, filtrerAnnonceurs, fusionnerParEmpreinte, regrouper } from "./lib/pubs.mjs";
+import { classer, estSuivie, filtrerAnnonceurs, fusionnerParEmpreinte, regrouper } from "./lib/pubs.mjs";
 import { ecrireRapport } from "./lib/rapport.mjs";
 import { metaAds } from "./lib/sources/meta-ads.mjs";
 import { tiktok } from "./lib/sources/tiktok.mjs";
@@ -285,7 +285,11 @@ const contenus = [
 
 const retenus = filtrerAnnonceurs(contenus, config.annonceurs);
 const groupes = regrouper(retenus);
-const triDe = (g) => historique.tri(g, CRITERE_VERSION);
+/** Verdict du premier tri. Un annonceur suivi n'est jamais écarté sur son texte seul : seule la langue compte pour lui. */
+const triDe = (g) => {
+  const tri = historique.tri(g, CRITERE_VERSION);
+  return tri && estSuivie(g.representante, config.annonceurs) ? { ...tri, pertinent: true } : tri;
+};
 const aTrier = config.selection.filtrePertinence ? groupes.filter((g) => !triDe(g)) : [];
 const estimationTri = estPayante("pertinence") ? aTrier.length * config.couts.estimationsUsd.triParMessage : 0;
 
@@ -393,8 +397,8 @@ for (const source of aCollecter) {
     // Des extras passés, seuls les produits de l'analyse reviennent ; les chiffres (vues,
     // surperformance) sont ceux de la semaine.
     // fiche/archive sont stockés relatifs à la racine : on les rend absolus pour le rapport.
-    const { paroles, fiche, archive, langueAdressee, relecture } = connu?.extras ?? {};
-    Object.assign(g, { paroles, langueAdressee, relecture: relecture?.critere === veilleCompte.pertinence.contenu.version ? relecture : null, fiche: absoudre(DOSSIER, fiche), archive: absoudre(DOSSIER, archive) });
+    const { paroles, fiche, archive, langueAdressee, relecture, anglesVersion } = connu?.extras ?? {};
+    Object.assign(g, { paroles, langueAdressee, anglesVersion, relecture: relecture?.critere === veilleCompte.pertinence.contenu.version ? relecture : null, fiche: absoudre(DOSSIER, fiche), archive: absoudre(DOSSIER, archive) });
     g.nouveau = !connu?.premiereFoisGagnante || connu.premiereFoisGagnante === date;
     g.langue = triDe(g)?.langue ?? null;
   }
@@ -628,14 +632,17 @@ for (const g of pubsGardees.filter((g) => g.relecture && !g.relecture.pertinent)
   ecartes.horsSujet.push(g);
   console.log(`  ${g.annonceur} (${g.pays}) écartée : ${g.relecture.motif}`);
 }
-const aReclasser = pubsGardees.filter((g) => !g.horsSujet && !(g.analyse.angle in veilleCompte.angles));
+// Un seul classeur pour toutes les pubs gardées, analysées aujourd'hui ou non : une autre version de la liste les relit toutes.
+const versionAngles = veilleCompte.angles_version;
+const aReclasser = pubsGardees.filter((g) => !g.horsSujet && (g.anglesVersion !== versionAngles || !(g.analyse.angle in veilleCompte.angles)));
 if (aReclasser.length) {
-  console.log(`\nAngle de ${aReclasser.length} pubs analysées sous une autre liste (${reglageTache("angles").modele})…`);
-  (await classerAngles(aReclasser, veilleCompte.angles)).forEach((angle, i) => {
-    if (!angle) return;
-    const g = aReclasser[i];
-    g.analyse = { ...g.analyse, angle, angle_precision: null };
-    historique.noterGagnant(g, { analyse: g.analyse, date });
+  console.log(`\nAngle de ${aReclasser.length} pubs, liste version ${versionAngles} (${reglageTache("angles").modele})…`);
+  const { angles, coutUsd } = await classerAngles(aReclasser, veilleCompte.angles);
+  budget.ajouter("claude", coutUsd);
+  aReclasser.forEach((g, i) => {
+    if (!angles[i]) return;
+    g.analyse = { ...g.analyse, ...angles[i] };
+    historique.noterGagnant(g, { analyse: g.analyse, date, extras: { anglesVersion: versionAngles } });
   });
 }
 historique.sauver();

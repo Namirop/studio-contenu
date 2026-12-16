@@ -37,7 +37,7 @@ const fois = async (f) => { const r = []; for (let i = 0; i < n; i++) r.push(awa
 
 const avis = await fois(async () => (await trierComplet({ gagnants: pubs, consigne })).avis);
 const { langues } = await languesAdressees(pubs, { attendues });
-const classements = await fois(() => classerAngles(pubs, angles));
+const classements = await fois(async () => (await classerAngles(pubs, angles)).angles.map((a) => a?.angle ?? null));
 const resultat = pubs.map((p, i) => ({
   annonceur: p.annonceur, pays: p.pays, lien: p.representante.lien, hook: p.analyse.hook, avant: p.analyse.angle,
   horsLangue: langueEcartee(langues[i], attendues), avis: avis.map((a) => a[i]), angles: classements.map((c) => c[i]),

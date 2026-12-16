@@ -31,6 +31,8 @@ export const SchemaVeilleCompte = z.object({
   }),
   angles: z.record(z.string().regex(/^[a-z_]+$/), z.strictObject({ libelle: Texte, exemple: Texte }))
     .refine((a) => "autre" in a, { message: "l'angle « autre » est obligatoire (repli du modèle)" }),
+  // À incrémenter à chaque changement d'angle ou d'exemple : toutes les pubs gardées sont alors reclassées (lib/angles.mjs).
+  angles_version: z.number().int().positive().default(1),
   meta: z.strictObject({
     annonceurs: z.array(z.strictObject({ nom: Texte, pageId: z.string().regex(/^\d+$/).optional(), pays: z.array(Pays).min(1).optional() })),
     mots_cles: z.record(Pays, z.array(Texte)),
@@ -64,6 +66,8 @@ export const SchemaVeilleCompte = z.object({
         createurs_par_sonde: Entier, socle: z.strictObject({ sondes: Entier, photos: z.number().int().nonnegative() }),
         max_jour: z.strictObject({ sondes: Entier, photos: z.number().int().nonnegative(), bases: Entier }),
       }),
+      // Cibles dont les recherches de photos passent en premier, à tour égal ; le budget du jour n'en dépend pas.
+      photos_en_premier: z.array(Cible).default([]),
       rotation: z.strictObject({ fort: Entier, moyen: Entier, nul: Entier, surveille: Entier }),
     }).refine((d) => d.sondes_usd + d.photos_usd + d.bases_usd + d.rereleves_usd + d.fiches_usd <= d.plafond_usd + 1e-9, { message: "la somme des parts dépasse le plafond du jour" }),
     comptes_suivis: z.strictObject({
