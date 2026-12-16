@@ -7,7 +7,7 @@
 //      sujet ? Une phrase, ou rien (tâche « scripts-matiere », 0 $) ;
 //   3. `choisirFiches` : les plus utiles, `fiches_max` au plus.
 // On reprend une mécanique, jamais un texte : la rédaction ne reçoit que la phrase, et le gabarit si la fiche est en
-// français. La bibliothèque d'octobre (`candidatesOctobre`) ne sert que si la base ne donne presque rien.
+// français.
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -22,8 +22,6 @@ export const RIEN = "rien";
 const LOT = 30; // fiches lues par appel : au-delà, les dernières sont survolées
 const EN_PARALLELE = 3; // appels à la fois : chacun est un processus, une vingtaine sature la mémoire
 const PAR_CREATEUR = 2;
-/** Sous ce nombre de fiches utiles, la bibliothèque d'octobre est lue en plus. */
-export const SECOURS_SOUS = 3;
 
 const couper = (t, n) => { const s = String(t ?? "").replace(/\s+/g, " ").trim(); return s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s; };
 const court = (id) => String(id).replace(/^[a-z]+-(?=\d+$)/, "");
@@ -60,14 +58,6 @@ export function candidates({ fiches, cible, emprunteuses = [], reprises = new Ma
         gabarit: meca.find((l) => l.startsWith("gabarit du hook"))?.replace(/^gabarit du hook\s*:\s*/, "") ?? null,
       };
     });
-}
-
-/** Patterns de la bibliothèque d'octobre au même format, sans ceux que leurs créateurs réussissent moins bien. Pur. */
-export function candidatesOctobre(patterns) {
-  return patterns.filter((p) => p.redaction?.description && p.niveau !== "sous_moyenne" && p.axe !== "sujet").map((p) => ({
-    id: `octobre:${p.axe}:${p.valeur}`, createur: null, cible: "bibliothèque d'octobre", langue: "fr", propre: false, ratio: p.lift_median ?? 0, idee: null,
-    accroche: p.valeur, etapes: [p.redaction.description], mecanique: [], paroles: [], gabarit: p.redaction.formule_hook?.forme ?? null,
-  }));
 }
 
 /** Une fiche telle que le modèle la lit : son essentiel, sans chiffre de vues. Pur. */
@@ -144,18 +134,12 @@ export function choisirFiches(juges, max) {
 
 /**
  * Matière d'un script : { choisies: [{ id, createur, cible, langue, quoi, phrase, force, gabarit }], autres_utiles: [ids],
- * sans_interet: [ids], octobre }. `octobre` : la bibliothèque a-t-elle été lue, et combien de ses patterns ont servi.
+ * sans_interet: [ids], sans_reponse }.
  */
-export async function matiereDuScript({ sujet, contexte, reglages, fiches = lireBase(), reprises = lireReprises(), octobre = [], appel = null }) {
+export async function matiereDuScript({ sujet, contexte, reglages, fiches = lireBase(), reprises = lireReprises(), appel = null }) {
   const cands = candidates({ fiches, cible: sujet.cible, emprunteuses: reglages.emprunteuses, reprises });
   const juges = await jugerFiches(cands, contexte, { appel });
-  let choisies = choisirFiches(juges, reglages.fiches_max);
-  let secours = null;
-  if (choisies.length < SECOURS_SOUS && octobre.length) {
-    const enPlus = choisirFiches(await jugerFiches(octobre, contexte, { appel }), reglages.fiches_max - choisies.length);
-    secours = { lues: octobre.length, utiles: enPlus.length };
-    choisies = [...choisies, ...enPlus];
-  }
+  const choisies = choisirFiches(juges, reglages.fiches_max);
   const prises = new Set(choisies.map((c) => c.id));
   return {
     // Le gabarit d'une fiche étrangère reste ici : la rédaction le traduirait.
@@ -163,6 +147,5 @@ export async function matiereDuScript({ sujet, contexte, reglages, fiches = lire
     autres_utiles: juges.filter((c) => c.verdict && c.verdict.quoi !== RIEN && !prises.has(c.id)).map((c) => c.id),
     sans_interet: juges.filter((c) => c.verdict?.quoi === RIEN).map((c) => c.id),
     sans_reponse: juges.filter((c) => !c.verdict).length,
-    octobre: secours,
   };
 }

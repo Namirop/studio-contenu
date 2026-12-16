@@ -9,7 +9,7 @@ import { ecartRepartition, ecrireLot, jusquAuPropre, lireLot, refaireDepuis, ref
 import { lireTable } from "./modeles.mjs";
 import { consigneAccroches, consigneCorps } from "./scripts-consignes.mjs";
 import { compterMots, construireIndexPlagiat, motsDuCorps, nombresHorsReferences, verifierAccroches, verifierCorps } from "./scripts-garde-fous.mjs";
-import { blocFiche, candidates, candidatesOctobre, choisirFiches, lireVerdicts, matiereDuScript } from "./scripts-matiere.mjs";
+import { blocFiche, candidates, choisirFiches, lireVerdicts, matiereDuScript } from "./scripts-matiere.mjs";
 import { fichesUtilisees, lireScripts, poserScript } from "./scripts-registre.mjs";
 import { estAnnote, rendreLecture, rendreScript } from "./scripts-commande.mjs";
 import { cheminsCompte } from "./chemins.mjs";
@@ -93,17 +93,12 @@ test("verdicts : une autre cible ne prête jamais son sujet ; au plus deux fiche
   assert.deepEqual(choix.map((c) => c.id), ["1", "2", "4"]);
 });
 
-test("matière : gabarit étranger retenu, fiches sans intérêt gardées, octobre en secours seulement", async () => {
+test("matière : gabarit étranger retenu, fiches sans intérêt gardées", async () => {
   const fiches = [fiche("tiktok-1", "lecteurs", { langue: "en" }), fiche("tiktok-2", "langues")];
   const contexte = { marque: "Kairn", produit: "p", cible: "c", sujet: { idee: "i", raconter: "r" }, reglages };
-  let lus = 0;
-  const appel = async ({ consigne }) => { lus += 1; const n = (consigne.match(/^\[\d+\]/gm) ?? []).length; return { resultat: { fiches: Array.from({ length: n }, (_, i) => ({ n: i + 1, quoi: i ? "rien" : "accroche", phrase: i ? null : "Une idée.", force: i ? 0 : 2 })) } }; };
-  const octobre = candidatesOctobre([{ axe: "hook", valeur: "Techniques illégales", niveau: "signature", redaction: { description: "d" } }, { axe: "hook", valeur: "x", niveau: "sous_moyenne", redaction: { description: "d" } }]);
-  const m = await matiereDuScript({ sujet: { cible: "lecteurs" }, contexte, reglages, fiches, reprises: new Map(), octobre, appel });
-  assert.deepEqual(m.choisies.map((f) => [f.id, f.gabarit]), [["tiktok-1", null], ["octobre:hook:Techniques illégales", null]]);
-  assert.deepEqual([m.sans_interet, m.octobre, lus], [["tiktok-2"], { lues: 1, utiles: 1 }, 2]);
-  const pleine = await matiereDuScript({ sujet: { cible: "langues" }, contexte, reglages, fiches: [1, 2, 3].flatMap((i) => Array.from({ length: i === 1 ? 1 : 30 }, (_, k) => fiche(`tiktok-${i}${k}`, "langues"))), reprises: new Map(), octobre, appel });
-  assert.equal(pleine.octobre, null);
+  const appel = async () => ({ resultat: { fiches: [{ n: 1, quoi: "accroche", phrase: "Une idée.", force: 2 }, { n: 2, quoi: "rien", phrase: null, force: 0 }] } });
+  const m = await matiereDuScript({ sujet: { cible: "lecteurs" }, contexte, reglages, fiches, reprises: new Map(), appel });
+  assert.deepEqual([m.choisies.map((f) => [f.id, f.gabarit]), m.sans_interet, m.sans_reponse], [[["tiktok-1", null]], ["tiktok-2"], 0]);
 });
 
 // --- Lot ------------------------------------------------------------------------------------------
@@ -136,7 +131,7 @@ test("réécriture : le refus est renvoyé au modèle ; après le dernier essai,
 
 const ecrit = {
   numero: 2, lot: "l", cree_le: "2026-12-16", langue: "fr", cible: "lecteurs", sujet: "R6", points: [3], idee: "Une idée.", raconter: "r", refs: ["x"], statut: "a_choisir", exemple: "Le siphon bloque les odeurs.",
-  matiere: { choisies: [{ id: "tiktok-1", createur: "x", cible: "langues", langue: "fr", quoi: "accroche", phrase: "Ouvrir sur un défi.", force: 2, gabarit: null }], autres_utiles: [], sans_interet: ["tiktok-9"], sans_reponse: 0, octobre: null },
+  matiere: { choisies: [{ id: "tiktok-1", createur: "x", cible: "langues", langue: "fr", quoi: "accroche", phrase: "Ouvrir sur un défi.", force: 2, gabarit: null }], autres_utiles: [], sans_interet: ["tiktok-9"], sans_reponse: 0 },
   accroches: [{ cle: "a", texte: "Explique ta chasse d'eau.", famille: "defi", fiche: "tiktok-1", comment: "le défi" }, { cle: "b", texte: "T'as compris ?", famille: "question", fiche: null, comment: null }],
   versions: { A: { lignes: ["Un.", "Deux."], mots: 2, duree_s: [30, 32], fiches: [{ id: "tiktok-1", pour: "le défi" }], statut: "ok", alertes: [], essais: 1 } },
 };

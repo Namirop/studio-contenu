@@ -35,7 +35,6 @@
     "banc-niveau1": { "canal": "openrouter", "modele": "openai/gpt-5.6-luna" },
     "banc-grille": { "canal": "openrouter", "modele": "appelant", "reasoning": true },
     "banc-passe2": { "canal": "openrouter", "modele": "appelant" },
-    "banc-patterns": { "canal": "claude-cli", "modele": "claude-sonnet-5-5" },
     "format-niveau1": { "canal": "openrouter", "modele": "openai/gpt-5.6-luna" },
     "format-niveau2": { "canal": "openrouter", "modele": "qwen/qwen3-vl-32b-instruct" },
     "format-niveau3": { "canal": "openrouter", "modele": "qwen/qwen3.8-omni-flash" },

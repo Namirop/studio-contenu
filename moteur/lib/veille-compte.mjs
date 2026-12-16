@@ -88,7 +88,7 @@ export const SchemaVeilleCompte = z.object({
     duree_max_min: Entier,
     commit_fiches: z.strictObject({ pousser: z.boolean() }),
     pubs_meta: z.strictObject({ depuis: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), intervalle_jours: Entier, plafond_passage_usd: Usd, transcription_usd: z.number().nonnegative() }),
-    hebdo: z.strictObject({ propositions_max_par_case: Entier, sans_gagnant_jours: Entier, sortie_fiches_min: Entier }),
+    hebdo: z.strictObject({ propositions_max_par_case: Entier, sans_gagnant_jours: Entier, sortie_fiches_min: Entier, sortie_scripts_min: Entier }),
     // Relecture des fiches, trois interrupteurs indépendants : `actif`, le relecteur (savoir/relire.mjs, fiches vues à
     // partir de `depuis`) et ses avis sur les comptes ; `controle.actif`, les fiches que Romain vérifie chaque semaine ;
     // `regles.actif`, les règles apprises et l'étape d'autonomie. Section absente : rien de tout cela ne tourne.

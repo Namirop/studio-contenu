@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // moteur/savoir/sorties-comptes.mjs
 // Comptes suivis dont les fiches ne servent jamais à nos scripts. Chaque script garde les fiches qu'il a regardées et
-// celles où il n'a rien trouvé à reprendre (lib/scripts-registre.mjs) ; un compte dont `fiches_min` fiches au moins ont
-// été regardées sans qu'aucune n'ait jamais servi est proposé à la sortie, dans le bilan hebdomadaire.
+// celles où il n'a rien trouvé à reprendre (lib/scripts-registre.mjs). Un compte est proposé à la sortie, dans le bilan
+// hebdomadaire, quand `fiches_min` de ses fiches au moins ont été regardées, pour `scripts_min` scripts de sa propre
+// cible au moins, sans qu'aucune n'ait jamais servi à personne.
 // Rien ne sort tout seul : Romain répond par oui ou non.
 //
 //   npm run veille:sortir                       les comptes proposés, et pourquoi
@@ -37,26 +38,29 @@ export function usageDesFiches(scripts) {
 const plusFrequent = (l) => [...Map.groupBy(l, (x) => x)].sort((a, b) => b[1].length - a[1].length)[0]?.[0];
 
 /**
- * Comptes suivis à sortir : [{ compte, regardees, scripts, raison }]. `fiches` : frontmatters ; `reponses` : réponses de
- * Romain ; un « non » ne revient qu'après `min` fiches regardées de plus. Pur.
+ * Comptes suivis à sortir : [{ compte, regardees, scripts, raison }]. `scripts` : ceux de la cible du compte (la plus
+ * fréquente de ses fiches) qui en ont regardé ; un lot d'une autre cible ne lui prend qu'une accroche, il ne prouve rien.
+ * `fiches` : frontmatters ; `reponses` : réponses de Romain ; un « non » ne revient qu'après `min` fiches de plus. Pur.
  */
-export function sortiesProposees({ scripts, fiches, suivis, reponses = [], min }) {
+export function sortiesProposees({ scripts, fiches, suivis, reponses = [], min, scriptsMin }) {
   const usage = usageDesFiches(scripts);
-  const nScripts = scripts.filter((s) => !estAncien(s) && s.matiere).length;
   const derniere = new Map(reponses.map((r) => [r.compte, r]));
   return suivis.flatMap((compte) => {
     const siennes = fiches.filter((d) => d.createur === compte && usage.has(d.id));
     const seuil = min + (derniere.get(compte)?.regardees ?? 0);
     if (siennes.length < seuil || siennes.some((d) => usage.get(d.id) === "servie")) return [];
-    const structure = plusFrequent(siennes.map((d) => d.etiquettes.structure));
-    const raison = `${siennes.length} fiches regardées pour ${nScripts} script${nScripts > 1 ? "s" : ""}, aucune n'a servi. Surtout « ${structure} », pour la cible ${plusFrequent(siennes.map((d) => d.cible))}`;
+    const cible = plusFrequent(siennes.map((d) => d.cible));
+    const ids = new Set(siennes.map((d) => d.id));
+    const nScripts = scripts.filter((s) => s.matiere && s.cible === cible && s.matiere.sans_interet.some((id) => ids.has(id))).length;
+    if (nScripts < scriptsMin) return [];
+    const raison = `${siennes.length} fiches regardées, dont pour ${nScripts} scripts de sa cible (${cible}), aucune n'a servi. Surtout « ${plusFrequent(siennes.map((d) => d.etiquettes.structure))} »`;
     return [{ compte, regardees: siennes.length, scripts: nScripts, raison }];
   }).sort((a, b) => b.regardees - a.regardees || a.compte.localeCompare(b.compte));
 }
 
 /** Comptes à proposer aujourd'hui. */
 export const proposerSorties = (compte = "kairn", veille = lireVeilleCompte(compte)) => sortiesProposees({
-  scripts: lireScripts(compte), fiches: listerFiches().map((f) => f.donnees), suivis: veille.tiktok.comptes, reponses: lireSorties(compte), min: veille.quotidien.hebdo.sortie_fiches_min,
+  scripts: lireScripts(compte), fiches: listerFiches().map((f) => f.donnees), suivis: veille.tiktok.comptes, reponses: lireSorties(compte), min: veille.quotidien.hebdo.sortie_fiches_min, scriptsMin: veille.quotidien.hebdo.sortie_scripts_min,
 });
 
 /** Section du bilan hebdomadaire ; vide quand rien n'est proposé. Pur. */

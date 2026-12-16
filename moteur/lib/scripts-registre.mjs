@@ -24,7 +24,7 @@ const Script = z.strictObject({
   refs: z.array(Id), statut: z.enum(STATUTS),
   matiere: z.strictObject({
     choisies: z.array(z.strictObject({ id: Id, createur: z.string().nullable(), cible: z.string(), langue: z.string(), quoi: z.string(), phrase: z.string(), force: z.number(), gabarit: z.string().nullable() })),
-    autres_utiles: z.array(Id), sans_interet: z.array(Id), sans_reponse: z.number().int(), octobre: z.strictObject({ lues: z.number(), utiles: z.number() }).nullable(),
+    autres_utiles: z.array(Id), sans_interet: z.array(Id), sans_reponse: z.number().int(),
   }).optional(),
   exemple: z.string().optional(),
   /** Ce que fait la ligne qui suit l'accroche, la même pour toutes. */

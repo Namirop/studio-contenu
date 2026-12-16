@@ -49,7 +49,7 @@ function veilleDuScript(s, createurs) {
   const morceaux = fichesUtilisees(s).sort((a, b) => b.ou.length - a.ou.length).slice(0, VEILLE_MAX).map(({ id, pour }) => {
     const c = createurs.get(id);
     const texte = pour.trim().replace(/\.$/, "");
-    return `${texte[0].toLowerCase()}${texte.slice(1)} (${c ? `[@${c.createur ?? "plusieurs créateurs"}](${c.url})` : "bibliothèque d'octobre"})`;
+    return `${texte[0].toLowerCase()}${texte.slice(1)} ([@${c.createur ?? "plusieurs créateurs"}](${c.url}))`;
   });
   return `**Ce qui vient de la veille** : ${morceaux.join(" ; ") || "rien, le script tient sur le sujet et ses études"}.`;
 }

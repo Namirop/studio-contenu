@@ -39,7 +39,6 @@ node veille.mjs scripts marquer 2 publie <url>
 - Une cible de `emprunteuses` lit aussi les autres cibles. Elle leur prend une accroche ou une structure, jamais un sujet
   ni les mots de leurs spectateurs.
 - On reprend une mécanique, jamais un texte. Le gabarit d'une fiche anglaise n'est pas transmis : il serait traduit.
-- La bibliothèque de patterns d'octobre n'est lue que si la base donne moins de trois fiches utiles.
 - Le document à lire ne dit pas quel modèle a écrit quelle version ; `plans/scripts-cle.json` le garde.
 
 ## Garde-fous
@@ -58,8 +57,9 @@ Un modèle relit ensuite le fond : étude dépassée, promesse de trop, phrase q
 ## Comptes suivis à sortir
 
 `plans/scripts.jsonl` garde, par script, les fiches utilisées, les autres fiches utiles et celles sans intérêt. Un compte
-suivi dont au moins `quotidien.hebdo.sortie_fiches_min` fiches (`veille.yaml`) ont été regardées, sans qu'aucune n'ait
-jamais servi, est proposé à la sortie dans le bilan hebdomadaire, avec la raison (`moteur/savoir/sorties-comptes.mjs`).
+suivi est proposé à la sortie dans le bilan hebdomadaire, avec la raison (`moteur/savoir/sorties-comptes.mjs`), quand
+aucune de ses fiches n'a jamais servi et qu'on en a regardé assez : `sortie_fiches_min` fiches, pour `sortie_scripts_min`
+scripts de sa propre cible (`veille.yaml`, `quotidien.hebdo`).
 
 ```bash
 npm run veille:sortir                      # les comptes proposés

@@ -207,7 +207,10 @@ le message de commit ou le document cité.
   ni changement de consigne avant la mesure du 24 au 29/12/2026.
 - 2026-12-16 — Scripts face caméra : ils partent de la base de savoir, plus de la bibliothèque d'octobre ; tout passe par
   `claude -p`. Débit mesuré sur la vidéo 1 montée, 3,6 mots par seconde, au lieu de 2,6 supposés.
-- 2026-12-16 — Bibliothèque d'octobre posée sur les 5 sujets du lot du 21/12 : rien d'utile pour deux d'entre eux, et pour
-  les trois autres des mécaniques faibles ou déjà dans la base. Gardée en secours en attendant la réponse de Romain.
+- 2026-12-16 — Bibliothèque d'octobre abandonnée : posée sur les 5 sujets du lot du 21/12, elle ne donnait rien pour deux
+  d'entre eux, et pour les trois autres des mécaniques faibles ou déjà dans la base. Code et rapport dans
+  `archive/2026-12/bibliotheque-octobre/`, données laissées sur le disque.
+- 2026-12-16 — Comptes à sortir : en plus de 5 fiches regardées, il faut 3 scripts de la cible du compte. Un seul lot, ou
+  les lots d'une autre cible, ne prouvent rien.
 - 2026-12-16 — Plus de mention d'accès (lien en bio, essai) dans un script : Kairn tient en une phrase. Le garde-fou reste
   et se réactive par `scripts.mentions_acces` de `compte.yaml`.

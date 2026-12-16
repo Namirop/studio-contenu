@@ -23,7 +23,7 @@ import { appelerTache, estPayante, reglageTache } from "./modeles.mjs";
 import { produitPourLangue } from "./produit.mjs";
 import { TACHES, consigneAccroches, consigneControle, consigneCorps, schemaAccroches, schemaControle, schemaCorps } from "./scripts-consignes.mjs";
 import { compterMots, construireIndexPlagiat, dureeVersion, phraseProduit, verifierAccroches, verifierCorps } from "./scripts-garde-fous.mjs";
-import { candidatesOctobre, lireBase, lireReprises, matiereDuScript } from "./scripts-matiere.mjs";
+import { lireBase, lireReprises, matiereDuScript } from "./scripts-matiere.mjs";
 import { ecrireCle, ecrireScripts, estAncien, lireCle, lireScripts, poserScript, textesDe } from "./scripts-registre.mjs";
 
 export const ETAPES = ["matiere", "accroches", "corps"];
@@ -80,9 +80,6 @@ function donneesDe(script, c) {
   const refs = script.refs.map((id) => c.biblio.get(id) ?? manque(`référence inconnue : ${id}`));
   return { script, cible: c.cpt.cibles[script.cible], cibleId: script.cible, refs, chiffres: refs.flatMap((r) => r.chiffres), oral: c.oral, langue: c.langue, produit: c.produit, marque: c.marque, reglages: c.reglages, index: c.index, familles: c.cpt.familles_hook, nombre: c.reglages.accroches };
 }
-
-/** Bibliothèque d'octobre, si elle est sur le disque : lue seulement quand la base ne donne presque rien. */
-const lireOctobre = (dataDir) => { const f = join(dataDir, "bibliotheque", "patterns.json"); return existsSync(f) ? candidatesOctobre(JSON.parse(readFileSync(f, "utf8"))) : []; };
 
 // ---------------------------------------------------------------------------------------------
 // Écriture (appels)
@@ -177,8 +174,8 @@ export async function ecrireLot({ lot, nomLot, compte = "kairn", dataDir = chemi
   for (const [i, s] of scripts.entries()) {
     if (s.matiere) continue;
     const contexte = { marque: c.marque, produit: c.produit.fait, cible: c.cpt.cibles[s.cible].public[c.langue], sujet: s, reglages: c.reglages };
-    const m = await matiereDuScript({ sujet: s, contexte, reglages: c.reglages, fiches, reprises, octobre: lireOctobre(dataDir), appel });
-    log(`[${s.numero}] matière : ${m.choisies.length} fiches retenues, ${m.autres_utiles.length} autres utiles, ${m.sans_interet.length} sans intérêt${m.sans_reponse ? `, ${m.sans_reponse} sans réponse` : ""}${m.octobre ? ` ; octobre : ${m.octobre.utiles} sur ${m.octobre.lues}` : ""}`);
+    const m = await matiereDuScript({ sujet: s, contexte, reglages: c.reglages, fiches, reprises, appel });
+    log(`[${s.numero}] matière : ${m.choisies.length} fiches retenues, ${m.autres_utiles.length} autres utiles, ${m.sans_interet.length} sans intérêt${m.sans_reponse ? `, ${m.sans_reponse} sans réponse` : ""}`);
     scripts[i] = garder({ ...s, matiere: m });
   }
 

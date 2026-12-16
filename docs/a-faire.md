@@ -50,5 +50,3 @@ role: Une ligne par reste à faire hors du plan de décembre ; une ligne supprim
   été testé. Décider ensuite d'un seuil plus bas pour ces cibles.
 - Voix de Romain pour les scripts : une seule prise retranscrite (31 s, `comptes/kairn/voix/exemples/oral/`). Dix
   minutes où il parle sans lire aideraient bien plus. Chaque nouvelle prise s'ajoute au dossier.
-- Bibliothèque d'octobre (`donnees/banc/kairn/bibliotheque/`, `moteur/lib/synthese.mjs`) : à abandonner si Romain est
-  d'accord. Posée sur les 5 sujets du lot du 21/12, elle n'apporte rien que la base n'ait déjà.
