@@ -33,7 +33,7 @@ const fiche = (d, nom = "f.md", t = "x\n") => writeFileSync(join(d, "savoir", no
 
 test("commit des fiches : savoir/ seulement, message daté, poussé ; main a avancé entre-temps", () => {
   const { a, b, git } = depots();
-  assert.deepEqual([commit(a).lance, commit(a).message], [false, "aucune fiche nouvelle ou modifiée."]);
+  assert.deepEqual([commit(a).lance, commit(a).message], [false, "aucune fiche, aucun relevé nouveau."]);
   writeFileSync(join(b, "ailleurs.txt"), "b\n"); git(b, "add", "."); git(b, "commit", "-q", "-m", "ailleurs"); git(b, "push", "-q", "origin", "main");
   fiche(a); fiche(a, "index.md", "1\n"); writeFileSync(join(a, "brouillon.txt"), "pas suivi\n");
   assert.match(commit(a, { dryRun: true }).message, /2 fichier\(s\) de savoir\/ seraient commités et poussés/);
@@ -66,7 +66,7 @@ test("commit des fiches : resté local, il part au passage suivant ; un commit a
   assert.equal(git(a, "log", "--format=%s", "-1", "origin/main"), "chore(savoir): fiches du passage du 2026-12-15");
   writeFileSync(join(a, "autre.txt"), "9\n"); git(a, "commit", "-q", "-am", "chore(savoir): fiches du passage du 2026-12-16");
   fiche(a, "g.md");
-  assert.match(commit(a).erreur, /touchent autre chose que savoir\/ et les rapports \(autre\.txt\)/);
+  assert.match(commit(a).erreur, /touchent autre chose que savoir\/, les rapports et les relevés \(autre\.txt\)/);
 });
 
 test("commit du passage : le rapport daté des pubs part avec les fiches, seul s'il le faut ; un autre fichier du dossier reste", () => {
@@ -76,12 +76,28 @@ test("commit du passage : le rapport daté des pubs part avec les fiches, seul s
   rapport("2026-12-28.md"); rapport("2026-12-28.csv"); rapport("notes.md"); fiche(a);
   const r = commit(a);
   assert.equal(r.erreur, undefined, r.message);
-  assert.match(r.message, /^3 fichier\(s\) de savoir\/ et des rapports de veille commités et poussés/);
+  assert.match(r.message, /^3 fichier\(s\) de savoir\/, rapports de veille commités et poussés/);
   assert.deepEqual(git(a, "show", "--name-only", "--format=", "origin/main").split("\n"), ["moteur/rapports/2026-12-28.csv", "moteur/rapports/2026-12-28.md", "savoir/f.md"]);
   assert.equal(git(a, "status", "--porcelain"), "?? moteur/rapports/notes.md");
   rapport("2026-12-29.md");
   assert.equal(commit(a).erreur, undefined);
   assert.equal(git(a, "show", "--name-only", "--format=", "origin/main"), "moteur/rapports/2026-12-29.md");
+});
+
+test("commit du passage : relevés et apparitions de nos posts partent, pas le registre ; ils ne bloquent plus le rebase", () => {
+  const { a, b, git } = depots();
+  const posts = join(a, "comptes", "kairn", "posts");
+  mkdirSync(posts, { recursive: true });
+  for (const f of ["releves", "apparitions", "registre"]) writeFileSync(join(posts, `${f}.jsonl`), "1\n");
+  git(a, "add", "."); git(a, "commit", "-q", "-m", "posts"); git(a, "push", "-q", "origin", "main");
+  git(b, "pull", "-q"); writeFileSync(join(b, "autre.txt"), "b\n"); git(b, "commit", "-q", "-am", "main avance"); git(b, "push", "-q", "origin", "main");
+  for (const f of ["releves", "apparitions"]) writeFileSync(join(posts, `${f}.jsonl`), "1\n2\n");
+  const r = commit(a);
+  assert.equal(r.erreur, undefined, r.message);
+  assert.match(r.message, /^2 fichier\(s\) de relevés de nos posts commités et poussés/);
+  assert.deepEqual(git(a, "show", "--name-only", "--format=", "origin/main").split("\n"), ["comptes/kairn/posts/apparitions.jsonl", "comptes/kairn/posts/releves.jsonl"]);
+  writeFileSync(join(posts, "registre.jsonl"), "1\n2\n");
+  assert.equal(commit(a).lance, false);
 });
 
 test("commit des fiches : conflit annulé, rien de forcé ; branche, index et contrôle du savoir vérifiés avant", () => {
@@ -95,7 +111,7 @@ test("commit des fiches : conflit annulé, rien de forcé ; branche, index et co
   fiche(a, "h.md");
   assert.match(commit(a, { verifierSavoir: () => [{ fichier: "h.md", ecart: "vide" }] }).erreur, /savoir:check signale 1 écart/);
   writeFileSync(join(a, "autre.txt"), "2\n"); git(a, "add", "autre.txt");
-  assert.match(commit(a).erreur, /hors de savoir\/ et des rapports sont déjà indexés \(autre\.txt\)/);
+  assert.match(commit(a).erreur, /hors de savoir\/, des rapports et des relevés sont déjà indexés \(autre\.txt\)/);
   git(a, "checkout", "-q", "-b", "essai");
   assert.match(commit(a).erreur, /sur la branche « essai »/);
 });
