@@ -15,6 +15,8 @@ export const EXEMPLE_MAX = 80;
 export const ACCROCHE_MOTS_MAX = 24; // « t'as » compte pour deux : environ 20 mots à l'œil
 export const LIGNE_MOTS_MAX = 32;
 export const LIGNES = [5, 10];
+/** Sous cette part de ses mots pleins, l'exemple montré à l'écran n'est pas nommé par la voix. */
+export const EXEMPLE_DIT_MIN = 0.6;
 const NGRAMME_PLAGIAT = 8;
 const NGRAMME_VARIETE = 10; // mots communs à partir desquels deux phrases sur l'app sont « la même »
 
@@ -61,6 +63,15 @@ export function nombresHorsReferences(texte, autorises) {
 const nomme = (marque, t) => new RegExp(`\\b${marque}\\b`, "i").test(t);
 /** La ligne qui parle de l'app. */
 export const phraseProduit = (lignes, marque) => lignes.filter((l) => nomme(marque, l)).join(" ");
+
+const MOTS_VIDES = new Set(["veut", "dire", "dans", "avec", "pour", "puis", "cette", "leur", "leurs", "sont", "chez", "elle", "elles", "comme", "deja", "presque", "aux", "les", "des", "une", "est"]);
+/** Part des mots pleins de l'exemple que la voix a dits, au plus tard dans la ligne sur l'app. */
+export function exempleDit(lignes, exemple, marque) {
+  const i = lignes.findIndex((l) => nomme(marque, l));
+  const dits = new Set(motsDe(lignes.slice(0, i < 0 ? lignes.length : i + 1).join(" ")));
+  const pleins = [...new Set(motsDe(exemple))].filter((m) => m.length > 3 && !MOTS_VIDES.has(m));
+  return pleins.length ? pleins.filter((m) => dits.has(m)).length / pleins.length : 1;
+}
 
 /** Ce qui vaut pour tout texte dit : plagiat, chiffres, signes. Rend la raison du refus, ou null. */
 function refusCommun(texte, { index, chiffres }) {
@@ -109,7 +120,7 @@ export function motsDuCorps(accroches, { duree_s: [min, max], mots_par_seconde: 
 }
 
 /**
- * Refus du corps d'un script. `ctx` : { index, chiffres, marque, produit, accroches, reglages, acces, phrasesAvant }.
+ * Refus du corps d'un script. `ctx` : { index, chiffres, marque, produit, accroches, exemple, reglages, acces, phrasesAvant }.
  * `acces` : mention d'accès attendue (texte de produit.yaml) ou null ; sans elle, aucune mention n'est admise.
  * `phrasesAvant` : phrases sur l'app des autres scripts.
  */
@@ -127,6 +138,8 @@ export function verifierCorps(lignes, ctx) {
   if (phrase.split(/[.?…]+(?:\s|$)/).filter((x) => x.trim()).length > 1) refus.push(`la ligne sur ${ctx.marque} doit tenir en une phrase`);
   const interdit = ctx.produit.mots_interdits.find((m) => phrase.toLowerCase().includes(m.toLowerCase()));
   if (interdit) refus.push(`promesse hors liste : « ${interdit} »`);
+
+  if (ctx.exemple && exempleDit(lignes, ctx.exemple, ctx.marque) < EXEMPLE_DIT_MIN) refus.push(`la voix ne nomme pas l'exemple montré à l'écran (« ${ctx.exemple} ») : il doit être dit, avec ses mots, au plus tard dans la ligne sur ${ctx.marque}`);
 
   const mentions = Object.values(ctx.produit.acces);
   const parle = normaliser(texte);

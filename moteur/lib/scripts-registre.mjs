@@ -18,18 +18,19 @@ const Version = z.strictObject({
   fiches: z.array(z.strictObject({ id: Id, pour: z.string() })),
   statut: z.enum(["ok", "a_verifier"]), alertes: z.array(z.string()), essais: z.number().int(),
 });
-export const STATUTS = ["en_cours", "a_choisir", "a_tourner", "tourne", "publie", "abandonne"];
+/** « de_cote » : écrit, gardé, mais ni à lire ni à tourner. */
+export const STATUTS = ["en_cours", "a_choisir", "a_tourner", "tourne", "publie", "de_cote", "abandonne"];
 const Script = z.strictObject({
-  numero: z.number().int().min(1), lot: z.string(), cree_le: z.iso.date(), langue: z.string(), cible: Id, sujet: Id, points: z.array(z.number().int()), idee: z.string(), raconter: z.string(), a_eviter: z.string().optional(), piste_exemple: z.string().optional(),
+  numero: z.number().int().min(1), lot: z.string(), cree_le: z.iso.date(), langue: z.string(), cible: Id, sujet: Id, points: z.array(z.number().int()), idee: z.string(), raconter: z.string(), a_eviter: z.string().optional(), piste_exemple: z.string().optional(), exemple_impose: z.string().optional(), a_l_ecran: z.string().optional(), accroches_gardees: z.array(z.strictObject({ texte: z.string(), famille: z.string() })).optional(),
   refs: z.array(Id), statut: z.enum(STATUTS),
   matiere: z.strictObject({
-    choisies: z.array(z.strictObject({ id: Id, createur: z.string().nullable(), cible: z.string(), langue: z.string(), quoi: z.string(), phrase: z.string(), force: z.number(), gabarit: z.string().nullable() })),
+    choisies: z.array(z.strictObject({ id: Id, createur: z.string().nullable(), cible: z.string(), langue: z.string(), quoi: z.string(), phrase: z.string(), force: z.number(), /** La phrase vient-elle des commentaires de la vidéo ? */ reaction: z.boolean().default(false), gabarit: z.string().nullable() })),
     autres_utiles: z.array(Id), sans_interet: z.array(Id), sans_reponse: z.number().int(),
   }).optional(),
   exemple: z.string().optional(),
   /** Ce que fait la ligne qui suit l'accroche, la même pour toutes. */
   suite: z.string().optional(),
-  accroches: z.array(z.strictObject({ cle: z.string(), texte: z.string(), famille: z.string(), fiche: Id.nullable(), comment: z.string().nullable() })).optional(),
+  accroches: z.array(z.strictObject({ cle: z.string(), texte: z.string(), famille: z.string(), fiche: Id.nullable(), comment: z.string().nullable(), gardee: z.boolean().optional() })).optional(),
   versions: z.record(z.string(), Version).optional(),
   choix: z.strictObject({ le: z.iso.date(), accroche: z.string(), version: z.string() }).optional(),
   url: z.url().optional(), publie_le: z.iso.date().optional(),

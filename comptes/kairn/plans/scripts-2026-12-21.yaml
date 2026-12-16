@@ -1,34 +1,52 @@
 # Lot de scripts face caméra à tourner à partir du lundi 21/12/2026. Lu par `node veille.mjs scripts --lot` (moteur/).
-# Le numéro est celui de la vidéo (kairn/videos/<n>/) ; la vidéo 1 est déjà tournée. Un script = une idée, tirée d'un ou
-# deux points d'un sujet validé (sujets-2026-12.md), dont il prend les références. `a_eviter` : ce qui ferait doublon ou
-# serait faux ; `piste_exemple` : où chercher la phrase montrée à l'écran.
+# Le numéro est celui de la vidéo (kairn/videos/<n>/) ; la vidéo 1 est tournée, la 4 est de côté (registre, « de_cote »).
+# Un script = une idée, tirée d'un ou deux points d'un sujet validé (sujets-2026-12.md), dont il prend les références.
+# `a_eviter` : ce qui ferait doublon ou serait faux ; `accroches_gardees` et `exemple_impose` : déjà choisis ;
+# `a_l_ecran` : consigne de montage.
 scripts:
   - numero: 2
     sujet: R6
     points: [3]
     idee: "T'as fini un livre et t'as l'impression d'avoir compris. Cette impression ne vaut rien tant que t'as pas essayé de l'expliquer."
-    raconter: "L'illusion de comprendre les objets du quotidien (la chasse d'eau, la fermeture éclair) : tout le monde croit savoir, et ça s'écroule dès qu'il faut l'expliquer en détail. Le spectateur peut le vivre pendant la vidéo. Puis on ramène ça à un livre qui explique quelque chose."
+    raconter: "On croit comprendre les objets du quotidien, et ça s'écroule dès qu'il faut les expliquer en détail. Un seul objet dans toute la vidéo : la fermeture éclair. Dès la première ligne après l'accroche, on dit que c'est pour parler des livres qu'on lit. Puis le même test sur un livre qui explique quelque chose."
+    a_eviter: "La chasse d'eau, ou tout autre objet que la fermeture éclair. Arriver au livre après le milieu de la vidéo. Les podcasts et les épisodes : on ne parle que de livres."
+    exemple_impose: "Fermeture éclair : le curseur emboîte chaque dent dans le creux d'en face."
+    a_l_ecran: "la phrase n'apparaît qu'au moment où la voix la dit : avant, elle donnerait la réponse."
+    accroches_gardees:
+      - { famille: defi, texte: "Explique-moi comment marche ta fermeture éclair. Sans la regarder." }
+      - { famille: contradiction, texte: "Tu remontes une fermeture éclair tous les matins sans y penser. Expliquer comment elle tient fermée, c'est une autre histoire." }
   - numero: 3
     sujet: R3
     points: [2, 1]
     idee: "Écouter ses podcasts en accéléré n'est pas le problème. Ce qui manque, c'est de se demander ce qu'on en a retenu."
-    raconter: "Le spectateur culpabilise d'écouter en x2 ; on le rassure (en x2 on comprend presque aussi bien, au-delà ça chute), puis on montre ce qui manque vraiment : se poser des questions sur ce qu'on vient d'entendre."
-  - numero: 4
-    sujet: E2
-    points: [2, 1]
-    idee: "Revoir un tuto te rend plus sûr de toi, pas plus capable."
-    raconter: "L'expérience des gens qui regardent une vidéo de moonwalk (ou de lancer de fléchettes) encore et encore : plus ils la regardent, plus ils se croient capables de le refaire, et ils n'y arrivent pas mieux. Puis ce que le spectateur fait avec ses tutos, et quoi faire à la place de la troisième lecture."
-    a_eviter: "L'idée « enregistrer, ce n'est pas apprendre » : c'est la vidéo 1. Traiter le spectateur de naïf."
-    piste_exemple: "une étape précise du moonwalk, celle qu'on garderait d'un tuto"
+    raconter: "Le spectateur vient de chercher une idée de son dernier épisode. La première ligne amène la vitesse (beaucoup écoutent en accéléré et pensent que ça vient de là). On le rassure sur le x2 avec une seule étude, des étudiants devant des cours en vidéo, racontée pour ce qu'elle est. Puis on montre ce qui manque : se poser une question sur ce qu'on vient d'entendre. On dit à voix haute l'exemple, comme une idée entendue dans un épisode."
+    a_eviter: "Une deuxième étude, même citée en passant (« des étudiants qui répondent à des questions… »). Dire « ça reste à vérifier » ou s'excuser de la limite : rester prudent dans le verbe suffit."
+    exemple_impose: "Les koalas ont des empreintes digitales presque identiques aux nôtres."
+    accroches_gardees:
+      - { famille: defi, texte: "Le dernier épisode que t'as écouté, donne-m'en une idée. Là, sans regarder le titre." }
   - numero: 5
     sujet: E3
     points: [2, 1]
     idee: "Si l'IA te donne la réponse, tu réussis sur le moment, et tu sais moins faire dès qu'elle n'est plus là."
-    raconter: "L'expérience des lycéens en maths : avec l'IA ils réussissent mieux leurs exercices ; on la leur retire, ils font moins bien que ceux qui ne l'ont jamais eue. Puis le geste : se reposer la question plus tard, sans l'IA."
-    a_eviter: "Dire que l'IA rend bête, ou qu'il ne faut pas l'utiliser."
+    raconter: "Des lycéens en maths : avec l'IA ils réussissent mieux leurs exercices ; on la leur retire, ils font moins bien que ceux qui ne l'ont jamais eue. Puis une question toute bête qu'on repose à l'IA, celle de l'exemple : est-ce qu'on peut remplacer la levure par du bicarbonate. Puis le geste : se reposer la question plus tard, sans l'IA."
+    a_eviter: "Dire que l'IA rend bête, ou qu'il ne faut pas l'utiliser. Les tournures de rapport (« évitait l'essentiel de cette baisse », « une IA qui guide sans donner la réponse »). Une autre étude que celle des lycéens, même citée en passant. Excel."
+    exemple_impose: "La levure chimique, c'est du bicarbonate avec un acide déjà dedans."
+    accroches_gardees:
+      - { famille: etiquette, texte: "T'es du genre à reposer à l'IA la question que tu lui as déjà posée le mois dernier." }
   - numero: 6
     sujet: L3
     points: [2, 3]
     idee: "L'espagnol que t'as appris au lycée n'a pas disparu : commence par vérifier ce qu'il te reste avant de tout reprendre à zéro."
-    raconter: "On a testé des gens jusqu'à 50 ans après leurs cours d'espagnol : ce qui avait tenu les premières années était encore là. Puis le spectateur essaie de retrouver un mot pendant la vidéo."
-    a_eviter: "Dire qu'on n'oublie jamais une langue."
+    raconter: "On dit une phrase entendue en cours d'espagnol, « abre la ventana », on laisse le spectateur chercher, puis on donne la réponse. On raconte en une phrase ou deux qu'on a testé des gens jusqu'à cinquante ans après leurs cours et qu'il en restait. Puis quoi faire avant de tout reprendre."
+    a_eviter: "Dire qu'on n'oublie jamais une langue. Toute ligne sur le niveau atteint au départ ou sur la pratique depuis : ça fait cours magistral."
+    exemple_impose: "« Abre la ventana » veut dire « ouvre la fenêtre »."
+    a_l_ecran: "la traduction reste cachée jusqu'à ce que la voix donne la réponse."
+    accroches_gardees:
+      - { famille: defi, texte: "Ton espagnol du lycée, sors-en un mot. Là, sans toucher à ton téléphone." }
+  - numero: 7
+    sujet: E5
+    points: [2, 1]
+    idee: "Une capture d'écran que tu ne rouvres jamais ne t'aide pas à t'en souvenir : c'est en revenant sur l'idée que tu la gardes."
+    raconter: "Dans cet ordre. D'abord une scène vécue, dès la première ligne : t'as vu passer l'astuce du pain dur, t'as fait une capture ; des semaines après, t'as le pain dur en main, et tu fais défiler toute ta galerie sans la retrouver, ou t'as oublié que tu l'avais. Ensuite seulement, l'étude, en une phrase : au musée, les gens se souvenaient moins bien des objets qu'ils avaient pris en photo. Puis l'astuce elle-même, dite à voix haute. Puis le geste : la redire de tête, un peu plus tard."
+    a_eviter: "Refaire la vidéo 1 : « arrête d'enregistrer », « enregistrer, ce n'est pas apprendre », « c'est reporter ». Une autre étude que celle du musée, même citée en passant. Dire ou laisser croire que l'étude portait sur des captures d'écran (« on a testé ça »), ou qu'une capture fait oublier. Dire que ça va plus vite à chaque fois. Faire la morale : on fait tous ça."
+    exemple_impose: "Pour ramollir du pain dur : passe-le sous l'eau, puis au four."

@@ -1,7 +1,7 @@
 {
   "2": {
-    "A": "claude-sonnet-5-5",
-    "B": "claude-opus-5-5"
+    "A": "claude-opus-5-5",
+    "B": "claude-sonnet-5-5"
   },
   "3": {
     "A": "claude-sonnet-5-5",
@@ -16,6 +16,10 @@
     "B": "claude-sonnet-5-5"
   },
   "6": {
+    "A": "claude-opus-5-5",
+    "B": "claude-sonnet-5-5"
+  },
+  "7": {
     "A": "claude-sonnet-5-5",
     "B": "claude-opus-5-5"
   },

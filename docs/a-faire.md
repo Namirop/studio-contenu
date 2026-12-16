@@ -50,3 +50,5 @@ role: Une ligne par reste à faire hors du plan de décembre ; une ligne supprim
   été testé. Décider ensuite d'un seuil plus bas pour ces cibles.
 - Voix de Romain pour les scripts : une seule prise retranscrite (31 s, `comptes/kairn/voix/exemples/oral/`). Dix
   minutes où il parle sans lire aideraient bien plus. Chaque nouvelle prise s'ajoute au dossier.
+- Début janvier 2027, avec le bilan de nos posts : lire aussi leurs commentaires, comme ceux des fiches
+  (`moteur/savoir/commentaires.mjs`). Nos stats restent dans `comptes/`, jamais dans `savoir/`.

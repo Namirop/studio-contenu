@@ -11,7 +11,8 @@ un canal payant dans `moteur/modeles.json` arrête la commande.
 ## Un lot
 
 Un fichier YAML de `comptes/<compte>/plans/` : par vidéo, un numéro (celui de `kairn/videos/<n>/`), un sujet validé, un
-ou deux de ses points, l'idée et ce qu'on raconte. Une vidéo porte une idée, pas les quatre points du carrousel. Un lot
+ou deux de ses points, l'idée et ce qu'on raconte. Une vidéo porte une idée, pas les quatre points du carrousel. Au besoin : `accroches_gardees`, `exemple_impose`, et
+`a_l_ecran` pour une consigne de montage. Un lot
 qui ne suit pas la répartition du compte est refusé.
 
 Dans `moteur/` :
@@ -36,8 +37,10 @@ node veille.mjs scripts marquer 2 publie <url>
 - Une fiche hors sujet ou à la matière douteuse n'est jamais lue. Les idées de `relecture/a-reprendre.jsonl` sont
   données avec leur fiche.
 - « Rien » est une réponse normale. Au plus `fiches_max` fiches vont à l'écriture, deux par créateur.
-- Une cible de `emprunteuses` lit aussi les autres cibles. Elle leur prend une accroche ou une structure, jamais un sujet
-  ni les mots de leurs spectateurs.
+- L'étape matière lit aussi « Ce que les gens relèvent » (`savoir/README.md`) : le moment qui a fait réagir, s'il se
+  reprend, et ce que les spectateurs de la cible disent de leurs difficultés.
+- Une cible de `emprunteuses` lit aussi les autres cibles. Elle leur prend une accroche, une structure ou ce qui a fait
+  réagir, jamais un sujet, ni les mots et les besoins de leurs spectateurs.
 - On reprend une mécanique, jamais un texte. Le gabarit d'une fiche anglaise n'est pas transmis : il serait traduit.
 - Le document à lire ne dit pas quel modèle a écrit quelle version ; `plans/scripts-cle.json` le garde.
 
@@ -49,6 +52,8 @@ En code, `moteur/lib/scripts-garde-fous.mjs` :
 - aucun chiffre hors du champ `chiffres` des références du sujet, en chiffres ou en lettres ;
 - l'app dans une seule phrase, sans mot interdit de `produit.yaml`, et dite autrement d'un script à l'autre ;
 - une mention d'accès seulement si `mentions_acces` en demande une ;
+- la voix nomme l'exemple montré à l'écran, au plus tard dans la phrase sur l'app ; ce qu'elle dit de coller est
+  exactement ce qu'on voit ;
 - une longueur en fourchette, accroche comprise, quelle que soit l'accroche choisie.
 
 Un modèle relit ensuite le fond : étude dépassée, promesse de trop, phrase qu'on ne dirait pas. Un refus renvoie le texte

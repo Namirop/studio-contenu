@@ -37,7 +37,7 @@ const manque = (message) => { throw new Error(message); };
 // Lot et contexte (lecture)
 // ---------------------------------------------------------------------------------------------
 
-const SchemaLot = z.strictObject({ scripts: z.array(z.strictObject({ numero: z.number().int().min(1), sujet: z.string(), points: z.array(z.number().int().positive()).min(1), idee: z.string().min(1), raconter: z.string().min(1), a_eviter: z.string().optional(), piste_exemple: z.string().optional() })).min(1) });
+const SchemaLot = z.strictObject({ scripts: z.array(z.strictObject({ numero: z.number().int().min(1), sujet: z.string(), points: z.array(z.number().int().positive()).min(1), idee: z.string().min(1), raconter: z.string().min(1), a_eviter: z.string().optional(), piste_exemple: z.string().optional(), exemple_impose: z.string().optional(), a_l_ecran: z.string().optional(), accroches_gardees: z.array(z.strictObject({ texte: z.string(), famille: z.string() })).optional() })).min(1) });
 
 /** Écart entre un lot et la répartition voulue, en clair ; chaîne vide si elle est respectée. Pur. */
 export function ecartRepartition(scripts, voulu) {
@@ -111,18 +111,21 @@ const demander = async (tache, consigne, schema, appel) => (await appelerTache(t
 
 async function ecrireAccroches(script, c, { origines, dejaDites, appel }) {
   const d = donneesDe(script, c);
+  const gardees = (script.accroches_gardees ?? []).map((a) => ({ ...a, fiche: null, comment: null }));
+  // Ce qui est déjà choisi passe tel quel, quoi que le modèle en ait fait.
+  const completer = (v) => ({ ...v, accroches: [...gardees, ...v.accroches.filter((a) => !gardees.some((g) => g.texte === a.texte.trim()))], exemple: script.exemple_impose ?? v.exemple });
   const r = await jusquAuPropre({
-    ecrire: (rappel) => demander(TACHES.accroches, consigneAccroches({ ...d, dejaDites }) + rappel, schemaAccroches(d.familles), appel),
+    ecrire: async (rappel) => completer(await demander(TACHES.accroches, consigneAccroches({ ...d, dejaDites }) + rappel, schemaAccroches(d.familles), appel)),
     refuser: (v) => verifierAccroches(v, d),
     relire: (v) => demander(TACHES.controle, consigneControle({ ...d, script: { ...script, ...v }, origines }), schemaControle, appel),
   });
   const ficheDe = (n) => script.matiere.choisies[n - 1]?.id ?? null;
-  const accroches = r.valeur.accroches.map((a, i) => ({ cle: lettre("a", i), texte: a.texte.trim(), famille: a.famille, fiche: ficheDe(a.fiche), comment: ficheDe(a.fiche) ? a.comment : null }));
+  const accroches = r.valeur.accroches.map((a, i) => ({ cle: lettre("a", i), texte: a.texte.trim(), famille: a.famille, fiche: ficheDe(a.fiche), comment: ficheDe(a.fiche) ? a.comment : null, ...(i < gardees.length ? { gardee: true } : {}) }));
   return { exemple: r.valeur.exemple.trim(), suite: r.valeur.suite.trim(), accroches, statut: r.statut, alertes: r.alertes };
 }
 
-async function ecrireCorps(script, c, tache, { origines, phrasesAvant, acces, appel }) {
-  const d = { ...donneesDe(script, c), accroches: script.accroches, phrasesAvant, acces };
+async function ecrireCorps(script, c, tache, { origines, phrasesAvant, acces, rang, appel }) {
+  const d = { ...donneesDe(script, c), accroches: script.accroches, exemple: script.exemple, phrasesAvant, acces, rang };
   const r = await jusquAuPropre({
     ecrire: (rappel) => demander(tache, consigneCorps(d) + rappel, schemaCorps, appel),
     refuser: (v) => verifierCorps(v.lignes, d),
@@ -167,7 +170,9 @@ export async function ecrireLot({ lot, nomLot, compte = "kairn", dataDir = chemi
   const scripts = lot.filter((s) => !numeros || numeros.includes(s.numero)).map((s) => {
     const deja = lire().find((x) => x.numero === s.numero);
     if (deja?.choix) throw new Error(`script ${s.numero} : déjà choisi, il n'est plus réécrit`);
-    const script = { ...deja, ...s, lot: nomLot, langue: c.langue, cree_le: deja?.cree_le ?? maintenant.toISOString().slice(0, 10), statut: deja?.statut ?? "en_cours" };
+    // Les champs du lot remplacent les anciens ; un champ retiré du lot ne survit pas dans le registre.
+    const { a_eviter: _a, piste_exemple: _p, exemple_impose: _e, a_l_ecran: _l, accroches_gardees: _g, ...reste } = deja ?? {};
+    const script = { ...reste, ...s, lot: nomLot, langue: c.langue, cree_le: deja?.cree_le ?? maintenant.toISOString().slice(0, 10), statut: deja?.statut ?? "en_cours" };
     return garder(refaire ? refaireDepuis(script, refaire) : script);
   });
 
@@ -194,7 +199,7 @@ export async function ecrireLot({ lot, nomLot, compte = "kairn", dataDir = chemi
     const acces = mentions.length ? c.produit.acces[mentions[s.numero % mentions.length]] : null;
     const phrasesAvant = lire().filter((x) => x.numero !== s.numero && x.versions).flatMap((x) => Object.values(x.versions).map((v) => phraseProduit(v.lignes, c.marque)));
     const taches = randomInt(2) ? TACHES.redaction : [...TACHES.redaction].reverse();
-    const corps = await Promise.all(taches.map((t) => ecrireCorps(s, c, t, { origines: originesDe(s), phrasesAvant, acces, appel })));
+    const corps = await Promise.all(taches.map((t) => ecrireCorps(s, c, t, { origines: originesDe(s), phrasesAvant, acces, rang: lot.findIndex((x) => x.numero === s.numero), appel })));
     registre.ecrireCle({ ...registre.lireCle(compte), [s.numero]: Object.fromEntries(corps.map((_, k) => [lettre("A", k), reglageTache(taches[k]).modele])) }, compte);
     for (const [k, v] of corps.entries()) log(`[${s.numero}] version ${lettre("A", k)} : ${v.statut}, ${v.mots} mots, ${v.duree_s.join(" à ")} s${alerter(v.alertes)}`);
     scripts[i] = garder({ ...s, versions: Object.fromEntries(corps.map((v, k) => [lettre("A", k), v])), statut: "a_choisir" });

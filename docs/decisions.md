@@ -214,3 +214,11 @@ le message de commit ou le document cité.
   les lots d'une autre cible, ne prouvent rien.
 - 2026-12-16 — Plus de mention d'accès (lien en bio, essai) dans un script : Kairn tient en une phrase. Le garde-fou reste
   et se réactive par `scripts.mentions_acces` de `compte.yaml`.
+- 2026-12-16 — Commentaires des fiches analysés par Opus 5.5 (« Ce que les gens relèvent »), sur 97 fiches : 15 réactions se
+  reprennent, 78 non, 4 « rien de net ». Un indice, jamais une cause, et jamais donné au tri.
+- 2026-12-16 — 10 commentaires ou tous ? Sur 59 vidéos qui en ont plus de 10, lire les 10 plus aimés change le moment relevé
+  6 fois, contre 2 fois quand on relit deux fois la même chose ; « ça se reprend » 9 fois contre 4 ; une difficulté ou une
+  question de spectateur manque 16 fois contre 6. Dix suffisent pour le moment, pas pour les besoins. Limite : ces 10 sont
+  les plus aimés d'une collecte de 30, pas les 10 premiers rendus par Apify. Réglage inchangé.
+- 2026-12-16 — Scripts : la voix dit l'exemple montré à l'écran avant la phrase sur l'app, et c'est exactement lui qu'on
+  colle. Vidéo 4 (revoir un tuto) mise de côté : elle montre que retenir les étapes ne suffit pas, ce que l'app fait retenir.

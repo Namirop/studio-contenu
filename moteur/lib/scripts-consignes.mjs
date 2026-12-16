@@ -48,19 +48,24 @@ function blocCommun({ script, cible, refs, oral, langue }) {
 /** Consigne des accroches et de l'exemple. `dejaDites` : accroches de nos autres vidéos. */
 export function consigneAccroches(o) {
   const { script, familles, nombre, produit, marque, dejaDites, cibleId, reglages } = o;
+  const gardees = script.accroches_gardees ?? [];
+  const aEcrire = nombre - gardees.length;
   return assembler([
     `Tu écris les ouvertures d'une vidéo face caméra de ${reglages.duree_s.join(" à ")} secondes, et l'exemple qui sera montré à l'écran. La suite de la vidéo sera écrite par quelqu'un d'autre et devra marcher après n'importe laquelle de tes ouvertures.`, "",
     blocCommun(o), "",
-    `Écris ${nombre} accroches VRAIMENT différentes : pas ${nombre} formulations de la même phrase, ${nombre} portes d'entrée.`,
-    `- chacune d'une famille différente, prise dans : ${familles.join(", ")} ;`,
+    gardees.length ? `Déjà choisies, à ne pas toucher ni recopier dans ta réponse : ${gardees.map((a) => `« ${a.texte} » (${a.famille})`).join(" ")}. Les tiennes s'y ajoutent et doivent mener à la même suite qu'elles.` : null,
+    `Écris ${aEcrire} accroche${aEcrire > 1 ? "s VRAIMENT différentes" : " VRAIMENT différente des autres"} : pas une autre formulation de la même phrase, une autre porte d'entrée.`,
+    `- chacune d'une famille différente, prise dans : ${familles.filter((f) => !gardees.some((a) => a.famille === f)).join(", ")} ;`,
     "- elle se comprend seule, en deux secondes, par quelqu'un qui ne connaît ni le compte ni le sujet. Une seule pensée : elle entre par l'histoire de la vidéo (un objet, une expérience) OU par la vie du spectateur, jamais les deux collés. La suite fera le lien ;",
     "- elle donne envie d'entendre la suite sans donner la réponse ;",
     "- toutes mènent à la même suite : la ligne d'après est la même pour les trois. Si l'une parle d'un objet ou d'une expérience, aucune autre n'en prend un différent. Donne dans « suite » ce que cette ligne doit faire, en une phrase ;",
     `- une phrase, deux au plus, ${ACCROCHE_MOTS_MAX} mots au plus (une apostrophe sépare deux mots), et plutôt la moitié. Elle ne nomme pas ${marque} ;`,
+    "- elle ne prête aucun vécu à la personne qui parle (« je viens d'apprendre », « ça m'est arrivé ») ;",
     "- concrète : un geste, un objet, un moment. Pas de promesse creuse. Dis-la à voix haute : si tu dois la relire pour la comprendre, elle est ratée ;",
     "- fiche : le numéro de la mécanique dont elle se sert, null si aucune. Se servir de la veille n'est pas obligatoire ; ne cite une fiche que si l'accroche lui doit vraiment quelque chose. comment : en quelques mots simples, ce qui en vient.",
     dejaDites.length ? `Déjà dites dans nos autres vidéos, à ne pas refaire : ${dejaDites.map((t) => `« ${t} »`).join(" ")}` : null,
     "",
+    ...(script.exemple_impose ? [`L'exemple montré à l'écran du début à la fin est déjà choisi, recopie-le tel quel : « ${script.exemple_impose} »`] : [
     `L'exemple : UNE phrase courte que ce spectateur voudrait retenir, et qu'on verra collée dans ${marque}, puis transformée en questions. Elle reste à l'écran du début à la fin de la vidéo.`,
     `- ${marque}, c'est : ${produit.fait}. Ce spectateur y colle : ${produit.depots[cibleId]} ;`,
     "- liée au sujet de la vidéo : elle doit paraître évidente quand on l'entend parler. Si la vidéo raconte un objet, un geste ou une langue, l'exemple vient de là ;",
@@ -69,6 +74,7 @@ export function consigneAccroches(o) {
     "- vraie et vérifiable : un fait établi, une traduction exacte. Aucun chiffre, aucune citation de livre, aucun nom d'auteur ;",
     "- elle apprend quelque chose de précis, sur quoi on peut poser une question ; concrète, un peu surprenante ;",
     `- ${EXEMPLE_MAX - 5} caractères au plus. Pour un mot ou une expression : « expression » veut dire « sens ».`,
+    ]),
   ]);
 }
 
@@ -78,16 +84,23 @@ export const schemaAccroches = (familles) => z.object({
   exemple: z.string(),
 });
 
-/** Consigne du corps. `acces` : mention d'accès à dire, ou null ; `phrasesAvant` : phrases sur l'app des autres scripts. */
+/** Une façon de bâtir la phrase sur l'app par script du lot : sans cela, elles finissent toutes pareilles. */
+const TOURNURES = (marque) => [
+  `commence par le geste : « Colle cette phrase dans ${marque} »`, `a ${marque} pour sujet : c'est lui qui en fait des questions, une fois la phrase collée`,
+  "commence par la phrase de l'écran, puis dit où on la colle", "commence par le but : la garder", `commence par « Dans ${marque}, »`,
+];
+
+/** Consigne du corps. `rang` : place du script dans le lot. `acces` : mention d'accès à dire, ou null ; `phrasesAvant` : phrases sur l'app des autres scripts. */
 export function consigneCorps(o) {
-  const { script, produit, marque, reglages, acces, phrasesAvant, cibleId } = o;
+  const { script, produit, marque, reglages, acces, phrasesAvant } = o;
   const [min, max] = motsDuCorps(script.accroches, reglages);
   return assembler([
     `Tu écris la suite d'une vidéo face caméra de ${reglages.duree_s.join(" à ")} secondes, à dire telle quelle. L'accroche est déjà écrite ; tu écris tout ce qui vient après.`, "",
     blocCommun(o), "",
     "Les accroches possibles. Une seule sera tournée, on ne sait pas laquelle : ta première ligne doit s'enchaîner naturellement après CHACUNE, sans la répéter ni répondre à une question que seule l'une d'elles pose.",
     ...script.accroches.map((a) => `- « ${a.texte} »`), script.suite ? `Ce que ta première ligne doit faire : ${script.suite}` : null, "",
-    `À l'écran, pendant toute la vidéo, on verra cet exemple : « ${script.exemple} ». Le texte doit aller avec : si tu fais chercher un mot ou un fait au spectateur, ou si tu montres quoi coller dans ${marque}, c'est celui-là et pas un autre. Tu n'es pas obligé d'en parler.`, "",
+    `À l'écran, pendant toute la vidéo, on verra cet exemple : « ${script.exemple} ». La voix le dit, avec ses mots, dans une ligne à lui, AVANT la ligne sur ${marque} : amène-le comme une chose que le spectateur vient de lire, de voir ou d'entendre. La ligne sur ${marque} dit alors seulement « cette phrase » ou « la phrase des koalas », sans la redire. C'est elle qu'on colle, et rien d'autre (ni « tes notes », ni « ta liste », ni « ta capture »). Si tu fais chercher un mot ou un fait au spectateur, c'est celui-là.`,
+    script.a_l_ecran ? `À l'écran : ${script.a_l_ecran}` : null, "",
     "Le texte :",
     `- ${LIGNES[0]} à ${LIGNES[1]} lignes ; une ligne = un plan, une à trois phrases courtes, ${LIGNE_MOTS_MAX} mots au plus ;`,
     `- entre ${min} et ${max} mots en tout (une apostrophe sépare deux mots). Vise le milieu ;`,
@@ -96,8 +109,9 @@ export function consigneCorps(o) {
     "- ne prête aucun vécu à la personne qui parle (« moi le premier », « ça m'est arrivé », « je fais ça tous les jours ») : elle ne dit que ce qu'elle peut assumer ;",
     "- ne donne pas la cause d'un résultat si la référence ne la donne pas ;",
     "- chaque ligne s'appuie sur la précédente. Enlève toute ligne dont l'absence ne se remarquerait pas ;",
-    `- ${marque} arrive comme l'outil du geste que tu viens de donner, dans UNE ligne d'UNE seule phrase, jamais comme une pub. ${marque}, c'est uniquement : ${produit.fait}. Ce que ce spectateur y colle : ${produit.depots[cibleId]}. La phrase dit trois gestes, simplement : on colle (nomme une chose que CETTE vidéo vient d'évoquer), ça devient des questions, elles reviennent. Pour le moment où elles reviennent, dis ${reglages.formules.map((f) => `« ${f} »`).join(" ou ")}, sans chercher mieux. ${marque} n'est pas : ${produit.nest_pas.join(" ; ")}. Interdits : ${produit.interdits.join(" ; ")} ;`,
+    `- ${marque} arrive comme l'outil du geste que tu viens de donner, dans UNE ligne d'UNE seule phrase, jamais comme une pub. ${marque}, c'est uniquement : ${produit.fait}. La phrase dit trois gestes, simplement : on colle la phrase de l'écran, ça devient des questions, elles reviennent. Pour le moment où elles reviennent, dis ${reglages.formules.map((f) => `« ${f} »`).join(" ou ")}, sans chercher mieux. ${marque} n'est pas : ${produit.nest_pas.join(" ; ")}. Interdits : ${produit.interdits.join(" ; ")} ;`,
     acces ? `- cette phrase se termine par « ${acces} » ;` : "- pas de lien, pas d'adresse, pas de « lien en bio » ;",
+    `- cette ligne ${TOURNURES(marque)[o.rang % TOURNURES(marque).length]} ;`,
     phrasesAvant.length ? `- ne recopie pas celle de nos autres vidéos, change l'ordre ou l'objet, reste simple : ${phrasesAvant.map((p) => `« ${p} »`).join(" ")} ;` : null,
     "- la dernière ligne ne vend rien et ne demande pas de s'abonner : une petite chose à faire ou à répondre, liée à l'idée.",
     "",
@@ -116,7 +130,8 @@ const PROBLEMES = {
   enchainement: "la première ligne ne suit pas naturellement une des accroches, ou la répète",
   "plusieurs-idees": "la vidéo défend plus d'une idée, ou une ligne n'a rien à y faire",
   "vecu-invente": "la personne qui parle se voit prêter une habitude, un souvenir ou un résultat personnel",
-  "hors-ecran": "le texte fait chercher ou coller un autre mot ou fait que l'exemple montré à l'écran",
+  "hors-ecran": "la voix n'a pas nommé l'exemple montré à l'écran au plus tard dans la phrase sur l'app, ou elle dit de coller autre chose que cette phrase exacte (des notes, une liste, une capture), ou elle fait chercher pendant la vidéo un autre mot ou fait. Ce que le spectateur fera ce soir sur ses propres lectures, ses phrases ou ses captures n'est pas concerné. C'est toujours grave",
+  demande: "quelque chose de « ce qu'on raconte » manque, ou quelque chose de « à ne pas faire » s'y trouve. C'est toujours grave",
   incomprehensible: "une accroche ne se comprend pas seule, ou donne déjà la réponse",
   "exemple-faux": "l'exemple est faux, incertain, sans rapport avec le sujet, ou trop vague pour qu'on en tire des questions",
 };
@@ -126,9 +141,11 @@ export const schemaControle = z.object({ problemes: z.array(z.object({ type: z.e
 export function consigneControle({ script, cible, langue, refs, produit, marque, reglages, lignes = null, origines = [] }) {
   return assembler([
     "Tu relis un texte de vidéo avant qu'une personne le dise face caméra. Tu cherches ce qui la mettrait dans l'embarras : une chose fausse, une phrase imprononçable, une promesse de trop. Tu ne réécris rien et tu ne signales pas des préférences.",
-    "", `Idée de la vidéo : ${script.idee}`, script.a_eviter ? `À ne pas faire : ${script.a_eviter}` : null, "", "Références :", blocRefs(refs),
+    "", `Idée de la vidéo : ${script.idee}`, `Ce qu'on raconte : ${script.raconter}`, script.a_eviter ? `À ne pas faire : ${script.a_eviter}` : null, "", "Références :", blocRefs(refs),
     "", `Seule chose qu'on a le droit de dire de ${marque} : « ${produit.fait} » ; « ${cible.promesse[langue]} ». Dire que les questions reviennent ${reglages.formules.map((f) => `« ${f} »`).join(" ou ")} est admis. ${marque} n'est pas : ${produit.nest_pas.join(" ; ")}. Interdits : ${produit.interdits.join(" ; ")}.`,
     origines.length ? `\nAccroches d'origine des vidéos dont on s'est inspiré :\n${origines.map((t) => `- ${t}`).join("\n")}` : null,
+    script.accroches_gardees?.length ? `\nDéjà choisies par la personne qui tourne, à ne pas juger : ${script.accroches_gardees.map((a) => `« ${a.texte} »`).join(" ")}` : null,
+    script.a_l_ecran ? `\nÀ l'écran : ${script.a_l_ecran}` : null,
     "", "Accroches (une seule sera dite) :", ...script.accroches.map((a, i) => `${i + 1}. ${a.texte}`), `Exemple montré à l'écran : ${script.exemple}`,
     ...(lignes ? ["", "Suite, une ligne par plan :", ...lignes.map((l, i) => `ligne ${i + 2}. ${l}`), "", "Les accroches et l'exemple ont déjà été relus : ne juge que la suite, et son enchaînement après chaque accroche."] : ["", "La suite n'est pas encore écrite : ne juge que les accroches et l'exemple."]),
     "", "Types de problèmes :", ...Object.entries(PROBLEMES).map(([k, d]) => `- ${k} : ${d} ;`),

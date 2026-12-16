@@ -8,7 +8,7 @@ import { rendreFiche } from "../savoir/fiche.mjs";
 import { ecartRepartition, ecrireLot, jusquAuPropre, lireLot, refaireDepuis, refuserPayant, sujetsLibres } from "./generateur.mjs";
 import { lireTable } from "./modeles.mjs";
 import { consigneAccroches, consigneCorps } from "./scripts-consignes.mjs";
-import { compterMots, construireIndexPlagiat, motsDuCorps, nombresHorsReferences, verifierAccroches, verifierCorps } from "./scripts-garde-fous.mjs";
+import { compterMots, construireIndexPlagiat, exempleDit, motsDuCorps, nombresHorsReferences, verifierAccroches, verifierCorps } from "./scripts-garde-fous.mjs";
 import { blocFiche, candidates, choisirFiches, lireVerdicts, matiereDuScript } from "./scripts-matiere.mjs";
 import { fichesUtilisees, lireScripts, poserScript } from "./scripts-registre.mjs";
 import { estAnnote, rendreLecture, rendreScript } from "./scripts-commande.mjs";
@@ -54,6 +54,15 @@ test("corps : app dans une seule phrase, sans mention d'accès ni mot interdit, 
   assert.match(verifierCorps(corps, ctx({ phrasesAvant: ["Colle ce passage dans Kairn, il en fait des questions et te les repose demain."] })).join(), /reprise d'un autre script/);
   assert.deepEqual(verifierCorps(avec(3, "Colle ça dans Kairn : ça devient des questions qui reviennent au bon moment pour toi."), ctx({ phrasesAvant: ["Ton texte, dans Kairn, devient des questions qui reviennent au bon moment pour toi."] })), []);
   assert.match(verifierCorps(corps, ctx({ reglages: { ...reglages, duree_s: [60, 90] } })).join(), /mots, entre/);
+});
+
+test("exemple : la voix le nomme avec ses mots, au plus tard dans la ligne sur l'app", () => {
+  const exemple = "Les koalas ont des empreintes digitales presque identiques aux nôtres.";
+  const avant = ["Mettons, les koalas ont des empreintes digitales presque identiques aux nôtres.", "Cette phrase, colle-la dans Kairn."];
+  assert.equal(exempleDit(avant, exemple, "Kairn"), 1);
+  assert.ok(exempleDit(["Colle tes notes dans Kairn.", ...avant.slice(0, 1)], exemple, "Kairn") === 0); // dit trop tard
+  assert.ok(exempleDit(["Abre la ventana. Ouvre la fenêtre."], "« Abre la ventana » veut dire « ouvre la fenêtre ».", "Kairn") === 1);
+  assert.match(verifierCorps(corps, ctx({ exemple })).join(), /la voix ne nomme pas l'exemple/);
 });
 
 test("longueur : le corps laisse la place de la plus courte et de la plus longue accroche", () => {
@@ -176,7 +185,7 @@ test("lot complet, sans modèle : deux versions, clé à part, registre rempli �
     if (/^Tu relis/.test(consigne)) return { resultat: { problemes: [] } };
     if (/Écris 3 accroches/.test(consigne)) return { resultat: { accroches: ["question", "defi", "recit"].map((famille, i) => ({ texte: ["Où est passé ton espagnol ?", "Traduis ce mot sans tricher.", "Hier un serveur m'a parlé."][i], famille, fiche: i ? null : 1, comment: "x" })), suite: "s", exemple: "« mañana » veut dire « demain »." } };
     modeles.push(modele);
-    return { resultat: { lignes: [mots(30), mots(30), mots(30), "Tu colles ta liste dans Kairn, il te pose des questions et les repose.", "Essaie ce soir."], fiches: [{ n: 1, pour: "le fil" }] } };
+    return { resultat: { lignes: [mots(30), mots(30), mots(30), "Mañana, demain : tu colles ça dans Kairn, il te pose des questions et les repose.", "Essaie ce soir."], fiches: [{ n: 1, pour: "le fil" }] } };
   };
   const lot = [{ numero: 6, sujet: "L3", points: [2], idee: "i", raconter: "r", cible: "langues", refs: ["bahrick-1984"] }];
   const [s] = await ecrireLot({ lot, nomLot: "essai", dataDir: d, dossierMatieres: join(d, "rien"), racineSavoir: racine, appel, log: () => {}, registre });
@@ -185,12 +194,16 @@ test("lot complet, sans modèle : deux versions, clé à part, registre rempli �
   assert.deepEqual(Object.values(cle["6"]).sort(), [...modeles].sort());
   assert.equal(new Set(modeles).size, 2);
   assert.doesNotMatch(JSON.stringify(memoire), /claude-/);
+  // Accroche et exemple déjà choisis : ils passent tels quels, l'accroche en premier.
+  const gardee = { texte: "Ton espagnol du lycée, sors-en un mot.", famille: "etiquette" };
+  const [impose] = await ecrireLot({ lot: [{ ...lot[0], numero: 7, exemple_impose: "Mañana : demain.", accroches_gardees: [gardee] }], nomLot: "essai", dataDir: d, dossierMatieres: join(d, "rien"), racineSavoir: racine, log: () => {}, registre, appel: async (o) => { const r = await appel({ ...o, consigne: o.consigne.replace("Écris 2 accroches", "Écris 3 accroches") }); return r.resultat.accroches ? { resultat: { ...r.resultat, accroches: r.resultat.accroches.slice(0, 2) } } : r; } });
+  assert.deepEqual([impose.accroches[0].texte, impose.accroches[0].gardee, impose.accroches.length, impose.exemple], [gardee.texte, true, 3, "Mañana : demain."]);
   await assert.rejects(ecrireLot({ lot, nomLot: "essai", dataDir: join(d, "vide"), dossierMatieres: join(d, "rien"), racineSavoir: racine, appel, log: () => {}, registre }), /rien n'empêche de recopier/);
 });
 
 test("consignes : public et mots de compte.yaml, chiffres des références, mention d'accès seulement si demandée", () => {
   const cible = { voix: { fr: { lecteur: "lecteur d'essais", scenes: [], mots: ["chapitre"], eviter: ["prise de notes"] } } };
-  const o = { script: ecrit, cible, cibleId: "lecteurs", refs: [{ mecanisme: "m", etabli: "e", limites: "l", chiffres: ["50 ans"] }], oral: "prise", langue: "fr", produit, marque: "Kairn", reglages, familles: ["question"], nombre: 2, dejaDites: ["déjà"], acces: null, phrasesAvant: [] };
+  const o = { script: ecrit, cible, cibleId: "lecteurs", refs: [{ mecanisme: "m", etabli: "e", limites: "l", chiffres: ["50 ans"] }], oral: "prise", langue: "fr", produit, marque: "Kairn", reglages, familles: ["question"], nombre: 2, dejaDites: ["déjà"], rang: 0, acces: null, phrasesAvant: [] };
   assert.match(consigneAccroches(o), /lecteur d'essais[\s\S]*Ses mots : chapitre[\s\S]*CHIFFRES AUTORISÉS : 50 ans[\s\S]*« déjà »/);
   assert.match(consigneCorps(o), /pas de lien, pas d'adresse/);
   assert.match(consigneCorps({ ...o, acces: "lien dans la bio" }), /se termine par « lien dans la bio »/);

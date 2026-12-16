@@ -19,7 +19,7 @@ const USAGE = `node veille.mjs scripts --lot <fichier.yaml> [--numeros 2,3] [--r
 node veille.mjs scripts sujets                             sujets validés, et les points déjà pris
 node veille.mjs scripts lire --lot <fichier.yaml>          refait le document à lire
 node veille.mjs scripts retenir <n> --accroche b --version A
-node veille.mjs scripts marquer <n> <${STATUTS.slice(3).join("|")}> [url]`;
+node veille.mjs scripts marquer <n> <${STATUTS.slice(2).join("|")}> [url]`;
 
 const relatif = (f) => relative(RACINE_STUDIO, f).replace(/\\/g, "/");
 
@@ -33,7 +33,7 @@ export function rendreScript(s, { accroche, version }) {
   return [
     `# Vidéo ${s.numero} — ${s.idee}`, "",
     `- **Origine** : sujet ${s.sujet}, cible ${s.cible}, accroche ${accroche}, version ${version} (\`comptes/<compte>/plans/scripts.jsonl\`, script ${s.numero}).`,
-    `- **Durée visée** : ~${Math.round((v.duree_s[0] + v.duree_s[1]) / 2)} s.`, "",
+    `- **Durée visée** : ~${Math.round((v.duree_s[0] + v.duree_s[1]) / 2)} s.`, ...(s.a_l_ecran ? [`- **À l'écran** : ${s.a_l_ecran}`] : []), "",
     "## Exemple", "", s.exemple, "",
     "## Script final (une ligne = un plan)", "",
     ...[a.texte, ...v.lignes].map((l, i) => `${i + 1}. ${l}`), "",
@@ -46,10 +46,11 @@ const VEILLE_MAX = 3;
 
 /** Ce qui vient de la veille, en une ligne : les fiches les plus utilisées. `createurs` : Map id → { createur, url }. */
 function veilleDuScript(s, createurs) {
+  const releves = new Set(s.matiere.choisies.filter((f) => f.reaction).map((f) => f.id));
   const morceaux = fichesUtilisees(s).sort((a, b) => b.ou.length - a.ou.length).slice(0, VEILLE_MAX).map(({ id, pour }) => {
     const c = createurs.get(id);
     const texte = pour.trim().replace(/\.$/, "");
-    return `${texte[0].toLowerCase()}${texte.slice(1)} ([@${c.createur ?? "plusieurs créateurs"}](${c.url}))`;
+    return `${texte[0].toLowerCase()}${texte.slice(1)} (${releves.has(id) ? "relevé par les spectateurs de " : ""}[@${c.createur ?? "plusieurs créateurs"}](${c.url}))`;
   });
   return `**Ce qui vient de la veille** : ${morceaux.join(" ; ") || "rien, le script tient sur le sujet et ses études"}.`;
 }
@@ -68,12 +69,12 @@ export function rendreLecture(scripts, { titres, createurs, marque }) {
   ];
   for (const s of scripts) {
     L.push("---", "", `## Vidéo ${s.numero} — pour les ${s.cible}`, "", s.idee, "", `Sujet déjà validé : « ${titres.get(s.sujet)} »`, "", "### Les accroches", "");
-    for (const a of s.accroches) L.push(`- **${a.cle}.** ${a.texte}`);
+    for (const a of s.accroches) L.push(`- **${a.cle}.** ${a.texte}${a.gardee ? " *(gardée)*" : ""}`);
     for (const [nom, v] of Object.entries(s.versions)) {
       L.push("", `### Version ${nom}`, "", `*Environ ${Math.round((v.duree_s[0] + v.duree_s[1]) / 2)} secondes.*`, "", ...v.lignes.map((l, i) => `${i + 2}. ${l}`));
       if (v.statut !== "ok") L.push("", `> À vérifier : ${v.alertes.join(" ; ")}`);
     }
-    L.push("", "### L'exemple", "", s.exemple, "", veilleDuScript(s, createurs), "", "### Tes réponses", "",
+    L.push("", "### L'exemple", "", s.exemple, "", ...(s.a_l_ecran ? [`À l'écran : ${s.a_l_ecran}`, ""] : []), veilleDuScript(s, createurs), "", "### Tes réponses", "",
       `- Accroche choisie (${s.accroches.map((a) => a.cle).join(", ")}) : ${LIGNE_A_REMPLIR}`,
       `- Version que je pourrais dire telle quelle (A, B, les deux, aucune) : ${LIGNE_A_REMPLIR}`,
       `- Version qui sent le texte généré (A, B, les deux, aucune) : ${LIGNE_A_REMPLIR}`,
@@ -86,7 +87,7 @@ export function rendreLecture(scripts, { titres, createurs, marque }) {
 // --- Commandes ----------------------------------------------------------------------------------
 
 function ecrireLecture({ compte, nomLot }) {
-  const scripts = lireScripts(compte).filter((s) => s.lot === nomLot && s.versions).sort((a, b) => a.numero - b.numero);
+  const scripts = lireScripts(compte).filter((s) => s.lot === nomLot && s.versions && s.statut !== "de_cote").sort((a, b) => a.numero - b.numero);
   if (!scripts.length) throw new Error(`aucun script écrit pour le lot ${nomLot}`);
   const titres = new Map(scripts.map((s) => [s.sujet, lireSujet(s.sujet, { compte }).couvertures[s.langue].texte]));
   const createurs = new Map(listerFiches().map(({ donnees: d }) => [d.id, { createur: d.createur, url: d.url ?? d.contenus[0].url }]));
