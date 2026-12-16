@@ -16,7 +16,8 @@
 // Si les deux tris ne s'accordent pas, ou si le tri rend « incertaine » ou une autre langue, la fiche garde sa cible et
 // c'est signalé. Une cible donnée par Romain ou par le relecteur n'est jamais retriée.
 // Une fiche « matiere_douteuse » (savoir/marquer.mjs) est laissée telle quelle : il n'y a rien de juste à en tirer.
-// Une série suit ses fiches détaillées quand elles ont toutes changé de cible ; son corps se recalcule en code. --dry-run fait le tri et liste les changements de cible sans rien écrire.
+// Une série suit ses fiches détaillées quand elles ont toutes changé de cible ; son corps se recalcule en code.
+// --dry-run fait le tri et liste les changements de cible sans rien écrire.
 // Ne bougent pas : les relevés, le jugement. Le passage quotidien suivant commite les fiches.
 
 import { resolve } from "node:path";

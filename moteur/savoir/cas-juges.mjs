@@ -8,8 +8,8 @@
 //
 //   node savoir/cas-juges.mjs reconstruire [--compte kairn]     (gratuit, n'écrit que le registre)
 
-import { existsSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
 
@@ -41,7 +41,12 @@ const fichierDe = (compte) => cheminsCompte(compte).casJuges;
 export function lireCas(compte = "kairn", fichier = fichierDe(compte)) {
   return existsSync(fichier) ? readFileSync(fichier, "utf8").split("\n").filter(Boolean).map((l) => SchemaCas.parse(JSON.parse(l))) : [];
 }
-export const ecrireCas = (cas, compte = "kairn", fichier = fichierDe(compte)) => ecrireAtomique(fichier, cas.map((c) => `${JSON.stringify(SchemaCas.parse(c))}\n`).join(""));
+export function ecrireCas(cas, compte = "kairn", fichier = fichierDe(compte)) {
+  ecrireAtomique(fichier, cas.map((c) => `${JSON.stringify(SchemaCas.parse(c))}\n`).join(""));
+  // donnees/relecture/ naît ici : sans sa classe, donnees:check le refuse (docs/regles/donnees.md).
+  const classe = join(dirname(fichier), "..", "CLASSE");
+  if (fichier === fichierDe(compte) && !existsSync(classe)) writeFileSync(classe, "irremplacable\n");
+}
 
 /** Registre où `cas` a pris sa place, un par contenu. Un cas tranché par Romain n'est jamais remplacé par un modèle. Pur. */
 export function poserCas(liste, cas) {

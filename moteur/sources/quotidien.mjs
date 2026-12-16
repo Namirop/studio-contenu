@@ -43,7 +43,7 @@ import { executerComptesSuivis, lireComptes, promouvoirComptes } from "./comptes
 import { afficherBudget, budgetDecouverte, noterBudget } from "./budget-jour.mjs";
 import { besoinPourTout, bilanCandidats, lignesCandidats, lireCandidats, rythme } from "./candidats.mjs";
 import { crediterEtat, executerDecouverte, fileDesBases } from "./decouverte.mjs";
-import { resumeGagnant } from "./gagnants-trouves.mjs";
+import { ecarterDesBases, resumeGagnant } from "./gagnants-trouves.mjs";
 import { executerHebdo, hebdoDu, phraseBesoin } from "./hebdo.mjs";
 import { credits, releverPostsDus } from "./nos-posts.mjs";
 
@@ -263,6 +263,7 @@ export async function executerQuotidien({ compte = "kairn", dryRun = true, maint
       if (dryRun) { log(`  ${Object.keys(lireFile()).length} gagnant(s) en file ; une fiche par nouveau gagnant hors dry-run, 0 $.`); return {}; }
       const r = await ecrireFichesEnAttente({ compte, log, echeance: echeance - RESERVE_MIN * MINUTE });
       if (r.resolus.length) crediterEtat(r.resolus.map(resumeGagnant));
+      ecarterDesBases(r.ecartes);
       return { cout: 0, resolus: r.resolus, details: { ecrites: r.ecrites.length, en_serie: r.enSerie.length, ecartes: r.ecartes, en_attente: r.enAttente }, erreurs: r.echecs.map((e) => `fiche ${e.id} : ${e.erreur}`) };
     });
     await poste("promotion", async () => {

@@ -1,0 +1,2724 @@
+{
+ "le": "2026-12-16",
+ "nom": "v3",
+ "fiches": [
+  {
+   "id": "7369632880542125345",
+   "createur": "divinenks",
+   "lien": "https://www.tiktok.com/@divinenks/video/7369632880542125345",
+   "de": "culture-g",
+   "issue": "accord",
+   "vers": "culture-g",
+   "lectures": [
+    {
+     "cible": "culture-g",
+     "certitude": "limite",
+     "raison": "La vidéo liste et décrit les huit types d'intelligence de la théorie des intelligences multiples : c'est une liste de vulgarisation à savoir, sans technique de mémorisation ni public étudiant.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7641673315114863894",
+   "createur": "whatsnanasays",
+   "lien": "https://www.tiktok.com/@whatsnanasays/video/7641673315114863894",
+   "de": "culture-g",
+   "issue": "a-verifier",
+   "vers": "culture-g",
+   "lectures": [
+    {
+     "cible": "aucune",
+     "certitude": "limite",
+     "raison": "La vidéo recommande des documentaires Netflix pour se motiver et changer son « mindset » sur la réussite : c'est du développement personnel, pas de la culture générale ni une question de mémoire.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    },
+    {
+     "cible": "aucune",
+     "certitude": "limite",
+     "raison": "La vidéo recommande des documentaires Netflix pour se motiver sur la réussite, la discipline et l'argent : c'est du développement personnel, pas de la culture générale, et elle ne parle ni d'apprendre ni de retenir.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7644625717665271072",
+   "createur": "florian_richrd",
+   "lien": "https://www.tiktok.com/@florian_richrd/video/7644625717665271072",
+   "de": "culture-g",
+   "issue": "accord",
+   "vers": "culture-g",
+   "lectures": [
+    {
+     "cible": "culture-g",
+     "certitude": "limite",
+     "raison": "La vidéo rétablit la vraie origine d'une expression connue (la loi de Murphy) pour corriger une idée reçue, ce qui relève de la culture générale, mais on peut aussi la lire comme une anecdote isolée d'ingénierie.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Partir d'un agacement du quotidien (le câble USB), démonter l'idée reçue qu'on a toujours entendue, raconter la vraie origine, puis revenir à l'objet du départ avec la clé de compréhension."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7655800948530416928",
+   "createur": "zebroloss_yt",
+   "lien": "https://www.tiktok.com/@zebroloss_yt/video/7655800948530416928",
+   "de": "culture-g",
+   "issue": "a-verifier",
+   "vers": "culture-g",
+   "lectures": [
+    {
+     "cible": "aucune",
+     "certitude": "limite",
+     "raison": "Il s'agit d'une anecdote de vulgarisation sur l'astéroïde qui a tué les dinosaures, avec une promotion pour une appli d'astronomie : c'est un sujet isolé dans un domaine précis, pas une vidéo de culture générale ni sur la mémoire.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    },
+    {
+     "cible": "aucune",
+     "certitude": "limite",
+     "raison": "Il s'agit d'une anecdote de vulgarisation sur l'astéroïde qui a fait disparaître les dinosaures, avec une pub pour une appli d'astronomie : elle ne teste pas la culture générale du spectateur et ne parle pas de retenir ce qu'on apprend.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7662798680365305120",
+   "createur": "florian_richrd",
+   "lien": "https://www.tiktok.com/@florian_richrd/video/7662798680365305120",
+   "de": "culture-g",
+   "issue": "accord",
+   "vers": "culture-g",
+   "lectures": [
+    {
+     "cible": "culture-g",
+     "certitude": "sur",
+     "raison": "La vidéo est un quiz de culture générale de 10 questions dont toutes les réponses commencent par L, et le créateur invite à donner son score.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7665409217116884257",
+   "createur": "florian_richrd",
+   "lien": "https://www.tiktok.com/@florian_richrd/video/7665409217116884257",
+   "de": "culture-g",
+   "issue": "accord",
+   "vers": "culture-g",
+   "lectures": [
+    {
+     "cible": "culture-g",
+     "certitude": "sur",
+     "raison": "La vidéo est un quiz de culture générale de 10 questions dont les réponses commencent toutes par la lettre M, avec un score à donner en commentaire.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7669865767558532385",
+   "createur": "florian_richrd",
+   "lien": "https://www.tiktok.com/@florian_richrd/video/7669865767558532385",
+   "de": "culture-g",
+   "issue": "accord",
+   "vers": "culture-g",
+   "lectures": [
+    {
+     "cible": "culture-g",
+     "certitude": "limite",
+     "raison": "Récit historique (les naufragés de Tromelin) raconté pour enrichir la culture générale du spectateur, qu'il conclut par « tu connaissais cette histoire ? ».",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7670549584657026336",
+   "createur": "zebroloss_yt",
+   "lien": "https://www.tiktok.com/@zebroloss_yt/video/7670549584657026336",
+   "de": "culture-g",
+   "issue": "a-verifier",
+   "vers": "culture-g",
+   "lectures": [
+    {
+     "cible": "aucune",
+     "certitude": "limite",
+     "raison": "La vidéo explique en vulgarisation l'éclipse du 12 août (pourquoi la Lune masque le Soleil, la Lune qui s'éloigne) et fait la promo d'une appli d'astronomie : c'est une anecdote sur un domaine précis, pas un contenu de culture générale.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    },
+    {
+     "cible": "aucune",
+     "certitude": "limite",
+     "raison": "La vidéo explique en vulgarisation l'éclipse du 12 août (Lune et Soleil de même taille dans le ciel, Lune qui s'éloigne) et fait la promotion d'une appli d'astronomie : c'est une anecdote isolée sur un domaine précis, pas une vidéo de culture générale.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7675819133342076193",
+   "createur": "coachenrusse",
+   "lien": "https://www.tiktok.com/@coachenrusse/video/7675819133342076193",
+   "de": "culture-g",
+   "issue": "corrigee",
+   "vers": "aucune",
+   "lectures": [
+    {
+     "cible": "aucune",
+     "certitude": "sur",
+     "raison": "La vidéo parle du maquereau fumé et de la culture culinaire russe, sans vocabulaire, expression ni prononciation à apprendre, même si le compte est celui d'une coach de russe.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    },
+    {
+     "cible": "aucune",
+     "certitude": "sur",
+     "raison": "Une coach de russe parle d'un plat russe, le maquereau fumé avec des pommes de terre, comme d'un trait culturel, sans vocabulaire, sans expressions et sans méthode d'apprentissage.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7681019239989316896",
+   "createur": "coachenrusse",
+   "lien": "https://www.tiktok.com/@coachenrusse/video/7681019239989316896",
+   "de": "culture-g",
+   "issue": "accord",
+   "vers": "culture-g",
+   "lectures": [
+    {
+     "cible": "culture-g",
+     "certitude": "limite",
+     "raison": "La vidéo raconte une anecdote d'histoire et de culture russe, la conservation du corps de Lénine depuis 1924, sur le ton de la culture générale, sans rien enseigner de la langue russe.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7682859044092136737",
+   "createur": "florian_richrd",
+   "lien": "https://www.tiktok.com/@florian_richrd/video/7682859044092136737",
+   "de": "culture-g",
+   "issue": "a-verifier",
+   "vers": "culture-g",
+   "lectures": [
+    {
+     "cible": "aucune",
+     "certitude": "limite",
+     "raison": "Anecdote isolée de vulgarisation sur le bouquetin des Pyrénées et son clonage, un domaine précis (biologie animale) ; le #culturegenerale et le « tu le savais ? » final ne suffisent pas à en faire une vidéo dont le propos est la culture générale.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Ouvrir sur un paradoxe en une phrase (« cet animal s'est éteint, puis il est revenu à la vie quelques minutes ») qu'on résout ensuite, par exemple « tu as appris ce cours deux fois et tu l'as oublié deux fois »."
+     }
+    },
+    {
+     "cible": "aucune",
+     "certitude": "limite",
+     "raison": "Anecdote isolée de vulgarisation sur un animal (le clonage du bouquetin des Pyrénées), sans quiz ni liste de culture générale malgré #culturegenerale et le « tu le savais ? » final.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Ouvrir sur un paradoxe qui pique la curiosité (« il s'est éteint, puis il est revenu à la vie pendant quelques minutes »), puis dérouler le récit jusqu'à la chute."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7684011385855954209",
+   "createur": "coachenrusse",
+   "lien": "https://www.tiktok.com/@coachenrusse/video/7684011385855954209",
+   "de": "culture-g",
+   "issue": "a-verifier",
+   "vers": "culture-g",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "limite",
+     "raison": "Un coach de russe explique le sens des mots de Kalinka (kalina, une baie ; malina, la framboise ; le diminutif affectueux). La vidéo vise des apprenants du russe, même si l'angle culturel domine.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Partir d'une chose que tout le monde connaît (« cette chanson, vous la connaissez sûrement, mais c'est quoi une kalinka ? ») pour montrer qu'on ne sait pas vraiment ce qu'elle veut dire."
+     }
+    },
+    {
+     "cible": "langues",
+     "certitude": "limite",
+     "raison": "Un compte de prof de russe, avec #apprendrelerusse, explique le sens des mots de la chanson (kalina, malina, le diminutif affectueux) en racontant son histoire, pour des gens qui apprennent le russe.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Partir d'une chose que tout le monde connaît sans la comprendre : « Cette chanson, vous la connaissez sûrement. Mais c'est quoi, au juste, une kalinka ? »"
+     }
+    }
+   ]
+  },
+  {
+   "id": "7686158858812771617",
+   "createur": "florian_richrd",
+   "lien": "https://www.tiktok.com/@florian_richrd/video/7686158858812771617",
+   "de": "culture-g",
+   "issue": "corrigee",
+   "vers": "aucune",
+   "lectures": [
+    {
+     "cible": "aucune",
+     "certitude": "sur",
+     "raison": "Collaboration commerciale Intermarché qui présente des produits alimentaires enrichis en protéines, sans rapport avec apprendre ou retenir.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    },
+    {
+     "cible": "aucune",
+     "certitude": "sur",
+     "raison": "Collaboration commerciale Intermarché qui vend une gamme de produits alimentaires protéinés, sans rapport avec apprendre ou retenir.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Démonter une idée reçue en ouverture : « Si on t'a dit que relire ses fiches, c'était réviser, on t'a menti », puis expliquer ce qui se passe vraiment dans le cerveau."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7710264593997679894",
+   "createur": "cesar_cultureg",
+   "lien": "https://www.tiktok.com/@cesar_cultureg/video/7710264593997679894",
+   "de": "culture-g",
+   "issue": "accord",
+   "vers": "culture-g",
+   "lectures": [
+    {
+     "cible": "culture-g",
+     "certitude": "sur",
+     "raison": "Quiz de 20 questions de culture générale avec un score sur 20 et la demande de donner son résultat en commentaire.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7716201646522469671",
+   "createur": "cesar_cultureg",
+   "lien": "https://www.tiktok.com/@cesar_cultureg/video/7716201646522469671",
+   "de": "culture-g",
+   "issue": "accord",
+   "vers": "culture-g",
+   "lectures": [
+    {
+     "cible": "culture-g",
+     "certitude": "sur",
+     "raison": "Quiz de culture générale en 20 questions sur les drapeaux du monde, avec une difficulté qui monte et un score sur 20.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Le défi d'ouverture « si t'as moins de 10/20… » puis la difficulté qui monte à mi-parcours (« pour les 10 suivants on va compliquer ») : un format d'auto-test qui servirait à faire tester ses connaissances avant de montrer comment kairn les fixe."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7696253625664048405",
+   "createur": "call_me_atoussa",
+   "lien": "https://www.tiktok.com/@call_me_atoussa/video/7696253625664048405",
+   "de": "enregistreurs",
+   "issue": "accord",
+   "vers": "enregistreurs",
+   "lectures": [
+    {
+     "cible": "enregistreurs",
+     "certitude": "sur",
+     "raison": "La vidéo se moque de l'habitude d'enregistrer des vidéos qu'on ne regarde jamais (surtout des recettes). C'est le geste d'enregistrer sans jamais rouvrir, même sur le ton de la blague.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Ouvrir sur l'injonction paradoxale « N'enregistre pas cette vidéo », puis interpeller le spectateur sur toutes les vidéos qu'il enregistre sans jamais les rouvrir."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7547356908122836246",
+   "createur": "docteuremiazk",
+   "lien": "https://www.tiktok.com/@docteuremiazk/video/7547356908122836246",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "La vidéo s'adresse aux étudiants qui veulent réussir leurs études et présente trois piliers : la mentalité, des méthodes d'étude (Pomodoro, mini-objectifs, Feynman) et la façon de se présenter.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "« Comment je suis passée d'une étudiante moyenne à excellente » : ce récit d'avant/après, avec l'idée que tout tient à la méthode et pas à l'intelligence, peut ouvrir une vidéo sur la répétition espacée."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7576336848671313174",
+   "createur": "lucasmaths4",
+   "lien": "https://www.tiktok.com/@lucasmaths4/video/7576336848671313174",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "limite",
+     "raison": "Un prof de maths explique en classe, à des lycéens, la dérivée à partir d'une histoire de vitesse en voiture : c'est un cours pour élèves, pas une méthode pour apprendre ou retenir.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Partir d'une histoire concrète (la vitesse lue pendant un coup de fil) pour arriver pas à pas à la définition d'un concept, puis conclure « on n'a pas écrit une ligne et vous savez déjà ce que c'est »."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7642009435614842145",
+   "createur": "robin.stud",
+   "lien": "https://www.tiktok.com/@robin.stud/video/7642009435614842145",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "La vidéo présente la blurting method pour apprendre ses cours et réviser avant les examens. Elle s'adresse clairement à des élèves et étudiants.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "« Les profs ne nous apprennent pas à apprendre alors que c'est tout ce qu'ils nous demandent » : une ouverture réutilisable pour présenter le rappel actif."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7645186818308115745",
+   "createur": "robin.stud",
+   "lien": "https://www.tiktok.com/@robin.stud/video/7645186818308115745",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "La vidéo donne des méthodes de révision des maths pour le bac et les contrôles (révisions espacées, rappel actif, routine quotidienne, minuteur), destinées à des élèves.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "« Tu n'es pas nul en [matière], c'est ta manière d'apprendre qui n'est pas efficace » + la scène de la formule apprise la veille et oubliée au contrôle, pour amener le rappel actif et les révisions espacées à J+1, J+3, J+7."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7645421603383151904",
+   "createur": "robin.stud",
+   "lien": "https://www.tiktok.com/@robin.stud/video/7645421603383151904",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "La vidéo donne une méthode de révision pour retenir ses cours et viser une bonne note aux examens (bac, contrôle) : rappel actif, révisions espacées et quiz par IA.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Le déroulement en étapes numérotées et nommées (feuille blanche, correction des oublis, « boucle des 3 jours » à J+1 puis J+3, quiz généré par IA à partir du cours) recoupe exactement ce que fait kairn et peut se refaire tel quel."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7649434450408901921",
+   "createur": "docteuremiazk",
+   "lien": "https://www.tiktok.com/@docteuremiazk/video/7649434450408901921",
+   "de": "etudiants",
+   "issue": "a-verifier",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "aucune",
+     "certitude": "limite",
+     "raison": "Témoignage de motivation lors d'une remise de diplôme de doctorat : on y parle de persévérance et de petits efforts, sans méthode pour étudier ni pour retenir.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "« Ne méprisez jamais les petites étapes : le cours que vous révisez aujourd'hui, la phrase que vous répétez… tout ça construit quelque chose », une ouverture qui colle aux quelques minutes par jour de kairn."
+     }
+    },
+    {
+     "cible": "aucune",
+     "certitude": "limite",
+     "raison": "Témoignage de motivation autour d'une remise de diplôme de doctorat : la vidéo encourage à persévérer par petites étapes, sans méthode pour réviser ni pour retenir.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7650159564414864673",
+   "createur": "docteuremiazk",
+   "lien": "https://www.tiktok.com/@docteuremiazk/video/7650159564414864673",
+   "de": "etudiants",
+   "issue": "corrigee",
+   "vers": "aucune",
+   "lectures": [
+    {
+     "cible": "aucune",
+     "certitude": "sur",
+     "raison": "La créatrice raconte comment elle est arrivée à faire son doctorat à Cadix (parcours, motivation, remise de diplôme), sans aucune méthode pour apprendre ou retenir, même sous #studytok.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    },
+    {
+     "cible": "aucune",
+     "certitude": "sur",
+     "raison": "Récit de parcours académique (comment elle a trouvé son doctorat à Cadix) avec une routine maquillage, sans méthode d'étude ni de mémorisation ; c'est une histoire d'orientation et de motivation.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7653062748493925665",
+   "createur": "robin.stud",
+   "lien": "https://www.tiktok.com/@robin.stud/video/7653062748493925665",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "La vidéo donne des méthodes de révision pour la rentrée scolaire (rappel actif du plan du cours chaque soir, sessions J-7/J-3/J-1 avant un contrôle) et s'adresse aux élèves.",
+     "reprendre": {
+      "quoi": "sujet",
+      "phrase": "Le « calendrier inversé » : dès qu'une date d'examen tombe, caler des sessions de rappel actif à J-7, J-3 et J-1, une façon concrète d'expliquer la répétition espacée."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7656360065426787617",
+   "createur": "learnwithlanto",
+   "lien": "https://www.tiktok.com/@learnwithlanto/video/7656360065426787617",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "La vidéo s'adresse à des collégiens qui révisent le brevet d'histoire, avec une liste de dates à retenir et une appli de quiz pour les mémoriser.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "« L'examen c'est lundi, voici X choses à retenir absolument », avec au milieu de la liste un passage sur l'outil pour réviser en quiz, puis la suite de la liste."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7662392246393703713",
+   "createur": "learnwithlanto",
+   "lien": "https://www.tiktok.com/@learnwithlanto/video/7662392246393703713",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "Conseils aux lycéens qui passent en première : s'organiser, ne pas laisser les chapitres s'accumuler, réviser progressivement avec une appli qui fait des fiches à partir des photos de cours.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "« À tous les 20XX qui passent en première : j'aurais aimé avoir une grande sœur qui me dise ça avant », puis le geste « chaque soir, je prends mes leçons en photo et je les importe »."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7675419523054308641",
+   "createur": "learnwithlanto",
+   "lien": "https://www.tiktok.com/@learnwithlanto/video/7675419523054308641",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "La vidéo s'adresse directement aux élèves qui entrent en 3e et leur conseille un outil d'IA : ils y chargent leurs cours, et l'outil leur fait un plan de révision avant chaque examen.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Une série « comment survivre à [niveau] à la rentrée », une vidéo par niveau, où chacun commente son niveau pour avoir la sienne, avec à chaque fois un geste concret à faire dès maintenant (charger ses cours et caler ses dates d'examen)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7676508121962908961",
+   "createur": "learnwithlanto",
+   "lien": "https://www.tiktok.com/@learnwithlanto/video/7676508121962908961",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "La vidéo s'adresse aux élèves qui passent le bac de français et montre un site qui génère des examens blancs corrigés à partir de ses cours pour réviser.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Ouvrir sur « je viens d'apprendre qu'on aurait pu connaître les questions de l'examen à l'avance », puis révéler qu'on a simplement collé ses cours dans un outil qui en tire les questions."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7676843908109798689",
+   "createur": "learnwithlanto",
+   "lien": "https://www.tiktok.com/@learnwithlanto/video/7676843908109798689",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "La vidéo classe des applis et des outils pour réviser, mémoriser et préparer un examen blanc avant la rentrée. Elle s'adresse donc aux élèves et aux étudiants.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Le format « ça c'est nul, ça c'est bien, ça c'est excellent » appliqué à plusieurs besoins (réviser, mémoriser…), pour placer kairn dans la case « excellent » côté mémorisation."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7677969032481377568",
+   "createur": "learnwithlanto",
+   "lien": "https://www.tiktok.com/@learnwithlanto/video/7677969032481377568",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "La vidéo classe des applis pour résumer ses cours et préparer ses examens ou contrôles : elle vise des étudiants qui révisent.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Le format « pas bon / bon / excellent » appliqué à plusieurs besoins (résumer ses cours, préparer ses examens), où kairn arrive en dernier, dans « excellent »."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7678394317488065824",
+   "createur": "learnwithlanto",
+   "lien": "https://www.tiktok.com/@learnwithlanto/video/7678394317488065824",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "La vidéo présente une appli qui transforme ses cours en fiches de révision et flashcards, et entraîne aux oraux : elle s'adresse à des élèves qui révisent, en pleine rentrée.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Ouvrir par « le truc que tous les profs oublient de mettre sur la liste des fournitures scolaires » pour présenter un outil de révision à la rentrée."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7680882027851222304",
+   "createur": "learnwithlanto",
+   "lien": "https://www.tiktok.com/@learnwithlanto/video/7680882027851222304",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "La vidéo s'adresse aux élèves de terminale qui préparent le bac et montre un outil d'IA (Retain) : on y importe ses cours et il en génère un examen blanc corrigé pour réviser.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "La fausse confidence de triche, « elle connaissait déjà les questions du bac », qui révèle en fait qu'elle s'était fait interroger sur ses propres cours importés dans un outil."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7681341042553081120",
+   "createur": "learnwithlanto",
+   "lien": "https://www.tiktok.com/@learnwithlanto/video/7681341042553081120",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "La vidéo donne des conseils de révision aux étudiants (cours, examens, notes) et présente le rappel actif avec une appli de quiz et de planning de révision.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Une liste de conseils pour avoir de bonnes notes « sans se tuer », dont le dernier, « ne relis pas tes notes en boucle », amène le rappel actif et l'outil."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7681656494076529952",
+   "createur": "learnwithlanto",
+   "lien": "https://www.tiktok.com/@learnwithlanto/video/7681656494076529952",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "La vidéo associe des méthodes de révision (Feynman, Cornell, blurting, Pomodoro) à des problèmes d'étudiants, comme un trou de mémoire à l'examen, puis fait la promo d'une appli pour réviser ses cours.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Enchaîner des couples rapides « ton problème → la méthode qui le règle » (du mal à mémoriser → Feynman, trou de mémoire à l'examen → blurting…), puis finir sur « et comment tout faire en même temps ? » pour présenter l'outil."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7681972412925234464",
+   "createur": "lucasmaths4",
+   "lien": "https://www.tiktok.com/@lucasmaths4/video/7681972412925234464",
+   "de": "etudiants",
+   "issue": "corrigee",
+   "vers": "aucune",
+   "lectures": [
+    {
+     "cible": "aucune",
+     "certitude": "sur",
+     "raison": "La vidéo lit le mail d'un lycéen harcelé et y répond (3018, référent harcèlement) : elle parle de harcèlement scolaire, pas de réviser ni de retenir.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    },
+    {
+     "cible": "aucune",
+     "certitude": "sur",
+     "raison": "La vidéo parle d'un élève de lycée harcelé à l'école, avec la réponse émue d'un prof : rien sur apprendre, réviser ou retenir.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7682336731189742881",
+   "createur": "learnwithlanto",
+   "lien": "https://www.tiktok.com/@learnwithlanto/video/7682336731189742881",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "La vidéo s'adresse aux étudiants : elle enchaîne des conseils de révision et fait la promotion d'une appli de rappel actif qui crée un planning de révision selon la date de l'examen.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Enchaîner des conseils de révision rapides à la forme négative (« n'étudie pas après 18h… ») jusqu'au conseil le plus important, « surtout ne relis pas tes notes en boucle, fais du rappel actif », puis expliquer la méthode et montrer l'appli dans la foulée."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7682760664972102945",
+   "createur": "tattis.study",
+   "lien": "https://www.tiktok.com/@tattis.study/video/7682760664972102945",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "La vidéo donne aux étudiants de L1 des conseils pour s'organiser à la fac, avec notamment des flashcards faites par une IA pour réviser leurs cours.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Une liste « les choses à ne pas faire en L1 » où l'erreur « faire ses flashcards à la main pendant 5 heures » amène l'outil qui les tire du cours en quelques secondes."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7683193220280421665",
+   "createur": "lucasmaths4",
+   "lien": "https://www.tiktok.com/@lucasmaths4/video/7683193220280421665",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "Un prof de maths montre à ses élèves de seconde comment réviser une interro avec une IA : prendre les exercices en photo, se faire générer un sujet, puis le faire corriger.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Démonstration en direct : photo des exercices du cours → questions générées → copie faite avec des erreurs volontaires → correction commentée, le même parcours que kairn, de la capture à la question."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7683538123434790177",
+   "createur": "learnwithlanto",
+   "lien": "https://www.tiktok.com/@learnwithlanto/video/7683538123434790177",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "La vidéo s'adresse aux élèves (bac, rentrée) et montre une appli qui crée un plan de révision à partir de leurs cours et de la date d'examen, avec une IA et un entraînement aux oraux.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Ouvrir en décomptant la journée (sommeil, cours, sport, repas) pour montrer qu'il ne reste qu'un petit créneau pour réviser, puis présenter les quelques minutes par jour de kairn comme la façon de l'utiliser."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7683554027937828128",
+   "createur": "tattis.study",
+   "lien": "https://www.tiktok.com/@tattis.study/video/7683554027937828128",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "Une étudiante de L1 passe en revue ses erreurs à la fac : révisions, prise de notes en cours, place dans l'amphi. Elle montre aussi comment transformer un cours en PDF en flashcards avec Studyflash.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Format « Les trucs que je faisais en L1 🤡 » : des erreurs d'étudiant racontées sur un ton d'autodérision, avec en plein milieu la démo d'un outil qui tire des flashcards d'un cours en PDF."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7683932554122054945",
+   "createur": "lucasmaths4",
+   "lien": "https://www.tiktok.com/@lucasmaths4/video/7683932554122054945",
+   "de": "etudiants",
+   "issue": "a-verifier",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "aucune",
+     "certitude": "limite",
+     "raison": "Un prof filme en classe un défi de maths (factoriser x²+2) pour lancer un chapitre : c'est une leçon de maths, pas une méthode pour réviser ou retenir.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Lancer un défi piège sans solution (« si vous trouvez, pas d'interro »), puis montrer qu'avoir cherché fait mieux comprendre la notion."
+     }
+    },
+    {
+     "cible": "aucune",
+     "certitude": "limite",
+     "raison": "Un prof filme un cours de maths de 1ère, avec un défi de factorisation qui n'a pas de solution : c'est une leçon de maths, pas une méthode pour réviser ou retenir.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Ouvrir sur un défi piège sans solution (« si tu trouves, pas d'interro ») pour montrer qu'on croit savoir alors qu'on ne sait pas."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7684685569925893409",
+   "createur": "learnwithlanto",
+   "lien": "https://www.tiktok.com/@learnwithlanto/video/7684685569925893409",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "La vidéo montre comment créer ses fiches de révision à partir d'un document de cours et planifier ses révisions avant les examens, pour des élèves (brevet, rentrée).",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Une démo chronométrée (« mes fiches en 5 minutes top chrono ») : on glisse son cours, on attend, puis on révèle le chiffre choc (472 fiches, 16 h gagnées) et le nombre de fiches à réviser par jour avant l'examen."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7685449979665665313",
+   "createur": "lucasmaths4",
+   "lien": "https://www.tiktok.com/@lucasmaths4/video/7685449979665665313",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "La vidéo s'adresse aux élèves de 3e qui passent le brevet 2027 et vend des fiches de cours et des sujets d'entraînement pour réviser l'examen.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Ouvrir sur une nouvelle qui vient de tomber au sujet d'un examen (« ça change dès cette année ») pour donner un caractère d'urgence aux révisions."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7686078482027187489",
+   "createur": "lucasmaths4",
+   "lien": "https://www.tiktok.com/@lucasmaths4/video/7686078482027187489",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "Un prof de maths conseille aux élèves de la 6ème à la terminale de réviser leurs évaluations avec une IA (Dinobot) qui transforme leur cours en fiches et en flashcards.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Démo en direct : on répond à l'objection « il faut se méfier de l'IA », puis on colle un vrai cours (le second degré) et on montre deux minutes plus tard les points clés et les questions-réponses que l'outil en a tirés."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7686905114606570784",
+   "createur": "lucasmaths4",
+   "lien": "https://www.tiktok.com/@lucasmaths4/video/7686905114606570784",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "limite",
+     "raison": "La vidéo annonce aux élèves le nouveau barème du bac et du brevet 2027, puis vend des fiches de cours et des sujets corrigés pour réviser le brevet.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Ouvrir sur une annonce officielle qui rend l'examen plus dur (« c'est officiel, le bac 2027 sera plus compliqué »), puis enchaîner sur « pas de panique, voici comment t'y préparer »."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7687515300564127008",
+   "createur": "tattis.study",
+   "lien": "https://www.tiktok.com/@tattis.study/video/7687515300564127008",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "Une étudiante de L1 présente une IA (StudyFlash) pour réviser ses cours de fac et ses partiels : on y importe un cours et on obtient des fiches et des quiz.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Ouvrir sur un chiffre choc vécu (« 200 pages à apprendre par cœur pour un seul cours en L1 ») avant de montrer qu'on importe son cours dans l'outil."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7687648562640899360",
+   "createur": "lucasmaths4",
+   "lien": "https://www.tiktok.com/@lucasmaths4/video/7687648562640899360",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "limite",
+     "raison": "La vidéo s'adresse aux élèves de 3e qui passent le brevet 2027 : elle présente les nouvelles règles de l'examen et vend des fiches de cours, des exercices d'automatismes et des sujets pour réviser.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7705419387980827936",
+   "createur": ".isabellagrace0",
+   "lien": "https://www.tiktok.com/@.isabellagrace0/video/7705419387980827936",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "limite",
+     "raison": "Une étudiante explique comment faire l'analyse critique dans les dissertations à l'université (lire, aller aux séminaires) : ça vise des étudiants dans leurs cours, mais c'est de la méthode de rédaction plutôt que de la révision ou de la mémorisation.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7707607584257117473",
+   "createur": "robin.stud",
+   "lien": "https://www.tiktok.com/@robin.stud/video/7707607584257117473",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "Un cours de maths de lycée sur les fonctions (image, antécédent), avec un conseil pour réviser en transformant son chapitre en flashcards, s'adresse à des élèves qui apprennent pour leurs cours.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Expliquer une notion de cours en une minute avec une image simple, dire que « comprendre, c'est bien, mais savoir refaire seul, c'est mieux », puis finir par une question à laquelle on répond en commentaire."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7712052874158656788",
+   "createur": "sylla.abou",
+   "lien": "https://www.tiktok.com/@sylla.abou/video/7712052874158656788",
+   "de": "etudiants",
+   "issue": "accord",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "La vidéo s'adresse à des élèves : se plaindre les empêcherait de se concentrer et de mémoriser en cours et pendant les révisions, d'où le conseil de « vider son esprit » pour réussir à l'école.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7716548439152004374",
+   "createur": ".isabellagrace0",
+   "lien": "https://www.tiktok.com/@.isabellagrace0/video/7716548439152004374",
+   "de": "etudiants",
+   "issue": "a-verifier",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "aucune",
+     "certitude": "limite",
+     "raison": "Blague d'étudiante qui défend dans une dissertation une position qu'elle ne partage pas parce que c'est plus facile : c'est de l'humour sur la rédaction, pas une façon de réviser ou de retenir.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    },
+    {
+     "cible": "aucune",
+     "certitude": "limite",
+     "raison": "Blague d'étudiante qui défend dans une dissertation un point de vue qu'elle ne partage pas parce que c'est plus facile : ça parle de scolarité, mais pas de réviser, d'apprendre ni de retenir.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7368950596394568993",
+   "createur": "vocabulaire.anglais_",
+   "lien": "https://www.tiktok.com/@vocabulaire.anglais_/video/7368950596394568993",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo apprend une expression anglaise (« Are you nuts ? » = « Tu es fou ? ») à partir d'extraits de films, pour des francophones qui apprennent l'anglais.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Enchaîner plusieurs extraits de films où revient la même réplique, avec la traduction à l'écran, pour ancrer une expression par la répétition en contexte."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7370687760107195681",
+   "createur": "vocabulaire.anglais_",
+   "lien": "https://www.tiktok.com/@vocabulaire.anglais_/video/7370687760107195681",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo enseigne une expression anglaise (« cut me some slack ») et sa traduction à partir d'extraits de films, pour des apprenants en anglais.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Enchaîner plusieurs extraits de films où revient la même expression, avec sa traduction affichée à l'écran : la répétition en contexte aide à la retenir."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7385970179760459041",
+   "createur": "vocabulaire.anglais_",
+   "lien": "https://www.tiktok.com/@vocabulaire.anglais_/video/7385970179760459041",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo apprend une expression anglaise (« I have no clue », traduite par « Je n'ai aucune idée ») en s'appuyant sur des extraits de films, à destination d'apprenants francophones.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7394785745539468564",
+   "createur": "vocabulityfr",
+   "lien": "https://www.tiktok.com/@vocabulityfr/video/7394785745539468564",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo fait réviser du vocabulaire anglais du commerce sous forme de questions-réponses (« Comment tu dis facture ? invoice »), pour des francophones qui apprennent l'anglais.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Le format « Comment tu dis X ? » avec une pause avant la réponse, qui oblige le spectateur à chercher le mot lui-même (rappel actif), pourrait servir à faire réviser les concepts d'un cours."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7412344002273348870",
+   "createur": "tulaura.b",
+   "lien": "https://www.tiktok.com/@tulaura.b/video/7412344002273348870",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo recommande des films et séries pour améliorer son anglais (expressions courantes, vocabulaire, accents), donc elle s'adresse à des gens qui apprennent une langue étrangère.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7481353122045103382",
+   "createur": "coachenrusse",
+   "lien": "https://www.tiktok.com/@coachenrusse/video/7481353122045103382",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "Un coach de russe explique, sur un ton humoristique, les diminutifs des prénoms russes (Ivan → Vania, Dmitri → Dima…) et s'adresse à des gens qui apprennent le russe.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "L'ouverture en contraste « En France, tu fais X. En Russie, c'est un test de QI. », réutilisable pour montrer qu'une chose qui paraît simple cache en fait toute une complexité."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7490302652362788118",
+   "createur": "betheone00",
+   "lien": "https://www.tiktok.com/@betheone00/video/7490302652362788118",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo enseigne la contraction « I'm » et la prononciation du « th » anglais à partir d'une phrase de Beyoncé, pour des francophones qui apprennent l'anglais.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Partir d'une phrase culte d'une célébrité pour en tirer une notion (« Aujourd'hui, on apprend X avec Beyoncé »)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7534305652450020664",
+   "createur": "rass.ducation",
+   "lien": "https://www.tiktok.com/@rass.ducation/photo/7534305652450020664",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "Fiche de vocabulaire anglais-français (« where = où », « but = mais ») destinée à ceux qui apprennent l'anglais.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7592671717672226070",
+   "createur": "mathiasdegoute",
+   "lien": "https://www.tiktok.com/@mathiasdegoute/video/7592671717672226070",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "Un prof d'anglais explique à des francophones comment fonctionnent les phrasal verbes (up, down, off) et donne du vocabulaire à connaître.",
+     "reprendre": {
+      "quoi": "sujet",
+      "phrase": "Apprendre d'abord le sens d'un mot, puis s'appuyer sur une logique cachée pour s'en souvenir, au lieu d'essayer de le deviner à partir de cette logique."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7593666557419638019",
+   "createur": "raw.anglaise",
+   "lien": "https://www.tiktok.com/@raw.anglaise/photo/7593666557419638019",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "Carrousel qui liste des expressions anglaises courantes avec leur traduction française, pour des francophones qui apprennent l'anglais.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7594607998354476310",
+   "createur": "docteuremiazk",
+   "lien": "https://www.tiktok.com/@docteuremiazk/video/7594607998354476310",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo s'adresse à des gens qui apprennent le français et leur donne quatre techniques de répétition et de reformulation pour réussir à parler à l'oral.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7600532626029661443",
+   "createur": "mathiasdegoute",
+   "lien": "https://www.tiktok.com/@mathiasdegoute/video/7600532626029661443",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "Un prof d'anglais fait un mini-cours en français sur les temps de l'anglais (présent, prétérit, futur, present perfect, modaux) pour des francophones qui apprennent la langue.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Ouvrir sur une idée reçue présentée comme une arnaque (« X est une arnaque, je vous explique pourquoi ») avant de montrer que c'est plus simple qu'on le croit."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7604076091971489046",
+   "createur": "betheone00",
+   "lien": "https://www.tiktok.com/@betheone00/video/7604076091971489046",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo présente une méthode pour apprendre l'anglais avec des films : on regarde le même film plusieurs fois, d'abord avec les sous-titres français, puis anglais, puis sans sous-titres.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Revoir le même contenu en enlevant l'aide à chaque fois (sous-titres français, puis anglais, puis aucun), plutôt que d'enchaîner les nouveaux contenus, illustre bien la répétition avec moins en moins d'aide."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7604559043465710870",
+   "createur": "docteuremiazk",
+   "lien": "https://www.tiktok.com/@docteuremiazk/video/7604559043465710870",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo s'adresse à des apprenants du français langue étrangère et leur donne une méthode, la « règle des 3 niveaux », pour parler plus longtemps.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Partir d'un commentaire du type « j'ai tout appris par cœur mais je n'arrive pas à m'en servir », puis enchaîner sur « le problème, ce n'est pas ton niveau, c'est… »."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7618642406195383574",
+   "createur": "divinenks",
+   "lien": "https://www.tiktok.com/@divinenks/video/7618642406195383574",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La créatrice passe en revue les langues qu'elle parle et comment elle les a apprises : pratiquer pour ne pas oublier les mots, l'italien appris en deux semaines puis oublié. Elle s'adresse à des gens qui apprennent une langue.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "« Je l'ai appris deux semaines avant l'examen, et depuis je l'ai complètement oublié » : un aveu qui ouvre bien une vidéo sur le bachotage et l'oubli qui suit."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7620185361217604867",
+   "createur": "coachenrusse",
+   "lien": "https://www.tiktok.com/@coachenrusse/video/7620185361217604867",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo fait prononcer des mots russes, de plus en plus difficiles, avec leur translittération et leur traduction en français : c'est un contenu de prononciation pour des apprenants de la langue.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Un défi qui monte en difficulté, avec un pari (« si tu y arrives, je croque un piment ») et la promesse d'un dernier élément redoutable pour qu'on regarde jusqu'à la fin, par exemple sous la forme « tu crois maîtriser ce sujet ? 5 questions de plus en plus dures »."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7622695627645783318",
+   "createur": "mrmalalenglish",
+   "lien": "https://www.tiktok.com/@mrmalalenglish/video/7622695627645783318",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo enseigne 20 phrases d'anglais à utiliser à la banque, avec leur traduction et un quiz final : c'est du vocabulaire de langue étrangère.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "« Regarder seulement ne suffira pas » : dire dès l'ouverture que regarder passivement ne fait rien retenir, et finir sur une question à laquelle on répond de mémoire (rappel actif)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7623467004418182422",
+   "createur": "docteuremiazk",
+   "lien": "https://www.tiktok.com/@docteuremiazk/video/7623467004418182422",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo donne une astuce à ceux qui apprennent le français : décrire sa journée à voix haute pendant 5 minutes pour passer de la compréhension à l'expression orale.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "« Tu comprends… mais tu ne parles pas » : on reprend l'idée de l'écart entre reconnaître et savoir produire, pour dire « tu reconnais ton cours… mais tu ne sais pas le ressortir sans tes notes »."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7627095117073026326",
+   "createur": "mister_dura",
+   "lien": "https://www.tiktok.com/@mister_dura/video/7627095117073026326",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo traduit en français, réplique par réplique, une conversation américaine pour apprendre des expressions anglaises familières : elle vise des apprenants en anglais.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Passer une même scène deux fois : d'abord avec la traduction ligne à ligne, puis avec les sous-titres en anglais seulement, pour que le spectateur vérifie ce qu'il a retenu."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7635647326207446294",
+   "createur": "docteuremiazk",
+   "lien": "https://www.tiktok.com/@docteuremiazk/video/7635647326207446294",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La créatrice explique la méthode shadowing (répéter à voix haute ce qu'on entend, avec la même prononciation) pour apprendre le français.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Une série « étape 1, étape 2… » où l'on raconte comment on a appris, en nommant après coup la méthode qu'on suivait sans le savoir (« plus tard, j'ai su que ça s'appelait… »)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7641666791760071956",
+   "createur": "tulaura.b",
+   "lien": "https://www.tiktok.com/@tulaura.b/video/7641666791760071956",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo enseigne des expressions courantes en anglais avec leur traduction française, pour des francophones qui apprennent l'anglais.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7643813413084319008",
+   "createur": "docteuremiazk",
+   "lien": "https://www.tiktok.com/@docteuremiazk/video/7643813413084319008",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo présente la reformulation active avec des synonymes, une méthode pour enrichir son vocabulaire quand on apprend le français comme langue étrangère.",
+     "reprendre": {
+      "quoi": "sujet",
+      "phrase": "La reformulation active : redire avec ses propres mots ce qu'on vient de comprendre pour mieux le retenir, une forme de rappel actif applicable à n'importe quel cours."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7645696108647271702",
+   "createur": "mathiasdegoute",
+   "lien": "https://www.tiktok.com/@mathiasdegoute/video/7645696108647271702",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "Un prof d'anglais donne 7 méthodes pour retenir le vocabulaire d'une langue étrangère : la règle des 7 mots, les moyens mnémotechniques, la répétition espacée et la carte mentale.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Ouvrir sur « la plus grande détresse de ceux qui apprennent X, c'est… » pour nommer tout de suite la douleur du public avant de donner la méthode."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7646889520708816149",
+   "createur": "tulaura.b",
+   "lien": "https://www.tiktok.com/@tulaura.b/video/7646889520708816149",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo donne trois étapes pour améliorer son anglais (vocabulaire et grammaire, pratique avec ChatGPT, cours en ligne) à des francophones qui apprennent l'anglais.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "« Cette vidéo est pour tous ceux qui veulent [progresser] avant la fin de l'année… reste avec moi » : une accroche avec une échéance qui se transpose à n'importe quel objectif d'apprentissage."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7648774465106480414",
+   "createur": "digitalenglish0",
+   "lien": "https://www.tiktok.com/@digitalenglish0/photo/7648774465106480414",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "Carrousel de 50 mots anglais avec leur traduction française, classés par thème, destiné aux francophones qui débutent en anglais.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7649418191357218080",
+   "createur": "tresor.english",
+   "lien": "https://www.tiktok.com/@tresor.english/video/7649418191357218080",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo explique le sens d'une expression anglaise (« No guts, no glory ») avec un exemple, pour des francophones qui apprennent l'anglais.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7650861119195630880",
+   "createur": "tresor.english",
+   "lien": "https://www.tiktok.com/@tresor.english/video/7650861119195630880",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo explique le sens de l'expression anglaise « You can't make me », avec un exemple traduit, pour des francophones qui apprennent l'anglais.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7651558079456185633",
+   "createur": "mister_dura",
+   "lien": "https://www.tiktok.com/@mister_dura/video/7651558079456185633",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "limite",
+     "raison": "Témoignage d'une élève d'un centre de formation en anglais en Guinée, qui sert de publicité pour une immersion de 120 jours : la vidéo vise des gens qui apprennent l'anglais, sans pourtant enseigner de vocabulaire ni de méthode.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7652031166211542304",
+   "createur": "docteuremiazk",
+   "lien": "https://www.tiktok.com/@docteuremiazk/video/7652031166211542304",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo donne une méthode pour apprendre le français plus vite : commenter son quotidien dans sa tête en français, pour ne plus passer par la traduction.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7655290858060746016",
+   "createur": "docteuremiazk",
+   "lien": "https://www.tiktok.com/@docteuremiazk/video/7655290858060746016",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo met en scène une conversation en français, sous-titrée, destinée aux arabophones qui apprennent à parler français, et présente une application d'apprentissage.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7657530666363440416",
+   "createur": "robin.stud",
+   "lien": "https://www.tiktok.com/@robin.stud/video/7657530666363440416",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo donne quatre techniques pour apprendre l'anglais : sous-titres en VO, shadowing, fiches de vocabulaire et journal vocal.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Une liste de techniques où l'outil arrive dans l'une d'elles comme solution à « la flemme de faire ses fiches » : tu importes un texte que tu aimes et l'appli en tire des fiches à revoir pour ancrer le contenu dans ta mémoire."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7662734033377414433",
+   "createur": "robin.stud",
+   "lien": "https://www.tiktok.com/@robin.stud/video/7662734033377414433",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo donne quatre méthodes pour apprendre l'anglais : les mots fréquents, le rappel actif sur le vocabulaire, une routine de 45 minutes et l'immersion passive. Elle s'adresse donc à des gens qui apprennent une langue étrangère.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "« T'es pas mauvais en X, t'apprends juste comme à l'école », suivi de l'image du permis : lire le code pendant des mois sans jamais toucher le volant. On peut réutiliser cette ouverture pour présenter le rappel actif sur n'importe quel sujet."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7663169904979299605",
+   "createur": "tulaura.b",
+   "lien": "https://www.tiktok.com/@tulaura.b/video/7663169904979299605",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La légende et les hashtags parlent d'améliorer son anglais, et les paroles donnent des phrases du quotidien en français avec leur traduction en anglais (« Just leave me alone »).",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7664683409356131605",
+   "createur": "tulaura.b",
+   "lien": "https://www.tiktok.com/@tulaura.b/video/7664683409356131605",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo montre un dialogue du quotidien traduit du français vers l'anglais pour apprendre des expressions anglaises.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7665606243867692320",
+   "createur": "divinenks",
+   "lien": "https://www.tiktok.com/@divinenks/video/7665606243867692320",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo explique en français la différence entre des verbes anglais qu'on confond souvent (say/tell, look/see/watch, speak/talk, trip/travel) : c'est du vocabulaire de langue étrangère.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7666564141188107553",
+   "createur": "divinenks",
+   "lien": "https://www.tiktok.com/@divinenks/video/7666564141188107553",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "limite",
+     "raison": "La vidéo classe les cinq langues étrangères les plus utiles à apprendre (anglais, espagnol, mandarin, arabe, swahili). Elle s'adresse à ceux qui veulent apprendre une langue, mais elle aide à en choisir une sans enseigner ni vocabulaire ni méthode.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7666910967925706016",
+   "createur": "tresor.english",
+   "lien": "https://www.tiktok.com/@tresor.english/video/7666910967925706016",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo apprend une expression anglaise (« I am stuffed » pour « je suis rassasié ») à des francophones, avec un exemple d'utilisation.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Poser la question, lancer un compte à rebours de 5 secondes pour que le spectateur cherche la réponse, puis la donner avec un exemple : c'est du rappel actif, qu'on peut refaire sur n'importe quel concept."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7667326439242353952",
+   "createur": "divinenks",
+   "lien": "https://www.tiktok.com/@divinenks/video/7667326439242353952",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo classe les langues étrangères les plus faciles à apprendre quand on parle français, ce qui vise des gens qui apprennent une langue.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Une série numérotée (« épisode 27 sur 31 ») qui annonce à la fin le sujet de l'épisode suivant (« à demain pour… ») pour faire revenir les gens chaque jour, une formule qui va bien avec l'habitude quotidienne de kairn."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7667943074944847137",
+   "createur": "divinenks",
+   "lien": "https://www.tiktok.com/@divinenks/video/7667943074944847137",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo enseigne du vocabulaire anglais : elle remplace « very + adjectif » par un mot plus fort (exhausted, starving, terrified…), pour des francophones qui apprennent l'anglais.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7668373472766414101",
+   "createur": "tulaura.b",
+   "lien": "https://www.tiktok.com/@tulaura.b/video/7668373472766414101",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo recommande la série Black-ish pour apprendre l'anglais, parce qu'on y entend du vocabulaire du quotidien et des expressions courantes.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7670893090302872864",
+   "createur": "anglais.facile.0",
+   "lien": "https://www.tiktok.com/@anglais.facile.0/photo/7670893090302872864",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "Carrousel de 45 connecteurs anglais avec leur traduction française, destiné à des gens qui apprennent l'anglais.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7672436328461569312",
+   "createur": "coachenrusse",
+   "lien": "https://www.tiktok.com/@coachenrusse/video/7672436328461569312",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo apprend du vocabulaire russe (подожди, тихо, молодец, давай…) à des francophones en le glissant sans traduction dans une histoire.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Raconter une petite histoire où l'on glisse des termes sans jamais les expliquer, puis faire le compte à la fin (« je ne vous ai traduit aucun de ces mots, et pourtant vous les avez compris ») pour montrer qu'on apprend grâce au contexte."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7674896173152472342",
+   "createur": "mister_dura",
+   "lien": "https://www.tiktok.com/@mister_dura/video/7674896173152472342",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo enseigne en français la conjugaison anglaise du verbe « to do » à plusieurs temps, à des francophones qui apprennent l'anglais.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7674896825958272258",
+   "createur": "mister_dura",
+   "lien": "https://www.tiktok.com/@mister_dura/video/7674896825958272258",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo donne une liste de mots opposés français-anglais (jour/day, nuit/night…) pour apprendre le vocabulaire anglais.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Afficher une liste de paires qui s'accumule à l'écran, puis laisser la dernière réponse en « ? » pour que le spectateur la retrouve de mémoire dans les commentaires : du rappel actif en format vidéo."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7675662889495137558",
+   "createur": "mister_dura",
+   "lien": "https://www.tiktok.com/@mister_dura/video/7675662889495137558",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo enseigne des expressions anglaises utiles avec leur traduction française, à destination de francophones qui apprennent l'anglais.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7676430315497213216",
+   "createur": "divinenks",
+   "lien": "https://www.tiktok.com/@divinenks/video/7676430315497213216",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo propose un groupe de conversation payant pour pratiquer l'anglais tous les jours, destiné aux débutants et à ceux qui bloquent à l'oral.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Recadrer le problème : « Tu crois que tu as des lacunes, mais en vrai tu ne pratiques pas », à transposer en « Tu crois que tu as une mauvaise mémoire, mais en vrai tu ne te réinterroges jamais »."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7676941333277199648",
+   "createur": "divinenks",
+   "lien": "https://www.tiktok.com/@divinenks/video/7676941333277199648",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "limite",
+     "raison": "La vidéo s'adresse à des francophones qui apprennent l'anglais et leur vend un club de conversation payant d'un mois pour gagner en aisance à l'oral.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7678016272625372438",
+   "createur": "mister_dura",
+   "lien": "https://www.tiktok.com/@mister_dura/video/7678016272625372438",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo donne une liste d'expressions anglaises utiles avec leur traduction et leur prononciation répétée, pour des francophones qui apprennent l'anglais.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7680254531548007700",
+   "createur": "tulaura.b",
+   "lien": "https://www.tiktok.com/@tulaura.b/video/7680254531548007700",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo s'adresse aux débutants en anglais : elle conseille une série pour le vocabulaire courant, puis présente une appli pour s'entraîner à parler.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Reprendre le déroulement « conseil passif, puis sa limite (comprendre ne veut pas dire savoir le dire), puis un exemple concret raté, puis l'outil qui fait pratiquer » pour opposer relire et se faire interroger."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7681366903750806817",
+   "createur": "divinenks",
+   "lien": "https://www.tiktok.com/@divinenks/video/7681366903750806817",
+   "de": "langues",
+   "issue": "a-verifier",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "culture-g",
+     "certitude": "limite",
+     "raison": "La vidéo liste six fautes de français courantes chez les francophones, avec la forme correcte : c'est une liste de choses à savoir sur sa propre langue, pas l'apprentissage d'une langue étrangère.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Reprendre l'ouverture « les erreurs qu'on ne devrait plus faire en 2026 » pour les erreurs de révision (relire, surligner), avec à l'écran le duo ❌ / ✅."
+     }
+    },
+    {
+     "cible": "aucune",
+     "certitude": "limite",
+     "raison": "La vidéo corrige des fautes de français courantes pour des francophones natifs : elle ne s'adresse pas à des gens qui apprennent une langue étrangère et ne relève pas vraiment de la culture générale.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7682096194197196034",
+   "createur": "whatsnanasays",
+   "lien": "https://www.tiktok.com/@whatsnanasays/video/7682096194197196034",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo donne des conseils pour parler anglais couramment : pratiquer chaque jour à l'oral et chercher les mots qu'on ne connaît pas.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "« Comprendre c'est bien, le restituer c'est mieux » : opposer reconnaître (j'ai compris en regardant) et produire soi-même (je sais le redire), pour amener le rappel actif."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7682688872140115222",
+   "createur": "mister_dura",
+   "lien": "https://www.tiktok.com/@mister_dura/video/7682688872140115222",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo demande comment on dit « cafetière » en anglais : c'est du vocabulaire pour des francophones qui apprennent l'anglais.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Poser en ouverture une question piège sur un mot du quotidien (« Comment tu dis X ? ») et inviter à répondre en commentaire avant de donner la réponse, comme un rappel actif."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7683462214124162337",
+   "createur": "mrmalalenglish",
+   "lien": "https://www.tiktok.com/@mrmalalenglish/video/7683462214124162337",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo apprend aux francophones à prononcer six voyelles courtes de l'anglais, avec des exemples de mots.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7686185305921146133",
+   "createur": "tulaura.b",
+   "lien": "https://www.tiktok.com/@tulaura.b/video/7686185305921146133",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo traduit des phrases du quotidien du français vers l'anglais pour des francophones qui apprennent l'anglais.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7686999073500482849",
+   "createur": "mrmalalenglish",
+   "lien": "https://www.tiktok.com/@mrmalalenglish/video/7686999073500482849",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo enseigne en français 15 phrases anglaises pour demander un service, avec leur traduction et un quiz de vocabulaire.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7687293588337593633",
+   "createur": "mrmalalenglish",
+   "lien": "https://www.tiktok.com/@mrmalalenglish/video/7687293588337593633",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo enseigne une règle de grammaire anglaise (in ou on avec les moyens de transport) à des francophones qui apprennent l'anglais.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Finir par un exercice de rappel actif (« traduis cette phrase en commentaire ») juste après la règle, pour obliger le spectateur à retrouver l'info au lieu de simplement la relire."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7687713359596227860",
+   "createur": "tulaura.b",
+   "lien": "https://www.tiktok.com/@tulaura.b/video/7687713359596227860",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo fait la pub d'une application pour apprendre l'anglais : chansons traduites, grammaire, conversation avec une IA et prononciation.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "« N'étudie pas seulement X, fais-en une partie de ta vie » : une formule de fin qui pousse à pratiquer un peu chaque jour plutôt qu'à bachoter."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7688765313071975686",
+   "createur": "tulaura.b",
+   "lien": "https://www.tiktok.com/@tulaura.b/video/7688765313071975686",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo fait traduire en anglais des phrases d'une dispute (« Get out and take your stuff with you ») et demande d'envoyer un audio en anglais : c'est de l'apprentissage de l'anglais.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Jouer une scène du quotidien en français, puis donner la réplique en langue étrangère, et demander au spectateur de la redire en commentaire : on le pousse à se rappeler activement la phrase."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7692385281525189910",
+   "createur": "betheone00",
+   "lien": "https://www.tiktok.com/@betheone00/video/7692385281525189910",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo présente cinq chansons pour apprendre l'anglais, avec à chaque fois des expressions, un travail de prononciation et des exercices de compréhension : c'est la cible des apprenants d'une langue étrangère.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Un classement du plus facile au plus difficile, où chaque élément n'est pas seulement cité mais suivi d'un exercice concret à faire tout de suite (répéter, créer sa propre phrase, écouter puis vérifier), avec un dernier élément annoncé comme un défi."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7693240308930252064",
+   "createur": "vocabulaire.anglais_",
+   "lien": "https://www.tiktok.com/@vocabulaire.anglais_/photo/7693240308930252064",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "Le carrousel donne du vocabulaire et des expressions d'anglais professionnel (réunion, mail, avis) pour des gens qui apprennent l'anglais.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7697616852532448534",
+   "createur": "betheone00",
+   "lien": "https://www.tiktok.com/@betheone00/video/7697616852532448534",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo explique comment apprendre l'anglais avec un film : retenir les phrases entendues, apprendre des groupes de mots et les réutiliser à l'oral.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "« Regarder et travailler, ce n'est pas la même chose » : on peut passer deux heures sur un contenu sans rien pouvoir en réutiliser, alors que deux minutes travaillées suffisent."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7701432603072597280",
+   "createur": "vocabulaire.anglais_",
+   "lien": "https://www.tiktok.com/@vocabulaire.anglais_/video/7701432603072597280",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "Carrousel de prononciation anglaise : 10 mots avec une lettre muette (Tsunami, Island), pour des francophones qui apprennent l'anglais.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7705917287357893921",
+   "createur": "hola_en_francais",
+   "lien": "https://www.tiktok.com/@hola_en_francais/video/7705917287357893921",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo liste des phrases françaises courantes, traduites en anglais pour les débutants : c'est du vocabulaire de langue étrangère.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7706173505313819926",
+   "createur": "betheone00",
+   "lien": "https://www.tiktok.com/@betheone00/video/7706173505313819926",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo s'adresse aux francophones qui apprennent l'anglais : arrêter de traduire dans sa tête, apprendre des groupes de mots plutôt que des mots isolés, réutiliser les expressions pour s'en souvenir.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Ouvrir sur une question test qui fait voir au spectateur son blocage, promettre un exercice à la fin (« reste jusqu'au test »), donner la méthode, puis poser trois questions auxquelles répondre à voix haute : un rappel actif dans la vidéo même."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7706289318691720481",
+   "createur": "hola_en_francais",
+   "lien": "https://www.tiktok.com/@hola_en_francais/video/7706289318691720481",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo fait réciter du vocabulaire français de la famille avec sa traduction anglaise, pour des débutants qui apprennent une langue.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Donner d'abord des paires mot-traduction, puis enchaîner des mots sans leur traduction en demandant au spectateur de la retrouver lui-même en commentaire : du rappel actif déguisé en défi."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7707231868273397014",
+   "createur": "betheone00",
+   "lien": "https://www.tiktok.com/@betheone00/video/7707231868273397014",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo donne trois méthodes pour apprendre l'anglais seul : s'exposer à la langue, apprendre des expressions plutôt que des listes de mots, et parler dès le premier jour.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Ouvrir sur « Imagine que demain matin tu te réveilles et que tu as tout oublié de [sujet] : tu recommences comment ? », puis répondre par ce qu'on ferait autrement."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7709430784335072534",
+   "createur": "raw.anglaise",
+   "lien": "https://www.tiktok.com/@raw.anglaise/video/7709430784335072534",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo explique en français la différence entre « you're worth it » et « you deserve it », puis l'expression « all reason aside », illustrée par une chanson : c'est du vocabulaire anglais.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Ouvrir sur « Tu connais la différence entre X et Y ? » en opposant deux notions qu'on confond, puis en tirer une question de rappel."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7712455323738443015",
+   "createur": "rass.ducation",
+   "lien": "https://www.tiktok.com/@rass.ducation/video/7712455323738443015",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "Un carrousel de vocabulaire anglais qui distingue lose, loose, lost et loss, avec une traduction et un exemple pour chaque mot, destiné aux francophones qui apprennent l'anglais.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Un carrousel « Ne plus jamais les confondre » qui consacre une slide à chaque terme proche, avec une définition et un exemple, à transposer à des notions de cours qu'on mélange souvent."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7712762327333932294",
+   "createur": "rass.ducation",
+   "lien": "https://www.tiktok.com/@rass.ducation/video/7712762327333932294",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "Un carrousel qui traduit des questions courantes du français vers l'anglais, destiné à des francophones qui apprennent l'anglais.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7714280559354072342",
+   "createur": "betheone00",
+   "lien": "https://www.tiktok.com/@betheone00/video/7714280559354072342",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo donne trois méthodes pour apprendre l'anglais : regarder des contenus qui t'intéressent, mettre la piste audio anglaise de ses YouTubeurs préférés et apprendre le vocabulaire de son quotidien.",
+     "reprendre": {
+      "quoi": "sujet",
+      "phrase": "Arrêter les listes de 50 mots par jour proposées par les applis et apprendre plutôt les mots tirés de ses propres journées et de ses propres contenus."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7715698971225754919",
+   "createur": "mrmalalenglish",
+   "lien": "https://www.tiktok.com/@mrmalalenglish/video/7715698971225754919",
+   "de": "langues",
+   "issue": "accord",
+   "vers": "langues",
+   "lectures": [
+    {
+     "cible": "langues",
+     "certitude": "sur",
+     "raison": "La vidéo enseigne à des francophones 10 expressions anglaises pour encourager quelqu'un, et leur demande de les répéter et de les mémoriser.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7106589053495069957",
+   "createur": "libraryofamber",
+   "lien": "https://www.tiktok.com/@libraryofamber/video/7106589053495069957",
+   "de": "lecteurs",
+   "issue": "accord",
+   "vers": "lecteurs",
+   "lectures": [
+    {
+     "cible": "lecteurs",
+     "certitude": "sur",
+     "raison": "La vidéo montre comment elle annote ses livres de littérature anglaise (codes couleur, post-it numérotés, onglets par thème) ; annoter un livre relève de « lecteurs », même dans le cadre de l'A-level.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Montrer d'abord le livre annoté une fois terminé, puis dérouler la méthode étape par étape (liste des thèmes, une couleur par type d'idée, post-it numérotés reliés aux citations)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7261280158911384858",
+   "createur": "libraryofamber",
+   "lien": "https://www.tiktok.com/@libraryofamber/video/7261280158911384858",
+   "de": "lecteurs",
+   "issue": "corrigee",
+   "vers": "aucune",
+   "lectures": [
+    {
+     "cible": "aucune",
+     "certitude": "sur",
+     "raison": "La vidéo recommande des livres jugés comme des chefs-d'œuvre littéraires. C'est du booktok de recommandation, sans rapport avec la façon de retenir ce qu'on lit.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Le détail « j'ai mis des marque-pages sur tellement de pages que je ne retrouvais plus rien » peut servir d'accroche : annoter tout revient à ne rien retenir."
+     }
+    },
+    {
+     "cible": "aucune",
+     "certitude": "sur",
+     "raison": "C'est une liste de livres recommandés sous #booktok. Le passage sur les pages cornées et les fiches de révision est anecdotique : la vidéo ne parle pas de retenir ce qu'on lit.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "« J'ai corné tellement de pages que je n'arrivais plus à rien retrouver » : une ouverture pour parler des annotations trop nombreuses qui ne servent plus à rien."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7530721103510080790",
+   "createur": "learncopywritingnow",
+   "lien": "https://www.tiktok.com/@learncopywritingnow/video/7530721103510080790",
+   "de": "lecteurs",
+   "issue": "accord",
+   "vers": "lecteurs",
+   "lectures": [
+    {
+     "cible": "lecteurs",
+     "certitude": "sur",
+     "raison": "La vidéo explique comment retenir ce qu'on lit : annoter les marges, post-its, surlignage, citations notées en début de livre et résumé de chaque chapitre.",
+     "reprendre": {
+      "quoi": "sujet",
+      "phrase": "La page blanche en fin de chapitre vue comme un défi lancé par l'auteur : si tu ne peux pas résumer le chapitre de mémoire, c'est que tu ne l'as pas assez lu (le rappel actif appliqué à la lecture)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7606667571680595222",
+   "createur": "samuel_awoba.edu",
+   "lien": "https://www.tiktok.com/@samuel_awoba.edu/video/7606667571680595222",
+   "de": "lecteurs",
+   "issue": "accord",
+   "vers": "lecteurs",
+   "lectures": [
+    {
+     "cible": "lecteurs",
+     "certitude": "limite",
+     "raison": "La vidéo enseigne une méthode pour retenir ce qu'on lit (titre « How To Remember Everything You Read », lecture de livres et d'articles). Elle s'appuie aussi sur des exemples d'études et d'examens, d'où l'hésitation avec « etudiants ».",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "La métaphore « consommer sans digérer, c'est trop manger, et oublier, c'est tout vomir » : lire plus vite ne sert à rien si on ne prend pas le temps de digérer ce qu'on lit."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7689095204787375363",
+   "createur": ".isabellagrace0",
+   "lien": "https://www.tiktok.com/@.isabellagrace0/video/7689095204787375363",
+   "de": "lecteurs",
+   "issue": "accord",
+   "vers": "lecteurs",
+   "lectures": [
+    {
+     "cible": "lecteurs",
+     "certitude": "limite",
+     "raison": "La vidéo montre comment prendre des notes sur ses lectures à l'université (citation en bleu, résumé en noir, trois questions critiques). D'après les définitions, prendre des notes de lecture relève de « lecteurs », même pour un public étudiant.",
+     "reprendre": {
+      "quoi": "structure",
+      "phrase": "Après chaque lecture, se poser trois questions fixes (suis-je d'accord ? qu'est-ce qui est bon ? qu'est-ce qui est faible ?) et noter les réponses pour ne pas avoir à tout relire plus tard."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7713778098503798037",
+   "createur": ".bookswithema",
+   "lien": "https://www.tiktok.com/@.bookswithema/video/7713778098503798037",
+   "de": "lecteurs",
+   "issue": "corrigee",
+   "vers": "aucune",
+   "lectures": [
+    {
+     "cible": "aucune",
+     "certitude": "sur",
+     "raison": "Une vidéo d'humour de lectrice sur la peur de commencer la saga Hunger Games, sans rapport avec la façon de retenir ce qu'on lit.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    },
+    {
+     "cible": "aucune",
+     "certitude": "sur",
+     "raison": "La vidéo est une blague de lectrice sous #booktok : elle a peur de lire la saga Hunger Games. Elle ne dit rien sur la façon de retenir ou de noter ce qu'on lit.",
+     "reprendre": {
+      "quoi": "rien",
+      "phrase": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "7127957380603579653",
+   "createur": "fabienolicard",
+   "lien": "https://www.tiktok.com/@fabienolicard/video/7127957380603579653",
+   "de": "memoire",
+   "issue": "accord",
+   "vers": "memoire",
+   "lectures": [
+    {
+     "cible": "memoire",
+     "certitude": "sur",
+     "raison": "La vidéo explique la technique Feynman en quatre étapes : expliquer simplement, repérer ses lacunes, mieux encoder. C'est une méthode générale de mémorisation, qui ne parle ni de cours ni d'examens.",
+     "reprendre": {
+      "quoi": "sujet",
+      "phrase": "Présenter le fait de chercher soi-même ses lacunes (ce qu'on n'arrive pas à reformuler) comme le vrai moment où l'on apprend, ce qui rejoint les questions de kairn."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7606452339355962646",
+   "createur": "samuel_awoba.edu",
+   "lien": "https://www.tiktok.com/@samuel_awoba.edu/video/7606452339355962646",
+   "de": "memoire",
+   "issue": "accord",
+   "vers": "memoire",
+   "lectures": [
+    {
+     "cible": "memoire",
+     "certitude": "limite",
+     "raison": "La vidéo explique, pour tout le monde (études, business, IA), pourquoi un concept paraît difficile et comment l'apprendre en le rattachant à des schémas déjà connus (« schema fit »), sans viser un public précis.",
+     "reprendre": {
+      "quoi": "sujet",
+      "phrase": "Expliquer qu'un concept paraît facile quand il se rattache à un schéma qu'on connaît déjà, et le montrer en direct : présenter « assimilation/accommodation » puis « déjà connu/nouveau » pour faire sentir l'écart."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7642308356450929953",
+   "createur": "podcastnsight2",
+   "lien": "https://www.tiktok.com/@podcastnsight2/video/7642308356450929953",
+   "de": "memoire",
+   "issue": "accord",
+   "vers": "memoire",
+   "lectures": [
+    {
+     "cible": "memoire",
+     "certitude": "sur",
+     "raison": "La vidéo montre une technique de mémorisation générale (associer des chiffres à des images et des lieux, mémoire épisodique) appliquée aux décimales de Pi, sans viser un public précis.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "« Sans le vouloir, tu viens de retenir quelque chose de plus compliqué que deux numéros de téléphone » : une ouverture qui fait mémoriser quelque chose au spectateur avant de lui expliquer comment."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7642376898588249366",
+   "createur": "samuel_awoba.edu",
+   "lien": "https://www.tiktok.com/@samuel_awoba.edu/video/7642376898588249366",
+   "de": "memoire",
+   "issue": "accord",
+   "vers": "memoire",
+   "lectures": [
+    {
+     "cible": "memoire",
+     "certitude": "limite",
+     "raison": "La vidéo explique comment fonctionne la mémoire (stockage contre rappel, étude de Tonegawa, sommeil, émotion, nouveauté) pour tous les publics, pas spécialement pour des cours ou des examens ; seule la légende parle de « study tips ».",
+     "reprendre": {
+      "quoi": "sujet",
+      "phrase": "Oublier n'est pas effacer : l'étude de Tonegawa (2015) montre que le souvenir reste stocké mais que le chemin d'accès se perd, et c'est en s'interrogeant qu'on entretient ce chemin."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7663146856725105953",
+   "createur": "robin.stud",
+   "lien": "https://www.tiktok.com/@robin.stud/video/7663146856725105953",
+   "de": "memoire",
+   "issue": "accord",
+   "vers": "memoire",
+   "lectures": [
+    {
+     "cible": "memoire",
+     "certitude": "limite",
+     "raison": "La vidéo donne quatre techniques générales de mémorisation (chaînage en histoire, double codage, règle des 80/20, changer d'environnement) sans viser les cours ni les examens.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "L'image de la mémoire comme un chemin en forêt que la végétation recouvre si on n'y repasse jamais, pour amener la répétition."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7694406739365563654",
+   "createur": "sylla.abou",
+   "lien": "https://www.tiktok.com/@sylla.abou/video/7694406739365563654",
+   "de": "memoire",
+   "issue": "corrigee",
+   "vers": "etudiants",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "La vidéo donne une technique de concentration (compter dans une langue étrangère) pour se remettre à étudier après avoir scrollé : c'est de la concentration pour les études, donc « etudiants ».",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Ouvrir sur une situation que tout le monde connaît : « tu viens de finir de scroller, tu t'assois pour étudier, mais ta tête est encore dans ce que tu viens de voir », puis expliquer comment marche le cerveau avant de donner la technique."
+     }
+    },
+    {
+     "cible": "etudiants",
+     "certitude": "sur",
+     "raison": "La vidéo donne une technique de concentration (compter de 1 à 90 dans une langue étrangère) pour se mettre à étudier après avoir scrollé ; c'est de la concentration pour étudier.",
+     "reprendre": {
+      "quoi": "accroche",
+      "phrase": "Ouvrir sur la scène vécue « tu viens de finir de scroller sur TikTok, tu t'assois pour étudier, mais ta tête est encore dans ce que tu viens de voir », puis annoncer qu'on explique d'abord le cerveau avant de donner la technique."
+     }
+    }
+   ]
+  },
+  {
+   "id": "7703579845896260867",
+   "createur": "samuel_awoba.edu",
+   "lien": "https://www.tiktok.com/@samuel_awoba.edu/video/7703579845896260867",
+   "de": "memoire",
+   "issue": "a-verifier",
+   "vers": "memoire",
+   "lectures": [
+    {
+     "cible": "etudiants",
+     "certitude": "limite",
+     "raison": "La vidéo donne des méthodes pour apprendre plus vite, prend surtout l'exemple des examens (une médecin qui prépare ses examens de spécialité) et porte #studytips, même si elle évoque aussi la formation professionnelle.",
+     "reprendre": {
+      "quoi": "sujet",
+      "phrase": "Distinguer la vitesse à laquelle on parcourt la matière du « temps pour atteindre le résultat » : lire vite ne sert à rien si l'essentiel du temps part ensuite à revoir ce qu'on a oublié."
+     }
+    },
+    {
+     "cible": "etudiants",
+     "certitude": "limite",
+     "raison": "La vidéo présente des méthodes pour apprendre plus vite à des gens qui révisent : préparation d'examens, révision, rétention, avec l'exemple d'une médecin qui prépare ses examens de spécialité. Elle cite aussi la montée en compétences au travail, d'où un doute avec « memoire ».",
+     "reprendre": {
+      "quoi": "sujet",
+      "phrase": "Opposer « vitesse de couverture » et « temps jusqu'au résultat » : avoir parcouru le cours n'est que la première étape sur cent, presque tout le temps passe à réviser et à se tester, et c'est là qu'on peut gagner du temps."
+     }
+    }
+   ]
+  }
+ ]
+}

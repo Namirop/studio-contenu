@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { accueillirGagnants, completerFile, coutMatiere, fusionnerBase, jugerBase, partDomaineBase, traiterCreateur } from "./gagnants-trouves.mjs";
+import { accueillirGagnants, completerFile, coutMatiere, ecarterDesBases, fusionnerBase, jugerBase, partDomaineBase, traiterCreateur } from "./gagnants-trouves.mjs";
 
 const criteres = {
   planchers: { fr: 10000, en: 25000 }, ageConfirmeJours: 7,
@@ -76,4 +76,11 @@ test("matière payante : les plus anciens d'abord, sous le plafond ; le reste at
   assert.deepEqual([vu.commentaires[0], Math.round(vu.commentaires[1] * 1000), vu.commentaires[2]], [["1", "2"], 13, 10]);
   assert.deepEqual([vu.complets[1].transcription[0].text, vu.complets[2].commentaires.length, vu.complets[3]], ["bonjour", 1, undefined]);
   assert.deepEqual(await completerFile({ compte: "kairn", gestionnaire: {}, plafond: 0, nombre: 10, prix, s }), { completes: 0, enAttente: 3, cout: 0 });
+});
+
+test("un gagnant sans cible après lecture complète sort de la base de son créateur : il n'est ni repris ni repayé", () => {
+  const ecrites = [];
+  const base = { createur: "a", contenus: [{ id: "1", cible: "memoire" }, { id: "2", cible: "memoire" }] };
+  ecarterDesBases([{ id: "1", createur: "a" }, { id: "9", createur: "inconnu" }], { lire: (nom) => (nom === "a" ? base : null), ecrire: (b) => ecrites.push(b) });
+  assert.deepEqual(ecrites.map((b) => b.contenus.map((c) => c.cible)), [["aucune", "memoire"]]);
 });

@@ -5,8 +5,9 @@
 //     recherche, requête inconnue et non exclue, mots réellement employés dans la matière. Elles entrent comme
 //     « candidats » (comptes/<compte>/banc/mots-cles-proposes.yaml) et la découverte les sonde ;
 //   - bilan de la veille : comptes/<compte>/banc/rapports/bilan-veille-<AAAA>-S<SS>.md (dépenses, gagnants, fiches,
-//     mots-clés, dont ceux sans gagnant depuis 14 jours, comptes proposés, crédit Apify, candidats et matière par cible, apparitions de nos posts, et si elle est active la
-//     relecture des fiches, savoir/bilan-relecture.mjs). Écrit par le code seul.
+//     mots-clés, dont ceux sans gagnant depuis 14 jours, comptes proposés, crédit Apify, candidats et
+//     matière par cible, apparitions de nos posts, et si elle est active la relecture des fiches,
+//     savoir/bilan-relecture.mjs). Écrit par le code seul.
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

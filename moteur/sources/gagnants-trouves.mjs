@@ -88,6 +88,19 @@ export function fusionnerBase(base, contenus, { createur, langue, le }) {
   return { createur, langue, le, contenus: [...parId.values()].sort((a, b) => (b.debut ?? "").localeCompare(a.debut ?? "")).slice(0, BASE_MAX) };
 }
 
+/**
+ * Note dans les bases de leurs créateurs que des contenus ne servent aucune cible, après leur lecture complète : sans
+ * fiche, la collecte suivante les reprendrait pour de nouveaux gagnants et repaierait leur matière. `ecartes` : [{ id,
+ * createur }].
+ */
+export function ecarterDesBases(ecartes, { lire = lireBase, ecrire = (b) => ecrireJson(join(DOSSIER_BASES, `${b.createur}.json`), b) } = {}) {
+  for (const [createur, l] of Map.groupBy(ecartes, (e) => e.createur)) {
+    const base = lire(createur);
+    const ids = new Set(l.map((e) => e.id));
+    if (base?.contenus.some((c) => ids.has(c.id))) ecrire({ ...base, contenus: base.contenus.map((c) => (ids.has(c.id) ? { ...c, cible: AUCUNE } : c)) });
+  }
+}
+
 /** Le contenu sert-il une cible du compte, ou pourrait-il en servir une (« incertaine ») ? Pur. */
 export const peutServir = (c) => Boolean(c.cible) && c.cible !== AUCUNE && c.public !== AUTRE_LANGUE;
 

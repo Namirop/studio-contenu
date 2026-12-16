@@ -113,7 +113,7 @@ function bilan({ compte }) {
 function decisions({ compte, nom, vers }) {
   const lues = Map.groupBy(lireLectures().filter((l) => l.nom === nom && l.lecteur === RELECTEUR).sort((a, b) => a.passage - b.passage), (l) => l.id);
   const tranches = tranchesParRomain(lireJournal(compte));
-  const fiches = listerFiches().map((f) => f.donnees).filter((d) => d.type === "contenu" && lues.has(court(d.id)) && !tranches.has(court(d.id))).map((d) => {
+  const fiches = listerFiches().map((f) => f.donnees).filter((d) => d.type === "contenu" && !d.matiere_douteuse && lues.has(court(d.id)) && !tranches.has(court(d.id))).map((d) => {
     const toutes = lues.get(court(d.id)).map(({ cible, certitude, raison, reprendre }) => ({ cible, certitude, raison, reprendre }));
     // Comme au quotidien : la seconde lecture n'existe que si la première n'est pas d'accord avec la fiche.
     const lectures = trancher(cibleCourante(d), toutes.slice(0, 1)).issue ? toutes.slice(0, 1) : toutes.slice(0, 2);

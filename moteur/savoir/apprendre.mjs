@@ -161,25 +161,25 @@ export function repondre(id, oui, { compte = "kairn", fichier, consignes, mainte
 
 /**
  * Passage hebdomadaire. `etape` 1 : une règle qui passe attend Romain ; 2 : elle est appliquée. Rend { erreurs, causes,
- * regles } ; les règles sont écrites. `echeance` (ms) : sans le temps d'un test, rien n'est lancé.
+ * regles } ; les règles sont écrites. `fichiers` ({ regles, cas, consignes }) : remplaçables en test et en répétition.
  */
-export async function apprendre({ compte = "kairn", journal, semaine, reglages, etape, maintenant = new Date(), log = console.log, appel = null }) {
-  const regles = lireRegles(compte);
-  const registre = lireCas(compte);
-  const consignes = lireConsignes(compte);
+export async function apprendre({ compte = "kairn", journal, semaine, reglages, etape, maintenant = new Date(), log = console.log, appel = null, fichiers = {} }) {
+  const regles = lireRegles(compte, fichiers.regles);
+  const registre = lireCas(compte, fichiers.cas);
+  const consignes = lireConsignes(compte, fichiers.consignes);
   const erreurs = erreursAExpliquer(journal, regles, registre);
   if (erreurs.length < reglages.cas_min) { log(`  apprentissage : ${erreurs.length} erreur(s) sans explication, il en faut ${reglages.cas_min}.`); return { erreurs: erreurs.length, causes: [], regles: [] }; }
   const { resultat } = await appelerTache(TACHE, { systeme: SYSTEME, consigne: demandeRegles({ consignes, erreurs, regles }), schema: schema(Object.keys(consignes.cibles)), delaiMs: 480_000 }, { simuler: appel });
   const { causes, retenues } = retenirRegles(resultat.causes, { erreurs, consignes, casMin: reglages.cas_min, max: reglages.max_par_semaine });
   const n = regles.filter((r) => r.semaine === semaine).length;
   const nouvelles = (await eprouver(retenues, { nom: compte, registre, consignes, appel })).map((r, i) => ({ id: `${semaine}-${n + i + 1}`, semaine, le: maintenant.toISOString(), ...r, statut: r.test.passe ? "proposee" : "rejetee" }));
-  ecrireRegles([...regles, ...nouvelles], compte);
+  ecrireRegles([...regles, ...nouvelles], compte, fichiers.regles);
   // Étape 2 : deux règles éprouvées séparément ne l'ont pas été ensemble ; une seule s'applique par semaine.
   const aAppliquer = etape === 2 ? nouvelles.find((r) => r.statut === "proposee") : null;
   if (aAppliquer) {
-    ecrireConsigne(compte, aAppliquer.cible, aAppliquer.apres);
+    ecrireConsigne(compte, aAppliquer.cible, aAppliquer.apres, fichiers.consignes);
     Object.assign(aAppliquer, { statut: "appliquee", par: "relecteur", repondu_le: maintenant.toISOString() });
-    ecrireRegles([...regles, ...nouvelles], compte);
+    ecrireRegles([...regles, ...nouvelles], compte, fichiers.regles);
   }
   log(`  apprentissage : ${erreurs.length} erreurs, ${causes.length} causes, ${nouvelles.length} règle(s) éprouvée(s), ${nouvelles.filter((r) => r.statut !== "rejetee").length} retenue(s).`);
   return { erreurs: erreurs.length, causes, regles: nouvelles };

@@ -187,3 +187,13 @@ le message de commit ou le document cité.
   ajoutés ; .bookswithema refusé.
 - 2026-12-16 — Relevés et apparitions de nos posts ajoutés au commit automatique : écrits par chaque passage, ils restaient
   modifiés et bloquaient le push des fiches dès que `main` avait avancé.
+- 2026-12-16 — Booktok général (recommandations, humour, ambiance) : « aucune ». lecteurs = retenir, annoter ou noter ce qu'on
+  lit ou écoute.
+- 2026-12-16 — Tri : Haiku 5.5 gardé. Sur 139 fiches et 128 cas jugés, deux passages chacun, Sonnet 5.5 n'est ni plus stable
+  ni plus juste. La consigne précisée fait plus que le modèle : 135 fiches stables sur 139, contre 128.
+- 2026-12-16 — Relecteur Opus 5.5 codé, pas activé : à l'essai, il ne fait pas mieux que le tri sur les cas jugés (103,5 sur
+  128 tous les deux). Détail : `comptes/kairn/banc/rapports/essai-relecteur-2026-12-16.md`.
+- 2026-12-16 — Définitions des cibles sorties de `veille.yaml` vers `comptes/<compte>/consignes-tri.yaml` : le code y écrit les
+  règles acceptées, et ne touche jamais à un fichier écrit à la main.
+- 2026-12-16 — Registre des cas jugés hors git : il porte les paroles de vidéos d'autrui et le dépôt est public. Les décisions,
+  sans le contenu, sont suivies dans le journal des relectures, d'où le registre se refait.

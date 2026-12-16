@@ -20,7 +20,7 @@ const propre = (t) => String(t ?? "—").replace(/\s+/g, " ").replace(/\|/g, "/"
 export const texteTaux = ({ n, justes }, casMin) => (n < casMin ? `pas assez de cas (${n})` : `${Math.round((justes / n) * 100)} % (${justes} sur ${n})`);
 
 /** Section du bilan, en Markdown. Pur. */
-export function rendreRelecture({ semaine, controle, enAttente, fiches, relectures, reponses, regles, causes = [], autonomie, etat, avis, accord, reglages }) {
+export function rendreRelecture({ semaine, controle, enAttente, fiches, relectures, raisons = new Map(), reponses, regles, causes = [], autonomie, etat, avis, accord, reglages }) {
   const parId = new Map(fiches.map((d) => [court(d.id), d]));
   const lien = (id) => { const d = parId.get(id); return d ? `[@${d.createur}](${d.url})` : id; };
   const n = (issue) => relectures.filter((l) => l.issue === issue).length;
@@ -34,7 +34,7 @@ export function rendreRelecture({ semaine, controle, enAttente, fiches, relectur
   if (!controle.length) L.push("Aucune fiche à vérifier.", "");
   else {
     L.push("| n° | Vidéo | Rangée en | Raison | Pourquoi elle est là |", "|--:|---|---|---|---|");
-    for (const f of controle) { const d = parId.get(f.id); L.push(`| ${f.n} | ${lien(f.id)} | ${f.cible} | ${propre(f.motif === A_VERIFIER ? d?.a_verifier : d?.raison_cible ?? d?.hook)} | ${f.motif === A_VERIFIER ? "désaccord" : "tirée au hasard"} |`); }
+    for (const f of controle) { const d = parId.get(f.id); L.push(`| ${f.n} | ${lien(f.id)} | ${f.cible} | ${propre(f.motif === A_VERIFIER ? d?.a_verifier : d?.raison_cible ?? raisons.get(f.id))} | ${f.motif === A_VERIFIER ? "désaccord" : "tirée au hasard"} |`); }
     L.push("", "Réponse, en une commande (`ok` : toutes les autres sont bien rangées ; `?` : cas limite) :", "", "```bash", `npm run savoir:juger -- ok ${Math.min(2, controle.length)}=culture-g`, "```", "");
     if (enAttente > controle.filter((f) => f.motif === A_VERIFIER).length) L.push(`${enAttente} fiches attendent en tout ; les autres viendront les semaines suivantes.`, "");
   }
@@ -44,7 +44,7 @@ export function rendreRelecture({ semaine, controle, enAttente, fiches, relectur
   L.push("", "### Règles", "");
   const delaSemaine = regles.filter((r) => r.semaine === semaine);
   const enCours = regles.filter((r) => r.statut === "proposee" && r.semaine !== semaine);
-  if (!delaSemaine.length && !enCours.length) L.push(causes.length ? "Aucune règle proposée : aucune cause ne revient assez souvent." : "Aucune règle proposée.", "");
+  if (!delaSemaine.length && !enCours.length) L.push(causes.length ? "Aucune règle proposée : aucune cause ne revient assez souvent." : "Aucune règle proposée.");
   for (const r of [...delaSemaine, ...enCours]) {
     const bilan = `${r.test.repares.length} cas réparés, ${r.test.casses.length} cassés sur ${r.test.cas}`;
     L.push(`- **${r.id}** (${r.cible}, ${r.action}), ${{ proposee: `proposée : \`npm run savoir:regle -- ${r.id} oui\` ou \`non\``, rejetee: `rejetée au test : ${r.test.motif}`, appliquee: r.par === "relecteur" ? `appliquée seule (\`npm run savoir:regle -- ${r.id} non\` la retire)` : "appliquée", refusee: "refusée" }[r.statut]}. Cause, ${r.cas.length} cas : ${propre(r.cause)} ${bilan}.`);
@@ -82,7 +82,7 @@ export async function relectureHebdo({ compte = "kairn", semaine, maintenant = n
   const avis = lireAvisComptes(compte);
   const proposes = new Set(Object.entries(lireComptes().comptes ?? {}).filter(([, c]) => c.statut === "propose").map(([nom]) => nom));
   const texte = rendreRelecture({
-    semaine, controle, enAttente, fiches, relectures: journal.filter((l) => l.par === "relecteur" && l.origine === "quotidien" && t - Date.parse(l.le) <= 7 * JOUR), reponses: reponsesControle(journal),
+    semaine, controle, enAttente, fiches, relectures: journal.filter((l) => l.par === "relecteur" && l.origine === "quotidien" && t - Date.parse(l.le) <= 7 * JOUR), raisons: new Map(journal.map((l) => [l.id, l.raison])), reponses: reponsesControle(journal),
     regles: lireRegles(compte), causes, autonomie: bilan(etat), etat, avis: avis.filter((a) => proposes.has(a.compte)), accord: accordAvis(avis, veille), reglages,
   });
   return { texte, erreur };
