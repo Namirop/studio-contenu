@@ -197,3 +197,7 @@ le message de commit ou le document cité.
   règles acceptées, et ne touche jamais à un fichier écrit à la main.
 - 2026-12-16 — Registre des cas jugés hors git : il porte les paroles de vidéos d'autrui et le dépôt est public. Les décisions,
   sans le contenu, sont suivies dans le journal des relectures, d'où le registre se refait.
+- 2026-12-16 — Contrôle de la semaine séparé du relecteur, à partir du bilan du 21/12/2026 : 10 fiches, cibles rares d'abord,
+  5 au moins au hasard parmi toutes celles que Romain n'a jamais jugées. Le relecteur et les règles apprises restent inactifs.
+- 2026-12-16 — Comptes proposés : gagnants comptés sur 365 jours de publication, au lieu de 90 ; la règle des 45 jours sans
+  publication reste. vocabulityfr retiré des comptes suivis, sans être refusé.

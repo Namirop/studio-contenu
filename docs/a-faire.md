@@ -37,9 +37,16 @@ role: Une ligne par reste à faire hors du plan de décembre ; une ligne supprim
 - Carrousel anglais de secours : « 4 reading myths that sound true », sauté le 14/12/2026 sur TikTok, pas encore sorti.
   Prêt dans `donnees/a-publier/cycle-01/2026-12-14/`. S'il part sur TikTok :
   `npm run posts -- publier kairn-tiktok-en-20261214-2 "<url>"`.
-- Relecture des fiches (`docs/regles/relecture.md`) : codée, inactive. Pour la mettre en service : `node
-  moteur/savoir/cas-juges.mjs reconstruire` ; `npm run savoir:relire -- --appliquer
-  comptes/kairn/relecture/essai-2026-12-16.json --ecrire` (`--sauf <id,id>` : ce que Romain refuse) ; ses cas du
-  16/12 par `npm run savoir:juger` ; puis `quotidien.relecture` de `veille.yaml`, `depuis` au jour même, `actif: true`.
+- Relecture des fiches (`docs/regles/relecture.md`) : le tri complet et le contrôle de la semaine sont en service, le
+  premier contrôle arrive au bilan du 21/12/2026. Le relecteur quotidien et les règles apprises sont codés, inactifs
+  (`quotidien.relecture.actif` et `quotidien.relecture.regles.actif` de `veille.yaml`) : à décider après la mesure du 24
+  au 29/12.
 - Mesure du tri du 24 au 29/12/2026 : sur les vidéos neuves jugées par Romain, comparer aussi le tri complet et le
   relecteur (`node moteur/outils/essai-relecteur.mjs lire`), avant de décider si le relecteur vaut son temps.
+- Pas de nouveau chantier sur la veille avant la mesure du 24 au 29/12/2026, sauf le radar à carrousels, prévu le
+  week-end du 19 et 20/12 (prompt dans la passation du projet claude.ai).
+- Vers le 28/12/2026 — Plancher de vues : compter, dans les données déjà collectées, les vidéos lecteurs, enregistreurs
+  et memoire entre 5 000 et 10 000 vues en français, et entre 10 000 et 25 000 en anglais. Le seuil anglais n'a jamais
+  été testé. Décider ensuite d'un seuil plus bas pour ces cibles.
+- Après le branchement des scripts sur la base : chaque semaine, une liste des comptes suivis à sortir parce que leurs
+  fiches ne servent jamais, avec la raison. Romain confirme.

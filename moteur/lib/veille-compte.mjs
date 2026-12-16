@@ -88,12 +88,13 @@ export const SchemaVeilleCompte = z.object({
     commit_fiches: z.strictObject({ pousser: z.boolean() }),
     pubs_meta: z.strictObject({ depuis: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), intervalle_jours: Entier, plafond_passage_usd: Usd, transcription_usd: z.number().nonnegative() }),
     hebdo: z.strictObject({ propositions_max_par_case: Entier, sans_gagnant_jours: Entier }),
-    // Relecture des fiches (savoir/relire.mjs) : fiches vues à partir de `depuis` ; contrôle hebdomadaire de Romain, règles
-    // apprises et étape d'autonomie. Absente ou inactive, rien de tout cela ne tourne.
+    // Relecture des fiches, trois interrupteurs indépendants : `actif`, le relecteur (savoir/relire.mjs, fiches vues à
+    // partir de `depuis`) et ses avis sur les comptes ; `controle.actif`, les fiches que Romain vérifie chaque semaine ;
+    // `regles.actif`, les règles apprises et l'étape d'autonomie. Section absente : rien de tout cela ne tourne.
     relecture: z.strictObject({
       actif: z.boolean(), depuis: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-      controle: z.strictObject({ fiches: Entier, hasard_min: Entier }).refine((c) => c.hasard_min <= c.fiches, { message: "hasard_min dépasse fiches" }),
-      regles: z.strictObject({ cas_min: Entier, max_par_semaine: Entier }),
+      controle: z.strictObject({ actif: z.boolean(), fiches: Entier, hasard_min: Entier, cibles_rares: z.array(Cible).default([]) }).refine((c) => c.hasard_min <= c.fiches, { message: "hasard_min dépasse fiches" }),
+      regles: z.strictObject({ actif: z.boolean(), cas_min: Entier, max_par_semaine: Entier }),
       taux_cas_min: Entier,
       autonomie: z.strictObject({ semaines: Entier, erreurs_max: Part }),
     }).optional(),

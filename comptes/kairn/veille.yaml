@@ -132,7 +132,7 @@ tiktok:
     - "répétition espacée"
   # Mots-clés les plus productifs, avec leur propre volume par recherche.
   volumes_specifiques: {"apprendre l'anglais vocabulaire": 40, "méthode de révision": 40}
-  comptes: ["robin.stud", "farida_autrice", "appinglish", "hola_en_francais", "betheone00", "mrmalalenglish", "erina..smr", "tresor.english", "rass.ducation", "raw.anglaise", "mathiasdegoute", "vocabulityfr", "vocabulaire.anglais_", "samuel_awoba.edu", ".isabellagrace0"]
+  comptes: ["robin.stud", "farida_autrice", "appinglish", "hola_en_francais", "betheone00", "mrmalalenglish", "erina..smr", "tresor.english", "rass.ducation", "raw.anglaise", "mathiasdegoute", "vocabulaire.anglais_", "samuel_awoba.edu", ".isabellagrace0"]
   # Comptes proposés que Romain a refusés : jamais reproposés.
   comptes_refuses: [".bookswithema"]
   # Créateurs que la veille ne doit plus voir. Le bilan hebdomadaire en propose ; seul Romain en ajoute.
@@ -213,7 +213,7 @@ quotidien:
     max_par_case: 15
     # `fenetre_jours` : âge maximal des gagnants comptés, à leur date de publication. Un compte sans contenu depuis
     # `sans_contenu_jours` n'est pas proposé.
-    proposition: { gagnants_min: 2, fenetre_jours: 90, part_domaine_min: 0.6 }
+    proposition: { gagnants_min: 2, fenetre_jours: 365, part_domaine_min: 0.6 }
     mise_en_veille: { sans_contenu_jours: 45, part_domaine_min: 0.3, sans_gagnant_jours: 90 }
   # Commentaires relevés par gagnant ; une fiche en cite trois, le bilan hebdomadaire en lit dix.
   commentaires_par_fiche: 10
@@ -234,15 +234,17 @@ quotidien:
   # Une fois par semaine (premier passage de la semaine) : bilan de la veille et nouveaux mots-clés candidats,
   # tirés des gagnants des 7 derniers jours. Un mot-clé sans gagnant depuis `sans_gagnant_jours` est signalé.
   hebdo: { propositions_max_par_case: 3, sans_gagnant_jours: 14 }
-  # Relecture des fiches par un autre modèle que le tri (moteur/savoir/relire.mjs) ; `depuis` : fiches vues ce jour-là ou
-  # après. Chaque semaine, `controle.fiches` fiches pour Romain, dont `hasard_min` au moins tirées au hasard. Une cause
-  # d'erreur donne une règle à partir de `cas_min` cas. Un taux ne s'affiche qu'à partir de `taux_cas_min` réponses.
-  # `autonomie` : contrôles répondus et part d'erreurs nettes au-dessous de laquelle l'étape 2 est proposée.
+  # Relecture des fiches, trois interrupteurs indépendants (docs/regles/relecture.md). `actif` : le relecteur, un autre
+  # modèle que le tri, sur les fiches vues à partir de `depuis`, et ses avis sur les comptes. `controle.actif` : chaque
+  # semaine, `fiches` fiches pour Romain, dont `hasard_min` au moins tirées au hasard ; `cibles_rares` passent d'abord.
+  # `regles.actif` : une cause d'erreur vue `cas_min` fois donne une règle, et l'étape d'autonomie avance. Un taux ne
+  # s'affiche qu'à partir de `taux_cas_min` réponses. `autonomie` : contrôles répondus et part d'erreurs nettes
+  # au-dessous de laquelle l'étape 2 est proposée.
   relecture:
     actif: false
     depuis: "2026-12-17"
-    controle: { fiches: 10, hasard_min: 5 }
-    regles: { cas_min: 3, max_par_semaine: 2 }
+    controle: { actif: true, fiches: 10, hasard_min: 5, cibles_rares: [enregistreurs, lecteurs, memoire] }
+    regles: { actif: false, cas_min: 3, max_par_semaine: 2 }
     taux_cas_min: 20
     autonomie: { semaines: 4, erreurs_max: 0.05 }
   # Alerte quand le crédit Apify restant, toutes clés du compte confondues, passe sous ce montant.

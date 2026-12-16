@@ -12,7 +12,7 @@ import { matiereParCible } from "../sources/hebdo.mjs";
 import { comparer, demandeRegles, ecrireConsigne, ecrireRegles, erreursAExpliquer, eprouver, repondre, retenirRegles } from "./apprendre.mjs";
 import { ajusterEtape, bilanAutonomie, lireEtat } from "./autonomie.mjs";
 import { accordAvis, donnerAvis } from "./avis-comptes.mjs";
-import { rendreRelecture, texteTaux } from "./bilan-relecture.mjs";
+import { relectureDue, rendreRelecture, texteTaux } from "./bilan-relecture.mjs";
 import { contenuDeCas, convient, lireAvis, lireCas, poserCas } from "./cas-juges.mjs";
 import { verifier } from "./check.mjs";
 import { choisirControle, reponsesControle, taux } from "./controle.mjs";
@@ -158,17 +158,29 @@ test("Romain prime : sa cible range la fiche, n'est plus relue ni remplacée au 
   a.sain();
 });
 
-test("contrôle : les fiches à vérifier d'abord, cinq au moins au hasard parmi les accords, même tirage la même semaine", () => {
-  const maintenant = Date.parse("2026-12-21T08:00:00Z");
-  const ids = Array.from({ length: 30 }, (_, i) => String(100 + i));
-  const fiches = ids.map((id, i) => ({ type: "contenu", id: `tiktok-${id}`, cible: "memoire", ...(i < 8 ? { a_verifier: "désaccord" } : {}) }));
-  const journal = ids.map((id, i) => ({ id, par: "relecteur", origine: "quotidien", issue: i < 8 ? "a-verifier" : "accord", le: new Date(maintenant - (i < 12 ? 2 : 20) * 86_400_000).toISOString() }));
-  const o = { fiches, journal, semaine: "2026-S52", maintenant, total: 10, hasardMin: 5 };
+test("contrôle : à vérifier puis cibles rares d'abord, cinq au moins au hasard parmi les jamais jugées, sans relecteur", () => {
+  const ids = Array.from({ length: 40 }, (_, i) => String(100 + i));
+  const fiches = ids.map((id, i) => ({ type: "contenu", id: `tiktok-${id}`, cible: i < 4 ? "enregistreurs" : i < 8 ? "lecteurs" : "langues" }));
+  const o = { fiches, journal: [], semaine: "2026-S52", total: 10, hasardMin: 5, ciblesRares: ["enregistreurs", "lecteurs"] };
   const c = choisirControle(o);
-  assert.deepEqual([c.fiches.map((f) => f.motif).join(), c.enAttente, c.fiches.map((f) => f.n).join()], ["a-verifier,a-verifier,a-verifier,a-verifier,a-verifier,hasard,hasard,hasard,hasard,hasard", 8, "1,2,3,4,5,6,7,8,9,10"]);
-  assert.deepEqual(c.fiches.slice(5, 9).map((f) => f.id).sort(), ["108", "109", "110", "111"]); // celles de la semaine avant les anciennes
+  assert.deepEqual([c.fiches.length, c.enAttente, c.fiches.map((f) => f.n).join()], [10, 0, "1,2,3,4,5,6,7,8,9,10"]);
+  const hasard = c.fiches.filter((f) => f.motif === "hasard");
+  assert.ok(hasard.length >= 5);
+  // Une cible à chaque tour, et jamais deux fois la même fiche.
+  assert.deepEqual(c.fiches.slice(0, 2).map((f) => [f.motif, f.cible]), [["cible-rare", "enregistreurs"], ["cible-rare", "lecteurs"]]);
+  assert.equal(new Set(c.fiches.map((f) => f.id)).size, 10);
   assert.deepEqual(choisirControle(o), c);
-  assert.equal(choisirControle({ ...o, journal: journal.filter((l) => l.issue === "accord") }).fiches.length, 10);
+  // Le tirage au hasard ne dépend pas des cibles rares : il porte sur toute la base.
+  const sansRares = choisirControle({ ...o, ciblesRares: [] });
+  assert.equal(sansRares.fiches.every((f) => f.motif === "hasard"), true);
+  assert.deepEqual(sansRares.fiches.slice(0, 5).map((f) => f.id), hasard.slice(0, 5).map((f) => f.id));
+  // Ce que Romain a déjà jugé, au journal ou au registre, ne revient pas.
+  const journal = ids.slice(0, 4).map((id) => ({ id, par: "romain", jugement: {} }));
+  const reste = choisirControle({ ...o, journal, juges: new Set(ids.slice(4, 30)) });
+  assert.deepEqual([reste.fiches.length, reste.fiches.every((f) => Number(f.id) >= 130)], [10, true]);
+  // Une fiche à vérifier passe devant les cibles rares, sans entamer le tirage au hasard.
+  const avecAttente = choisirControle({ ...o, fiches: fiches.map((d, i) => (i >= 8 && i < 30 ? { ...d, a_verifier: "désaccord" } : d)) });
+  assert.deepEqual([avecAttente.enAttente, avecAttente.fiches.map((f) => f.motif).join()], [22, [...Array(5).fill("a-verifier"), ...Array(5).fill("hasard")].join()]);
 });
 
 test("taux : réponses de Romain au tirage au hasard seulement, cas limites à part, rien sous le minimum", () => {
@@ -266,7 +278,7 @@ test("bilan hebdomadaire : corrections avec leur annulation, contrôle numérot�
     semaine: "2026-S52", controle: [{ n: 1, id: "1", motif: "a-verifier", cible: "memoire" }, { n: 2, id: "2", motif: "hasard", cible: "langues" }], enAttente: 3,
     fiches: [donnees("1", { a_verifier: "le relecteur dit aucune" }), donnees("2", { raison_cible: "Du vocabulaire." })], relectures: [{ id: "3", issue: "corrigee", de: "memoire", vers: "aucune", raison: "Un remède." }, { issue: "accord" }],
     reponses: [], regles: [{ id: "2026-S52-1", semaine: "2026-S52", cible: "memoire", action: "corriger", statut: "proposee", cause: "Les remèdes passent.", cas: ["1", "2", "3"], avant: "a", apres: "b", test: { cas: 100, repares: ["1"], casses: [] } }],
-    autonomie: { proposer: false, manque: ["0 réponses sur 20"], nettes: { n: 0, erreurs: 0 } }, etat: { etape: 1, motif: null }, avis: [{ compte: "x", avis: "non", raison: "Hors sujet." }], accord: { n: 0, accords: 0 }, reglages: { taux_cas_min: 20 },
+    autonomie: { proposer: false, manque: ["0 réponses sur 20"], nettes: { n: 0, erreurs: 0 } }, etat: { etape: 1, motif: null }, avis: [{ compte: "x", avis: "non", raison: "Hors sujet." }], accord: { n: 0, accords: 0 }, reglages: { taux_cas_min: 20, actif: true, controle: { actif: true }, regles: { actif: true } },
   });
   assert.match(md, /- 3 3 : memoire → aucune\. Un remède\./);
   assert.match(md, /\| 1 \| \[@prof\]\([^)]+\/1\) \| memoire \| le relecteur dit aucune \| désaccord \|/);
@@ -275,4 +287,14 @@ test("bilan hebdomadaire : corrections avec leur annulation, contrôle numérot�
   assert.match(md, /pas assez de cas \(0\)/);
   assert.match(md, /@x : \*\*non\*\*/);
   assert.match(md, /3 fiches attendent en tout/);
+});
+
+test("bilan hebdomadaire : le contrôle seul, sans relecteur, ni règles, ni étape, ni avis", () => {
+  const reglages = { taux_cas_min: 20, actif: false, controle: { actif: true }, regles: { actif: false } };
+  const md = rendreRelecture({ reglages, semaine: "2026-S52", controle: [{ n: 1, id: "1", motif: "cible-rare", cible: "memoire" }, { n: 2, id: "2", motif: "hasard", cible: "langues" }], enAttente: 0, fiches: [donnees("1"), donnees("2")], relectures: [], reponses: [], regles: [], autonomie: {}, etat: {}, avis: [{ compte: "x", avis: "non", raison: "r" }], accord: { n: 2, accords: 1 } });
+  assert.match(md, /\| 1 \|.*\| cible rare \|/);
+  assert.match(md, /npm run savoir:juger -- ok 2=aucune/);
+  assert.match(md, /### Fiches bien rangées/);
+  assert.doesNotMatch(md, /relecteur|relues|### Règles|### Autonomie|Comptes proposés/);
+  assert.deepEqual([relectureDue(reglages), relectureDue({ ...reglages, controle: { actif: false } }), relectureDue(undefined)], [true, false, false]);
 });

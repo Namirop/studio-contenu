@@ -20,7 +20,7 @@ import { AUCUNE, lireTris } from "../lib/tri-cibles.mjs";
 import { horsCollecte, lireVeilleCompte } from "../lib/veille-compte.mjs";
 import { createursAExclure } from "../lib/langue-parlee.mjs";
 import { lireFile, lireGagnants } from "../savoir/depuis-veille.mjs";
-import { relectureHebdo } from "../savoir/bilan-relecture.mjs";
+import { relectureDue, relectureHebdo } from "../savoir/bilan-relecture.mjs";
 import { listerFiches } from "../savoir/index.mjs";
 import { cibleCourante } from "../savoir/ranger.mjs";
 import { lireApparitions } from "../stats/registre.mjs";
@@ -257,7 +257,7 @@ export async function executerHebdo({ compte = "kairn", maintenant = new Date(),
   const donnees = listerFiches().map((f) => f.donnees);
   const jourDepuis = new Date(depuis).toISOString().slice(0, 10);
   const parCible = bilanCandidats({ evenements: lireCandidats(depuis), enAttente: fileDesBases({ compte, etat, maintenant }), cibles }).map((c) => ({ ...c, ...matiereParCible(donnees, c.cible, jourDepuis) }));
-  const relecture = veille.quotidien.relecture?.actif ? await relectureHebdo({ compte, semaine: semaineIso(maintenant), maintenant, log, appel }) : null;
+  const relecture = relectureDue(veille.quotidien.relecture) ? await relectureHebdo({ compte, semaine: semaineIso(maintenant), maintenant, log, appel }) : null;
   const md = bilanMarkdown({
     relecture: relecture?.texte ?? null, parCible, besoin, apparitions: lireApparitions(compte).filter((a) => Date.parse(a.le) > depuis),
     compte, maintenant, passages: recents, modeles: bilanTaches(lireAppels(depuis), 7), secondAvis: bilanSecondAvis(lireTris(depuis), gagnants), aRevoir: recents.filter((p) => p.poste === "fiches").flatMap((p) => p.details?.ecartes ?? []), gagnants, etat, sansGagnant: motsSansGagnant(etat, maintenant.getTime(), jours), sansGagnantJours: jours,

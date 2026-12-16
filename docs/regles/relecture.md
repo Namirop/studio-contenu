@@ -4,8 +4,14 @@ role: Comment une fiche reçoit sa cible, qui peut la changer, et comment la vei
 
 # Cible et relecture des fiches
 
-Réglages : `comptes/<compte>/veille.yaml`, section `quotidien.relecture` (`actif: false` : rien de ce qui suit le
-second tri ne tourne). Tout passe par `claude -p`, à 0 $. Code : `moteur/savoir/`.
+Réglages : `comptes/<compte>/veille.yaml`, section `quotidien.relecture`. Tout passe par `claude -p`, à 0 $. Code :
+`moteur/savoir/`. Le second tri tourne toujours ; le reste a trois interrupteurs indépendants :
+
+| Interrupteur | Ce qu'il met en service | Kairn |
+|---|---|---|
+| `controle.actif` | chaque semaine, les fiches que Romain vérifie et le taux de fiches bien rangées | oui |
+| `actif` | la relecture quotidienne par un autre modèle, et ses avis sur les comptes proposés | non |
+| `regles.actif` | les règles apprises des erreurs, et l'étape d'autonomie | non |
 
 ## Qui donne la cible
 
@@ -13,7 +19,7 @@ second tri ne tourne). Tout passe par `claude -p`, à 0 $. Code : `moteur/savoir
 |---|---|---|
 | premier tri | légende, sous-titres gratuits, par lots de 10 | faire entrer une vidéo dans l'entonnoir, ou l'écarter |
 | second tri | le contenu entier de chaque gagnant, seul | fixer la cible de la fiche ; pas de fiche si « aucune » est confirmée |
-| relecteur | le même contenu et les définitions, jamais la cible ni sa raison | corriger un cas sûr, sinon demander à Romain |
+| relecteur, s'il est actif | le même contenu et les définitions, jamais la cible ni sa raison | corriger un cas sûr, sinon demander à Romain |
 | Romain | ce qu'il veut | tout ; aucun modèle ne change ensuite sa décision |
 
 Les définitions des cibles sont dans `comptes/<compte>/consignes-tri.yaml`, les mêmes pour tous les modèles. La raison
@@ -53,10 +59,11 @@ npm run savoir:etape -- 2                            # ou 1 ; sans argument, dit
 
 ## Chaque semaine, dans le bilan
 
-- **Contrôle** : 10 fiches, d'abord les « à vérifier », et toujours 5 au moins tirées au hasard parmi celles où le tri
-  et le relecteur sont d'accord. Sans ce tirage, leurs erreurs communes resteraient invisibles.
-- **Taux de fiches bien rangées** : réponses de Romain seulement, et seulement au tirage au hasard (les « à vérifier »
-  sont choisies parce qu'elles sont douteuses). Sous 20 cas, « pas assez de cas ».
+- **Contrôle** : 10 fiches que Romain n'a jamais jugées. D'abord les « à vérifier », puis celles des cibles rares du
+  compte (`controle.cibles_rares`), une par cible à tour de rôle ; et toujours 5 au moins tirées au hasard dans toute la
+  base. Sans ce tirage, les erreurs qu'aucun modèle ne voit resteraient invisibles.
+- **Taux de fiches bien rangées** : réponses de Romain seulement, et seulement au tirage au hasard (les autres fiches
+  sont choisies). Sous 20 cas, « pas assez de cas ». Il décrit les fiches pas encore vues, pas la base entière.
 - **Règles** : les erreurs corrigées sont regroupées par cause. Une cause vue 3 fois peut donner une règle, 2 par
   semaine au plus. Chacune est éprouvée sur tout le registre des cas jugés, deux tris avant et deux après. Elle est
   rejetée si elle casse un cas jugé par Romain, ou si elle n'en répare pas plus qu'elle n'en casse.

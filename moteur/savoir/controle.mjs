@@ -1,9 +1,9 @@
 // moteur/savoir/controle.mjs
-// Part de Romain dans la relecture : chaque semaine, quelques fiches à vérifier dans le bilan hebdomadaire. D'abord celles
-// que le relecteur a laissées « à vérifier », puis un tirage au hasard parmi celles où le tri et le relecteur sont
-// d'accord : sans lui, une erreur commune aux deux modèles ne se verrait jamais. Réponse : savoir/corriger.mjs.
-// Le taux de fiches bien rangées ne vient que des réponses de Romain, et seulement du tirage au hasard : les fiches « à
-// vérifier » sont choisies parce qu'elles sont douteuses, les compter ferait baisser le taux sans rien dire de la base.
+// Part de Romain dans la relecture : chaque semaine, quelques fiches à vérifier dans le bilan hebdomadaire, que le
+// relecteur tourne ou non. D'abord celles qui attendent sa décision (« à vérifier »), puis celles des cibles rares du compte
+// (`cibles_rares`), et toujours un tirage au hasard parmi toutes les fiches qu'il n'a jamais jugées. Réponse :
+// savoir/corriger.mjs. Le taux de fiches bien rangées ne vient que de ses réponses au tirage au hasard : les autres fiches
+// sont choisies, les compter ne dirait rien de la base.
 
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -15,9 +15,9 @@ import { dernieres, tranchesParRomain } from "./journal-relectures.mjs";
 import { court } from "./matiere.mjs";
 import { cibleCourante } from "./ranger.mjs";
 
-const JOUR = 86_400_000;
 export const HASARD = "hasard";
 export const A_VERIFIER = "a-verifier";
+export const RARE = "cible-rare";
 
 export const fichierControles = (compte) => join(cheminsCompte(compte).relecture, "controles.jsonl");
 /** Contrôles demandés, un par semaine : { semaine, le, fiches: [{ n, id, motif, cible }] }. */
@@ -29,25 +29,33 @@ export function noterControle(controle, compte = "kairn", fichier = fichierContr
 
 const graine = (texte) => [...texte].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
 
+/** Une fiche par cible à chaque tour, dans l'ordre de `cibles`. Au hasard dans chaque cible. Pur. */
+function alterner(fiches, cibles, rnd) {
+  const files = cibles.map((c) => { const l = fiches.filter((d) => cibleCourante(d) === c); return tirer(l, l.length, rnd); });
+  return Array.from({ length: Math.max(0, ...files.map((f) => f.length)) }, (_, i) => files.flatMap((f) => f.slice(i, i + 1))).flat();
+}
+
 /**
- * Fiches de la semaine. `fiches` : frontmatters ; `total` et `hasardMin` : veille.yaml, quotidien.relecture.controle. Les
- * fiches d'accord de la semaine d'abord, puis de toute la base s'il n'y en a pas assez. Même semaine, même tirage. Pur.
+ * Fiches de la semaine. `fiches` : frontmatters ; `juges` : contenus que Romain a déjà jugés (Set) ; `total`, `hasardMin` et
+ * `ciblesRares` : veille.yaml, quotidien.relecture.controle. Le tirage au hasard se fait en premier, sur toutes les fiches
+ * jamais jugées : choisir d'abord les autres le fausserait. Même semaine, même tirage. Pur.
  */
-export function choisirControle({ fiches, journal, semaine, maintenant, total, hasardMin }) {
+export function choisirControle({ fiches, journal, juges = new Set(), semaine, total, hasardMin, ciblesRares = [] }) {
   const tranches = tranchesParRomain(journal);
   const derniere = dernieres(journal);
-  const libres = fiches.filter((d) => d.type === "contenu" && !d.matiere_douteuse && !tranches.has(court(d.id)));
-  const attente = libres.filter((d) => d.a_verifier).sort((a, b) => (derniere.get(court(a.id))?.le ?? "").localeCompare(derniere.get(court(b.id))?.le ?? "") || a.id.localeCompare(b.id));
-  const accords = libres.filter((d) => derniere.get(court(d.id))?.issue === "accord").sort((a, b) => a.id.localeCompare(b.id));
-  const recents = accords.filter((d) => maintenant - Date.parse(derniere.get(court(d.id)).le) <= 7 * JOUR);
+  const libres = fiches.filter((d) => d.type === "contenu" && !d.matiere_douteuse && !tranches.has(court(d.id)) && !juges.has(court(d.id))).sort((a, b) => a.id.localeCompare(b.id));
   const rnd = aleatoire(graine(semaine));
-  const premiers = attente.slice(0, total - hasardMin);
-  const besoin = total - premiers.length;
-  const tirees = tirer(recents, besoin, rnd);
-  tirees.push(...tirer(accords.filter((d) => !recents.includes(d)), besoin - tirees.length, rnd));
+  const tirage = tirer(libres, libres.length, rnd);
+  const reste = libres.filter((d) => !tirage.slice(0, hasardMin).includes(d));
+  const depuis = (d) => derniere.get(court(d.id))?.le ?? "";
+  const attente = reste.filter((d) => d.a_verifier).sort((a, b) => depuis(a).localeCompare(depuis(b)));
+  const rares = alterner(reste.filter((d) => !d.a_verifier), ciblesRares, rnd);
+  const choisies = [...attente.map((d) => [d, A_VERIFIER]), ...rares.map((d) => [d, RARE])].slice(0, total - hasardMin);
+  const prises = new Set(choisies.map(([d]) => d));
+  const tirees = tirage.filter((d) => !prises.has(d)).slice(0, total - choisies.length);
   return {
-    enAttente: attente.length,
-    fiches: [...premiers.map((d) => [d, A_VERIFIER]), ...tirees.map((d) => [d, HASARD])].map(([d, motif], i) => ({ n: i + 1, id: court(d.id), motif, cible: cibleCourante(d) })),
+    enAttente: libres.filter((d) => d.a_verifier).length,
+    fiches: [...choisies, ...tirees.map((d) => [d, HASARD])].map(([d, motif], i) => ({ n: i + 1, id: court(d.id), motif, cible: cibleCourante(d) })),
   };
 }
 
