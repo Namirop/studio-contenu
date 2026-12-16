@@ -172,18 +172,40 @@ export function enveloppe(echantillons, frequence = 16000) {
 const indice = (t) => Math.max(0, Math.round(t / PAS_ENVELOPPE));
 const r2b = (x) => Math.round(x * 100) / 100;
 
+/** Suites de fenêtres au-dessus de `seuil` entre deux indices, réunies quand moins de `ecart` s les sépare : [[début, fin]]. */
+function ilots(db, d, f, seuil, ecart) {
+  const r = [];
+  for (let k = d; k <= f; k++) {
+    if (!(db[k] >= seuil)) continue;
+    if (r.length && k - r.at(-1)[1] <= ecart / PAS_ENVELOPPE) r.at(-1)[1] = k;
+    else r.push([k, k]);
+  }
+  return r;
+}
+
 /**
  * Bornes d'une prise sur la voix : début = 1re fenêtre ≥ `seuilVoix` dans [1er mot − 0,5 s, 1er mot + 0,3 s], moins
  * `avant` ; fin = dernière fenêtre ≥ `seuilFin` dans [début du dernier mot, sa fin + 0,6 s], plus `apres` (les fins de mot
  * douces, « reviens-y », passent sous le seuil de la voix : on les garde).
+ *
+ * Whisper étire parfois un mot jusqu'au début du suivant, ou date celui-ci en retard : la recherche attrape alors la phrase
+ * voisine, qui serait entendue deux fois. `suivant` (début du mot d'après la prise) borne la recherche, et un bout de
+ * voix collé au bord, séparé du mot par un silence, appartient à la phrase voisine : on le laisse.
  */
-export function bornesVoix(db, motsPrise, { seuilVoix = -42, seuilFin = -50, avant = 0.06, apres = 0.22 } = {}) {
+export function bornesVoix(db, motsPrise, { seuilVoix = -42, seuilFin = -50, avant = 0.06, apres = 0.22, suivant = Infinity } = {}) {
   const t0 = motsPrise[0].debut;
   let d = indice(t0 - 0.5);
+  if (d > 0 && db[d] >= seuilVoix) {
+    const apresVoisine = ilots(db, d, indice(t0 + 0.3), seuilVoix, 0.08)[1];
+    d = apresVoisine ? apresVoisine[0] : indice(t0);
+  }
   while (d < indice(t0 + 0.3) && !(db[d] >= seuilVoix)) d++;
   const derniere = motsPrise.at(-1);
-  let f = indice(derniere.fin + 0.6);
-  while (f > indice(derniere.debut) && !(db[f] >= seuilFin)) f--;
+  const limite = Math.max(indice(derniere.debut) + 1, indice(Math.min(derniere.fin + 0.6, suivant)));
+  // Un souffle isolé après le mot dépasse le seuil de fin sans jamais atteindre celui de la voix : il ne compte pas
+  const voix = ilots(db, indice(derniere.debut), limite, seuilFin, 0.3).filter(([a, b], k) => k === 0 || Math.max(...db.slice(a, b + 1)) >= seuilVoix);
+  if (voix.length > 1 && limite - voix.at(-1)[1] <= 3) voix.pop();
+  const f = voix.at(-1)?.[1] ?? indice(derniere.debut);
   return { debut: r2b(Math.max(0, d * PAS_ENVELOPPE - avant)), fin: r2b(f * PAS_ENVELOPPE + apres) };
 }
 
@@ -241,13 +263,27 @@ export function segmenter({ debut, fin }, pauses, { pauseMax = 0.45, pauseGardee
   return { segments, coupes };
 }
 
+/** Whisper écrit « tu as » ce qu'on dit « t'as » : quand le script porte l'élision et pas la forme longue, elle fait foi. */
+function recollerElisions(ligne, mots) {
+  const script = ` ${ligne.toLowerCase().replace(/’/g, "'")}`;
+  const r = [];
+  for (const m of mots) {
+    const avant = r.at(-1);
+    const court = `t'${m.mot.toLowerCase().replace(/[^\p{L}]+$/u, "")}`;
+    if (avant && /^tu$/i.test(avant.mot) && script.includes(` ${court}`) && !script.includes(` tu ${court.slice(2)}`)) r[r.length - 1] = { mot: `${avant.mot[0]}'${m.mot}`, debut: avant.debut, fin: m.fin };
+    else r.push(m);
+  }
+  return r;
+}
+
 /**
  * Texte à afficher pour la prise retenue (« la prise fait foi ») : chaque mot dit est rattaché au mot du script qu'il
  * réalise (orthographe et ponctuation du script) ; un mot dit absent du script est gardé tel qu'il est dit ; un mot du
  * script non dit disparaît. `corrections` : { « motDit » : « forme écrite » } pour les erreurs de transcription connues
  * (noms propres). Rend [{ mot, debut, fin, source: "script"|"dit"|"correction" }].
  */
-export function texteDit(ligne, motsPrise, corrections = {}, nomsPropres = []) {
+export function texteDit(ligne, dits, corrections = {}, nomsPropres = []) {
+  const motsPrise = recollerElisions(ligne, dits);
   // Ponctuation détachée (« bien ? », « enregistrement : ») rattachée au mot d'avant, avec une espace insécable
   const motsScript = [];
   for (const w of ligne.split(/\s+/).filter(Boolean)) {

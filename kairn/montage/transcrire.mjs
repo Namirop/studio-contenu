@@ -4,10 +4,10 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { basename } from "node:path";
-import { ENV_PARTAGE } from "../../moteur/lib/chemins.mjs";
+import { horsGit } from "../../moteur/lib/chemins.mjs";
 
 const env = Object.fromEntries(
-  readFileSync(ENV_PARTAGE, "utf8")
+  readFileSync(horsGit(".env"), "utf8")
     .split(/\r?\n/)
     .filter((l) => l.includes("=") && !l.trim().startsWith("#"))
     .map((l) => [l.slice(0, l.indexOf("=")).trim(), l.slice(l.indexOf("=") + 1).trim()]),

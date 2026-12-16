@@ -59,3 +59,25 @@ test("coupe sur la voix : l'inspiration avant la phrase et la respiration entre 
   assert.equal(coupes.length, 1);
   assert.deepEqual(retirer(b, coupes).map((s) => [s.debut, s.fin]), [[0.94, 2.14], [2.62, b.fin]]);
 });
+
+test("coupe sur la voix : la phrase voisine n'est jamais attrapée, même quand Whisper étire un mot jusqu'à elle", async () => {
+  const { bornesVoix } = await import("./derush.mjs");
+  // Voix de 1 à 2 s, silence, puis la phrase suivante dès 3,2 s
+  const db = Array.from({ length: 500 }, (_, k) => ((k >= 100 && k < 200) || k >= 320 ? -25 : -65));
+  // Dernier mot étiré jusqu'à 3,25 s, mot suivant daté en retard (3,3 s)
+  const b = bornesVoix(db, [{ mot: "a", debut: 1, fin: 1.5 }, { mot: "b", debut: 1.5, fin: 3.25 }], { suivant: 3.3 });
+  assert.equal(b.fin, 2.21);
+  // Un souffle isolé entre les deux phrases ne rallonge pas la prise
+  db[280] = -47;
+  assert.equal(bornesVoix(db, [{ mot: "b", debut: 1.5, fin: 3 }], { suivant: 3 }).fin, 2.21);
+  // Début : la fin de la phrase d'avant est encore dans la fenêtre
+  assert.equal(bornesVoix(db, [{ mot: "c", debut: 3.3, fin: 3.9 }], {}).debut, 3.14);
+  const colle = Array.from({ length: 500 }, (_, k) => ((k >= 100 && k < 290) || (k >= 305 && k < 400) ? -25 : -65));
+  assert.equal(bornesVoix(colle, [{ mot: "c", debut: 3.1, fin: 3.9 }], {}).debut, 2.99);
+});
+
+test("texteDit : « tu as » transcrit pour « t'as » écrit garde l'élision du script", () => {
+  const ecrire = (script, dit) => texteDit(script, mots(dit)).map((w) => w.mot).join(" ");
+  assert.equal(ecrire("Et ce que t'as vu, tu le gardes.", "et ce que tu as vu, tu le gardes"), "Et ce que t'as vu, tu le gardes.");
+  assert.equal(ecrire("Ce que tu as vu.", "ce que tu as vu"), "Ce que tu as vu.");
+});

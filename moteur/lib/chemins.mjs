@@ -1,11 +1,28 @@
 // moteur/lib/chemins.mjs
 // Seul module qui connaît la disposition du dépôt studio-contenu. Tout chemin qui traverse les dossiers
 // de premier niveau (comptes/, donnees/, kairn/, moteur/) passe par ici : un déplacement ne change que ce fichier.
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /** Racine du dépôt studio-contenu. */
 export const RACINE_STUDIO = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+
+/**
+ * Dossier principal du dépôt : celui-ci, ou, dans un worktree, celui dont il vient. Lui seul porte ce qui est hors git
+ * (.env, rushs, modèles, banque d'assets).
+ */
+export const RACINE_PRINCIPALE = (() => {
+  const git = join(RACINE_STUDIO, ".git");
+  if (!existsSync(git) || statSync(git).isDirectory()) return RACINE_STUDIO;
+  return readFileSync(git, "utf8").match(/^gitdir:\s*(.+?)[\\/]\.git[\\/]worktrees[\\/]/m)?.[1] ?? RACINE_STUDIO;
+})();
+
+/** Chemin d'un fichier hors git : ici s'il y est, sinon dans le dossier principal. */
+export function horsGit(...morceaux) {
+  const ici = join(RACINE_STUDIO, ...morceaux);
+  return existsSync(ici) ? ici : join(RACINE_PRINCIPALE, ...morceaux);
+}
 
 /** Fichier .env partagé par tout le studio (clés API), hors git. */
 export const ENV_PARTAGE = join(RACINE_STUDIO, ".env");
@@ -50,6 +67,10 @@ export function cheminsCompte(compte = "kairn") {
     contours: join(c, "da", "contours"),
     /** charte décrite pour un humain (DA.md). */
     da: join(c, "da"),
+    /** montage.yaml : écrans de l'app à montrer, mots qui les appellent, DA de montage par défaut. */
+    montage: join(c, "montage.yaml"),
+    /** DA de montage vidéo : un fichier JSON par DA (couleurs, polices, emplacements). */
+    daMontage: join(c, "da", "montage"),
     /** plans des carrousels : cycle-NN.yaml (calendrier) et le fichier de sujets validés qu'il cite. */
     plans: join(c, "plans"),
     /** lots de scripts face caméra (Markdown). */
