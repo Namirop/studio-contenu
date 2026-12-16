@@ -1,6 +1,7 @@
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import { couleurs, courbe, FPS, polices } from "../../da";
+import { largeurTexte } from "../../lib/mesure";
 
 /**
  * Ligne 5 : l'idée apprise sort de la tête et file dans Kairn. Deux temps (secondes depuis le début de la séquence) :
@@ -18,7 +19,10 @@ export const BulleIdee: React.FC<{
   cx?: number;
   cy?: number;
   cible?: { x: number; y: number };
-}> = ({ mode, sortie, vol, arrivee, cx = 540, cy = 230, cible = { x: 540, y: 575 } }) => {
+  /** L'idée, et ce qu'elle veut dire (absent : la bulle tient en une ligne). */
+  titre?: string;
+  sous?: string;
+}> = ({ mode, sortie, vol, arrivee, cx = 540, cy = 230, cible = { x: 540, y: 575 }, titre = "« I'm rooting for you »", sous = "= je te soutiens" }) => {
   const s = useCurrentFrame() / FPS;
   if (s < sortie || s >= arrivee + 0.08) return null;
   if (mode === "derriere" && s >= vol) return null;
@@ -48,8 +52,8 @@ export const BulleIdee: React.FC<{
         opacity: efface,
       }}
     >
-      <div style={{ fontFamily: polices.texte, fontWeight: 900, fontSize: 58, letterSpacing: "-0.02em", color: couleurs.nuit }}>« I'm rooting for you »</div>
-      <div style={{ fontFamily: polices.texte, fontWeight: 700, fontSize: 44, letterSpacing: "-0.01em", color: couleurs.accent, marginTop: 6 }}>= je te soutiens</div>
+      <div style={{ fontFamily: polices.texte, fontWeight: 900, fontSize: Math.min(58, Math.floor((690 / largeurTexte(titre, `900 100px ${polices.texte}`)) * 100)), letterSpacing: "-0.02em", color: couleurs.nuit, whiteSpace: "nowrap" }}>{titre}</div>
+      {sous && <div style={{ fontFamily: polices.texte, fontWeight: 700, fontSize: 44, letterSpacing: "-0.01em", color: couleurs.accent, marginTop: 6, whiteSpace: "nowrap" }}>{sous}</div>}
     </div>
   );
 };

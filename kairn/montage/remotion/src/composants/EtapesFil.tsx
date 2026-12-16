@@ -13,10 +13,9 @@ export type EtapeFil = { texte: string; t: number };
  * mesuré) dans l'image.
  * `t` en secondes depuis le début de la séquence.
  */
-export const EtapesFil: React.FC<{ etapes: EtapeFil[]; haut?: number; bas?: number }> = ({ etapes, haut = 150, bas = 880 }) => {
+export const EtapesFil: React.FC<{ etapes: EtapeFil[]; haut?: number; bas?: number; ecart?: number }> = ({ etapes, haut = 150, bas = 880, ecart: ECART = 96 }) => {
   const s = useCurrentFrame() / FPS;
   const HP = 140; // hauteur d'une pastille
-  const ECART = 96;
   const TAILLE = 74;
   const hauteurBloc = etapes.length * HP + (etapes.length - 1) * ECART;
   const y0 = haut + (bas - haut - hauteurBloc) / 2;

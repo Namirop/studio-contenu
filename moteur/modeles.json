@@ -11,6 +11,7 @@
     "essai": { "canal": "claude-cli", "modele": "claude-haiku-5-5" },
     "carrousel-redaction": { "canal": "claude-cli", "modele": "claude-sonnet-5-5" },
     "carrousel-classement": { "canal": "claude-cli", "modele": "claude-haiku-5-5" },
+    "montage-exemple": { "canal": "claude-cli", "modele": "claude-sonnet-5-5" },
 
     "pertinence": { "canal": "claude-cli", "modele": "claude-haiku-5-5" },
     "paroles": { "canal": "claude-cli", "modele": "claude-haiku-5-5" },

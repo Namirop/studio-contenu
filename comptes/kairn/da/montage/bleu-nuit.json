@@ -12,11 +12,15 @@
   "cadrages": { "normal": 1, "serre": 1.12 },
   "contourFlou": { "flou": 12, "bord": 7 },
   "titre": { "centreX": 510, "largeur": 756, "y": 940, "bas": 1245, "tailleMax": 92, "maxCar": 16, "maxLignes": 5 },
-  "sousTitres": { "style": "ligne", "centreX": 510, "largeur": 756, "y": 1075, "tailleMax": 74, "maxCar": 18, "maxMots": 5 },
+  "sousTitres": { "style": "ligne", "centreX": 510, "largeur": 756, "y": 1075, "yCoupe": 956, "tailleMax": 74, "maxCar": 18, "maxMots": 5 },
   "capture": { "x": 110, "y": 262, "largeur": 860, "hauteur": 728 },
   "ecranCoupe": {
+    "haut": 1012,
     "capture": { "x": 110, "y": 215, "largeur": 860, "hauteur": 680 },
-    "etapes": { "haut": 290, "bas": 890, "max": 3 }
+    "etapes": { "haut": 290, "bas": 890, "ecart": 90, "max": 3 },
+    "questions": { "haut": 222, "bas": 890, "centreX": 510, "largeurCarte": 440 },
+    "ligneDuTemps": { "y": 760, "x0": 205, "x1": 815, "rappelY": 300 }
   },
+  "chronometre": { "echelle": 0.8, "cyMin": 448 },
   "derriereTete": { "largeur": 940, "chevauchement": 82, "basMin": 440 }
 }

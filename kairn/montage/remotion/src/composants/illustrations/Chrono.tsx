@@ -5,13 +5,16 @@ import { couleurs, FPS, polices } from "../../da";
 /**
  * Chronomètre géant (ligne 8, derrière la tête) : cadran bleu nuit, graduations blanches, un arc bleu qui se remplit
  * jusqu'à 5 min pendant que l'aiguille tourne vite. Seul élément animé : aiguille + arc, ensemble. Centre (cx, cy),
- * rayon r en px 1080 × 1920. `duree` = temps (s) pour atteindre 5 min.
+ * rayon r en px 1080 × 1920. `duree` = temps (s) pour atteindre la durée dite, `minutes` (5 par défaut ; 0.5 = 30 s).
+ * Le cadran est gradué sur 1, 15, 30 ou 60 minutes, le plus petit qui la contienne.
  */
-export const Chrono: React.FC<{ cx?: number; cy?: number; r?: number; duree?: number }> = ({ cx = 540, cy = 400, r = 310, duree = 2.4 }) => {
+export const Chrono: React.FC<{ cx?: number; cy?: number; r?: number; duree?: number; minutes?: number }> = ({ cx = 540, cy = 400, r = 310, duree = 2.4, minutes: visees = 5 }) => {
+  const cadran = [1, 15, 30, 60].find((c) => visees <= c) ?? 60;
+  const unites = cadran === 1 ? 60 : cadran; // sur une minute, on compte en secondes
   const s = useCurrentFrame() / FPS;
   const p = interpolate(s, [0.1, duree], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (x) => 1 - Math.pow(1 - x, 2) });
-  const minutes = 5 * p;
-  const angleArc = (minutes / 60) * 360 * 4; // cadran gradué sur 15 min : 5 min = un tiers de tour
+  const minutes = visees * p;
+  const angleArc = Math.min(359.9, (minutes / cadran) * 360); // sur 15 min, 5 min = un tiers de tour
   const angleAiguille = p * 360 * 5; // l'aiguille des secondes fait 5 tours
   const pt = (a: number, rr: number) => [cx + rr * Math.sin((a * Math.PI) / 180), cy - rr * Math.cos((a * Math.PI) / 180)];
   const [ax, ay] = pt(angleArc, r * 0.78);
@@ -43,8 +46,8 @@ export const Chrono: React.FC<{ cx?: number; cy?: number; r?: number; duree?: nu
         const [x2, y2] = pt(a, r - (long ? 84 : 56));
         return <line key={k} x1={x1} y1={y1} x2={x2} y2={y2} stroke={long ? "#ffffff" : "rgba(255,255,255,0.45)"} strokeWidth={long ? 8 : 4} strokeLinecap="round" />;
       })}
-      {[0, 5, 10].map((m) => {
-        const [x, y] = pt((m / 15) * 360, r - 128);
+      {[0, unites / 3, (2 * unites) / 3].map((m) => {
+        const [x, y] = pt((m / unites) * 360, r - 128);
         return (
           <text key={m} x={x} y={y + 22} textAnchor="middle" fontFamily={polices.marque} fontWeight={800} fontSize={56} fill="#ffffff">
             {m}

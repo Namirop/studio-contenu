@@ -30,6 +30,12 @@ export const ENV_PARTAGE = join(RACINE_STUDIO, ".env");
 /** Banque de captures de l'app Kairn, générée depuis le dépôt de l'app, hors git (manifest.json compris). */
 export const ASSETS_KAIRN = join(RACINE_STUDIO, "donnees", "assets", "kairn");
 
+/**
+ * Exemples des vidéos : ce que l'app a tiré d'une phrase (questions, coût, images), par compte. Payé une fois, donc
+ * toujours écrit dans le dossier principal, même depuis un worktree. Hors git.
+ */
+export const EXEMPLES = join(RACINE_PRINCIPALE, "donnees", "exemples");
+
 /** Collectes brutes TikTok de la veille (relevés dans le temps, registre des vus), hors git. */
 export const BRUT_TIKTOK = join(RACINE_STUDIO, "donnees", "brut", "tiktok");
 

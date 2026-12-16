@@ -28,9 +28,10 @@ export const polices = {
  * Remplace les couleurs et les polices par celles d'une DA de compte (comptes/<compte>/da/montage/<nom>.json). Les
  * composants lisent `couleurs` et `polices` à chaque rendu : une vidéo rend une seule DA, posée avant tout composant.
  */
-export function appliquerDa(da: { couleurs?: Partial<typeof couleurs>; polices?: Partial<typeof polices> }): void {
+export function appliquerDa(da: { couleurs?: Partial<typeof couleurs>; polices?: Partial<typeof polices>; ecranCoupe?: { haut?: number } }): void {
   Object.assign(couleurs, da.couleurs);
   Object.assign(polices, da.polices);
+  if (da.ecranCoupe?.haut) ecranCoupe.haut = da.ecranCoupe.haut;
 }
 
 /** Écran coupé, mesuré sur V1 (43,03 s) : carte du bas à 2,5 % de marge, haut à 50 %, rayon 33 px en 1080. */

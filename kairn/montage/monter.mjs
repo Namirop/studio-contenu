@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Du rush à la vidéo montée, en une commande (mode d'emploi : docs/regles/montage.md).
 //   npm run monter -- 2                  dossier kairn/videos/2 ; le crée avec un script.md à remplir s'il n'existe pas
+//   npm run monter -- 2 --avant-tournage sans rush : l'exemple et le plan prévus depuis le script seul
 //   npm run monter -- 2 --plan           s'arrête après le plan, avant le rendu
 //   npm run monter -- 2 --forcer 6:2     impose la prise 2 de la ligne 6 (retenu dans derush/reglages.json)
 //   npm run monter -- 2 --replan         repropose le plan ; l'ancien est gardé à côté
@@ -8,7 +9,8 @@
 //   npm run monter -- 2 --nettoyer       supprime travail/ (tout se refait), garde rush, plan et sorties
 // Chaque étape note ce dont elle est partie (travail/etat.json) : relancer reprend à la première étape pas finie ou
 // dont l'entrée a changé. Le rendu avance ligne par ligne : une correction du plan ne refait que les lignes touchées.
-// Coût : 0 $. Seul appel extérieur, la transcription (Groq, quota gratuit).
+// Coût : 0 $. Appels extérieurs : la transcription (Groq, quota gratuit) et, si le script n'a pas d'exemple, sa
+// proposition (abonnement Claude). L'exemple s'enregistre à part, par npm run exemple : lui seul coûte.
 
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -16,8 +18,9 @@ import { appendFileSync, copyFileSync, cpSync, existsSync, mkdirSync, readdirSyn
 import { createRequire } from "node:module";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { cheminsCompte, horsGit, RACINE_STUDIO } from "../../moteur/lib/chemins.mjs";
-import { calerEdl, capturesDuPlan, erreursDuPlan, FPS, lireMarques, proposerPlan, reservesDuPlan, resoudre, sonsDuMontage, suivreLeDerush } from "./lib/plan.mjs";
+import { cheminsCompte, EXEMPLES, horsGit, RACINE_STUDIO } from "../../moteur/lib/chemins.mjs";
+import { cleExemple, demandeDExemple, lireExemple, LONGUEUR_MAX } from "./lib/exemple.mjs";
+import { calerEdl, capturesDuPlan, decrire, edlPrevu, erreursDuPlan, FPS, lireMarques, proposerPlan, reservesDuPlan, resoudre, sonsDuMontage, suivreLeDerush, veutLExemple } from "./lib/plan.mjs";
 import { assemblerVoix, commandeSegment, natureDuRush } from "./lib/prise.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
@@ -54,15 +57,18 @@ const CACHE_VIDEO = `--offthreadvideo-cache-size-in-bytes=${300 * 1024 * 1024}`;
 
 const GABARIT_SCRIPT = `# Vidéo
 
+## Exemple
+
 ## Script final (une ligne = un plan)
 
 Une phrase courte par ligne, numérotée. La première est l'accroche : elle devient le titre.
 Un mot **en gras** est surligné dans les sous-titres ; sans gras, la commande choisit.
+Sous « Exemple », la phrase que la vidéo suit du début à la fin ; vide, la commande en propose une.
 
 `;
 
 async function main() {
-  if (!nomVideo || nomVideo.startsWith("--")) throw new Arret("Usage : npm run monter -- <nom de la vidéo> [--plan] [--replan] [--forcer 6:2] [--rush <fichier>] [--nettoyer]");
+  if (!nomVideo || nomVideo.startsWith("--")) throw new Arret("Usage : npm run monter -- <nom de la vidéo> [--avant-tournage] [--plan] [--replan] [--forcer 6:2] [--rush <fichier>] [--nettoyer]");
   const V = join(RACINE_STUDIO, "kairn", "videos", nomVideo);
   const T = join(V, "travail");
   const D = join(V, "derush");
@@ -80,6 +86,44 @@ async function main() {
     writeFileSync(scriptMd, GABARIT_SCRIPT);
     throw new Arret(`Dossier créé : ${V}\n  1. écris le script dans script.md\n  2. dépose le rush dans rush/\n  3. relance la même commande`);
   }
+  const md = readFileSync(scriptMd, "utf8");
+  const script = [...(md.split(/^## /m).find((s) => s.startsWith("Script final")) ?? "").matchAll(/^\d+\.\s+(.+)$/gm)].map((m) => lireMarques(m[1].trim()));
+  const fichierPrevu = join(V, "plan-prevu.json");
+  /** L'exemple : celui du script, sinon celui du plan prévu, sinon une proposition du modèle. */
+  const choisirExemple = async (langue) => {
+    const ecrit = lireExemple(md) ?? (existsSync(fichierPrevu) ? lire(fichierPrevu).exemple : null);
+    if (ecrit) return ecrit;
+    process.stdout.write("  > exemple proposé…");
+    try {
+      const { appelerTache } = await import("../../moteur/lib/modeles.mjs");
+      const { resultat } = await appelerTache("montage-exemple", demandeDExemple(script.map((l) => l.texte), langue));
+      const phrase = resultat.phrase.trim();
+      if (!phrase || phrase.length > LONGUEUR_MAX) throw new Error(`phrase de ${phrase.length} caractères`);
+      console.log(` ${phrase}`);
+      return phrase;
+    } catch (e) {
+      console.log(` échec (${e.message.split("\n")[0].slice(0, 120)}). Écris une phrase sous « ## Exemple » dans script.md : sans elle, l'app n'est pas montrée.`);
+      return null;
+    }
+  };
+  const reglagesDe = (compte) => {
+    const config = lireYaml(readFileSync(cheminsCompte(compte).montage, "utf8"));
+    return { config, da: lire(join(cheminsCompte(compte).daMontage, `${config.da}.json`)) };
+  };
+  const montrer = (plan) => { for (const l of plan.lignes) console.log(`  ${String(l.ligne).padStart(2)}. ${l.texte}\n      → ${decrire(l.visuel)}`); };
+
+  if (avec("avant-tournage")) {
+    if (!script.length) throw new Arret("script.md : aucune ligne numérotée sous « ## Script final »");
+    const compte = arg("compte") ?? "kairn";
+    const langue = arg("langue") ?? "fr";
+    const prevu = edlPrevu(script.map((l) => l.texte));
+    const plan = proposerPlan(prevu, calerEdl(prevu), { compte, ...reglagesDe(compte), langue, script, exemple: await choisirExemple(langue) });
+    ecrirePlan(fichierPrevu, { ...plan, lire: "Plan prévu avant le tournage, durées estimées. Au montage, plan.json est reproposé depuis la vraie prise ; seul « exemple » est repris d'ici." });
+    console.log(`\nExemple : ${plan.exemple ?? "aucun"}\n`);
+    montrer(plan);
+    return console.log(`\nPlan prévu : ${fichierPrevu}${veutLExemple(plan) ? `\nL'exemple te convient ? npm run exemple -- ${nomVideo}` : ""}`);
+  }
+
   const libre = statfsSync(V);
   const go = (libre.bavail * libre.bsize) / 1e9;
   if (go < 2) throw new Arret(`Plus que ${go.toFixed(1)} Go libres sur le disque : il en faut 2. « npm run monter -- <ancienne vidéo> --nettoyer » en rend.`);
@@ -192,11 +236,8 @@ async function main() {
   }
   const propose = !existsSync(fichierPlan);
   if (propose) {
-    const config = lireYaml(readFileSync(cheminsCompte(compte).montage, "utf8"));
-    const da = lire(join(cheminsCompte(compte).daMontage, `${config.da}.json`));
-    const section = readFileSync(scriptMd, "utf8").split(/^## /m).find((s) => s.startsWith("Script final")) ?? "";
-    const script = [...section.matchAll(/^\d+\.\s+(.+)$/gm)].map((m) => lireMarques(m[1].trim()));
-    ecrirePlan(fichierPlan, proposerPlan(edl, cale, { compte, config, da, langue, script }));
+    const { config, da } = reglagesDe(compte);
+    ecrirePlan(fichierPlan, proposerPlan(edl, cale, { compte, config, da, langue, script, exemple: await choisirExemple(langue) }));
     console.log("  > plan proposé : plan.json");
   }
   const plan = lirePlan(fichierPlan);
@@ -214,9 +255,19 @@ async function main() {
   const erreurs = erreursDuPlan(plan, edl, cale, { config, da });
   if (erreurs.length) throw new Arret(`plan.json à corriger :\n${erreurs.map((e) => `  - ${e}`).join("\n")}`);
   for (const r of reservesDuPlan(plan)) console.log(`  ! ${r}`);
+  if (avec("plan")) montrer(plan);
   if (avec("plan")) return console.log(`\nPlan prêt : ${fichierPlan}\nCorrige-le si besoin, puis relance sans --plan.`);
 
-  // --- 5. Captures, masques, effets
+  // --- 5. Exemple, captures, masques, effets
+  let fiche = null;
+  if (plan.exemple) {
+    const dossier = join(EXEMPLES, plan.compte, cleExemple(plan.exemple, plan.langue));
+    if (existsSync(join(dossier, "exemple.json"))) fiche = lire(join(dossier, "exemple.json"));
+    if (fiche?.resultat) {
+      mkdirSync(join(PUBLIC, "exemple"), { recursive: true });
+      for (const f of ["depot.mp4", fiche.resultat.fichier, fiche.quiz?.pose.fichier, fiche.quiz?.repondu.fichier].filter(Boolean)) copyFileSync(join(dossier, f), join(PUBLIC, "exemple", f));
+    } else if (veutLExemple(plan)) throw new Arret(`L'exemple n'est pas encore enregistré dans l'app : « ${plan.exemple} »\nPour voir le coût : npm run exemple -- ${nomVideo}`);
+  }
   const tailles = {};
   mkdirSync(join(PUBLIC, "captures"), { recursive: true });
   for (const { fichier, banque } of capturesDuPlan(plan, config)) {
@@ -226,13 +277,13 @@ async function main() {
     tailles[fichier] = { largeur: s.width, hauteur: s.height };
     copyFileSync(source, join(PUBLIC, "captures", basename(fichier)));
   }
-  const montage = resoudre(plan, edl, cale, { config, da, visage, tailles, source: "prise.mp4" });
+  const montage = resoudre(plan, edl, cale, { config, da, visage, tailles, fiche, source: "prise.mp4" });
   const fichierMontage = join(T, "montage.json");
   ecrire(fichierMontage, montage);
   for (const l of montage.lignes) {
-    if (l.visuel?.type !== "derriere-tete") continue;
+    if (!l.masque) continue;
     const dossier = join(PUBLIC, "masques", `l${l.ligne}`);
-    const { masqueDebut, masqueImages } = l.visuel;
+    const { debut: masqueDebut, images: masqueImages } = l.masque;
     await etape(`masque de la ligne ${l.ligne}`, cle(clePrise, l.image, masqueDebut, masqueImages), [join(dossier, `${String(masqueImages - 1).padStart(4, "0")}.png`)], () => {
       rmSync(dossier, { recursive: true, force: true });
       // Un peu avant l'image voulue : un temps arrondi au-dessus ferait partir le masque une image trop tard
@@ -270,7 +321,7 @@ async function main() {
   const clesLignes = [];
   for (const l of montage.lignes) {
     const dossier = join(IMAGES, `l${l.ligne}`);
-    const captures = (l.visuel?.captures ?? []).map((c) => statSync(join(PUBLIC, c.src)).size);
+    const captures = (l.visuel?.captures ?? []).map((c) => statSync(join(PUBLIC, c.src)).size).concat(["depot", "questions"].includes(l.visuel?.type) ? [fiche.genereLe, fiche.filmeLe] : []);
     const k = cle(clePrise, codeRendu, l, captures, da, montage.contourFlou);
     clesLignes.push(k);
     const nom = `rendu de la ligne ${l.ligne}`;
