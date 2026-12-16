@@ -1,12 +1,16 @@
 // moteur/sources/comptes-suivis.mjs
 // Promotion automatique des comptes (PLAN-2026-12 §6.6, tâche 2.7) et passage des comptes suivis.
 //   inconnu → candidat   : un premier gagnant pertinent (découverte ou compte suivi) ;
-//   candidat → proposé   : au moins `gagnants_min` gagnants distincts en `fenetre_jours`, et au moins
-//                          `part_domaine_min` de ses derniers contenus dans une cible (tri claude -p de sa base) ;
+//   candidat → proposé   : au moins `gagnants_min` gagnants distincts publiés depuis `fenetre_jours`, au moins
+//                          `part_domaine_min` de ses derniers contenus dans une cible (tri claude -p de sa base), et un
+//                          contenu depuis moins de `sans_contenu_jours` ;
+//   proposé → candidat   : une de ces conditions ne tient plus et Romain n'a pas répondu ;
 //   proposé → suivi      : Romain l'ajoute à tiktok.comptes de veille.yaml (ou à tiktok.comptes_refuses) ;
 //   suivi → en veille    : aucun contenu depuis `sans_contenu_jours`, part dans le domaine sous le seuil, ou aucun
-//                          gagnant depuis `sans_gagnant_jours` ; au-delà de `max_par_case` suivis par case langue ×
-//                          cible, le moins rentable passe en veille.
+//                          gagnant publié depuis `sans_gagnant_jours` ; au-delà de `max_par_case` suivis par case
+//                          langue × cible, le moins rentable passe en veille.
+// L'âge d'un gagnant est celui de sa publication, jamais celui de sa découverte : la première base d'un créateur ramène
+// d'un coup des vidéos de plusieurs années.
 // Fréquence : `jours` de veille.yaml (mardi et vendredi) ; un compte sans nouveau gagnant sur `passages_lents`
 // passages ne passe plus que les `jours_lents`, et revient dès qu'il en produit un.
 // État dans donnees/brut/tiktok/comptes.json ; la liste des proposés, générée, dans
@@ -48,14 +52,26 @@ export function enregistrerGagnants(etat, gagnants) {
     if (g.cible === INCERTAINE) continue; // il comptera si le second tri lui donne une cible
     const c = (comptes[g.createur] ??= { statut: "candidat", gagnants: [] });
     if (c.gagnants.some((x) => x.id === g.id)) continue;
-    c.gagnants.push({ id: g.id, le: g.le, statut: g.statut, cible: g.cible, lien: g.lien ?? null });
+    c.gagnants.push({ id: g.id, le: g.le, ...(g.publie_le ? { publie_le: g.publie_le } : {}), statut: g.statut, cible: g.cible, lien: g.lien ?? null });
     c.langue ??= g.langue;
     c.cible = plusFrequente(c.gagnants.map((x) => x.cible).filter(Boolean)) ?? c.cible ?? null;
   }
   return { ...(etat ?? {}), comptes };
 }
 
-const gagnantsDepuis = (c, depuisMs) => c.gagnants.filter((g) => Date.parse(g.le) >= depuisMs);
+/**
+ * Date de publication d'un gagnant, en ms. Ceux notés avant que l'état ne la garde la portent dans leur id : ses 32
+ * premiers bits sont une date TikTok (celle du dépôt, quelques heures avant la mise en ligne). Pur.
+ */
+export const publicationDe = (g) => (g.publie_le ? Date.parse(g.publie_le) : Number(BigInt(g.id) >> 32n) * 1000);
+
+const gagnantsDepuis = (c, depuisMs) => c.gagnants.filter((g) => publicationDe(g) >= depuisMs);
+
+/** Le compte n'a-t-il rien publié depuis `jours` jours ? Non tant que son dernier contenu est inconnu. Pur. */
+const estMuet = (c, maintenant, jours) => Boolean(c.dernier_contenu) && maintenant - Date.parse(c.dernier_contenu) > jours * JOUR;
+
+/** Le compte remplit-il les conditions pour être proposé au suivi ? Pur. */
+const proposable = (c, maintenant, { proposition: p, mise_en_veille: v }) => gagnantsDepuis(c, maintenant - p.fenetre_jours * JOUR).length >= p.gagnants_min && (c.part_domaine ?? 0) >= p.part_domaine_min && !estMuet(c, maintenant, v.sans_contenu_jours);
 
 /**
  * Statuts après les décisions de Romain et les règles de passage. `suivis`, `refuses` : listes de veille.yaml ;
@@ -63,7 +79,7 @@ const gagnantsDepuis = (c, depuisMs) => c.gagnants.filter((g) => Date.parse(g.le
  */
 export function promouvoir(etat, { suivis, refuses, maintenant, reglages, langueDefaut }) {
   const comptes = structuredClone(etat?.comptes ?? {});
-  const { proposition: p, mise_en_veille: v } = reglages;
+  const { mise_en_veille: v } = reglages;
   for (const nom of suivis) comptes[nom] ??= { statut: "suivi", gagnants: [], langue: langueDefaut, cible: null };
   for (const [nom, c] of Object.entries(comptes)) {
     c.langue ??= langueDefaut;
@@ -71,7 +87,7 @@ export function promouvoir(etat, { suivis, refuses, maintenant, reglages, langue
     if (suivis.includes(nom)) {
       if (c.statut !== "suivi" && c.statut !== "en_veille") { c.statut = "suivi"; c.suivi_depuis = new Date(maintenant).toISOString(); }
       c.suivi_depuis ??= new Date(maintenant).toISOString();
-      const sansContenu = c.dernier_contenu && maintenant - Date.parse(c.dernier_contenu) > v.sans_contenu_jours * JOUR;
+      const sansContenu = estMuet(c, maintenant, v.sans_contenu_jours);
       const horsDomaine = c.part_domaine != null && c.part_domaine < v.part_domaine_min;
       const suiviAssezLongtemps = maintenant - Date.parse(c.suivi_depuis) >= v.sans_gagnant_jours * JOUR;
       const sansGagnant = suiviAssezLongtemps && !gagnantsDepuis(c, maintenant - v.sans_gagnant_jours * JOUR).length;
@@ -80,15 +96,16 @@ export function promouvoir(etat, { suivis, refuses, maintenant, reglages, langue
       continue;
     }
     if (c.statut === "suivi" || c.statut === "en_veille") c.statut = "candidat"; // retiré de la liste par Romain
-    if (c.statut === "candidat" && gagnantsDepuis(c, maintenant - p.fenetre_jours * JOUR).length >= p.gagnants_min && (c.part_domaine ?? 0) >= p.part_domaine_min) {
+    const convient = proposable(c, maintenant, reglages);
+    if (c.statut === "candidat" && convient) {
       c.statut = "propose";
       c.propose_le = new Date(maintenant).toISOString();
-    }
+    } else if (c.statut === "propose" && !convient) c.statut = "candidat";
   }
   return { ...(etat ?? {}), comptes };
 }
 
-/** Au-delà de `max` suivis par case langue × cible, les moins rentables (moins de gagnants en 90 j) passent en veille. Pur. */
+/** Au-delà de `max` suivis par case langue × cible, les moins rentables (moins de gagnants publiés en 90 j) passent en veille. Pur. */
 export function plafonnerParCase(etat, max, maintenant) {
   const comptes = structuredClone(etat.comptes);
   const suivis = Object.entries(comptes).filter(([, c]) => c.statut === "suivi");
@@ -118,11 +135,11 @@ export function comptesDus(etat, maintenant, reglages) {
 export function listeProposes(etat, compte) {
   const proposes = Object.entries(etat.comptes).filter(([, c]) => c.statut === "propose");
   const L = ["---", "role: Comptes TikTok proposés au suivi (régénéré par moteur/sources/comptes-suivis.mjs ; ne pas modifier à la main).", "---", "", "# Comptes proposés", "",
-    `Pour suivre un compte, ajoute-le à \`tiktok.comptes\` de \`comptes/${compte}/veille.yaml\` ; pour le refuser, à \`tiktok.comptes_refuses\`. Sans réponse, il reste proposé, n'est pas suivi et n'est pas reproposé.`, ""];
+    `Pour suivre un compte, ajoute-le à \`tiktok.comptes\` de \`comptes/${compte}/veille.yaml\` ; pour le refuser, à \`tiktok.comptes_refuses\`. Sans réponse, il n'est pas suivi, et reste proposé tant qu'il publie et que ses gagnants sont assez récents.`, ""];
   if (!proposes.length) L.push("Aucun compte proposé pour l'instant.");
   for (const [nom, c] of proposes.sort((a, b) => b[1].gagnants.length - a[1].gagnants.length)) {
-    L.push(`## @${nom} — ${c.langue} / ${c.cible ?? "?"}`, "", `${c.gagnants.length} gagnants, ${c.part_domaine != null ? Math.round(c.part_domaine * 100) : "?"} % de ses derniers contenus dans le domaine, proposé le ${c.propose_le?.slice(0, 10)}.`, "");
-    for (const g of c.gagnants) L.push(`- ${g.le.slice(0, 10)} · ${g.statut} · ${g.cible ?? "?"} · ${g.lien ?? g.id}`);
+    L.push(`## @${nom} — ${c.langue} / ${c.cible ?? "?"}`, "", `${c.gagnants.length} gagnants, ${c.part_domaine != null ? Math.round(c.part_domaine * 100) : "?"} % de ses derniers contenus dans le domaine, dernier contenu le ${c.dernier_contenu?.slice(0, 10) ?? "?"}, proposé le ${c.propose_le?.slice(0, 10)}.`, "");
+    for (const g of [...c.gagnants].sort((a, b) => publicationDe(b) - publicationDe(a))) L.push(`- publié le ${new Date(publicationDe(g)).toISOString().slice(0, 10)} · ${g.statut} · ${g.cible ?? "?"} · ${g.lien ?? g.id}`);
     L.push("");
   }
   return L.join("\n");
@@ -177,6 +194,8 @@ export async function promouvoirComptes({ compte = "kairn", gagnants = [], maint
   const cpt = lireCompte(compte);
   const criteres = lireCriteres(compte);
   for (const [nom, c] of Object.entries(avant.comptes)) {
+    const dernier = lireBase(nom)?.contenus[0]?.debut; // base triée du plus récent au plus ancien
+    if (dernier && dernier > (c.dernier_contenu ?? "")) c.dernier_contenu = dernier;
     const assez = gagnantsDepuis(c, maintenant.getTime() - reglages.proposition.fenetre_jours * JOUR).length >= reglages.proposition.gagnants_min;
     const base = lireBase(nom);
     if (c.statut !== "candidat" || !assez || !base || c.part_domaine_le === base.le) continue;

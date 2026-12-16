@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { comptesDus, enregistrerGagnants, estLent, listeProposes, plafonnerParCase, promouvoir } from "./comptes-suivis.mjs";
+import { comptesDus, enregistrerGagnants, estLent, listeProposes, plafonnerParCase, promouvoir, publicationDe } from "./comptes-suivis.mjs";
 
 const JOUR = 86_400_000;
 const maintenant = Date.parse("2026-12-15T08:00:00Z"); // un mardi
@@ -11,7 +11,8 @@ const reglages = {
   mise_en_veille: { sans_contenu_jours: 45, part_domaine_min: 0.3, sans_gagnant_jours: 90 },
 };
 const il = (j) => new Date(maintenant - j * JOUR).toISOString();
-const g = (id, createur, cible = "langues", j = 1) => ({ id, createur, langue: "fr", cible, statut: "gagnant_portee", le: il(j) });
+/** Gagnant découvert hier et publié il y a `j` jours. */
+const g = (id, createur, cible = "langues", j = 1) => ({ id, createur, langue: "fr", cible, statut: "gagnant_portee", le: il(1), publie_le: il(j) });
 
 test("gagnants : un inconnu devient candidat, un gagnant ne compte qu'une fois, cible la plus fréquente", () => {
   const e = enregistrerGagnants({}, [g("1", "a"), g("1", "a"), g("2", "a", "lecteurs"), g("3", "a", "lecteurs")]);
@@ -26,6 +27,23 @@ test("promotion : candidat → proposé avec 2 gagnants et 60 % dans le domaine 
   e.comptes.b.part_domaine = 0.4;
   e = promouvoir(e, { suivis: ["d"], refuses: ["c"], maintenant, reglages, langueDefaut: "fr" });
   assert.deepEqual(Object.fromEntries(Object.entries(e.comptes).map(([n, c]) => [n, c.statut])), { a: "propose", b: "candidat", c: "refuse", d: "suivi" });
+});
+
+test("proposition : c'est la publication des gagnants qui compte, pas leur découverte ; un compte muet n'est pas proposé", () => {
+  let e = enregistrerGagnants({}, [g("1", "vieux", "langues", 1200), g("2", "vieux", "langues", 1300), g("3", "muet"), g("4", "muet"), g("5", "bon"), g("6", "bon")]);
+  for (const [nom, j] of [["vieux", 2], ["muet", 60], ["bon", 2]]) Object.assign(e.comptes[nom], { part_domaine: 1, dernier_contenu: il(j) });
+  const regles = { suivis: [], refuses: [], maintenant, reglages, langueDefaut: "fr" };
+  e = promouvoir(e, regles);
+  assert.deepEqual(Object.values(e.comptes).map((c) => c.statut), ["candidat", "candidat", "propose"]);
+  // Proposé à tort, ou resté sans réponse jusqu'à ne plus convenir : il redevient candidat.
+  e.comptes.vieux.statut = "propose";
+  assert.equal(promouvoir(e, regles).comptes.vieux.statut, "candidat");
+  assert.equal(promouvoir(e, regles).comptes.bon.statut, "propose");
+});
+
+test("date de publication : celle du contenu, sinon celle que porte l'id TikTok", () => {
+  assert.equal(new Date(publicationDe({ id: "7106589053495069957" })).toISOString().slice(0, 10), "2022-06-07");
+  assert.equal(publicationDe({ id: "7106589053495069957", publie_le: "2022-06-08" }), Date.parse("2022-06-08"));
 });
 
 test("mise en veille d'un suivi : sans contenu, hors domaine, sans gagnant depuis 90 jours", () => {

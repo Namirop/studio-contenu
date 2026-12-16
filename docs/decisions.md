@@ -180,3 +180,10 @@ le message de commit ou le document cité.
   - `data-slayer/instagram-post-details`, 0,0025 $ le post et 0,002 $ par run : part d'un lien ; seul à rendre
     enregistrements et partages, sur 13 reels sur 13 au-dessus de 1 000 vues. En dessous, enregistrements sur 4 des 7, aucun
     partage. Ses vues Instagram et ses vues totales peuvent différer du simple au triple.
+- 2026-12-16 — Comptes proposés : un gagnant compte à sa date de publication, plus à celle de sa découverte, et le compte doit
+  avoir publié depuis 45 jours. Un proposé qui ne remplit plus ces conditions redevient candidat. libraryofamber sort : un
+  seul de ses 5 gagnants a moins d'un an, et son dernier contenu est du 02/08/2026.
+- 2026-12-16 — Comptes suivis : mathiasdegoute, vocabulityfr, vocabulaire.anglais_, samuel_awoba.edu et .isabellagrace0
+  ajoutés ; .bookswithema refusé.
+- 2026-12-16 — Relevés et apparitions de nos posts ajoutés au commit automatique : écrits par chaque passage, ils restaient
+  modifiés et bloquaient le push des fiches dès que `main` avait avancé.

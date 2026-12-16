@@ -138,7 +138,7 @@ export const versGagnant = ({ contenu, jugement }, { createur, decouvertPar, le,
 // ---------------------------------------------------------------------------------------------
 
 /** Ce qu'un passage journalise d'un gagnant. Pur. */
-export const resumeGagnant = (g) => ({ id: g.id, lien: g.contenu.lien, createur: g.createur, langue: g.langue, cible: g.cible, statut: g.jugement.statut, ratio: g.jugement.ratio, motcle: g.contenu.motcle ?? null, mot: g.contenu.mot ?? null, le: g.le });
+export const resumeGagnant = (g) => ({ id: g.id, lien: g.contenu.lien, createur: g.createur, langue: g.langue, cible: g.cible, statut: g.jugement.statut, ratio: g.jugement.ratio, motcle: g.contenu.motcle ?? null, mot: g.contenu.mot ?? null, le: g.le, publie_le: g.contenu.debut ?? null });
 
 /** Commentaires les plus aimés : { parId: { id: [{ texte, likes }] }, cout }. Un échec n'empêche pas la fiche. */
 export async function releverCommentaires({ compte, gagnants, gestionnaire, plafond, nombre }) {

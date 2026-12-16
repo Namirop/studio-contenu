@@ -132,7 +132,9 @@ tiktok:
     - "répétition espacée"
   # Mots-clés les plus productifs, avec leur propre volume par recherche.
   volumes_specifiques: {"apprendre l'anglais vocabulaire": 40, "méthode de révision": 40}
-  comptes: ["robin.stud", "farida_autrice", "appinglish", "hola_en_francais", "betheone00", "mrmalalenglish", "erina..smr", "tresor.english", "rass.ducation", "raw.anglaise"]
+  comptes: ["robin.stud", "farida_autrice", "appinglish", "hola_en_francais", "betheone00", "mrmalalenglish", "erina..smr", "tresor.english", "rass.ducation", "raw.anglaise", "mathiasdegoute", "vocabulityfr", "vocabulaire.anglais_", "samuel_awoba.edu", ".isabellagrace0"]
+  # Comptes proposés que Romain a refusés : jamais reproposés.
+  comptes_refuses: [".bookswithema"]
   # Créateurs que la veille ne doit plus voir. Le bilan hebdomadaire en propose ; seul Romain en ajoute.
   createurs_exclus:
     - { createur: "sekoum33", motif: "parle bambara ou dioula sous des légendes françaises (14/12/2026)" }
@@ -250,6 +252,8 @@ quotidien:
     # Part gardée pour la matière des fiches (Whisper, commentaires).
     fiches_usd: 0.20
     max_par_case: 15
+    # `fenetre_jours` : âge maximal des gagnants comptés, à leur date de publication. Un compte sans contenu depuis
+    # `sans_contenu_jours` n'est pas proposé.
     proposition: { gagnants_min: 2, fenetre_jours: 90, part_domaine_min: 0.6 }
     mise_en_veille: { sans_contenu_jours: 45, part_domaine_min: 0.3, sans_gagnant_jours: 90 }
   # Commentaires relevés par gagnant ; une fiche en cite trois, le bilan hebdomadaire en lit dix.
