@@ -6,7 +6,10 @@ role: Index des fiches apprentissage / etudiants (régénéré par moteur/savoir
 
 | Publié le | Créateur | Gagnant | Ratio | Hook | Accroche | Fiche |
 |---|---|---|--:|---|---|---|
+| 2026-12-07 | .isabellagrace0 | portée | ×135,8 | recit | That's what you really think? Pen m today, pen m tomorrow, pen m forever. | [tiktok-7716548439152004374](tiktok-7716548439152004374.md) |
+| 2026-11-25 | sylla.abou | portée | ×11,4 | question | Tu oublies beaucoup, tu as du mal à te concentrer, tu veux être un élève excell… | [tiktok-7712052874158656788](tiktok-7712052874158656788.md) |
 | 2026-11-13 | robin.stud | utilité | ×4,9 | promesse | Si tu n'as jamais rien compris aux fonctions en maths, je vais t'expliquer un t… | [tiktok-7707607584257117473](tiktok-7707607584257117473.md) |
+| 2026-11-07 | .isabellagrace0 | portée | ×85,0 | etiquette | Essay season is rolling around very quickly at university and I thought I would… | [tiktok-7705419387980827936](tiktok-7705419387980827936.md) |
 | 2026-09-23 | lucasmaths4 | série de 2 | ×1,6 à ×2,6 | defi | A tous les élèves de 5e, c'est-à-dire les 2014 qui viennent | [serie-lucasmaths4-interpellation-d-un-public-cible-et-urge-5461](serie-lucasmaths4-interpellation-d-un-public-cible-et-urge-5461.md) |
 | 2026-09-20 | tattis.study | portée | ×25,5 | recit | Quand je suis arrivé en L1, j'avais un cours où il y avait 200 pages à apprendre | [tiktok-7687515300564127008](tiktok-7687515300564127008.md) |
 | 2026-09-20 | lucasmaths4 | portée | ×6,8 | defi | Oh les 2012, oh non mais vous êtes dans une douille | [tiktok-7687648562640899360](tiktok-7687648562640899360.md) |
