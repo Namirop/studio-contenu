@@ -122,10 +122,10 @@ const deType = (etat, photo) => ({ ...etat, mots: Object.fromEntries(Object.entr
  * Sondes du jour sous `budget`, les cases langue × cible à tour de rôle : une sonde par case avant d'en resonder une.
  * Le tour se compte sur TOUR_JOURS jours, sinon les cases les plus pauvres passeraient seules chaque jour ; à tour égal, la
  * case qui a le moins de fiches d'abord (`fiches` : { "fr|langues": n }), puis la plus anciennement sondée. Dans une case :
- * ses candidats (`candidatsMax` par jour, toutes cases confondues), puis par rendement et ancienneté. Rend { sondes,
- * reportes, cout }. Pur.
+ * ses candidats (`candidatsMax` par jour, toutes cases confondues), puis par rendement et ancienneté. `enPremier` : cibles
+ * dont les cases passent devant les autres à tour égal, avant le nombre de fiches. Rend { sondes, reportes, cout }. Pur.
  */
-export function planDecouverte({ etat, maintenant, coutSonde, budget, candidatsMax, rotation, fiches = {} }) {
+export function planDecouverte({ etat, maintenant, coutSonde, budget, candidatsMax, rotation, fiches = {}, enPremier = [] }) {
   const tous = Object.values(etat.mots);
   const sondesDe = Map.groupBy(tous.flatMap((m) => m.sondes.filter((s) => s.origine !== "banc").map((s) => ({ c: caseDe(m), le: Date.parse(s.le) }))), (x) => x.c);
   const enCandidat = (m) => m.statut === "candidat";
@@ -133,12 +133,12 @@ export function planDecouverte({ etat, maintenant, coutSonde, budget, candidatsM
     .sort((a, b) => enCandidat(b.m) - enCandidat(a.m) || RANG_RENDEMENT[rendement(a.m.sondes)] - RANG_RENDEMENT[rendement(b.m.sondes)] || a.quand - b.quand);
   const files = [...Map.groupBy(dus.map((x) => x.m), caseDe)].map(([c, mots]) => {
     const faites = (sondesDe.get(c) ?? []).map((x) => x.le);
-    return { mots, fiches: fiches[c] ?? 0, derniere: Math.max(0, ...faites), tours: faites.filter((le) => le > maintenant - TOUR_JOURS * JOUR).length };
+    return { mots, rang: enPremier.includes(mots[0].cible) ? 0 : 1, fiches: fiches[c] ?? 0, derniere: Math.max(0, ...faites), tours: faites.filter((le) => le > maintenant - TOUR_JOURS * JOUR).length };
   });
   const ordre = [];
   let candidats = 0;
   for (;;) {
-    const file = files.filter((f) => f.mots.length).sort((a, b) => a.tours - b.tours || a.fiches - b.fiches || a.derniere - b.derniere)[0];
+    const file = files.filter((f) => f.mots.length).sort((a, b) => a.tours - b.tours || a.rang - b.rang || a.fiches - b.fiches || a.derniere - b.derniere)[0];
     if (!file) break;
     const m = file.mots.shift();
     if (enCandidat(m) && candidats++ >= candidatsMax) continue;
@@ -375,7 +375,7 @@ export function planDuJour({ compte, maintenant = new Date(), limites = {}, forc
   const { coutSonde, coutPhoto, coutBase } = coutsUnitaires(reglages, prix);
   const couper = (plan, n, cout) => (n === undefined ? plan : { sondes: plan.sondes.slice(0, n), reportes: [...plan.sondes.slice(n), ...plan.reportes], cout: Math.min(n, plan.sondes.length) * cout });
   const videos = couper(planDecouverte({ etat: deType(etat, false), maintenant: quand, coutSonde, budget: reste("sonde", reglages.sondes_usd), candidatsMax: reglages.candidats_max, rotation: reglages.rotation, fiches: fiches.cases }), limites.sondes, coutSonde);
-  const photos = couper(planDecouverte({ etat: deType(etat, true), maintenant: quand, coutSonde: coutPhoto, budget: reste("photo", reglages.photos_usd), candidatsMax: Infinity, rotation: reglages.rotation, fiches: fiches.cases }), limites.photos, coutPhoto);
+  const photos = couper(planDecouverte({ etat: deType(etat, true), maintenant: quand, coutSonde: coutPhoto, budget: reste("photo", reglages.photos_usd), candidatsMax: Infinity, rotation: reglages.rotation, fiches: fiches.cases, enPremier: reglages.photos_en_premier }), limites.photos, coutPhoto);
   const reNb = Math.max(0, Math.floor((reste("rereleve", reglages.rereleves_usd) - prix.parRun) / prix.parVideo));
   const rereleves = rerelevesDus(lireVus(), derniersReleves(lireReleves()), maintenant).slice(0, reNb);
   // Une base se demande pour un contenu trouvé par une sonde du jour, ou en attente depuis un passage précédent.

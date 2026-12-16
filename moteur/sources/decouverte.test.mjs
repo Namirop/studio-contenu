@@ -167,3 +167,12 @@ test("recherches de photos : une par mot-clé actif ou surveillé, avec son prop
 test("seules « aucune » et une autre langue arrêtent un contenu", () => {
   assert.deepEqual([{ cible: "langues", langue: "en" }, { cible: "incertaine", langue: "fr" }, { cible: "aucune", langue: "fr" }, { cible: "langues", langue: "autre" }, undefined].map(poursuit), [true, true, false, false, false]);
 });
+
+test("photos : une cible « en premier » passe devant à tour égal, sans resonder deux fois avant les autres", () => {
+  const mot = (cible, requete) => [`fr|${requete}|photo`, { langue: "fr", cible, requete, type: "photo", statut: "candidat", sondes: [] }];
+  const etat = { mots: Object.fromEntries([mot("langues", "a"), mot("memoire", "b"), mot("memoire", "c"), mot("lecteurs", "d")]) };
+  const plan = (enPremier, budget = 1) => planDecouverte({ etat, maintenant: Date.parse("2026-12-17T08:00:00Z"), coutSonde: 0.1, budget, candidatsMax: Infinity, rotation: { fort: 2, moyen: 4, nul: 7, surveille: 7 }, fiches: { "fr|memoire": 50, "fr|langues": 9 }, enPremier }).sondes.map((m) => m.requete);
+  assert.deepEqual(plan([]), ["d", "a", "b", "c"]);
+  assert.deepEqual(plan(["memoire"]), ["b", "d", "a", "c"]);
+  assert.equal(plan(["memoire"], 0.1).length, 1);
+});
