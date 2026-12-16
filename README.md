@@ -129,11 +129,11 @@ Un projet de type « format » (`"type": "format"`) passe par `node banc.mjs for
 ### Scripts face caméra
 
 ```bash
-node veille.mjs scripts --dry-run       # générateur de lots de scripts (projet kairn)
+node veille.mjs scripts --lot scripts-2026-12-21.yaml --dry-run   # fiches à regarder, aucun appel
+node veille.mjs scripts --lot scripts-2026-12-21.yaml             # écrit le lot et le document à lire
 ```
 
-Le générateur (`lib/generateur.mjs`, affirmations autorisées dans `comptes/kairn/regles/produit.yaml`) écrit les lots
-lisibles dans `comptes/kairn/plans/lots/`.
+Écrit depuis la base de savoir par `claude -p`, 0 $. Étapes, garde-fous, autres commandes : `docs/regles/scripts.md`.
 
 ### Tâche planifiée
 

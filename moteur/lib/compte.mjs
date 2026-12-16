@@ -53,6 +53,21 @@ const Cible = z
   })
   .strict();
 
+/** Scripts face caméra (lib/generateur.mjs) : répartition par cible, longueur, emprunts entre cibles. */
+const Scripts = z
+  .object({
+    langue: Langue,
+    repartition: z.record(Identifiant, z.number().int().positive()),
+    duree_s: z.tuple([z.number().positive(), z.number().positive()]).refine(([a, b]) => a < b, "fourchette croissante attendue"),
+    mots_par_seconde: z.number().positive(),
+    accroches: z.number().int().min(1).max(6),
+    emprunteuses: z.array(Identifiant).default([]),
+    fiches_max: z.number().int().min(1).max(10),
+    mentions_acces: z.array(Identifiant).default([]),
+    formules: z.array(z.string().min(1)).min(1),
+  })
+  .strict();
+
 export const SchemaCompte = z
   .object({
     marque: z.object({ nom: z.string().min(1), domaine: z.string().min(1), domaine_savoir: Identifiant, langues: z.array(Langue).min(1) }),
@@ -62,6 +77,7 @@ export const SchemaCompte = z
     cadres: z.record(Identifiant, z.string().min(1)),
     familles_hook: z.array(Identifiant).min(1),
     variantes: z.array(Identifiant),
+    scripts: Scripts.optional(),
     apify: z.object({ ordre_cles: z.array(z.string().regex(/^[A-Z][A-Z0-9_]*$/)).min(1) }),
     plafonds: z.record(z.string(), z.number().positive()),
   })
@@ -72,6 +88,7 @@ export const SchemaCompte = z
     const arrivees = Object.values(c.canaux).map((x) => x.arrivee);
     if (new Set(arrivees).size !== arrivees.length) ctx.addIssue({ code: "custom", path: ["canaux"], message: "deux canaux ont la même arrivée" });
     if (!Object.values(c.cibles).some((x) => x.statut === "test")) ctx.addIssue({ code: "custom", path: ["cibles"], message: "aucune cible en test" });
+    for (const cible of [...Object.keys(c.scripts?.repartition ?? {}), ...(c.scripts?.emprunteuses ?? [])]) if (!c.cibles[cible]) ctx.addIssue({ code: "custom", path: ["scripts"], message: `cible inconnue : ${cible}` });
     // Une légende par carrousel et par langue : tous les canaux d'une langue demandent le même nombre de hashtags.
     for (const l of c.marque.langues) {
       const n = new Set(Object.values(c.canaux).filter((x) => x.langue === l).map((x) => x.hashtags.nombre));

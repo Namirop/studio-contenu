@@ -227,6 +227,23 @@ familles_hook: [question, promesse, contradiction, defi, etiquette, recit]
 # couverture-promesse / couverture-scene : type du texte de couverture (docs/regles/redaction.md), comparé au bilan.
 variantes: [couverture-gravure, couverture-figure, couverture-photo, couverture-3d, couverture-animee, couverture-promesse, couverture-scene]
 
+# Scripts face caméra (moteur/lib/generateur.mjs). `repartition` : scripts par cible dans un lot. `duree_s` : fourchette,
+# accroche comprise, convertie en mots par `mots_par_seconde` (mesuré sur la vidéo 1 montée : 114 mots en 31,3 s).
+# `emprunteuses` : cibles où la base de savoir a trop peu de fiches ; elles peuvent reprendre l'accroche ou la structure
+# d'une autre cible, jamais son sujet. `fiches_max` : fiches données à l'écriture d'un script. `mentions_acces` : clés de
+# regles/produit.yaml (essai, bio) à dire à tour de rôle ; vide = aucune, Kairn tient en une phrase. `formules` : façons
+# de dire quand les questions reviennent ; elles peuvent se répéter d'un script à l'autre.
+scripts:
+  langue: fr
+  repartition: { lecteurs: 2, enregistreurs: 2, langues: 1 }
+  duree_s: [30, 45]
+  mots_par_seconde: 3.6
+  accroches: 3
+  emprunteuses: [lecteurs, enregistreurs]
+  fiches_max: 5
+  mentions_acces: []
+  formules: [au bon moment, juste avant que tu l'oublies, juste avant que tu les oublies]
+
 # Clés Apify des collectes du compte (noms de variables du .env), dans l'ordre d'usage : la plus créditée d'abord
 # (soldes du 14/12/2026 ; la clé 8 a 10 $ par mois, les autres 5 $).
 apify:

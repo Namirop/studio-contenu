@@ -1,0 +1,34 @@
+# Lot de scripts face caméra à tourner à partir du lundi 21/12/2026. Lu par `node veille.mjs scripts --lot` (moteur/).
+# Le numéro est celui de la vidéo (kairn/videos/<n>/) ; la vidéo 1 est déjà tournée. Un script = une idée, tirée d'un ou
+# deux points d'un sujet validé (sujets-2026-12.md), dont il prend les références. `a_eviter` : ce qui ferait doublon ou
+# serait faux ; `piste_exemple` : où chercher la phrase montrée à l'écran.
+scripts:
+  - numero: 2
+    sujet: R6
+    points: [3]
+    idee: "T'as fini un livre et t'as l'impression d'avoir compris. Cette impression ne vaut rien tant que t'as pas essayé de l'expliquer."
+    raconter: "L'illusion de comprendre les objets du quotidien (la chasse d'eau, la fermeture éclair) : tout le monde croit savoir, et ça s'écroule dès qu'il faut l'expliquer en détail. Le spectateur peut le vivre pendant la vidéo. Puis on ramène ça à un livre qui explique quelque chose."
+  - numero: 3
+    sujet: R3
+    points: [2, 1]
+    idee: "Écouter ses podcasts en accéléré n'est pas le problème. Ce qui manque, c'est de se demander ce qu'on en a retenu."
+    raconter: "Le spectateur culpabilise d'écouter en x2 ; on le rassure (en x2 on comprend presque aussi bien, au-delà ça chute), puis on montre ce qui manque vraiment : se poser des questions sur ce qu'on vient d'entendre."
+  - numero: 4
+    sujet: E2
+    points: [2, 1]
+    idee: "Revoir un tuto te rend plus sûr de toi, pas plus capable."
+    raconter: "L'expérience des gens qui regardent une vidéo de moonwalk (ou de lancer de fléchettes) encore et encore : plus ils la regardent, plus ils se croient capables de le refaire, et ils n'y arrivent pas mieux. Puis ce que le spectateur fait avec ses tutos, et quoi faire à la place de la troisième lecture."
+    a_eviter: "L'idée « enregistrer, ce n'est pas apprendre » : c'est la vidéo 1. Traiter le spectateur de naïf."
+    piste_exemple: "une étape précise du moonwalk, celle qu'on garderait d'un tuto"
+  - numero: 5
+    sujet: E3
+    points: [2, 1]
+    idee: "Si l'IA te donne la réponse, tu réussis sur le moment, et tu sais moins faire dès qu'elle n'est plus là."
+    raconter: "L'expérience des lycéens en maths : avec l'IA ils réussissent mieux leurs exercices ; on la leur retire, ils font moins bien que ceux qui ne l'ont jamais eue. Puis le geste : se reposer la question plus tard, sans l'IA."
+    a_eviter: "Dire que l'IA rend bête, ou qu'il ne faut pas l'utiliser."
+  - numero: 6
+    sujet: L3
+    points: [2, 3]
+    idee: "L'espagnol que t'as appris au lycée n'a pas disparu : commence par vérifier ce qu'il te reste avant de tout reprendre à zéro."
+    raconter: "On a testé des gens jusqu'à 50 ans après leurs cours d'espagnol : ce qui avait tenu les premières années était encore là. Puis le spectateur essaie de retrouver un mot pendant la vidéo."
+    a_eviter: "Dire qu'on n'oublie jamais une langue."

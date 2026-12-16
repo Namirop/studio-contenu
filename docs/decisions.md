@@ -205,3 +205,9 @@ le message de commit ou le document cité.
   générale. À l'essai, la définition corrigée fait 111,5 sur 145 contre 113 : Romain la garde, l'écart est dans le bruit.
 - 2026-12-16 — Garder une vidéo en trop est moins grave qu'en perdre une bonne : dans le doute, le tri garde. Plus aucun essai
   ni changement de consigne avant la mesure du 24 au 29/12/2026.
+- 2026-12-16 — Scripts face caméra : ils partent de la base de savoir, plus de la bibliothèque d'octobre ; tout passe par
+  `claude -p`. Débit mesuré sur la vidéo 1 montée, 3,6 mots par seconde, au lieu de 2,6 supposés.
+- 2026-12-16 — Bibliothèque d'octobre posée sur les 5 sujets du lot du 21/12 : rien d'utile pour deux d'entre eux, et pour
+  les trois autres des mécaniques faibles ou déjà dans la base. Gardée en secours en attendant la réponse de Romain.
+- 2026-12-16 — Plus de mention d'accès (lien en bio, essai) dans un script : Kairn tient en une phrase. Le garde-fou reste
+  et se réactive par `scripts.mentions_acces` de `compte.yaml`.

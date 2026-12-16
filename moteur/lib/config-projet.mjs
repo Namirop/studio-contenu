@@ -117,7 +117,6 @@ const Config = z.object({
     passe2: z.object({ monoModele: z.boolean().default(false), limiteMinutes: z.number().min(0).default(0) }).default({}),
     // Phase 4 (générateur de scripts) : débit de parole (mots/s) pour la longueur cible — constante à
     // recalibrer plus tard sur les posts de Romain ; plafond dur de coût par lot.
-    generateur: z.object({ motsParSeconde: z.number().positive().default(2.6), plafondUsdParLot: z.number().positive().default(0.5), estimationUsdParScript: z.number().positive().default(0.09) }).default({}),
   }),
 });
 

@@ -48,5 +48,7 @@ role: Une ligne par reste à faire hors du plan de décembre ; une ligne supprim
 - Vers le 28/12/2026 — Plancher de vues : compter, dans les données déjà collectées, les vidéos lecteurs, enregistreurs
   et memoire entre 5 000 et 10 000 vues en français, et entre 10 000 et 25 000 en anglais. Le seuil anglais n'a jamais
   été testé. Décider ensuite d'un seuil plus bas pour ces cibles.
-- Après le branchement des scripts sur la base : chaque semaine, une liste des comptes suivis à sortir parce que leurs
-  fiches ne servent jamais, avec la raison. Romain confirme.
+- Voix de Romain pour les scripts : une seule prise retranscrite (31 s, `comptes/kairn/voix/exemples/oral/`). Dix
+  minutes où il parle sans lire aideraient bien plus. Chaque nouvelle prise s'ajoute au dossier.
+- Bibliothèque d'octobre (`donnees/banc/kairn/bibliotheque/`, `moteur/lib/synthese.mjs`) : à abandonner si Romain est
+  d'accord. Posée sur les 5 sujets du lot du 21/12, elle n'apporte rien que la base n'ait déjà.

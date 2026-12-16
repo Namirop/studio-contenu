@@ -13,7 +13,7 @@ Dépôt privé de production de contenu (remote `Namirop/studio-contenu`). L'app
 |---|---|
 | la veille (`moteur/veille.mjs`, `moteur/lib/sources/`) | `README.md` § Moteur, `docs/regles/couts.md` |
 | l'analyse par projet (`moteur/banc.mjs`, `comptes/kairn/banc/`) | `README.md` § Moteur, `docs/regles/couts.md` |
-| les scripts face caméra (`veille.mjs scripts`, `moteur/lib/generateur.mjs`) | `README.md` § Moteur |
+| les scripts face caméra (`veille.mjs scripts`, `moteur/lib/generateur.mjs`, `moteur/lib/scripts-*.mjs`) | `docs/regles/scripts.md` |
 | un carrousel (`moteur/carrousel.mjs`, `moteur/carrousels/`) | `README.md` § Carrousels, `comptes/kairn/voix/regles-redaction.<langue>.md` |
 | un texte de contenu, en français ou en anglais (couverture, slide, légende, script) | `docs/regles/redaction.md` |
 | un carrousel science | en plus : `comptes/kairn/voix/regles-science.md`, `comptes/kairn/regles/references.json` |

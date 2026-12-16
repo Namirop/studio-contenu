@@ -14,6 +14,11 @@
     "essai": { "canal": "claude-cli", "modele": "claude-haiku-5-5" },
     "carrousel-redaction": { "canal": "claude-cli", "modele": "claude-sonnet-5-5" },
     "carrousel-classement": { "canal": "claude-cli", "modele": "claude-haiku-5-5" },
+    "scripts-matiere": { "canal": "claude-cli", "modele": "claude-sonnet-5-5" },
+    "scripts-accroches": { "canal": "claude-cli", "modele": "claude-opus-5-5" },
+    "scripts-redaction": { "canal": "claude-cli", "modele": "claude-opus-5-5" },
+    "scripts-redaction-comparee": { "canal": "claude-cli", "modele": "claude-sonnet-5-5" },
+    "scripts-controle": { "canal": "claude-cli", "modele": "claude-opus-5-5" },
 
     "pertinence": { "canal": "claude-cli", "modele": "claude-haiku-5-5" },
     "paroles": { "canal": "claude-cli", "modele": "claude-haiku-5-5" },
@@ -23,8 +28,6 @@
     "langue-adressee": { "canal": "claude-cli", "modele": "claude-sonnet-5-5" },
 
     "carrousels-lecture": { "canal": "openrouter", "modele": "qwen/qwen3-vl-235b-a22b-instruct" },
-    "scripts-redaction": { "canal": "openrouter", "modele": "anthropic/claude-sonnet-5.5", "reasoning": true },
-    "scripts-controle": { "canal": "openrouter", "modele": "openai/gpt-5.6-luna" },
     "banc-candidats": { "canal": "openrouter", "modele": "appelant" },
     "banc-medias": { "canal": "openrouter", "modele": "appelant" },
     "banc-prefiltre": { "canal": "openrouter", "modele": "openai/gpt-5.6-luna" },

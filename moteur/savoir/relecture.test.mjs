@@ -4,8 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { idsHorsSujet } from "../lib/generateur.mjs";
 import { cheminsCompte } from "../lib/chemins.mjs";
+import { candidates, lireBase } from "../lib/scripts-matiere.mjs";
 import { lireConsignes } from "../lib/veille-compte.mjs";
 import { compterFiches } from "../sources/decouverte.mjs";
 import { matiereParCible } from "../sources/hebdo.mjs";
@@ -109,7 +109,7 @@ test("hors sujet : la fiche reste sur le disque, hors des index, des comptes, de
   assert.equal(fiches.length, 2);
   assert.doesNotMatch(readFileSync(join(a.racine, "domaines", "apprentissage", "memoire", "index.md"), "utf8"), /tiktok-1/);
   assert.match(readFileSync(join(a.racine, "index.md"), "utf8"), /\| apprentissage \| 1 \|/);
-  assert.deepEqual([compterFiches(ds).cibles.memoire, matiereParCible(ds, "memoire", "2026-12-01").fiches.total, apparitions(ds).map((x) => x.id), [...idsHorsSujet(fiches)]], [1, 1, ["tiktok-2"], ["1"]]);
+  assert.deepEqual([compterFiches(ds).cibles.memoire, matiereParCible(ds, "memoire", "2026-12-01").fiches.total, apparitions(ds).map((x) => x.id), candidates({ fiches: lireBase(a.racine), cible: "memoire" }).map((x) => x.id)], [1, 1, ["tiktok-2"], ["tiktok-2"]]);
   a.sain();
   // Elle revient si on la range sous une cible.
   rangerFiche(a.fiche("1").chemin, { cible: "memoire", raison: null, par: "romain" }, a.racine);

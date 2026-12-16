@@ -34,6 +34,7 @@ export const CARTE = {
     "moteur/sources/gagnants.mjs", "comptes/*/veille.yaml", "savoir/domaines/apprentissage/grille.yaml", "moteur/savoir/perennite.mjs", "moteur/outils/rejouer-criteres.mjs",
   ],
   "docs/regles/relecture.md": ["comptes/*/consignes-tri.yaml", "comptes/*/veille.yaml", "moteur/lib/tri-cibles.mjs", "moteur/savoir/"],
+  "docs/regles/scripts.md": ["comptes/*/compte.yaml", "moteur/lib/generateur.mjs", "moteur/lib/scripts-garde-fous.mjs", "moteur/lib/scripts-matiere.mjs", "moteur/lib/scripts-registre.mjs", "moteur/savoir/sorties-comptes.mjs"],
   "docs/regles/veille.md": ["comptes/*/regards.md"],
   "docs/decisions.md": [],
   "docs/a-faire.md": [],

@@ -42,6 +42,8 @@ export function cheminsCompte(compte = "kairn") {
     langues: join(c, "langues"),
     /** règles de rédaction par langue et règles du type science (Markdown). */
     voix: join(c, "voix"),
+    /** façon de parler de Romain : ses prises retranscrites, une par fichier. */
+    exemplesOral: join(c, "voix", "exemples", "oral"),
     /** exemples validés du type memo (slides.json + images d'origine). */
     exemplesMemo: join(c, "voix", "exemples", "memo"),
     /** exemples validés du type science : index.json (au_modele, tous) et <langue>/<dossier>.json. */
@@ -54,8 +56,14 @@ export function cheminsCompte(compte = "kairn") {
     da: join(c, "da"),
     /** plans des carrousels : cycle-NN.yaml (calendrier) et le fichier de sujets validés qu'il cite. */
     plans: join(c, "plans"),
-    /** lots de scripts face caméra (Markdown). */
+    /** lots de scripts d'octobre (Markdown), gardés pour leurs textes. */
     lots: join(c, "plans", "lots"),
+    /** registre des scripts face caméra, un par ligne (lib/scripts-registre.mjs). */
+    scripts: join(c, "plans", "scripts.jsonl"),
+    /** quel modèle a écrit quelle version : à part, pour que Romain lise sans le savoir. */
+    scriptsCle: join(c, "plans", "scripts-cle.json"),
+    /** scripts retenus, un fichier par vidéo, au format que lit le montage (kairn/videos/<n>/script.md). */
+    scriptsRetenus: join(c, "plans", "scripts"),
     /** registre des posts : registre.jsonl, releves.jsonl, entonnoir.jsonl (écrits par stats/registre.mjs). */
     posts: join(c, "posts"),
     /** relecture des fiches : journal des décisions, idées à reprendre, règles proposées, contrôles, avis sur les comptes. */
@@ -83,11 +91,6 @@ export function cheminsCompte(compte = "kairn") {
  */
 export function dossierVeille(compte, compteParDefaut) {
   return compte === compteParDefaut ? join(RACINE_STUDIO, "moteur") : join(RACINE_STUDIO, "donnees", "veille", compte);
-}
-
-/** Lots de scripts lisibles (markdown) d'un compte. */
-export function dossierLots(compte = "kairn") {
-  return cheminsCompte(compte).lots;
 }
 
 /**

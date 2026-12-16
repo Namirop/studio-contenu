@@ -1,192 +1,202 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import {
-  chargerBibliotheque,
-  composerLot, inferSousNiche, verifierScript, utilisable, compterMots,
-  chargerRegistre, ecrireRegistre, marquerScript, texteParle, phraseKairn, accesPour, consigneBase, promptScript,
-} from "./generateur.mjs";
+import { rendreFiche } from "../savoir/fiche.mjs";
+import { ecartRepartition, ecrireLot, jusquAuPropre, lireLot, refaireDepuis, refuserPayant, sujetsLibres } from "./generateur.mjs";
+import { lireTable } from "./modeles.mjs";
+import { consigneAccroches, consigneCorps } from "./scripts-consignes.mjs";
+import { compterMots, construireIndexPlagiat, motsDuCorps, nombresHorsReferences, verifierAccroches, verifierCorps } from "./scripts-garde-fous.mjs";
+import { blocFiche, candidates, candidatesOctobre, choisirFiches, lireVerdicts, matiereDuScript } from "./scripts-matiere.mjs";
+import { fichesUtilisees, lireScripts, poserScript } from "./scripts-registre.mjs";
+import { estAnnote, rendreLecture, rendreScript } from "./scripts-commande.mjs";
+import { cheminsCompte } from "./chemins.mjs";
 
-const base = (axe, valeur, niveau, o = {}) => ({
-  axe, valeur, niveau, lift_median: o.lift ?? 2, haut_bas: { total_haut: 4, total_bas: 1 },
-  fraicheur: { etiquette: o.fraicheur ?? "stable" }, qualite: { coms_niche: 0.5 },
-  pertinence_kairn: { public: o.public ?? "cible", tournable: o.tournable ?? "oui" },
-  exemples_reussis: [], sous_niches: [], redaction: { declinaisons_kairn: o.decl ?? [] },
-});
-const ing = (axe, valeur, niveau) => ({ axe, valeur, niveau, pertinence_kairn: { public: "cible", tournable: "oui" }, fraicheur: { etiquette: "stable" }, haut_bas: {}, redaction: {} });
+// --- Garde-fous -----------------------------------------------------------------------------------
 
-test("inferSousNiche : tag explicite sinon mots-clés (mémoire > langues > révision)", () => {
-  assert.equal(inferSousNiche("réviser le bac (révision)").sousNiche, "revision");
-  assert.equal(inferSousNiche("une liste de verbes anglais").sousNiche, "langues");
-  assert.equal(inferSousNiche("mémoriser un cours d'histoire").sousNiche, "memoire");
-  assert.equal(inferSousNiche("préparer un oral blanc").sousNiche, "revision"); // défaut
-  assert.equal(inferSousNiche("retenir du vocabulaire anglais").sousNiche, "memoire"); // mémoire prioritaire
-});
+const produit = { mots_interdits: ["chatbot", "prise de notes"], acces: { essai: "essai sans compte sur kairn.me", bio: "lien dans la bio" }, domaine: "kairn.me", nest_pas: ["un chatbot"], interdits: ["aucun prix"], fait: "tu colles un texte ; kairn te pose des questions", depots: { lecteurs: "un passage de livre" } };
+const reglages = { duree_s: [10, 20], mots_par_seconde: 2, emprunteuses: ["lecteurs"], fiches_max: 3, langue: "fr", accroches: 2, formules: ["au bon moment"] };
+const commun = { index: new Map(), chiffres: [], marque: "Kairn" };
+const corps = ["Ferme ton livre et raconte le chapitre à voix haute.", "Tu vas bloquer assez vite.", "C'est là que tu vois ce qui manque.", "Tu colles ce passage dans Kairn, il en fait des questions et te les repose.", "Essaie avec ta lecture de ce soir."];
+const ctx = (o = {}) => ({ ...commun, produit, reglages: { ...reglages, duree_s: [15, 30] }, accroches: [{ texte: "T'as fini ton livre ?" }], acces: null, phrasesAvant: [], ...o });
 
-test("utilisable : face caméra, pas sous la moyenne du créateur, pas déclinant/saturé sauf signature", () => {
-  assert.equal(utilisable(base("hook", "A", "tendance")), true);
-  assert.equal(utilisable(base("hook", "B", "tendance", { tournable: "non" })), false);
-  assert.equal(utilisable(base("hook", "C", "sous_moyenne")), false);
-  assert.equal(utilisable(base("hook", "D", "tendance", { fraicheur: "saturé" })), false);
-  assert.equal(utilisable(base("hook", "E", "signature", { fraicheur: "saturé" })), true); // signature exempté
+test("chiffres : seuls ceux des références passent, en chiffres ou en lettres", () => {
+  assert.deepEqual(nombresHorsReferences("cinquante ans après, les deux groupes savaient encore", ["50 ans"]), []);
+  assert.deepEqual(nombresHorsReferences("en x2 tu comprends presque autant", ["x2"]), []);
+  assert.deepEqual(nombresHorsReferences("revois-le dans trois jours", ["2 jours"]), ["3 jours"]);
+  assert.deepEqual(nombresHorsReferences("80 % des gens oublient", []), ["80 pourcent"]);
+  assert.deepEqual(nombresHorsReferences("deux jours plus tard, puis deux fois par semaine", ["deux jours"]), ["2 fois"]);
 });
 
-test("composerLot : catégorie = niveau de la base, exclusions, formules distinctes, ingrédients obligatoires", () => {
-  const patterns = [
-    base("structure", "S1", "tendance", { decl: ["réviser le bac (révision)", "vocabulaire anglais (langues)", "mémoriser un cours (mémoire)"] }),
-    base("hook", "H1", "signature", { decl: ["fiches de révision", "liste de verbes anglais", "retenir des dates"] }),
-    base("hook", "Hdiv", "tendance", { public: "divertissement", decl: ["un fait sur l'espace"] }),
-    base("hook", "Hbad", "tendance", { tournable: "non", decl: ["x"] }),
-    base("hook", "Hev", "sous_moyenne", { decl: ["y"] }),
-    base("hook", "Recommandation ou offre", "signature", { decl: ["un film à voir"] }), // exclu (§4c)
-    base("structure", "Récit personnel", "signature", { decl: ["mon parcours de révision"] }), // exclu sans vecu.md
-    ing("format", "Face caméra gros plan", "replique"),
-    ing("promesse", "facilite", "replique"),
-  ];
-  const { scripts } = composerLot({ patterns, taille: 5 });
-  const bases = scripts.map((s) => s.base.valeur);
-  assert.equal(new Set(bases).size, bases.length); // formules de hook distinctes
-  for (const x of ["Hdiv", "Hbad", "Hev", "Recommandation ou offre", "Récit personnel"]) assert.ok(!bases.includes(x));
-  assert.deepEqual([...bases].sort(), ["H1", "S1"]); // seules 2 bases éligibles
-  for (const s of scripts) { // catégorie = niveau de la base, ingrédients obligatoires présents
-    assert.equal(s.categorie, s.base.niveau);
-    assert.ok(s.ingredients.some((i) => i.axe === "format") && s.ingredients.some((i) => i.axe === "promesse"));
-  }
-  // Récit personnel réactivé si vecu.md fourni
-  const avecVecu = composerLot({ patterns, taille: 5, avecVecu: true }).scripts.map((s) => s.base.valeur);
-  assert.ok(avecVecu.includes("Récit personnel"));
+test("plagiat : 8 mots de suite d'un créateur ou d'un de nos scripts, jamais 7", () => {
+  const d = mkdtempSync(join(tmpdir(), "plagiat-"));
+  mkdirSync(join(d, "analyse")); mkdirSync(join(d, "matieres"));
+  writeFileSync(join(d, "analyse", "1.json"), JSON.stringify({ texte_complet: "on ferme le livre et on écrit tout de mémoire" }));
+  writeFileSync(join(d, "matieres", "2.json"), JSON.stringify({ transcription: [{ text: "la mémoire est un chemin" }, { text: "en forêt que personne ne prend" }] }));
+  const index = construireIndexPlagiat({ dataDir: d, dossierMatieres: join(d, "matieres"), nosTextes: ["enregistrer ce n'est pas apprendre c'est juste reporter"] });
+  const refus = (l) => verifierCorps([l], ctx({ index }))[0];
+  assert.match(refus("Ce soir on ferme le livre et on écrit tout de suite"), /recopie un créateur/);
+  assert.match(refus("la mémoire est un chemin en forêt que tu oublies"), /recopie un créateur/); // à cheval sur deux segments
+  assert.match(refus("ce n'est pas apprendre c'est reporter"), /lignes|Kairn/); // 7 mots communs seulement
+  assert.match(refus("bref, enregistrer ce n'est pas apprendre c'est juste reporter"), /déjà dit dans un de nos scripts/);
 });
 
-test("composerLot : un sujet déjà au registre est exclu", () => {
-  const patterns = [base("hook", "H1", "signature", { decl: ["réviser le bac", "vocabulaire anglais", "mémoriser un cours"] })];
-  const registre = [{ sujet: "réviser le bac", statut: "poste" }];
-  const { scripts } = composerLot({ patterns, registre, taille: 5 });
-  assert.ok(!scripts.some((s) => s.sujet.toLowerCase() === "réviser le bac"));
+test("corps : app dans une seule phrase, sans mention d'accès ni mot interdit, longueur en fourchette", () => {
+  assert.deepEqual(verifierCorps(corps, ctx()), []);
+  const avec = (i, l) => corps.map((x, k) => (k === i ? l : x));
+  assert.match(verifierCorps(avec(0, "Kairn t'aide à raconter le chapitre à voix haute."), ctx()).join(), /une ligne et une seule \(2\)/);
+  assert.match(verifierCorps(avec(3, "Tu colles ce passage dans Kairn. Il en fait des questions et te les repose."), ctx()).join(), /tenir en une phrase/);
+  assert.match(verifierCorps(avec(3, "Tu colles ce passage dans Kairn, ton chatbot qui te repose les questions."), ctx()).join(), /chatbot/);
+  assert.match(verifierCorps(avec(4, "Essaie ce soir, lien dans la bio."), ctx()).join(), /aucune n'est prévue/);
+  assert.match(verifierCorps(corps, ctx({ acces: "lien dans la bio" })).join(), /mention « lien dans la bio » attendue/);
+  assert.match(verifierCorps(corps, ctx({ phrasesAvant: ["Colle ce passage dans Kairn, il en fait des questions et te les repose demain."] })).join(), /reprise d'un autre script/);
+  assert.deepEqual(verifierCorps(avec(3, "Colle ça dans Kairn : ça devient des questions qui reviennent au bon moment pour toi."), ctx({ phrasesAvant: ["Ton texte, dans Kairn, devient des questions qui reviennent au bon moment pour toi."] })), []);
+  assert.match(verifierCorps(corps, ctx({ reglages: { ...reglages, duree_s: [60, 90] } })).join(), /mots, entre/);
 });
 
-const kairn = { fait: "…", nest_pas: [], interdits: [], mots_interdits: ["chatbot", "crée tes cartes"] };
-const scriptBase = { hook: "Voici trois façons simples", texte_ecran: "trois façons", script: "La première façon aide beaucoup et la deuxième aussi beaucoup vraiment", fin: "Dis-moi en commentaire" };
-
-test("verifierScript : plagiat (8 mots consécutifs d'une transcription)", () => {
-  const index = new Set(["la premiere facon aide beaucoup et la deuxieme"]); // 8-gramme normalisé
-  const r = verifierScript(scriptBase, { indexPlagiat: index, kairn, motsCible: 12 });
-  assert.equal(r.ok, false);
-  assert.match(r.raison, /plagiat/);
+test("longueur : le corps laisse la place de la plus courte et de la plus longue accroche", () => {
+  assert.deepEqual(motsDuCorps([{ texte: "un deux trois" }, { texte: "un deux trois quatre cinq" }], { duree_s: [30, 45], mots_par_seconde: 3.6 }), [105, 157]);
+  assert.equal(compterMots("T'as lu ça ?"), 4);
 });
 
-test("verifierScript : statistique inventée (% ou nombre à 2 chiffres)", () => {
-  const s = { ...scriptBase, script: "Environ 80 % des gens oublient tout très vite forcément" };
-  assert.equal(verifierScript(s, { indexPlagiat: new Set(), kairn, motsCible: 12 }).ok, false);
+test("accroches : familles différentes, textes différents, exemple court et sans chiffre", () => {
+  const c = { ...commun, familles: ["question", "defi", "recit"], nombre: 2 };
+  const a = (texte, famille) => ({ texte, famille, fiche: null, comment: null });
+  const bonnes = [a("Comment marche ta chasse d'eau ?", "question"), a("Explique-moi ton dernier livre, là, tout de suite.", "defi")];
+  assert.deepEqual(verifierAccroches({ accroches: bonnes, exemple: "Le siphon garde de l'eau pour bloquer les odeurs." }, c), []);
+  assert.match(verifierAccroches({ accroches: [bonnes[0], a("Alors, comment marche ta chasse d'eau ?", "question")], exemple: "x" }, c).join(), /même famille.*ressemble à une autre/);
+  assert.match(verifierAccroches({ accroches: bonnes, exemple: "Il y a 206 os dans le corps." }, c).join(), /exemple : chiffre absent/);
 });
 
-test("verifierScript : promesse hors liste (mot interdit)", () => {
-  const s = { ...scriptBase, script: "Colle ton cours dans kairn, ton chatbot de révision, et c'est tout" };
-  const r = verifierScript(s, { indexPlagiat: new Set(), kairn, motsCible: 12 });
-  assert.equal(r.ok, false);
-  assert.match(r.raison, /hors liste/);
+// --- Matière --------------------------------------------------------------------------------------
+
+const fiche = (id, cible, o = {}) => ({ donnees: { type: "contenu", id, cible, createur: o.createur ?? `c-${id}`, langue: o.langue ?? "fr", hook: `hook ${id}`, gagnant: { ratio: o.ratio ?? 5 }, ...o.donnees }, sections: { "Déroulé": "- 0 s : Accroche : question\n\n### Mécanique\n\n- gabarit du hook : [sujet] est une arnaque\n- placement de produit, 3 s : club", "Paroles de spectateurs": "- « moi pareil » (3 j'aime)" } });
+
+test("candidates : ni hors sujet ni matière douteuse ; une cible pauvre emprunte, sans les paroles", () => {
+  const fiches = [fiche("tiktok-1", "lecteurs"), fiche("tiktok-2", "langues"), fiche("tiktok-3", "lecteurs", { donnees: { hors_sujet: "x" } }), fiche("tiktok-4", "lecteurs", { donnees: { matiere_douteuse: "x" } })];
+  const reprises = new Map([["2", { quoi: "accroche", phrase: "Ouvrir sur une arnaque." }]]);
+  const c = candidates({ fiches, cible: "lecteurs", emprunteuses: ["lecteurs"], reprises });
+  assert.deepEqual(c.map((x) => [x.id, x.propre, x.paroles.length, x.gabarit]), [["tiktok-1", true, 1, "[sujet] est une arnaque"], ["tiktok-2", false, 0, "[sujet] est une arnaque"]]);
+  assert.match(blocFiche(c[1], 2), /autre cible \(langues\) : accroche ou structure seulement[\s\S]*déjà noté \(accroche\) : Ouvrir sur une arnaque\./);
+  assert.doesNotMatch(blocFiche(c[1], 2), /club/);
+  assert.deepEqual(candidates({ fiches, cible: "langues", emprunteuses: ["lecteurs"] }).map((x) => x.id), ["tiktok-2"]);
 });
 
-test("verifierScript : longueur hors ±15 % rejetée, dans la cible acceptée", () => {
-  assert.equal(verifierScript(scriptBase, { indexPlagiat: new Set(), kairn, motsCible: 3 }).ok, false); // trop long
-  const court = { hook: "un", texte_ecran: "t", script: "deux trois", fin: "quatre" };
-  assert.equal(verifierScript(court, { indexPlagiat: new Set(), kairn, motsCible: 4 }).ok, true); // 4 mots, cible 4
+test("verdicts : une autre cible ne prête jamais son sujet ; au plus deux fiches par créateur", () => {
+  const cands = [{ id: "a", propre: true }, { id: "b", propre: false }, { id: "c", propre: false }];
+  const v = lireVerdicts({ fiches: [{ n: 1, quoi: "sujet", phrase: "p", force: 2 }, { n: 2, quoi: "sujet", phrase: "p", force: 3 }, { n: 3, quoi: "structure", phrase: "p", force: 1 }, { n: 9, quoi: "rien", phrase: null, force: 0 }] }, cands);
+  assert.deepEqual([...v].map(([n, x]) => [n, x.quoi]), [[1, "sujet"], [2, "rien"], [3, "structure"]]);
+  const juge = (id, createur, quoi, force) => ({ id, createur, propre: false, ratio: 1, verdict: { quoi, phrase: "p", force } });
+  const choix = choisirFiches([juge("1", "x", "accroche", 3), juge("2", "x", "accroche", 3), juge("3", "x", "accroche", 3), juge("4", "y", "structure", 1), juge("5", "z", "rien", 0)], 3);
+  assert.deepEqual(choix.map((c) => c.id), ["1", "2", "4"]);
 });
 
-test("compterMots : compte les mots du texte normalisé", () => {
-  assert.equal(compterMots("Voici, trois façons simples !"), 4);
+test("matière : gabarit étranger retenu, fiches sans intérêt gardées, octobre en secours seulement", async () => {
+  const fiches = [fiche("tiktok-1", "lecteurs", { langue: "en" }), fiche("tiktok-2", "langues")];
+  const contexte = { marque: "Kairn", produit: "p", cible: "c", sujet: { idee: "i", raconter: "r" }, reglages };
+  let lus = 0;
+  const appel = async ({ consigne }) => { lus += 1; const n = (consigne.match(/^\[\d+\]/gm) ?? []).length; return { resultat: { fiches: Array.from({ length: n }, (_, i) => ({ n: i + 1, quoi: i ? "rien" : "accroche", phrase: i ? null : "Une idée.", force: i ? 0 : 2 })) } }; };
+  const octobre = candidatesOctobre([{ axe: "hook", valeur: "Techniques illégales", niveau: "signature", redaction: { description: "d" } }, { axe: "hook", valeur: "x", niveau: "sous_moyenne", redaction: { description: "d" } }]);
+  const m = await matiereDuScript({ sujet: { cible: "lecteurs" }, contexte, reglages, fiches, reprises: new Map(), octobre, appel });
+  assert.deepEqual(m.choisies.map((f) => [f.id, f.gabarit]), [["tiktok-1", null], ["octobre:hook:Techniques illégales", null]]);
+  assert.deepEqual([m.sans_interet, m.octobre, lus], [["tiktok-2"], { lues: 1, utiles: 1 }, 2]);
+  const pleine = await matiereDuScript({ sujet: { cible: "langues" }, contexte, reglages, fiches: [1, 2, 3].flatMap((i) => Array.from({ length: i === 1 ? 1 : 30 }, (_, k) => fiche(`tiktok-${i}${k}`, "langues"))), reprises: new Map(), octobre, appel });
+  assert.equal(pleine.octobre, null);
 });
 
-test("marquerScript : met à jour statut et url dans le registre", () => {
-  const dir = mkdtempSync(join(tmpdir(), "gen-"));
-  try {
-    ecrireRegistre(dir, [{ id: "S-20261001-1", statut: "a_tourner", url: null }]);
-    const r = marquerScript(dir, "S-20261001-1", "poste", "https://x/y");
-    assert.equal(r.statut, "poste");
-    assert.equal(r.url, "https://x/y");
-    assert.equal(chargerRegistre(dir)[0].statut, "poste");
-    assert.throws(() => marquerScript(dir, "inconnu", "poste"), /introuvable/);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
+// --- Lot ------------------------------------------------------------------------------------------
+
+test("lot de décembre : répartition de compte.yaml, références des seuls points choisis", () => {
+  const lot = lireLot(join(cheminsCompte().plans, "scripts-2026-12-21.yaml"));
+  assert.equal(lot.length, 5);
+  assert.deepEqual(lot.find((s) => s.sujet === "R6").refs, ["rozenblit-keil-2002"]);
+  assert.equal(ecartRepartition([{ cible: "langues" }], { langues: 1, lecteurs: 2 }), "lecteurs 0 au lieu de 2");
+  assert.ok(sujetsLibres({ scripts: [{ numero: 2, sujet: "R6", points: [3] }] }).find((s) => s.id === "R6").points.some((p) => p.numero === 3 && p.script === 2));
 });
 
-test("texteParle : hook et fin déjà dans le script ne sont pas comptés deux fois", () => {
-  const s = { hook: "Trois mots que tu dis mal.", script: "Trois mots que tu dis mal.\n\nUn : comfortable.\n\nDis-moi lequel.", fin: "Dis-moi lequel." };
-  assert.equal(compterMots(texteParle(s)), 11);
-  const separe = { hook: "Salut toi.", script: "Le corps.", fin: "Au revoir." }; // hors du script : ajoutés
-  assert.equal(compterMots(texteParle(separe)), 6);
+test("aucune tâche payante : une table repassée sur OpenRouter arrête le lot", () => {
+  assert.doesNotThrow(() => refuserPayant());
+  const table = structuredClone(lireTable());
+  table.taches["scripts-controle"] = { canal: "openrouter", modele: "openai/x" };
+  assert.throws(() => refuserPayant(table), /scripts-controle \(openrouter\)/);
 });
 
-test("accesPour : essai sans compte un script sur deux, sinon la bio", () => {
-  assert.deepEqual([1, 2, 3, 4, 5].map(accesPour), ["essai", "bio", "essai", "bio", "essai"]);
+test("réécriture : le refus est renvoyé au modèle ; après le dernier essai, à vérifier", async () => {
+  const rappels = [];
+  const relire = async () => ({ problemes: [{ type: "pas-parle", ou: "2", detail: "lourd", grave: false }] });
+  const r = await jusquAuPropre({ ecrire: async (x) => { rappels.push(x); return rappels.length; }, refuser: (v) => (v === 1 ? ["trop long"] : []), relire });
+  assert.deepEqual([r.valeur, r.statut, r.essais, r.alertes], [2, "ok", 3, ["pas-parle, 2 : lourd"]]);
+  assert.match(rappels[1], /REFUSÉE[\s\S]*trop long/);
+  assert.match(rappels[2], /EST BONNE, À CES DÉFAUTS PRÈS[\s\S]*lourd/); // une reprise, gardée seulement si elle est moins critiquée
+  const jamais = await jusquAuPropre({ ecrire: async () => 1, refuser: () => ["non"], relire });
+  assert.deepEqual([jamais.statut, jamais.essais], ["a_verifier", 4]);
 });
 
-const avecKairn = (p) => ({ hook: "un deux", texte_ecran: "t", script: `un deux\n${p}`, fin: "" });
-const kairnAcces = { ...kairn, acces: { essai: "essai sans compte sur kairn.me", bio: "lien dans la bio" } };
+const ecrit = {
+  numero: 2, lot: "l", cree_le: "2026-12-16", langue: "fr", cible: "lecteurs", sujet: "R6", points: [3], idee: "Une idée.", raconter: "r", refs: ["x"], statut: "a_choisir", exemple: "Le siphon bloque les odeurs.",
+  matiere: { choisies: [{ id: "tiktok-1", createur: "x", cible: "langues", langue: "fr", quoi: "accroche", phrase: "Ouvrir sur un défi.", force: 2, gabarit: null }], autres_utiles: [], sans_interet: ["tiktok-9"], sans_reponse: 0, octobre: null },
+  accroches: [{ cle: "a", texte: "Explique ta chasse d'eau.", famille: "defi", fiche: "tiktok-1", comment: "le défi" }, { cle: "b", texte: "T'as compris ?", famille: "question", fiche: null, comment: null }],
+  versions: { A: { lignes: ["Un.", "Deux."], mots: 2, duree_s: [30, 32], fiches: [{ id: "tiktok-1", pour: "le défi" }], statut: "ok", alertes: [], essais: 1 } },
+};
 
-test("verifierScript : mention d'accès alternée (essai / bio)", () => {
-  const essai = avecKairn("Colle ta liste dans kairn, essai sans compte sur kairn.me.");
-  const bio = avecKairn("Colle ta liste dans kairn, lien dans la bio.");
-  const opts = (acces) => ({ indexPlagiat: new Set(), kairn: kairnAcces, motsCible: compterMots(texteParle(essai)), acces });
-  assert.equal(verifierScript(essai, opts("essai")).ok, true);
-  assert.match(verifierScript(essai, opts("bio")).raison, /bio/);
-  assert.equal(verifierScript(bio, { ...opts("bio"), motsCible: compterMots(texteParle(bio)) }).ok, true);
-  assert.match(verifierScript(bio, { ...opts("essai"), motsCible: compterMots(texteParle(bio)) }).raison, /kairn\.me/);
+test("script retenu : format du montage ; document à lire sans nom de modèle", () => {
+  const md = rendreScript(ecrit, { accroche: "b", version: "A" });
+  assert.match(md, /## Exemple\n\nLe siphon bloque les odeurs\.\n\n## Script final \(une ligne = un plan\)\n\n1\. T'as compris \?\n2\. Un\.\n3\. Deux\./);
+  assert.throws(() => rendreScript(ecrit, { accroche: "z", version: "A" }), /accroche a, b/);
+  const doc = rendreLecture([ecrit], { titres: new Map([["R6", "titre"]]), createurs: new Map([["tiktok-1", { createur: "x", url: "https://t/1" }]]), marque: "Kairn" });
+  assert.match(doc, /\*\*Ce qui vient de la veille\*\* : le défi \(\[@x\]\(https:\/\/t\/1\)\)\./);
+  assert.deepEqual([estAnnote(doc), estAnnote(doc.replace("(a, b) : ______", "(a, b) : b"))], [false, true]);
+  assert.doesNotMatch(doc, /opus|sonnet/i);
+  assert.deepEqual(fichesUtilisees(ecrit), [{ id: "tiktok-1", ou: ["accroche a", "version A"], pour: "le défi" }]);
 });
 
-test("verifierScript : phrase kairn reprise d'un autre script du lot rejetée", () => {
-  const s = avecKairn("Tu colles ton cours dans kairn, il en tire les concepts et te pose des questions dessus, lien dans la bio.");
-  const opts = { indexPlagiat: new Set(), kairn: kairnAcces, motsCible: compterMots(texteParle(s)), acces: "bio" };
-  assert.match(verifierScript(s, { ...opts, phrasesKairnAvant: ["Mets ta fiche dans kairn : il en tire les concepts et te pose des questions dessus."] }).raison, /reprise/);
-  assert.equal(verifierScript(s, { ...opts, phrasesKairnAvant: ["Kairn te repose chaque notion au bon moment, quelques minutes par jour."] }).ok, true);
-  assert.match(phraseKairn(s), /^Tu colles ton cours dans kairn/);
+test("refaire : une étape efface la suite, garde ce qui précède", () => {
+  assert.deepEqual(Object.keys(refaireDepuis(ecrit, "corps")).filter((k) => ["matiere", "accroches", "exemple", "versions"].includes(k)), ["matiere", "accroches", "exemple"]);
+  assert.equal(refaireDepuis(ecrit, "matiere").matiere, undefined);
+  assert.throws(() => refaireDepuis(ecrit, "x"), /étape inconnue/);
 });
 
-test("consigneBase : Luna juge le hook pour une base hook, la structure pour une base structure", () => {
-  assert.match(consigneBase({ axe: "hook", valeur: "Techniques illégales", redaction: {} }), /HOOK.*« Techniques illégales »/);
-  assert.match(consigneBase({ axe: "structure", valeur: "Paires", redaction: {} }), /structure « Paires »/);
+test("registre : les dix scripts d'octobre y sont, et un script remplace celui de même numéro", () => {
+  const scripts = lireScripts();
+  assert.equal(scripts.filter((s) => s.numero === undefined).length, 10);
+  assert.equal(poserScript([ecrit], { ...ecrit, idee: "autre" }).length, 1);
 });
 
-test("promptScript : mention d'accès et phrases kairn déjà utilisées transmises au modèle", () => {
-  const combinaison = { base: { axe: "hook", valeur: "H", redaction: {}, exemples_reussis: [] }, ingredients: [], sousNiche: "langues", sujet: "x" };
-  const p = promptScript({ combinaison, kairn: { ...kairnAcces, nest_pas: [], interdits: [] }, dureeS: 60, motsCible: 156, acces: "bio", phrasesKairnAvant: ["phrase A"] });
-  assert.match(p, /« lien dans la bio »/);
-  assert.match(p, /ne parle PAS de kairn\.me/);
-  assert.match(p, /"phrase A"/);
-  assert.match(p, /~156 mots/);
+test("lot complet, sans modèle : deux versions, clé à part, registre rempli étape par étape", async () => {
+  const d = mkdtempSync(join(tmpdir(), "lot-"));
+  mkdirSync(join(d, "analyse")); writeFileSync(join(d, "analyse", "1.json"), JSON.stringify({ texte_complet: "un texte de créateur assez long pour former une suite de mots" }));
+  const racine = join(d, "savoir");
+  const dossier = join(racine, "domaines", "apprentissage", "langues"); mkdirSync(dossier, { recursive: true });
+  const f = fiche("tiktok-1", "langues");
+  writeFileSync(join(dossier, "tiktok-1.md"), rendreFiche(f.donnees, `## Déroulé\n\n${f.sections["Déroulé"]}\n`));
+  let memoire = [];
+  let cle = {};
+  const registre = { lire: () => memoire, ecrire: (s) => { memoire = s; }, lireCle: () => cle, ecrireCle: (c) => { cle = c; } };
+  const mots = (n) => Array.from({ length: n }, (_, i) => `mot${"abcdefghij"[i % 10]}${"klmnopqrst"[Math.floor(i / 10)]}`).join(" ");
+  const modeles = [];
+  const appel = async ({ consigne, modele }) => {
+    if (/^\[1\]/.test(consigne)) return { resultat: { fiches: [{ n: 1, quoi: "structure", phrase: "Une idée.", force: 3 }] } };
+    if (/^Tu relis/.test(consigne)) return { resultat: { problemes: [] } };
+    if (/Écris 3 accroches/.test(consigne)) return { resultat: { accroches: ["question", "defi", "recit"].map((famille, i) => ({ texte: ["Où est passé ton espagnol ?", "Traduis ce mot sans tricher.", "Hier un serveur m'a parlé."][i], famille, fiche: i ? null : 1, comment: "x" })), suite: "s", exemple: "« mañana » veut dire « demain »." } };
+    modeles.push(modele);
+    return { resultat: { lignes: [mots(30), mots(30), mots(30), "Tu colles ta liste dans Kairn, il te pose des questions et les repose.", "Essaie ce soir."], fiches: [{ n: 1, pour: "le fil" }] } };
+  };
+  const lot = [{ numero: 6, sujet: "L3", points: [2], idee: "i", raconter: "r", cible: "langues", refs: ["bahrick-1984"] }];
+  const [s] = await ecrireLot({ lot, nomLot: "essai", dataDir: d, dossierMatieres: join(d, "rien"), racineSavoir: racine, appel, log: () => {}, registre });
+  assert.equal(s.statut, "a_choisir");
+  assert.deepEqual([Object.keys(s.versions), s.versions.A.statut, s.accroches[0].fiche], [["A", "B"], "ok", "tiktok-1"]);
+  assert.deepEqual(Object.values(cle["6"]).sort(), [...modeles].sort());
+  assert.equal(new Set(modeles).size, 2);
+  assert.doesNotMatch(JSON.stringify(memoire), /claude-/);
+  await assert.rejects(ecrireLot({ lot, nomLot: "essai", dataDir: join(d, "vide"), dossierMatieres: join(d, "rien"), racineSavoir: racine, appel, log: () => {}, registre }), /rien n'empêche de recopier/);
 });
 
-test("verifierScript : mots interdits cherchés seulement dans la phrase kairn (script langues)", () => {
-  const k = { ...kairn, mots_interdits: ["en anglais", "utilisateurs", "prise de notes"] };
-  const corps = "Comment on dit ça en anglais ? On dit it rings a bell.";
-  const ok = { hook: "Comment on dit ça en anglais ?", texte_ecran: "t", script: `${corps}\n\nTu le dis en anglais sans réfléchir. Mets l'expression dans kairn, il te la redemande au bon moment. Lien dans la bio.`, fin: "" };
-  const n = compterMots(texteParle(ok));
-  assert.equal(verifierScript(ok, { indexPlagiat: new Set(), kairn: k, motsCible: n }).ok, true);
-  const ko = { ...ok, script: `${corps}\n\nMets l'expression dans kairn, il te répond en anglais. Lien dans la bio.` };
-  const r = verifierScript(ko, { indexPlagiat: new Set(), kairn: k, motsCible: compterMots(texteParle(ko)) });
-  assert.equal(r.ok, false);
-  assert.match(r.raison, /« en anglais »/);
-});
-
-test("verifierScript : variété kairn — mention d'accès ignorée, reformulations de Romain acceptées", () => {
-  const s1 = avecKairn("Tu colles ton cours dans kairn, il te pose des questions dessus et te les repose au bon moment. Essai sans compte sur kairn.me.");
-  const s3 = avecKairn("Pour te tester sans rien préparer, colle ton cours ou une capture dans kairn : il repère les notions clés, t'interroge dessus et te les repose au bon moment. Essai sans compte sur kairn.me.");
-  const s5 = avecKairn("Je colle ce genre de liste dans kairn, il m'interroge dessus et me les fait revoir au bon moment. Essai sans compte sur kairn.me.");
-  const opts = (x, autres) => ({ indexPlagiat: new Set(), kairn: kairnAcces, motsCible: compterMots(texteParle(x)), acces: "essai", phrasesKairnAvant: autres.map(phraseKairn) });
-  assert.equal(verifierScript(s3, opts(s3, [s1, s5])).ok, true);
-  assert.equal(verifierScript(s5, opts(s5, [s1, s3])).ok, true);
-  assert.match(verifierScript(s1, opts(s1, [s1])).raison, /reprise/); // copie conforme : rejetée
-});
-
-test("bibliothèque : un exemple à la matière douteuse est retiré des exemples réussis", () => {
-  const d = mkdtempSync(join(tmpdir(), "biblio-"));
-  const ecrire = (f, x) => { mkdirSync(join(d, f, ".."), { recursive: true }); writeFileSync(join(d, f), JSON.stringify(x)); };
-  ecrire("bibliotheque/patterns.json", [{ valeur: "x", exemples_reussis: [{ id: "1" }, { id: "2" }, { id: "3" }] }, { valeur: "y" }]);
-  ecrire("bibliotheque/gabarits.json", []);
-  ecrire("analyse/1.json", { duree_s: 30, matiere_douteuse: "inventée" });
-  ecrire("analyse/2.json", { duree_s: 30 });
-  assert.deepEqual(chargerBibliotheque(d).patterns.map((p) => p.exemples_reussis.map((e) => e.id)), [["2", "3"], []]);
+test("consignes : public et mots de compte.yaml, chiffres des références, mention d'accès seulement si demandée", () => {
+  const cible = { voix: { fr: { lecteur: "lecteur d'essais", scenes: [], mots: ["chapitre"], eviter: ["prise de notes"] } } };
+  const o = { script: ecrit, cible, cibleId: "lecteurs", refs: [{ mecanisme: "m", etabli: "e", limites: "l", chiffres: ["50 ans"] }], oral: "prise", langue: "fr", produit, marque: "Kairn", reglages, familles: ["question"], nombre: 2, dejaDites: ["déjà"], acces: null, phrasesAvant: [] };
+  assert.match(consigneAccroches(o), /lecteur d'essais[\s\S]*Ses mots : chapitre[\s\S]*CHIFFRES AUTORISÉS : 50 ans[\s\S]*« déjà »/);
+  assert.match(consigneCorps(o), /pas de lien, pas d'adresse/);
+  assert.match(consigneCorps({ ...o, acces: "lien dans la bio" }), /se termine par « lien dans la bio »/);
 });

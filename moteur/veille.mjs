@@ -14,7 +14,7 @@
 //             --transcription-max <usd> (part de Whisper dans ce plafond ; 0 = aucune vidéo transcrite)
 //             --minutes-max <n> (au-delà, les analyses restantes sont reportées et le rapport est écrit)
 //             --compte <nom> (compte par défaut de lib/projet.mjs ; tout compte qui a une veille.yaml)
-//   node veille.mjs scripts …        générateur de scripts (moteur, compte par défaut uniquement)
+//   node veille.mjs scripts …        scripts face caméra (lib/scripts-commande.mjs)
 //   node veille.mjs quotidien        ce qui est dû ce jour (sources/quotidien.mjs) ; options :
 //     --dry-run [--date AAAA-MM-JJ]  plan et coût, au besoin pour un autre jour
 //     --essai                        dry-run, un appel claude -p et un push à blanc : éprouve la tâche planifiée
@@ -59,11 +59,12 @@ const SOURCES = [metaAds, tiktok];
 
 const RACINE = dirname(fileURLToPath(import.meta.url));
 
-// Sous-commande « scripts » (phase 4, archive/2026-10/moteur-docs/phase-4-generateur.md) : générateur de lots de scripts.
-// Interceptée AVANT parseArgs (qui ne connaît que les options de la veille). Délègue au moteur.
+// Sous-commande « scripts » : scripts face caméra (lib/scripts-commande.mjs), tout par claude -p, 0 $.
+// Interceptée AVANT parseArgs (qui ne connaît que les options de la veille).
 if (process.argv[2] === "scripts") {
-  await lancerScripts(RACINE, process.argv.slice(3));
-  process.exit(process.exitCode ?? 0); // garde le code d'échec posé par lancerScripts
+  const { commandeScripts } = await import("./lib/scripts-commande.mjs");
+  try { await commandeScripts(process.argv.slice(3)); } catch (e) { console.error(e.message); process.exitCode = 1; }
+  await quitter(process.exitCode ?? 0);
 }
 
 // Sous-commande « quotidien » (PLAN-2026-12 §6.6, tâche 2.8) : découverte, comptes suivis, promotion, pubs Meta,
@@ -87,54 +88,6 @@ if (process.argv[2] === "point") {
   const { pointVeille } = await import("./sources/quotidien.mjs");
   for (const l of await pointVeille({ compte: v.compte, depuis: v.depuis })) console.log(l);
   await quitter(0);
-}
-
-async function lancerScripts(racineVeille, args) {
-  const { lireConfig, chargerCles } = await import("./lib/config-projet.mjs");
-  const { nomProjet, resoudreProjet } = await import("./lib/projet.mjs");
-  const { creerBudget, lireCumuls, journaliserCouts, usd } = await import("./lib/budget-projet.mjs");
-  const { executerGenerateur, marquerScript, regenererUnScript } = await import("./lib/generateur.mjs");
-  const projet = resoudreProjet(nomProjet(args));
-  // Le générateur (voix, affirmations autorisées, registre) n'existe que pour le compte par défaut.
-  if (projet.nom !== PROJET_DEFAUT) throw new Error(`le générateur de scripts n'existe que pour le compte ${PROJET_DEFAUT} (demandé : « ${projet.nom} »).`);
-  const config = lireConfig(projet.dir);
-  const cles = chargerCles(racineVeille);
-  const dataDir = projet.dataDir;
-  const projetDir = projet.dir;
-  const opt = (nom) => { const i = args.indexOf(nom); return i >= 0 ? args[i + 1] : null; };
-  const date = new Date().toISOString().slice(0, 10);
-  const plafond = config.pilote?.generateur?.plafondUsdParLot ?? 0.5;
-  const budget = creerBudget({ ...config.plafonds, usdParExecution: plafond }, lireCumuls(dataDir, date));
-
-  if (args.includes("--marquer")) {
-    const i = args.indexOf("--marquer");
-    const r = marquerScript(dataDir, args[i + 1], args[i + 2], args[i + 3]);
-    console.log(`Script ${r.id} → ${r.statut}${r.url ? ` (${r.url})` : ""}. Registre mis à jour.`);
-    return;
-  }
-  if (opt("--regenerer")) {
-    if (!cles.openrouter) { console.error("MOTEUR_OPENROUTER_API_KEY absente."); process.exitCode = 1; return; }
-    const res = await (await regenererUnScript({ dataDir, racineVeille, projetDir, config, cles, budget }))(opt("--regenerer"));
-    journaliserCouts(dataDir, { date, lignes: budget.lignes });
-    console.log(`Script ${res.id} régénéré → ${res.statut}. Lot réécrit : ${res.chemin}. Coût ${usd(budget.lignes.modeles)}.`);
-    return;
-  }
-
-  const dryRun = args.includes("--dry-run");
-  const r = await executerGenerateur({ dataDir, racineVeille, projetDir, config, cles, budget, dryRun, sousNiche: opt("--sous-niche"), forcePattern: opt("--pattern") });
-  if (dryRun) {
-    console.log(`Scripts (dry-run) — lot de ${r.lot.scripts.length} : catégories ${JSON.stringify(r.lot.repartition.parCategorie)}, sous-niches ${JSON.stringify(r.lot.repartition.parSousNiche)}.`);
-    for (const s of r.lot.scripts) console.log(`  ${s.sousNiche} · ${s.categorie} · « ${s.base.valeur} » → « ${s.sujet} » (${s.dureeS} s / ~${s.motsCible} mots, ${s.nouveaux} pattern(s) nouveau(x))`);
-    for (const n of r.lot.notes) console.log(`  ⚠️ ${n}`);
-    if (r.registreVide) console.log("  ⚠️ registre VIDE (aucun lot 1 trouvé sur disque) : ce lot est de fait le PREMIER ; aucun sujet exclu.");
-    console.log(`Dry-run : ~${usd(r.estimationUsd)} (${usd(r.estParScript)}/script, plafond dur ${usd(plafond)}). Aucun fichier écrit. Relance sans --dry-run pour générer.`);
-    return;
-  }
-  if (!cles.openrouter) { console.error("MOTEUR_OPENROUTER_API_KEY absente. Arrêt."); process.exitCode = 1; return; }
-  journaliserCouts(dataDir, { date, lignes: budget.lignes });
-  console.log(`Lot écrit : ${r.cheminMd} (+ registre donnees/banc/${projet.nom}/scripts/registre.json). À vérifier : ${r.aVerifier}.`);
-  console.log(`Coût réel : ${usd(budget.lignes.modeles)}. Journalisé.`);
-  console.log("\n**STOP.** Lot rendu — relis-le avant qu'il tourne.");
 }
 
 const { values: options } = parseArgs({
