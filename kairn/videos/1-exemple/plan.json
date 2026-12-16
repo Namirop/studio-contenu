@@ -1,0 +1,95 @@
+{
+  "lire": "Plan proposé par monter.mjs, à corriger à la main : la commande ne le réécrit jamais, et ne recalcule que les lignes changées. Mode d'emploi : docs/regles/montage.md",
+  "compte": "kairn",
+  "langue": "fr",
+  "da": "bleu-nuit",
+  "exemple": "« I'm rooting for you » veut dire « je te soutiens ».",
+  "contourFlou": true,
+  "effets": true,
+  "lignes": [
+    {
+      "ligne": 1,
+      "texte": "Arrête d'enregistrer tes TikToks.",
+      "cadrage": "normal",
+      "motCle": null,
+      "visuel": {
+        "type": "titre",
+        "mots": [
+          { "texte": "Arrête", "sur": "arrête" },
+          { "texte": "d'enregistrer", "sur": "d'enregistrer" },
+          { "texte": "tes TikToks", "sur": "tes", "accent": true }
+        ],
+        "icone": { "sur": "d'enregistrer" }
+      }
+    },
+    {
+      "ligne": 2,
+      "texte": "Enregistrer, ce n'est pas apprendre. C'est reporter.",
+      "cadrage": "serre",
+      "motCle": "reporter",
+      "visuel": null
+    },
+    {
+      "ligne": 3,
+      "texte": "Ce qui fait retenir, c'est de revoir l'info au bon moment. Pas de la stocker.",
+      "cadrage": "normal",
+      "motCle": "revoir",
+      "visuel": {
+        "type": "ecran-coupe",
+        "etapes": [
+          { "texte": "Tu vois l'info", "sur": "ce" },
+          { "texte": "Tu la revois à temps", "sur": "revoir" },
+          { "texte": "Tu la retiens", "sur": "moment" }
+        ]
+      }
+    },
+    {
+      "ligne": 4,
+      "texte": "Donc à la place, tu vas faire ça.",
+      "cadrage": "serre",
+      "motCle": null,
+      "visuel": null
+    },
+    {
+      "ligne": 5,
+      "texte": "Dès qu'un TikTok t'apprend un truc, tu colles l'idée dans Kairn. Une simple phrase suffit.",
+      "cadrage": "normal",
+      "motCle": "kairn",
+      "visuel": {
+        "type": "depot",
+        "sur": "colles",
+        "depose": "kairn",
+        "resultat": "une",
+        "bulle": { "sur": "t'apprend", "titre": "« I'm rooting for you »", "sous": "= je te soutiens" }
+      }
+    },
+    {
+      "ligne": 6,
+      "texte": "Kairn, il la transforme en questions, et il te les repose juste avant que tu l'oublies.",
+      "cadrage": "normal",
+      "motCle": "questions",
+      "visuel": { "type": "questions", "sur": "kairn", "transforme": "questions", "repose": "repose", "reponse": "avant" }
+    },
+    {
+      "ligne": 7,
+      "texte": "Tu réponds bien ? Il attend plus longtemps avant de revenir. Tu te plantes ? Il revient plus vite.",
+      "cadrage": "normal",
+      "motCle": "vite",
+      "visuel": { "type": "ligne-du-temps", "sur": "longtemps", "pres": "plantes" }
+    },
+    {
+      "ligne": 8,
+      "texte": "Cinq minutes par jour, et ce que t'as vu, tu le gardes.",
+      "cadrage": "normal",
+      "motCle": "gardes",
+      "visuel": { "type": "chronometre", "minutes": 5, "sur": "cinq", "jusque": "jour" }
+    },
+    {
+      "ligne": 9,
+      "texte": "Allez, je t'autorise un dernier enregistrement : cette vidéo. Mais cette fois-ci, reviens-y.",
+      "cadrage": "serre",
+      "motCle": "reviens-y",
+      "visuel": null
+    }
+  ]
+}

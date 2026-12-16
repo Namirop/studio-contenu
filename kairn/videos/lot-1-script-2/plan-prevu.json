@@ -1,0 +1,91 @@
+{
+  "lire": "Plan prévu avant le tournage, durées estimées. Au montage, plan.json est reproposé depuis la vraie prise ; seul « exemple » est repris d'ici.",
+  "compte": "kairn",
+  "langue": "fr",
+  "da": "bleu-nuit",
+  "exemple": "« I'm looking forward to it » veut dire « j'ai hâte » en anglais.",
+  "contourFlou": true,
+  "effets": true,
+  "lignes": [
+    {
+      "ligne": 1,
+      "texte": "Tu apprends des mots en anglais et deux jours après, ils ont disparu ?",
+      "cadrage": "normal",
+      "motCle": "disparu",
+      "visuel": {
+        "type": "titre",
+        "mots": [
+          { "texte": "Tu apprends", "sur": "tu" },
+          { "texte": "des mots", "sur": "des" },
+          { "texte": "en anglais", "sur": "en" },
+          { "texte": "et deux jours", "sur": "et" },
+          { "texte": "après", "sur": "après", "accent": true }
+        ]
+      }
+    },
+    {
+      "ligne": 2,
+      "texte": "C'est pas ta mémoire le problème. C'est que tu fais ces 3 erreurs.",
+      "cadrage": "serre",
+      "motCle": "erreurs",
+      "visuel": null
+    },
+    {
+      "ligne": 3,
+      "texte": "Erreur numéro 1 : tu relis ta liste au lieu de te tester.",
+      "cadrage": "normal",
+      "motCle": "tester",
+      "visuel": null
+    },
+    {
+      "ligne": 4,
+      "texte": "Relire, c'est reconnaître. Se tester, c'est retenir.",
+      "cadrage": "serre",
+      "motCle": "retenir",
+      "visuel": null
+    },
+    {
+      "ligne": 5,
+      "texte": "Erreur numéro 2 : tu révises tout le même jour.",
+      "cadrage": "normal",
+      "motCle": "jour",
+      "visuel": null
+    },
+    {
+      "ligne": 6,
+      "texte": "Ton cerveau garde ce qu'il revoit plusieurs fois, espacé dans le temps.",
+      "cadrage": "serre",
+      "motCle": "temps",
+      "visuel": null
+    },
+    {
+      "ligne": 7,
+      "texte": "Erreur numéro 3 : tu t'arrêtes quand tu sais.",
+      "cadrage": "normal",
+      "motCle": "sais",
+      "visuel": null
+    },
+    {
+      "ligne": 8,
+      "texte": "Le jour où tu sais, c'est justement là qu'il faut le revoir une dernière fois, quelques jours plus tard.",
+      "cadrage": "serre",
+      "motCle": "tard",
+      "visuel": null
+    },
+    {
+      "ligne": 9,
+      "texte": "Moi, je colle ce que j'apprends dans Kairn, et il me repose les questions au moment où je suis sur le point d'oublier.",
+      "cadrage": "normal",
+      "motCle": "kairn",
+      "visuel": { "type": "questions", "sur": "colle", "transforme": "repose", "repose": "je#2", "reponse": "d'oublier" }
+    },
+    { "ligne": 10, "texte": "Lien dans la bio.", "cadrage": "serre", "motCle": "bio", "visuel": null },
+    {
+      "ligne": 11,
+      "texte": "Et toi, c'est laquelle des trois que tu fais ? Dis-moi en commentaire.",
+      "cadrage": "normal",
+      "motCle": "commentaire",
+      "visuel": null
+    }
+  ]
+}

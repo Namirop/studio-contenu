@@ -1,0 +1,1020 @@
+{
+ "source": "rush/video.mp4",
+ "fps": 30,
+ "genereLe": "2026-12-16T18:07:26.226Z",
+ "regle": "dernière prise complète et fluide de chaque ligne",
+ "lignes": [
+  {
+   "numero": 1,
+   "script": "Arrête d'enregistrer tes TikToks.",
+   "texte": "Arrête d'enregistrer tes TikToks.",
+   "mots": [
+    {
+     "mot": "Arrête",
+     "debut": 1.78,
+     "fin": 2.24,
+     "source": "script"
+    },
+    {
+     "mot": "d'enregistrer",
+     "debut": 2.24,
+     "fin": 3.08,
+     "source": "script"
+    },
+    {
+     "mot": "tes",
+     "debut": 3.08,
+     "fin": 3.5,
+     "source": "script"
+    },
+    {
+     "mot": "TikToks.",
+     "debut": 3.5,
+     "fin": 6.28,
+     "source": "script"
+    }
+   ],
+   "prise": {
+    "numero": 1,
+    "sur": 1,
+    "debut": 1.8,
+    "fin": 4.24,
+    "motif": "dernière prise complète et fluide"
+   },
+   "segments": [
+    {
+     "debut": 1.8,
+     "fin": 4.24
+    }
+   ],
+   "coupes": [],
+   "ecartees": []
+  },
+  {
+   "numero": 2,
+   "script": "Enregistrer, c'est pas apprendre. C'est reporter.",
+   "texte": "Enregistrer, ce n'est pas apprendre. C'est reporter.",
+   "mots": [
+    {
+     "mot": "Enregistrer,",
+     "debut": 6.28,
+     "fin": 6.86,
+     "source": "script"
+    },
+    {
+     "mot": "ce",
+     "debut": 6.86,
+     "fin": 7.18,
+     "source": "dit"
+    },
+    {
+     "mot": "n'est",
+     "debut": 7.18,
+     "fin": 7.3,
+     "source": "dit"
+    },
+    {
+     "mot": "pas",
+     "debut": 7.3,
+     "fin": 7.5,
+     "source": "script"
+    },
+    {
+     "mot": "apprendre.",
+     "debut": 7.5,
+     "fin": 8.24,
+     "source": "script"
+    },
+    {
+     "mot": "C'est",
+     "debut": 8.24,
+     "fin": 8.32,
+     "source": "script"
+    },
+    {
+     "mot": "reporter.",
+     "debut": 8.32,
+     "fin": 9.24,
+     "source": "script"
+    }
+   ],
+   "prise": {
+    "numero": 1,
+    "sur": 1,
+    "debut": 6.23,
+    "fin": 8.96,
+    "motif": "dernière prise complète et fluide"
+   },
+   "segments": [
+    {
+     "debut": 6.23,
+     "fin": 8.96
+    }
+   ],
+   "coupes": [],
+   "ecartees": []
+  },
+  {
+   "numero": 3,
+   "script": "Ce qui fait retenir, c'est de revoir l'info au bon moment. Pas de la stocker.",
+   "texte": "Ce qui fait retenir, c'est de revoir l'info au bon moment. Pas de la stocker.",
+   "mots": [
+    {
+     "mot": "Ce",
+     "debut": 15.08,
+     "fin": 15.18,
+     "source": "script"
+    },
+    {
+     "mot": "qui",
+     "debut": 15.18,
+     "fin": 15.28,
+     "source": "script"
+    },
+    {
+     "mot": "fait",
+     "debut": 15.28,
+     "fin": 15.48,
+     "source": "script"
+    },
+    {
+     "mot": "retenir,",
+     "debut": 15.48,
+     "fin": 16.02,
+     "source": "script"
+    },
+    {
+     "mot": "c'est",
+     "debut": 16.02,
+     "fin": 16.06,
+     "source": "script"
+    },
+    {
+     "mot": "de",
+     "debut": 16.06,
+     "fin": 16.2,
+     "source": "script"
+    },
+    {
+     "mot": "revoir",
+     "debut": 16.2,
+     "fin": 16.36,
+     "source": "script"
+    },
+    {
+     "mot": "l'info",
+     "debut": 16.36,
+     "fin": 16.78,
+     "source": "script"
+    },
+    {
+     "mot": "au",
+     "debut": 16.78,
+     "fin": 17.02,
+     "source": "script"
+    },
+    {
+     "mot": "bon",
+     "debut": 16.24,
+     "fin": 17.26,
+     "source": "script"
+    },
+    {
+     "mot": "moment.",
+     "debut": 17.26,
+     "fin": 18,
+     "source": "script"
+    },
+    {
+     "mot": "Pas",
+     "debut": 18,
+     "fin": 18.12,
+     "source": "script"
+    },
+    {
+     "mot": "de",
+     "debut": 18.12,
+     "fin": 18.24,
+     "source": "script"
+    },
+    {
+     "mot": "la",
+     "debut": 18.24,
+     "fin": 18.34,
+     "source": "script"
+    },
+    {
+     "mot": "stocker.",
+     "debut": 18.34,
+     "fin": 21.02,
+     "source": "script"
+    }
+   ],
+   "prise": {
+    "numero": 2,
+    "sur": 2,
+    "debut": 15.05,
+    "fin": 18.87,
+    "motif": "dernière prise complète et fluide"
+   },
+   "segments": [
+    {
+     "debut": 15.05,
+     "fin": 17.72
+    },
+    {
+     "debut": 17.96,
+     "fin": 18.87
+    }
+   ],
+   "coupes": [
+    {
+     "debut": 17.72,
+     "fin": 17.96,
+     "duree": 0.24
+    }
+   ],
+   "ecartees": [
+    {
+     "numero": 1,
+     "debut": 11.73,
+     "fin": 13.71,
+     "texte": "Ce qui fait retenir, c'est de voir l'info.",
+     "raison": "incomplète (53 % du texte)"
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "script": "Donc à la place, tu fais ça.",
+   "texte": "Donc à la place, tu vas faire ça.",
+   "mots": [
+    {
+     "mot": "Donc",
+     "debut": 21.02,
+     "fin": 21.2,
+     "source": "script"
+    },
+    {
+     "mot": "à",
+     "debut": 21.2,
+     "fin": 21.36,
+     "source": "script"
+    },
+    {
+     "mot": "la",
+     "debut": 21.36,
+     "fin": 21.48,
+     "source": "script"
+    },
+    {
+     "mot": "place,",
+     "debut": 21.48,
+     "fin": 21.86,
+     "source": "script"
+    },
+    {
+     "mot": "tu",
+     "debut": 21.86,
+     "fin": 22.1,
+     "source": "script"
+    },
+    {
+     "mot": "vas",
+     "debut": 22.1,
+     "fin": 22.2,
+     "source": "dit"
+    },
+    {
+     "mot": "faire",
+     "debut": 22.2,
+     "fin": 22.36,
+     "source": "dit"
+    },
+    {
+     "mot": "ça.",
+     "debut": 22.36,
+     "fin": 22.58,
+     "source": "script"
+    }
+   ],
+   "prise": {
+    "numero": 1,
+    "sur": 1,
+    "debut": 20.95,
+    "fin": 22.74,
+    "motif": "dernière prise complète et fluide"
+   },
+   "segments": [
+    {
+     "debut": 20.95,
+     "fin": 22.74
+    }
+   ],
+   "coupes": [],
+   "ecartees": []
+  },
+  {
+   "numero": 5,
+   "script": "Dès qu'un TikTok t'apprend un truc, tu colles l'idée dans Kairn. Une phrase suffit.",
+   "texte": "Dès qu'un TikTok t'apprend un truc, tu colles l'idée dans Kairn. Une simple phrase suffit.",
+   "mots": [
+    {
+     "mot": "Dès",
+     "debut": 26.98,
+     "fin": 27.14,
+     "source": "script"
+    },
+    {
+     "mot": "qu'un",
+     "debut": 27.14,
+     "fin": 27.32,
+     "source": "script"
+    },
+    {
+     "mot": "TikTok",
+     "debut": 27.32,
+     "fin": 27.5,
+     "source": "script"
+    },
+    {
+     "mot": "t'apprend",
+     "debut": 27.5,
+     "fin": 27.86,
+     "source": "script"
+    },
+    {
+     "mot": "un",
+     "debut": 27.86,
+     "fin": 28.02,
+     "source": "script"
+    },
+    {
+     "mot": "truc,",
+     "debut": 28.02,
+     "fin": 28.52,
+     "source": "script"
+    },
+    {
+     "mot": "tu",
+     "debut": 28.52,
+     "fin": 28.62,
+     "source": "script"
+    },
+    {
+     "mot": "colles",
+     "debut": 28.62,
+     "fin": 28.98,
+     "source": "script"
+    },
+    {
+     "mot": "l'idée",
+     "debut": 28.98,
+     "fin": 29.26,
+     "source": "script"
+    },
+    {
+     "mot": "dans",
+     "debut": 29.26,
+     "fin": 29.54,
+     "source": "script"
+    },
+    {
+     "mot": "Kairn.",
+     "debut": 29.54,
+     "fin": 29.92,
+     "source": "correction"
+    },
+    {
+     "mot": "Une",
+     "debut": 29.92,
+     "fin": 30.18,
+     "source": "script"
+    },
+    {
+     "mot": "simple",
+     "debut": 30.18,
+     "fin": 30.54,
+     "source": "dit"
+    },
+    {
+     "mot": "phrase",
+     "debut": 30.54,
+     "fin": 30.8,
+     "source": "script"
+    },
+    {
+     "mot": "suffit.",
+     "debut": 30.8,
+     "fin": 31.74,
+     "source": "script"
+    }
+   ],
+   "prise": {
+    "numero": 1,
+    "sur": 1,
+    "debut": 26.84,
+    "fin": 31.42,
+    "motif": "dernière prise complète et fluide"
+   },
+   "segments": [
+    {
+     "debut": 26.84,
+     "fin": 31.42
+    }
+   ],
+   "coupes": [],
+   "ecartees": []
+  },
+  {
+   "numero": 6,
+   "script": "Kairn la transforme en questions, et il te les repose juste avant que tu l'oublies.",
+   "texte": "Kairn, il la transforme en questions, et il te les repose juste avant que tu l'oublies.",
+   "mots": [
+    {
+     "mot": "Kairn,",
+     "debut": 48.74,
+     "fin": 49.34,
+     "source": "correction"
+    },
+    {
+     "mot": "il",
+     "debut": 49.34,
+     "fin": 49.36,
+     "source": "dit"
+    },
+    {
+     "mot": "la",
+     "debut": 49.36,
+     "fin": 49.42,
+     "source": "script"
+    },
+    {
+     "mot": "transforme",
+     "debut": 49.42,
+     "fin": 49.82,
+     "source": "script"
+    },
+    {
+     "mot": "en",
+     "debut": 49.82,
+     "fin": 49.94,
+     "source": "script"
+    },
+    {
+     "mot": "questions,",
+     "debut": 49.94,
+     "fin": 50.26,
+     "source": "script"
+    },
+    {
+     "mot": "et",
+     "debut": 50.26,
+     "fin": 50.82,
+     "source": "script"
+    },
+    {
+     "mot": "il",
+     "debut": 50.82,
+     "fin": 50.92,
+     "source": "script"
+    },
+    {
+     "mot": "te",
+     "debut": 50.92,
+     "fin": 51.02,
+     "source": "script"
+    },
+    {
+     "mot": "les",
+     "debut": 51.02,
+     "fin": 51.1,
+     "source": "script"
+    },
+    {
+     "mot": "repose",
+     "debut": 51.1,
+     "fin": 51.5,
+     "source": "script"
+    },
+    {
+     "mot": "juste",
+     "debut": 51.5,
+     "fin": 51.9,
+     "source": "script"
+    },
+    {
+     "mot": "avant",
+     "debut": 51.9,
+     "fin": 52.14,
+     "source": "script"
+    },
+    {
+     "mot": "que",
+     "debut": 52.14,
+     "fin": 52.22,
+     "source": "script"
+    },
+    {
+     "mot": "tu",
+     "debut": 52.22,
+     "fin": 52.36,
+     "source": "script"
+    },
+    {
+     "mot": "l'oublies.",
+     "debut": 52.36,
+     "fin": 52.58,
+     "source": "script"
+    }
+   ],
+   "prise": {
+    "numero": 2,
+    "sur": 3,
+    "debut": 48.7,
+    "fin": 52.79,
+    "motif": "dernière prise complète et fluide"
+   },
+   "segments": [
+    {
+     "debut": 48.7,
+     "fin": 50.51
+    },
+    {
+     "debut": 50.7,
+     "fin": 52.79
+    }
+   ],
+   "coupes": [
+    {
+     "debut": 50.51,
+     "fin": 50.7,
+     "duree": 0.19
+    }
+   ],
+   "ecartees": [
+    {
+     "numero": 1,
+     "debut": 35.38,
+     "fin": 45.11,
+     "texte": "la transforme en question et il te les repose juste avant que tu l'oublies.",
+     "raison": "hésitation de 3.5 s au milieu, 0:37.66"
+    },
+    {
+     "numero": 3,
+     "debut": 56.14,
+     "fin": 62.49,
+     "texte": "Kern, il la transforme en question et il te les repose juste avant que tu l'oublies",
+     "raison": "hésitation de 1.7 s en plusieurs pauses, à partir de 0:57.28"
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "script": "Tu réponds bien ? Il attend plus longtemps avant de revenir. Tu te plantes ? Il revient plus vite.",
+   "texte": "Tu réponds bien ? Il attend plus longtemps avant de revenir. Tu te plantes ? Il revient plus vite.",
+   "mots": [
+    {
+     "mot": "Tu",
+     "debut": 68.82,
+     "fin": 68.9,
+     "source": "script"
+    },
+    {
+     "mot": "réponds",
+     "debut": 68.9,
+     "fin": 69.14,
+     "source": "script"
+    },
+    {
+     "mot": "bien ?",
+     "debut": 69.14,
+     "fin": 69.82,
+     "source": "script"
+    },
+    {
+     "mot": "Il",
+     "debut": 69.82,
+     "fin": 69.92,
+     "source": "script"
+    },
+    {
+     "mot": "attend",
+     "debut": 69.92,
+     "fin": 70.14,
+     "source": "script"
+    },
+    {
+     "mot": "plus",
+     "debut": 70.14,
+     "fin": 70.3,
+     "source": "script"
+    },
+    {
+     "mot": "longtemps",
+     "debut": 70.3,
+     "fin": 70.54,
+     "source": "script"
+    },
+    {
+     "mot": "avant",
+     "debut": 70.54,
+     "fin": 70.68,
+     "source": "script"
+    },
+    {
+     "mot": "de",
+     "debut": 70.68,
+     "fin": 70.76,
+     "source": "script"
+    },
+    {
+     "mot": "revenir.",
+     "debut": 70.76,
+     "fin": 71.38,
+     "source": "script"
+    },
+    {
+     "mot": "Tu",
+     "debut": 71.38,
+     "fin": 71.48,
+     "source": "script"
+    },
+    {
+     "mot": "te",
+     "debut": 71.48,
+     "fin": 71.62,
+     "source": "script"
+    },
+    {
+     "mot": "plantes ?",
+     "debut": 71.62,
+     "fin": 72.3,
+     "source": "script"
+    },
+    {
+     "mot": "Il",
+     "debut": 72.3,
+     "fin": 72.42,
+     "source": "script"
+    },
+    {
+     "mot": "revient",
+     "debut": 72.42,
+     "fin": 72.58,
+     "source": "script"
+    },
+    {
+     "mot": "plus",
+     "debut": 72.58,
+     "fin": 72.76,
+     "source": "script"
+    },
+    {
+     "mot": "vite.",
+     "debut": 72.76,
+     "fin": 72.96,
+     "source": "script"
+    }
+   ],
+   "prise": {
+    "numero": 1,
+    "sur": 1,
+    "debut": 68.78,
+    "fin": 73.2,
+    "motif": "dernière prise complète et fluide"
+   },
+   "segments": [
+    {
+     "debut": 68.78,
+     "fin": 71.18
+    },
+    {
+     "debut": 71.33,
+     "fin": 72.03
+    },
+    {
+     "debut": 72.24,
+     "fin": 73.2
+    }
+   ],
+   "coupes": [
+    {
+     "debut": 71.18,
+     "fin": 71.33,
+     "duree": 0.15
+    },
+    {
+     "debut": 72.03,
+     "fin": 72.24,
+     "duree": 0.21
+    }
+   ],
+   "ecartees": []
+  },
+  {
+   "numero": 8,
+   "script": "Cinq minutes par jour, et ce que t'as vu, tu le gardes.",
+   "texte": "Cinq minutes par jour, et ce que t'as vu, tu le gardes.",
+   "mots": [
+    {
+     "mot": "Cinq",
+     "debut": 76.1,
+     "fin": 76.36,
+     "source": "script"
+    },
+    {
+     "mot": "minutes",
+     "debut": 76.36,
+     "fin": 76.66,
+     "source": "script"
+    },
+    {
+     "mot": "par",
+     "debut": 76.66,
+     "fin": 76.9,
+     "source": "script"
+    },
+    {
+     "mot": "jour,",
+     "debut": 76.9,
+     "fin": 77.64,
+     "source": "script"
+    },
+    {
+     "mot": "et",
+     "debut": 77.64,
+     "fin": 77.72,
+     "source": "script"
+    },
+    {
+     "mot": "ce",
+     "debut": 77.72,
+     "fin": 77.76,
+     "source": "script"
+    },
+    {
+     "mot": "que",
+     "debut": 77.76,
+     "fin": 77.88,
+     "source": "script"
+    },
+    {
+     "mot": "t'as",
+     "debut": 77.88,
+     "fin": 78.04,
+     "source": "script"
+    },
+    {
+     "mot": "vu,",
+     "debut": 78.04,
+     "fin": 78.52,
+     "source": "script"
+    },
+    {
+     "mot": "tu",
+     "debut": 78.52,
+     "fin": 78.62,
+     "source": "script"
+    },
+    {
+     "mot": "le",
+     "debut": 78.62,
+     "fin": 78.76,
+     "source": "script"
+    },
+    {
+     "mot": "gardes.",
+     "debut": 78.76,
+     "fin": 79,
+     "source": "script"
+    }
+   ],
+   "prise": {
+    "numero": 1,
+    "sur": 1,
+    "debut": 75.93,
+    "fin": 79.2,
+    "motif": "dernière prise complète et fluide"
+   },
+   "segments": [
+    {
+     "debut": 75.93,
+     "fin": 77.33
+    },
+    {
+     "debut": 77.54,
+     "fin": 79.2
+    }
+   ],
+   "coupes": [
+    {
+     "debut": 77.33,
+     "fin": 77.54,
+     "duree": 0.21
+    }
+   ],
+   "ecartees": []
+  },
+  {
+   "numero": 9,
+   "script": "Allez, je t'autorise un dernier enregistrement : celui-là. Mais cette fois, reviens-y.",
+   "texte": "Allez, je t'autorise un dernier enregistrement : cette vidéo. Mais cette fois-ci, reviens-y.",
+   "mots": [
+    {
+     "mot": "Allez,",
+     "debut": 81.82,
+     "fin": 82.26,
+     "source": "script"
+    },
+    {
+     "mot": "je",
+     "debut": 82.26,
+     "fin": 82.38,
+     "source": "script"
+    },
+    {
+     "mot": "t'autorise",
+     "debut": 82.38,
+     "fin": 82.76,
+     "source": "script"
+    },
+    {
+     "mot": "un",
+     "debut": 82.76,
+     "fin": 82.9,
+     "source": "script"
+    },
+    {
+     "mot": "dernier",
+     "debut": 82.9,
+     "fin": 83.42,
+     "source": "script"
+    },
+    {
+     "mot": "enregistrement :",
+     "debut": 83.42,
+     "fin": 84.66,
+     "source": "script"
+    },
+    {
+     "mot": "cette",
+     "debut": 84.66,
+     "fin": 84.76,
+     "source": "dit"
+    },
+    {
+     "mot": "vidéo.",
+     "debut": 84.76,
+     "fin": 85.52,
+     "source": "dit"
+    },
+    {
+     "mot": "Mais",
+     "debut": 85.64,
+     "fin": 85.76,
+     "source": "script"
+    },
+    {
+     "mot": "cette",
+     "debut": 85.76,
+     "fin": 85.94,
+     "source": "script"
+    },
+    {
+     "mot": "fois-ci,",
+     "debut": 85.94,
+     "fin": 86.8,
+     "source": "dit"
+    },
+    {
+     "mot": "reviens-y.",
+     "debut": 86.8,
+     "fin": 87.08,
+     "source": "script"
+    }
+   ],
+   "prise": {
+    "numero": 1,
+    "sur": 1,
+    "debut": 81.76,
+    "fin": 87.53,
+    "motif": "aucune prise à la fois complète et fluide : dernière complète"
+   },
+   "segments": [
+    {
+     "debut": 81.76,
+     "fin": 84.28
+    },
+    {
+     "debut": 84.49,
+     "fin": 85.21
+    },
+    {
+     "debut": 85.57,
+     "fin": 87.53
+    }
+   ],
+   "coupes": [
+    {
+     "debut": 84.28,
+     "fin": 84.49,
+     "duree": 0.21
+    },
+    {
+     "debut": 85.21,
+     "fin": 85.57,
+     "duree": 0.36
+    }
+   ],
+   "ecartees": []
+  }
+ ],
+ "sequence": [
+  {
+   "ligne": 1,
+   "debut": 1.8,
+   "fin": 4.24
+  },
+  {
+   "ligne": 2,
+   "debut": 6.23,
+   "fin": 8.96
+  },
+  {
+   "ligne": 3,
+   "debut": 15.05,
+   "fin": 17.72
+  },
+  {
+   "ligne": 3,
+   "debut": 17.96,
+   "fin": 18.87
+  },
+  {
+   "ligne": 4,
+   "debut": 20.95,
+   "fin": 22.74
+  },
+  {
+   "ligne": 5,
+   "debut": 26.84,
+   "fin": 31.42
+  },
+  {
+   "ligne": 6,
+   "debut": 48.7,
+   "fin": 50.51
+  },
+  {
+   "ligne": 6,
+   "debut": 50.7,
+   "fin": 52.79
+  },
+  {
+   "ligne": 7,
+   "debut": 68.78,
+   "fin": 71.18
+  },
+  {
+   "ligne": 7,
+   "debut": 71.33,
+   "fin": 72.03
+  },
+  {
+   "ligne": 7,
+   "debut": 72.24,
+   "fin": 73.2
+  },
+  {
+   "ligne": 8,
+   "debut": 75.93,
+   "fin": 77.33
+  },
+  {
+   "ligne": 8,
+   "debut": 77.54,
+   "fin": 79.2
+  },
+  {
+   "ligne": 9,
+   "debut": 81.76,
+   "fin": 84.28
+  },
+  {
+   "ligne": 9,
+   "debut": 84.49,
+   "fin": 85.21
+  },
+  {
+   "ligne": 9,
+   "debut": 85.57,
+   "fin": 87.53
+  }
+ ],
+ "manquantes": [],
+ "reserves": [
+  "ligne 9 : aucune prise fluide, la dernière complète est gardée"
+ ],
+ "dureeMontee": 31.34
+}
