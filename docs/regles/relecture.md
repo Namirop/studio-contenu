@@ -28,6 +28,7 @@ de la cible reste dans la fiche (`raison_cible`, `cible_par`).
 Règles de fond de la consigne :
 
 - une vidéo se range selon son public et son sujet, jamais selon son intérêt ;
+- garder une vidéo en trop est moins grave qu'en perdre une bonne : dans le doute, le tri garde ;
 - un appel à l'action (« enregistre », « abonne-toi ») n'est jamais le sujet ;
 - une consigne ne cite ni un créateur, ni une vidéo. Chaque définition tient sous `longueur_max` : corriger ou retirer
   une phrase passe avant en ajouter une.
@@ -51,7 +52,7 @@ disque, mais sort des index, des comptes par cible, des séries, de la pérennit
 
 ```bash
 npm run savoir:juger -- ok 2=culture-g 5=aucune?     # réponse au contrôle de la semaine ; ? : cas limite
-npm run savoir:juger -- <id>=memoire                 # n'importe quelle fiche
+npm run savoir:juger -- <id>=memoire                 # n'importe quelle fiche, ou un cas déjà jugé sans fiche
 npm run savoir:annuler -- <id>                       # défait le dernier changement de cible
 npm run savoir:regle -- <règle> oui                  # ou non ; sans argument, liste les règles
 npm run savoir:etape -- 2                            # ou 1 ; sans argument, dit où on en est

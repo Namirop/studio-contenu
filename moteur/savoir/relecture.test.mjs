@@ -13,7 +13,7 @@ import { comparer, demandeRegles, ecrireConsigne, ecrireRegles, erreursAExplique
 import { ajusterEtape, bilanAutonomie, lireEtat } from "./autonomie.mjs";
 import { accordAvis, donnerAvis } from "./avis-comptes.mjs";
 import { relectureDue, rendreRelecture, texteTaux } from "./bilan-relecture.mjs";
-import { contenuDeCas, convient, lireAvis, lireCas, poserCas } from "./cas-juges.mjs";
+import { contenuDeCas, convient, ecrireCas, lireAvis, lireCas, poserCas, reconstruire } from "./cas-juges.mjs";
 import { verifier } from "./check.mjs";
 import { choisirControle, reponsesControle, taux } from "./controle.mjs";
 import { annuler, juger, lireReponse, lireReponses } from "./corriger.mjs";
@@ -156,6 +156,18 @@ test("Romain prime : sa cible range la fiche, n'est plus relue ni remplacée au 
   juger(j("pas-memoire"), a.options);
   assert.match(a.fiche("1").donnees.a_verifier, /Romain : pas memoire/);
   a.sain();
+});
+
+test("Romain revient sur un cas du banc sans fiche : journal et registre changent, et le registre refait le retrouve", () => {
+  const a = atelier(["1"]);
+  const banc = [{ ...casTest("9", "aucune"), lien: "https://www.tiktok.com/@c/video/9" }];
+  ecrireCas(banc, "kairn", a.fichiers.cas);
+  assert.deepEqual(juger([{ id: "9", jugement: lireReponse("culture-g", connues), origine: "commande" }], { ...a.options, raison: "vulgarisation" }), [{ id: "9", de: "aucune", vers: "culture-g" }]);
+  const [cas] = lireCas("kairn", a.fichiers.cas);
+  assert.deepEqual([cas.cible, cas.raison, cas.contenu.texte], ["culture-g", "vulgarisation", "légende 9"]);
+  const refait = reconstruire("kairn", { fiches: listerFiches(a.racine), ...a.options.dossiers, journal: lireJournal("kairn", a.fichiers.journal), banc });
+  assert.deepEqual(refait.map((c) => [c.id, c.cible, c.lien]), [["9", "culture-g", banc[0].lien]]);
+  assert.throws(() => juger([{ id: "8", jugement: lireReponse("aucune", connues), origine: "commande" }], a.options), /aucune fiche ni cas jugé 8/);
 });
 
 test("contrôle : à vérifier puis cibles rares d'abord, cinq au moins au hasard parmi les jamais jugées, sans relecteur", () => {

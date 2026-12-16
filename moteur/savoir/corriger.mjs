@@ -7,7 +7,8 @@
 //   npm run savoir:juger -- 7560731954727980310=culture-g --raison "capitales"     n'importe quelle fiche
 //   npm run savoir:annuler -- 7560731954727980310                      défait le dernier changement de cible
 //
-// Un numéro est celui du dernier contrôle, un id long celui d'une fiche. « ok » : toutes les autres du contrôle sont
+// Un numéro est celui du dernier contrôle, un id long celui d'une fiche, ou d'un cas du registre sans fiche (vidéo jugée
+// sur le banc) : seul son jugement change alors. « ok » : toutes les autres du contrôle sont
 // bien rangées. Une réponse : une cible ou « aucune » ; `a/b` : a, mais b se défend ; `?` à la fin : cas limite, il ne
 // compte pas comme une erreur nette ; `pas-a` : ailleurs qu'en a, sans dire où.
 
@@ -65,6 +66,18 @@ export function lireReponses(mots, { controle, connues }) {
   return [...reponses.values()];
 }
 
+/** Change le jugement d'un cas du registre qui n'a pas de fiche : journal et registre. Rend { id, de, vers }. */
+function rejuger({ id, jugement, origine }, { compte, raison, fichiers, le, issue }) {
+  const cas = lireCas(compte, fichiers.cas);
+  const avant = cas.find((c) => c.id === id);
+  if (!avant) throw new Error(`aucune fiche ni cas jugé ${id}`);
+  const vers = jugement.cible ?? avant.cible ?? AUCUNE;
+  const de = avant.cible ?? vers;
+  noterRelecture({ le, id, par: ROMAIN, origine, issue, de, vers, raison, jugement }, compte, fichiers.journal);
+  ecrireCas(poserCas(cas, { ...avant, ...jugement, raison, par: ROMAIN, le: le.slice(0, 10), origine }), compte, fichiers.cas);
+  return { id, de, vers };
+}
+
 /** Applique des décisions de Romain : fiches, journal, registre, index. Rend [{ id, de, vers }]. */
 export function juger(reponses, { compte = "kairn", raison = null, racine = SAVOIR, dossiers = { dossierMatieres: DOSSIER_MATIERES, dataDir: cheminsBanc(compte).dataDir }, fichiers = fichiersRelecture(compte), maintenant = new Date(), issue = "jugee" } = {}) {
   const le = maintenant.toISOString();
@@ -72,7 +85,7 @@ export function juger(reponses, { compte = "kairn", raison = null, racine = SAVO
   for (const { id, jugement, origine } of reponses) {
     // Relues à chaque tour : ranger une fiche peut en avoir déplacé d'autres.
     const fiche = listerFiches(racine).find((f) => f.donnees.type === "contenu" && court(f.donnees.id) === id);
-    if (!fiche) throw new Error(`aucune fiche ${id}`);
+    if (!fiche) { faits.push(rejuger({ id, jugement, origine }, { compte, raison, fichiers, le, issue })); continue; }
     const d = fiche.donnees;
     const de = cibleCourante(d);
     const bonne = convient(jugement, de);

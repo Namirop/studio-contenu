@@ -100,9 +100,10 @@ export function reconstruire(compte = "kairn", { fiches = listerFiches(), dossie
   let liste = banc.map((c) => ({ ...c, contenu: contenu(c.id) ?? c.contenu }));
   for (const l of journal.filter((x) => x.jugement)) {
     const d = parId.get(l.id);
-    const garde = contenu(l.id) ?? liste.find((c) => c.id === l.id)?.contenu;
+    const deja = liste.find((c) => c.id === l.id);
+    const garde = contenu(l.id) ?? deja?.contenu;
     if (!garde) continue;
-    liste = poserCas(liste, { id: l.id, lien: d?.url ?? null, createur: d?.createur ?? liste.find((c) => c.id === l.id).createur, ...l.jugement, raison: l.raison ?? null, par: l.par, le: l.le.slice(0, 10), origine: l.origine, contenu: garde });
+    liste = poserCas(liste, { id: l.id, lien: d?.url ?? deja?.lien ?? null, createur: d?.createur ?? deja.createur, ...l.jugement, raison: l.raison ?? null, par: l.par, le: l.le.slice(0, 10), origine: l.origine, contenu: garde });
   }
   return liste.map((c) => SchemaCas.parse(c));
 }
