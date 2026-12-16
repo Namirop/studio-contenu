@@ -66,7 +66,7 @@ test("commit des fiches : resté local, il part au passage suivant ; un commit a
   assert.equal(git(a, "log", "--format=%s", "-1", "origin/main"), "chore(savoir): fiches du passage du 2026-12-15");
   writeFileSync(join(a, "autre.txt"), "9\n"); git(a, "commit", "-q", "-am", "chore(savoir): fiches du passage du 2026-12-16");
   fiche(a, "g.md");
-  assert.match(commit(a).erreur, /touchent autre chose que savoir\/, les rapports et les relevés \(autre\.txt\)/);
+  assert.match(commit(a).erreur, /touchent autre chose que savoir\/, les rapports, les relevés et la relecture \(autre\.txt\)/);
 });
 
 test("commit du passage : le rapport daté des pubs part avec les fiches, seul s'il le faut ; un autre fichier du dossier reste", () => {
@@ -111,7 +111,7 @@ test("commit des fiches : conflit annulé, rien de forcé ; branche, index et co
   fiche(a, "h.md");
   assert.match(commit(a, { verifierSavoir: () => [{ fichier: "h.md", ecart: "vide" }] }).erreur, /savoir:check signale 1 écart/);
   writeFileSync(join(a, "autre.txt"), "2\n"); git(a, "add", "autre.txt");
-  assert.match(commit(a).erreur, /hors de savoir\/, des rapports et des relevés sont déjà indexés \(autre\.txt\)/);
+  assert.match(commit(a).erreur, /hors de savoir\/, des rapports, des relevés et de la relecture sont déjà indexés \(autre\.txt\)/);
   git(a, "checkout", "-q", "-b", "essai");
   assert.match(commit(a).erreur, /sur la branche « essai »/);
 });

@@ -44,11 +44,14 @@ export function deplacerContenu(chemin, cible, racine = SAVOIR) {
   return nouveau;
 }
 
-/** Marque une fiche « matière douteuse », sans toucher à son corps. */
-export function marquerDouteuse(chemin, motif) {
+/** Pose des champs dans le frontmatter d'une fiche, sans toucher à son corps ; une valeur `undefined` retire le champ. */
+export function annoter(chemin, champs) {
   const { donnees, corps } = lireFiche(readFileSync(chemin, "utf8"));
-  return valider({ donnees: { ...donnees, matiere_douteuse: motif }, corps }, chemin);
+  return valider({ donnees: Object.fromEntries(Object.entries({ ...donnees, ...champs }).filter(([, v]) => v !== undefined)), corps }, chemin);
 }
+
+/** Marque une fiche « matière douteuse ». */
+export const marquerDouteuse = (chemin, motif) => annoter(chemin, { matiere_douteuse: motif });
 
 /** Déplace une fiche série, déjà recalculée pour sa nouvelle cible : l'ancien fichier est supprimé. Rend le chemin écrit. */
 export function deplacerSerie(chemin, serie, racine = SAVOIR) {

@@ -17,6 +17,7 @@ import { usd } from "./budget-projet.mjs";
 import { mediane } from "./performance.mjs";
 import { dossierLots } from "./chemins.mjs";
 import { produitPourLangue } from "./produit.mjs";
+import { listerFiches } from "../savoir/index.mjs";
 
 const SOUS_NICHES_DEFAUT = ["revision", "revision", "langues", "langues", "memoire"];
 const TAG_SOUS_NICHE = { "révision": "revision", révision: "revision", langues: "langues", mémoire: "memoire", mémoire: "memoire" };
@@ -35,10 +36,16 @@ const faitsAutorises = (kairn) => [kairn.fait, ...Object.values(kairn.acces ?? {
 /** Affirmations autorisées du produit, version française (le générateur écrit des scripts FR pour kairn). */
 export const chargerKairn = () => produitPourLangue("kairn", "fr");
 
-/** Patterns et gabarits. Un exemple à la matière douteuse (savoir/marquer.mjs) est retiré : son hook est inventé. */
-export function chargerBibliotheque(dataDir) {
+/** Ids (sans préfixe) des fiches hors sujet : leurs contenus ne servent d'exemple à personne. */
+export const idsHorsSujet = (fiches = listerFiches()) => new Set(fiches.filter((f) => f.donnees.hors_sujet).map((f) => f.donnees.id.replace(/^[a-z]+-/, "")));
+
+/**
+ * Patterns et gabarits. Un exemple à la matière douteuse (savoir/marquer.mjs) est retiré : son hook est inventé. Celui
+ * d'une fiche hors sujet aussi.
+ */
+export function chargerBibliotheque(dataDir, horsSujet = idsHorsSujet()) {
   const dir = join(dataDir, "bibliotheque");
-  const sain = (e) => !lireAnalyse(dataDir, e.id)?.matiere_douteuse;
+  const sain = (e) => !horsSujet.has(String(e.id)) && !lireAnalyse(dataDir, e.id)?.matiere_douteuse;
   return {
     patterns: JSON.parse(readFileSync(join(dir, "patterns.json"), "utf8")).map((p) => ({ ...p, exemples_reussis: (p.exemples_reussis ?? []).filter(sain) })),
     gabarits: JSON.parse(readFileSync(join(dir, "gabarits.json"), "utf8")),

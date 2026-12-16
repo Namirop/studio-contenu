@@ -6,9 +6,10 @@
 //   - « incertaine » : ce qu'il voit ne suffit pas. Jamais « aucune » faute d'information : un contenu « aucune »
 //     n'est plus jamais jugé, un contenu « incertaine » continue dans l'entonnoir s'il dépasse le plancher de vues ;
 // et la langue du public, indépendante de la cible : une vidéo en anglais trouvée par un mot-clé français part du côté
-// anglais. Consignes par cible : veille.yaml (decouverte.consignes_cibles), à défaut public et geste de compte.yaml.
+// anglais. Consignes par cible : consignes-tri.yaml du compte, à défaut public et geste de compte.yaml.
 // Règle de fond (Romain, 14/12/2026) : le tri range selon le public et le sujet, jamais selon l'intérêt du contenu ;
 // l'intérêt se décide ensuite, par le critère gagnant puis par la fiche.
+// En lecture complète, le modèle rend aussi sa raison, en une phrase ; elle est gardée dans la fiche.
 // Second avis : « aucune » est définitif. Un contenu « aucune » au-dessus du plancher de vues de sa langue est donc relu
 // par un autre modèle (tâche « tri-second-avis ») ; s'il y voit une cible ou « incertaine », le contenu continue.
 // Chaque tri de la veille est noté dans donnees/brut/tiktok/tris.jsonl (avec la légende et les paroles lues) : le bilan
@@ -44,6 +45,7 @@ export function consigneTri({ cibles, langues, exclusions, consignesCibles = {} 
     "Tu ranges des vidéos TikTok dans la cible qu'elles servent, d'après tout ce qui est fourni : créateur, légende, hashtags, et paroles ou textes à l'écran quand ils sont là.",
     "Range chaque vidéo selon son public et son sujet, jamais selon l'intérêt, la qualité ou l'originalité de son contenu : une vidéo banale ou une simple liste qui parle du sujet d'une cible va dans cette cible, sauf exclusion ci-dessous.",
     "Un hashtag ne décide jamais de la cible à lui seul : les créateurs en ajoutent pour être vus. Il aide à comprendre une légende vague ; quand il contredit ce que la vidéo dit ou montre, il ne compte pas.",
+    "Un appel à l'action n'est jamais le sujet : « enregistre cette vidéo », « abonne-toi », « mets-la en favori », « commente pour recevoir… » disent ce que le créateur veut qu'on fasse, pas de quoi parle la vidéo. Mets-les de côté avant de choisir.",
     "Cibles :", ...Object.entries(cibles).map(([id, c]) => `- ${id} : ${decrire(id, c)}`),
     `- ${AUCUNE} : la vidéo est clairement hors sujet d'après ce que tu vois, ou tombe dans une exclusion.`,
     `- ${INCERTAINE} : ce que tu vois ne suffit pas à dire de quoi parle la vidéo, ou à choisir entre une cible et « ${AUCUNE} ». Ne devine pas, et ne réponds jamais « ${AUCUNE} » faute d'information.`,
@@ -103,9 +105,12 @@ export function lireTris(depuisMs = 0, fichier = FICHIER_TRIS) {
   return readFileSync(fichier, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)).filter((l) => Date.parse(l.le) >= depuisMs);
 }
 
+/** Raison rendue avec la cible en lecture complète : elle reste dans la fiche. */
+export const RAISON = { type: "string", minLength: 5, maxLength: 300, description: "une phrase en français : ce que la vidéo montre ou dit qui décide de sa cible" };
+
 /**
  * Range `contenus` ({ id, annonceur, texte, hashtags, sousTitres?, transcription? }). Lit d'abord leurs sous-titres et
- * les pose sur chacun (`transcription`). Rend { id: { cible, langue, vu, relu? } }. `surLot(partiel)` est appelé après
+ * les pose sur chacun (`transcription`). Rend { id: { cible, langue, vu, raison?, relu? } }. `surLot(partiel)` est appelé après
  * chaque lot ; `parallele` : lots menés de front ; `complet` : second tri, sur le contenu entier. `secondAvis` :
  * fonction langue → plancher de vues, au-dessus duquel un « aucune » est relu ; un second avis en échec laisse
  * « aucune ». `origine` : ce qui a amené ces contenus, noté au journal (`fichier`). `appel` : canal simulé en test.
@@ -114,13 +119,13 @@ export async function trierParCible({ contenus, compte, veille, surLot = () => {
   await lireParoles(contenus, sousTitres);
   const cibles = [...Object.keys(compte.cibles), AUCUNE, INCERTAINE];
   const langues = compte.marque.langues;
-  const schema = { type: "object", additionalProperties: false, required: ["resultats"], properties: { resultats: { type: "array", items: { type: "object", additionalProperties: false, required: ["n", "cible", "langue"], properties: { n: { type: "integer" }, cible: { type: "string", enum: cibles }, langue: { type: "string", enum: [...langues, AUTRE_LANGUE] } } } } } };
+  const schema = { type: "object", additionalProperties: false, required: ["resultats"], properties: { resultats: { type: "array", items: { type: "object", additionalProperties: false, required: ["n", ...(complet ? ["raison"] : []), "cible", "langue"], properties: { n: { type: "integer" }, ...(complet ? { raison: RAISON } : {}), cible: { type: "string", enum: cibles }, langue: { type: "string", enum: [...langues, AUTRE_LANGUE] } } } } } };
   const systeme = consigneTri({ cibles: compte.cibles, langues, exclusions: exclusionsDe(veille), consignesCibles: veille.decouverte?.consignes_cibles });
   /** Un lot par la tâche donnée. Un contenu que le modèle a oublié reste « incertaine » : il n'est pas jeté sans avoir été lu. */
   const trierLot = async (tache, lot) => {
     const { resultat } = await appelerTache(tache, { systeme, consigne: lot.map((c, i) => blocContenu(c, i + 1, complet)).join("\n\n"), schema }, { simuler: appel && ((d) => appel({ ...d, tache })) });
     const partiel = Object.fromEntries(lot.map((c) => [c.id, { cible: INCERTAINE, langue: c.langue ?? langues[0], vu: vuPar(c, complet) }]));
-    for (const r of resultat.resultats) { const c = lot[r.n - 1]; if (c) partiel[c.id] = { cible: r.cible, langue: r.langue, vu: vuPar(c, complet) }; }
+    for (const r of resultat.resultats) { const c = lot[r.n - 1]; if (c) partiel[c.id] = { cible: r.cible, langue: r.langue, vu: vuPar(c, complet), ...(r.raison ? { raison: r.raison } : {}) }; }
     return partiel;
   };
   const tri = {};

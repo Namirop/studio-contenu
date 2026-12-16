@@ -3,7 +3,7 @@
 // Applique la règle des fiches série (savoir/serie.mjs) aux fiches déjà écrites : dans chaque recette qui a plus de
 // FICHES_PAR_RECETTE fiches, les meilleures gardent la leur et les autres deviennent une ligne de la fiche série.
 //   - les meilleures : le plus haut ratio de vues par rapport à la base du créateur ; à égalité, la plus récente ;
-//   - une fiche « matiere_douteuse » ne compte pas et n'est ni gardée au titre d'une recette, ni regroupée ;
+//   - une fiche « matiere_douteuse » ou hors sujet ne compte pas et n'est ni gardée au titre d'une recette, ni regroupée ;
 //   - une fiche regroupée perd son fichier (déroulé, mécanique, paroles de spectateurs). Sa ligne garde les chiffres de
 //     chaque relevé, l'accroche, la couverture et le lien ; sa matière reste sur le disque.
 //
@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 import { SAVOIR } from "../lib/chemins.mjs";
 import { prendreVerrou } from "../lib/verrou.mjs";
 import { ecrireSerie } from "./ecrire.mjs";
+import { estEcartee } from "./fiche.mjs";
 import { ecrireIndex, listerFiches } from "./index.mjs";
 import { FICHES_PAR_RECETTE, ajouterALaSerie, recetteDe } from "./serie.mjs";
 
@@ -26,7 +27,7 @@ const parMerite = (a, b) => b.donnees.gagnant.ratio - a.donnees.gagnant.ratio ||
  * moins bonne, `serie` : { donnees, corps } une fois les regroupées ajoutées. Les plus grosses recettes d'abord. Pur.
  */
 export function prevoirSeries(fiches) {
-  const saines = fiches.filter((f) => !f.donnees.matiere_douteuse && recetteDe(f.donnees));
+  const saines = fiches.filter((f) => !estEcartee(f.donnees) && recetteDe(f.donnees));
   const recettes = Map.groupBy(saines, (f) => recetteDe(f.donnees));
   return [...recettes].map(([recette, toutes]) => {
     const contenus = toutes.filter((f) => f.donnees.type === "contenu").sort(parMerite);

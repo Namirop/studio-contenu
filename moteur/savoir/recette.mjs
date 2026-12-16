@@ -5,7 +5,7 @@
 //     « autre » ne décrit aucune recette ;
 //   - dès que FICHES_PAR_RECETTE_COMMUNE fiches complètes la décrivent, le gagnant suivant ajoute une ligne (chiffres,
 //     accroche, lien, créateur) à la fiche recette, sans déroulé ; une autre recette garde sa fiche complète ;
-//   - une fiche « matière douteuse » ne compte pas ; une fiche déjà écrite n'est jamais fondue dans une recette ;
+//   - une fiche « matière douteuse » ou hors sujet ne compte pas ; une fiche déjà écrite n'est jamais fondue dans une recette ;
 //   - un gagnant qui a déjà sa série y va : elle dit plus que la recette.
 // Le corps se recalcule en code depuis le frontmatter. Tout est pur ici ; ecrire.mjs écrit.
 //
@@ -15,7 +15,7 @@ import { createHash } from "node:crypto";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { rendreCorps, SECTIONS_SERIE } from "./fiche.mjs";
+import { estEcartee, rendreCorps, SECTIONS_SERIE } from "./fiche.mjs";
 import { listerFiches } from "./index.mjs";
 import { avecReleve, entreeDe, etendueRatios, ligneTableau, sansRecette, slug } from "./serie.mjs";
 
@@ -28,7 +28,7 @@ const idRecette = (d) => `recette-${d.langue}-${slug(d.etiquettes.hook).slice(0,
 
 /** Fiches complètes de chaque recette : Map recette → frontmatters. `donnees` : frontmatters. Pur. */
 export function fichesParRecette(donnees) {
-  const completes = donnees.filter((d) => d.type === "contenu" && !d.matiere_douteuse && recetteCommune(d));
+  const completes = donnees.filter((d) => d.type === "contenu" && !estEcartee(d) && recetteCommune(d));
   return Map.groupBy(completes, recetteCommune);
 }
 

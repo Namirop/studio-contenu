@@ -23,6 +23,7 @@ Dépôt privé de production de contenu (remote `Namirop/studio-contenu`). L'app
 | des données lourdes, la sauvegarde | `docs/regles/donnees.md` |
 | un doc | `docs/regles/README.md`, puis `npm run docs:check` |
 | le regard manuel sur le Creative Center de TikTok | `docs/regles/veille.md` |
+| la cible d'une fiche, sa relecture, une règle de tri | `docs/regles/relecture.md`, `comptes/kairn/consignes-tri.yaml` |
 | les critères « gagnant », leurs seuils | `docs/regles/gagnants.md` |
 | un appel à un modèle (canal, modèle d'une tâche) | `moteur/modeles.json`, `moteur/lib/modeles.mjs` : seul point d'entrée |
 | la base de savoir (`savoir/`, `moteur/savoir/`) | la section ci-dessous, puis `npm run savoir:check` |

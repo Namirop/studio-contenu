@@ -19,13 +19,11 @@ import { motifLangue } from "../lib/langue-parlee.mjs";
 import { jugerMatiere } from "../lib/matiere-douteuse.mjs";
 import { lireVeilleCompte } from "../lib/veille-compte.mjs";
 import { prendreVerrou } from "../lib/verrou.mjs";
-import { DOSSIER_MATIERES, cheminMatiere } from "./depuis-veille.mjs";
+import { DOSSIER_MATIERES, cheminMatiere, contenuMatiere } from "./depuis-veille.mjs";
 import { ecrireAtomique, marquerDouteuse } from "./ecrire.mjs";
 import { contenuGrossePasse } from "./importer.mjs";
 import { ecrireIndex, listerFiches } from "./index.mjs";
-import { contenuMatiere, lireMatiere } from "./refaire.mjs";
-
-const court = (id) => id.replace(/^tiktok-/, "");
+import { court, lireMatiere } from "./matiere.mjs";
 
 /** Exemples réussis de la bibliothèque de patterns, une fois chacun, au format d'un frontmatter de fiche. */
 function exemplesGenerateur(dataDir) {

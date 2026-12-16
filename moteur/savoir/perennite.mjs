@@ -4,7 +4,7 @@
 // seulement en ce moment ? Par famille de la grille (hook, structure, format) et par recette (même langue, même cible,
 // mêmes étiquettes fines, savoir/recette.mjs) : première et dernière apparition, créateurs, plateformes, étiquette.
 //   - une apparition = un gagnant de la base, à sa date de publication : fiches détaillées, et lignes des fiches série et
-//     recette ; une fiche « matière douteuse » ne compte pas ;
+//     recette ; une fiche « matière douteuse » ou hors sujet ne compte pas ;
 //   - sous `createurs_min` créateurs : non tranché, « n sur N » ;
 //   - durable : `duree_durable_mois` ou plus entre la première et la dernière apparition ; tendance : tout tient en
 //     `duree_tendance_mois` ; entre les deux, non tranché ;
@@ -24,7 +24,7 @@ import { parse } from "yaml";
 import { z } from "zod";
 
 import { SAVOIR } from "../lib/chemins.mjs";
-import { regroupePlusieurs } from "./fiche.mjs";
+import { estEcartee, regroupePlusieurs } from "./fiche.mjs";
 import { listerFiches } from "./index.mjs";
 import { recetteCommune } from "./recette.mjs";
 
@@ -38,7 +38,7 @@ export const FICHIER = "perennite.md";
  */
 export function apparitions(donnees) {
   const vues = new Map();
-  for (const d of donnees.filter((x) => !x.matiere_douteuse)) {
+  for (const d of donnees.filter((x) => !estEcartee(x))) {
     const commun = { plateforme: d.plateforme, langue: d.langue, recette: recetteCommune(d) };
     const format = (f) => d.patterns.format ?? (f === "carrousel" ? "carrousel" : null);
     const ajouter = (x, createur) => { if (!vues.has(x.id)) vues.set(x.id, { id: x.id, createur, publie_le: x.publie_le, ...commun, familles: { hook: d.patterns.hook, structure: d.patterns.structure, format: format(x.format) } }); };

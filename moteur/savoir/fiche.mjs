@@ -66,6 +66,13 @@ export const SchemaContenu = z.strictObject({
   langue_parlee: z.string().regex(/^[a-z]{2,3}$/).optional(),
   /** Motif, quand la transcription est inventée ou illisible (lib/matiere-douteuse.mjs) : la fiche ne sert pas de source. */
   matiere_douteuse: z.string().min(1).optional(),
+  /** Pourquoi cette cible, en une phrase, et qui l'a donnée ; absents des fiches écrites avant que le tri ne rende sa raison. */
+  raison_cible: z.string().min(1).optional(),
+  cible_par: z.enum(["tri", "relecteur", "romain"]).optional(),
+  /** Le relecteur et le tri ne s'accordent pas : la cible attend Romain (savoir/relire.mjs). */
+  a_verifier: z.string().min(1).optional(),
+  /** Raison, quand le contenu ne sert aucune cible : la fiche reste sur le disque mais ne compte plus nulle part. */
+  hors_sujet: z.string().min(1).optional(),
   empreinte: z.string().regex(/^[0-9a-f]{16}$/),
 });
 
@@ -109,6 +116,9 @@ export const SchemaRecette = z.strictObject({
   contenus: z.array(z.strictObject({ ...regroupe, createur: z.string().min(1) })).min(1),
   empreinte: z.string().regex(/^[0-9a-f]{16}$/),
 });
+
+/** La fiche est-elle gardée mais écartée de tout usage (matière douteuse, hors sujet) ? */
+export const estEcartee = (donnees) => Boolean(donnees.matiere_douteuse || donnees.hors_sujet);
 
 /** Schéma et sections obligatoires d'une fiche, selon son type. */
 export const schemaDe = (donnees) => ({ serie: SchemaSerie, recette: SchemaRecette })[donnees?.type] ?? SchemaContenu;

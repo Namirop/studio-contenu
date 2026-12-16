@@ -36,6 +36,8 @@ export function cheminsCompte(compte = "kairn") {
     compte: join(c, "compte.yaml"),
     /** veille.yaml : comptes suivis et réglages des sources de veille (section carrousels au lot 1). */
     veille: join(c, "veille.yaml"),
+    /** consignes-tri.yaml : définition de chaque cible pour le tri et la relecture des fiches. */
+    consignesTri: join(c, "consignes-tri.yaml"),
     /** langues/<code>.json : lien, étiquettes fixes du gabarit, hashtags, slide produit. */
     langues: join(c, "langues"),
     /** règles de rédaction par langue et règles du type science (Markdown). */
@@ -56,6 +58,10 @@ export function cheminsCompte(compte = "kairn") {
     lots: join(c, "plans", "lots"),
     /** registre des posts : registre.jsonl, releves.jsonl, entonnoir.jsonl (écrits par stats/registre.mjs). */
     posts: join(c, "posts"),
+    /** relecture des fiches : journal des décisions, idées à reprendre, règles proposées, contrôles, avis sur les comptes. */
+    relecture: join(c, "relecture"),
+    /** registre des cas jugés, avec le contenu des vidéos, hors git (savoir/cas-juges.mjs). */
+    casJuges: join(RACINE_STUDIO, "donnees", "relecture", compte, "cas-juges.jsonl"),
     /** historique par langue : <langue>/images-utilisees.json, <langue>/sujets.json. */
     historique: join(c, "historique"),
     /** banque de couvertures préparées (ex. irm/), hors git. */

@@ -5,14 +5,14 @@
 //   - une étiquette « autre » ne décrit aucune recette : jamais de série ;
 //   - les FICHES_PAR_RECETTE premiers gagnants ont chacun leur fiche ; à partir du suivant, le gagnant ajoute un relevé à
 //     la fiche série de sa recette (chiffres, accroche, lien), sans déroulé ;
-//   - une fiche « matière douteuse » ne compte pas : elle ne décrit rien, et n'entre dans aucune série ;
+//   - une fiche « matière douteuse » ou hors sujet ne compte pas : elle ne décrit rien, et n'entre dans aucune série ;
 //   - un gagnant déjà dans une série qu'on revoit y met ses chiffres à jour ; une fiche déjà écrite n'est jamais fondue
 //     dans une série.
 // Le corps d'une série se recalcule en code depuis son frontmatter. Tout est pur ici ; ecrire.mjs écrit.
 
 import { createHash } from "node:crypto";
 
-import { rendreCorps, SECTIONS_SERIE } from "./fiche.mjs";
+import { estEcartee, rendreCorps, SECTIONS_SERIE } from "./fiche.mjs";
 
 export const FICHES_PAR_RECETTE = 2;
 
@@ -36,7 +36,7 @@ export const idSerie = (d) => `serie-${slug(d.createur)}-${slug(d.etiquettes.hoo
 export function seriePour(d, fiches) {
   const recette = recetteDe(d);
   if (!recette) return null;
-  const memes = fiches.map((f) => f.donnees).filter((x) => x.id !== d.id && !x.matiere_douteuse && recetteDe(x) === recette);
+  const memes = fiches.map((f) => f.donnees).filter((x) => x.id !== d.id && !estEcartee(x) && recetteDe(x) === recette);
   const existante = memes.find((x) => x.type === "serie") ?? null;
   const detaillees = memes.filter((x) => x.type === "contenu").sort((a, b) => a.publie_le.localeCompare(b.publie_le)).map((x) => x.id);
   return existante || detaillees.length >= FICHES_PAR_RECETTE ? { existante, fiches: detaillees } : null;

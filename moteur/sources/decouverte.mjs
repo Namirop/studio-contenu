@@ -35,6 +35,7 @@ import { depuisPhoto, depuisTiktok } from "../lib/sources/tiktok.mjs";
 import { AUCUNE, AUTRE_LANGUE, INCERTAINE, cibleEn, trierParCible } from "../lib/tri-cibles.mjs";
 import { estExclu, horsCollecte, lireVeilleCompte } from "../lib/veille-compte.mjs";
 import { RERELEVES_JOURS, TOLERANCE_MS, ecrireVus, enregistrerCollecte, lireVus, rerelevesDus, surveiller } from "../lib/vus.mjs";
+import { estEcartee } from "../savoir/fiche.mjs";
 import { listerFiches } from "../savoir/index.mjs";
 import { ajouterApparitions, lireRegistre } from "../stats/registre.mjs";
 import { noterCandidats } from "./candidats.mjs";
@@ -320,7 +321,7 @@ function basesValides(contenus, maintenant, reglages) {
 
 /** Fiches complètes de la base, par cible et par case langue × cible : { cibles: { langues: n }, cases: { "fr|langues": n } }. */
 export function compterFiches(donnees = listerFiches().map((f) => f.donnees)) {
-  const completes = donnees.filter((d) => d.type === "contenu" && !d.matiere_douteuse);
+  const completes = donnees.filter((d) => d.type === "contenu" && !estEcartee(d));
   const compter = (cle) => Object.fromEntries([...Map.groupBy(completes, cle)].map(([k, l]) => [k, l.length]));
   return { cibles: compter((d) => d.cible), cases: compter((d) => `${d.langue}|${d.cible}`) };
 }

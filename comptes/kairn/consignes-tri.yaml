@@ -1,0 +1,50 @@
+# Définition de chaque cible pour les modèles qui rangent les contenus (tri, relecture des fiches). Elle remplace le
+# public et le geste de compte.yaml. Lu par moteur/lib/veille-compte.mjs ; les règles communes à toutes les cibles sont
+# dans moteur/lib/tri-cibles.mjs. Écrite d'après les validations de Romain.
+# `version` : à augmenter à chaque changement de texte. `longueur_max` : caractères par cible, au plus. Une consigne qui
+# s'allonge à chaque erreur finit par se contredire : on corrige ou on retire avant d'ajouter.
+# La commande savoir:regle écrit ici une règle acceptée (moteur/savoir/apprendre.mjs).
+version: 2
+longueur_max: 1100
+cibles:
+  langues: >-
+    des gens qui apprennent une langue étrangère : vocabulaire, expressions, prononciation, méthodes pour mémoriser
+    les mots.
+  lecteurs: >-
+    des gens qui veulent retenir, annoter ou noter ce qu'ils lisent ou écoutent (livres, articles, podcasts) : oublier
+    ce qu'on a lu, prendre des notes de lecture, annoter, techniques pour garder ce qu'on lit ou écoute. Une légende
+    courte qui dit oublier ce qu'on lit en est, comme une méthode pour retenir ses lectures vendue avec un produit.
+    C'est la lecture qui compte, pas le statut d'étudiant : noter ou annoter un livre reste ici, même sous #studytok.
+    N'en sont pas, « aucune » : les livres et podcasts sans rapport avec ce qu'on en garde (recommandations, piles à
+    lire, achats, humour de lecteurs, ambiance), même sous #booktok ; un extrait de podcast sur un autre sujet.
+  enregistreurs: >-
+    des gens qui enregistrent ou consomment du contenu pour apprendre et n'en retiennent rien. Le sujet de la vidéo
+    est ce geste : les posts, vidéos et captures enregistrés puis jamais rouverts, même dit sur le ton de la blague ;
+    comment retrouver une vidéo enregistrée, aimée ou déjà vue ; les tutos enchaînés sans rien savoir refaire («
+    tutorial hell »), quel que soit le sujet appris ; les formations en ligne suivies puis oubliées ; apprendre avec
+    une IA, seulement si la vidéo parle de retenir ce qu'on apprend. N'en sont pas, « aucune » : un prompt, une astuce
+    ou un outil d'IA qui ne parle ni de retenir ni d'étudier ; la mémoire ou le second cerveau d'un assistant (c'est
+    l'outil qui se souvient, pas la personne) ; une démo d'outil de notes ; une pub de cours ou de certification en
+    ligne ; une leçon de code ; une astuce d'application sans lien avec ce qu'on enregistre ou regarde pour le revoir
+    (vider son historique, libérer de la place, gagner des abonnés).
+  memoire: >-
+    des gens qui veulent mieux retenir, en général, sans public précis. La vidéo donne une technique de mémorisation
+    (répétition espacée, rappel actif, palais de la mémoire…) ou explique la mémoire (comment on retient, pourquoi on
+    oublie, courbe de l'oubli). Dès qu'elle s'adresse à un public précis, elle va chez lui : cours et examens, «
+    etudiants » ; mots d'une langue étrangère, « langues » ; livres et podcasts, « lecteurs » ; posts enregistrés et
+    tutos, « enregistreurs ». Une technique générale reste ici même sous #culturegenerale, et même si la vidéo montre
+    une appli de fiches. N'en sont pas : un remède, un aliment, une prière ou un rituel contre l'oubli, sans technique
+    ni explication (« aucune ») ; la concentration ou la motivation seules (« etudiants » si c'est pour étudier, sinon
+    « aucune ») ; la mémoire d'un téléphone ou d'une IA, les souvenirs, les troubles et maladies (« aucune »).
+  etudiants: >-
+    des élèves et étudiants qui révisent ou apprennent pour leurs cours : méthodes de révision, fiches, mémorisation
+    des cours, prise de notes en cours, organisation des études, IA utilisée pour étudier (réviser, comprendre un
+    sujet, se faire interroger). Prendre des notes de lecture n'en est pas : « lecteurs ». Une technique de
+    mémorisation qui ne parle ni de cours, ni d'examen, ni d'étudier va dans « memoire ». Une astuce d'IA sans lien
+    avec les études n'en est pas.
+  culture-g: >-
+    des curieux qui testent ou enrichissent leur culture générale : quiz, questions de culture, listes de choses à
+    savoir, listes de chaînes YouTube ou de podcasts pour se cultiver, vidéos dont le propos est la culture générale.
+    Le seul #culturegenerale n'en fait pas : une méthode pour mémoriser va dans « memoire ». Une anecdote isolée de
+    vulgarisation sur un métier ou un domaine précis (bâtiment, bricolage, insectes, ingénierie) n'en est pas : «
+    aucune ».

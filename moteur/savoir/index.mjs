@@ -3,6 +3,8 @@
 //   - savoir/index.md : domaines, nombre de fiches, date de la dernière ;
 //   - savoir/domaines/<domaine>/index.md : cibles, familles les plus représentées ;
 //   - savoir/domaines/<domaine>/<cible>/index.md : une ligne par fiche, la plus récente en tête.
+//   - savoir/domaines/<domaine>/hors-sujet.md : fiches gardées qui ne servent aucune cible ; elles ne sont dans aucun autre
+//     index et ne comptent nulle part.
 //   - savoir/domaines/<domaine>/perennite.md : ancienneté des patterns (savoir/perennite.mjs), si la grille a des seuils.
 // Un index de cible ne dépasse pas MAX_LIGNES : au-delà, il se découpe par trimestre de publication.
 //
@@ -37,13 +39,14 @@ export function listerFiches(racine = SAVOIR) {
   return out;
 }
 
-/** Index présents dans les dossiers de cible. */
+/** Index présents dans les dossiers de cible, et pages hors sujet des domaines. */
 function indexDeCibles(racine) {
   const dom = join(racine, "domaines");
   if (!existsSync(dom)) return [];
   return readdirSync(dom, { withFileTypes: true }).filter((e) => e.isDirectory())
     .flatMap((d) => readdirSync(join(dom, d.name), { withFileTypes: true }).filter((e) => e.isDirectory()).map((c) => join(dom, d.name, c.name)))
-    .flatMap((dossier) => readdirSync(dossier).filter((x) => x.startsWith("index") && x.endsWith(".md")).map((x) => join(dossier, x)));
+    .flatMap((dossier) => readdirSync(dossier).filter((x) => x.startsWith("index") && x.endsWith(".md")).map((x) => join(dossier, x)))
+    .concat(readdirSync(dom).map((d) => join(dom, d, HORS_SUJET)).filter(existsSync));
 }
 
 const court = (s, n) => (!s ? "—" : s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s).replace(/\s+/g, " ").replace(/\|/g, "/");
@@ -77,9 +80,19 @@ function corpsCible(fiches) {
   ];
 }
 
+const HORS_SUJET = "hors-sujet.md";
+
+/** Page des fiches hors sujet d'un domaine : ce qu'elles sont, d'où elles viennent, pourquoi elles sont sorties. */
+const pageHorsSujet = (domaine, fiches) => [
+  ROLE(`Fiches hors sujet du domaine ${domaine}`), `# ${domaine} : hors sujet`, "", "Gardées, mais écartées des index, des comptes par cible, de la pérennité et du générateur. Aucune ne sert de source.", "",
+  ...[...fiches].sort((a, b) => a.donnees.id.localeCompare(b.donnees.id)).map(({ donnees: d }) => `- [${d.id}](${d.cible}/${d.id}.md) (${d.createur}, était ${d.cible}) : ${court(d.hors_sujet, 200)}`),
+].join("\n") + "\n";
+
 /** Tous les index attendus : Map chemin absolu → texte. Pur (à partir des fiches lues). */
-export function construireIndex(fiches, racine = SAVOIR) {
+export function construireIndex(toutes, racine = SAVOIR) {
   const out = new Map();
+  const fiches = toutes.filter((f) => !f.donnees.hors_sujet);
+  for (const [domaine, fs] of Map.groupBy(toutes.filter((f) => f.donnees.hors_sujet), (f) => f.donnees.domaine)) out.set(join(racine, "domaines", domaine, HORS_SUJET), pageHorsSujet(domaine, fs));
   const parDomaine = Map.groupBy(fiches, (f) => f.donnees.domaine);
   const derniere = (fs) => fs.map((f) => f.donnees.vu_le).sort().at(-1) ?? "—";
 

@@ -6,6 +6,8 @@
 //   - comptes suivis : leurs jours de passage, mardi et vendredi par défaut (sources/comptes-suivis.mjs) ;
 //   - fiches : chaque nouveau gagnant devient une fiche de savoir/, gratuite (savoir/depuis-veille.mjs) ;
 //   - promotion des comptes : gratuite, liste des proposés régénérée ;
+//   - relecture, si veille.yaml l'active : chaque nouvelle fiche relue par un autre modèle (savoir/relire.mjs), avis sur les
+//     comptes proposés (savoir/avis-comptes.mjs) ; gratuite ;
 //   - pubs Meta : un lundi sur deux à partir de `depuis` (veille.yaml quotidien.pubs_meta), par la veille complète `veille.mjs
 //     --sources meta_ads`, sous le plafond du passage ;
 //   - nos posts : chaque jour, les relevés dus par URL (sources/nos-posts.mjs) ;
@@ -35,7 +37,9 @@ import { lireVeilleCompte } from "../lib/veille-compte.mjs";
 import { prendreVerrou } from "../lib/verrou.mjs";
 import { commiterFiches, essayerPush } from "../savoir/commit.mjs";
 import { ecrireFichesEnAttente, lireFile } from "../savoir/depuis-veille.mjs";
-import { executerComptesSuivis, promouvoirComptes } from "./comptes-suivis.mjs";
+import { relireFiches } from "../savoir/relire.mjs";
+import { donnerAvis } from "../savoir/avis-comptes.mjs";
+import { executerComptesSuivis, lireComptes, promouvoirComptes } from "./comptes-suivis.mjs";
 import { afficherBudget, budgetDecouverte, noterBudget } from "./budget-jour.mjs";
 import { besoinPourTout, bilanCandidats, lignesCandidats, lireCandidats, rythme } from "./candidats.mjs";
 import { crediterEtat, executerDecouverte, fileDesBases } from "./decouverte.mjs";
@@ -266,6 +270,13 @@ export async function executerQuotidien({ compte = "kairn", dryRun = true, maint
       // Un gagnant « incertaine » compte pour son créateur une fois que le second tri lui a donné une cible.
       await promouvoirComptes({ compte, gagnants: [...nouveauxGagnants, ...(fiches?.resolus ?? []).map(resumeGagnant)], maintenant, log });
       return { cout: 0 };
+    });
+    if (q.relecture?.actif) await poste("relecture", async () => {
+      if (dryRun) { log("  nouvelles fiches relues et comptes proposés jugés hors dry-run, 0 $."); return {}; }
+      const r = await relireFiches({ compte, depuis: q.relecture.depuis, ecrire: true, log, maintenant, echeance: echeance - RESERVE_MIN * MINUTE });
+      const proposes = Object.entries(lireComptes().comptes).filter(([, c]) => c.statut === "propose").map(([nom]) => nom);
+      await donnerAvis(proposes, { compte, log, maintenant: maintenant.getTime() });
+      return { cout: 0, details: { relues: r.relues, accords: r.accords, corrigees: r.corrigees, a_verifier: r.aVerifier }, erreurs: r.echecs.map((e) => `relecture ${e.id} : ${e.erreur}`) };
     });
     if (!reduit) {
       await poste("pubs_meta", async () => {

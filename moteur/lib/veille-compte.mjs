@@ -3,8 +3,11 @@
 // et mots-clés Meta, hashtags, mots-clés et comptes TikTok. Elles vivent dans comptes/<compte>/veille.yaml ; le code
 // de la veille (veille.mjs, lib/pertinence.mjs, lib/analyse.mjs, lib/paroles.mjs) n'en contient aucune trace.
 // moteur/config.json garde les réglages techniques communs (volumes, prix, fenêtres).
+// Les définitions de cibles que lisent le tri et la relecture sont à part, dans comptes/<compte>/consignes-tri.yaml : le
+// code y écrit les règles acceptées (savoir/apprendre.mjs), jamais dans veille.yaml.
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
 
@@ -49,7 +52,7 @@ export const SchemaVeilleCompte = z.object({
   }),
   // Parole : cibles où la vidéo peut être dans une autre langue que celles du compte, parce qu'elle l'enseigne.
   parole: z.strictObject({ cibles_autre_langue: z.array(Cible) }).default({ cibles_autre_langue: [] }),
-  // Découverte par mots-clés (outils/banc-motscles.mjs) : consigne de tri par cible, à la place de son public.
+  // Découverte par mots-clés (outils/banc-motscles.mjs). `consignes_cibles` vient de consignes-tri.yaml.
   decouverte: z.strictObject({
     actif: z.strictObject({ part_cible_min: Part, nouveaux_createurs_min: z.number().int().nonnegative() }),
     part_surveille_min: Part,
@@ -80,19 +83,42 @@ export const SchemaVeilleCompte = z.object({
     commentaires_par_fiche: Entier,
     // Actors de commentaires, dans l'ordre d'essai ; le premier est coupé après `delai_max_min` et le suivant prend le relais.
     commentaires: z.strictObject({ ordre: z.array(z.enum(["scrapeforge", "clockworks"])).min(1), delai_max_min: Entier }),
-    suspendus: z.array(z.enum(["decouverte", "comptes_suivis", "fiches", "promotion", "pubs_meta", "nos_posts", "hebdo", "commit_fiches"])).default([]),
+    suspendus: z.array(z.enum(["decouverte", "comptes_suivis", "fiches", "promotion", "relecture", "pubs_meta", "nos_posts", "hebdo", "commit_fiches"])).default([]),
     duree_max_min: Entier,
     commit_fiches: z.strictObject({ pousser: z.boolean() }),
     pubs_meta: z.strictObject({ depuis: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), intervalle_jours: Entier, plafond_passage_usd: Usd, transcription_usd: z.number().nonnegative() }),
     hebdo: z.strictObject({ propositions_max_par_case: Entier, sans_gagnant_jours: Entier }),
+    // Relecture des fiches (savoir/relire.mjs) : fiches vues à partir de `depuis` ; contrôle hebdomadaire de Romain, règles
+    // apprises et étape d'autonomie. Absente ou inactive, rien de tout cela ne tourne.
+    relecture: z.strictObject({
+      actif: z.boolean(), depuis: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      controle: z.strictObject({ fiches: Entier, hasard_min: Entier }).refine((c) => c.hasard_min <= c.fiches, { message: "hasard_min dépasse fiches" }),
+      regles: z.strictObject({ cas_min: Entier, max_par_semaine: Entier }),
+      taux_cas_min: Entier,
+      autonomie: z.strictObject({ semaines: Entier, erreurs_max: Part }),
+    }).optional(),
     alerte_credit_usd: Usd,
   }).optional(),
 });
+
+/** Définitions des cibles pour le tri (consignes-tri.yaml) : aucune ne dépasse `longueur_max` caractères. */
+export const SchemaConsignes = z.strictObject({ version: Entier, longueur_max: Entier, cibles: z.record(Cible, Texte) })
+  .superRefine((c, ctx) => { for (const [cible, t] of Object.entries(c.cibles)) if (t.length > c.longueur_max) ctx.addIssue({ code: "custom", path: ["cibles", cible], message: `${t.length} caractères, ${c.longueur_max} au plus : corriger ou retirer une règle avant d'en ajouter` }); });
+
+/** Consignes de tri du compte ; null si le fichier n'existe pas (le tri se sert alors de compte.yaml). */
+export function lireConsignes(compte, chemin = cheminsCompte(compte).consignesTri) {
+  if (!existsSync(chemin)) return null;
+  const r = SchemaConsignes.safeParse(parse(readFileSync(chemin, "utf8")));
+  if (!r.success) throw new Error(`${chemin} invalide :\n${r.error.issues.map((i) => `  - ${i.path.join(".")} : ${i.message}`).join("\n")}`);
+  return r.data;
+}
 
 /** Veille d'un compte, validée ; une section absente ou invalide arrête la veille avec la liste des écarts. */
 export function lireVeilleCompte(compte, chemin = cheminsCompte(compte).veille) {
   const r = SchemaVeilleCompte.safeParse(parse(readFileSync(chemin, "utf8")) ?? {});
   if (!r.success) throw new Error(`${chemin} invalide :\n${r.error.issues.map((i) => `  - ${i.path.join(".")} : ${i.message}`).join("\n")}`);
+  const consignes = r.data.decouverte && lireConsignes(compte, join(dirname(chemin), "consignes-tri.yaml"));
+  if (consignes) Object.assign(r.data.decouverte, { consignes_cibles: consignes.cibles });
   return r.data;
 }
 

@@ -84,8 +84,7 @@ déclaré dans `SOURCES` de `veille.mjs`.
   (`lib/tri-cibles.mjs`), base des créateurs (cibles à tour de rôle), re-relevés ; budget `docs/regles/couts.md` ;
 - comptes suivis à leurs jours, puis promotion (`sources/comptes-suivis.mjs`) : proposés dans
   `banc/rapports/comptes-proposes.md` du compte, réponse dans `veille.yaml` (`comptes` ou `comptes_refuses`) ;
-- fiches (`moteur/savoir/depuis-veille.mjs`) : chaque gagnant entre dans `savoir/`, commité et poussé
-  seul (`moteur/savoir/commit.mjs`) ; sans budget ou en échec, il attend le passage suivant ;
+- fiches (`moteur/savoir/depuis-veille.mjs`), commitées, poussées, relues si activé (`docs/regles/relecture.md`) ;
 - pubs Meta un lundi sur deux, nos posts chaque jour, bilan et mots-clés candidats chaque semaine (`hebdo.mjs`).
 
 `--dry-run` chiffre le plan (`--date` pour un autre jour), `--reduit` fait un passage surveillé. Journaux dans
@@ -101,7 +100,8 @@ appel passe par `appelerTache` (`lib/modeles.mjs`) ; un canal en échec n'est ja
 `outils/banc-motscles.mjs` met à l'épreuve les mots-clés de `comptes/<compte>/mots-cles.yaml` : `extraire`, `liste`,
 `sonder` (dry-run ; `--lancer` dépense), `trier` (`lib/tri-cibles.mjs`), `echantillon` et `outils/tableur-banc.py`
 (tableau à remplir), `comparer`, puis `rapport`, qui écrit le statut de chaque mot-clé dans
-`banc/mots-cles-valides.yaml`, point de départ de la découverte. Seuils et consignes : `veille.yaml`, `decouverte`.
+`banc/mots-cles-valides.yaml`, point de départ de la découverte. Seuils : `veille.yaml`, `decouverte` ; consignes :
+`consignes-tri.yaml`.
 
 ### Source « carrousels »
 

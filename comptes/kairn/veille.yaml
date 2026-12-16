@@ -147,10 +147,8 @@ tiktok:
 parole:
   cibles_autre_langue: [langues]
 
-# Découverte par mots-clés (moteur/outils/banc-motscles.mjs trier) : consigne de tri par cible, qui remplace
-# son public dans la consigne du modèle. Écrite d'après les validations de Romain
-# (60 résultats le 11/12/2026, 30 le 12/12/2026, 35 le 14/12/2026). La règle de fond, public et sujet mais jamais
-# intérêt, est dans la consigne commune (moteur/lib/tri-cibles.mjs).
+# Découverte par mots-clés (moteur/outils/banc-motscles.mjs trier). La définition de chaque cible pour le tri est dans
+# consignes-tri.yaml ; la règle de fond, public et sujet mais jamais intérêt, dans moteur/lib/tri-cibles.mjs.
 decouverte:
   # Mot-clé actif : part de ses résultats dans la cible visée, et créateurs jamais vus parmi ces résultats
   # (décision de Romain du 11/12/2026 : pas de condition d'âge, la recherche rend surtout des vidéos anciennes).
@@ -160,45 +158,6 @@ decouverte:
   # Cibles où la recherche ramène peu de matière : leurs mots-clés restent au plus surveillés, `max` par cible
   # (le meilleur de chaque langue d'abord). L'inspiration de ces cibles vient des comptes suivis et de nos stats.
   surveillance_seule: { enregistreurs: { max: 3 } }
-  consignes_cibles:
-    langues: >-
-      des gens qui apprennent une langue étrangère : vocabulaire, expressions, prononciation, méthodes pour
-      mémoriser les mots.
-    lecteurs: >-
-      des gens qui lisent des livres ou écoutent des podcasts et parlent de ce qu'ils en retiennent :
-      oublier ce qu'on a lu, prendre des notes de lecture, techniques pour garder ce qu'on lit ou écoute.
-      Une légende courte qui dit oublier ce qu'on lit (même sous #booktok) en est, comme une méthode pour retenir
-      ses lectures vendue avec un produit. Prendre des notes sur un livre ou une lecture relève de lecteurs, même
-      sous #studytok ou #studytips : c'est la lecture qui compte, pas le statut d'étudiant. Un extrait de podcast
-      sur un autre sujet (deuil, religion, faits divers) n'en est pas : « aucune ».
-    enregistreurs: >-
-      des gens qui enregistrent ou consomment du contenu pour apprendre et n'en retiennent rien. En sont : les posts,
-      vidéos et captures enregistrés (favoris, sauvegardes) puis jamais rouverts, même dit sur le ton de la blague ;
-      comment retrouver une vidéo enregistrée, aimée ou déjà vue ; les tutos enchaînés sans rien savoir refaire
-      (« tutorial hell »), quel que soit le sujet appris ; les formations en ligne suivies puis oubliées ; apprendre avec
-      ChatGPT ou une autre IA, seulement si la vidéo parle de retenir ce qu'on apprend. N'en sont pas, « aucune » : un
-      prompt, une astuce ou un outil d'IA qui ne parle pas de retenir ; la mémoire ou le second cerveau d'un assistant
-      (c'est l'outil qui se souvient, pas la personne) ; une démo d'outil de notes ; une pub de cours ou de certification
-      en ligne ; une leçon de code ; une astuce d'application sans lien avec ce qu'on enregistre ou regarde pour le revoir
-      (vider son historique, libérer de la place, gagner des abonnés).
-    memoire: >-
-      des gens qui veulent mieux retenir, en général, sans public précis : répétition espacée, courbe de l'oubli, rappel
-      actif, palais de la mémoire et autres techniques de mémorisation, comment marche la mémoire, pourquoi on oublie.
-      Dès que la vidéo s'adresse à un public précis, elle va chez lui : cours et examens, « etudiants » ; mots d'une
-      langue étrangère, « langues » ; livres et podcasts, « lecteurs » ; posts enregistrés et tutos, « enregistreurs ».
-      Une technique de mémorisation générale reste ici même sous #culturegenerale, et même si la vidéo montre une
-      appli de fiches : c'est le sujet qui compte.
-      La mémoire d'un téléphone ou d'une IA, les souvenirs, les troubles et maladies n'en sont pas.
-    etudiants: >-
-      des élèves et étudiants qui révisent ou apprennent pour leurs cours : méthodes de révision, fiches,
-      mémorisation des cours, prise de notes en cours, organisation des études, IA utilisée pour étudier.
-      Prendre des notes de lecture n'en est pas : « lecteurs ». Une technique de mémorisation qui ne parle ni de cours ni
-      d'examen va dans « memoire ». Une astuce d'IA sans lien avec un cours n'en est pas.
-    culture-g: >-
-      des curieux qui testent ou enrichissent leur culture générale : quiz, questions de culture, listes de
-      choses à savoir, listes de chaînes YouTube ou de podcasts pour se cultiver, vidéos dont le propos est la
-      culture générale. Le seul #culturegenerale n'en fait pas : une méthode pour mémoriser va dans « memoire ». Une anecdote isolée de vulgarisation sur un métier ou un domaine précis
-      (bâtiment, bricolage, insectes, ingénierie) n'en est pas : « aucune ».
 
 # Commande quotidienne (moteur/veille.mjs quotidien, PLAN-2026-12 §6.5 et §6.6). Montants en dollars, estimés au prix
 # clockworks de moteur/config.json ; le dry-run imprime le plan et son coût avant toute dépense.
@@ -262,7 +221,7 @@ quotidien:
   # sans commentaire. Le premier est coupé après `delai_max_min`. Mesuré du 10 au 15/12/2026 : scrapeforge met environ une
   # minute par post et en laisse un sur quatre vide ; clockworks répond en moins d'une minute.
   commentaires: { ordre: [clockworks, scrapeforge], delai_max_min: 5 }
-  # Postes en pause : decouverte, comptes_suivis, fiches, promotion, pubs_meta, nos_posts, hebdo, commit_fiches.
+  # Postes en pause : decouverte, comptes_suivis, fiches, promotion, relecture, pubs_meta, nos_posts, hebdo, commit_fiches.
   # Le passage réduit (`--reduit`) ignore les pauses.
   suspendus: []
   # Au-delà, les postes restants sont reportés au lendemain et une alerte est posée.
@@ -275,5 +234,16 @@ quotidien:
   # Une fois par semaine (premier passage de la semaine) : bilan de la veille et nouveaux mots-clés candidats,
   # tirés des gagnants des 7 derniers jours. Un mot-clé sans gagnant depuis `sans_gagnant_jours` est signalé.
   hebdo: { propositions_max_par_case: 3, sans_gagnant_jours: 14 }
+  # Relecture des fiches par un autre modèle que le tri (moteur/savoir/relire.mjs) ; `depuis` : fiches vues ce jour-là ou
+  # après. Chaque semaine, `controle.fiches` fiches pour Romain, dont `hasard_min` au moins tirées au hasard. Une cause
+  # d'erreur donne une règle à partir de `cas_min` cas. Un taux ne s'affiche qu'à partir de `taux_cas_min` réponses.
+  # `autonomie` : contrôles répondus et part d'erreurs nettes au-dessous de laquelle l'étape 2 est proposée.
+  relecture:
+    actif: false
+    depuis: "2026-12-17"
+    controle: { fiches: 10, hasard_min: 5 }
+    regles: { cas_min: 3, max_par_semaine: 2 }
+    taux_cas_min: 20
+    autonomie: { semaines: 4, erreurs_max: 0.05 }
   # Alerte quand le crédit Apify restant, toutes clés du compte confondues, passe sous ce montant.
   alerte_credit_usd: 5

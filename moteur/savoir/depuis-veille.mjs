@@ -6,8 +6,10 @@
 //   2. `completerMatiere` y ajoute ce qui se paie (transcription Whisper, plans, commentaires), dans le plafond du poste
 //      (sources/gagnants-trouves.mjs, completerFile) ; sans budget, le gagnant attend le passage suivant ;
 //   3. `ecrireFichesEnAttente` classe le contenu complet dans la grille, écrit son déroulé, la fiche et les index
-//      (claude -p, 0 $). Un gagnant « incertaine » passe d'abord par un second tri, sur son contenu entier : c'est lui
-//      qui fait foi. Sans cible à l'arrivée, pas de fiche. Un échec laisse le gagnant en file ; après ESSAIS_MAX
+//      (claude -p, 0 $). Chaque gagnant repasse d'abord par le tri, sur son contenu entier : le premier n'a vu que la
+//      légende et des sous-titres, par lots. C'est ce second tri qui fait foi ; sa raison reste dans la fiche. « Aucune »
+//      ne tient que confirmée par le second avis : pas de fiche. « Incertaine » ou une autre langue laisse la cible du
+//      premier tri ; sans cible à l'arrivée, pas de fiche non plus. Un échec laisse le gagnant en file ; après ESSAIS_MAX
 //      échecs il y reste, signalé, sans être retenté. Le gagnant d'une recette déjà décrite par assez de fiches rejoint
 //      sa fiche série (même créateur, savoir/serie.mjs) ou recette (tous créateurs, savoir/recette.mjs), sans déroulé. Un gagnant dont la transcription est inventée ou illisible
 //      (lib/matiere-douteuse.mjs) a une fiche marquée « matiere_douteuse », sans déroulé, hors de tout regroupement.
@@ -29,7 +31,7 @@ import { lireVeilleCompte, sansExclus } from "../lib/veille-compte.mjs";
 import { motifLangue } from "../lib/langue-parlee.mjs";
 import { typeImage } from "../lib/video.mjs";
 import { chargerJeuClasse, regrouper, statuerTous, tableauFamilles } from "../outils/rejouer-criteres.mjs";
-import { lireCriteres, plancherDe } from "../sources/gagnants.mjs";
+import { lireCriteres } from "../sources/gagnants.mjs";
 import { ecrireAtomique, ecrireContenu, ecrireSerie } from "./ecrire.mjs";
 import { REGLES_LECTURE, consigneMecanique, enrichirDeroule, marqueDe, mecaniqueMarkdown, schemaMecanique } from "./enrichir.mjs";
 import { lireFiche, regroupePlusieurs, rendreCorps } from "./fiche.mjs";
@@ -182,6 +184,7 @@ export function ficheDepuisMatiere({ matiere, classement, deroule, grille, famil
   const donnees = {
     ...donneesContenu({ c, brut, cible: matiere.cible, vuLe: matiere.le.slice(0, 10), hook: brut.format === "carrousel" ? couverture : accroche(matiere.transcription) ?? couverture, texteEcran: null }),
     langue: matiere.langue, couverture, decouvert_par: matiere.decouvert_par,
+    ...(matiere.raison_cible ? { raison_cible: matiere.raison_cible, cible_par: "tri" } : {}),
     ...(matiere.langue_parlee ? { langue_parlee: matiere.langue_parlee } : {}),
     ...(matiere.matiere_douteuse ? { matiere_douteuse: matiere.matiere_douteuse } : {}),
   };
@@ -316,6 +319,12 @@ export async function classerMatiere(m, { grilleFine, dossierImages, appel = nul
   return Object.assign(m, { classement: resultat, classement_cle: cle });
 }
 
+/** Contenu complet d'une fiche de la veille, tel que le tri le lit : légende, paroles, textes lus sur les images. Pur. */
+export function contenuMatiere(d, m) {
+  const lus = m.classement ? [m.classement.texte_couverture, ...(m.classement.slides ?? []).map((s) => s.description)] : [];
+  return { ...m.contenu, id: d.id, annonceur: m.contenu.annonceur ?? `@${m.createur}`, langue: m.langue, transcription: m.transcription ?? null, ecrits: lus.filter(Boolean).join("\n") };
+}
+
 /** Déroulé d'une matière classée : ses slides ou ses plans lus, sinon écrit depuis sa transcription ; null sans l'un ni l'autre. */
 export async function deroulerMatiere(m, { dossierCache, appel = null, marque = marqueDe() }) {
   if (plansDe(m)) return deroulePlans(m.classement.slides, m.plans, m.classement.mecanique, marque);
@@ -356,18 +365,18 @@ export async function ecrireFichesEnAttente({ compte = "kairn", log = console.lo
       if (m.contenu.format === "carrousel" && !m.images.length) log(`  ${m.id} : images du carrousel perdues, déroulé non collecté`);
       await classerMatiere(m, { grilleFine, dossierImages, appel });
       ecrireFile(file, fichier);
-      if (m.cible === INCERTAINE) {
-        const complet = { ...m.contenu, annonceur: m.contenu.annonceur ?? `@${m.createur}`, langue: m.langue, transcription: m.transcription ?? null, ecrits: [m.classement.texte_couverture, aDecrire(m) ? await deroulerMatiere(m, { dossierCache }) : null].filter(Boolean).join("\n") };
-        const t = (await trierParCible({ contenus: [complet], compte: cpt, veille: lireVeilleCompte(compte), complet: true, appel, ...(appel ? {} : { secondAvis: (l) => plancherDe(l, lireCriteres(compte)), origine: "fiche" }) }))[m.id];
-        if (!estPertinent(t)) {
+      if (!m.trie_par) {
+        const incertaine = m.cible === INCERTAINE;
+        const t = (await trierParCible({ contenus: [contenuMatiere(m, m)], compte: cpt, veille: lireVeilleCompte(compte), complet: true, appel, secondAvis: () => 0, ...(appel ? {} : { origine: "fiche" }) }))[m.id];
+        if (!estPertinent(t) && (incertaine || (t.cible === AUCUNE && t.relu))) {
           ecartes.push({ id: m.id, createur: m.createur, lien: m.contenu.lien, cible: t.langue === AUTRE_LANGUE ? AUTRE_LANGUE : t.cible });
           log(`  ${m.id} (@${m.createur}) : ${t.cible === AUCUNE ? "hors sujet" : t.langue === AUTRE_LANGUE ? "autre langue" : "toujours incertaine"} après lecture complète, pas de fiche`);
           delete file[m.id];
           ecrireFile(file, fichier);
           continue;
         }
-        Object.assign(m, { cible: t.cible, langue: t.langue, trie_par: t.vu });
-        resolus.push(m);
+        Object.assign(m, { trie_par: t.vu, ...(estPertinent(t) ? { cible: t.cible, langue: t.langue, raison_cible: t.raison } : {}) });
+        if (incertaine) resolus.push(m);
       }
       if (m.matiere_douteuse === undefined && m.transcription?.length) {
         // La langue d'abord : elle suffit. Sinon, les paroles ont-elles un sens ?

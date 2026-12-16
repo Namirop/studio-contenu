@@ -41,6 +41,12 @@ La langue que Whisper entend est gardée (`langue_parlee`). Si ce n'est pas une 
 pas une langue (`parole.cibles_autre_langue` de `veille.yaml`), la matière est douteuse et le créateur est proposé à
 l'exclusion dans le bilan hebdomadaire. Pour l'exclure : `tiktok.createurs_exclus`. Code : `moteur/lib/langue-parlee.mjs`.
 
+## Hors sujet
+
+Une fiche qui ne sert aucune cible porte `hors_sujet` (la raison). Elle garde son dossier, mais aucun index, aucun compte et
+aucun générateur ne la prend ; la page `hors-sujet.md` du domaine la liste. Qui peut l'y mettre, comment on l'en sort :
+`docs/regles/relecture.md`.
+
 ## Niveaux des familles
 
 La section « Ce qu'on en tire » dépend de toute la base, pas de la fiche. Après un changement de grille, de règle ou
@@ -62,8 +68,8 @@ Les relevés et le jugement ne bougent pas. Une fiche sans matière est laissée
 
 La cible est refaite : chaque contenu repasse par le tri des cibles (`moteur/lib/tri-cibles.mjs`) en lecture complète,
 avec la consigne du moment et le second avis. Elle ne change que si deux tris de suite rendent la même nouvelle cible ;
-la fiche est alors déplacée dans le dossier de sa nouvelle
-cible, avec ses relevés, et l'ancien fichier est supprimé. Si les deux tris ne s'accordent pas, ou s'ils rendent
-« aucune », « incertaine » ou une autre langue, la fiche garde sa cible et la commande le signale. Une série suit ses fiches détaillées quand elles sont toutes passées
-sous la même cible. `--dry-run` fait le tri et liste les changements de cible sans rien écrire. Un nouvel import de la
+la fiche est alors déplacée dans le dossier de sa nouvelle cible, avec ses relevés, et l'ancien fichier est supprimé. Si
+les deux rendent « aucune », elle est marquée hors sujet. Si les deux tris ne s'accordent pas, ou s'ils rendent
+« incertaine » ou une autre langue, la fiche garde sa cible et la commande le signale. Une cible donnée par Romain ou par le
+relecteur n'est pas refaite. Une série suit ses fiches détaillées quand elles ont toutes changé de cible. `--dry-run` fait le tri et liste les changements de cible sans rien écrire. Un nouvel import de la
 grosse passe (`moteur/savoir/importer.mjs`) laisse une fiche déjà écrite sous sa cible.
