@@ -12,6 +12,22 @@ crochets avec un point d'interrogation, jamais corrigé. Consignes : `moteur/sav
 `moteur/savoir/depuis-veille.mjs` (carrousel, vidéo lue par ses plans). Une fiche écrite avant cette consigne n'a pas de
 mécanique tant qu'elle n'est pas réécrite.
 
+## Ce que les gens relèvent
+
+Section facultative, en fin de fiche, quand la matière a des commentaires. Elle les lit tous, pas seulement les trois que
+la fiche cite, et dit : le moment de la vidéo auquel ils répondent, avec ceux qui le montrent, mot pour mot et sans
+pseudo ; si on peut le reprendre, et quoi refaire, ou pourquoi non ; ce que notre niche dit de ses difficultés, de ses
+questions ou de ses besoins, seulement quand c'est écrit. « Rien de net » est une réponse normale.
+
+C'est un indice, pas une preuve : une phrase qui explique le succès de la vidéo est refusée. Le tri et la relecture ne
+voient pas cette section. Les scripts la lisent (`docs/regles/scripts.md`). Une nouvelle fiche la reçoit dans le passage
+qui l'écrit, et une fiche oubliée au passage suivant. Code : `moteur/savoir/commentaires.mjs`.
+
+```bash
+npm run savoir:commentaires -- --dry-run     # fiches à compléter, fiches sans commentaire et coût pour les relever
+npm run savoir:commentaires                  # ajoute la section où elle manque, sans toucher au reste
+```
+
 ## Fiches série
 
 Une recette = même créateur, même cible, même étiquette de hook et même étiquette de structure (étiquettes fines de la

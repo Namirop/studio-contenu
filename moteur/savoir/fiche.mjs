@@ -11,6 +11,8 @@ import { z } from "zod";
 export const EN_TETE = "# Généré par moteur/savoir — ne pas modifier à la main";
 
 export const SECTIONS_CONTENU = ["Pourquoi il gagne", "Déroulé", "Ce qu'on en tire", "Paroles de spectateurs"];
+/** Section ajoutée après coup, quand la matière a des commentaires (savoir/commentaires.mjs) : facultative. */
+export const SECTION_RELEVE = "Ce que les gens relèvent";
 export const SECTIONS_SERIE = ["La recette", "Relevés"];
 
 /** Champs qui n'entrent jamais dans savoir/ : stats de nos posts, coûts, champs du registre des posts. */
@@ -129,9 +131,9 @@ export const sectionsDe = (donnees) => (regroupePlusieurs(donnees) ? SECTIONS_SE
 /** Empreinte du corps (16 premiers caractères du SHA-256, fins de ligne normalisées). */
 export const empreinte = (corps) => createHash("sha256").update(corps.replace(/\r\n/g, "\n").trim()).digest("hex").slice(0, 16);
 
-/** Corps Markdown depuis les sections, dans l'ordre donné. */
+/** Corps Markdown depuis les sections, dans l'ordre donné ; la section facultative vient à la fin, si elle est là. */
 export function rendreCorps(sections, ordre = SECTIONS_CONTENU) {
-  return ordre.map((titre) => `## ${titre}\n\n${(sections[titre] ?? "").trim()}\n`).join("\n");
+  return [...ordre, ...(sections[SECTION_RELEVE] ? [SECTION_RELEVE] : [])].map((titre) => `## ${titre}\n\n${(sections[titre] ?? "").trim()}\n`).join("\n");
 }
 
 /** Texte complet d'une fiche : en-tête, frontmatter (empreinte recalculée), corps. */
@@ -157,11 +159,14 @@ export function lireFiche(texte) {
 
 /**
  * Fusion d'une fiche existante avec une nouvelle version : les relevés s'ajoutent (un par date, le plus récent
- * gagne), les autres données sont remplacées. Le corps neuf remplace l'ancien seulement s'il est fourni. Pur.
+ * gagne), les autres données sont remplacées. Le corps neuf remplace l'ancien seulement s'il est fourni ; il garde la
+ * section facultative de l'ancien s'il n'en a pas : une réécriture du déroulé ne la perd pas. Pur.
  */
 export function fusionner(existante, nouvelle) {
   if (!existante) return nouvelle;
   const parDate = new Map([...existante.donnees.releves, ...nouvelle.donnees.releves].map((r) => [r.le, r]));
   const releves = [...parDate.values()].sort((a, b) => a.le.localeCompare(b.le));
-  return { donnees: { ...existante.donnees, ...nouvelle.donnees, releves }, corps: nouvelle.corps ?? existante.corps };
+  const releve = existante.sections?.[SECTION_RELEVE];
+  const corps = nouvelle.corps && releve && !nouvelle.corps.includes(`## ${SECTION_RELEVE}`) ? `${nouvelle.corps.trim()}\n\n## ${SECTION_RELEVE}\n\n${releve}\n` : nouvelle.corps ?? existante.corps;
+  return { donnees: { ...existante.donnees, ...nouvelle.donnees, releves }, corps };
 }

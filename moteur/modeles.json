@@ -7,6 +7,7 @@
     "fiche-deroule": { "canal": "claude-cli", "modele": "claude-sonnet-5-5" },
     "fiche-matiere": { "canal": "claude-cli", "modele": "claude-sonnet-5-5" },
     "fiche-relecture": { "canal": "claude-cli", "modele": "claude-opus-5-5" },
+    "fiche-commentaires": { "canal": "claude-cli", "modele": "claude-opus-5-5" },
     "relecture-regles": { "canal": "claude-cli", "modele": "claude-opus-5-5" },
     "compte-avis": { "canal": "claude-cli", "modele": "claude-opus-5-5" },
     "hebdo": { "canal": "claude-cli", "modele": "claude-sonnet-5-5" },

@@ -36,6 +36,7 @@ import { PROJET_DEFAUT } from "../lib/projet.mjs";
 import { lireVeilleCompte } from "../lib/veille-compte.mjs";
 import { prendreVerrou } from "../lib/verrou.mjs";
 import { commiterFiches, essayerPush } from "../savoir/commit.mjs";
+import { releverCommentaires } from "../savoir/commentaires.mjs";
 import { ecrireFichesEnAttente, lireFile } from "../savoir/depuis-veille.mjs";
 import { relireFiches } from "../savoir/relire.mjs";
 import { donnerAvis } from "../savoir/avis-comptes.mjs";
@@ -264,7 +265,9 @@ export async function executerQuotidien({ compte = "kairn", dryRun = true, maint
       const r = await ecrireFichesEnAttente({ compte, log, echeance: echeance - RESERVE_MIN * MINUTE });
       if (r.resolus.length) crediterEtat(r.resolus.map(resumeGagnant));
       ecarterDesBases(r.ecartes);
-      return { cout: 0, resolus: r.resolus, details: { ecrites: r.ecrites.length, en_serie: r.enSerie.length, ecartes: r.ecartes, en_attente: r.enAttente }, erreurs: r.echecs.map((e) => `fiche ${e.id} : ${e.erreur}`) };
+      // Les fiches du jour, et celles oubliées par un passage précédent.
+      const c = await releverCommentaires({ compte, log, echeance: echeance - RESERVE_MIN * MINUTE });
+      return { cout: 0, resolus: r.resolus, details: { ecrites: r.ecrites.length, en_serie: r.enSerie.length, ecartes: r.ecartes, en_attente: r.enAttente, commentaires: c.ecrites.length }, erreurs: [...r.echecs.map((e) => `fiche ${e.id} : ${e.erreur}`), ...c.echecs.map((e) => `commentaires de ${e.id} : ${e.erreur}`)] };
     });
     await poste("promotion", async () => {
       if (dryRun) { log("  liste des proposés régénérée hors dry-run, 0 $."); return {}; }
