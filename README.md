@@ -264,9 +264,9 @@ une fois la table d'étiquettes validée (`comptes/kairn/posts/import-2026-10.js
 
 ## Montage
 
-`kairn/montage/` : dérush et transcription d'une vidéo face caméra (`transcrire.mjs`, Groq),
-composition Remotion (`montage/remotion/`). Le code de montage images + voix repris de projets
-archivés attend son intégration dans `moteur/montage/a-integrer/`.
+`npm run monter -- <n>` (`kairn/montage/`) : du rush face caméra à la vidéo montée, avec reprise après un échec.
+Installation, options et `plan.json` : `docs/regles/montage.md`. Code images + voix à intégrer :
+`moteur/montage/a-integrer/`.
 
 ## Tests et contrôles
 

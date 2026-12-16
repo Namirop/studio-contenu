@@ -187,3 +187,8 @@ le message de commit ou le document cité.
   ajoutés ; .bookswithema refusé.
 - 2026-12-16 — Relevés et apparitions de nos posts ajoutés au commit automatique : écrits par chaque passage, ils restaient
   modifiés et bloquaient le push des fiches dès que `main` avait avancé.
+- 2026-12-16 — Montage face caméra générique : `npm run monter`, plan proposé par des règles de code, sans modèle. Les visuels
+  s'accrochent à un mot, pas à une seconde, pour survivre à un nouveau dérush. Reste dans `kairn/montage/` : le déménagement
+  vers `moteur/montage/` (tâche 4.3) attend. Textes plus étroits que sur la vidéo 1 (756 px, centrés à 510) : « D'ENREGISTRER »
+  passait sous les boutons de droite, et les sous-titres sous la capture étaient cachés par le titre sur YouTube.
+- 2026-12-16 — DA de montage : des données de compte (`comptes/kairn/da/montage/`), une seule pour l'instant, d'autres à tester.

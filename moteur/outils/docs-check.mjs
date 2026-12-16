@@ -34,6 +34,8 @@ export const CARTE = {
     "moteur/sources/gagnants.mjs", "comptes/*/veille.yaml", "savoir/domaines/apprentissage/grille.yaml", "moteur/savoir/perennite.mjs", "moteur/outils/rejouer-criteres.mjs",
   ],
   "docs/regles/veille.md": ["comptes/*/regards.md"],
+  "docs/regles/tournage.md": ["kairn/montage/lib/prise.mjs"],
+  "docs/regles/montage.md": ["kairn/montage/monter.mjs", "kairn/montage/lib/plan.mjs", "kairn/montage/remotion/src/Video.tsx", "comptes/*/montage.yaml", "comptes/*/da/montage/"],
   "docs/decisions.md": [],
   "docs/a-faire.md": [],
   "PLAN-2026-12.md": [],
@@ -51,6 +53,8 @@ export const DOCS_TENUS = {
   "docs/regles/redaction.md": { maxLignes: 200, maxCaracteres: 120, auPresent: true },
   "docs/regles/gagnants.md": { maxLignes: 200, maxCaracteres: 120, auPresent: true },
   "docs/regles/veille.md": { maxLignes: 200, maxCaracteres: 120, auPresent: true },
+  "docs/regles/tournage.md": { maxLignes: 70, maxCaracteres: 120, auPresent: true },
+  "docs/regles/montage.md": { maxLignes: 200, maxCaracteres: 120, auPresent: true },
   "docs/a-faire.md": { maxLignes: 200, maxCaracteres: 120 },
 };
 

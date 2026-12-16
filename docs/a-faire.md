@@ -37,3 +37,5 @@ role: Une ligne par reste à faire hors du plan de décembre ; une ligne supprim
 - Carrousel anglais de secours : « 4 reading myths that sound true », sauté le 14/12/2026 sur TikTok, pas encore sorti.
   Prêt dans `donnees/a-publier/cycle-01/2026-12-14/`. S'il part sur TikTok :
   `npm run posts -- publier kairn-tiktok-en-20261214-2 "<url>"`.
+- DA de montage vidéo : en tester d'autres que `bleu-nuit` (demande de Romain, 16/12/2026), une fois les premières
+  vidéos sorties. Une DA est un fichier de `comptes/kairn/da/montage/` ; le même `plan.json` se rend avec chacune.

@@ -17,7 +17,8 @@ Dépôt privé de production de contenu (remote `Namirop/studio-contenu`). L'app
 | un carrousel (`moteur/carrousel.mjs`, `moteur/carrousels/`) | `README.md` § Carrousels, `comptes/kairn/voix/regles-redaction.<langue>.md` |
 | un texte de contenu, en français ou en anglais (couverture, slide, légende, script) | `docs/regles/redaction.md` |
 | un carrousel science | en plus : `comptes/kairn/voix/regles-science.md`, `comptes/kairn/regles/references.json` |
-| le montage (`kairn/montage/`, `moteur/montage/a-integrer/`) | `moteur/montage/a-integrer/README.md` |
+| le montage face caméra (`kairn/montage/`, un `plan.json`) | `docs/regles/montage.md` ; pour tourner, `docs/regles/tournage.md` |
+| le montage images + voix (`moteur/montage/a-integrer/`) | son `README.md` |
 | un chemin entre dossiers (`comptes/`, `donnees/`, `kairn/`, `moteur/`) | `moteur/lib/chemins.mjs` : seul endroit qui le connaît |
 | des clés API | `.env.example` (noms et rôles) ; jamais le `.env` lui-même |
 | des données lourdes, la sauvegarde | `docs/regles/donnees.md` |
