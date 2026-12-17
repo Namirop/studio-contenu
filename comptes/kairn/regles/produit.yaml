@@ -97,30 +97,49 @@ en:
 # de ces valeurs dans `cibles`. Les valeurs par défaut, celles des lecteurs, servent aux cibles sans série propre.
 slide_produit:
   position: 4
-  # DA b (17/12/2026) : `titre` et `suite` de la slide produit, écrite comme un point de la liste ; le corps est
-  # « <etiquette>. <suite> ». `etiquette` dit ce que la cible colle ; `appel` est écrit en texte, en minuscules.
+  # DA b (18/12/2026) : la slide produit se lit comme un conseil de la liste, pas comme une pub. `titres` : 4 ou 5
+  # titres qui tournent d'un post à l'autre dans la langue (rang du post dans le calendrier du cycle). Corps :
+  # « <colle> <suite> ». `colle` dit ce que la cible colle dans Kairn ; `suite` reprend ce qu'on a collé (en anglais,
+  # « them » pour des notes, « the list » pour une liste). `appel` est écrit en texte, en minuscules, sous le corps.
+  # `captures.questions` : 2 ou 3 questions cadrées de la cible (la question et ses deux réponses, en couleur), qui
+  # tournent comme les titres ; `captures.question` sert de repli. Chemins relatifs à donnees/assets/kairn/.
   fr:
     etiquette: Tu colles tes notes de lecture
     appel: Lien en bio
-    titre: "Pour le #1, laisse une appli te reposer la question."
-    suite: "Kairn en tire des questions et te les repose au bon moment : plus tôt si tu te trompes, plus tard si tu as juste."
+    colle: Colle tes notes de lecture dans Kairn.
+    suite: "Il en tire des questions et te les repose au bon moment : plus tôt si tu te trompes, plus tard si tu as juste."
+    titres:
+      - Fais-toi reposer la question.
+      - Fais-toi interroger au lieu de relire.
+      - Reviens-y juste avant d'oublier.
+      - Laisse les questions revenir au bon moment.
+      - Teste-toi sans écrire les questions.
     captures:
       question: lecteurs-fr-question-cadree-mobile.png
   en:
     etiquette: You paste your reading notes
     appel: Link in bio
-    titre: "For #1, let an app ask you again."
-    suite: "Kairn turns it into questions and asks them again at the right time: sooner if you get it wrong, later if you get it right."
+    colle: Paste your reading notes into Kairn.
+    suite: "It turns them into questions and asks them again at the right time: sooner if you get one wrong, later if you get it right."
+    titres:
+      - Get asked the question again.
+      - Get quizzed instead of rereading.
+      - Come back to it right before you forget.
+      - Let the questions come back at the right time.
+      - Test yourself without writing the questions.
     captures:
       question: lecteurs-en-question-cadree-mobile.png
   cibles:
     langues:
       fr:
         etiquette: Tu colles ta liste de vocabulaire
+        colle: Colle ta liste de vocabulaire dans Kairn.
         captures:
           question: langues-fr-question-cadree-mobile.png
       en:
         etiquette: You paste your vocab list
+        colle: Paste your vocab list into Kairn.
+        suite: "It turns the list into questions and asks them again at the right time: sooner if you get one wrong, later if you get it right."
         captures:
           question: langues-en-question-cadree-mobile.png
     lecteurs:
@@ -135,20 +154,23 @@ slide_produit:
     enregistreurs:
       fr:
         etiquette: Tu colles un post enregistré
+        colle: Colle un post enregistré dans Kairn.
         captures:
-          # Le dépôt « enregistreurs » FR porte sur git : trop technique hors d'un carrousel sur le code, qui le
-          # demande par `capture` dans sa slide produit. Ici, la question sur le sommeil du dépôt « lecteurs ».
-          question: lecteurs-fr-question-cadree-mobile.png
+          question: enregistreurs-fr-question-cadree-mobile.png
       en:
         etiquette: You paste a post you saved
+        colle: Paste a post you saved into Kairn.
+        suite: "It turns the post into questions and asks them again at the right time: sooner if you get one wrong, later if you get it right."
         captures:
           question: enregistreurs-en-question-cadree-mobile.png
     etudiants:
       fr:
         etiquette: Tu colles ton cours
+        colle: Colle ton cours dans Kairn.
         captures:
           question: etudiants-fr-question-cadree-mobile.png
       en:
         etiquette: You paste your class notes
+        colle: Paste your class notes into Kairn.
         captures:
           question: etudiants-en-question-cadree-mobile.png

@@ -24,14 +24,23 @@ test("DA b : couverture affiche, un mot en couleur ; couverture titre sans", () 
   assert.doesNotMatch(corps(htmlSlideB(slide, "tiktok", { langue: fr, variante: "titre" })), /<em>/);
 });
 
-test("DA b : slide produit au format des autres, deux captures, « lien en bio » en texte ; fin sans bouton", () => {
-  const p = corps(htmlSlideB({ type: "produit", renvoi: 1, titre: ["Pour le #1, laisse une appli te reposer la question."], corps: "Tu colles ton texte." }, "tiktok", { langue: fr, captures: { depot: "data:a", concepts: "data:b" } }));
-  assert.match(p, /class="slide m"/);
-  assert.equal((p.match(/<figure>/g) || []).length, 2);
+test("DA b : slide produit au format des autres, un seul écran en couleur, « lien en bio » en texte ; fin « Kairn, lien en bio »", () => {
+  const p = corps(htmlSlideB({ type: "produit", renvoi: 1, titre: ["Fais-toi reposer la question."], corps: "Colle tes notes de lecture dans Kairn." }, "tiktok", { langue: fr, captures: { question: "data:a" } }));
+  assert.match(p, /class="slide m p"/);
+  assert.equal((p.match(/<img /g) || []).length, 1);
   assert.match(p, /<p class="bio">lien en bio<\/p>/);
+  assert.doesNotMatch(p, /#1|figure|pastille|bouton/);
   const f = corps(htmlSlideB({ type: "fin", titre: ["Ce soir, note trois idées."] }, "tiktok", { langue: fr }));
-  assert.match(f, /<p class="bio">lien en bio<\/p>/);
+  assert.match(f, /<p class="bio">Kairn, lien en bio<\/p>/);
+  assert.match(corps(htmlSlideB({ type: "fin", titre: ["Tonight, write three ideas."] }, "tiktok", { langue: lireLangue(null, "en") })), /Kairn, link in bio/);
   assert.doesNotMatch(f, /fn-lien|border-radius/);
+});
+
+test("DA b : la capture de la slide produit garde ses couleurs, les photos passent en noir et blanc", () => {
+  const h = htmlSlideB({ type: "produit", renvoi: 1, titre: ["t"], corps: "c" }, "tiktok", { langue: fr, captures: { question: "data:a" } });
+  const regle = h.match(/\.p \.tel-ecran img\{[^}]*\}/)[0];
+  assert.doesNotMatch(regle, /grayscale/);
+  assert.match(h, /\.img\{[^}]*grayscale/);
 });
 
 test("images construites : conversation, liste, onglets ; un type inconnu est refusé", () => {

@@ -118,8 +118,8 @@ export function controlerPlan(carrousel, sujet, langue) {
     if (refs !== [...p.refs].sort().join(", ")) erreurs.push(`mécanisme #${i + 1} : références ${refs || "(aucune)"} au lieu de ${p.refs.join(", ")} (point ${i + 1} du plan)`);
   });
   const produit = carrousel.slides.find((s) => s.type === "produit" || s.type === "kairn");
-  if (produit && (produit.renvoi !== RENVOI_PLAN || !texteCouverture(produit.titre).includes(`#${RENVOI_PLAN}`))) {
-    erreurs.push(`slide produit : elle renvoie au #${RENVOI_PLAN}, dans "renvoi" et dans "titre", quelle que soit sa position`);
+  if (produit && produit.renvoi !== RENVOI_PLAN) {
+    erreurs.push(`slide produit : elle renvoie au #${RENVOI_PLAN} ("renvoi"), quelle que soit sa position`);
   }
   return erreurs;
 }

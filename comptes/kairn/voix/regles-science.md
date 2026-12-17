@@ -42,18 +42,18 @@ autre phrase (« Rereading feels good », « recalling works ») se lit mal.
    - `refs` : 1 ou 2 identifiants pris **uniquement** dans la bibliographie fournie
      (`comptes/kairn/regles/references.json`). Ils restent dans `slides.json` et la légende.
 
-3. `produit` (4e position) : la même mise en page que les autres slides, amenée comme un point de la
+3. `produit` (4e position) : la même mise en page que les autres slides, amenée comme un conseil de la
    liste, pas comme une pub. `renvoi` = 1.
-   - `titre` : « Pour le #1, laisse une appli te reposer la question. » / « For #1, let an app ask
-     you again. »
-   - `corps` : ce qu'on colle (selon la cible : liste de vocabulaire, notes de lecture, post
-     enregistré, tuto ou réponse d'IA, cours), puis « Kairn en tire des questions et te les repose
-     au bon moment : plus tôt si tu te trompes, plus tard si tu as juste. » / « Kairn turns it into
-     questions and asks them again at the right time: sooner if you get it wrong, later if you get
-     it right. »
-   - Quand la consigne donne le `titre` et le `corps`, recopie-les tels quels.
-   - Aucun chiffre, aucune promesse de résultat, aucun prix. Les deux captures de l'app (l'écran où
-     l'on colle, la liste de ce que Kairn en a tiré) et « lien en bio » sont posés par le gabarit.
+   - `titre` et `corps` viennent de `comptes/kairn/regles/produit.yaml` : 4 ou 5 titres par langue qui
+     tournent d'un post à l'autre (« Fais-toi reposer la question. », « Get quizzed instead of
+     rereading. »), jamais « Pour le #1 » ; le corps dit ce que la cible colle, puis ce que Kairn en
+     fait (« Colle tes notes de lecture dans Kairn. Il en tire des questions et te les repose au bon
+     moment : plus tôt si tu te trompes, plus tard si tu as juste. »). En anglais, des notes se
+     reprennent par « them », une liste par « the list ».
+   - Recopie-les tels quels : le générateur les repose de toute façon (`slide-produit.mjs`).
+   - Aucun chiffre, aucune promesse de résultat, aucun prix. Le gabarit pose « lien en bio » et un seul
+     écran de l'app en couleur : une question cadrée de la cible (l'énoncé et ses deux réponses), qui
+     colle à ce qu'on dit de coller et tourne entre 2 ou 3 questions.
    - Pas de champs `rate` ni `reussi` : ils ne servent qu'aux anciens carrousels.
 
 4. `fin` : `titre` = **un geste précis à faire aujourd'hui, ou une question à laquelle on peut répondre
@@ -68,7 +68,7 @@ autre phrase (« Rereading feels good », « recalling works ») se lit mal.
    - Exemples : « Ce soir, note trois idées du dernier livre que tu as fini. », « Raconte à voix
      haute le livre que tu lis en ce moment, en une minute, sans tes notes. », « Cover the Spanish
      side of your list and say each word before you look. »
-   - « Lien en bio » et l'adresse sont posés par le gabarit.
+   - « Kairn, lien en bio » est posé par le gabarit.
 
 ## Rigueur scientifique (obligatoire)
 

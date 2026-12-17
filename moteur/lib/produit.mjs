@@ -17,8 +17,10 @@ const ParLangue = z.object({
   mots_interdits: z.array(Texte).min(1),
 });
 
-const Captures = z.object({ question: Texte.nullable() });
-const SlideLangue = z.object({ etiquette: Texte, appel: Texte, captures: Captures });
+// `questions` : 2 ou 3 questions cadrées qui tournent d'un post à l'autre ; `question` sert de repli.
+const Captures = z.object({ question: Texte.nullable(), questions: z.array(Texte).min(1).optional() });
+// DA b : `titres` tournent d'un post à l'autre ; corps = « <colle> <suite> ».
+const SlideLangue = z.object({ etiquette: Texte, appel: Texte, captures: Captures, colle: Texte, suite: Texte, titres: z.array(Texte).min(2) });
 const Position = z.number().int().min(3).max(6);
 const SlideProduit = z.object({
   position: Position,
@@ -74,8 +76,8 @@ export function produitPourLangue(compte = "kairn", langue = "fr") {
 }
 
 /**
- * Réglages de la slide produit pour une langue et une cible : { position, renvoi, etiquette, appel, captures,
- * depot, promesse }. Le lien court de la dernière slide dépend du canal : lienCourt() de compte.mjs. `cible` absente ou inconnue du compte : réglages par défaut de la langue, sans
+ * Réglages de la slide produit pour une langue et une cible : { position, renvoi, etiquette, appel, titres, colle,
+ * suite, captures, depot, promesse }. Le lien court de la dernière slide dépend du canal : lienCourt() de compte.mjs. `cible` absente ou inconnue du compte : réglages par défaut de la langue, sans
  * promesse ni dépôt propres. `renvoi` = numéro du mécanisme qui précède la slide (position − 2).
  */
 export function slideProduit(compte = "kairn", langue = "fr", cible = null) {
@@ -91,7 +93,7 @@ export function slideProduit(compte = "kairn", langue = "fr", cible = null) {
   return {
     position, renvoi: position - 2, cible: connue,
     etiquette: propre.etiquette ?? base.etiquette, appel: propre.appel ?? base.appel,
-    titre: base.titre ?? null, suite: base.suite ?? null, // DA b : corps = « <etiquette>. <suite> »
+    titres: propre.titres ?? base.titres, colle: propre.colle ?? base.colle, suite: propre.suite ?? base.suite,
     captures: { ...base.captures, ...(propre.captures ?? {}) },
     depot: connue ? p.depots[langue][connue] : null,
     promesse: connue ? cibles[connue].promesse[langue] : null,

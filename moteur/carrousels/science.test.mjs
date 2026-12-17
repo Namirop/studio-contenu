@@ -285,9 +285,8 @@ test("slide produit : le texte de l'app n'est jamais plus petit que le corps des
   for (const l of ["fr", "en"]) for (const c of ["langues", "lecteurs", "enregistreurs", "etudiants"]) {
     const p = slideProduit("kairn", l, c);
     assert.ok(p.etiquette.length <= 34, `${c} ${l} : étiquette trop longue`);
-    // Enregistreurs FR : le dépôt parle de git, la slide prend la question grand public des lecteurs (produit.yaml).
-    const serie = c === "enregistreurs" && l === "fr" ? "lecteurs" : c;
-    assert.equal(p.captures.question, `${serie}-${l}-question-cadree-mobile.png`);
+    assert.equal(p.captures.question, `${c}-${l}-question-cadree-mobile.png`);
+    assert.ok(p.titres.length >= 4 && p.titres.every((t) => !/#\d/.test(t)), `${c} ${l} : 4 titres au moins, sans « #1 »`);
   }
 });
 

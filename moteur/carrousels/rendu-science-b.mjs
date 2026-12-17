@@ -1,7 +1,8 @@
 // carrousels/rendu-science-b.mjs
 // HTML d'une slide du gabarit « science » en DA b (validée le 17/12/2026) : papier gris très clair, encre noire,
 // titres en serif, images en noir et blanc. Pas de pastille, pas d'étiquette mono, pas de souligné, pas de flèche,
-// pas de faux bouton : « lien en bio » est écrit en texte. La slide produit a la même mise en page que les autres.
+// pas de faux bouton : « lien en bio » est écrit en texte. La slide produit a la même mise en page que les autres, et
+// sa capture de l'app est la seule image en couleur.
 // Deux couvertures, choisies par `carrousel.couverture` : « titre » (titre + image) et « affiche » (très gros titre
 // condensé, un mot en couleur). Valeurs : comptes/kairn/da/jetons.json, section « b » (lue par da.mjs).
 
@@ -92,11 +93,15 @@ p{text-wrap:pretty;}
 .m .visuel{flex:1 1 auto;min-height:${B.encart.hauteurMin}px;display:flex;margin-top:48px;}
 .m .visuel.droite{justify-content:flex-end;}
 .m .visuel .img,.m .visuel .construite{width:${B.encart.largeur}px;height:100%;max-height:${B.encart.hauteurMax}px;}
-.m .captures{display:flex;align-items:flex-start;gap:28px;margin-top:44px;}
-.m .captures figure{flex:1 1 0;min-width:0;display:flex;flex-direction:column;}
-.m .captures img{flex:0 0 auto;width:100%;height:auto;object-fit:contain;border:2px solid ${C.encre};background:#fff;
-  filter:grayscale(1) contrast(1.05);}
-.m .captures figcaption{${bloc(T.legende)}font-style:italic;color:${C.gris};margin-top:12px;}
+/* Slide produit : un seul écran de Kairn, en couleur (la seule image en couleur du carrousel), dans un téléphone
+   posé sur la page, centré, qui sort par le bas. La capture n'est pas passée en noir et blanc. */
+.p .tel{flex:0 0 auto;align-self:center;width:${format.telephone}px;
+  margin-top:auto;margin-bottom:-${format.bas + 60}px;padding:16px 16px 0;background:${C.encre};border-radius:70px 70px 0 0;}
+.p .tel-ecran{background:${B.produit.fondApp};border-radius:56px 56px 0 0;overflow:hidden;padding-bottom:${format.bas + 60}px;}
+.p .tel-etat{height:64px;display:flex;align-items:center;justify-content:center;}
+.p .tel-etat b{display:block;width:30%;height:34px;border-radius:999px;background:${C.encre};}
+.p .tel-ecran img{display:block;width:100%;height:auto;}
+.p .bio{margin-top:26px;}
 
 /* Fin */
 .fin{justify-content:center;align-items:center;text-align:center;}
@@ -127,13 +132,12 @@ function titreAffiche(slide, lang) {
 /**
  * HTML complet d'une slide science en DA b.
  * @param variante  « titre » ou « affiche » (couverture seulement)
- * @param captures  { depot, concepts } : data URL des captures de la slide produit
+ * @param captures  { question } : data URL de la question cadrée de la slide produit
  */
 export function htmlSlideB(slide, nomFormat, { plateUrl = null, langue, variante = "titre", captures = {}, produit = slideProduit("kairn", langue.code) } = {}) {
-  const format = FORMATS_SCIENCE[nomFormat];
+  const format = FORMATS_SCIENCE[nomFormat] && { ...FORMATS_SCIENCE[nomFormat], telephone: B.produit.telephone[nomFormat] ?? B.produit.telephone.tiktok };
   if (!format) throw new Error(`format inconnu : ${nomFormat}`);
   const l = langue.code;
-  const L = B.libelles[l];
   let classe, corps;
   if (slide.type === "couverture" && variante === "affiche") {
     classe = "af";
@@ -148,15 +152,15 @@ export function htmlSlideB(slide, nomFormat, { plateUrl = null, langue, variante
     classe = "m";
     corps = `<h2><span class="n">${slide.numero}.</span> ${texte(slide.titre, l)}</h2><p class="corps">${texte(slide.corps, l)}</p>${visuel(slide, plateUrl, l, slide.numero % 2 === 1 ? "droite" : "gauche")}`;
   } else if (estSlideProduit(slide)) {
-    classe = "m";
-    // Chaque capture est recadrée sur ce qui compte (le texte collé, la carte « 4 questions ») : `produit.cadrages`.
-    const fig = (src, legende, cadre) => (src ? `<figure><img src="${src}" style="object-view-box:${cadre}"><figcaption>${ech(legende, l)}</figcaption></figure>` : "");
+    classe = "m p";
+    // La question cadrée (l'énoncé et ses deux réponses) de la cible : slide-produit.mjs la choisit, rendu.mjs la lit.
+    const ecran = captures.question ? `<img src="${captures.question}">` : "";
     corps = `<h2>${texte(slide.titre, l)}</h2><p class="corps">${texte(slide.corps ?? "", l)}</p>
-      <div class="captures">${fig(captures.depot, L.depot, B.produit.cadrages.depot)}${fig(captures.concepts, L.concepts, B.produit.cadrages.concepts)}</div>
-      <p class="bio">${ech(produit.appel.toLowerCase(), l)}</p>`;
+      <p class="bio">${ech(produit.appel.toLowerCase(), l)}</p>
+      <div class="tel"><div class="tel-ecran"><div class="tel-etat"><b></b></div>${ecran}</div></div>`;
   } else {
     classe = "fin";
-    corps = `<h2>${texte(slide.titre, l)}</h2><p class="bio">${ech(produit.appel.toLowerCase(), l)}</p>`;
+    corps = `<h2>${texte(slide.titre, l)}</h2><p class="bio">Kairn, ${ech(produit.appel.toLowerCase(), l)}</p>`;
   }
   return `<!doctype html><html lang="${l}"><head><meta charset="utf-8">
 <style>${policesB()}\n${feuille(format)}</style></head>

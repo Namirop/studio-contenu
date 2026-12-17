@@ -36,3 +36,4 @@ même format.
 | 13 | titre | Série numérotée (« pt. 2 », « part 4 ») sur un sujet qui a marché | @polytay « Pt.7 », @slowinternetclub « part 4 » (r12, c17-5A) | faible | en test | L10 et R9 du cycle 1 |
 | 14 | slide produit | Slide produit au même format que les autres, amenée comme un point de la liste | @amayareading avec ReadUp en slide 4 (958 k vues, r10) | moyen | à tester | |
 | 15 | mise en page | Image calée à gauche ou à droite, texte qui coule à côté | @luke.pr01, « ethan », « Thaddeus » (c17-1B, c17-3B, c17-6B) | faible | à tester | |
+| 16 | slide produit | Version à deux écrans : à gauche ce que tu colles (tes notes de lecture, ta liste), à droite la question que Kairn en tire, les deux en couleur et lisibles sur un téléphone. La version à un écran (la question seule) est celle en place depuis le 18/12 | idée de Romain (18/12/2026), à comparer à la version à un écran | moyen | à tester | |

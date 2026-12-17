@@ -354,21 +354,11 @@
       "hauteurMin": 320
     },
     "produit": {
-      "hauteurMax": 640,
-      "cadrages": {
-        "depot": "inset(30% 4% 28% 4%)",
-        "concepts": "inset(9% 4% 52% 4%)"
-      }
-    },
-    "libelles": {
-      "fr": {
-        "depot": "Tu colles ton texte.",
-        "concepts": "Kairn en tire les questions."
+      "telephone": {
+        "tiktok": 740,
+        "instagram": 720
       },
-      "en": {
-        "depot": "You paste your text.",
-        "concepts": "Kairn turns it into questions."
-      }
+      "fondApp": "#ebe8e1"
     }
   }
 }

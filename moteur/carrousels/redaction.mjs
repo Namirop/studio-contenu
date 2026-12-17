@@ -19,6 +19,7 @@ import { cibleDuCompte, hashtagsCible, imagesAEviter } from "../lib/compte.mjs";
 import { appelerTache, estPayante } from "../lib/modeles.mjs";
 import { slideProduit } from "../lib/produit.mjs";
 import { RENVOI_PLAN, consignePlan, controlerPlan, mentionSuite } from "./plan.mjs";
+import { appliquerProduit, contenuProduit } from "./slide-produit.mjs";
 
 const C = cheminsCompte("kairn");
 
@@ -63,7 +64,7 @@ export function gabaritScience(langue, nb, produit) {
   return `Structure imposée (${nombreSlides("science", nb)} slides, dans cet ordre) :
 - slide 1 "couverture" : { "type":"couverture", "titre":[<1-3 lignes courtes>] }
 ${avant} : { "type":"mecanisme", "numero":<n>, "nom":"<nom court du mécanisme>", "titre":[<1-2 lignes>], "corps":"<2-3 phrases>", "refs":["<id de la bibliographie>", ...] } — le #${r} est le mécanisme que Kairn fait à ta place (se tester, revenir dessus au bon moment).
-- slide ${p} "produit" : ${produit.titre && produit.suite ? `recopie-la telle quelle : { "type":"produit", "renvoi":${r}, "titre":[${JSON.stringify(produit.titre.replace("#1", `#${r}`))}], "corps":${JSON.stringify(`${produit.etiquette}. ${produit.suite}`)} }` : `{ "type":"produit", "renvoi":${r}, "titre":[<titre>], "corps":"<ce que tu colles, puis ce que Kairn en fait>" }`}${apres}
+- slide ${p} "produit" : ${produit.titre && produit.corps ? `recopie-la telle quelle : { "type":"produit", "renvoi":${r}, "titre":[${JSON.stringify(produit.titre)}], "corps":${JSON.stringify(produit.corps)} }` : `{ "type":"produit", "renvoi":${r}, "titre":[<titre>], "corps":"<ce que tu colles, puis ce que Kairn en fait>" }`}${apres}
 - slide ${nombreSlides("science", nb)} "fin" : { "type":"fin", "titre":[<une phrase, 1-3 lignes>], "lien":"${langue.lien}" } : un geste précis à faire aujourd'hui, ou une question à laquelle on répond tout de suite ; sans Kairn ; elle ne redit ni la slide produit ni la question de la légende.${promesse}`;
 }
 
@@ -154,7 +155,9 @@ export async function redigerCarrousel(
   // `cible` : un identifiant de cible de compte.yaml (public, voix, hashtags, promesse de la slide produit).
   const fiche = cibleDuCompte("kairn", cible);
   const voix = fiche.voix[langue.code];
-  const produit = avecPosition(slideProduit("kairn", langue.code, cible), positionProduit, plan ? RENVOI_PLAN : null);
+  // Titre et corps de la slide produit : la rotation de produit.yaml pour ce post (slide-produit.mjs), recopiés tels quels.
+  const texteProduit = contenuProduit({ langue: langue.code, cible, plan: plan?.id, sujet });
+  const produit = { ...avecPosition(slideProduit("kairn", langue.code, cible), positionProduit, plan ? RENVOI_PLAN : null), titre: texteProduit.titre, corps: texteProduit.corps };
   const cibleTexte = fiche.public[langue.code];
 
   const blocs = [
@@ -228,6 +231,7 @@ function analyser(texte, { langue, type, racine, cible = null, positionProduit =
   let controle = { erreurs: [], alertes: [] };
   if (type === "science") {
     carrousel.da = "b"; // DA en vigueur depuis le 17/12/2026 (rendu-science-b.mjs) ; la couverture vient du calendrier
+    appliquerProduit(carrousel); // titre, corps et question cadrée de la slide produit : produit.yaml, jamais le modèle
     controle = controlerScience(carrousel, racine);
     description = ajouterEtudes(description, referencesCitees(carrousel, racine), langue);
   }
