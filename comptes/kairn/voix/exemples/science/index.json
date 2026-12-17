@@ -1,11 +1,13 @@
 {
-  "role": "Exemples validés du type science : les deux carrousels EN à ~5 000 vues, « 4 idées reçues » FR, et ceux des 19, 20 et 21/10 réécrits à la main. L1 (12/12), validé comme référence du cycle 1. au_modele = les deux fournis au modèle à la rédaction, par langue.",
+  "role": "Exemples validés du type science. au_modele = les deux fournis au modèle à la rédaction, par langue : depuis le 17/12/2026, deux carrousels du cycle 1 réécrits dans la DA b (titre d'article, fin en geste ou en question, slide produit en 4). Les autres gardent l'ancien style et ne vont plus au modèle.",
   "en": {
     "au_modele": [
-      "2026-12-12-4-habits-that-make-you-lose-new-words.json",
-      "2026-10-13-4-things-that-stop-you-from-remembering-what-you-study.json"
+      "2026-12-17-4-habits-that-make-you-lose-new-words.json",
+      "2026-12-17-why-tutorials-feel-like-learning.json"
     ],
     "tous": [
+      "2026-12-17-4-habits-that-make-you-lose-new-words.json",
+      "2026-12-17-why-tutorials-feel-like-learning.json",
       "2026-12-12-4-habits-that-make-you-lose-new-words.json",
       "2026-10-13-4-things-that-stop-you-from-remembering-what-you-study.json",
       "2026-10-11-4-memory-myths-that-sound-true.json",
@@ -17,10 +19,12 @@
   },
   "fr": {
     "au_modele": [
-      "2026-12-12-pourquoi-tu-oublies-les-mots-d-anglais-que-tu-viens-d.json",
-      "2026-10-11-4-idees-recues-sur-la-memoire.json"
+      "2026-12-17-pourquoi-tu-oublies-un-livre-en-quelques-semaines.json",
+      "2026-12-17-4-facons-d-utiliser-l-ia-sans-rien-apprendre.json"
     ],
     "tous": [
+      "2026-12-17-pourquoi-tu-oublies-un-livre-en-quelques-semaines.json",
+      "2026-12-17-4-facons-d-utiliser-l-ia-sans-rien-apprendre.json",
       "2026-12-12-pourquoi-tu-oublies-les-mots-d-anglais-que-tu-viens-d.json",
       "2026-10-11-4-idees-recues-sur-la-memoire.json",
       "2026-10-20-4-erreurs-de-revision-que-font-meme-les-bons-eleves.json",

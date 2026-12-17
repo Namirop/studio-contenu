@@ -1,0 +1,83 @@
+{
+  "sujet": "Every tutorial watched, still stuck: 4 mistakes",
+  "gabarit": "science",
+  "langue": "en",
+  "cible": "enregistreurs",
+  "produit_position": 4,
+  "plan": "E2",
+  "couverture_type": "scene",
+  "da": "b",
+  "couverture": "affiche",
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": [
+        "Why tutorials feel like learning"
+      ],
+      "accent": "feel like"
+    },
+    {
+      "type": "mecanisme",
+      "numero": 1,
+      "nom": "The testing effect",
+      "titre": [
+        "You rewatch it instead of quizzing yourself."
+      ],
+      "corps": "After an animated lesson, students who *answered questions about it* did better later than students who *watched it again*. When the tutorial ends, close the tab and *write down the steps* you can remember.",
+      "refs": [
+        "johnson-mayer-2009"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 2,
+      "nom": "The skill illusion",
+      "titre": [
+        "You keep it on repeat until it feels easy."
+      ],
+      "corps": "People watched someone do a trick over and over. The more they watched, *the surer they felt they could do it*. They weren't any better at it. Trying it even a little *brought them back to earth*. Pause at step one and *do step one*.",
+      "refs": [
+        "kardas-obrien-2018"
+      ]
+    },
+    {
+      "type": "produit",
+      "renvoi": 1,
+      "titre": [
+        "For #1, let an app ask you again."
+      ],
+      "corps": "Paste a post you saved, a tutorial or an AI answer. Kairn turns it into questions and asks them again at the right time: sooner if you get it wrong, later if you get it right."
+    },
+    {
+      "type": "mecanisme",
+      "numero": 3,
+      "nom": "Trying first",
+      "titre": [
+        "You check the solution before you try."
+      ],
+      "corps": "Trying to answer *before you see the answer* helps you remember it, *even when your try is wrong*. So guess the next step, break something, and *then hit play*.",
+      "refs": [
+        "kornell-hays-bjork-2009"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 4,
+      "nom": "Interference",
+      "titre": [
+        "You binge tutorials back to back."
+      ],
+      "corps": "What you *learn next competes* with what you just learned. Three tutorials in a row can leave you with a bit of each. *Watch one, build something with it*, and leave the next for tomorrow.",
+      "refs": [
+        "mcgeoch-1932"
+      ]
+    },
+    {
+      "type": "fin",
+      "titre": [
+        "Close the tutorial and redo the first step from memory."
+      ],
+      "lien": "kairn.me/en"
+    }
+  ]
+}

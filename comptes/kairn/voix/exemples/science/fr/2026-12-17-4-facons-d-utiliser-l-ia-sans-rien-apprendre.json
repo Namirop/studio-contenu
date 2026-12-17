@@ -1,0 +1,83 @@
+{
+  "sujet": "4 erreurs à éviter pour apprendre avec l'IA sans devenir accro",
+  "gabarit": "science",
+  "langue": "fr",
+  "cible": "enregistreurs",
+  "produit_position": 4,
+  "plan": "E3",
+  "couverture_type": "promesse",
+  "da": "b",
+  "couverture": "titre",
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": [
+        "4 façons d'utiliser l'IA sans rien apprendre"
+      ],
+      "accent": "rien"
+    },
+    {
+      "type": "mecanisme",
+      "numero": 1,
+      "nom": "L'effet de test",
+      "titre": [
+        "Tu lis sa réponse et tu fermes l'onglet."
+      ],
+      "corps": "Des étudiants qui essayaient de *se rappeler un texte* s'en souvenaient mieux, deux jours et une semaine après, que ceux qui *le relisaient*. Quand l'IA t'explique bien quelque chose, attends un peu, puis *repose-toi la question* sans regarder.",
+      "refs": [
+        "roediger-karpicke-2006"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 2,
+      "nom": "S'entraîner avec l'IA",
+      "titre": [
+        "Tu lui fais faire tes exercices."
+      ],
+      "corps": "Des lycéens s'entraînaient en maths avec une IA qui donnait les réponses. Avec elle, *ils réussissaient mieux*. Sans elle, *ils s'en sortaient moins bien* que ceux qui ne l'avaient jamais eue. Une IA qui guide évitait presque tout ça. Demande-lui *un indice*.",
+      "refs": [
+        "bastani-2025"
+      ]
+    },
+    {
+      "type": "produit",
+      "renvoi": 1,
+      "titre": [
+        "Pour le #1, laisse une appli te reposer la question."
+      ],
+      "corps": "Tu colles un post enregistré, un tuto ou une réponse d'IA. Kairn en tire des questions et te les repose au bon moment : plus tôt si tu te trompes, plus tard si tu as juste."
+    },
+    {
+      "type": "mecanisme",
+      "numero": 3,
+      "nom": "Le réflexe de chercher",
+      "titre": [
+        "Tu poses à l'IA même les questions faciles."
+      ],
+      "corps": "Après avoir cherché des réponses en ligne, des gens y *retournaient plus vite*, *même pour des questions faciles*. L'étude portait sur un moteur de recherche, pas sur une IA. *Laisse-toi dix secondes* avant de demander.",
+      "refs": [
+        "storm-2017"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 4,
+      "nom": "Expliquer de mémoire",
+      "titre": [
+        "Tu la laisses expliquer à ta place."
+      ],
+      "corps": "Ceux qui expliquaient une leçon *sans rien sous les yeux* la comprenaient mieux une semaine après. Lire une explication toute faite *n'aidait pas autant*. Une fois la réponse lue, *redis-la avec tes mots*, écran éteint.",
+      "refs": [
+        "koh-2018"
+      ]
+    },
+    {
+      "type": "fin",
+      "titre": [
+        "Avant ta prochaine question à l'IA, laisse-toi dix secondes pour répondre seul."
+      ],
+      "lien": "kairn.me"
+    }
+  ]
+}

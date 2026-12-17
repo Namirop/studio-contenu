@@ -1,0 +1,84 @@
+{
+  "sujet": "T'as lu un super livre et quelques semaines après il t'en reste rien ?",
+  "gabarit": "science",
+  "langue": "fr",
+  "cible": "lecteurs",
+  "produit_position": 4,
+  "plan": "R4",
+  "couverture_type": "scene",
+  "da": "b",
+  "couverture": "titre",
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": [
+        "Pourquoi tu oublies un livre en quelques semaines"
+      ],
+      "accent": "oublies"
+    },
+    {
+      "type": "mecanisme",
+      "numero": 1,
+      "nom": "La courbe de l'oubli",
+      "titre": [
+        "Tu n'y penses plus les premiers jours."
+      ],
+      "corps": "C'est *juste après* qu'on oublie le plus vite, et ça ralentit ensuite. Cette courbe a été dessinée il y a plus d'un siècle, et des chercheurs *l'ont retrouvée* en refaisant l'expérience. Le lendemain de la dernière page, *repasse cinq minutes* sur ce qu'il t'en reste.",
+      "refs": [
+        "ebbinghaus-1885",
+        "murre-dros-2015"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 2,
+      "nom": "La question avant",
+      "titre": [
+        "Tu attaques un chapitre sans te poser de question."
+      ],
+      "corps": "Des étudiants ont essayé de *répondre à des questions avant de lire* un texte. Même quand ils s'étaient trompés, ils retenaient mieux *ces points-là*. Lis le titre du chapitre, *devine ce qu'il va dire*, et commence.",
+      "refs": [
+        "richland-kornell-kao-2009"
+      ]
+    },
+    {
+      "type": "produit",
+      "renvoi": 1,
+      "titre": [
+        "Pour le #1, laisse une appli te reposer la question."
+      ],
+      "corps": "Tu colles tes notes de lecture. Kairn en tire des questions et te les repose au bon moment : plus tôt si tu te trompes, plus tard si tu as juste."
+    },
+    {
+      "type": "mecanisme",
+      "numero": 3,
+      "nom": "L'interférence",
+      "titre": [
+        "Tu commences un autre livre dans la foulée."
+      ],
+      "corps": "On n'oublie pas seulement parce que le temps passe : ce qu'on apprend juste après *vient brouiller ce qu'on venait d'apprendre*. Entre deux livres, *laisse passer un jour ou deux*, et raconte le premier à quelqu'un.",
+      "refs": [
+        "mcgeoch-1932"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 4,
+      "nom": "Le rôle du sommeil",
+      "titre": [
+        "Tu te couches tard pour le finir."
+      ],
+      "corps": "Le sommeil qui vient après *aide à fixer ce que tu as lu*. La nuit, pendant le sommeil profond, les souvenirs récents *sont réactivés*. Garde le dernier chapitre pour demain, et *va dormir sur ce que tu as déjà lu*.",
+      "refs": [
+        "diekelmann-born-2010"
+      ]
+    },
+    {
+      "type": "fin",
+      "titre": [
+        "Ce soir, note trois idées du dernier livre que tu as fini."
+      ],
+      "lien": "kairn.me"
+    }
+  ]
+}

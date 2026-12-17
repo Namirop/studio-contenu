@@ -4,7 +4,7 @@
 // Pas de logo ni d'interface de marque recopiée : un écran générique. Ce n'est pas une image générée par IA.
 // Décrites dans slides.json, `image.construite` :
 //   { type: "conversation", messages: [{ de: "toi" | "ia", texte }] }
-//   { type: "liste", titre, compte?, elements: [texte, …] }          (enregistrés, captures, formations…)
+//   { type: "liste", titre, compte?, elements: [texte, …], vignettes? }  (enregistrés, captures, liste de mots…)
 //   { type: "onglets", nombre, titres: [texte, …] }                   (onglets ouverts « pour plus tard »)
 
 const ech = (s) => String(s ?? "").replace(/'/g, "’").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -19,7 +19,9 @@ export function cssConstruite(B) {
 .construite .barre{flex:0 0 auto;padding:18px 26px;background:${C.ecran};border-bottom:2px solid ${C.encre};font-weight:500;
   display:flex;justify-content:space-between;align-items:baseline;}
 .construite .barre span{color:${C.gris};}
-.construite .fil{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-end;gap:18px;padding:26px;}
+.construite .fil{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:30px;}
+/* En couverture, l'image construite se lit de loin : texte plus grand. */
+.cv .construite,.af .construite{font-size:${Math.round(t.taille * 1.45)}px;}
 .construite .bulle{max-width:82%;padding:16px 22px;border-radius:22px;}
 .construite .bulle.toi{align-self:flex-end;background:${C.encre};color:${C.ecran};border-bottom-right-radius:6px;}
 .construite .bulle.ia{align-self:flex-start;background:${C.ecran};border:2px solid ${C.encre};border-bottom-left-radius:6px;}
@@ -41,7 +43,9 @@ export function htmlConstruite(c) {
     return `<div class="construite"><div class="fil">${bulles}</div></div>`;
   }
   if (c.type === "liste") {
-    const lignes = c.elements.map((e) => `<div class="ligne"><div class="vignette"></div><div>${ech(e)}</div></div>`).join("");
+    // `vignettes: false` : une liste de mots, sans miniature devant chaque ligne.
+    const vignette = c.vignettes === false ? "" : '<div class="vignette"></div>';
+    const lignes = c.elements.map((e) => `<div class="ligne">${vignette}<div>${ech(e)}</div></div>`).join("");
     return `<div class="construite"><div class="barre">${ech(c.titre)}${c.compte != null ? `<span>${ech(c.compte)}</span>` : ""}</div>${lignes}</div>`;
   }
   if (c.type === "onglets") {

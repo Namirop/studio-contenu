@@ -1,0 +1,85 @@
+{
+  "sujet": "4 habits that make you lose new words",
+  "gabarit": "science",
+  "langue": "en",
+  "cible": "langues",
+  "produit_position": 4,
+  "plan": "L1",
+  "couverture_type": "promesse",
+  "da": "b",
+  "couverture": "affiche",
+  "slides": [
+    {
+      "type": "couverture",
+      "titre": [
+        "4 habits that make you lose new words"
+      ],
+      "accent": "lose"
+    },
+    {
+      "type": "mecanisme",
+      "numero": 1,
+      "nom": "The testing effect",
+      "titre": [
+        "You reread the list instead of testing yourself."
+      ],
+      "corps": "In one experiment with word pairs, rereading words people already knew did *almost nothing* for them a week later. Testing themselves on those same words *made a big difference*. Cover the Spanish side and *pull each word out* from the English before you look.",
+      "refs": [
+        "karpicke-roediger-2008"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 2,
+      "nom": "The spacing effect",
+      "titre": [
+        "You do the whole list in one night."
+      ],
+      "corps": "For the same amount of time, *several short sessions* beat one long one. Hundreds of experiments point that way, including with vocab. Do a little tonight, *a little in two days*, a little next week.",
+      "refs": [
+        "kornell-2009",
+        "cepeda-2006"
+      ]
+    },
+    {
+      "type": "produit",
+      "renvoi": 1,
+      "titre": [
+        "For #1, let an app ask you again."
+      ],
+      "corps": "Paste your vocab list. Kairn turns it into questions and asks them again at the right time: sooner if you get it wrong, later if you get it right."
+    },
+    {
+      "type": "mecanisme",
+      "numero": 3,
+      "nom": "Interference",
+      "titre": [
+        "You learn words in themed sets."
+      ],
+      "corps": "All the fruits, then all the colors. It feels tidy, but words from the same theme *get in each other's way*. In two studies they were *harder to learn* than unrelated words. *Mix your themes* from day one.",
+      "refs": [
+        "tinkham-1993",
+        "waring-1997"
+      ]
+    },
+    {
+      "type": "mecanisme",
+      "numero": 4,
+      "nom": "Successive relearning",
+      "titre": [
+        "You drop a word the first time you get it right."
+      ],
+      "corps": "One right answer is a start. In a study on learning definitions, *coming back days later* is what made them last, and each round *went faster* than the first. Keep the words you got right *on your list*.",
+      "refs": [
+        "rawson-dunlosky-2011"
+      ]
+    },
+    {
+      "type": "fin",
+      "titre": [
+        "Cover the Spanish side of your list and say each word before you look."
+      ],
+      "lien": "kairn.me/en"
+    }
+  ]
+}
