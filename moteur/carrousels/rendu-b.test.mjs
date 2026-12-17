@@ -45,7 +45,7 @@ test("DA b : la capture de la slide produit garde ses couleurs, les photos passe
 
 test("images construites : conversation, liste, onglets ; un type inconnu est refusé", () => {
   const c = htmlConstruite({ type: "conversation", messages: [{ de: "toi", texte: "C'est quoi ?" }, { de: "ia", texte: "Une réponse." }] });
-  assert.match(c, /bulle toi">C’est quoi \?<\/div><div class="bulle ia">/);
+  assert.match(c, /bulle toi">C’est quoi\u00a0\?<\/div><div class="bulle ia">/);
   assert.match(htmlConstruite({ type: "liste", titre: "Enregistrés", compte: 214, elements: ["a", "b"] }), /Enregistrés<span>214<\/span>.*ligne/s);
   assert.match(htmlConstruite({ type: "onglets", nombre: 47, titres: ["x"] }), /onglet actif/);
   assert.throws(() => htmlConstruite({ type: "logo" }), /type inconnu/);

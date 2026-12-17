@@ -26,7 +26,13 @@
     },
     "noteMin": 7,
     "toursMax": 2,
-    "cascade": true
+    "cascade": true,
+    "b": {
+      "tours": 2,
+      "construitesMax": 3,
+      "candidatsAveugle": 2,
+      "controles": 2
+    }
   },
   "redaction": {
     "effort": "medium",

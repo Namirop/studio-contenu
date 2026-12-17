@@ -45,10 +45,15 @@ const TOURNURES = [
   [/\bt[’']en (as|avais|auras|retiens|oublies|apprends|sais|veux|souviens pas)\b/i, "« t'en » pour « tu en »"],
   [/\btrucs?\b/i, "« truc »"],
 ];
+// « tu » élidé devant un verbe (relevés le 18/12/2026), hors d'une parole citée entre « » (« Toi, t'es visuel ») ;
+// « te » élidé reste admis (« ça t'apprend », « tu t'entraînes »).
+const TU_ELIDE = /(^|[^\p{L}])t[’'](es|étais|hésites|écoutes|apprends|avais|arrives|oublies|retiens)\b/iu;
 
 /** Tournures interdites d'un texte publié (slide ou légende) : la liste de leurs noms, vide si rien. */
 export function tournuresInterdites(texte) {
-  return TOURNURES.filter(([motif]) => motif.test(texte)).map(([, nom]) => nom);
+  const noms = TOURNURES.filter(([motif]) => motif.test(texte)).map(([, nom]) => nom);
+  if (TU_ELIDE.test(String(texte).replace(/«[^»]*»/g, ""))) noms.push("« t'es », « t'hésites »… pour « tu »");
+  return noms;
 }
 
 /** Texte affiché d'une slide science (pour les contrôles). */

@@ -25,6 +25,14 @@ const Config = z
       toursMax: z.number().int().min(0).max(4),
       // Vrai : les sources sont essayées une à une, dans l'ordre de `sources`, jusqu'à une image qui passe la note.
       cascade: z.boolean().default(false),
+      // DA b (choix-b.mjs) : tours d'idées par slide, images construites au plus par carrousel, candidates passées au
+      // test à l'aveugle par idée, regards sur le rendu (le premier, puis celui d'après les corrections).
+      b: z.object({
+        tours: z.number().int().min(1).max(3),
+        construitesMax: z.number().int().min(0).max(5),
+        candidatsAveugle: z.number().int().min(1).max(4),
+        controles: z.number().int().min(1).max(3),
+      }).optional(),
     }),
     redaction: z.object({
       effort: z.enum(["low", "medium", "high", "xhigh", "max"]),

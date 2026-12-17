@@ -10,12 +10,13 @@
 //   images    <dossier>                                 images + rendu à partir d'un texte validé
 //   generer   <fichier.json> [--sujet "..."] [--lang …] [--type …]   texte fourni → images (si besoin) + rendu
 //   remplacer <dossier> --slide N (--candidate K | --requete "...")   change une image, re-rend
+//   refaire   <dossier> [--suffixe c]                   DA b : images choisies de zéro dans un dossier voisin
 //
 // Options communes : --formats tiktok,instagram   --dry-run   --continuer (rediger → enchaîne images)
 // La langue et le type sont portés par slides.json : `images` et `remplacer` les relisent.
 
 import { readFileSync, existsSync, mkdirSync, copyFileSync } from "node:fs";
-import { join, dirname, extname } from "node:path";
+import { join, dirname, extname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { lireConfig, chargerEnv } from "./carrousels/config.mjs";
@@ -26,7 +27,7 @@ import { estPayante } from "./lib/modeles.mjs";
 import { cibleDuCompte, imagesAEviter } from "./lib/compte.mjs";
 import { lireLangue, verifierType } from "./carrousels/langue.mjs";
 import { redigerCarrousel, consignesImages, relancerRequetes, insererAvantHashtags, nombreSlides, separateur, POSITIONS_PRODUIT } from "./carrousels/redaction.mjs";
-import { chercherCandidates, noterTelechargement, rechercherSource, telechargerImage } from "./carrousels/images.mjs";
+import { chercherCandidates, exclue, noterTelechargement, rechercherSource, telechargerImage } from "./carrousels/images.mjs";
 import { declarerTelechargements } from "./carrousels/recherches.mjs";
 import { chercherCommons, telechargerCommons } from "./carrousels/commons.mjs";
 import { classerCandidates } from "./carrousels/classement.mjs";
@@ -43,6 +44,8 @@ import { lireCycle, lireSujet, postDuCycle, reglagesDuPlan } from "./carrousels/
 import { relative } from "node:path";
 import { cheminsCompte } from "./lib/chemins.mjs";
 import { execFileSync } from "node:child_process";
+import { choisirImagesB, depsReelles, reglagesB } from "./carrousels/choix-b.mjs";
+import { appliquerProduit } from "./carrousels/slide-produit.mjs";
 
 const RACINE = dirname(fileURLToPath(import.meta.url));
 const AUJOURDHUI = new Date().toISOString().slice(0, 10);
@@ -76,11 +79,6 @@ function contexte({ dryRun = false } = {}) {
   return { racine: RACINE, config, cles, budget, estimations };
 }
 
-// Images générées par IA : exclues des banques (règle du type science, appliquée partout).
-const GENEREE = /\b(ai[- ]generated|generative ai|ai art|midjourney|stable diffusion|dall-?e)\b/i;
-// Comptes de marques sur les banques (Unsplash+) : pubs produit, parfois d'un concurrent, parfois générées.
-const MARQUE = /\b(microsoft|windows|copilot|linkedin|google|deepmind|openai|adobe|meta|samsung|apple|getty|shutterstock|istock)\b/i;
-const exclue = (c) => GENEREE.test(c.alt) || MARQUE.test(c.auteur);
 // Image déjà fournie (chemin local existant, ex. figure de couverture faite à la main) : ni consigne ni recherche.
 const imageFournie = (s) => Boolean(s.image?.chemin && existsSync(s.image.chemin));
 // Photo déjà choisie à la main parmi des candidates (slides.json) : rien à chercher, il reste à la télécharger.
@@ -199,10 +197,11 @@ function crediterIllustrations(carrousel, description) {
   if (description == null) return description;
   const parAuteur = new Map();
   for (const s of carrousel.slides) {
-    const c = (s.image?.candidates || []).find((x) => x.id === s.image?.choisie);
+    // Une image construite remplace la photo : la candidate notée n'est pas affichée, rien à créditer.
+    const c = s.image?.construite ? null : (s.image?.candidates || []).find((x) => x.id === s.image?.choisie);
     if (c?.licence && /^cc[ -]by|^attribution$/i.test(c.licence)) parAuteur.set(`${c.auteur} (${c.licence})${c.source === "commons" ? ", via Wikimedia Commons" : ""}`, true);
   }
-  if (!parAuteur.size) return description;
+  if (!parAuteur.size) return description.split("\n").filter((l) => !l.startsWith(lireLangue(RACINE, carrousel.langue).description.illustrations)).join("\n").replace(/\n{3,}/g, "\n\n");
   const langue = lireLangue(RACINE, carrousel.langue);
   const libelle = langue.description.illustrations;
   const ligne = `${libelle} ${[...parAuteur.keys()].join(separateur(langue))}.`;
@@ -339,6 +338,7 @@ async function cmdRediger(opts) {
 
 // --- Sous-flux : consignes → images → fonds → rendu --------------------------------------------
 async function pipelineImages(carrousel, dossier, ctx, { description, formats }) {
+  if (carrousel.gabarit === "science" && carrousel.da === "b") return pipelineImagesB(carrousel, dossier, ctx, { description, formats });
   const aDesRequetes = (s) => s.image?.requetes?.length || s.image?.commons?.length;
   if (carrousel.slides.some((s) => !sansImage(s) && !imageFournie(s) && !candidateChoisie(s) && !aDesRequetes(s))) {
     console.log("Consignes visuelles + requêtes…");
@@ -348,6 +348,57 @@ async function pipelineImages(carrousel, dossier, ctx, { description, formats })
   await choisirImages(carrousel, ctx);
   await telechargerFonds(carrousel, dossier, ctx);
   await rendreEtEcrire(carrousel, dossier, ctx, { description, formats });
+}
+
+/**
+ * DA b : idées, recherche, test à l'aveugle et contrôle du rendu, sans relecture (choix-b.mjs). Toutes les slides à
+ * image repartent de zéro, sauf une image déjà fournie à la main (`chemin` sans candidates ni idées).
+ */
+async function pipelineImagesB(carrousel, dossier, ctx, { description, formats }) {
+  const langue = lireLangue(RACINE, carrousel.langue);
+  const dejaVues = chargerHistorique(RACINE, carrousel.langue, { saufSujet: carrousel.sujet });
+  const couverturesPrecedentes = chargerSujets(RACINE, carrousel.langue).filter((e) => e.couverture && e.sujet !== carrousel.sujet).slice(-2).map((e) => e.couverture);
+  const deps = await depsReelles(carrousel, { dossier, ctx, langue, eviter: imagesAEviter("kairn", carrousel.cible), dejaVues, couverturesPrecedentes });
+  console.log("Idées d'images (Opus), recherche, test à l'aveugle (Sonnet), contrôle du rendu (Opus)…");
+  try {
+    await choisirImagesB(carrousel, {
+      reglages: reglagesB(ctx.config),
+      deps,
+      journal: (i, r) => {
+        const c = r.choix;
+        const quoi = !c ? "À REVOIR" : c.construite ? `image construite (${c.construite.type})` : `${c.candidate.source} (${c.candidate.auteur}), note ${c.candidate.note}/10`;
+        console.log(`  slide ${i + 1} : ${quoi}${c ? ` · idée « ${c.idee.description} » · aveugle : ${c.aveugle.certitude}` : ` · ${r.aRevoir}`}`);
+        ecrireSortie(dossier, { carrousel, description, racine: RACINE });
+      },
+    });
+  } finally {
+    await deps.fermer();
+  }
+  await rendreEtEcrire(carrousel, dossier, ctx, { description, formats });
+}
+
+// --- Commande : refaire <dossier> [--suffixe c] -----------------------------------------------
+/**
+ * Refait les images d'un carrousel en DA b dans un dossier voisin (`<date du jour>-<sujet>-<suffixe>`) : même texte,
+ * slide produit reposée (slide-produit.mjs), images choisies de zéro. Le dossier d'origine ne bouge pas.
+ */
+async function cmdRefaire(opts) {
+  const source = opts._[0];
+  if (!source || !existsSync(join(source, "slides.json"))) err("dossier d'un carrousel requis : node carrousel.mjs refaire <dossier> [--suffixe c]");
+  const ctx = contexte({ dryRun: !!opts["dry-run"] });
+  const carrousel = validerCarrousel(JSON.parse(readFileSync(join(source, "slides.json"), "utf8")));
+  if (carrousel.gabarit !== "science" || carrousel.da !== "b") err("refaire ne vaut que pour un carrousel science en DA b.");
+  exigerRigueur(carrousel, opts);
+  const nom = basename(source).replace(/^\d{4}-\d{2}-\d{2}-/, "").replace(/-[a-z]$/, "");
+  const suffixe = opts.suffixe && opts.suffixe !== true ? String(opts.suffixe) : "c";
+  const dossier = join(dirname(source), `${AUJOURDHUI}-${nom}-${suffixe}`);
+  if (opts["dry-run"]) { console.log(`[dry-run] ${source} → ${dossier} : idées, recherche, test à l'aveugle et contrôle par claude -p (0 $).`); return; }
+  mkdirSync(dossier, { recursive: true });
+  for (const s of carrousel.slides) if (!sansImage(s)) s.image = {};
+  appliquerProduit(carrousel);
+  const description = existsSync(join(source, "description.txt")) ? readFileSync(join(source, "description.txt"), "utf8") : null;
+  console.log(`${source} → ${dossier}`);
+  await pipelineImages(carrousel, dossier, ctx, { description, formats: formatsDe(opts, ctx.config) });
 }
 
 // --- Commande : images <dossier> ---------------------------------------------------------------
@@ -523,6 +574,7 @@ const AIDE = `carrousel.mjs — générateur de carrousels Kairn
   node carrousel.mjs images    <dossier>
   node carrousel.mjs generer   <fichier.json> [--sujet "..."] [--lang fr|en] [--type memo|science]
   node carrousel.mjs remplacer <dossier> --slide N (--candidate K | --requete "..." | --commons "...")
+  node carrousel.mjs refaire   <dossier> [--suffixe c]   DA b : mêmes textes, slide produit et images refaites à côté
   node carrousel.mjs animer    <dossier> (--irm [--nb 4] | --effacement | --images a.png,b.png) [--lent]   couverture animée (TikTok)
   node carrousel.mjs declarer                          déclare à Unsplash les photos retenues (attend le quota)
 
@@ -538,6 +590,7 @@ async function main() {
     else if (cmd === "images") await cmdImages(opts);
     else if (cmd === "generer") await cmdGenerer(opts);
     else if (cmd === "remplacer") await cmdRemplacer(opts);
+    else if (cmd === "refaire") await cmdRefaire(opts);
     else if (cmd === "animer") await cmdAnimer(opts);
     else if (cmd === "declarer") await cmdDeclarer();
     else { console.log(AIDE); if (cmd && cmd !== "aide" && cmd !== "--help") process.exit(1); }

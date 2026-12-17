@@ -36,6 +36,7 @@ export const CARTE = {
   "docs/regles/relecture.md": ["comptes/*/consignes-tri.yaml", "comptes/*/veille.yaml", "moteur/lib/tri-cibles.mjs", "moteur/savoir/"],
   "docs/regles/scripts.md": ["comptes/*/compte.yaml", "moteur/lib/generateur.mjs", "moteur/lib/scripts-garde-fous.mjs", "moteur/lib/scripts-matiere.mjs", "moteur/lib/scripts-registre.mjs", "moteur/savoir/sorties-comptes.mjs"],
   "docs/regles/veille.md": ["comptes/*/regards.md"],
+  "docs/regles/images.md": ["moteur/carrousels/choix-b.mjs", "moteur/carrousels/idees.mjs", "moteur/carrousels/aveugle.mjs", "moteur/carrousels/controle-rendu.mjs", "moteur/carrousels/construites.mjs"],
   "docs/decisions.md": [],
   "docs/a-faire.md": [],
   "PLAN-2026-12.md": [],
@@ -54,6 +55,7 @@ export const DOCS_TENUS = {
   "docs/regles/gagnants.md": { maxLignes: 200, maxCaracteres: 120, auPresent: true },
   "docs/regles/relecture.md": { maxLignes: 200, maxCaracteres: 120, auPresent: true },
   "docs/regles/veille.md": { maxLignes: 200, maxCaracteres: 120, auPresent: true },
+  "docs/regles/images.md": { maxLignes: 200, maxCaracteres: 120, auPresent: true },
   "docs/a-faire.md": { maxLignes: 200, maxCaracteres: 120 },
 };
 

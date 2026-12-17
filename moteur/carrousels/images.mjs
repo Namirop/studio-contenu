@@ -11,6 +11,13 @@ import { flickr } from "./flickr.mjs";
 import { wellcome } from "./wellcome.mjs";
 import { aDeclarer, avecCache, requeteUnsplash } from "./recherches.mjs";
 
+// Images générées par IA : exclues des banques (règle du type science, appliquée partout).
+const GENEREE = /\b(ai[- ]generated|generative ai|ai art|midjourney|stable diffusion|dall-?e)\b/i;
+// Comptes de marques sur les banques (Unsplash+) : pubs produit, parfois d'un concurrent, parfois générées.
+const MARQUE = /\b(microsoft|windows|copilot|linkedin|google|deepmind|openai|adobe|meta|samsung|apple|getty|shutterstock|istock)\b/i;
+/** Candidate à écarter : image générée, ou publiée par une marque. */
+export const exclue = (c) => GENEREE.test(c.alt ?? "") || MARQUE.test(c.auteur ?? "");
+
 const ORIENTATION = { portrait: "portrait", paysage: "landscape", carre: "squarish" };
 
 async function json(url, options, quoi) {

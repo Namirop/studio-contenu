@@ -18,6 +18,7 @@ qui porte la règle. `npm run docs:check` vérifie l'en-tête, les chemins cité
 | `docs/regles/gagnants.md` | critères « gagnant » (contenus, pubs Meta), seuils dans `veille.yaml`, portée des niveaux de patterns |
 | `docs/regles/scripts.md` | scripts face caméra : matière tirée de la base, garde-fous, comptes suivis à sortir |
 | `docs/regles/relecture.md` | cible d'une fiche : tri, relecteur, décisions de Romain, règles apprises, autonomie |
+| `docs/regles/images.md` | images des carrousels en DA b : idées, test à l'aveugle, contrôle du rendu, photo ou image construite |
 | `docs/regles/veille.md` | regard manuel sur le Creative Center de TikTok : quoi, quand, où le noter |
 
 Les règles `carrousels` et `savoir` s'écrivent avec les lots 1 et 2.

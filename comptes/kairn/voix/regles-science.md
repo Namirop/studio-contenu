@@ -41,6 +41,8 @@ autre phrase (« Rereading feels good », « recalling works ») se lit mal.
      geste mignon (« raconte-le à ta cuisine vide », « to your dog »).
    - `refs` : 1 ou 2 identifiants pris **uniquement** dans la bibliographie fournie
      (`comptes/kairn/regles/references.json`). Ils restent dans `slides.json` et la légende.
+   - Couverture « Comment… » / « How to… » : chaque titre de mécanisme est un geste à faire
+     (« Espace tes séances si ton départ est loin. »), pas une erreur (docs/regles/redaction.md).
 
 3. `produit` (4e position) : la même mise en page que les autres slides, amenée comme un conseil de la
    liste, pas comme une pub. `renvoi` = 1.

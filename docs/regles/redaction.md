@@ -55,14 +55,25 @@ Repères : nos deux meilleurs posts français, « Quoi faire après un cours pou
 Un titre de slide suit le même principe : il se comprend seul et nomme son objet (le livre, l'IA,
 l'image). Pas de pronom sans antécédent.
 
+Une couverture « Comment… » ou « How to… » promet une méthode : les titres de ses slides sont des
+gestes à faire, pas des erreurs. « Espace tes séances si ton départ est loin. », pas « Tu t'y mets
+tous les jours jusqu'au départ. » ; « Retell it from memory, book closed. », pas « You never try to
+retell it from memory. ». Les autres couvertures (« 4 erreurs… », « Pourquoi… ») gardent des titres
+qui disent l'erreur.
+
+Une même tournure d'amorce (« Dans une étude sur du vocabulaire », « In a study on vocab ») ne
+revient ni deux fois dans un carrousel, ni d'un post au suivant sur un compte : on dit plutôt ce que
+l'étude a fait apprendre (des mots de swahili, des cartes de vocabulaire, des paires de mots).
+
 ## Registre
 
 Il vaut pour la couverture, les slides et la légende.
 
 - Un français écrit, simple et direct, comme un bon article grand public. Le registre parlé n'est
   admis nulle part.
-- On s'adresse au lecteur, avec « tu » quand c'est naturel. Jamais « t'as », ni « t'en » pour
-  « tu en » (« tu en retrouves combien »). « T'en » pour « te en » reste normal (« il t'en reste »).
+- On s'adresse au lecteur, avec « tu » quand c'est naturel. « Tu » ne s'élide jamais : ni « t'as »,
+  ni « t'es », ni « t'hésites », ni « t'en » pour « tu en » (« tu en retrouves combien »). « T' »
+  pour « te » reste normal (« il t'en reste », « ça t'apprend »).
 - La négation garde son « ne ». Pas de « truc », pas d'oral appuyé.
 - Pas de complicité forcée (« on a tous », « we've all », « of course you get it ») ni de geste
   mignon (« raconte-le à ta cuisine vide », « to your dog »).
@@ -78,6 +89,7 @@ Il vaut pour la couverture, les slides et la légende.
 - `comptes/kairn/voix/regles-science.md` : structure du type science, slide produit, dernière slide.
 - `comptes/kairn/compte.yaml` : la voix de chaque cible (lecteur, scènes, mots à employer et à éviter).
 - `moteur/carrousels/references.mjs` (`tournuresInterdites`) refuse, sur les slides science et la
-  légende, un tiret « — » ou « – », « t'as », « t'en » pour « tu en » et « truc ».
+  légende, un tiret « — » ou « – », « t'as », « t'es », « t'hésites » et les autres « tu » élidés
+  courants, « t'en » pour « tu en » et « truc ».
 - Aucun contrôle automatique ne repère un calque ni le reste du registre. La garde reste la relecture
   de Romain avant publication.

@@ -14,12 +14,15 @@ const CHEMIN_SUJETS = (racine, langue) => join(DOSSIER(racine, langue), "sujets.
 
 const lireJson = (c) => (existsSync(c) ? JSON.parse(readFileSync(c, "utf8")) : []);
 
-/** Ensemble des ids d'images déjà utilisées dans cette langue (à exclure des nouvelles recherches). */
-export function chargerHistorique(racine, langue = "fr") {
+/**
+ * Ensemble des ids d'images déjà utilisées dans cette langue (à exclure des nouvelles recherches). `saufSujet` : les
+ * images de ce sujet restent permises (un carrousel refait peut reprendre ses propres photos).
+ */
+export function chargerHistorique(racine, langue = "fr", { saufSujet = null } = {}) {
   const c = CHEMIN(racine, langue);
   if (!existsSync(c)) return new Set();
   const journal = JSON.parse(readFileSync(c, "utf8"));
-  return new Set(journal.map((e) => e.id));
+  return new Set(journal.filter((e) => !saufSujet || e.sujet !== saufSujet).map((e) => e.id));
 }
 
 /** Ajoute des images à l'historique de la langue (avec le sujet et la date). */

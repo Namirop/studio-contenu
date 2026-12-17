@@ -1,0 +1,18 @@
+{
+  "_lire": "Images jugées par Romain le 17/12/2026 (bonnes et mauvaises), cas de test du choix d'images en DA b : calibrer-images.mjs les passe dans la note du choix final, le test à l'aveugle et le contrôle du rendu. Dossiers relatifs à donnees/sorties/kairn/ (hors git).",
+  "cas": [
+    { "attendu": "bon", "image": "le livre à 02:05", "dossier": "fr/2026-12-17-r4-b", "slide": 6 },
+    { "attendu": "bon", "image": "la fille derrière son livre", "dossier": "en/2026-12-17-r7-b", "slide": 1 },
+    { "attendu": "bon", "image": "la conversation avec l'IA", "dossier": "fr/2026-12-17-e3-b", "slide": 1 },
+    { "attendu": "bon", "image": "l'anglais masqué", "dossier": "fr/2026-12-17-l8-b", "slide": 2 },
+    { "attendu": "mauvais", "image": "le chat qui dort", "dossier": "fr/2026-12-17-l10-b", "slide": 6 },
+    { "attendu": "mauvais", "image": "le canapé", "dossier": "fr/2026-12-17-l8-b", "slide": 3 },
+    { "attendu": "mauvais", "image": "les hommes dans la rue", "dossier": "fr/2026-12-17-e3-b", "slide": 6 },
+    { "attendu": "mauvais", "image": "le MacBook fermé", "dossier": "fr/2026-12-17-e3-b", "slide": 2 },
+    { "attendu": "mauvais", "image": "les fleurs séchées", "dossier": "en/2026-12-17-r8-b", "slide": 1 },
+    { "attendu": "mauvais", "image": "le café avec carnet", "dossier": "en/2026-12-17-r8-b", "slide": 2 },
+    { "attendu": "mauvais", "image": "la vieille lettre", "dossier": "fr/2026-12-17-l10-b", "slide": 2 },
+    { "attendu": "mauvais", "image": "le panneau coupé", "dossier": "fr/2026-12-17-l10-b", "slide": 1 },
+    { "attendu": "mauvais", "image": "les cerveaux coupés", "dossier": "en/2026-12-17-l1-b", "slide": 1 }
+  ]
+}

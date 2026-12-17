@@ -32,6 +32,23 @@ Critères, par ordre d'importance :
 Note sur une échelle absolue, pas relative aux autres candidates : 9-10 = on la publierait telle quelle ; 7-8 = bonne ; 5-6 = passable, le lien demande un effort ; 0-4 = hors sujet ou faible. Si aucune ne colle, mets des notes basses : une autre recherche sera lancée.
 Réponds UNIQUEMENT en JSON : {"classement":[{"id":"...","note":<0-10>,"raison":"<courte>"}]} du meilleur au moins bon, toutes les candidates classées.`;
 
+// DA b (18/12/2026) : l'image est jugée contre le TITRE de la slide, pour quelqu'un qui n'a pas lu le corps ; l'idée
+// visuelle n'est qu'une piste. Exemples bons et mauvais jugés par Romain le 17/12 (docs/regles/images.md).
+const SYSTEME_B = `Tu notes des photos candidates pour une slide d'un carrousel Kairn en DA b : page crème, la photo est posée en encart, passée en NOIR ET BLANC, vue en petit (300 pixels) dans un fil TikTok par quelqu'un qui ne connaît pas le compte et NE LIT PAS le corps de la slide.
+On te donne le titre de la slide et une idée d'image : l'idée n'est qu'une piste, tu juges la photo contre le TITRE.
+Critères, par ordre d'importance :
+1. ÉVIDENCE : à côté du titre, le rapport saute aux yeux sans explication. L'image montre l'objet ou le geste que nomme le titre (le livre, le réveil, l'écran, la main qui écrit de mémoire). Une ambiance (café, canapé, fleurs, animal, rue, paysage) ou un symbole qu'il faut interpréter ne vaut pas plus de 4.
+2. SUJET ENTIER ET BIEN CADRÉ : le sujet n'est pas coupé par le bord (un cerveau, un panneau, un visage tronqué : 3 au plus), il est gros dans le cadre et net.
+3. FORT EN PETIT ET EN NOIR ET BLANC : contraste franc, un seul sujet, pas de scène confuse ni de décor vide.
+4. VRAIE PHOTO : prise sur le vif ; pas de stock posé (sourire à l'objectif, bureau mis en scène), pas de rendu 3D, pas d'image générée, pas de filigrane ni de texte incrusté.
+5. COHÉRENCE : différente des images déjà retenues pour ce carrousel (données plus bas).
+Bons exemples : un livre ouvert à côté d'un réveil à 02:05 pour « Tu te couches tard pour le finir » ; une fille cachée derrière son livre pour « Pourquoi tu retiens si peu de ce que tu lis ».
+Mauvais exemples : un chat qui dort, un canapé, des hommes dans la rue, un MacBook fermé, des fleurs séchées sur un livre, un café avec un carnet, une vieille lettre, un panneau coupé, des cerveaux coupés.
+Note sur une échelle absolue : 9-10 = on la publierait telle quelle ; 7-8 = bonne, évidente ; 5-6 = il faut chercher le lien ; 0-4 = hors sujet, ambiance ou sujet coupé. Si aucune ne colle, mets des notes basses.
+Réponds UNIQUEMENT en JSON : {"classement":[{"id":"...","note":<0-10>,"raison":"<courte>"}]} du meilleur au moins bon, toutes les candidates classées.`;
+
+const SYSTEMES = { memo: SYSTEME, science: SYSTEME_SCIENCE, "science-b": SYSTEME_B };
+
 const SCHEMA_CLASSEMENT = {
   type: "object",
   properties: { classement: { type: "array", items: { type: "object", properties: { id: { type: "string" }, note: { type: "number" }, raison: { type: "string" } }, required: ["id", "note", "raison"] } } },
@@ -43,8 +60,9 @@ const SCHEMA_CLASSEMENT = {
  * (`images_a_eviter` de compte.yaml). Sans liste, l'en-tête est inchangé.
  */
 export function enTete(slide, consigne, eviter = [], contexte = []) {
-  const lignes = [`TEXTE DE LA SLIDE : « ${texteSlide(slide)} »`];
-  if (consigne) lignes.push(`CONSIGNE VISUELLE : ${consigne}`);
+  // DA b : le titre seul, tel que le voit quelqu'un qui ne lit pas le corps.
+  const lignes = [slide.daB ? `TITRE DE LA SLIDE : « ${[slide.titre].flat().join(" ")} »` : `TEXTE DE LA SLIDE : « ${texteSlide(slide)} »`];
+  if (consigne) lignes.push(`${slide.daB ? "IDÉE D'IMAGE (une piste, pas le critère)" : "CONSIGNE VISUELLE"} : ${consigne}`);
   for (const l of contexte) lignes.push(l);
   if (eviter.length) {
     lignes.push(`IMAGES À ÉCARTER pour ce public : ${eviter.join(" ; ")}. Une candidate qui montre l'une d'elles, ou qui pourrait être prise pour l'une d'elles, prend la note 0 et va en fin de classement, même si elle colle au texte.`);
@@ -90,7 +108,7 @@ async function classerParModele(slide, candidates, consigne, { config, gabarit, 
       noms.push(nom);
     }
     const demande = `${enTete(slide, consigne, eviter, contexte)}\n\nOuvre chaque fichier avec l'outil Read, dans le dossier courant, puis classe toutes les candidates.\n${lignes.join("\n")}`;
-    const r = await appelerTache(tache, { systeme: gabarit === "science" ? SYSTEME_SCIENCE : SYSTEME, consigne: demande, schema: SCHEMA_CLASSEMENT, fichiers: { dossier, noms }, maxSortie: config.classement?.maxTokens }, { simuler: appel });
+    const r = await appelerTache(tache, { systeme: SYSTEMES[gabarit] ?? SYSTEME, consigne: demande, schema: SCHEMA_CLASSEMENT, fichiers: { dossier, noms }, maxSortie: config.classement?.maxTokens }, { simuler: appel });
     return { classement: r.resultat.classement ?? [], coutUsd: r.coutUsd };
   } finally {
     rmSync(dossier, { recursive: true, force: true });
