@@ -143,8 +143,9 @@ node veille.mjs scripts --lot scripts-2026-12-21.yaml             # écrit le lo
 ## Carrousels
 
 Toutes les commandes se lancent depuis `moteur/` ; le code est dans `moteur/carrousels/`, sa config (modèles, images,
-coûts) dans `moteur/carrousels/config.json`. Rédaction par Claude Sonnet, images Unsplash, Pexels, Openverse (domaine
-public et CC0) ou Wikimedia Commons classées par Claude Haiku (vision), rendu HTML/CSS en PNG par Playwright.
+coûts) dans `moteur/carrousels/config.json`. Rédaction par Claude Sonnet ; images Unsplash, Pexels, Openverse (domaine
+public, CC0) ou Wikimedia Commons, triées par Haiku puis choisies par Opus pour les slides 1 et 2, avec note minimale
+et « à revoir » que `livrer` refuse (`carrousels/selection.mjs`) ; rendu HTML/CSS en PNG par Playwright.
 
 - `--lang fr|en` (défaut `fr`) : voix commune, lien, historique et dossier de sortie par langue ; le texte s'écrit dans
   la langue, jamais traduit ;
@@ -193,8 +194,7 @@ au registre en « prévu » et écrit la planche du bloc. Rien n'est publié.
 - `carrousels/references.mjs` refuse une référence inconnue, un chiffre hors bibliographie, un neuromythe, et signale
   une slide produit mal placée. Une erreur relance la rédaction et bloque `images`. La relecture de `sources.md` reste
   obligatoire avant publication.
-- Images de couverture : Wellcome Collection (API ouverte, licence relue sur chaque image), puis Wikimedia Commons
-  (domaine public, CC0, CC BY ; CC BY-SA exclu), jamais d'image générée.
+- Planches (couverture sans objet nommé) : Wellcome (licence relue), Commons (pas de CC BY-SA), rien de généré.
 
 ### Direction artistique et rédaction
 

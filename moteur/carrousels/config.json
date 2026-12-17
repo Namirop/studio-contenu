@@ -4,7 +4,7 @@
     "instagram"
   ],
   "images": {
-    "candidatesParSlide": 9,
+    "candidatesParSlide": 12,
     "candidatesMin": 6,
     "sources": [
       "unsplash",
@@ -12,7 +12,21 @@
       "openverse"
     ],
     "resultatsParSourceParRequete": 6,
-    "orientation": "portrait"
+    "orientation": {
+      "memo": {
+        "defaut": "portrait"
+      },
+      "science": {
+        "defaut": "carre"
+      }
+    },
+    "premieres": {
+      "nombre": 2,
+      "candidates": 30,
+      "finalistes": 6
+    },
+    "noteMin": 7,
+    "toursMax": 2
   },
   "redaction": {
     "effort": "medium",

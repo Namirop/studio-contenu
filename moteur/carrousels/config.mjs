@@ -6,6 +6,8 @@ import { join } from "node:path";
 import { z } from "zod";
 import { ENV_PARTAGE } from "../lib/chemins.mjs";
 
+const Forme = z.enum(["portrait", "paysage", "carre"]);
+
 const Config = z
   .object({
     formats: z.array(z.enum(["tiktok", "instagram"])).min(1),
@@ -14,7 +16,13 @@ const Config = z
       candidatesMin: z.number().int().min(1),
       sources: z.array(z.enum(["unsplash", "pexels", "openverse"])).min(1),
       resultatsParSourceParRequete: z.number().int().min(1).max(30),
-      orientation: z.enum(["portrait", "paysage", "carre"]),
+      // Forme demandée aux banques, par gabarit et par type de slide (`defaut` sinon) : celle de la place réelle de l'image.
+      orientation: z.union([Forme, z.object({ defaut: Forme.optional() }).catchall(z.object({ defaut: Forme.optional() }).catchall(Forme))]),
+      // Couverture et slide 2 : une trentaine de candidates, un premier tri, puis le choix final sur les finalistes.
+      premieres: z.object({ nombre: z.number().int().min(0), candidates: z.number().int().min(4).max(60), finalistes: z.number().int().min(2).max(12) }),
+      // Note minimale du choix final ; en dessous, nouvelles requêtes (toursMax tours au plus), puis « à revoir ».
+      noteMin: z.number().min(0).max(10),
+      toursMax: z.number().int().min(0).max(4),
     }),
     redaction: z.object({
       effort: z.enum(["low", "medium", "high", "xhigh", "max"]),

@@ -244,12 +244,35 @@ Réponds UNIQUEMENT en JSON : {"slides":[{"consigne":"...","requetes":["...","..
 
 const SYS_IMAGES_SCIENCE = `Pour chaque slide d'un carrousel Kairn de type « science » (page claire, une photo en encart par slide), tu écris :
 (La slide produit et la dernière n'ont pas d'image : "consigne" vide, aucune requête.)
-- "consigne" : une phrase FR décrivant l'image idéale, liée au TEXTE DE CETTE slide (pas au thème général).
-  · Couverture : une illustration du cerveau — gravure ou planche anatomique ancienne (domaine public), ou coupe d'IRM — cerveau entier bien visible, sans pathologie.
-  · Mécanismes : une photo réelle, prise sur le vif, d'une scène concrète qui montre ce que dit la slide (le geste, le moment, l'objet), lumière naturelle, pas de stock posé ni d'image générée.
-- "requetes" : 3 ou 4 requêtes EN ANGLAIS pour Unsplash / Pexels (photos réelles). Pour la couverture : [] (pas de banque photo pour le cerveau).
-- "commons" : requêtes EN ANGLAIS pour Wikimedia Commons. Couverture : 3 ou 4 requêtes d'illustrations anatomiques (ex. "brain engraving 18th century", "Gray's anatomy brain", "medial section of brain engraving", "brain MRI sagittal"). Autres slides : [] sauf si une image historique colle mieux au texte (ex. portrait de Hermann Ebbinghaus).
+Le carrousel est vu en petit dans un fil TikTok : en voyant l'image à côté du titre, on doit comprendre le rapport sans lire le reste.
+- "consigne" : une phrase FR décrivant l'image idéale, liée au TITRE DE CETTE slide (pas au thème général).
+  · Couverture : l'image montre ce que nomme le titre (un livre, l'anglais en voyage, un écran plein de vidéos enregistrées, un tuto, une conversation avec une IA…), en un sujet net et fort. Le registre cerveau et corps (planche anatomique ancienne, IRM, œil, main) est réservé aux titres qui ne nomment aucun objet concret et parlent de la mémoire elle-même, de l'oubli, du sommeil ou de l'attention.
+  · Mécanismes : une photo réelle, prise sur le vif, du geste, du moment ou de l'objet que dit le titre. Pas de stock posé ni d'image générée.
+  · Les images d'un même carrousel vont ensemble (même famille de photos) et ne montrent pas deux fois la même scène.
+- "requetes" : 3 ou 4 requêtes EN ANGLAIS pour Unsplash / Pexels (photos réelles), concrètes (l'objet, le geste), variées. Couverture en registre cerveau : [].
+- "commons" : requêtes EN ANGLAIS pour Wikimedia Commons et la Wellcome Collection. Couverture en registre cerveau : 3 ou 4 requêtes d'illustrations anatomiques (ex. "brain engraving 18th century", "Gray's anatomy brain", "brain MRI sagittal", "eye anatomy engraving"). Sinon [] sauf si une image historique colle mieux au titre (ex. portrait de Hermann Ebbinghaus).
 Réponds UNIQUEMENT en JSON : {"slides":[{"consigne":"...","requetes":[...],"commons":[...]}, ...]} dans l'ordre des slides.`;
+
+const SYS_RELANCE = `Une recherche d'images pour une slide d'un carrousel n'a rien donné d'assez fort. Tu reçois le texte de la slide, la consigne visuelle, les requêtes déjà essayées et ce qui n'allait pas avec la meilleure image trouvée.
+Propose 3 ou 4 NOUVELLES requêtes EN ANGLAIS, différentes des précédentes : plus concrètes (l'objet, le geste, le lieu), en deux à quatre mots, comme on les taperait sur Unsplash. Si la consigne demande une illustration anatomique ou historique, mets-les dans "commons" et laisse "requetes" vide.
+Réponds UNIQUEMENT en JSON : {"requetes":["..."],"commons":["..."]}.`;
+
+/**
+ * Nouvelles requêtes pour une slide dont les images restent sous le seuil (`essais` : requêtes déjà faites et meilleure
+ * note obtenue à chaque tour). Rend { requetes, commons } sans celles déjà essayées.
+ */
+export async function relancerRequetes(slide, essais, ctx) {
+  const deja = new Set(essais.flatMap((e) => [...(e.requetes || []), ...(e.commons || [])]).map((q) => q.toLowerCase()));
+  const lignes = essais.map((e, i) => `Tour ${i + 1} : ${[...(e.requetes || []), ...(e.commons || [])].map((q) => `« ${q} »`).join(", ") || "aucune requête"} → ${e.meilleure ? `meilleure note ${e.meilleure.note}/10 (${e.meilleure.raison})` : `${e.trouvees} image(s), aucune notée`}`);
+  const texte = await appelClaude(
+    { systeme: SYS_RELANCE, messages: [{ role: "user", content: `Slide (${slide.type}) : ${slideEnTexte(slide)}\nConsigne visuelle : ${slide.image?.consigne || "aucune"}\n${lignes.join("\n")}` }] },
+    ctx,
+    "nouvelles requêtes d'images",
+  );
+  const r = extraireJson(texte);
+  const neuves = (l) => (Array.isArray(l) ? l : []).filter((q) => q && !deja.has(q.toLowerCase()));
+  return { requetes: neuves(r.requetes), commons: neuves(r.commons) };
+}
 
 /**
  * Message des consignes visuelles : les slides, et les images à éviter pour la cible du carrousel

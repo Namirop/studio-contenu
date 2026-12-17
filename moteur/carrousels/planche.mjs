@@ -11,7 +11,7 @@ function colonneSlide(slide, i) {
   const img = slide.image || {};
   const candidates = img.candidates || [];
   const choisie = img.choisie;
-  const autres = candidates.filter((c) => c.id !== choisie).slice(0, 3);
+  const autres = candidates.filter((c) => c.id !== choisie).slice(0, 4);
   const rendu = `tiktok/${String(i + 1).padStart(2, "0")}.png`;
 
   const vignette = (c, k) => `
@@ -27,8 +27,9 @@ function colonneSlide(slide, i) {
 
   return `
   <section class="col">
-    <h2>${i + 1}. ${ech(slide.type)}</h2>
-    <img class="slide" src="${ech(rendu)}" alt="slide ${i + 1}">
+    <h2>${i + 1}. ${ech(slide.type)}${img.note != null ? ` · note ${ech(img.note)}/10` : ""}</h2>
+    ${img.aRevoir ? `<p class="revoir">À REVOIR — ${ech(img.aRevoir)}</p>` : ""}
+    <img class="slide${img.aRevoir ? " a-revoir" : ""}" src="${ech(rendu)}" alt="slide ${i + 1}">
     ${img.consigne ? `<p class="consigne">${ech(img.consigne)}</p>` : ""}
     <div class="autres">
       <p class="autres-titre">Autres candidates</p>
@@ -54,6 +55,8 @@ export function ecrirePlanche(dossier, carrousel) {
   .col h2 { font-size: 13px; font-weight: 600; color: #9a958b; text-transform: uppercase;
     letter-spacing: .08em; margin: 0 0 8px; }
   img.slide { width: 100%; border-radius: 8px; display: block; }
+  .revoir { background: #7a1f1f; color: #fff; font-size: 12px; font-weight: 700; padding: 6px 8px; border-radius: 6px; margin: 0 0 8px; }
+  img.slide.a-revoir { outline: 4px solid #d23c3c; }
   .consigne { font-size: 12px; color: #b8b3a8; margin: 8px 0 0; }
   .autres-titre { font-size: 11px; color: #79746b; text-transform: uppercase; letter-spacing: .1em;
     margin: 16px 0 8px; }
@@ -68,6 +71,7 @@ export function ecrirePlanche(dossier, carrousel) {
 </style></head>
 <body>
   <h1>Planche — <span class="sujet">${ech(carrousel.sujet)}</span></h1>
+  ${carrousel.slides.some((s) => s.image?.aRevoir) ? `<p class="revoir">${carrousel.slides.filter((s) => s.image?.aRevoir).length} slide(s) à revoir : aucune image n'a atteint la note minimale.</p>` : ""}
   <p class="aide">${carrousel.slides.length} slides (format TikTok), ${ech(carrousel.gabarit || "memo")} / ${ech(carrousel.langue || "fr")}. Sous chacune, les autres candidates. Pour remplacer :
     <code>node carrousel.mjs remplacer &lt;dossier&gt; --slide N --candidate K</code>.</p>
   <div class="grille">

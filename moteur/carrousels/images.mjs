@@ -80,19 +80,26 @@ export function rechercherSource(source, requete, { cles, orientation, perPage }
 /**
  * Cherche des candidates pour UNE slide, sur plusieurs requêtes et sources, dédupliquées et
  * filtrées par l'historique (photos déjà utilisées ailleurs). Entrelace sources et requêtes
- * pour la diversité, puis plafonne à `plafond`.
- * @param dejaVues  Set d'ids déjà utilisés (à exclure).
+ * pour la diversité, puis plafonne à `plafond` (par défaut `candidatesParSlide`).
+ * Avec un plafond large (couverture, slide 2), chaque recherche donne plusieurs images, pas seulement la première.
+ * @param dejaVues     Set d'ids déjà utilisés (à exclure).
+ * @param orientation  forme demandée aux banques (portrait, paysage, carre), d'après la place de l'image.
+ * @param rechercher   pour les tests : remplace la recherche d'une source.
  * @returns candidates[]
  */
-export async function chercherCandidates(requetes, { cles, config, dejaVues = new Set() }) {
-  const { sources, resultatsParSourceParRequete: perPage, orientation, candidatesParSlide } = config.images;
+export async function chercherCandidates(requetes, { cles, config, dejaVues = new Set(), plafond, orientation, rechercher = rechercherSource }) {
+  const { sources, resultatsParSourceParRequete, candidatesParSlide } = config.images;
+  const max = plafond ?? candidatesParSlide;
+  const forme = orientation ?? (typeof config.images.orientation === "string" ? config.images.orientation : "portrait");
   const actives = sources.filter((s) => cles[s] || SANS_CLE.includes(s)); // ignore une source sans clé
+  // Assez de résultats par recherche pour remplir le plafond (Unsplash en rend 30 quoi qu'il arrive).
+  const perPage = Math.min(30, Math.max(resultatsParSourceParRequete, Math.ceil((2 * max) / Math.max(1, actives.length * requetes.length))));
 
   // Une recherche (source × requête) après l'autre ; une source qui échoue est signalée mais ne bloque pas les autres.
   const lots = [];
   for (const source of actives) {
     for (const requete of requetes) {
-      lots.push(await rechercherSource(source, requete, { cles, orientation, perPage }).catch((e) => {
+      lots.push(await rechercher(source, requete, { cles, orientation: forme, perPage }).catch((e) => {
         console.warn(`  ! ${source} « ${requete} » : ${e.message}`);
         return [];
       }));
@@ -103,7 +110,7 @@ export async function chercherCandidates(requetes, { cles, config, dejaVues = ne
   const vus = new Set(dejaVues);
   const retenues = [];
   let reste = true;
-  for (let i = 0; reste; i++) {
+  for (let i = 0; reste && retenues.length < max; i++) {
     reste = false;
     for (const lot of lots) {
       if (i < lot.length) {
@@ -115,9 +122,8 @@ export async function chercherCandidates(requetes, { cles, config, dejaVues = ne
         }
       }
     }
-    if (retenues.length >= candidatesParSlide) break;
   }
-  return retenues.slice(0, candidatesParSlide);
+  return retenues.slice(0, max);
 }
 
 /** Photo Unsplash retenue : téléchargement à déclarer (file de recherches.mjs). Sans effet pour les autres sources. */

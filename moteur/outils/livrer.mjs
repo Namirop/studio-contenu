@@ -42,6 +42,8 @@ export function ecarts(carrousel, post, couverture, images) {
   if (position !== post.produit) e.push(`slide produit en ${position}, le calendrier la veut en ${post.produit}`);
   if (carrousel.cible !== post.cible) e.push(`cible ${carrousel.cible} au lieu de ${post.cible}`);
   if (images !== carrousel.slides.length) e.push(`${images} image(s) ${post.plateforme} pour ${carrousel.slides.length} slides`);
+  // Image restée sous la note minimale : à choisir sur la planche (remplacer --candidate) avant de livrer.
+  carrousel.slides.forEach((s, i) => { if (s.image?.aRevoir) e.push(`slide ${i + 1} à revoir : ${s.image.aRevoir}`); });
   return e;
 }
 

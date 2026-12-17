@@ -14,6 +14,7 @@
     "essai": { "canal": "claude-cli", "modele": "claude-haiku-5-5" },
     "carrousel-redaction": { "canal": "claude-cli", "modele": "claude-sonnet-5-5" },
     "carrousel-classement": { "canal": "claude-cli", "modele": "claude-haiku-5-5" },
+    "carrousel-choix": { "canal": "claude-cli", "modele": "claude-opus-5-5" },
     "scripts-matiere": { "canal": "claude-cli", "modele": "claude-sonnet-5-5" },
     "scripts-accroches": { "canal": "claude-cli", "modele": "claude-opus-5-5" },
     "scripts-redaction": { "canal": "claude-cli", "modele": "claude-opus-5-5" },

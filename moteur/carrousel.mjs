@@ -25,11 +25,12 @@ import { cliDisponible } from "./lib/claude-cli.mjs";
 import { estPayante } from "./lib/modeles.mjs";
 import { cibleDuCompte, imagesAEviter } from "./lib/compte.mjs";
 import { lireLangue, verifierType } from "./carrousels/langue.mjs";
-import { redigerCarrousel, consignesImages, insererAvantHashtags, nombreSlides, separateur, POSITIONS_PRODUIT } from "./carrousels/redaction.mjs";
+import { redigerCarrousel, consignesImages, relancerRequetes, insererAvantHashtags, nombreSlides, separateur, POSITIONS_PRODUIT } from "./carrousels/redaction.mjs";
 import { chercherCandidates, noterTelechargement, rechercherSource, telechargerImage } from "./carrousels/images.mjs";
 import { declarerTelechargements } from "./carrousels/recherches.mjs";
 import { chercherCommons, telechargerCommons } from "./carrousels/commons.mjs";
 import { classerCandidates } from "./carrousels/classement.mjs";
+import { choisirImageSlide, orientationPour } from "./carrousels/selection.mjs";
 import { chargerHistorique, enregistrerUtilisees, candidatesPerso, chargerSujets, enregistrerSujet } from "./carrousels/historique.mjs";
 import { controlerScience } from "./carrousels/references.mjs";
 import { rendreCarrousel } from "./carrousels/rendu.mjs";
@@ -71,7 +72,7 @@ function contexte({ dryRun = false } = {}) {
   // Canal de chaque tâche : moteur/modeles.json. claude -p ne coûte rien ; un canal payant est chiffré et plafonné.
   const e = config.couts.estimationsUsd;
   const estimations = { redaction: estPayante("carrousel-redaction") ? e.redaction : 0, classementParSlide: estPayante("carrousel-classement") ? e.classementParSlide : 0 };
-  if (!dryRun && !cliDisponible() && ["carrousel-redaction", "carrousel-classement"].some((t) => !estPayante(t))) err("claude -p introuvable (CLAUDE_EXE ou PATH) : modeles.json le demande pour les carrousels.");
+  if (!dryRun && !cliDisponible() && ["carrousel-redaction", "carrousel-classement", "carrousel-choix"].some((t) => !estPayante(t))) err("claude -p introuvable (CLAUDE_EXE ou PATH) : modeles.json le demande pour les carrousels.");
   return { racine: RACINE, config, cles, budget, estimations };
 }
 
@@ -86,6 +87,25 @@ const imageFournie = (s) => Boolean(s.image?.chemin && existsSync(s.image.chemin
 const candidateChoisie = (s) => (s.image?.candidates || []).find((c) => c.id === s.image?.choisie);
 
 // --- Recherche + classement + sélection des images d'un carrousel ------------------------------
+/** Ce qu'une image retenue montre, en une ligne, pour la consigne des slides suivantes et des prochaines couvertures. */
+const decrire = (c) => [c.alt, c.raison].filter(Boolean).join(" — ").slice(0, 200);
+
+/**
+ * Pool d'une recherche pour une slide : photos perso, planches (Wellcome puis Commons) et banques photo, sans les
+ * images déjà vues ni celles exclues (IA, marques).
+ */
+async function poolSlide(slide, { requetes = [], commons = [] }, { plafond, orientation }, { cles, config, dejaVues }) {
+  const couverture = slide.type === "couverture";
+  const perso = requetes.length ? candidatesPerso(RACINE, requetes) : [];
+  const stock = requetes.length ? await chercherCandidates(requetes, { cles, config, dejaVues, plafond, orientation }) : [];
+  // Planches : la Wellcome Collection d'abord (elle ne refuse pas les vignettes), Wikimedia Commons en complément.
+  const planches = [];
+  for (const q of commons) planches.push(...(await rechercherSource("wellcome", q, { cles }).catch((e) => (console.warn(`  ! wellcome « ${q} » : ${e.message}`), []))).filter((c) => !dejaVues.has(c.id)).slice(0, 3));
+  const nbIllus = couverture ? 8 : 3;
+  const illus = [...planches, ...(commons.length ? await chercherCommons(commons, { dejaVues, plafond: nbIllus }) : [])].filter((c, k, t) => t.findIndex((x) => x.id === c.id) === k).slice(0, nbIllus);
+  return [...perso, ...illus, ...stock.filter((c) => !exclue(c))].slice(0, plafond);
+}
+
 async function choisirImages(carrousel, ctx) {
   const { config, cles } = ctx;
   const science = carrousel.gabarit === "science";
@@ -93,34 +113,38 @@ async function choisirImages(carrousel, ctx) {
     err("aucune clé d'images (UNSPLASH_ACCESS_KEY / PEXELS_API_KEY dans .env (racine du studio)).");
   }
   const dejaVues = chargerHistorique(RACINE, carrousel.langue);
+  const eviter = imagesAEviter("kairn", carrousel.cible);
+  // Deux dernières couvertures du compte dans cette langue : la nouvelle ne doit pas leur ressembler.
+  const couverturesPrecedentes = chargerSujets(RACINE, carrousel.langue).filter((e) => e.couverture).slice(-2).map((e) => e.couverture);
+  const retenues = []; // images déjà choisies dans ce carrousel, pour la cohérence
   for (let i = 0; i < carrousel.slides.length; i++) {
     const slide = carrousel.slides[i];
     if (sansImage(slide)) continue; // captures de l'app / grille : pas d'image
-    if (imageFournie(slide) || candidateChoisie(slide)) continue;
-    const requetes = slide.image?.requetes || [];
-    const commons = science ? slide.image?.commons || [] : [];
-    if (requetes.length === 0 && commons.length === 0) { console.warn(`  ! slide ${i + 1} sans requêtes, sautée.`); continue; }
-    process.stdout.write(`  slide ${i + 1}/${carrousel.slides.length} : recherche… `);
-    const perso = requetes.length ? candidatesPerso(RACINE, requetes) : [];
-    const stock = requetes.length ? await chercherCandidates(requetes, { cles, config, dejaVues }) : [];
-    // Planches : la Wellcome Collection d'abord (elle ne refuse pas les vignettes), Wikimedia Commons en complément.
-    const planches = [];
-    for (const q of commons) planches.push(...(await rechercherSource("wellcome", q, { cles }).catch((e) => (console.warn(`  ! wellcome « ${q} » : ${e.message}`), []))).filter((c) => !dejaVues.has(c.id)).slice(0, 3));
-    const illus = [...planches, ...(commons.length ? await chercherCommons(commons, { dejaVues, plafond: slide.type === "couverture" ? 8 : 3 }) : [])].filter((c, k, t) => t.findIndex((x) => x.id === c.id) === k).slice(0, slide.type === "couverture" ? 8 : 3);
-    const pool = [...perso, ...illus, ...stock.filter((c) => !exclue(c))].slice(0, config.images.candidatesParSlide);
-    if (pool.length < config.images.candidatesMin) {
-      console.warn(`\n  ! slide ${i + 1} : ${pool.length} candidate(s) seulement (min ${config.images.candidatesMin}).`);
+    if (imageFournie(slide) || candidateChoisie(slide)) {
+      const c = candidateChoisie(slide);
+      if (c) retenues.push(`slide ${i + 1} : ${decrire(c)}`);
+      continue;
     }
-    const { ordre, notes } = await classerCandidates(slide, pool, slide.image?.consigne, { ...ctx, gabarit: carrousel.gabarit, eviter: imagesAEviter("kairn", carrousel.cible) });
-    const choix = ordre[0];
-    slide.image = {
-      ...slide.image,
-      candidates: ordre.map((c) => ({ ...c, note: notes.get(c.id)?.note ?? null, raison: notes.get(c.id)?.raison || "" })),
-      choisie: choix?.id || null,
-    };
+    const recherche = { requetes: slide.image?.requetes || [], commons: science ? slide.image?.commons || [] : [] };
+    if (recherche.requetes.length === 0 && recherche.commons.length === 0) { console.warn(`  ! slide ${i + 1} sans requêtes, sautée.`); continue; }
+    process.stdout.write(`  slide ${i + 1}/${carrousel.slides.length} : recherche… `);
+    const contexte = [
+      ...(retenues.length ? [`IMAGES DÉJÀ RETENUES POUR CE CARROUSEL : ${retenues.join(" ; ")}`] : []),
+      ...(slide.type === "couverture" && couverturesPrecedentes.length ? [`COUVERTURES PRÉCÉDENTES DU COMPTE (à ne pas répéter) : ${couverturesPrecedentes.join(" ; ")}`] : []),
+    ];
+    const r = await choisirImageSlide({ slide, index: i, gabarit: carrousel.gabarit, config, recherche }, {
+      chercher: (q, o) => poolSlide(slide, q, o, { cles, config, dejaVues }),
+      classer: (cands, { etape }) => classerCandidates(slide, cands, slide.image?.consigne, { ...ctx, gabarit: carrousel.gabarit, eviter, contexte, etape }),
+      relancer: (essais) => (console.log(`\n    sous le seuil : nouvelles requêtes…`), relancerRequetes(slide, essais, ctx)),
+    });
+    slide.image = { ...slide.image, candidates: r.candidates, choisie: r.choisie, note: r.note, tours: r.tours };
+    if (r.aRevoir) slide.image.aRevoir = r.aRevoir;
+    else delete slide.image.aRevoir;
     // Réserve les candidates de CE carrousel pour éviter la même photo sur deux slides.
-    for (const c of pool) dejaVues.add(c.id);
-    console.log(choix ? `✓ ${choix.source} (${choix.auteur})` : "aucune image");
+    for (const c of r.candidates) dejaVues.add(c.id);
+    const choix = r.candidates.find((c) => c.id === r.choisie);
+    if (choix) retenues.push(`slide ${i + 1} : ${decrire(choix)}`);
+    console.log(choix ? `${r.aRevoir ? "! À REVOIR" : "✓"} ${choix.source} (${choix.auteur}), note ${r.note}/10${r.tours > 1 ? `, ${r.tours} tours` : ""}` : "aucune image : À REVOIR");
   }
   return carrousel;
 }
@@ -197,6 +221,7 @@ async function rendreEtEcrire(carrousel, dossier, ctx, { description, formats })
     date: AUJOURDHUI,
     dossier: `sorties/${relative(cheminsCompte("kairn").sorties, dossier).split("\\").join("/")}`,
     ...(carrousel.gabarit === "science" ? { refs: [...new Set(carrousel.slides.flatMap((s) => s.refs || []))] } : {}),
+    ...(choisies.length && carrousel.slides[0]?.image?.choisie === choisies[0].id ? { couverture: decrire(choisies[0]) } : {}),
   });
   console.log(`\nOK → ${dossier}`);
   console.log(`Planche de revue : ${planche}`);
@@ -393,6 +418,7 @@ async function cmdRemplacer(opts) {
     const cand = (slide.image?.candidates || [])[k - 1];
     if (!cand) err(`candidate ${k} inexistante pour la slide ${n}.`);
     slide.image.choisie = cand.id;
+    delete slide.image.aRevoir; // choix fait à la main, après revue de la planche
     console.log(`Slide ${n} → candidate ${k} : ${cand.source} (${cand.auteur}).`);
   } else if (nouvelle) {
     const dejaVues = chargerHistorique(RACINE, carrousel.langue);
@@ -403,7 +429,7 @@ async function cmdRemplacer(opts) {
     } else {
       console.log(`Slide ${n} : nouvelle recherche « ${opts.requete} »…`);
       const perso = candidatesPerso(RACINE, [opts.requete]);
-      const stock = await chercherCandidates([opts.requete], { cles: ctx.cles, config: ctx.config, dejaVues });
+      const stock = await chercherCandidates([opts.requete], { cles: ctx.cles, config: ctx.config, dejaVues, orientation: orientationPour(ctx.config, carrousel.gabarit, slide) });
       pool = [...perso, ...stock.filter((c) => !exclue(c))].slice(0, ctx.config.images.candidatesParSlide);
     }
     if (pool.length === 0) err("aucune image trouvée pour cette requête.");
@@ -411,7 +437,11 @@ async function cmdRemplacer(opts) {
     slide.image = slide.image || {};
     slide.image.candidates = ordre.map((c) => ({ ...c, note: notes.get(c.id)?.note ?? null, raison: notes.get(c.id)?.raison || "" }));
     slide.image.choisie = ordre[0]?.id || null;
-    console.log(`Slide ${n} → ${ordre[0]?.source} (${ordre[0]?.auteur}).`);
+    // Requête donnée à la main : la meilleure est prise, mais une note sous le seuil reste signalée sur la planche.
+    const note = notes.get(ordre[0]?.id)?.note ?? null;
+    if (note != null && note < ctx.config.images.noteMin) slide.image.aRevoir = `note ${note}/10 sous le seuil de ${ctx.config.images.noteMin} : ${notes.get(ordre[0].id).raison}`;
+    else delete slide.image.aRevoir;
+    console.log(`Slide ${n} → ${ordre[0]?.source} (${ordre[0]?.auteur})${note != null ? `, note ${note}/10` : ""}.`);
   } else {
     err("préciser --candidate K, --requete \"...\" ou --commons \"...\".");
   }

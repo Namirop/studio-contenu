@@ -19,15 +19,17 @@ Critères, par ordre d'importance :
 4. Une ZONE CALME (peu chargée) où le texte pourra se poser sans gêner le sujet.
 Si aucune candidate ne colle vraiment au texte, préfère un gros plan sur l'OBJET dont parle la slide à un joli décor hors sujet.
 Une photo personnelle (source « perso ») qui correspond au texte est à préférer quand elle est pertinente.
+Note sur une échelle absolue, pas relative aux autres candidates : 9-10 = on la publierait telle quelle ; 7-8 = bonne ; 5-6 = passable ; 0-4 = hors sujet ou faible.
 Réponds UNIQUEMENT en JSON : {"classement":[{"id":"...","note":<0-10>,"raison":"<courte>"}]} du meilleur au moins bon, toutes les candidates classées.`;
 
-const SYSTEME_SCIENCE = `Tu classes des images candidates pour une slide d'un carrousel Kairn de type « science » : page claire éditoriale, l'image est posée EN ENCART (elle n'est pas un fond, aucun texte ne passe dessus).
+const SYSTEME_SCIENCE = `Tu classes des images candidates pour une slide d'un carrousel Kairn de type « science » : page claire, l'image est posée EN ENCART (elle n'est pas un fond, aucun texte ne passe dessus). Le carrousel est vu dans un fil TikTok, en petit, par quelqu'un qui ne connaît pas le compte.
 Critères, par ordre d'importance :
-1. LIEN AVEC LE TEXTE DE CETTE SLIDE (pas le thème général) : l'image montre ce que dit précisément la slide.
-2. Pour la COUVERTURE : une illustration du cerveau (gravure ou planche anatomique ancienne, ou coupe d'IRM), cerveau entier et bien lisible, sans lettres de légende envahissantes ni texte, sans pathologie. Préfère une planche ancienne à une image médicale.
-3. Pour les autres slides : une PHOTO RÉELLE prise sur le vif (aspect photo de téléphone), lumière naturelle, sujet net et lisible même en encart. Jamais d'image corporate, stock posée, rendu 3D ou image générée par IA.
-4. Image propre : pas de filigrane, pas de texte incrusté, pas de cadre.
-Si aucune candidate ne colle vraiment au texte, préfère un gros plan sur l'OBJET dont parle la slide à un joli décor hors sujet.
+1. LIEN AVEC LE TITRE DE CETTE SLIDE : en voyant l'image à côté du titre, on comprend le rapport sans lire le corps. L'image montre l'objet ou le geste dont parle le titre (le livre, l'écran, le carnet, la personne qui parle anglais…), pas une ambiance vague.
+2. IMAGE FORTE EN PETIT : un sujet net, gros dans le cadre, lisible à 300 pixels de large ; contraste franc. Ni décor vide, ni scène confuse, ni sujet minuscule.
+3. VRAIE PHOTO : prise sur le vif, pas de stock posé (sourire à l'objectif, mise en scène de bureau, mains qui pointent un écran), pas de rendu 3D, pas d'image générée par IA. Pour la COUVERTURE, une planche anatomique ancienne, une IRM, un œil ou une main sont admis quand la consigne visuelle les demande.
+4. COHÉRENCE avec les images déjà retenues pour ce carrousel (données plus bas) : même famille de photos, pas deux fois la même scène. Pour la couverture, différente des couvertures précédentes du compte.
+5. Image propre : pas de filigrane, pas de texte incrusté, pas de cadre.
+Note sur une échelle absolue, pas relative aux autres candidates : 9-10 = on la publierait telle quelle ; 7-8 = bonne ; 5-6 = passable, le lien demande un effort ; 0-4 = hors sujet ou faible. Si aucune ne colle, mets des notes basses : une autre recherche sera lancée.
 Réponds UNIQUEMENT en JSON : {"classement":[{"id":"...","note":<0-10>,"raison":"<courte>"}]} du meilleur au moins bon, toutes les candidates classées.`;
 
 const SCHEMA_CLASSEMENT = {
@@ -40,42 +42,55 @@ const SCHEMA_CLASSEMENT = {
  * En-tête de la consigne d'une slide : son texte, le brief visuel, et les photos à écarter pour la cible
  * (`images_a_eviter` de compte.yaml). Sans liste, l'en-tête est inchangé.
  */
-export function enTete(slide, consigne, eviter = []) {
+export function enTete(slide, consigne, eviter = [], contexte = []) {
   const lignes = [`TEXTE DE LA SLIDE : « ${texteSlide(slide)} »`];
   if (consigne) lignes.push(`CONSIGNE VISUELLE : ${consigne}`);
+  for (const l of contexte) lignes.push(l);
   if (eviter.length) {
     lignes.push(`IMAGES À ÉCARTER pour ce public : ${eviter.join(" ; ")}. Une candidate qui montre l'une d'elles, ou qui pourrait être prise pour l'une d'elles, prend la note 0 et va en fin de classement, même si elle colle au texte.`);
   }
   return lignes.join("\n");
 }
 
+/**
+ * Adresse de l'aperçu à montrer au modèle. `grand` (choix final) : une image d'environ 1000 pixels quand la source en
+ * donne une de taille connue (Unsplash, Pexels, Wellcome) ; sinon l'aperçu habituel, pour ne pas charger un original.
+ */
+export function adresseApercu(candidate, grand = false) {
+  if (!grand) return candidate.apercu;
+  if (["unsplash", "pexels"].includes(candidate.source) && candidate.rendu) return candidate.rendu;
+  if (candidate.source === "wellcome" && candidate.apercu) return candidate.apercu.replace(/\/full\/400,\//, "/full/1000,/");
+  return candidate.apercu;
+}
+
 /** Aperçu d'une candidate écrit sur disque (pour l'outil Read de claude -p) ; rend le nom du fichier. */
-async function apercuSurDisque(candidate, dossier, n) {
-  const local = candidate.apercu && existsSync(candidate.apercu);
-  const ext = (local ? extname(candidate.apercu) : "").toLowerCase() || ".jpg";
+async function apercuSurDisque(candidate, dossier, n, grand = false) {
+  const url = adresseApercu(candidate, grand);
+  const local = url && existsSync(url);
+  const ext = (local ? extname(url) : "").toLowerCase() || ".jpg";
   const nom = `${String(n).padStart(2, "0")}${ext === ".png" ? ".png" : ".jpg"}`;
-  if (local) { copyFileSync(candidate.apercu, join(dossier, nom)); return nom; }
-  const r = await (candidate.source === "commons" ? requeteWikimedia(candidate.apercu) : fetch(candidate.apercu));
+  if (local) { copyFileSync(url, join(dossier, nom)); return nom; }
+  const r = await (candidate.source === "commons" ? requeteWikimedia(url) : fetch(url));
   if (!r.ok) throw new Error(`aperçu : HTTP ${r.status}`);
   writeFileSync(join(dossier, nom), Buffer.from(await r.arrayBuffer()));
   return nom;
 }
 
 /** Classement par le modèle de la tâche : les aperçus sont posés dans un dossier temporaire et lus un par un. */
-async function classerParModele(slide, candidates, consigne, { config, gabarit, eviter, appel }) {
+async function classerParModele(slide, candidates, consigne, { config, gabarit, eviter, contexte, tache, grand, appel }) {
   const dossier = mkdtempSync(join(tmpdir(), "classement-"));
   try {
     const lignes = [];
     const noms = [];
     for (const [i, c] of candidates.entries()) {
       let nom;
-      try { nom = await apercuSurDisque(c, dossier, i + 1); } catch (e) { console.warn(`  ! ${c.id} écartée : ${e.message}`); continue; }
+      try { nom = await apercuSurDisque(c, dossier, i + 1, grand); } catch (e) { console.warn(`  ! ${c.id} écartée : ${e.message}`); continue; }
       const infos = [c.perso ? "photo perso" : "", c.source === "commons" ? `Wikimedia Commons, ${c.licence} : ${c.alt.slice(0, 160)}` : ""].filter(Boolean).join(" ; ");
       lignes.push(`Candidate ${i + 1} — id=${c.id} — fichier ${nom}${infos ? ` (${infos})` : ""}`);
       noms.push(nom);
     }
-    const demande = `${enTete(slide, consigne, eviter)}\n\nOuvre chaque fichier avec l'outil Read, dans le dossier courant, puis classe toutes les candidates.\n${lignes.join("\n")}`;
-    const r = await appelerTache("carrousel-classement", { systeme: gabarit === "science" ? SYSTEME_SCIENCE : SYSTEME, consigne: demande, schema: SCHEMA_CLASSEMENT, fichiers: { dossier, noms }, maxSortie: config.classement?.maxTokens }, { simuler: appel });
+    const demande = `${enTete(slide, consigne, eviter, contexte)}\n\nOuvre chaque fichier avec l'outil Read, dans le dossier courant, puis classe toutes les candidates.\n${lignes.join("\n")}`;
+    const r = await appelerTache(tache, { systeme: gabarit === "science" ? SYSTEME_SCIENCE : SYSTEME, consigne: demande, schema: SCHEMA_CLASSEMENT, fichiers: { dossier, noms }, maxSortie: config.classement?.maxTokens }, { simuler: appel });
     return { classement: r.resultat.classement ?? [], coutUsd: r.coutUsd };
   } finally {
     rmSync(dossier, { recursive: true, force: true });
@@ -95,16 +110,19 @@ export function ordonner(candidates, classement) {
 
 /**
  * Classe les candidates d'une slide. Rend { ordre: candidates triées, notes: Map<id,{note,raison}> }.
- * `consigne` = brief visuel de la slide (facultatif) ; `eviter` = images_a_eviter de la cible du carrousel. Canal et
- * modèle : tâche « carrousel-classement » de modeles.json, sans secours par un autre canal. `appelCli` simule la CLI en test.
+ * `consigne` = brief visuel de la slide (facultatif) ; `eviter` = images_a_eviter de la cible du carrousel ;
+ * `contexte` = lignes ajoutées à la consigne (images déjà retenues, couvertures précédentes). `etape` : « tri » (premier
+ * passage, tâche carrousel-classement, petits aperçus) ou « final » (tâche carrousel-choix, aperçus grands) ; sans
+ * étape, un classement simple (carrousel-classement). Canal et modèle : modeles.json, sans secours par un autre canal.
+ * `appelCli` simule la CLI en test. Une candidate seule est quand même notée : la note sert au seuil.
  */
-export async function classerCandidates(slide, candidates, consigne, { config, budget, gabarit = "memo", eviter = [], appelCli: appel = null }) {
+export async function classerCandidates(slide, candidates, consigne, { config, budget, gabarit = "memo", eviter = [], contexte = [], etape = null, appelCli: appel = null }) {
   if (candidates.length === 0) return { ordre: [], notes: new Map() };
-  if (candidates.length === 1) return { ordre: candidates, notes: new Map([[candidates[0].id, { note: 5, raison: "seule candidate" }]]) };
-  if (!appel && estPayante("carrousel-classement")) budget.verifier(config.couts.estimationsUsd.classementParSlide, `classement d'une slide (${candidates.length} images)`);
+  const tache = etape === "final" ? "carrousel-choix" : "carrousel-classement";
+  if (!appel && estPayante(tache)) budget.verifier(config.couts.estimationsUsd.classementParSlide, `classement d'une slide (${candidates.length} images)`);
   let r;
   try {
-    r = await classerParModele(slide, candidates, consigne, { config, gabarit, eviter, appel });
+    r = await classerParModele(slide, candidates, consigne, { config, gabarit, eviter, contexte, tache, grand: etape === "final", appel });
   } catch (e) {
     throw new Error(`classement en échec, pas de secours par l'API (${e.message})`);
   }

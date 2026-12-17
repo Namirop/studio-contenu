@@ -20,6 +20,8 @@ test("ecarts : couverture, position produit, cible et nombre d'images comparés 
   assert.deepEqual(ecarts(c, post, "Un titre", 4), []);
   const e = ecarts(c, { ...post, produit: 4, cible: "lecteurs" }, "Autre titre", 3).join("\n");
   for (const motif of [/au lieu de « Autre titre »/, /slide produit en 3/, /cible langues/, /3 image\(s\) tiktok pour 4 slides/]) assert.match(e, motif);
+  const aRevoir = { ...c, slides: [{ ...c.slides[0], image: { aRevoir: "meilleure note 5/10" } }, ...c.slides.slice(1)] };
+  assert.match(ecarts(aRevoir, post, "Un titre", 4).join("\n"), /slide 1 à revoir : meilleure note 5\/10/);
 });
 
 test("creditsManquants : une image CC BY doit être créditée dans la légende, pas une image du domaine public", () => {
