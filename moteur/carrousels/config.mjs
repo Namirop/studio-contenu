@@ -30,6 +30,7 @@ const Config = z
       b: z.object({
         tours: z.number().int().min(1).max(3),
         construitesMax: z.number().int().min(0).max(5),
+        memeTypeMax: z.number().int().min(1).max(5).optional(),
         candidatsAveugle: z.number().int().min(1).max(4),
         controles: z.number().int().min(1).max(3),
       }).optional(),

@@ -46,7 +46,7 @@ CE QUI MARCHE, CE QUI NE MARCHE PAS (exemples jugés par Romain) :
 - Une ambiance (café, canapé, fleurs, animal, rue) n'illustre jamais un titre. Une idée qui demande une explication est refusée : ne la propose pas.
 
 RETENUE : pour chaque slide, "retenue" est l'indice (0, 1 ou 2) de l'idée la plus évidente pour quelqu'un qui n'a pas lu le corps : en voyant l'image à côté du titre, il comprend le rapport sans qu'on le lui dise. Couverture : l'image montre ce que nomme le titre (le livre, l'anglais, l'IA, le tuto).
-- Au plus 3 images construites retenues dans tout le carrousel, 2 de préférence : on garde de vraies photos.
+- Au plus 3 images construites retenues dans tout le carrousel, 2 de préférence : on garde de vraies photos. Réserve-les aux slides dont le titre ne se montre pas en photo (un écran, un geste invisible, une idée abstraite comme « tu n'y penses plus »), pas à celles où un objet concret suffit. Jamais plus de deux du même type (deux conversations au plus) : varie les types.
 - Pas deux fois la même scène, ni deux idées retenues trop proches, dans le carrousel.
 
 TYPES D'IMAGES CONSTRUITES (champ "construite", textes courts, dans la langue du carrousel, sans marque ni logo ; leurs textes suivent le registre des slides : ni emoji, ni tiret « — », ni « truc », ni « t'as », « t'es » ; une conversation tient en 2 ou 3 messages courts) :
@@ -96,7 +96,7 @@ const SCHEMA_IDEES = {
 };
 
 /** Message des idées : les slides du carrousel, la langue, la cible et les images à éviter. */
-export function messageIdees(carrousel, { eviter = [], exclues = [], seule = null } = {}) {
+export function messageIdees(carrousel, { eviter = [], exclues = [], seule = null, budget = null } = {}) {
   const lignes = carrousel.slides.map((s, i) => `Slide ${i + 1} (${s.type}${sansImage(s) ? ", sans image" : ""}) : ${texteSlide(s)}${s.corps ? ` | corps : ${String(s.corps).replace(/\*/g, "")}` : ""}`);
   return [
     `Carrousel « ${carrousel.sujet} » — langue ${carrousel.langue}, cible ${carrousel.cible ?? "?"}.`,
@@ -104,6 +104,7 @@ export function messageIdees(carrousel, { eviter = [], exclues = [], seule = nul
     eviter.length ? `IMAGES À ÉVITER pour ce public : ${eviter.join(" ; ")}.` : "",
     exclues.length ? `IDÉES DÉJÀ ESSAYÉES ET REFUSÉES, avec la raison (ne les repropose pas, trouve d'autres objets ou gestes, plus évidents) : ${exclues.join(" ; ")}.` : "",
     seule != null ? `Propose des idées pour la slide ${seule + 1} SEULEMENT.` : "",
+    budget ?? "",
   ].filter(Boolean).join("\n");
 }
 
@@ -148,8 +149,8 @@ export const ordreIdees = ({ idees, retenue }) => [idees[retenue], ...idees.filt
  * Appel du modèle des idées (Opus). `seule` : l'index d'une slide, pour une relance après des idées refusées
  * (`exclues` : ce qui a été essayé, avec la raison du refus). `appel` simule la CLI en test.
  */
-export async function proposerIdees(carrousel, { eviter = [], exclues = [], seule = null, appel = null } = {}) {
-  const r = await appelerTache("carrousel-idees", { systeme: SYSTEME_IDEES, consigne: messageIdees(carrousel, { eviter, exclues, seule }), schema: SCHEMA_IDEES, delaiMs: 420_000 }, { simuler: appel });
+export async function proposerIdees(carrousel, { eviter = [], exclues = [], seule = null, budget = null, appel = null } = {}) {
+  const r = await appelerTache("carrousel-idees", { systeme: SYSTEME_IDEES, consigne: messageIdees(carrousel, { eviter, exclues, seule, budget }), schema: SCHEMA_IDEES, delaiMs: 420_000 }, { simuler: appel });
   const idees = lireIdees(r.resultat, carrousel);
   if (seule != null) for (const k of [...idees.keys()]) if (k !== seule) idees.delete(k);
   return idees;

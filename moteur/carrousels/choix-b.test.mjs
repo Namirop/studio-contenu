@@ -136,3 +136,16 @@ test("idées : une image construite au texte hors registre (emoji, « truc », t
   assert.ok(defautsConstruite({ type: "liste", titre: "Série 💪", elements: ["a"] }).includes("emoji"));
   assert.ok(defautsConstruite({ type: "libre", html: "<div>Avant — après</div>" }).length);
 });
+
+test("choix b : le plafond d'images construites tient aussi au repli et à la relance", async () => {
+  const c = carrousel();
+  c.slides.splice(3, 0, { type: "mecanisme", numero: 3, titre: ["t3"] }, { type: "mecanisme", numero: 4, titre: ["t4"] });
+  const { deps } = fausses({ aveugleOk: (png) => png.startsWith("construite") });
+  const idees = new Map([0, 1, 2, 3, 4].map((i) => [i, { idees: [photo(`p${i}`), construite(`c${i}`)], retenue: 0 }]));
+  deps.idees = async () => idees;
+  deps.relancerIdees = async (i) => new Map([[i, { idees: [construite(`r${i}`)], retenue: 0 }]]);
+  await choisirImagesB(c, { reglages: { ...reglagesB(config), construitesMax: 3, memeTypeMax: 5 }, deps });
+  assert.equal(c.slides.filter((s) => s.image?.construite).length, 3);
+  const types = await (async () => { const c2 = carrousel(); const f = fausses({ aveugleOk: (png) => png.startsWith("construite") }); f.deps.idees = async () => new Map([0, 1, 2].map((i) => [i, { idees: [construite(`c${i}`)], retenue: 0 }])); await choisirImagesB(c2, { reglages: { ...reglagesB(config), construitesMax: 3, memeTypeMax: 2 }, deps: f.deps }); return c2.slides.filter((s) => s.image?.construite).length; })();
+  assert.equal(types, 2, "pas plus de deux listes");
+});

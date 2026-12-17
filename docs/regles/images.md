@@ -52,8 +52,9 @@ Sous chaque slide, `planche.html` donne l'idée retenue et le résultat du test 
   tester, espacer ses séances).
 - **Photo** quand un objet ou un geste concret se voit tout de suite : un livre ouvert la nuit, un
   réveil, un agenda.
-- Deux ou trois images construites par carrousel au plus (`images.b.construitesMax`), pour garder de
-  vraies photos.
+- Deux ou trois images construites par carrousel au plus (`images.b.construitesMax`), repli compris,
+  et pas plus de deux du même type (`images.b.memeTypeMax`), pour garder de vraies photos et de la
+  variété.
 - Types (`moteur/carrousels/construites.mjs`) : conversation, liste (« ███ » cache un mot), onglets,
   carte de vocabulaire (photo de l'objet, mot étranger caché), page de notes, agenda, et un type libre
   (petit HTML écrit par le modèle avec les jetons de la DA, nettoyé). Une image construite remplit

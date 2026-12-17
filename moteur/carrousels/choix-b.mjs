@@ -38,6 +38,7 @@ export function reglagesB(config) {
   return {
     tours: b.tours ?? 2,
     construitesMax: b.construitesMax ?? 3,
+    memeTypeMax: b.memeTypeMax ?? 2,
     candidatsAveugle: b.candidatsAveugle ?? 2,
     controles: b.controles ?? 2,
     premieres: config.images.premieres?.nombre ?? 2,
@@ -86,21 +87,23 @@ export async function choisirSlide(i, entree, { carrousel, reglages, etat, deps,
     return null;
   };
 
+  // Plafond des images construites du carrousel, et pas plus de `memeTypeMax` du même type : y compris au repli.
+  const admise = (idee) => idee.nature !== "construite" || (etat.construites < R.construitesMax && (etat.types[idee.construite.type] ?? 0) < R.memeTypeMax);
   let choix = null;
   let tours = 0;
   for (const idee of ordre) {
     if (tours >= R.tours) break;
-    if (idee.nature === "construite" && etat.construites >= R.construitesMax) continue;
+    if (!admise(idee)) continue;
     tours++;
     choix = await tenter(idee);
     if (choix) break;
   }
   if (!choix) {
     // Repli : l'image construite de la slide, si elle n'a pas déjà été essayée.
-    const construite = ordre.find((x) => x.nature === "construite" && !essais.some((e) => e.idee === x.description));
+    const construite = ordre.find((x) => x.nature === "construite" && admise(x) && !essais.some((e) => e.idee === x.description));
     if (construite) choix = await tenter(construite, { repli: true });
   }
-  if (choix?.nature === "construite") etat.construites++;
+  if (choix?.nature === "construite") { etat.construites++; etat.types[choix.construite.type] = (etat.types[choix.construite.type] ?? 0) + 1; }
   const candidates = [...new Map(notees.map((c) => [c.id, c])).values()].sort((a, b) => (b.note ?? -1) - (a.note ?? -1));
   const aRevoir = choix ? null : `aucune image n'a passé le test à l'aveugle après ${tours} tour(s) et le repli${raisonRefus ? ` (refus au contrôle : ${raisonRefus})` : ""}`;
   return { choix, candidates, essais, aRevoir };
@@ -133,7 +136,7 @@ export function poserChoix(slide, r, entree) {
  * deps : idees, relancerIdees (facultatif), titresTest, chercher, classer, preparerConstruite, visuel, aveugle, telechargerFond, rendre, controler.
  */
 export async function choisirImagesB(carrousel, { reglages, deps, journal = () => {} }) {
-  const etat = { construites: 0, exclues: new Set(), ideesRefusees: new Set(), retenues: [] };
+  const etat = { construites: 0, types: {}, exclues: new Set(), ideesRefusees: new Set(), retenues: [] };
   const idees = await deps.idees();
   const index = [...idees.keys()].sort((a, b) => a - b);
   const choisir = async (i, raisonRefus = null) => {
@@ -141,7 +144,9 @@ export async function choisirImagesB(carrousel, { reglages, deps, journal = () =
     // Si aucune idée ne passe : trois nouvelles idées, qui connaissent les refus, puis un nouvel essai.
     if (!r.choix && deps.relancerIdees) {
       const exclues = r.essais.map((e) => `« ${e.idee} » (${e.aveugle ? `test à l'aveugle : ${e.aveugle.pourquoi}` : e.meilleure ? `meilleure photo ${e.meilleure.note}/10 : ${e.meilleure.raison}` : "aucune photo trouvée"})`);
-      const neuves = (await deps.relancerIdees(i, [...new Set(exclues)])).get(i);
+      const restantes = reglages.construitesMax - etat.construites;
+      const budget = `Images construites encore possibles dans ce carrousel : ${restantes}${Object.entries(etat.types).filter(([, n]) => n >= reglages.memeTypeMax).map(([t]) => ` ; plus aucune de type ${t}`).join("")}.`;
+      const neuves = (await deps.relancerIdees(i, [...new Set(exclues)], budget)).get(i);
       if (neuves?.idees.length) {
         const r2 = await choisirSlide(i, neuves, { carrousel, reglages, etat, deps, raisonRefus });
         r2.essais = [...r.essais, ...r2.essais];
@@ -173,7 +178,7 @@ export async function choisirImagesB(carrousel, { reglages, deps, journal = () =
       // Remplacer : l'idée et l'image refusées ne reviennent pas.
       if (img.idee) etat.ideesRefusees.add(`${i}|${img.idee}`);
       if (img.choisie) etat.exclues.add(img.choisie);
-      if (img.construite) etat.construites--;
+      if (img.construite) { etat.construites--; etat.types[img.construite.type]--; }
       await choisir(i, v.raison);
     }
   }
@@ -235,7 +240,7 @@ export async function depsReelles(carrousel, { dossier, ctx, langue, eviter = []
 
   return {
     idees: () => proposerIdees(carrousel, { eviter }),
-    relancerIdees: (i, exclues) => proposerIdees(carrousel, { eviter, exclues, seule: i }),
+    relancerIdees: (i, exclues, budget) => proposerIdees(carrousel, { eviter, exclues, seule: i, budget }),
     titresTest: (i) => titresDuTest(carrousel, i, autres),
     async chercher(i, idee) {
       const premiere = i < R.premieres;
@@ -265,9 +270,13 @@ export async function depsReelles(carrousel, { dossier, ctx, langue, eviter = []
     },
     async preparerConstruite(i, construite) {
       if (construite.type !== "vocabulaire" || !construite.requete || (construite.photo && existsSync(construite.photo))) return construite;
-      const photos = (await rechercherSource("pixabay", construite.requete, { cles, orientation: "paysage", perPage: 10 }).catch(() => [])).filter((c) => !exclue(c));
-      if (!photos[0]) return construite;
-      return { ...construite, photo: await telechargee(photos[0]) };
+      // La photo de la carte montre l'objet du mot, seul et net : Opus la choisit parmi les premières trouvées.
+      const photos = (await rechercherSource("pixabay", construite.requete, { cles, orientation: "paysage", perPage: 10 }).catch(() => [])).filter((c) => !exclue(c)).slice(0, 6);
+      if (!photos.length) return construite;
+      const slide = { type: "mecanisme", titre: [construite.mot ?? construite.requete], daB: true };
+      const { ordre, notes } = await classerCandidates(slide, photos, `une photo de « ${construite.mot ?? construite.requete} » seul, net, qui ne peut pas être pris pour un autre objet (${construite.requete})`, { ...ctx, gabarit: "science-b", eviter, etape: "final" });
+      const meilleure = ordre.find((c) => (notes.get(c.id)?.note ?? 0) >= R.noteMin);
+      return meilleure ? { ...construite, photo: await telechargee(meilleure) } : construite;
     },
     async visuel(i, { candidate = null, construite = null }) {
       const slide = { ...carrousel.slides[i], image: { ...(carrousel.slides[i].image ?? {}), construite, cadrage: null } };

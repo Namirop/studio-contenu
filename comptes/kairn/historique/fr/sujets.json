@@ -906,20 +906,6 @@
   "couverture": "smartphone, mobile, phone, screen, app, social-media, gallery, feed, touchscreen, technology, device, interface, display, closeup, digital, communication, network, portable, internet, mockup — Gros pl"
  },
  {
-  "sujet": "T'as lu un super livre et quelques semaines après il t'en reste rien ?",
-  "type": "science",
-  "date": "2026-12-17",
-  "dossier": "sorties/../../../../../../donnees/sorties/kairn/fr/2026-12-17-r4-c",
-  "refs": [
-   "ebbinghaus-1885",
-   "murre-dros-2015",
-   "richland-kornell-kao-2009",
-   "mcgeoch-1932",
-   "diekelmann-born-2010"
-  ],
-  "couverture": "a woman holding a book in front of her face — Lectrice cachée derrière un livre ouvert, gros plan net et contrasté ; lien direct avec la lecture, un peu posée (regard caméra)"
- },
- {
   "sujet": "4 pièges qui te font croire que tu progresses en anglais",
   "type": "science",
   "date": "2026-12-17",
@@ -933,20 +919,6 @@
   ]
  },
  {
-  "sujet": "Plus t'apprends de mots d'anglais, plus t'en oublies ? 4 autres erreurs",
-  "type": "science",
-  "date": "2026-12-17",
-  "dossier": "sorties/../../../../../../donnees/sorties/kairn/fr/2026-12-17-l10-c",
-  "refs": [
-   "underwood-1957",
-   "cepeda-2006",
-   "mazza-2016",
-   "pyc-rawson-2009",
-   "carpenter-olson-2012"
-  ],
-  "couverture": "black Nikon DSLR camera — Gros plan sur un dictionnaire anglais, entrées en gras bien lisibles, lien évident avec les mots d'anglais ; l'appareil photo flou à l'arrière distrait un peu"
- },
- {
   "sujet": "4 erreurs à éviter pour apprendre avec l'IA sans devenir accro",
   "type": "science",
   "date": "2026-12-17",
@@ -957,5 +929,32 @@
    "storm-2017",
    "koh-2018"
   ]
+ },
+ {
+  "sujet": "Plus t'apprends de mots d'anglais, plus t'en oublies ? 4 autres erreurs",
+  "type": "science",
+  "date": "2026-12-17",
+  "dossier": "sorties/../../../../../../donnees/sorties/kairn/fr/2026-12-17-l10-c",
+  "refs": [
+   "underwood-1957",
+   "cepeda-2006",
+   "mazza-2016",
+   "pyc-rawson-2009",
+   "carpenter-olson-2012"
+  ]
+ },
+ {
+  "sujet": "T'as lu un super livre et quelques semaines après il t'en reste rien ?",
+  "type": "science",
+  "date": "2026-12-17",
+  "dossier": "sorties/../../../../../../donnees/sorties/kairn/fr/2026-12-17-r4-c",
+  "refs": [
+   "ebbinghaus-1885",
+   "murre-dros-2015",
+   "richland-kornell-kao-2009",
+   "mcgeoch-1932",
+   "diekelmann-born-2010"
+  ],
+  "couverture": "a woman holding a book in front of her face — Visage caché derrière un livre ouvert, regard fixe : lien immédiat avec le titre. Gros plan net, contraste fort, reste lisible en petit et en N&B."
  }
 ]

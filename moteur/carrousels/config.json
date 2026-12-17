@@ -30,6 +30,7 @@
     "b": {
       "tours": 2,
       "construitesMax": 3,
+      "memeTypeMax": 2,
       "candidatsAveugle": 3,
       "controles": 2
     }
