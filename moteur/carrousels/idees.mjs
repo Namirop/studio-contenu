@@ -9,6 +9,16 @@ import { appelerTache } from "../lib/modeles.mjs";
 import { TYPES_CONSTRUITES } from "./construites.mjs";
 import { sansImage } from "./gabarit.mjs";
 import { texteSlide } from "./util.mjs";
+import { tournuresInterdites } from "./references.mjs";
+
+/** Les textes d'une image construite, mis à plat (le HTML libre sans ses balises). */
+const textesConstruite = (v) => (typeof v === "string" ? [v.replace(/<[^>]*>/g, " ")] : Array.isArray(v) ? v.flatMap(textesConstruite) : v && typeof v === "object" ? Object.entries(v).filter(([k]) => !["type", "photo", "requete", "barrees", "surlignees", "vignettes"].includes(k)).flatMap(([, x]) => textesConstruite(x)) : []);
+
+/** Ce qui fait refuser le texte d'une image construite : registre (tirets, « truc », « tu » élidé…) et emoji. */
+export function defautsConstruite(c) {
+  const texte = textesConstruite(c).join(" ");
+  return [...tournuresInterdites(texte), ...(/\p{Extended_Pictographic}/u.test(texte) ? ["emoji"] : [])];
+}
 
 export const NATURES = ["photo", "construite", "archive", "cerveau"];
 
@@ -39,7 +49,7 @@ RETENUE : pour chaque slide, "retenue" est l'indice (0, 1 ou 2) de l'idée la pl
 - Au plus 3 images construites retenues dans tout le carrousel, 2 de préférence : on garde de vraies photos.
 - Pas deux fois la même scène, ni deux idées retenues trop proches, dans le carrousel.
 
-TYPES D'IMAGES CONSTRUITES (champ "construite", textes courts, dans la langue du carrousel, sans marque ni logo) :
+TYPES D'IMAGES CONSTRUITES (champ "construite", textes courts, dans la langue du carrousel, sans marque ni logo ; leurs textes suivent le registre des slides : ni emoji, ni tiret « — », ni « truc », ni « t'as », « t'es » ; une conversation tient en 2 ou 3 messages courts) :
 - {"type":"conversation","messages":[{"de":"toi"|"ia"|"autre","nom"?:"Léa","texte":"…"}]} : 2 à 4 messages.
 - {"type":"liste","titre":"…","compte"?:"214","elements":["…"],"vignettes"?:false} : 4 ou 5 lignes ; « ███ » cache un mot.
 - {"type":"onglets","nombre":"47","titres":["…"]} : des onglets ouverts.
@@ -103,6 +113,8 @@ export function normaliserIdee(i) {
   const idee = { ...i, requetes: (i.requetes ?? []).filter(Boolean).slice(0, 4), commons: (i.commons ?? []).filter(Boolean).slice(0, 4) };
   if (idee.nature === "construite") {
     if (!idee.construite || !TYPES_CONSTRUITES.includes(idee.construite.type)) return null;
+    // Le texte d'une image construite est publié : mêmes règles de registre que les slides.
+    if (defautsConstruite(idee.construite).length) return null;
   } else {
     idee.construite = null;
     if (!idee.requetes.length && !idee.commons.length) return null;

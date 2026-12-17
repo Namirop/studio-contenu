@@ -128,3 +128,11 @@ test("choix b : une relance d'idées qui connaît les refus quand aucune idée n
   assert.ok(exclues.some((e) => /réveil 02:05/.test(e)));
   assert.deepEqual(relancees, [0, 1, 2]); // toutes les slides ont droit à la relance
 });
+
+test("idées : une image construite au texte hors registre (emoji, « truc », tiret) est écartée", async () => {
+  const { defautsConstruite } = await import("./idees.mjs");
+  assert.deepEqual(defautsConstruite({ type: "conversation", messages: [{ de: "toi", texte: "312 jours d'affilée" }] }), []);
+  assert.ok(defautsConstruite({ type: "conversation", messages: [{ de: "autre", texte: "Dis-moi un truc en anglais" }] }).length);
+  assert.ok(defautsConstruite({ type: "liste", titre: "Série 💪", elements: ["a"] }).includes("emoji"));
+  assert.ok(defautsConstruite({ type: "libre", html: "<div>Avant — après</div>" }).length);
+});

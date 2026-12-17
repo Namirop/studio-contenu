@@ -115,7 +115,8 @@ function visuel(slide, plateUrl, lang, classe = "") {
   if (c) return `<div class="visuel ${classe}">${htmlConstruite(c, lang)}</div>`;
   if (!plateUrl) return `<div class="visuel ${classe}"></div>`;
   const choisie = (slide.image?.candidates || []).find((c) => c.id === slide.image?.choisie);
-  const planche = ["wellcome", "commons"].includes(choisie?.source) || slide.image?.style === "planche"; // gravure : fondue dans le papier
+  // Gravure ou planche : fondue dans le papier. Une photo de Commons (nature « photo » du choix DA b) reste une photo.
+  const planche = slide.image?.nature ? ["archive", "cerveau"].includes(slide.image.nature) : ["wellcome", "commons"].includes(choisie?.source) || slide.image?.style === "planche";
   const pos = slide.image?.cadrage ? ` style="object-position:${slide.image.cadrage}"` : "";
   return `<div class="visuel ${classe}"><img class="img${planche ? " planche" : ""}" src="${plateUrl}"${pos}></div>`;
 }

@@ -19,6 +19,7 @@ import { estSlideProduit } from "./gabarit.mjs";
 import { TYPO_SCIENCE } from "./da-science.mjs";
 import { captureCachee, margeCapture } from "./telephone.mjs";
 import { contenuProduit } from "./slide-produit.mjs";
+import { ajusterConstruites } from "./construites.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..");
@@ -221,6 +222,10 @@ export async function rendreCarrousel(carrousel, { formats = ["tiktok", "instagr
           : htmlSlide(slide, format, { plateUrl, traitement: trait, etiquettes: langue.etiquettes, lang: langue.code });
         await page.setContent(html, { waitUntil: "load" });
         await page.evaluate(() => document.fonts.ready);
+        if (daB && slide.image?.construite) {
+          const trop = await page.evaluate(ajusterConstruites);
+          if (trop) console.warn(`  ! slide ${i + 1} (${nomFormat}) : l'image construite déborde encore de son cadre.`);
+        }
         if (daB && estSlideProduit(slide)) {
           const coupe = await page.evaluate(() => {
             const img = document.querySelector(".tel-ecran img");

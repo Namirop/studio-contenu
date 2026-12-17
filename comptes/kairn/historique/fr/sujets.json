@@ -917,6 +917,45 @@
    "mcgeoch-1932",
    "diekelmann-born-2010"
   ],
-  "couverture": "a stack of books sitting on top of a table — Pile de livres lus avec marque-pages, entière, nette, bon contraste en N&B ; colle à l'idée des livres finis"
+  "couverture": "a woman holding a book in front of her face — Lectrice cachée derrière un livre ouvert, gros plan net et contrasté ; lien direct avec la lecture, un peu posée (regard caméra)"
+ },
+ {
+  "sujet": "4 pièges qui te font croire que tu progresses en anglais",
+  "type": "science",
+  "date": "2026-12-17",
+  "dossier": "sorties/../../../../../../donnees/sorties/kairn/fr/2026-12-17-l8-c",
+  "refs": [
+   "karpicke-roediger-2008",
+   "bjork-1994",
+   "kornell-2009",
+   "rogowsky-2015",
+   "pashler-2008"
+  ]
+ },
+ {
+  "sujet": "Plus t'apprends de mots d'anglais, plus t'en oublies ? 4 autres erreurs",
+  "type": "science",
+  "date": "2026-12-17",
+  "dossier": "sorties/../../../../../../donnees/sorties/kairn/fr/2026-12-17-l10-c",
+  "refs": [
+   "underwood-1957",
+   "cepeda-2006",
+   "mazza-2016",
+   "pyc-rawson-2009",
+   "carpenter-olson-2012"
+  ],
+  "couverture": "black Nikon DSLR camera — Gros plan sur un dictionnaire anglais, entrées en gras bien lisibles, lien évident avec les mots d'anglais ; l'appareil photo flou à l'arrière distrait un peu"
+ },
+ {
+  "sujet": "4 erreurs à éviter pour apprendre avec l'IA sans devenir accro",
+  "type": "science",
+  "date": "2026-12-17",
+  "dossier": "sorties/../../../../../../donnees/sorties/kairn/fr/2026-12-17-e3-c",
+  "refs": [
+   "roediger-karpicke-2006",
+   "bastani-2025",
+   "storm-2017",
+   "koh-2018"
+  ]
  }
 ]

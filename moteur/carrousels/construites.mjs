@@ -82,6 +82,21 @@ export function cssConstruite(B) {
 `;
 }
 
+/**
+ * À passer à `page.evaluate` après le rendu : une image construite dont le texte déborde de son cadre voit sa taille
+ * de texte réduite jusqu'à tenir (16 px au plus petit). Rend le nombre d'images encore trop pleines.
+ */
+export function ajusterConstruites() {
+  let trop = 0;
+  for (const el of document.querySelectorAll(".construite")) {
+    let taille = parseFloat(getComputedStyle(el).fontSize);
+    const deborde = () => el.scrollHeight > el.clientHeight + 1 || [...el.querySelectorAll(".fil,.ligne,.jour")].some((x) => x.scrollHeight > x.clientHeight + 1);
+    while (deborde() && taille > 16) { taille -= 1; el.style.fontSize = `${taille}px`; }
+    if (deborde()) trop++;
+  }
+  return trop;
+}
+
 /** Image locale en data URL (photo d'une carte de vocabulaire). */
 function dataUrl(chemin) {
   if (!chemin || !existsSync(chemin)) return null;

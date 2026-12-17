@@ -25,6 +25,7 @@ import { classerCandidates } from "./classement.mjs";
 import { chercherCandidates, exclue, noterTelechargement, rechercherSource, telechargerImage } from "./images.mjs";
 import { chercherCommons, telechargerCommons } from "./commons.mjs";
 import { htmlSlideB } from "./rendu-science-b.mjs";
+import { ajusterConstruites } from "./construites.mjs";
 import { rendreCarrousel } from "./rendu.mjs";
 import { lireCycle, lireSujet } from "./plan.mjs";
 
@@ -249,6 +250,8 @@ export async function depsReelles(carrousel, { dossier, ctx, langue, eviter = []
         // Unsplash pour les slides 1 et 2 seulement, trois requêtes au plus (50 requêtes par heure) ; puis les autres banques.
         if (premiere && cles.unsplash) lots.push(...(await chercherCandidates(idee.requetes.slice(0, 3), { cles, config: { ...config, images: { ...config.images, sources: ["unsplash"] } }, dejaVues: vues, plafond, orientation: "carre" })));
         lots.push(...(await chercherCandidates(idee.requetes, { cles, config: { ...config, images: { ...config.images, sources: config.images.sources } }, dejaVues: vues, plafond, orientation: "carre" })));
+        // Wikimedia Commons en complément : de vraies photos sous licence libre (crédit ajouté à la légende).
+        if (lots.length < plafond) lots.push(...(await chercherCommons(idee.requetes.slice(0, 3), { dejaVues: vues, plafond: 8 })));
       }
       return [...new Map(lots.filter((c) => !vues.has(c.id) && !exclue(c)).map((c) => [c.id, c])).values()].slice(0, plafond);
     },
@@ -272,6 +275,7 @@ export async function depsReelles(carrousel, { dossier, ctx, langue, eviter = []
       const plate = candidate ? dataUrl(await telechargee(candidate)) : null;
       await page.setContent(htmlSlideB(slide, "tiktok", { plateUrl: plate, langue, variante: carrousel.couverture || "titre" }), { waitUntil: "load" });
       await page.evaluate(() => document.fonts.ready);
+      if (construite) await page.evaluate(ajusterConstruites);
       const png = join(essais, `aveugle-${String(i + 1).padStart(2, "0")}-${++n}.png`);
       await page.locator(".visuel > *").first().screenshot({ path: png });
       return png;
