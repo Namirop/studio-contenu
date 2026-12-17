@@ -14,7 +14,7 @@ const Config = z
     images: z.object({
       candidatesParSlide: z.number().int().min(4).max(20),
       candidatesMin: z.number().int().min(1),
-      sources: z.array(z.enum(["unsplash", "pexels", "openverse"])).min(1),
+      sources: z.array(z.enum(["unsplash", "pexels", "pixabay", "flickr", "openverse"])).min(1),
       resultatsParSourceParRequete: z.number().int().min(1).max(30),
       // Forme demandée aux banques, par gabarit et par type de slide (`defaut` sinon) : celle de la place réelle de l'image.
       orientation: z.union([Forme, z.object({ defaut: Forme.optional() }).catchall(z.object({ defaut: Forme.optional() }).catchall(Forme))]),
@@ -67,5 +67,7 @@ export function chargerEnv(racine) {
     anthropic: lire("ANTHROPIC_API_KEY"),
     unsplash: lire("UNSPLASH_ACCESS_KEY"),
     pexels: lire("PEXELS_API_KEY"),
+    pixabay: lire("PIXABAY_API_KEY"),
+    flickr: lire("FLICKR_API_KEY"),
   };
 }

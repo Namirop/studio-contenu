@@ -2,7 +2,7 @@
 // Cache disque des recherches d'images (une requête déjà faite ne consomme plus de quota) et attente du quota
 // horaire d'Unsplash : 50 requêtes par heure en mode démo, recherches et déclarations de téléchargement comprises.
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 import { CACHE_IMAGES } from "../lib/chemins.mjs";
@@ -14,10 +14,13 @@ export function cheminRecherche(source, requete, params = {}, dossier = CACHE_IM
   return join(dossier, source, `${nom}-${empreinte}.json`);
 }
 
-/** Rend la recherche en cache, sinon la fait et l'enregistre. Un échec ou un résultat vide n'est pas gardé. */
-export async function avecCache(source, requete, params, chercher, dossier = CACHE_IMAGES) {
+/**
+ * Rend la recherche en cache, sinon la fait et l'enregistre. Un échec ou un résultat vide n'est pas gardé.
+ * `dureeMax` (ms) : au-delà, la recherche est refaite (Pixabay : ses URL d'images expirent après 24 h).
+ */
+export async function avecCache(source, requete, params, chercher, dossier = CACHE_IMAGES, dureeMax = Infinity) {
   const f = cheminRecherche(source, requete, params, dossier);
-  if (existsSync(f)) return JSON.parse(readFileSync(f, "utf8"));
+  if (existsSync(f) && Date.now() - statSync(f).mtimeMs < dureeMax) return JSON.parse(readFileSync(f, "utf8"));
   const resultats = await chercher();
   if (resultats.length) {
     mkdirSync(join(f, ".."), { recursive: true });

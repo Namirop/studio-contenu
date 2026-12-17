@@ -11,6 +11,31 @@ import { USER_AGENT } from "./commons.mjs";
 const LICENCES = ["cc0", "pdm"];
 const SOURCE = "stocksnap";
 const LARGEUR_MIN = 900;
+const ATTENTE_MAX = 5 * 60_000; // attente cumulée au-delà de laquelle on rend le 429 tel quel
+
+const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
+let file = Promise.resolve();
+
+/**
+ * Toutes les requêtes Openverse passent ici, une par une. HTTP 429 : on attend le délai de `Retry-After` (60 s s'il
+ * manque) et on réessaie, tant que l'attente cumulée reste sous 5 minutes ; au-delà (quota du jour épuisé, par
+ * exemple), on rend la réponse telle quelle. `appel` et `pause` : pour les tests.
+ */
+export function requeteOpenverse(url, { appel = fetch, pause = attendre } = {}) {
+  const tour = file.then(async () => {
+    for (let attente = 0; ; ) {
+      const r = await appel(url, { headers: { "User-Agent": USER_AGENT } });
+      if (r.status !== 429) return r;
+      const delai = 1000 * (Number(r.headers.get("retry-after")) || 60);
+      if (attente + delai > ATTENTE_MAX) return r;
+      if (!attente) console.warn(`  Openverse limite les requêtes : j'attends ${Math.round(delai / 1000)} s…`);
+      attente += delai;
+      await pause(delai);
+    }
+  });
+  file = tour.catch(() => {});
+  return tour;
+}
 
 /** Normalise un résultat Openverse dans la forme commune de images.mjs, ou null (licence, taille, source). */
 export function versCandidateOpenverse(r, requete) {
@@ -37,7 +62,7 @@ export function versCandidateOpenverse(r, requete) {
 export async function openverse(requete, { perPage = 20 } = {}) {
   const url = new URL("https://api.openverse.org/v1/images/");
   for (const [k, v] of Object.entries({ q: requete, license: LICENCES.join(","), source: SOURCE, category: "photograph", page_size: String(Math.min(perPage, 20)) })) url.searchParams.set(k, v);
-  const r = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
+  const r = await requeteOpenverse(url);
   if (!r.ok) throw new Error(`Openverse : HTTP ${r.status} ${r.statusText}`);
   return ((await r.json()).results || []).map((x) => versCandidateOpenverse(x, requete)).filter(Boolean);
 }

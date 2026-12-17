@@ -109,8 +109,10 @@ async function poolSlide(slide, { requetes = [], commons = [] }, { plafond, orie
 async function choisirImages(carrousel, ctx) {
   const { config, cles } = ctx;
   const science = carrousel.gabarit === "science";
-  if (!cles.unsplash && !cles.pexels && !science) {
-    err("aucune clé d'images (UNSPLASH_ACCESS_KEY / PEXELS_API_KEY dans .env (racine du studio)).");
+  // Une banque photo est utilisable si elle a sa clé (Openverse n'en demande pas) ; le type science a aussi ses planches.
+  const banques = config.images.sources.filter((src) => cles[src] || src === "openverse");
+  if (!banques.length && !science) {
+    err(`aucune banque d'images utilisable parmi ${config.images.sources.join(", ")} : clé manquante dans .env (racine du studio).`);
   }
   const dejaVues = chargerHistorique(RACINE, carrousel.langue);
   const eviter = imagesAEviter("kairn", carrousel.cible);
