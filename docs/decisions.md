@@ -214,3 +214,22 @@ le message de commit ou le document cité.
   les lots d'une autre cible, ne prouvent rien.
 - 2026-12-16 — Plus de mention d'accès (lien en bio, essai) dans un script : Kairn tient en une phrase. Le garde-fou reste
   et se réactive par `scripts.mentions_acces` de `compte.yaml`.
+- 2026-12-17 — Nouvelle DA des carrousels science sans attendre le cycle 2 : DA b, noir et blanc et serif, choisie sur trois
+  directions maquettées (couleur, noir et blanc, affiche). Elle fait aller ensemble des photos de banque disparates. En
+  vigueur à partir des posts du 17/12 au soir ; l'ancienne et la nouvelle se distinguent au registre par la variante `da-b`.
+- 2026-12-17 — Titres de couverture en registre de titre d'article : « tu », jamais « t'as », une phrase ou une promesse
+  claire, environ 10 mots, compris seul ; pas de « : 4 erreurs » collé. Le registre parlé n'est plus admis nulle part.
+  Le test promesse contre scène s'arrête avec ce changement.
+- 2026-12-17 — Cerveau en couverture seulement quand le titre ne nomme aucun objet concret : il était sur les 60 couvertures
+  livrées depuis le 12/12. La couverture montre ce que nomme le titre.
+- 2026-12-17 — Slide produit en position 4 partout, au même format que les autres slides (« Pour le #1, laisse une appli te
+  reposer la question »), avec les écrans « tu colles » et « ce qu'on en a tiré ». Le test de position (3 contre 4) s'arrête.
+- 2026-12-17 — Méthode de test : un seul élément à la fois. Premier test, la couverture « titre » contre l'« affiche » :
+  chaque jour et dans chaque langue, un post de chaque, créneaux inversés d'un jour à l'autre (idée de Romain), plutôt
+  qu'une variante un jour sur deux. Seuil du plan : 8 posts par variante et par canal, sur au moins 2 blocs.
+- 2026-12-17 — Dernière slide : un geste précis à faire aujourd'hui, ou une question à laquelle on répond tout de suite.
+  Les fins en morale (« X, mais c'est à toi… ») étaient le tic le plus fréquent.
+- 2026-12-17 — Tiret cadratin et demi-cadratin interdits dans tout texte publié (slides, légendes) : contrôle bloquant.
+- 2026-12-17 — Images : une trentaine de candidates pour la couverture et la slide 2, choix final par Opus, note minimale
+  7/10, puis « à revoir ». Unsplash mis de côté (quota du mode démo), Pexels hors service, Flickr réservé aux comptes
+  payants : Pixabay d'abord, Openverse ensuite. Pour un sujet numérique, l'image peut être construite en HTML.

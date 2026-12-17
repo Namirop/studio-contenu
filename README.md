@@ -198,8 +198,8 @@ au registre en « prévu » et écrit la planche du bloc. Rien n'est publié.
 
 ### Direction artistique et rédaction
 
-- `carrousels/da.mjs` et `carrousels/da-science.mjs` font foi pour les couleurs, polices et tailles ;
-  `comptes/kairn/da/DA.md` les décrit.
+- `carrousels/da.mjs`, `carrousels/da-science.mjs` et, pour la DA b (`da: "b"` dans `slides.json`),
+  `carrousels/rendu-science-b.mjs` font foi pour les couleurs, polices et tailles ; `comptes/kairn/da/DA.md` les décrit.
 - `comptes/kairn/voix/` : `regles-redaction.fr.md`, `regles-redaction.en.md` (la voix par langue), `regles-science.md`
   (structure et rigueur du type science), `exemples/memo/` et `exemples/science/` (exemples validés ; pour le type
   science, `index.json` dit lesquels, deux par langue, vont au modèle).
@@ -211,10 +211,10 @@ au registre en « prévu » et écrit la planche du bloc. Rien n'est publié.
 - `images_a_eviter` (par cible, dans `compte.yaml`) : photos que le classement écarte (note 0, fin de classement) et
   que les consignes visuelles et requêtes d'images ne demandent pas, pour la cible lue dans `slides.json`. Liste vide
   ou cible absente : consigne inchangée. Le schéma de la cible refuse une clé inconnue.
-- Slide produit (type `produit`, `kairn` accepté en alias) : position, étiquette, appel à l'action, lien court et
-  capture (la question cadrée, lue dans `donnees/assets/kairn/`) dans `comptes/kairn/regles/produit.yaml`,
-  `slide_produit`, par langue et remplaçables par cible. `--produit 3|4` (type science) choisit la position pour ce
-  carrousel. Les références d'un carrousel science sont dans `slides.json` et dans la légende, pas sur les slides.
+- Slide produit (type `produit`, `kairn` accepté en alias) : position, titre, suite du corps, étiquette (ce que la
+  cible colle) et « lien en bio » dans `comptes/kairn/regles/produit.yaml`, `slide_produit`, par langue et
+  remplaçables par cible. En DA b, deux captures (`depot`, `concepts`) lues dans `donnees/assets/kairn/`. La règle
+  est la 4e position ; `--produit 3` reste accepté hors plan. Les références sont dans `slides.json` et la légende.
 - Banque de captures et de vidéos : générée depuis le dépôt de l'app (`assets:captures`, `assets:videos`, voir son
   `scripts/assets/README.md`), à plat en `<cible>-<langue>-<ecran>-<appareil>.png`, décrite par
   `donnees/assets/kairn/manifest.json` ; un dépôt par cible et par langue.

@@ -3,11 +3,13 @@
 //
 //   --bloc 1 [--cycle 1]   pour chaque post du bloc et chacun de ses canaux :
 //                          donnees/a-publier/cycle-01/<date>/<canal>-<heure>/ = 01.png… au format de la plateforme
-//                          et legende.txt ; post inscrit au registre en « prevu » (posts prevoir --sortie) s'il n'y est pas
+//                          et legende.txt (titre de la couverture, puis la légende) ; post inscrit au registre en
+//                          « prevu » (posts prevoir --sortie), ou mis à jour s'il y est encore « prevu »
 //   --a-blanc              contrôle et affiche, n'écrit rien
 //   --reserve T4           sujet de réserve : copié à côté du post conditionnel (`si` du calendrier), hors registre
 //
-// Un carrousel dont la couverture, la position produit ou le nombre d'images ne suit pas le calendrier arrête tout.
+// Un carrousel dont la couverture, la position produit, la DA, la variante de couverture ou le nombre d'images ne suit
+// pas le calendrier arrête tout, comme une slide encore « à revoir ».
 // Écrit aussi planche-bloc-<n>.html : la couverture et la slide produit de chaque post, toutes ses slides dépliables.
 // Ne publie rien.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -16,19 +18,32 @@ import { fileURLToPath } from "node:url";
 import { cheminsCompte } from "../lib/chemins.mjs";
 import { lireCycle, lireSujet, texteCouverture } from "../carrousels/plan.mjs";
 import { estSlideProduit } from "../carrousels/gabarit.mjs";
-import { lireRegistre } from "../stats/registre.mjs";
+import { lireRegistre, modifierPost } from "../stats/registre.mjs";
 import { main as posts, versIso } from "../stats/posts.mjs";
 
 const COMPTE = "kairn";
 const dateIso = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d));
 
-/** Les posts d'un bloc, un par canal : { date, heure, canal, plateforme, langue, sujet, cible, couverture_type, hook, produit, bloc, si }. */
+/**
+ * Les posts d'un bloc, un par canal : { date, heure, canal, plateforme, langue, sujet, cible, couverture_type, hook, produit,
+ * bloc, si, da, styleCouverture }. `da` et `styleCouverture` (DA b : `couverture` du calendrier, titre ou affiche) sont
+ * nuls pour les posts d'avant.
+ */
 export function postsDuBloc(cal, bloc) {
   return (cal.jours ?? []).filter((j) => String(j.bloc) === String(bloc)).flatMap((j) =>
     j.posts.flatMap((p) => p.canaux.map((canal) => ({
       date: dateIso(j.date), heure: p.heure, canal, plateforme: canal.split("-")[0], langue: p.langue, sujet: p.sujet, cible: p.cible,
       couverture_type: p.couverture_type, hook: p.hook, produit: p.produit ?? j.produit, bloc: String(j.bloc), si: p.si ?? null,
+      da: p.da ?? null, styleCouverture: p.couverture ?? null,
     }))));
+}
+
+/** Variantes notées au registre : DA b et sa couverture, ou le type de couverture des posts d'avant. */
+export const variantesDuPost = (p) => (p.da === "b" ? ["da-b", `couverture-${p.styleCouverture}`] : [`couverture-${p.couverture_type}`]);
+
+/** legende.txt : le titre de la couverture en première ligne (à recopier comme titre du post), puis la légende. */
+export function legendeAvecTitre(couverture, description) {
+  return `${couverture}\n\n${description.trimStart()}`;
 }
 
 /** Sous-dossier d'un post : <date>/<canal>-<HHhMM> (pas de deux-points dans un nom de dossier Windows). */
@@ -41,6 +56,8 @@ export function ecarts(carrousel, post, couverture, images) {
   const position = carrousel.slides.findIndex(estSlideProduit) + 1;
   if (position !== post.produit) e.push(`slide produit en ${position}, le calendrier la veut en ${post.produit}`);
   if (carrousel.cible !== post.cible) e.push(`cible ${carrousel.cible} au lieu de ${post.cible}`);
+  if (post.da && (carrousel.da ?? "2026-10") !== post.da) e.push(`DA ${carrousel.da ?? "2026-10"} au lieu de ${post.da}`);
+  if (post.styleCouverture && carrousel.couverture !== post.styleCouverture) e.push(`couverture « ${carrousel.couverture ?? "?"} » au lieu de « ${post.styleCouverture} »`);
   if (images !== carrousel.slides.length) e.push(`${images} image(s) ${post.plateforme} pour ${carrousel.slides.length} slides`);
   // Image restée sous la note minimale : à choisir sur la planche (remplacer --candidate) avant de livrer.
   carrousel.slides.forEach((s, i) => { if (s.image?.aRevoir) e.push(`slide ${i + 1} à revoir : ${s.image.aRevoir}`); });
@@ -120,14 +137,22 @@ export async function main(argv = process.argv.slice(2)) {
     rmSync(dest, { recursive: true, force: true }); // copie régénérable : repart toujours des sorties
     mkdirSync(dest, { recursive: true });
     for (const f of pngs(join(p.sortie, p.plateforme))) copyFileSync(join(p.sortie, p.plateforme, f), join(dest, f));
-    copyFileSync(join(p.sortie, "description.txt"), join(dest, "legende.txt"));
+    writeFileSync(join(dest, "legende.txt"), legendeAvecTitre(p.couverture, readFileSync(join(p.sortie, "description.txt"), "utf8")));
   }
   // Registre : un post « prevu » par canal, jamais deux fois. La réserve n'y entre que si elle part.
   for (const p of liste) {
     const le = versIso(`${p.date}T${p.heure}`);
-    if (lireRegistre(COMPTE).some((r) => r.canal === p.canal && r.prevu_le === le)) { console.log(`  déjà au registre : ${p.canal} ${p.date} ${p.heure}`); continue; }
+    const deja = lireRegistre(COMPTE).find((r) => r.canal === p.canal && r.prevu_le === le);
+    if (deja) {
+      // Encore « prevu » : le post prend le texte, la DA et la sortie relivrés. Publié : on n'y touche plus.
+      if (deja.statut !== "prevu") { console.log(`  déjà publié : ${p.canal} ${p.date} ${p.heure}`); continue; }
+      modifierPost(COMPTE, deja.id, (r) => ({ ...r, hook: { ...r.hook, texte: p.couverture }, sujet: p.couverture, produit: { position: p.produit },
+        variantes: variantesDuPost(p), sortie: `${p.langue}/${p.sortie.split(/[\\/]/).at(-1)}` }), { aBlanc });
+      console.log(`  ${aBlanc ? "[à blanc] " : ""}mis à jour au registre : ${p.canal} ${p.date} ${p.heure}`);
+      continue;
+    }
     await posts(["prevoir", "--compte", COMPTE, "--canal", p.canal, "--cible", p.cible, "--cadre", lireCycle(cycle, COMPTE).cadre, "--hook-famille", p.hook,
-      "--hook", p.couverture, "--sujet", p.couverture, "--le", `${p.date}T${p.heure}`, "--variantes", `couverture-${p.couverture_type}`,
+      "--hook", p.couverture, "--sujet", p.couverture, "--le", `${p.date}T${p.heure}`, "--variantes", variantesDuPost(p).join(","),
       "--sortie", `${p.langue}/${p.sortie.split(/[\\/]/).at(-1)}`, "--cycle", cycle, "--bloc", p.bloc, ...(aBlanc ? ["--a-blanc"] : [])]);
   }
   if (!aBlanc) console.log(`Planche : ${planche(liste, racine, bloc)}`);

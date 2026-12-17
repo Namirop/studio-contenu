@@ -7,8 +7,7 @@
     "candidatesParSlide": 12,
     "candidatesMin": 6,
     "sources": [
-      "unsplash",
-      "pexels",
+      "pixabay",
       "openverse"
     ],
     "resultatsParSourceParRequete": 6,
@@ -26,7 +25,8 @@
       "finalistes": 6
     },
     "noteMin": 7,
-    "toursMax": 2
+    "toursMax": 2,
+    "cascade": true
   },
   "redaction": {
     "effort": "medium",

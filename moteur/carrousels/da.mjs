@@ -15,7 +15,7 @@ import { cheminsCompte } from "../lib/chemins.mjs";
 
 const Jetons = z.object({ polices: z.object({ titre: z.string(), corps: z.string(), mono: z.string() }), memo: z.object({
   couleurs: z.record(z.string(), z.string()), formats: z.record(z.string(), z.any()), marge: z.number(), largeur_corps: z.number(), voile: z.number(), typo: z.record(z.string(), z.any()),
-}), science: z.record(z.string(), z.any()) });
+}), science: z.record(z.string(), z.any()), b: z.record(z.string(), z.any()) });
 export const JETONS = Jetons.parse(JSON.parse(readFileSync(join(cheminsCompte("kairn").da, "jetons.json"), "utf8")));
 
 export const COULEURS = JETONS.memo.couleurs;

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { join } from "node:path";
-import { creditsManquants, dossierPost, ecarts, postsDuBloc } from "./livrer.mjs";
+import { creditsManquants, dossierPost, ecarts, legendeAvecTitre, postsDuBloc, variantesDuPost } from "./livrer.mjs";
 import { lireCycle } from "../carrousels/plan.mjs";
 
 test("postsDuBloc : un post par canal, position produit du jour, condition gardée", () => {
@@ -22,6 +22,17 @@ test("ecarts : couverture, position produit, cible et nombre d'images comparés 
   for (const motif of [/au lieu de « Autre titre »/, /slide produit en 3/, /cible langues/, /3 image\(s\) tiktok pour 4 slides/]) assert.match(e, motif);
   const aRevoir = { ...c, slides: [{ ...c.slides[0], image: { aRevoir: "meilleure note 5/10" } }, ...c.slides.slice(1)] };
   assert.match(ecarts(aRevoir, post, "Un titre", 4).join("\n"), /slide 1 à revoir : meilleure note 5\/10/);
+});
+
+test("DA b : DA et variante de couverture comparées au calendrier, variantes du registre, titre en tête de légende", () => {
+  const c = { cible: "langues", da: "b", couverture: "titre", slides: [{ type: "couverture", titre: ["Un titre"] }, { type: "fin" }] };
+  const post = { plateforme: "tiktok", cible: "langues", produit: 0, da: "b", styleCouverture: "affiche" };
+  const e = ecarts(c, post, "Un titre", 2).join("\n");
+  assert.match(e, /couverture « titre » au lieu de « affiche »/);
+  assert.match(ecarts({ ...c, da: undefined }, { ...post, styleCouverture: "titre" }, "Un titre", 2).join("\n"), /DA 2026-10 au lieu de b/);
+  assert.deepEqual(variantesDuPost(post), ["da-b", "couverture-affiche"]);
+  assert.deepEqual(variantesDuPost({ couverture_type: "scene" }), ["couverture-scene"]);
+  assert.equal(legendeAvecTitre("Un titre", "\nUne question ?\n"), "Un titre\n\nUne question ?\n");
 });
 
 test("creditsManquants : une image CC BY doit être créditée dans la légende, pas une image du domaine public", () => {

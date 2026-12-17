@@ -37,6 +37,20 @@ const REDIT_LE_PRODUIT = /\b(tu colles|redemande|revient plus t(ô|a)|you paste|
 
 const lignes = (v) => (Array.isArray(v) ? v.join(" ") : v || "");
 
+// Registre (docs/regles/redaction.md) : ni tiret cadratin ou demi-cadratin, ni parlé (« t'as », « t'en » pour « tu en »,
+// « truc »). « t'en » pour « te en » (« essaie de t'en souvenir », « il t'en reste ») reste admis.
+const TOURNURES = [
+  [/[—–]/, "tiret « — » ou « – »"],
+  [/\bt[’']as\b/i, "« t'as »"],
+  [/\bt[’']en (as|avais|auras|retiens|oublies|apprends|sais|veux|souviens pas)\b/i, "« t'en » pour « tu en »"],
+  [/\btrucs?\b/i, "« truc »"],
+];
+
+/** Tournures interdites d'un texte publié (slide ou légende) : la liste de leurs noms, vide si rien. */
+export function tournuresInterdites(texte) {
+  return TOURNURES.filter(([motif]) => motif.test(texte)).map(([, nom]) => nom);
+}
+
 /** Texte affiché d'une slide science (pour les contrôles). */
 function texteAffiche(slide) {
   const tier = slide.rangs ? [...slide.rangs.flatMap((r) => r.items), slide.case] : [];
@@ -67,6 +81,7 @@ export function controlerScience(carrousel, racine) {
       if (motif.test(texte)) erreurs.push(`slide ${n} : neuromythe ou formule interdite (${nom}).`);
     }
     if (/!/.test(texte)) erreurs.push(`slide ${n} : point d'exclamation.`);
+    for (const nom of tournuresInterdites(texte)) erreurs.push(`slide ${n} : ${nom}.`);
     if (/\p{Extended_Pictographic}/u.test(texte)) erreurs.push(`slide ${n} : emoji.`);
     if (s.type === "mecanisme") {
       const refs = s.refs || [];

@@ -23,36 +23,61 @@ Signes d'un calque, à réécrire dès qu'on en voit un :
 |---|---|---|
 | un nom abstrait là où le français met un verbe | « la facilité du moment prédit mal ce que tu garderas » | « ce qui rentre facilement sur le moment n'est pas forcément ce qui reste » |
 | un verbe passe-partout | « espacer bat le bachotage » | « étaler les séances marche mieux que tout faire à la fin » |
-| une tournure qu'on ne dirait pas à voix haute | « pèse sur le long terme » | « c'est ce qui fait que ça reste » |
-| une phrase coupée en deux par deux-points | « Le mot ne sort pas à l'oral : 4 erreurs » | « Tu connais le mot en anglais mais il sort pas à l'oral ? 4 erreurs » |
+| une tournure qu'aucun Français n'écrirait | « pèse sur le long terme » | « c'est ce qui fait que ça reste » |
+| une phrase coupée en deux par deux-points | « Le mot ne sort pas à l'oral : 4 erreurs » | « Pourquoi le mot d'anglais ne vient pas quand tu parles » |
 
 ## Une couverture se comprend seule
 
 - En deux secondes, quelqu'un qui ne connaît pas le compte sait de quoi elle parle : l'anglais, un
   livre, un tuto, des vidéos enregistrées. Le sujet est nommé dans la phrase.
 - Pour une cible qui apprend une langue, la langue est nommée.
-- C'est une phrase entière ou une question, pas deux morceaux collés.
+- C'est une phrase ou une promesse claire, sobre, affirmative, comme un titre d'article. Pas un
+  intertitre (« L'illusion de… »), pas un fragment suivi de « : 4 erreurs ».
+- Environ 10 mots au plus. Elle ne promet rien que les 4 points ne tiennent.
 - La clarté passe avant la brièveté : une couverture trop courte devient une énigme.
+- Sur un même compte, le même moule (« Pourquoi… », « 4 … », « Comment… ») ne revient pas deux fois
+  le même jour. C'est la seule contrainte de variété.
 - Avant de la montrer, la relire comme si elle arrivait dans un fil sans rien connaître du compte.
   Si on ne sait pas de quoi elle parle, on la réécrit.
 
-| Se comprend seule | Ne se comprend pas seule |
+Repères : nos deux meilleurs posts français, « Quoi faire après un cours pour ne pas l'oublier » et
+« Pourquoi tu oublies ce que tu as révisé, et ce qui reste vraiment ».
+
+| Se comprend seule | Ne se comprend pas seule, ou hors registre |
 |---|---|
-| « Pourquoi tu oublies les livres que t'as adorés » | « 4 erreurs qui effacent les livres que tu adores » |
-| « On te demande de quoi parle ton livre et tu bloques ? 4 erreurs » | « 4 erreurs qui te laissent sans rien à raconter » |
+| « Pourquoi tu oublies un livre en quelques semaines » | « 4 erreurs qui effacent les livres que tu adores » |
+| « Surligner un livre ne t'aide presque pas à le retenir » | « L'illusion du surligneur » |
+| « 4 façons d'utiliser l'IA sans rien apprendre » | « L'IA et ta mémoire : 4 erreurs » |
 | « Pourquoi tu oublies les mots d'anglais que tu viens d'apprendre » | « 4 erreurs qui te font reperdre tes mots » |
+| « Your high school Spanish isn't gone » | « The Spanish paradox » |
+| « Why tutorials feel like learning » | « Tutorials: 4 mistakes » |
+
+Un titre de slide suit le même principe : il se comprend seul et nomme son objet (le livre, l'IA,
+l'image). Pas de pronom sans antécédent.
 
 ## Registre
 
-- Ce qu'un créateur dirait à voix haute, face caméra. Si la phrase ne se dit pas, elle ne s'écrit pas.
-- L'oral léger est admis sur une couverture : « t'as », « il sort pas », « ça rentre toujours pas ».
-- Le reste de la voix (tutoiement, ni point d'exclamation ni emoji, aucun chiffre hors bibliographie,
-  mots à employer et à éviter par cible) est dans les fichiers de voix du compte.
+Il vaut pour la couverture, les slides et la légende.
+
+- Un français écrit, simple et direct, comme un bon article grand public. Le registre parlé n'est
+  admis nulle part.
+- On s'adresse au lecteur, avec « tu » quand c'est naturel. Jamais « t'as », ni « t'en » pour
+  « tu en » (« tu en retrouves combien »). « T'en » pour « te en » reste normal (« il t'en reste »).
+- La négation garde son « ne ». Pas de « truc », pas d'oral appuyé.
+- Pas de complicité forcée (« on a tous », « we've all », « of course you get it ») ni de geste
+  mignon (« raconte-le à ta cuisine vide », « to your dog »).
+- La limite d'une étude se dit à plat (« L'étude portait sur… »), sans clin d'œil.
+- Aucun tiret cadratin « — » ni demi-cadratin « – » : une virgule, un point ou deux-points à la place.
+- Le reste de la voix (ni point d'exclamation ni emoji, aucun chiffre hors bibliographie, mots à
+  employer et à éviter par cible) est dans les fichiers de voix du compte.
 
 ## Où la règle est portée
 
 - `comptes/kairn/voix/regles-redaction.fr.md` et `comptes/kairn/voix/regles-redaction.en.md` : le
   modèle de rédaction les reçoit en entier (`moteur/carrousels/redaction.mjs`).
+- `comptes/kairn/voix/regles-science.md` : structure du type science, slide produit, dernière slide.
 - `comptes/kairn/compte.yaml` : la voix de chaque cible (lecteur, scènes, mots à employer et à éviter).
-- Aucun contrôle automatique ne repère un calque. La garde reste la relecture de Romain avant
-  publication.
+- `moteur/carrousels/references.mjs` (`tournuresInterdites`) refuse, sur les slides science et la
+  légende, un tiret « — » ou « – », « t'as », « t'en » pour « tu en » et « truc ».
+- Aucun contrôle automatique ne repère un calque ni le reste du registre. La garde reste la relecture
+  de Romain avant publication.

@@ -92,7 +92,7 @@ export function texteSources(carrousel, racine) {
     }
     if (estSlideProduit(s)) {
       out.push(`## Slide ${n} — Kairn (reprend le #${s.renvoi})`, "",
-        `> ${lignesTexte(s.titre)} ${sansMarques(s.rate)} / ${sansMarques(s.reussi)}`, "",
+        `> ${lignesTexte(s.titre)} ${s.corps ? sansMarques(s.corps) : `${sansMarques(s.rate)} / ${sansMarques(s.reussi)}`}`, "",
         "Slide produit : elle décrit ce que fait l'app (dépôt, questions, répétition espacée FSRS : une question",
         "ratée revient plus tôt, réussie revient plus tard — voir PRODUCT.md de l'app). Ce n'est pas une",
         "affirmation scientifique et elle ne s'appuie sur aucune étude.", "");

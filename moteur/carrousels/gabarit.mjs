@@ -67,6 +67,7 @@ const CouvertureScience = z.object({
   type: z.literal("couverture"),
   titre: Lignes,
   suite: z.string().min(1).optional(), // mention sous le titre d'un sujet qui en prolonge un autre (« Pt. 2 »)
+  accent: z.string().min(1).optional(), // DA b, couverture « affiche » : le mot du titre mis en couleur
   image: Image.optional(),
 });
 
@@ -90,8 +91,9 @@ const KairnScience = z.object({
   capture: z.string().min(1).optional(), // capture de la banque propre à ce carrousel, à la place de celle de la cible
   depot: z.string().min(1).optional(),
   question: z.string().min(1).optional(),
-  rate: z.string().min(1), // ce qui se passe quand on se trompe
-  reussi: z.string().min(1), // ce qui se passe quand on a juste
+  rate: z.string().min(1).optional(), // DA d'octobre : ce qui se passe quand on se trompe
+  reussi: z.string().min(1).optional(), // DA d'octobre : ce qui se passe quand on a juste
+  corps: z.string().min(1).optional(), // DA b : le point de la liste, écrit comme les autres (ce qu'on colle, ce que Kairn en fait)
   image: Image.optional(),
 });
 
@@ -142,6 +144,11 @@ function schema(gabarit) {
       produit_position: z.number().int().min(3).optional(), // position choisie pour ce post (rediger --produit)
       plan: z.string().optional(), // sujet du plan d'où vient le texte (rediger --plan)
       couverture_type: z.enum(["promesse", "scene"]).optional(), // type de couverture du sujet, noté au registre
+      // DA du carrousel, lue au rendu pour que deux variantes coexistent : « 2026-10 » (page bleutée, soulignés,
+      // slide produit sombre ; défaut des anciens carrousels) ou « b » (noir et blanc, serif). `couverture` : la
+      // variante de couverture testée en DA b, « titre » (titre + image) ou « affiche » (gros titre condensé).
+      da: z.enum(["2026-10", "b"]).optional(),
+      couverture: z.enum(["titre", "affiche"]).optional(),
       description: z.string().optional(),
       slides: z.array(SLIDES[gabarit]).min(3),
     })

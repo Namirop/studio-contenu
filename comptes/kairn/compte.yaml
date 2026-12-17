@@ -224,8 +224,10 @@ cadres:
   techniques: liste de techniques à essayer (carrousels memo de septembre)
   face-camera: vidéo face caméra
 familles_hook: [question, promesse, contradiction, defi, etiquette, recit]
-# couverture-promesse / couverture-scene : type du texte de couverture (docs/regles/redaction.md), comparé au bilan.
-variantes: [couverture-gravure, couverture-figure, couverture-photo, couverture-3d, couverture-animee, couverture-promesse, couverture-scene]
+# couverture-promesse / couverture-scene : type du texte de couverture du cycle 1 avant le 17/12 (comparé au bilan).
+# da-b : carrousel en DA b (noir et blanc, serif), à partir du 17/12 au soir ; les posts sans « da-b » sont en DA d'octobre.
+# couverture-titre / couverture-affiche : variante de couverture de la DA b, testée un post sur deux chaque jour.
+variantes: [couverture-gravure, couverture-figure, couverture-photo, couverture-3d, couverture-animee, couverture-promesse, couverture-scene, da-b, couverture-titre, couverture-affiche]
 
 # Scripts face caméra (moteur/lib/generateur.mjs). `repartition` : scripts par cible dans un lot. `duree_s` : fourchette,
 # accroche comprise, convertie en mots par `mots_par_seconde` (mesuré sur la vidéo 1 montée : 114 mots en 31,3 s).

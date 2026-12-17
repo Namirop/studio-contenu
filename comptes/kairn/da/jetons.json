@@ -266,5 +266,109 @@
       "epaisseur": "0.22em",
       "decalage": "0.1em"
     }
+  },
+  "b": {
+    "_lire": "DA b des carrousels science (17/12/2026) : noir et blanc, serif. Pas dans la table `source` : aligner-jetons.mjs ne la réaligne jamais sur l'app.",
+    "couleurs": {
+      "papier": "#f4f2ee",
+      "encre": "#141414",
+      "gris": "#4d4d4d",
+      "accent": "#ff4a1c",
+      "ecran": "#ffffff",
+      "ecran_fond": "#e7e5e0",
+      "bulle": "#dcdad5"
+    },
+    "polices": {
+      "serif": {
+        "famille": "Sitka",
+        "fichiers": [
+          "C:/Windows/Fonts/SitkaVF.ttf"
+        ]
+      },
+      "affiche": {
+        "famille": "Barlow Condensed",
+        "fichiers": [
+          "%LOCALAPPDATA%/Microsoft/Windows/Fonts/BarlowCondensed-Bold.ttf",
+          "C:/Windows/Fonts/BarlowCondensed-Bold.ttf"
+        ]
+      },
+      "ecran": {
+        "famille": "Satoshi",
+        "fichiers": [
+          "Satoshi-500.woff2"
+        ]
+      }
+    },
+    "marges": {
+      "haut": 30,
+      "cote": 80
+    },
+    "typo": {
+      "couverture": {
+        "taille": 90,
+        "interligne": 1.06
+      },
+      "affiche": {
+        "taille": 148,
+        "interligne": 0.9
+      },
+      "titre": {
+        "taille": 64,
+        "interligne": 1.1
+      },
+      "corps": {
+        "taille": 38,
+        "interligne": 1.42
+      },
+      "fin": {
+        "taille": 82,
+        "interligne": 1.1
+      },
+      "mention": {
+        "taille": 40,
+        "interligne": 1.3
+      },
+      "bio": {
+        "taille": 40,
+        "interligne": 1.3
+      },
+      "legende": {
+        "taille": 30,
+        "interligne": 1.3
+      },
+      "ecran": {
+        "taille": 30,
+        "interligne": 1.35
+      }
+    },
+    "couverture": {
+      "largeur": 840,
+      "hauteurMax": 780
+    },
+    "affiche": {
+      "image": 600
+    },
+    "encart": {
+      "largeur": 620,
+      "hauteurMax": 640,
+      "hauteurMin": 320
+    },
+    "produit": {
+      "hauteurMax": 640,
+      "cadrages": {
+        "depot": "inset(30% 4% 28% 4%)",
+        "concepts": "inset(9% 4% 52% 4%)"
+      }
+    },
+    "libelles": {
+      "fr": {
+        "depot": "Tu colles ton texte.",
+        "concepts": "Kairn en tire les questions."
+      },
+      "en": {
+        "depot": "You paste your text.",
+        "concepts": "Kairn turns it into questions."
+      }
+    }
   }
 }

@@ -97,14 +97,20 @@ en:
 # de ces valeurs dans `cibles`. Les valeurs par défaut, celles des lecteurs, servent aux cibles sans série propre.
 slide_produit:
   position: 4
+  # DA b (17/12/2026) : `titre` et `suite` de la slide produit, écrite comme un point de la liste ; le corps est
+  # « <etiquette>. <suite> ». `etiquette` dit ce que la cible colle ; `appel` est écrit en texte, en minuscules.
   fr:
     etiquette: Tu colles tes notes de lecture
     appel: Lien en bio
+    titre: "Pour le #1, laisse une appli te reposer la question."
+    suite: "Kairn en tire des questions et te les repose au bon moment : plus tôt si tu te trompes, plus tard si tu as juste."
     captures:
       question: lecteurs-fr-question-cadree-mobile.png
   en:
     etiquette: You paste your reading notes
     appel: Link in bio
+    titre: "For #1, let an app ask you again."
+    suite: "Kairn turns it into questions and asks them again at the right time: sooner if you get it wrong, later if you get it right."
     captures:
       question: lecteurs-en-question-cadree-mobile.png
   cibles:

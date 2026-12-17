@@ -13,7 +13,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { extraireJson, slideEnTexte } from "./util.mjs";
 import { validerCarrousel } from "./gabarit.mjs";
-import { biblioPourPrompt, controlerScience, referencesCitees } from "./references.mjs";
+import { biblioPourPrompt, controlerScience, referencesCitees, tournuresInterdites } from "./references.mjs";
 import { cheminsCompte } from "../lib/chemins.mjs";
 import { cibleDuCompte, hashtagsCible, imagesAEviter } from "../lib/compte.mjs";
 import { appelerTache, estPayante } from "../lib/modeles.mjs";
@@ -62,9 +62,9 @@ export function gabaritScience(langue, nb, produit) {
   const promesse = produit.promesse ? `\nPromesse de la slide produit pour cette cible (garde l'idée, écrite dans la langue du carrousel) : « ${produit.promesse} »` : "";
   return `Structure imposée (${nombreSlides("science", nb)} slides, dans cet ordre) :
 - slide 1 "couverture" : { "type":"couverture", "titre":[<1-3 lignes courtes>] }
-${avant} : { "type":"mecanisme", "numero":<n>, "nom":"<nom court du mécanisme>", "titre":[<1-2 lignes>], "corps":"<2-3 phrases, 2 à 4 *mots soulignés*>", "refs":["<id de la bibliographie>", ...] } — le #${r} est le mécanisme que Kairn fait à ta place (se tester, revenir dessus au bon moment).
-- slide ${p} "produit" : { "type":"produit", "renvoi":${r}, "titre":[<« ${langue.code === "fr" ? `Kairn t'évite le #${r}.` : `Kairn helps you avoid #${r}.`} »>], "rate":"<tu te trompes : la question revient plus tôt>", "reussi":"<tu as juste : elle revient plus tard>" }${apres}
-- slide ${nombreSlides("science", nb)} "fin" : { "type":"fin", "titre":[<la phrase de conclusion, 1-3 lignes>], "lien":"${langue.lien}" } — une seule phrase courte, sans Kairn ; elle ne redit pas la slide produit.${promesse}`;
+${avant} : { "type":"mecanisme", "numero":<n>, "nom":"<nom court du mécanisme>", "titre":[<1-2 lignes>], "corps":"<2-3 phrases>", "refs":["<id de la bibliographie>", ...] } — le #${r} est le mécanisme que Kairn fait à ta place (se tester, revenir dessus au bon moment).
+- slide ${p} "produit" : ${produit.titre && produit.suite ? `recopie-la telle quelle : { "type":"produit", "renvoi":${r}, "titre":[${JSON.stringify(produit.titre.replace("#1", `#${r}`))}], "corps":${JSON.stringify(`${produit.etiquette}. ${produit.suite}`)} }` : `{ "type":"produit", "renvoi":${r}, "titre":[<titre>], "corps":"<ce que tu colles, puis ce que Kairn en fait>" }`}${apres}
+- slide ${nombreSlides("science", nb)} "fin" : { "type":"fin", "titre":[<une phrase, 1-3 lignes>], "lien":"${langue.lien}" } : un geste précis à faire aujourd'hui, ou une question à laquelle on répond tout de suite ; sans Kairn ; elle ne redit ni la slide produit ni la question de la légende.${promesse}`;
 }
 
 /** Positions possibles de la slide produit choisie par post (`--produit`), à tester comme variante. */
@@ -227,9 +227,11 @@ function analyser(texte, { langue, type, racine, cible = null, positionProduit =
   let description = (parse.description || "").trim();
   let controle = { erreurs: [], alertes: [] };
   if (type === "science") {
+    carrousel.da = "b"; // DA en vigueur depuis le 17/12/2026 (rendu-science-b.mjs) ; la couverture vient du calendrier
     controle = controlerScience(carrousel, racine);
     description = ajouterEtudes(description, referencesCitees(carrousel, racine), langue);
   }
+  for (const nom of tournuresInterdites(description)) controle.erreurs.push(`légende : ${nom}.`);
   // Rédigé depuis le plan : couverture mot pour mot, points dans l'ordre avec leurs références.
   controle.plan = plan ? controlerPlan(carrousel, plan, langue.code) : [];
   controle.erreurs = [...controle.erreurs, ...controle.plan];

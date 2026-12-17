@@ -91,6 +91,7 @@ export function slideProduit(compte = "kairn", langue = "fr", cible = null) {
   return {
     position, renvoi: position - 2, cible: connue,
     etiquette: propre.etiquette ?? base.etiquette, appel: propre.appel ?? base.appel,
+    titre: base.titre ?? null, suite: base.suite ?? null, // DA b : corps = « <etiquette>. <suite> »
     captures: { ...base.captures, ...(propre.captures ?? {}) },
     depot: connue ? p.depots[langue][connue] : null,
     promesse: connue ? cibles[connue].promesse[langue] : null,

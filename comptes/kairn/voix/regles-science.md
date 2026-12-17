@@ -1,57 +1,74 @@
 # Règles du type « science » (`--type science`)
 
 Ces règles s'ajoutent aux règles de voix de la langue (`regles-redaction.fr.md` ou
-`regles-redaction.en.md`), qui restent valables en entier : tutoiement / « you », phrases courtes,
-aucun point d'exclamation, aucun emoji, aucun superlatif creux, Kairn seulement sur sa slide
-(`produit`), jamais sur la dernière. Le texte s'écrit **directement dans la langue du carrousel** (jamais traduit).
+`regles-redaction.en.md`), qui restent valables en entier : registre écrit, tutoiement / « you »,
+phrases courtes, aucun point d'exclamation, aucun emoji, aucun superlatif creux, aucun tiret « — » ni
+« – », Kairn seulement sur la slide produit. Le texte s'écrit **directement dans la langue du
+carrousel** (jamais traduit).
 
 ## L'idée
 
-Un carrousel simple et « scientifique » : une couverture forte (souvent un cerveau), puis **un
-mécanisme de la mémoire par slide**, expliqué clairement, la slide Kairn au milieu, et une phrase de
-conclusion. Ton de
-vulgarisation calme : on explique ce que la recherche a montré, pas ce qu'elle « prouve à 100 % ».
+Un carrousel simple et « scientifique » : une couverture claire, puis **un mécanisme de la mémoire
+par slide**, expliqué clairement, la slide produit en 4e position comme un point de la liste, et une
+dernière slide qui donne un geste. Ton de vulgarisation calme : on explique ce que la recherche a
+montré, pas ce qu'elle « prouve à 100 % ».
 
 ## Structure (5 à 7 slides)
 
-Les `titre` sont des phrases normalement ponctuées : au rendu, les lignes du tableau sont jointes
-par une espace et le navigateur équilibre la coupe. Une ligne sans ponctuation finale qui
-enchaîne sur une autre phrase (« Rereading feels good », « recalling works ») se lit mal.
+Ordre imposé : couverture, mécanisme #1, mécanisme #2, slide `produit` (4e position, elle renvoie au
+#1), les autres mécanismes, puis `fin`. 7 slides au maximum.
 
-1. `couverture` : `titre` (1 à 3 lignes) — accroche du type « N choses que ton cerveau fait de ce
-   que tu apprends », « Pourquoi tu oublies ce que tu as révisé », « How your brain decides what
-   to keep ». Le nombre, s'il y en a un, = le nombre de mécanismes. **Aucune parenthèse** : la
-   mention entre parenthèses sous l'image (« (études à l'appui) ») est posée par le gabarit.
-Ordre imposé (pour que Kairn soit vu tôt) : couverture, mécanisme #1, puis la slide `produit` en 3e ou
-4e position (donnée dans la consigne), les autres mécanismes, puis `fin`. Pour un sujet du plan, la slide
-produit **renvoie toujours au #1**, le mécanisme que Kairn fait à ta place (répétition espacée, se tester,
-revenir dessus au bon moment) : en 4e position, le #2 s'intercale. 7 slides au maximum : avec la slide
-produit, 3 ou 4 mécanismes.
+Les `titre` sont des phrases normalement ponctuées : au rendu, les lignes du tableau sont jointes
+par une espace et la coupe est équilibrée. Une ligne sans ponctuation finale qui enchaîne sur une
+autre phrase (« Rereading feels good », « recalling works ») se lit mal.
+
+1. `couverture` : `titre`, une phrase claire et affirmative, façon titre d'article (règles de la
+   couverture dans le fichier de la langue). Pour un sujet du plan, recopiée mot pour mot. **Aucune
+   parenthèse** : la mention sous l'image (« (études à l'appui) ») est posée par le gabarit.
 
 2. Slides `mecanisme`, chacune :
    - `nom` : le nom court du mécanisme, tel qu'un chercheur l'appellerait (« La courbe de
-     l'oubli », « The testing effect »). 2 à 5 mots, affiché en petites capitales.
+     l'oubli », « The testing effect »). 2 à 5 mots. Il reste dans `slides.json`.
    - `titre` : **ce que fait ton cerveau**, en une phrase courte et concrète (1 à 2 lignes). Pas
-     le nom savant : l'effet observable (« Tu oublies surtout au début », « Pulling it out beats
-     putting it back in »).
+     le nom savant : l'effet observable. Il se comprend seul et nomme son objet (le livre, l'IA,
+     l'image) : pas de pronom sans antécédent. « Relire un livre donne l'impression de le
+     connaître », « Pulling it out beats putting it back in ».
    - `corps` : 2 à 3 phrases. **Ce que la recherche a observé** (formulation qualitative), puis
-     **ce que ça change pour toi ce soir** (un geste autonome, sans l'app). Entoure de `*…*`
-     2 à 4 mots-clés à souligner (ex. « *le lendemain* »). Jamais une phrase entière.
+     **ce que ça change pour toi ce soir** (un geste autonome, sans l'app). Aucun mot souligné :
+     n'écris pas de `*…*`.
+   - La limite d'une étude se dit à plat : « L'étude portait sur des listes de mots. » Pas de clin
+     d'œil (« c'est pas un musée, mais »), pas de complicité (« on a tous », « we've all »), pas de
+     geste mignon (« raconte-le à ta cuisine vide », « to your dog »).
    - `refs` : 1 ou 2 identifiants pris **uniquement** dans la bibliographie fournie
-     (`science/references.json`). La référence courte est affichée sur la slide par le gabarit.
-3. `produit` (position donnée) : `renvoi` = le numéro du mécanisme repris (#1 pour un sujet du plan) ; `titre` =
-   « Kairn t'évite le #1. », « Kairn helps you avoid #1. » (la slide reprise décrit une erreur : jamais
-   « Kairn fait le #1 ») ; puis la règle de planification en deux lignes, exacte (FSRS, voir
-   PRODUCT.md de l'app) : `rate` (« Tu te trompes : la question revient plus tôt. ») et `reussi`
-   (« Tu as juste : elle revient plus tard. »). Aucun chiffre, aucune promesse de résultat, aucun
-   prix. Écris chacune en « cas : suite », avec un seul deux-points. Le téléphone, l'étiquette (« Tu colles
-   ta liste de vocabulaire ») et « Lien en bio » sont posés par le gabarit.
-4. `fin` : `titre` = **une seule phrase de conclusion, courte** (90 signes au plus), sans photo ni paragraphe.
-   Elle répond à la couverture et donne l'idée à garder. Elle se comprend seule, par quelqu'un qui n'a pas
-   lu les autres slides : le sujet y est nommé (l'anglais, un livre, un tuto). Elle se dit à voix haute.
-   Elle ne nomme pas Kairn et ne redit pas sa slide (coller, redemander, revenir plus tôt ou plus tard).
-   Pas de phrase coupée en deux par deux-points, pas de formule en miroir (« ce n'est pas X, c'est Y »).
-   « Lien en bio » et l'adresse sont posés par le gabarit.
+     (`comptes/kairn/regles/references.json`). Ils restent dans `slides.json` et la légende.
+
+3. `produit` (4e position) : la même mise en page que les autres slides, amenée comme un point de la
+   liste, pas comme une pub. `renvoi` = 1.
+   - `titre` : « Pour le #1, laisse une appli te reposer la question. » / « For #1, let an app ask
+     you again. »
+   - `corps` : ce qu'on colle (selon la cible : liste de vocabulaire, notes de lecture, post
+     enregistré, tuto ou réponse d'IA, cours), puis « Kairn en tire des questions et te les repose
+     au bon moment : plus tôt si tu te trompes, plus tard si tu as juste. » / « Kairn turns it into
+     questions and asks them again at the right time: sooner if you get it wrong, later if you get
+     it right. »
+   - Quand la consigne donne le `titre` et le `corps`, recopie-les tels quels.
+   - Aucun chiffre, aucune promesse de résultat, aucun prix. Les deux captures de l'app (l'écran où
+     l'on colle, la liste de ce que Kairn en a tiré) et « lien en bio » sont posés par le gabarit.
+   - Pas de champs `rate` ni `reussi` : ils ne servent qu'aux anciens carrousels.
+
+4. `fin` : `titre` = **un geste précis à faire aujourd'hui, ou une question à laquelle on peut répondre
+   tout de suite**. 90 signes environ au plus, sans photo ni paragraphe.
+   - Le geste vient d'un des 4 points du sujet. Pour un sujet de langue, il fait produire le mot
+     étranger, pas seulement retrouver son sens.
+   - Elle se comprend seule : le sujet y est nommé (l'anglais, un livre, un cours).
+   - Elle ne nomme pas Kairn, ne redit pas la slide produit (coller, reposer la question, plus tôt
+     ou plus tard) et ne reprend pas la question de la légende.
+   - La forme varie d'un carrousel à l'autre (impératif daté, question chiffrable, consigne en deux
+     temps).
+   - Exemples : « Ce soir, note trois idées du dernier livre que tu as fini. », « Raconte à voix
+     haute le livre que tu lis en ce moment, en une minute, sans tes notes. », « Cover the Spanish
+     side of your list and say each word before you look. »
+   - « Lien en bio » et l'adresse sont posés par le gabarit.
 
 ## Rigueur scientifique (obligatoire)
 
@@ -76,11 +93,11 @@ produit, 3 ou 4 mécanismes.
   expliquer la mémoire, pas de « hacker son cerveau ».
 - Pas d'anatomie inventée : ne nomme une zone du cerveau (hippocampe…) que si l'entrée citée en
   parle.
-- Kairn n'est **jamais** présenté comme validé par la recherche : sa slide décrit ce que fait l'app, pas
-  une étude.
+- Kairn n'est **jamais** présenté comme validé par la recherche : sa slide décrit ce que fait l'app,
+  pas une étude.
 
 ## Description
 
-Mêmes règles que la description de la langue (question, exemple en première personne,
-hashtags). Le gabarit ajoute ensuite la liste des études citées, tirée de la bibliographie : ne
-l'écris pas.
+Mêmes règles que la description de la langue (question, exemple en première personne, hashtags,
+même registre que les slides). Le gabarit ajoute ensuite la liste des études citées, tirée de la
+bibliographie : ne l'écris pas.

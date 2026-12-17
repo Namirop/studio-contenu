@@ -11,6 +11,7 @@ import {
   COULEURS, FORMATS, MARGE, LARGEUR_CORPS, VOILE, POLICES, TYPO, ETIQUETTES, degradeCss,
 } from "./da.mjs";
 import { htmlSlideScience } from "./rendu-science.mjs";
+import { htmlSlideB } from "./rendu-science-b.mjs";
 import { lireLangue } from "./langue.mjs";
 import { ASSETS_KAIRN, POLICES as DOSSIER_POLICES } from "../lib/chemins.mjs";
 import { slideProduit } from "../lib/produit.mjs";
@@ -67,6 +68,20 @@ export function capturesProduit(produit, codeLangue) {
     }
     const chemin = rel && join(ASSETS, rel);
     out[cle] = chemin && existsSync(chemin) ? imageDataUrl(chemin) : null;
+  }
+  return out;
+}
+
+/**
+ * Captures de la slide produit en DA b : l'écran de dépôt (« tu colles ton texte ») et la liste de ce que Kairn en a
+ * tiré (« 4 questions »), de la banque, pour la cible et la langue ; à défaut, celles de la cible « lecteurs ».
+ */
+export function capturesB(cible, codeLangue) {
+  const out = {};
+  for (const ecran of ["depot", "concepts"]) {
+    const nom = [cible, "lecteurs"].map((c) => `${c}-${codeLangue}-${ecran}-mobile.png`).find((n) => existsSync(join(ASSETS, n)));
+    if (!nom) console.warn(`  ! slide produit : capture « ${ecran} » absente pour ${cible} en ${codeLangue}.`);
+    out[ecran] = nom ? imageDataUrl(join(ASSETS, nom)) : null;
   }
   return out;
 }
@@ -184,7 +199,8 @@ export async function rendreCarrousel(carrousel, { formats = ["tiktok", "instagr
   const reglages = slideProduit("kairn", langue.code, carrousel.cible);
   const capture = carrousel.slides.find(estSlideProduit)?.capture; // choisie pour ce carrousel (ex. une question de code)
   const produit = capture ? { ...reglages, captures: { ...reglages.captures, question: capture } } : reglages;
-  const captures = science && carrousel.slides.some(estSlideProduit) ? capturesProduit(produit, langue.code) : {};
+  const daB = science && carrousel.da === "b";
+  const captures = !science || !carrousel.slides.some(estSlideProduit) ? {} : daB ? capturesB(carrousel.cible, langue.code) : capturesProduit(produit, langue.code);
   const fichiers = [];
   const navigateur = await chromium.launch();
   try {
@@ -198,12 +214,14 @@ export async function rendreCarrousel(carrousel, { formats = ["tiktok", "instagr
         const slide = carrousel.slides[i];
         const platePath = plaques[nomFormat]?.[i] ?? plaques.tous?.[i] ?? slide.image?.chemin ?? null;
         const plateUrl = platePath && existsSync(platePath) ? imageDataUrl(platePath) : null;
-        const html = science
+        const html = daB
+          ? htmlSlideB(slide, nomFormat, { plateUrl, langue, variante: carrousel.couverture || "titre", captures, produit })
+          : science
           ? htmlSlideScience(slide, nomFormat, { plateUrl, langue, polices: policesCss(), captures, produit })
           : htmlSlide(slide, format, { plateUrl, traitement: trait, etiquettes: langue.etiquettes, lang: langue.code });
         await page.setContent(html, { waitUntil: "load" });
         await page.evaluate(() => document.fonts.ready);
-        if (science && estSlideProduit(slide)) {
+        if (science && !daB && estSlideProduit(slide)) {
           const cache = await page.evaluate(captureCachee);
           if (cache > margeCapture(TYPO_SCIENCE.mecanisme.corps.taille)) console.warn(`  ! slide ${i + 1} (${nomFormat}) : ${cache} px de la capture passent sous le socle — question trop longue, à changer dans la banque.`);
         }

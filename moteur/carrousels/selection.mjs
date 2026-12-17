@@ -27,7 +27,8 @@ const meilleure = (candidates) =>
 /**
  * Choisit l'image d'une slide.
  * @param recherche { requetes, commons } : les requêtes de départ de la slide.
- * @param deps.chercher  async ({ requetes, commons }, { plafond, orientation, tour }) → candidates
+ * @param deps.sources   facultatif : les banques dans l'ordre de la cascade
+ * @param deps.chercher  async ({ requetes, commons }, { plafond, orientation, tour, source, premiereSource }) → candidates
  * @param deps.classer   async (candidates, { etape: "tri" | "final" | "simple" }) → { ordre, notes: Map<id,{note,raison}> }
  * @param deps.relancer  async (essais) → { requetes, commons } : de nouvelles requêtes, ou des listes vides pour arrêter
  * @returns { candidates (notées, la meilleure en tête), choisie, note, aRevoir, tours }
@@ -42,30 +43,36 @@ export async function choisirImageSlide({ slide, index, gabarit, config, recherc
   let courante = recherche;
   let tours = 0;
 
-  for (let tour = 0; tour <= I.toursMax; tour++) {
+  // Cascade : à chaque jeu de requêtes, les sources dans l'ordre (`deps.sources`, une seule recherche mêlée sinon) ;
+  // on s'arrête dès qu'une image atteint la note minimale. Puis, s'il le faut, de nouvelles requêtes.
+  const sources = deps.sources?.length ? deps.sources : [null];
+  let atteint = false;
+  for (let tour = 0; tour <= I.toursMax && !atteint; tour++) {
     tours = tour + 1;
-    const pool = (await deps.chercher(courante, { plafond, orientation, tour })).filter((c) => !vues.has(c.id));
-    if (pool.length) {
-      let finalistes = pool;
-      const notesTri = new Map();
-      if (premiere && pool.length > I.premieres.finalistes) {
-        const tri = await deps.classer(pool, { etape: "tri" });
-        for (const [id, n] of tri.notes) notesTri.set(id, n);
-        finalistes = tri.ordre.slice(0, I.premieres.finalistes);
-        for (const c of tri.ordre.slice(I.premieres.finalistes)) {
-          vues.set(c.id, { ...c, note: null, noteTri: notesTri.get(c.id)?.note ?? null, raison: notesTri.get(c.id)?.raison || "" });
+    for (const [k, source] of sources.entries()) {
+      const pool = (await deps.chercher(courante, { plafond, orientation, tour, source, premiereSource: k === 0 })).filter((c) => !vues.has(c.id));
+      if (pool.length) {
+        let finalistes = pool;
+        const notesTri = new Map();
+        if (premiere && pool.length > I.premieres.finalistes) {
+          const tri = await deps.classer(pool, { etape: "tri" });
+          for (const [id, n] of tri.notes) notesTri.set(id, n);
+          finalistes = tri.ordre.slice(0, I.premieres.finalistes);
+          for (const c of tri.ordre.slice(I.premieres.finalistes)) {
+            vues.set(c.id, { ...c, note: null, noteTri: notesTri.get(c.id)?.note ?? null, raison: notesTri.get(c.id)?.raison || "" });
+          }
+        }
+        const final = await deps.classer(finalistes, { etape: premiere ? "final" : "simple" });
+        for (const c of final.ordre) {
+          const n = final.notes.get(c.id);
+          vues.set(c.id, { ...c, note: n?.note ?? null, noteTri: notesTri.get(c.id)?.note ?? null, raison: n?.raison || "" });
         }
       }
-      const final = await deps.classer(finalistes, { etape: premiere ? "final" : "simple" });
-      for (const c of final.ordre) {
-        const n = final.notes.get(c.id);
-        vues.set(c.id, { ...c, note: n?.note ?? null, noteTri: notesTri.get(c.id)?.note ?? null, raison: n?.raison || "" });
-      }
+      const top = meilleure([...vues.values()]);
+      essais.push({ ...courante, source, meilleure: top ? { note: top.note, raison: top.raison } : null, trouvees: pool.length });
+      if (top && top.note >= I.noteMin) { atteint = true; break; }
     }
-    const top = meilleure([...vues.values()]);
-    essais.push({ ...courante, meilleure: top ? { note: top.note, raison: top.raison } : null, trouvees: pool.length });
-    if (top && top.note >= I.noteMin) break;
-    if (tour === I.toursMax) break;
+    if (atteint || tour === I.toursMax) break;
     courante = await deps.relancer(essais);
     if (!courante?.requetes?.length && !courante?.commons?.length) break;
   }

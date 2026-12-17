@@ -1,143 +1,128 @@
-# Direction artistique — carrousels Kairn
+# Direction artistique des carrousels Kairn
 
-> **Couleurs et polices alignées sur l'app le 11/12/2026**, après la refonte de son UI : elles sont lues
-> dans son code (`app/styles/tokens/couleurs.css`, `app/polices.ts`) par
-> `node moteur/carrousels/scripts/aligner-jetons.mjs --ecrire`, d'après la table `source` de `jetons.json`
-> (rôle du studio → jeton de l'app). Memo : accent `--accent-clair`, blanc `--surface-papier`, gris
-> `--stone-400`, dégradé vers `--stone-900`. Science : papier `--surface-papier`, encre `--stone-900`, gris
-> `--stone-500`, soulignés et pastilles `--accent-clair`, « Lien en bio » sur `--accent`, lichen `--lichen`
-> réservé à « tu as juste ». Slide Kairn : fond `--surface-roche`, textes `--stone-50` et `--surface-session`. Les
-> valeurs ci-dessous (lime, noir chaud) sont celles mesurées sur les carrousels d'origine ; `jetons.json` fait foi.
+Ce document décrit ; le code applique. Si les deux divergent, le code fait foi et ce fichier se corrige.
 
-Mesurée sur les PNG d'origine (`séries`, `lecture`, `vocabulaire anglais`) et encodée dans
-`lib/da.mjs` (source unique de vérité du rendu). Ce document décrit ; le code applique. Si les
-deux divergent un jour, `lib/da.mjs` fait foi — corriger ce fichier.
+Deux DA coexistent pour le type science. Celle d'un carrousel se lit dans son `slides.json` : `da: "b"` (avec
+`couverture: "titre" | "affiche"`) ou `da` absent / `"2026-10"` pour les anciens carrousels
+(`moteur/carrousels/gabarit.mjs`, aiguillage dans `moteur/carrousels/rendu.mjs`). Le gabarit memo garde sa DA
+photo plein cadre (dernière section).
 
-## Slide Kairn et dernière slide (type science)
+## DA b (type science, carrousels à partir du 17/12/2026 au soir)
 
-La slide Kairn est la seule sombre du carrousel : la matière « roche » des panneaux de l'app, avec ses deux lueurs
-(`science.lumiere_roche` de `jetons.json`, reprises de `app/styles/coquille.css`). Les autres slides restent claires.
+Noir et blanc, serif. Code qui fait foi : `moteur/carrousels/rendu-science-b.mjs`,
+`moteur/carrousels/construites.mjs` ; valeurs dans `comptes/kairn/da/jetons.json`, section `b`. Cette section est
+hors de la table `source` : `moteur/carrousels/scripts/aligner-jetons.mjs` ne la réaligne jamais sur l'app.
 
-- Un seul téléphone (`moteur/carrousels/telephone.mjs`), presque toute la largeur, cadré sur une question et ses deux
-  réponses. Sa taille vient d'une règle : le corps de l'app y a au moins la taille du corps des autres slides
-  (36 px), pour se lire dans un fil, à 390 px de large.
-- Ce qu'on colle est une étiquette en haut du téléphone, fixe par cible et par langue (`regles/produit.yaml`).
-- Le téléphone sort de derrière un socle plus sombre, qui porte la règle en deux temps (point vide « tu te trompes »,
-  point lichen « tu as juste ») et le lien. Le rendu prévient si une question trop longue passe dessous.
-- « Lien en bio » est une pilule, comme les boutons de l'app : claire ici, accent sur la dernière slide.
-- `symbole-clair.svg` : le symbole de l'app en version claire, sorti de son `lib/design/symbole-svg.ts`
-  (`symboleSeul`, trois pierres).
-- Dernière slide : une phrase de conclusion en grand, la pilule et l'adresse du canal. Pas de photo.
+| Rôle | Valeur |
+|---|---|
+| Papier | `#f4f2ee` (gris très clair) |
+| Encre | `#141414` (noir) |
+| Gris (mentions, légendes des captures) | `#4d4d4d` |
+| Accent | `#ff4a1c` (orange), seulement le mot mis en couleur d'une couverture « affiche » |
 
-## Formats
+- **Polices** : Sitka (serif, titres et texte), Barlow Condensed gras (couverture « affiche »), Satoshi (texte des
+  images construites). Sitka et Barlow Condensed sont lues dans les polices installées de Windows ; le rendu
+  s'arrête si l'une manque.
+- **Images** : toutes en noir et blanc (niveaux de gris, contraste relevé). Une planche ancienne (Wellcome,
+  Commons) est fondue dans le papier.
+- **Ce qu'on ne met pas** : pas de pastille « 01 », pas d'étiquette en petites capitales mono, pas de souligné
+  (les marques `*…*` restent tolérées dans le JSON mais ne s'affichent plus), pas de flèche, pas de fond bleuté,
+  pas de faux bouton, pas de téléphone, pas de slide sombre.
 
-| Format | Dimensions | Bas du bloc de texte |
+### Couvertures
+
+Deux variantes, testées l'une contre l'autre. La variante vient du calendrier (`couverture` du post), « titre »
+sans calendrier.
+
+- **« titre »** : le titre en serif, centré, puis l'image, puis la mention (« (études à l'appui) ») en italique.
+- **« affiche »** : l'image au-dessus, puis un très gros titre en capitales condensées (Barlow Condensed). Le mot
+  donné par `accent` dans la couverture passe en orange.
+- L'image montre ce que nomme le titre (un livre, l'anglais en voyage, un écran plein de vidéos enregistrées, une
+  conversation avec une IA). Le registre cerveau et corps (planche anatomique, IRM, œil, main) est réservé à un
+  titre qui ne nomme aucun objet concret.
+
+### Mécanismes et slide produit
+
+- **Mécanisme** : le numéro en italique (« 1. ») devant le titre, le corps, puis l'image en encart, alternée à
+  droite et à gauche. Pas de source sur la slide : les références restent dans `slides.json` et la légende.
+- **Produit** (4e position) : la même mise en page, comme un point de la liste. Le titre, le corps, puis deux
+  captures de l'app côte à côte : l'écran où l'on colle et la liste de ce que Kairn en a tiré, chacune recadrée
+  (`produit.cadrages` de la section `b`) et légendée en italique. Les captures sont lues dans
+  `donnees/assets/kairn/` (`<cible>-<langue>-depot-mobile.png`, `-concepts-mobile.png`, sinon celles de
+  `lecteurs`). « lien en bio » est écrit en texte, en italique et en minuscules.
+- **Fin** : une phrase centrée en grand, puis « lien en bio ». Pas de photo.
+
+### Images construites
+
+Quand aucune photo ne montre bien un sujet numérique (une conversation avec une IA, des vidéos enregistrées, des
+onglets ouverts), le moment est dessiné en HTML dans la DA (`image.construite` dans `slides.json` : types
+`conversation`, `liste`, `onglets`). Écran générique, sans logo ni interface de marque recopiée. Ce n'est pas une
+image générée.
+
+## DA d'octobre, type science (carrousels d'avant le 17/12/2026 au soir)
+
+Elle ne vaut plus que pour rendre à nouveau un carrousel ancien (`da` absent ou `"2026-10"`). Code :
+`moteur/carrousels/rendu-science.mjs`, `moteur/carrousels/da-science.mjs`, couleurs alignées sur l'app par
+`aligner-jetons.mjs` d'après la table `source` de `jetons.json`.
+
+- Page claire bleutée (`--surface-papier`), encre `--stone-900`, pastille du numéro et soulignés des mots-clés
+  `--accent-clair`, « Lien en bio » sur `--accent` (section `science` de `jetons.json`).
+- Mécanisme : pastille « 01 » et nom du mécanisme en Geist Mono capitales, titre Bricolage, corps Satoshi avec
+  mots `*soulignés*`, photo en encart alternée.
+- Slide Kairn sombre, matière « roche » de l'app : un grand téléphone (`moteur/carrousels/telephone.mjs`) cadré
+  sur une question et ses deux réponses, posé sur un socle qui porte la règle en deux temps (champs `rate` et
+  `reussi`) ; « Lien en bio » en pilule. Symbole de l'app : `comptes/kairn/da/symbole-clair.svg`.
+- Fin : une phrase de conclusion en grand, la pilule et l'adresse. Pas de photo.
+
+## Gabarit memo (photo plein cadre)
+
+Code : `moteur/carrousels/rendu.mjs`, `moteur/carrousels/da.mjs`. Mesuré sur les carrousels d'origine (`séries`,
+`lecture`, `vocabulaire anglais`) et recalé slide à slide (`moteur/carrousels/scripts/calibrer-series.mjs`).
+
+### Formats (communs aux deux types)
+
+| Format | Dimensions | Bas du bloc de texte (memo) |
 |---|---|---|
 | TikTok | 1080 × 1440 | 210 px du bord bas |
 | Instagram | 1080 × 1350 | 132 px du bord bas |
 
-Même largeur (1080) pour les deux : **les tailles de texte ne changent pas d'un format à l'autre**,
-seuls la hauteur du canevas et l'ancrage bas du bloc bougent. Sur TikTok, le sixième inférieur
-(~240 px) est laissé libre pour l'interface ; d'où un bas plus haut qu'en Instagram.
+Même largeur pour les deux : les tailles de texte ne changent pas d'un format à l'autre, seuls la hauteur et
+l'ancrage bas bougent. Sur TikTok, le sixième inférieur reste libre pour l'interface.
 
-## Structure d'un slide
+### Structure et couleurs
 
-`photo` (plein cadre, `object-fit: cover`) → `voile` (assombrissement global) → `dégradé` (bas) →
-`bloc de texte`.
+`photo` (plein cadre) → `voile` (noir à 14 %) → `dégradé` du bas vers le noir → `bloc de texte`, ancré en bas,
+marge latérale 94 px, corps de 610 px de large au plus. La photo est choisie sombre, lumière chaude de soirée.
 
-- **Marge** gauche/droite du bloc : 94 px.
-- Le bloc est **ancré en bas** et grandit vers le haut (le bas reste fixe, quel que soit le nombre
-  de lignes). Aucun texte tout en haut de l'image.
-- Largeur max du corps et des paragraphes : 610 px (le titre, lui, prend toute la largeur utile).
+Couleurs alignées sur l'app par `aligner-jetons.mjs` (table `source` de `jetons.json`, section `memo`, qui fait
+foi) :
 
-## Couleurs
-
-| Rôle | Valeur | Usage |
+| Rôle | Jeton de l'app | Usage |
 |---|---|---|
-| Accent | `#c6de85` (vert lime doux) | chiffre de couverture, « #N », réflexe, étiquette « LE RÉFLEXE », titre + lien de fin |
-| Blanc | `#f2f2ef` (blanc cassé chaud) | titres blancs, instructions, corps |
-| Gris | `#b1aca2` (gris chaud clair) | étiquette « LA TECHNIQUE » |
-| Noir du dégradé | `rgb(12, 9, 6)` (noir chaud) | bas du dégradé |
+| Accent | `--accent-clair` | chiffre de couverture, « #N », réflexe, étiquette « LE RÉFLEXE », titre et lien de fin |
+| Blanc | `--surface-papier` | titres, instructions, corps |
+| Gris | `--stone-400` | étiquette « LA TECHNIQUE » |
+| Noir | `--stone-900` | bas du dégradé |
 
-Mesures relevées sur les six slides : accent ≈ 198,222,133 ; blanc ≈ 242,242,239 ; bas du cadre
-≈ 25,17,9 (noir légèrement chaud, jamais un noir pur).
+### Typographie
 
-## Traitement de la photo
+Bricolage Grotesque (titres, chiffres, « #N », instructions, réflexes, « kairn.me »), Satoshi (corps,
+sous-titres, ligne de fin), Geist Mono (étiquettes, capitales espacées de 0.2 em). Polices chargées en local
+(`moteur/carrousels/scripts/telecharger-polices.mjs`).
 
-- **Voile global** : noir à 14 % d'opacité sur toute la photo (contraste du texte, ambiance).
-- **Dégradé du bas** vers le noir chaud `rgb(12,9,6)` :
-  - TikTok : transparent jusqu'à 40 %, ~50 % d'opacité à 68 %, 94 % en bas.
-  - Instagram : transparent jusqu'à 38 %, ~50 % à 66 %, 94 % en bas.
-- La photo est choisie moody, lumière chaude de soirée — le traitement ne fait que renforcer.
+| Élément | Taille (px) | Graisse | Interligne |
+|---|---|---|---|
+| Couverture, titre | 74 | 800 | 1.04 |
+| Couverture, sous-titre | 34 | 700 | 1.28 |
+| Technique, « #N » | 90 | 800 | 1.0 |
+| Technique, instruction | 58 | 700 | 1.12 |
+| Technique, réflexe | 56 | 700 | 1.14 |
+| Corps | 32 | 400 | 1.45 |
+| Fin, titre | 72 | 800 | 1.1 |
+| Fin, ligne | 35 | 700 | 1.3 |
+| Fin, paragraphe | 31 | 400 | 1.45 |
+| Fin, lien | 48 | 800 | 1.0 |
+| Étiquettes (mono) | 22 | 500 | |
 
-## Typographie
-
-- **Titres** : Bricolage Grotesque (chiffres, « #N », instructions, réflexes, titres, « kairn.me »).
-- **Corps** : Satoshi (corps, sous-titres, ligne de fin).
-- **Étiquettes** : Geist Mono, petites capitales espacées.
-
-Toutes les polices sont chargées **en local** depuis `polices/` (voir `scripts/telecharger-polices.mjs`).
-
-Tailles (px à 1080 de large), graisses (poids) et interlignages. Les tailles ont été **remontées
-d'environ +9-10 % le 30/09** (demande de Romain, lisibilité) par rapport aux valeurs mesurées sur
-les originaux (colonne « orig. »). Le bloc étant ancré en bas, il grandit vers le haut : les zones
-UI (1/6 bas TikTok, boutons latéraux) restent libres.
-
-| Élément | Taille | orig. | Graisse | Interligne |
-|---|---|---|---|---|
-| Couverture — titre | 74 | 68 | 800 | 1.04 |
-| Couverture — sous-titre | 34 | 31 | 700 | 1.28 |
-| Technique — « #N » | 90 | 82 | 800 | 1.0 |
-| Technique — instruction | 58 | 53 | 700 | 1.12 |
-| Technique — réflexe | 56 | 51 | 700 | 1.14 |
-| Corps | 32 | 29 | 400 | 1.45 |
-| Fin — titre | 72 | 66 | 800 | 1.1 |
-| Fin — ligne | 35 | 32 | 700 | 1.3 |
-| Fin — paragraphe | 31 | 28 | 400 | 1.45 |
-| Fin — lien | 48 | 44 | 800 | 1.0 |
-| Étiquettes (mono) | 22 | 20 | 500 | — |
-
-- Étiquettes : capitales, interlettrage 0.2 em (« LA TECHNIQUE » en gris, « LE RÉFLEXE » en accent).
-- Titres : interlettrage légèrement resserré (-0.011 em).
-
-## Espacement des blocs (slide technique)
-
-De haut en bas : « #N » → (22 px) → étiquette grise → (12 px) → instruction → (24 px) → étiquette
-accent → (12 px) → réflexe → (22 px) → corps. Sur la couverture, 18 px entre titre et sous-titre.
-
-## Méthode de calage
-
-Le carrousel « séries » a été **refait à partir de son JSON** et comparé slide à slide aux PNG
-d'origine (planches côte à côte, `scripts/calibrer-series.mjs`). Les positions, couleurs et coupes
-de lignes ci-dessus sont le résultat de ce calage (rendu quasi identique aux originaux). **Seules
-les tailles de texte ont été volontairement remontées de ~9-10 % le 30/09** (lisibilité) : c'est le
-seul écart assumé avec les originaux mesurés. Les originaux portant déjà photo + traitement + texte, le
-calage se fait sur fond plat (texte seul) pour comparer proprement la typographie ; le traitement
-photo (voile + dégradé) est, lui, calé sur les couleurs mesurées et vérifié sur photos neuves.
-
-## Type « science » (`lib/da-science.mjs`)
-
-Gabarit à part, tiré de la famille « science-editorial » des inspirations
-(`inspirations/carrousels/README.md`) et ramené à la charte Kairn. Mêmes canevas (1080 × 1440 et
-1080 × 1350), mêmes polices ; le gabarit memo n'est pas touché.
-
-| Rôle | Valeur |
-|---|---|
-| Papier | `#f2f2ef` (le blanc Kairn) |
-| Encre | `rgb(23, 18, 12)` (noir chaud) |
-| Gris (étiquettes, sources, mention) | `#77726a` |
-| Accent | `#c6de85` : soulignement des mots-clés, pastille du numéro, bandeau du lien |
-
-- **Marges** : 88 px sur les côtés ; haut 150 px / bas 250 px sur TikTok (onglets en haut, légende
-  et boutons en bas), 100 / 100 px sur Instagram.
-- **Couverture** : titre Bricolage 92 px / 600, puis l'illustration du cerveau en `multiply`
-  (avec un léger éclaircissement) pour que le papier des planches anciennes se fonde dans la page,
-  puis la mention de la langue (« (études à l'appui) ») en Satoshi 30 px gris.
-- **Mécanisme** : pastille « 01 » + nom du mécanisme en Geist Mono 23 px capitales → titre
-  Bricolage 66 px / 600 → corps Satoshi 36 px, mots `*soulignés*` d'un trait lime de 0.22 em →
-  photo en encart de 700 px de large (alternée droite / gauche, hauteur 300 à 700 px). Pas de
-  source sur la slide : les références restent dans `slides.json` et dans la légende du post.
-- **Fin** : titre 66 px, phrase Kairn 36 px, lien en Bricolage 54 px / 800 sur un bandeau lime,
-  photo en encart.
-- Titres : les lignes du JSON sont jointes et la coupe est équilibrée par le navigateur
-  (`text-wrap: balance`). Apostrophe courbe ; en français, espace insécable avant `: ; ? ! »`.
+Slide technique, de haut en bas : « #N » → (22 px) → étiquette grise → (12 px) → instruction → (24 px) →
+étiquette accent → (12 px) → réflexe → (22 px) → corps. Couverture : 18 px entre titre et sous-titre.

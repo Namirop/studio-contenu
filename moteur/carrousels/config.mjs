@@ -23,6 +23,8 @@ const Config = z
       // Note minimale du choix final ; en dessous, nouvelles requêtes (toursMax tours au plus), puis « à revoir ».
       noteMin: z.number().min(0).max(10),
       toursMax: z.number().int().min(0).max(4),
+      // Vrai : les sources sont essayées une à une, dans l'ordre de `sources`, jusqu'à une image qui passe la note.
+      cascade: z.boolean().default(false),
     }),
     redaction: z.object({
       effort: z.enum(["low", "medium", "high", "xhigh", "max"]),

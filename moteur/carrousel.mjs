@@ -94,10 +94,13 @@ const decrire = (c) => [c.alt, c.raison].filter(Boolean).join(" — ").slice(0, 
  * Pool d'une recherche pour une slide : photos perso, planches (Wellcome puis Commons) et banques photo, sans les
  * images déjà vues ni celles exclues (IA, marques).
  */
-async function poolSlide(slide, { requetes = [], commons = [] }, { plafond, orientation }, { cles, config, dejaVues }) {
+async function poolSlide(slide, { requetes = [], commons = [] }, { plafond, orientation, source = null, premiereSource = true }, { cles, config, dejaVues }) {
   const couverture = slide.type === "couverture";
-  const perso = requetes.length ? candidatesPerso(RACINE, requetes) : [];
-  const stock = requetes.length ? await chercherCandidates(requetes, { cles, config, dejaVues, plafond, orientation }) : [];
+  // Cascade : une banque à la fois ; photos perso et planches avec la première seulement.
+  if (!premiereSource) commons = [];
+  const perso = requetes.length && premiereSource ? candidatesPerso(RACINE, requetes) : [];
+  const cfg = source ? { ...config, images: { ...config.images, sources: [source] } } : config;
+  const stock = requetes.length ? await chercherCandidates(requetes, { cles, config: cfg, dejaVues, plafond, orientation }) : [];
   // Planches : la Wellcome Collection d'abord (elle ne refuse pas les vignettes), Wikimedia Commons en complément.
   const planches = [];
   for (const q of commons) planches.push(...(await rechercherSource("wellcome", q, { cles }).catch((e) => (console.warn(`  ! wellcome « ${q} » : ${e.message}`), []))).filter((c) => !dejaVues.has(c.id)).slice(0, 3));
@@ -135,6 +138,7 @@ async function choisirImages(carrousel, ctx) {
       ...(slide.type === "couverture" && couverturesPrecedentes.length ? [`COUVERTURES PRÉCÉDENTES DU COMPTE (à ne pas répéter) : ${couverturesPrecedentes.join(" ; ")}`] : []),
     ];
     const r = await choisirImageSlide({ slide, index: i, gabarit: carrousel.gabarit, config, recherche }, {
+      sources: config.images.cascade ? config.images.sources.filter((src) => cles[src] || src === "openverse") : null,
       chercher: (q, o) => poolSlide(slide, q, o, { cles, config, dejaVues }),
       classer: (cands, { etape }) => classerCandidates(slide, cands, slide.image?.consigne, { ...ctx, gabarit: carrousel.gabarit, eviter, contexte, etape }),
       relancer: (essais) => (console.log(`\n    sous le seuil : nouvelles requêtes…`), relancerRequetes(slide, essais, ctx)),
@@ -307,6 +311,9 @@ async function cmdRediger(opts) {
     { sujet: opts.sujet, cible: opts.cible === true ? "" : opts.cible, nbTechniques: nb, langue, type, sujetsDeja, positionProduit, plan: plan?.sujet ?? null },
     ctx,
   );
+
+  // DA b : la variante de couverture vient du calendrier (`couverture` du post), « titre » sans calendrier.
+  if (carrousel.da === "b") carrousel.couverture = plan?.post?.couverture ?? carrousel.couverture ?? "titre";
 
   // Aperçu texte pour validation.
   console.log("\n=== TEXTE PROPOSÉ ===");

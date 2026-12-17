@@ -111,3 +111,28 @@ test("aucune image : « à revoir », et pas de nouveau tour quand le modèle ne
   assert.equal(r.aRevoir, "aucune image trouvée");
   assert.equal(r.tours, 1);
 });
+
+test("cascade : une source après l'autre, arrêt dès qu'une image passe, les planches avec la première seulement", async () => {
+  const appels = [];
+  const r = await choisirImageSlide({ slide: { type: "mecanisme" }, index: 2, gabarit: "science", config, recherche: { requetes: ["q"] } }, {
+    sources: ["pixabay", "openverse", "unsplash"],
+    chercher: async (_, o) => (appels.push([o.source, o.premiereSource]), lot(o.source, "q", 3)),
+    classer: classeur({ "openverse:q:1": 8 }, []),
+    relancer: async () => assert.fail("pas de nouvelles requêtes : la 2e source a suffi"),
+  });
+  assert.deepEqual(appels, [["pixabay", true], ["openverse", false]]);
+  assert.equal(r.choisie, "openverse:q:1");
+  assert.equal(r.aRevoir, null);
+});
+
+test("cascade épuisée : nouvelles requêtes, puis toutes les sources à nouveau", async () => {
+  const appels = [];
+  const r = await choisirImageSlide({ slide: { type: "mecanisme" }, index: 2, gabarit: "science", config: { images: { ...config.images, toursMax: 1 } }, recherche: { requetes: ["a"] } }, {
+    sources: ["pixabay", "openverse"],
+    chercher: async (q, o) => (appels.push(`${o.source}:${q.requetes[0]}`), lot(o.source, q.requetes[0], 2)),
+    classer: classeur({}, []),
+    relancer: async () => ({ requetes: ["b"], commons: [] }),
+  });
+  assert.deepEqual(appels, ["pixabay:a", "openverse:a", "pixabay:b", "openverse:b"]);
+  assert.match(r.aRevoir, /sous le seuil/);
+});

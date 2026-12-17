@@ -11,8 +11,8 @@ role: Une ligne par reste à faire hors du plan de décembre ; une ligne supprim
   l'app (Next 16, cible alignée sur le cadrage, commits selon le CONTRIBUTING de l'app).
 - Aucun modèle de rédaction française pour les carrousels : toute l'inspiration est américaine. Candidats dans
   `comptes/kairn/carrousels-proposes.md`, à trancher dans une session à part ; aucun n'est suivi.
-- DA de carrousel n° 2 : à tester au cycle 2, pas avant. Romain fournira 5 à 10 comptes (FR ou US) avec une DA
-  différente comme base. Le rejeu mensuel des carrousels signale les DA qui reviennent chez plusieurs comptes.
+- Nouvelles DA à essayer : Romain fournira des comptes vus dans son fil ; chaque piste va dans
+  `comptes/kairn/da/pistes.md` et se teste élément par élément, un à la fois.
 - À la toute fin du chantier : un document court et clair qui explique toute la logique du workflow (veille en
   priorité : sources, rythmes, règles gagnant, mots-clés, promotion des comptes, fiches, coûts), pour que Romain
   s'y retrouve sans relire le code.
