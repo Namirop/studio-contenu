@@ -7,6 +7,7 @@ role: Index des fiches apprentissage / langues (régénéré par moteur/savoir/i
 | Publié le | Créateur | Gagnant | Ratio | Hook | Accroche | Fiche |
 |---|---|---|--:|---|---|---|
 | 2026-12-05 | mrmalalenglish | utilité | ×2,3 | question | vous souhaitez encourager quelqu'un en anglais lui redonner confiance ou lui re… | [tiktok-7715698971225754919](tiktok-7715698971225754919.md) |
+| 2026-12-03 | vocabulaire.anglais_ | utilité | ×1,8 | etiquette | LOOK Regarder / LOOK AFTER S'occuper de, prendre soin de | [tiktok-7715132401600482593](tiktok-7715132401600482593.md) |
 | 2026-12-01 | betheone00 | utilité | ×3,1 | recit | j'ai appris à parler anglais en développant mes propres habitudes | [tiktok-7714280559354072342](tiktok-7714280559354072342.md) |
 | 2026-11-27 | rass.ducation | portée | ×89,7 | promesse | Ces phrases vont augmenter ton anglais | [tiktok-7712762327333932294](tiktok-7712762327333932294.md) |
 | 2026-11-26 | rass.ducation | utilité | ×13,6 | etiquette | Les Mots Essentiels en Anglais. Ne plus jamais les confondre. | [tiktok-7712455323738443015](tiktok-7712455323738443015.md) |
@@ -20,7 +21,9 @@ role: Index des fiches apprentissage / langues (régénéré par moteur/savoir/i
 | 2026-11-05 | hola_en_francais | série de 5 | ×1,0 à ×7,1 | etiquette | La bouche. Les yeux. | [serie-hola-en-francais-titre-ou-fiche-pedagogique-ecf4](serie-hola-en-francais-titre-ou-fiche-pedagogique-ecf4.md) |
 | 2026-10-31 | mrmalalenglish | série de 2 | ×66,5 à ×97,2 | question | Tu veux améliorer ta prononciation anglaise et parler plus naturellement ? | [serie-mrmalalenglish-question-directe-probleme-ou-benefice-10a8](serie-mrmalalenglish-question-directe-probleme-ou-benefice-10a8.md) |
 | 2026-10-27 | vocabulaire.anglais_ | portée | ×36,0 | contradiction | NE LES PRONONCE PLUS MAL ! | [tiktok-7701432603072597280](tiktok-7701432603072597280.md) |
+| 2026-10-22 | vocabulaire.anglais_ | portée | ×5,3 | contradiction | TON ANGLAIS PARAÎTRA BIZARRE SI TU CONFONDS CES MOTS ! | [tiktok-7699501184515673377](tiktok-7699501184515673377.md) |
 | 2026-10-17 | betheone00 | portée | ×6,7 | question | tu veux parler anglais comme les acteurs dans les films | [tiktok-7697616852532448534](tiktok-7697616852532448534.md) |
+| 2026-10-09 | vocabulaire.anglais_ | série de 1 | ×5,0 | etiquette | Cut the crap. Always been great. Cut the crap, Terry. I'm drowning to, you know, | [serie-vocabulaire-anglais-titre-ou-fiche-pedagogique-5d77](serie-vocabulaire-anglais-titre-ou-fiche-pedagogique-5d77.md) |
 | 2026-10-05 | vocabulaire.anglais_ | portée | ×13,5 | question | — | [tiktok-7693240308930252064](tiktok-7693240308930252064.md) |
 | 2026-10-03 | betheone00 | portée | ×11,2 | promesse | et si je te disais que tu pouvais améliorer ton anglais | [tiktok-7692385281525189910](tiktok-7692385281525189910.md) |
 | 2026-09-23 | mister_dura | série de 3 | ×2,0 à ×4,1 | etiquette | C'est très facile. It's a breeze. It's a breeze. | [serie-mister-dura-titre-ou-fiche-pedagogique-e71b](serie-mister-dura-titre-ou-fiche-pedagogique-e71b.md) |
@@ -46,6 +49,7 @@ role: Index des fiches apprentissage / langues (régénéré par moteur/savoir/i
 | 2026-08-16 | tulaura.b | série de 3 | ×1,0 à ×1,6 | etiquette | Je savais que c'était toi ! I knew it was you ! | [serie-tulaura-b-titre-ou-fiche-pedagogique-e30e](serie-tulaura-b-titre-ou-fiche-pedagogique-e30e.md) |
 | 2026-08-10 | coachenrusse | portée | ×12,6 | promesse | Je ne traduis rien, mais aujourd'hui, vous allez comprendre le russe. | [tiktok-7672436328461569312](tiktok-7672436328461569312.md) |
 | 2026-08-06 | anglais.facile.0 | portée | ×155,1 | promesse | Si tu maîtrises ces 45 connecteurs indispensables, tu parleras anglais couramme… | [tiktok-7670893090302872864](tiktok-7670893090302872864.md) |
+| 2026-08-03 | mathiasdegoute | utilité | ×5,7 | contradiction | si tu oublies le petit mot on dans les expressions suivantes ça gâche tout | [tiktok-7667210174758767894](tiktok-7667210174758767894.md) |
 | 2026-07-30 | tulaura.b | portée | ×14,8 | promesse | Si tu cherches une série confortante pour améliorer ton anglais, | [tiktok-7668373472766414101](tiktok-7668373472766414101.md) |
 | 2026-07-29 | divinenks | portée | ×5,5 | etiquette | I'm very tired. I'm exhausted. I'm very | [tiktok-7667943074944847137](tiktok-7667943074944847137.md) |
 | 2026-07-27 | divinenks | portée | ×10,9 | etiquette | Les langues les plus faciles à apprendre pour un francophone, épisode 27 | [tiktok-7667326439242353952](tiktok-7667326439242353952.md) |
@@ -64,9 +68,12 @@ role: Index des fiches apprentissage / langues (régénéré par moteur/savoir/i
 | 2026-06-07 | digitalenglish0 | portée | ×1503,1 | etiquette | LES 50 PREMIERS VOCABULAIRES ANGLAIS — POUR DÉBUTANTS — Swipez pour commencer ➡️ | [tiktok-7648774465106480414](tiktok-7648774465106480414.md) |
 | 2026-06-02 | mathiasdegoute | portée | ×34,8 | contradiction | La plus grande détresse des personnes qui apprennent les langues vivantes | [tiktok-7645696108647271702](tiktok-7645696108647271702.md) |
 | 2026-06-02 | tulaura.b | utilité | ×1,7 | defi | Cette vidéo est pour tous ceux qui veulent améliorer leur anglais avant la | [tiktok-7646889520708816149](tiktok-7646889520708816149.md) |
+| 2026-05-29 | klnmind | portée | ×33,5 | etiquette | Jour 1 : pratique shadowing Méthode déclic oral | [tiktok-7645354592795905287](tiktok-7645354592795905287.md) |
 | 2026-05-25 | docteuremiazk | utilité | ×2,7 | etiquette | La deuxième étape par laquelle j'ai appris le français, ça | [tiktok-7643813413084319008](tiktok-7643813413084319008.md) |
 | 2026-05-21 | tulaura.b | utilité | ×2,8 | etiquette | C'est pas juste ! It's not fair ! | [tiktok-7641666791760071956](tiktok-7641666791760071956.md) |
+| 2026-05-17 | klnmind | portée | ×207,4 | promesse | I see party on plunge directly on the viv duchess de nutritte d'acryptage duus | [tiktok-7640913244885978375](tiktok-7640913244885978375.md) |
 | 2026-05-03 | docteuremiazk | portée | ×13,3 | recit | N'at'aiquelapremièreétapeparlaquellej'aiapprislefrançais.Çaaété | [tiktok-7635647326207446294](tiktok-7635647326207446294.md) |
+| 2026-04-21 | klnmind | portée | ×394,3 | promesse | quand on apprend 1 langue on a parfois cette impression de | [tiktok-7631278205730753800](tiktok-7631278205730753800.md) |
 | 2026-04-10 | mister_dura | portée | ×125,5 | recit | What's up, big mama ? | [tiktok-7627095117073026326](tiktok-7627095117073026326.md) |
 | 2026-03-31 | docteuremiazk | portée | ×14,4 | promesse | Cho, pour parler le français, je vais te donner une astuce qui va te demander | [tiktok-7623467004418182422](tiktok-7623467004418182422.md) |
 | 2026-03-29 | mrmalalenglish | portée | ×43,6 | question | Vous allez à la banque à l'étranger et vous ne savez pas quoi dire en anglais ? | [tiktok-7622695627645783318](tiktok-7622695627645783318.md) |
@@ -78,6 +85,7 @@ role: Index des fiches apprentissage / langues (régénéré par moteur/savoir/i
 | 2026-01-12 | docteuremiazk | portée | ×6,9 | promesse | C'estcommelatechniquelaplussimplepourcommenceràparlerlefrançais, | [tiktok-7594607998354476310](tiktok-7594607998354476310.md) |
 | 2026-01-10 | raw.anglaise | portée | ×112,9 | contradiction | TOUTES LES EXPRESSIONS IDIOMATIQUES. Sans eux, vous ne parlerez pas anglais | [tiktok-7593666557419638019](tiktok-7593666557419638019.md) |
 | 2026-01-07 | mathiasdegoute | portée | ×371,8 | question | Est-ce qu'en anglais, on va dire clean up, alors qu'on pourrait juste dire clea… | [tiktok-7592671717672226070](tiktok-7592671717672226070.md) |
+| 2025-11-15 | klnmind | portée | ×381,0 | question | et si le véritable secret pour apprendre 1 langue se trouvait en fait déjà dans… | [tiktok-7572990186074754315](tiktok-7572990186074754315.md) |
 | 2025-08-03 | rass.ducation | portée | ×1522,9 | etiquette | Mots à bien connaître | [tiktok-7534305652450020664](tiktok-7534305652450020664.md) |
 | 2025-04-06 | betheone00 | portée | ×24,1 | etiquette | I'm here as a mother. | [tiktok-7490302652362788118](tiktok-7490302652362788118.md) |
 | 2025-03-13 | coachenrusse | portée | ×57,8 | contradiction | France.T'appellesquelqu'unparsonprénom.EnRussie, | [tiktok-7481353122045103382](tiktok-7481353122045103382.md) |

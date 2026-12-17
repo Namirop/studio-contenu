@@ -9,9 +9,11 @@ role: Index des fiches apprentissage / etudiants (régénéré par moteur/savoir
 | 2026-11-25 | sylla.abou | portée | ×11,4 | question | Tu oublies beaucoup, tu as du mal à te concentrer, tu veux être un élève excell… | [tiktok-7712052874158656788](tiktok-7712052874158656788.md) |
 | 2026-11-13 | robin.stud | utilité | ×4,9 | promesse | Si tu n'as jamais rien compris aux fonctions en maths, je vais t'expliquer un t… | [tiktok-7707607584257117473](tiktok-7707607584257117473.md) |
 | 2026-11-07 | .isabellagrace0 | portée | ×85,0 | etiquette | Essay season is rolling around very quickly at university and I thought I would… | [tiktok-7705419387980827936](tiktok-7705419387980827936.md) |
+| 2026-10-31 | livingthevegalifee | portée | ×68,1 | recit | I used to rewrite all my notes to study and then I would forget all the content… | [tiktok-7702885440940117278](tiktok-7702885440940117278.md) |
 | 2026-10-08 | sylla.abou | portée | ×7,1 | question | Tu as du mal à te concentrer tout simplement parce que tu viens de finir de scr… | [tiktok-7694406739365563654](tiktok-7694406739365563654.md) |
 | 2026-10-07 | delppy_ | portée | ×60,7 | promesse | If you keep reading a topic but nothing is entering your head, | [tiktok-7693966280130333959](tiktok-7693966280130333959.md) |
 | 2026-09-23 | lucasmaths4 | série de 2 | ×1,6 à ×2,6 | defi | A tous les élèves de 5e, c'est-à-dire les 2014 qui viennent | [serie-lucasmaths4-interpellation-d-un-public-cible-et-urge-5461](serie-lucasmaths4-interpellation-d-un-public-cible-et-urge-5461.md) |
+| 2026-09-21 | delppy_ | utilité | ×3,5 | promesse | These 5 prompts are a university survival kit. | [tiktok-7687884941241126152](tiktok-7687884941241126152.md) |
 | 2026-09-20 | tattis.study | portée | ×25,5 | recit | Quand je suis arrivé en L1, j'avais un cours où il y avait 200 pages à apprendre | [tiktok-7687515300564127008](tiktok-7687515300564127008.md) |
 | 2026-09-20 | lucasmaths4 | portée | ×6,8 | defi | Oh les 2012, oh non mais vous êtes dans une douille | [tiktok-7687648562640899360](tiktok-7687648562640899360.md) |
 | 2026-09-18 | lucasmaths4 | utilité | ×1,4 | contradiction | Bon,là,c'estvraimentofficiel.Lebacetlebrevet2027seront | [tiktok-7686905114606570784](tiktok-7686905114606570784.md) |
@@ -47,4 +49,5 @@ role: Index des fiches apprentissage / etudiants (régénéré par moteur/savoir
 
 Transcription inventée ou illisible. Les chiffres sont justes, le texte ne l'est pas.
 
+- [tiktok-7269049884836105505](tiktok-7269049884836105505.md) (libraryofamber) : aucune parole dans la transcription : musique ou générique seulement
 - [tiktok-7687198757678517537](tiktok-7687198757678517537.md) (learnwithlanto) : aucune parole dans la transcription : musique ou générique seulement

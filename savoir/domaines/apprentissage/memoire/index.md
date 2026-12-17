@@ -6,11 +6,15 @@ role: Index des fiches apprentissage / memoire (régénéré par moteur/savoir/i
 
 | Publié le | Créateur | Gagnant | Ratio | Hook | Accroche | Fiche |
 |---|---|---|--:|---|---|---|
+| 2026-11-09 | explainer.chris | portée | ×37,3 | contradiction | Anki Anki looks like software from 2009 because it basically is | [tiktok-7706225255383043341](tiktok-7706225255383043341.md) |
 | 2026-11-02 | samuel_awoba.edu | utilité | ×7,1 | etiquette | So the topic of today is the simplest ways of learning faster. | [tiktok-7703579845896260867](tiktok-7703579845896260867.md) |
+| 2026-08-02 | parjeanne | portée | ×15,1 | promesse | 3 vidéos que tu dois absolument voir si tu veux améliorer ta mémoire | [tiktok-7669324499866635552](tiktok-7669324499866635552.md) |
 | 2026-07-16 | robin.stud | portée | ×6,1 | promesse | aujourd'hui je vais te donner 4 techniques pour hacker ta mémoire tellement fac… | [tiktok-7663146856725105953](tiktok-7663146856725105953.md) |
 | 2026-05-21 | podcastnsight2 | portée | ×316,5 | question | Mon vite, mon vite. Tu peux. Mon vite ou pas. Ok 3,1 4 1592653589 7 9 3 | [tiktok-7642308356450929953](tiktok-7642308356450929953.md) |
 | 2026-05-21 | samuel_awoba.edu | portée | ×29,7 | promesse | In this video, I'm gonna teach you how to learn something once | [tiktok-7642376898588249366](tiktok-7642376898588249366.md) |
 | 2026-02-13 | samuel_awoba.edu | portée | ×199,1 | promesse | This video, I'm gonna teach you how to learn any hard concept | [tiktok-7606452339355962646](tiktok-7606452339355962646.md) |
+| 2025-12-26 | klnmind | portée | ×68,3 | question | On a tous connu ça, non ? Passé des heures à apprendre 1 truc | [tiktok-7588177540150283531](tiktok-7588177540150283531.md) |
+| 2025-05-29 | ghislainbiabatantou | portée | ×69,8 | question | et tu sais qu'il t'arrive souvent de lire 1 verset biblique superbe superbe | [tiktok-7509936547609709846](tiktok-7509936547609709846.md) |
 | 2022-08-04 | fabienolicard | portée | ×97,9 | promesse | c'est le meilleur outil de contrôle pour apprendre vite et apprendre efficaceme… | [tiktok-7127957380603579653](tiktok-7127957380603579653.md) |
 
 ## Matière douteuse : ne pas utiliser
