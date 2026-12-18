@@ -6,12 +6,12 @@ import { adresseApercu } from "./classement.mjs";
 
 const config = {
   images: {
-    candidatesParSlide: 12, candidatesMin: 6, sources: ["unsplash", "pexels", "openverse"], resultatsParSourceParRequete: 6,
+    candidatesParSlide: 12, candidatesMin: 6, sources: ["pexafy", "unsplash"], resultatsParSourceParRequete: 6,
     orientation: { memo: { defaut: "portrait" }, science: { defaut: "carre", couverture: "paysage" } },
     premieres: { nombre: 2, candidates: 30, finalistes: 6 }, noteMin: 7, toursMax: 2,
   },
 };
-const cles = { unsplash: "u", pexels: "p" };
+const cles = { unsplash: "u", pexafy: "p" };
 const lot = (source, requete, n) => Array.from({ length: n }, (_, k) => ({ id: `${source}:${requete}:${k}`, source }));
 
 test("recherche : avec un plafond large, chaque recherche donne plusieurs images, pas seulement la première", async () => {
@@ -40,7 +40,7 @@ test("aperçu grand pour le choix final : taille connue seulement, jamais un ori
   assert.equal(adresseApercu({ source: "unsplash", apercu: "s", rendu: "r" }, true), "r");
   assert.equal(adresseApercu({ source: "unsplash", apercu: "s", rendu: "r" }), "s");
   assert.equal(adresseApercu({ source: "wellcome", apercu: "https://iiif.x/image/V1/full/400,/0/default.jpg" }, true), "https://iiif.x/image/V1/full/1000,/0/default.jpg");
-  assert.equal(adresseApercu({ source: "openverse", apercu: "t", rendu: "original" }, true), "t");
+  assert.equal(adresseApercu({ source: "commons", apercu: "t", rendu: "original" }, true), "t");
 });
 
 // Classement simulé : la note de chaque candidate est lue dans `notes` (id → note).
@@ -69,12 +69,12 @@ test("couverture et slide 2 : une trentaine de candidates, un tri, puis le choix
 test("autres slides : un seul classement, plus léger", async () => {
   const appels = [];
   const r = await choisirImageSlide({ slide: { type: "mecanisme" }, index: 3, gabarit: "science", config, recherche: { requetes: ["q"] } }, {
-    chercher: async (_, o) => (assert.equal(o.plafond, 12), lot("pexels", "q", 12)),
-    classer: classeur({ "pexels:q:3": 8 }, appels),
+    chercher: async (_, o) => (assert.equal(o.plafond, 12), lot("pexafy", "q", 12)),
+    classer: classeur({ "pexafy:q:3": 8 }, appels),
     relancer: async () => assert.fail("pas de nouveau tour"),
   });
   assert.deepEqual(appels, [{ etape: "simple", n: 12 }]);
-  assert.equal(r.choisie, "pexels:q:3");
+  assert.equal(r.choisie, "pexafy:q:3");
 });
 
 test("sous le seuil : nouvelles requêtes, deux tours de plus au plus, puis « à revoir », jamais accepté en silence", async () => {
@@ -115,24 +115,24 @@ test("aucune image : « à revoir », et pas de nouveau tour quand le modèle ne
 test("cascade : une source après l'autre, arrêt dès qu'une image passe, les planches avec la première seulement", async () => {
   const appels = [];
   const r = await choisirImageSlide({ slide: { type: "mecanisme" }, index: 2, gabarit: "science", config, recherche: { requetes: ["q"] } }, {
-    sources: ["pixabay", "openverse", "unsplash"],
+    sources: ["pexafy", "unsplash", "commons"],
     chercher: async (_, o) => (appels.push([o.source, o.premiereSource]), lot(o.source, "q", 3)),
-    classer: classeur({ "openverse:q:1": 8 }, []),
+    classer: classeur({ "unsplash:q:1": 8 }, []),
     relancer: async () => assert.fail("pas de nouvelles requêtes : la 2e source a suffi"),
   });
-  assert.deepEqual(appels, [["pixabay", true], ["openverse", false]]);
-  assert.equal(r.choisie, "openverse:q:1");
+  assert.deepEqual(appels, [["pexafy", true], ["unsplash", false]]);
+  assert.equal(r.choisie, "unsplash:q:1");
   assert.equal(r.aRevoir, null);
 });
 
 test("cascade épuisée : nouvelles requêtes, puis toutes les sources à nouveau", async () => {
   const appels = [];
   const r = await choisirImageSlide({ slide: { type: "mecanisme" }, index: 2, gabarit: "science", config: { images: { ...config.images, toursMax: 1 } }, recherche: { requetes: ["a"] } }, {
-    sources: ["pixabay", "openverse"],
+    sources: ["pexafy", "unsplash"],
     chercher: async (q, o) => (appels.push(`${o.source}:${q.requetes[0]}`), lot(o.source, q.requetes[0], 2)),
     classer: classeur({}, []),
     relancer: async () => ({ requetes: ["b"], commons: [] }),
   });
-  assert.deepEqual(appels, ["pixabay:a", "openverse:a", "pixabay:b", "openverse:b"]);
+  assert.deepEqual(appels, ["pexafy:a", "unsplash:a", "pexafy:b", "unsplash:b"]);
   assert.match(r.aRevoir, /sous le seuil/);
 });

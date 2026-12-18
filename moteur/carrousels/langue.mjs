@@ -24,8 +24,6 @@ const Langue = z.object({
   description: z.object({
     etudesCitees: z.string().min(1),
     illustrations: z.string().min(1),
-    // Crédit des photos Unsplash (règle de leur API) : « {auteurs} » est remplacé par les noms des photographes.
-    unsplash: z.object({ une: z.string().min(1), plusieurs: z.string().min(1), et: z.string().min(1) }),
   }),
   // La slide produit (étiquette, appel, lien court, captures) est réglée dans produit.yaml (lib/produit.mjs).
 }).strict();

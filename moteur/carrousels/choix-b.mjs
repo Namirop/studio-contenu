@@ -3,8 +3,8 @@
 //
 // 1. Idées (Opus, idees.mjs) : trois idées par slide, de natures différentes ; la plus évidente est retenue.
 // 2. Pour chaque slide, deux tours au plus, une idée par tour (la retenue, puis la suivante) :
-//    - photo, archive ou cerveau : recherche (Unsplash d'abord pour les slides 1 et 2, Pixabay puis Openverse ; Wellcome
-//      et Commons pour les planches), premier tri (Haiku) puis choix final (Opus) contre le TITRE de la slide ;
+//    - photo, archive ou cerveau : recherche (Pexafy par la phrase de l'idée, Unsplash en plus pour les slides 1 et 2 ;
+//      Wellcome et Commons pour les planches), premier tri (Haiku) puis choix final (Opus) contre le TITRE de la slide ;
 //    - image construite (deux ou trois par carrousel au plus) : dessinée dans la DA.
 //    L'image retenue passe le test à l'aveugle (Sonnet, aveugle.mjs) ; refusée, on essaie la suivante.
 // 3. Repli : rien de bon après deux tours, l'image construite de la slide ; puis trois nouvelles idées (qui
@@ -251,13 +251,15 @@ export async function depsReelles(carrousel, { dossier, ctx, langue, eviter = []
         for (const q of idee.commons) lots.push(...(await rechercherSource("wellcome", q, { cles }).catch(() => [])).slice(0, 4));
         lots.push(...(await chercherCommons(idee.commons, { dejaVues: vues, plafond: 8 })));
       }
-      if (idee.requetes.length) {
-        // Unsplash pour les slides 1 et 2 seulement, trois requêtes au plus (50 requêtes par heure) ; puis les autres banques.
-        if (premiere && cles.unsplash) lots.push(...(await chercherCandidates(idee.requetes.slice(0, 3), { cles, config: { ...config, images: { ...config.images, sources: ["unsplash"] } }, dejaVues: vues, plafond, orientation: "carre" })));
-        lots.push(...(await chercherCandidates(idee.requetes, { cles, config: { ...config, images: { ...config.images, sources: config.images.sources } }, dejaVues: vues, plafond, orientation: "carre" })));
-        // Wikimedia Commons en complément : de vraies photos sous licence libre (crédit ajouté à la légende).
-        if (lots.length < plafond) lots.push(...(await chercherCommons(idee.requetes.slice(0, 3), { dejaVues: vues, plafond: 8 })));
+      // Pexafy : neuf banques, recherche par le sens de la phrase de l'idée (à défaut, ses requêtes).
+      if (cles.pexafy && (idee.phrase || idee.requetes.length)) {
+        const phrase = idee.phrase || idee.requetes.join(", ");
+        lots.push(...(await rechercherSource("pexafy", phrase, { cles, perPage: 30 }).catch((e) => (console.warn(`  ! pexafy : ${e.message}`), []))));
       }
+      // Unsplash en plus pour les slides 1 et 2, trois requêtes au plus (quota horaire, attente gérée).
+      if (premiere && cles.unsplash && idee.requetes.length) lots.push(...(await chercherCandidates(idee.requetes.slice(0, 3), { cles, config: { ...config, images: { ...config.images, sources: ["unsplash"] } }, dejaVues: vues, plafond, orientation: "carre" })));
+      // Wikimedia Commons en complément quand le reste ne suffit pas.
+      if (idee.nature === "photo" && lots.length < plafond && idee.requetes.length) lots.push(...(await chercherCommons(idee.requetes.slice(0, 3), { dejaVues: vues, plafond: 8 })));
       return [...new Map(lots.filter((c) => !vues.has(c.id) && !exclue(c)).map((c) => [c.id, c])).values()].slice(0, plafond);
     },
     async classer(i, candidates, idee, etape) {
@@ -271,7 +273,7 @@ export async function depsReelles(carrousel, { dossier, ctx, langue, eviter = []
     async preparerConstruite(i, construite) {
       if (construite.type !== "vocabulaire" || !construite.requete || (construite.photo && existsSync(construite.photo))) return construite;
       // La photo de la carte montre l'objet du mot, seul et net : Opus la choisit parmi les premières trouvées.
-      const photos = (await rechercherSource("pixabay", construite.requete, { cles, orientation: "paysage", perPage: 10 }).catch(() => [])).filter((c) => !exclue(c)).slice(0, 6);
+      const photos = (await rechercherSource("pexafy", construite.requete, { cles, perPage: 10 }).catch(() => [])).filter((c) => !exclue(c)).slice(0, 6);
       if (!photos.length) return construite;
       const slide = { type: "mecanisme", titre: [construite.mot ?? construite.requete], daB: true };
       const { ordre, notes } = await classerCandidates(slide, photos, `une photo de « ${construite.mot ?? construite.requete} » seul, net, qui ne peut pas être pris pour un autre objet (${construite.requete})`, { ...ctx, gabarit: "science-b", eviter, etape: "final" });

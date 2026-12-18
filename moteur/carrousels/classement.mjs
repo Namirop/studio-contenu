@@ -72,11 +72,11 @@ export function enTete(slide, consigne, eviter = [], contexte = []) {
 
 /**
  * Adresse de l'aperçu à montrer au modèle. `grand` (choix final) : une image d'environ 1000 pixels quand la source en
- * donne une de taille connue (Unsplash, Pexels, Wellcome) ; sinon l'aperçu habituel, pour ne pas charger un original.
+ * donne une de taille connue (Unsplash, Pexafy, Wellcome) ; sinon l'aperçu habituel, pour ne pas charger un original.
  */
 export function adresseApercu(candidate, grand = false) {
   if (!grand) return candidate.apercu;
-  if (["unsplash", "pexels"].includes(candidate.source) && candidate.rendu) return candidate.rendu;
+  if (["unsplash", "pexafy"].includes(candidate.source) && candidate.rendu) return candidate.rendu;
   if (candidate.source === "wellcome" && candidate.apercu) return candidate.apercu.replace(/\/full\/400,\//, "/full/1000,/");
   return candidate.apercu;
 }

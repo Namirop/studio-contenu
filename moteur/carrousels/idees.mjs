@@ -25,7 +25,7 @@ export const NATURES = ["photo", "construite", "archive", "cerveau"];
 export const SYSTEME_IDEES = `Tu choisis les images d'un carrousel Kairn de type « science » : page crème, une image en encart par slide, passée en noir et blanc, vue en petit dans un fil TikTok par quelqu'un qui ne connaît pas le compte et ne lit pas le corps des slides.
 
 Pour CHAQUE slide qui porte une image (la couverture et les mécanismes), propose exactement 3 idées de natures différentes :
-- "photo" : un objet ou un geste précis, qui se voit tout de suite. Donne 3 requêtes EN ANGLAIS de 2 à 4 mots, concrètes (l'objet, le geste), comme on les taperait sur Unsplash.
+- "photo" : un objet ou un geste précis, qui se voit tout de suite. Donne "phrase" : la photo voulue décrite EN ANGLAIS en une phrase précise de 15 à 35 mots (le sujet, le geste, l'objet, le lieu, le cadrage, la lumière), comme on la décrirait à un photographe : elle sert à une recherche par le sens (ex. « A teenager lying in bed late at night, reading a book by the light of a bedside lamp, alarm clock showing 2 am, close-up »). Et 3 requêtes EN ANGLAIS de 2 à 4 mots pour Unsplash.
 - "construite" : un écran, un papier ou une carte dessinés dans la DA (types plus bas). Donne le contenu exact, court, écrit dans la langue du carrousel.
 - "archive" (planche ancienne, gravure, document d'époque) ou "cerveau" (planche anatomique, IRM) : seulement quand le sujet s'y prête, c'est-à-dire quand le titre parle de la mémoire elle-même, de l'oubli, du sommeil ou de l'attention, sans objet concret. Un cerveau est toujours entier et bien cadré, jamais coupé. Donne 3 requêtes "commons" en anglais (ex. "brain engraving 19th century", "Gray's anatomy brain"). Quand le sujet ne s'y prête pas, la troisième idée est une deuxième photo, d'un autre objet ou d'un autre geste.
 
@@ -59,7 +59,7 @@ TYPES D'IMAGES CONSTRUITES (champ "construite", textes courts, dans la langue du
 - {"type":"libre","html":"…"} : seulement si aucun type ne convient. Un petit fragment HTML avec style en ligne, qui remplit tout son cadre (display:flex, height:100%), sans image ni lien externe, avec les variables CSS var(--papier), var(--encre), var(--gris), var(--ecran), var(--ecran-fond), var(--bulle), var(--serif), var(--ecran-police). Jamais de bas vide ni de carré gris.
 Pour une idée qui n'est pas construite, "construite" vaut null.
 
-Réponds UNIQUEMENT en JSON : {"slides":[{"slide":<numéro>,"idees":[{"nature":"…","description":"<l'image en une phrase, en français>","evident":"<pourquoi on comprend sans lire le corps>","requetes":[…],"commons":[…],"construite":{…}|null}, …3],"retenue":<0-2>,"pourquoi":"<une phrase>"}]} pour les slides à image seulement, dans l'ordre.`;
+Réponds UNIQUEMENT en JSON : {"slides":[{"slide":<numéro>,"idees":[{"nature":"…","description":"<l'image en une phrase, en français>","evident":"<pourquoi on comprend sans lire le corps>","phrase":"<photo seulement : la phrase anglaise de recherche, sinon vide>","requetes":[…],"commons":[…],"construite":{…}|null}, …3],"retenue":<0-2>,"pourquoi":"<une phrase>"}]} pour les slides à image seulement, dans l'ordre.`;
 
 const SCHEMA_IDEES = {
   type: "object",
@@ -78,6 +78,7 @@ const SCHEMA_IDEES = {
                 nature: { type: "string", enum: NATURES },
                 description: { type: "string" },
                 evident: { type: "string" },
+                phrase: { type: "string" },
                 requetes: { type: "array", items: { type: "string" } },
                 commons: { type: "array", items: { type: "string" } },
                 construite: { type: ["object", "null"] },
@@ -111,14 +112,14 @@ export function messageIdees(carrousel, { eviter = [], exclues = [], seule = nul
 /** Une idée lisible et sûre : nature connue, construite d'un type connu, requêtes en liste. Rend null si inutilisable. */
 export function normaliserIdee(i) {
   if (!i || !NATURES.includes(i.nature)) return null;
-  const idee = { ...i, requetes: (i.requetes ?? []).filter(Boolean).slice(0, 4), commons: (i.commons ?? []).filter(Boolean).slice(0, 4) };
+  const idee = { ...i, phrase: (i.phrase ?? "").trim(), requetes: (i.requetes ?? []).filter(Boolean).slice(0, 4), commons: (i.commons ?? []).filter(Boolean).slice(0, 4) };
   if (idee.nature === "construite") {
     if (!idee.construite || !TYPES_CONSTRUITES.includes(idee.construite.type)) return null;
     // Le texte d'une image construite est publié : mêmes règles de registre que les slides.
     if (defautsConstruite(idee.construite).length) return null;
   } else {
     idee.construite = null;
-    if (!idee.requetes.length && !idee.commons.length) return null;
+    if (!idee.phrase && !idee.requetes.length && !idee.commons.length) return null;
   }
   return idee;
 }

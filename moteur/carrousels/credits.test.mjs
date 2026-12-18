@@ -14,15 +14,14 @@ const carrousel = { slides: [
   photo("u4", "unsplash", "Annie Spratt"),
 ] };
 
-test("crédits : photographes Unsplash nommés une fois, images construites ignorées, CC BY à part", () => {
-  assert.deepEqual(lignesCredits(carrousel, fr), ["Illustrations : Jean Dupont (CC BY 4.0), via Wikimedia Commons.", "Photos : Annie Spratt et Carl Beech sur Unsplash."]);
-  assert.equal(lignesCredits({ slides: [carrousel.slides[0]] }, en)[0], "Photo by Annie Spratt on Unsplash.");
+test("crédits : seules les images CC BY sont créditées, ni les photos Unsplash ni les images construites", () => {
+  assert.deepEqual(lignesCredits(carrousel, fr), ["Illustrations : Jean Dupont (CC BY 4.0), via Wikimedia Commons."]);
+  assert.deepEqual(lignesCredits({ slides: [carrousel.slides[0]] }, en), []);
 });
 
-test("crédits : posés avant les hashtags, remplacés au rendu suivant au lieu de s'ajouter", () => {
-  const d1 = poserCredits("Question ?\n\nMoi, une réponse.\n\n#lecture #livres", lignesCredits(carrousel, fr), fr);
-  assert.match(d1, /Moi, une réponse\.\n\nIllustrations : .*\n\nPhotos : Annie Spratt et Carl Beech sur Unsplash\.\n\n#lecture #livres$/);
-  const d2 = poserCredits(d1, ["Photo : Carl Beech sur Unsplash."], fr);
-  assert.doesNotMatch(d2, /Annie|Illustrations/);
-  assert.equal((d2.match(/Unsplash/g) || []).length, 1);
+test("crédits : posés avant les hashtags, remplacés au rendu suivant ; une ancienne ligne Unsplash est retirée", () => {
+  const d1 = poserCredits("Question ?\n\nMoi, une réponse.\n\nPhotos : Annie Spratt sur Unsplash.\n\n#lecture #livres", lignesCredits(carrousel, fr), fr);
+  assert.match(d1, /Moi, une réponse\.\n\nIllustrations : .*\n\n#lecture #livres$/);
+  assert.doesNotMatch(d1, /Unsplash/);
+  assert.doesNotMatch(poserCredits(d1, [], fr), /Illustrations/);
 });

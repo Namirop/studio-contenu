@@ -1,13 +1,10 @@
 // lib/images.mjs
-// Recherche d'images sur Unsplash, Pexels, Pixabay, Flickr et Openverse (licences compatibles usage commercial), et
-// téléchargement. Les recherches passent par un cache disque (recherches.mjs), une par une. Chaque candidate est normalisée dans une forme commune :
+// Recherche d'images sur Pexafy (neuf banques libres, recherche par phrase) et Unsplash, et téléchargement. Les recherches passent par un cache disque (recherches.mjs), une par une. Chaque candidate est normalisée dans une forme commune :
 //   { id, source, requete, apercu, rendu, largeur, hauteur, auteur, lienAuteur, lienPhoto, telechargement, alt, licence? }
 // `apercu` = petite image (vision + planche) ; `rendu` = grande image (fond du slide).
 
 import { writeFile } from "node:fs/promises";
-import { openverse } from "./openverse.mjs";
-import { pixabay } from "./pixabay.mjs";
-import { flickr } from "./flickr.mjs";
+import { pexafy } from "./pexafy.mjs";
 import { wellcome } from "./wellcome.mjs";
 import { aDeclarer, avecCache, requeteUnsplash } from "./recherches.mjs";
 
@@ -53,42 +50,16 @@ async function unsplash(requete, { cle, orientation, perPage }) {
   }));
 }
 
-/** Recherche Pexels pour une requête. Rend des candidates normalisées. */
-async function pexels(requete, { cle, orientation, perPage }) {
-  const url = new URL("https://api.pexels.com/v1/search");
-  url.searchParams.set("query", requete);
-  url.searchParams.set("orientation", ORIENTATION[orientation] || "portrait");
-  url.searchParams.set("per_page", String(perPage));
-  const data = await json(url, { headers: { Authorization: cle } }, "Pexels");
-  return (data.photos || []).map((p) => ({
-    id: `pexels:${p.id}`,
-    source: "pexels",
-    requete,
-    apercu: p.src.medium,
-    rendu: p.src.large2x,
-    largeur: p.width,
-    hauteur: p.height,
-    auteur: p.photographer || "Pexels",
-    lienAuteur: p.photographer_url || "https://pexels.com",
-    lienPhoto: p.url || p.src.large2x,
-    telechargement: null,
-    alt: p.alt || "",
-  }));
-}
-
 // wellcome (planches anciennes) : appelée pour les couvertures science, pas pour les photos (config.images.sources).
-const MOTEURS = { unsplash, pexels, pixabay, flickr, openverse, wellcome };
-const SANS_CLE = ["openverse"];
-// Pixabay : URL d'images valables 24 h, recherche refaite au-delà (23 h, pour garder de la marge).
-const DUREE_CACHE = { pixabay: 23 * 3600_000 };
+const MOTEURS = { unsplash, pexafy, wellcome };
+const SANS_CLE = [];
 
 /**
- * Une recherche d'une source, par le cache. `perPage` : Unsplash, Pixabay et Flickr en rendent 30 pour le prix d'une
- * requête (Pixabay et Flickr en écartent une partie : IA, licence, taille).
+ * Une recherche d'une source, par le cache. `perPage` : Unsplash et Pexafy en rendent 30 pour le prix d'une requête.
  */
 export function rechercherSource(source, requete, { cles, orientation, perPage }) {
-  const n = ["unsplash", "pixabay", "flickr", "wellcome"].includes(source) ? 30 : perPage;
-  return avecCache(source, requete, { orientation, n }, () => MOTEURS[source](requete, { cle: cles[source], orientation, perPage: n }), undefined, DUREE_CACHE[source]);
+  const n = ["unsplash", "pexafy", "wellcome"].includes(source) ? 30 : perPage;
+  return avecCache(source, requete, { orientation, n }, () => MOTEURS[source](requete, { cle: cles[source], orientation, perPage: n }));
 }
 
 /**

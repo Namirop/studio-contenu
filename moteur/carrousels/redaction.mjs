@@ -255,7 +255,7 @@ Le carrousel est vu en petit dans un fil TikTok : en voyant l'image à côté du
   · Couverture : l'image montre ce que nomme le titre (un livre, l'anglais en voyage, un écran plein de vidéos enregistrées, un tuto, une conversation avec une IA…), en un sujet net et fort. Le registre cerveau et corps (planche anatomique ancienne, IRM, œil, main) est réservé aux titres qui ne nomment aucun objet concret et parlent de la mémoire elle-même, de l'oubli, du sommeil ou de l'attention.
   · Mécanismes : une photo réelle, prise sur le vif, du geste, du moment ou de l'objet que dit le titre. Pas de stock posé ni d'image générée.
   · Les images d'un même carrousel vont ensemble (même famille de photos) et ne montrent pas deux fois la même scène.
-- "requetes" : 3 ou 4 requêtes EN ANGLAIS pour Unsplash / Pexels (photos réelles), concrètes (l'objet, le geste), variées. Couverture en registre cerveau : [].
+- "requetes" : 3 ou 4 requêtes EN ANGLAIS pour les banques photo (photos réelles), concrètes (l'objet, le geste), variées. Couverture en registre cerveau : [].
 - "commons" : requêtes EN ANGLAIS pour Wikimedia Commons et la Wellcome Collection. Couverture en registre cerveau : 3 ou 4 requêtes d'illustrations anatomiques (ex. "brain engraving 18th century", "Gray's anatomy brain", "brain MRI sagittal", "eye anatomy engraving"). Sinon [] sauf si une image historique colle mieux au titre (ex. portrait de Hermann Ebbinghaus).
 Réponds UNIQUEMENT en JSON : {"slides":[{"consigne":"...","requetes":[...],"commons":[...]}, ...]} dans l'ordre des slides.`;
 

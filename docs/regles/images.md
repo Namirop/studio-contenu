@@ -22,10 +22,12 @@ Le choix doit être bon sans que personne ne le relise. Il est porté par `moteu
    différentes : une photo d'un objet ou d'un geste précis, une image construite, une archive ou un
    cerveau quand le sujet s'y prête (sinon une deuxième photo). Il retient la plus évidente pour
    quelqu'un qui n'a pas lu le corps. Une idée qui demande une explication est refusée.
-2. **Recherche.** Unsplash pour les slides 1 et 2 seulement, trois requêtes au plus par idée (50
-   requêtes par heure : cache dans `donnees/cache-images/`, attente quand le quota est épuisé). Puis
-   Pixabay et Openverse, pour toutes les slides et en secours. Wellcome et Commons pour une archive ou
-   un cerveau. Images générées et comptes de marques écartés (`moteur/carrousels/images.mjs`).
+2. **Recherche.** Pexafy pour toutes les slides (`moteur/carrousels/pexafy.mjs`) : neuf banques
+   libres, cherchées par le sens de la phrase anglaise que l'idée donne (`phrase`). Unsplash en plus
+   pour les slides 1 et 2, trois requêtes au plus par idée (50 requêtes par heure en mode démo :
+   attente quand le quota est épuisé). Commons en complément ; Wellcome et Commons pour une archive ou
+   un cerveau. Cache des recherches dans `donnees/cache-images/`. Images générées et comptes de
+   marques écartés (`moteur/carrousels/images.mjs`).
 3. **Choix.** Haiku trie quand une recherche rend plus de six photos ; Opus note les finalistes contre
    le **titre** de la slide, l'idée n'étant qu'une piste. Note minimale : `images.noteMin`.
 4. **Test à l'aveugle.** Un appel séparé voit l'image seule, telle qu'elle sera sur la slide (cadrée,
@@ -44,9 +46,8 @@ Le choix doit être bon sans que personne ne le relise. Il est porté par `moteu
 
 Sous chaque slide, `planche.html` donne l'idée retenue et le résultat du test à l'aveugle.
 
-La légende crédite chaque photographe Unsplash (« Photos : Annie Spratt sur Unsplash. », règle de leur
-API) et chaque image sous licence CC BY : `moteur/carrousels/credits.mjs`, libellés dans
-`comptes/kairn/langues/<langue>.json`.
+La légende ne crédite que les images sous licence CC BY (Commons, Wellcome), que leur licence oblige à
+citer ; les photos des banques ne sont pas créditées : `moteur/carrousels/credits.mjs`.
 
 ## Photo ou image construite
 

@@ -26,7 +26,7 @@ function fausses({ aveugleOk = () => true, controle = () => new Map() } = {}) {
   return { appels, deps: {
     idees: async () => idees,
     titresTest: (i) => ({ titres: ["a", "b"], attendu: 1 }),
-    chercher: async (i, idee) => [{ id: `${idee.description}-1`, source: "pixabay" }, { id: `${idee.description}-2`, source: "pixabay" }],
+    chercher: async (i, idee) => [{ id: `${idee.description}-1`, source: "pexafy" }, { id: `${idee.description}-2`, source: "pexafy" }],
     classer: async (i, cands) => ({ ordre: cands, notes: new Map(cands.map((c, k) => [c.id, { note: 8 - k, raison: "r" }])) }),
     preparerConstruite: async (i, c) => c,
     visuel: async (i, { candidate, construite: c }) => (candidate ? candidate.id : `construite-${i}`),

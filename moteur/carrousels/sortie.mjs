@@ -27,10 +27,7 @@ export function dossierSortie(racine, langue, date, sujet) {
 
 const SOURCES_IMAGES = {
   unsplash: "Photos via Unsplash (unsplash.com).",
-  pexels: "Photos via Pexels (pexels.com).",
-  pixabay: "Photos via Pixabay (pixabay.com), Pixabay Content License.",
-  flickr: "Photos via Flickr (flickr.com), licences indiquées par image. This product uses the Flickr API but is not endorsed or certified by SmugMug, Inc.",
-  openverse: "Photos du domaine public ou CC0 trouvées avec Openverse (openverse.org), page d'origine indiquée par image.",
+  pexafy: "Photos trouvées avec Pexafy (pexafy.com) : licence et page de la banque d'origine indiquées par image.",
   wellcome: "Planches anciennes de la Wellcome Collection (wellcomecollection.org), licences indiquées par image.",
   commons: "Illustrations via Wikimedia Commons (commons.wikimedia.org), licences indiquées par image.",
 };
@@ -47,10 +44,11 @@ function texteCredits(carrousel) {
     parSource.add(c.source);
     const lien = c.lienPhoto || c.lienAuteur || "";
     const licence = c.licence ? `, ${c.licence}` : "";
-    lignes.push(`Slide ${i + 1} — ${c.auteur} (${c.source}${licence})${lien ? ` — ${lien}` : ""}`);
+    lignes.push(`Slide ${i + 1} — ${c.auteur} (${c.banque ? `${c.banque} via ${c.source}` : c.source}${licence})${lien ? ` — ${lien}` : ""}`);
   });
   lignes.push("");
-  for (const s of ["unsplash", "pexels", "pixabay", "flickr", "openverse", "wellcome", "commons"]) if (parSource.has(s)) lignes.push(SOURCES_IMAGES[s]);
+  // Anciennes banques (Pixabay, Openverse…) : leur nom suffit.
+  for (const s of parSource) lignes.push(SOURCES_IMAGES[s] ?? `Photos via ${s}.`);
   return lignes.join("\n") + "\n";
 }
 

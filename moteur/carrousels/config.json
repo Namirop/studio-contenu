@@ -7,8 +7,8 @@
     "candidatesParSlide": 12,
     "candidatesMin": 6,
     "sources": [
-      "pixabay",
-      "openverse"
+      "pexafy",
+      "unsplash"
     ],
     "resultatsParSourceParRequete": 6,
     "orientation": {

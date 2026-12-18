@@ -111,8 +111,8 @@ async function poolSlide(slide, { requetes = [], commons = [] }, { plafond, orie
 async function choisirImages(carrousel, ctx) {
   const { config, cles } = ctx;
   const science = carrousel.gabarit === "science";
-  // Une banque photo est utilisable si elle a sa clé (Openverse n'en demande pas) ; le type science a aussi ses planches.
-  const banques = config.images.sources.filter((src) => cles[src] || src === "openverse");
+  // Une banque photo est utilisable si elle a sa clé ; le type science a aussi ses planches.
+  const banques = config.images.sources.filter((src) => cles[src]);
   if (!banques.length && !science) {
     err(`aucune banque d'images utilisable parmi ${config.images.sources.join(", ")} : clé manquante dans .env (racine du studio).`);
   }
@@ -137,7 +137,7 @@ async function choisirImages(carrousel, ctx) {
       ...(slide.type === "couverture" && couverturesPrecedentes.length ? [`COUVERTURES PRÉCÉDENTES DU COMPTE (à ne pas répéter) : ${couverturesPrecedentes.join(" ; ")}`] : []),
     ];
     const r = await choisirImageSlide({ slide, index: i, gabarit: carrousel.gabarit, config, recherche }, {
-      sources: config.images.cascade ? config.images.sources.filter((src) => cles[src] || src === "openverse") : null,
+      sources: config.images.cascade ? config.images.sources.filter((src) => cles[src]) : null,
       chercher: (q, o) => poolSlide(slide, q, o, { cles, config, dejaVues }),
       classer: (cands, { etape }) => classerCandidates(slide, cands, slide.image?.consigne, { ...ctx, gabarit: carrousel.gabarit, eviter, contexte, etape }),
       relancer: (essais) => (console.log(`\n    sous le seuil : nouvelles requêtes…`), relancerRequetes(slide, essais, ctx)),

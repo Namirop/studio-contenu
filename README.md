@@ -143,9 +143,9 @@ node veille.mjs scripts --lot scripts-2026-12-21.yaml             # écrit le lo
 ## Carrousels
 
 Toutes les commandes se lancent depuis `moteur/` ; le code est dans `moteur/carrousels/`, sa config (modèles, images,
-coûts) dans `moteur/carrousels/config.json`. Rédaction par Claude Sonnet ; images Unsplash, Pexels, Pixabay, Flickr
-(sans ND ni SA), Openverse (CC0) ou Commons, sans IA, triées par Haiku puis choisies par Opus pour les slides 1 et 2,
-avec note minimale et « à revoir » refusé par `livrer` (`carrousels/selection.mjs`) ; rendu PNG par Playwright.
+coûts) dans `moteur/carrousels/config.json`. Rédaction par Claude Sonnet ; photos Pexafy (recherche par phrase sur neuf
+banques libres) et Unsplash, planches Wellcome et Commons, sans IA ; choix sans relecture en DA b
+(`docs/regles/images.md`), « à revoir » refusé par `livrer` ; rendu PNG par Playwright.
 
 - `--lang fr|en` (défaut `fr`) : voix commune, lien, historique et dossier de sortie par langue ; le texte s'écrit dans
   la langue, jamais traduit ;

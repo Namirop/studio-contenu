@@ -16,7 +16,7 @@ export function cheminRecherche(source, requete, params = {}, dossier = CACHE_IM
 
 /**
  * Rend la recherche en cache, sinon la fait et l'enregistre. Un échec ou un résultat vide n'est pas gardé.
- * `dureeMax` (ms) : au-delà, la recherche est refaite (Pixabay : ses URL d'images expirent après 24 h).
+ * `dureeMax` (ms) : au-delà, la recherche est refaite.
  */
 export async function avecCache(source, requete, params, chercher, dossier = CACHE_IMAGES, dureeMax = Infinity) {
   const f = cheminRecherche(source, requete, params, dossier);
