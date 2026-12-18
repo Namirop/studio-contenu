@@ -173,8 +173,9 @@ export async function choisirImagesB(carrousel, { reglages, deps, journal = () =
     if (!aCorriger.length) break;
     for (const [i, v] of aCorriger) {
       const img = carrousel.slides[i].image;
-      if (passe === reglages.controles) { img.aRevoir = `contrôle du rendu : ${v.raison}`; continue; }
+      // Un recadrage s'applique même au dernier regard : l'image est la bonne, seul le cadre change.
       if (v.verdict === "recadrer" && img.choisie && !img.construite) { img.cadrage = v.cadrage; continue; }
+      if (passe === reglages.controles) { img.aRevoir = `contrôle du rendu : ${v.raison}`; continue; }
       // Remplacer : l'idée et l'image refusées ne reviennent pas.
       if (img.idee) etat.ideesRefusees.add(`${i}|${img.idee}`);
       if (img.choisie) etat.exclues.add(img.choisie);
