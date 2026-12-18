@@ -46,7 +46,7 @@ CE QUI MARCHE, CE QUI NE MARCHE PAS (exemples jugés par Romain) :
 - Une ambiance (café, canapé, fleurs, animal, rue) n'illustre jamais un titre. Une idée qui demande une explication est refusée : ne la propose pas.
 
 RETENUE : pour chaque slide, "retenue" est l'indice (0, 1 ou 2) de l'idée la plus évidente pour quelqu'un qui n'a pas lu le corps : en voyant l'image à côté du titre, il comprend le rapport sans qu'on le lui dise. Couverture : l'image montre ce que nomme le titre (le livre, l'anglais, l'IA, le tuto).
-- Au plus 3 images construites retenues dans tout le carrousel, 2 de préférence : on garde de vraies photos. Réserve-les aux slides dont le titre ne se montre pas en photo (un écran, un geste invisible, une idée abstraite comme « tu n'y penses plus »), pas à celles où un objet concret suffit. Jamais plus de deux du même type (deux conversations au plus) : varie les types.
+- Au plus 3 images construites retenues dans tout le carrousel, 2 de préférence : on garde de vraies photos. Réserve-les aux slides dont le titre ne se montre pas en photo (un écran, un geste invisible, une idée abstraite comme « tu n'y penses plus »), pas à celles où un objet concret suffit. Jamais deux du même type (une seule page de notes, une seule conversation) : varie les types.
 - Pas deux fois la même scène, ni deux idées retenues trop proches, dans le carrousel.
 
 TYPES D'IMAGES CONSTRUITES (champ "construite", textes courts, dans la langue du carrousel, sans marque ni logo ; leurs textes suivent le registre des slides : ni emoji, ni tiret « — », ni « truc », ni « t'as », « t'es » ; une conversation tient en 2 ou 3 messages courts) :

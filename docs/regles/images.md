@@ -58,8 +58,7 @@ citer ; les photos des banques ne sont pas créditées : `moteur/carrousels/cred
 - **Photo** quand un objet ou un geste concret se voit tout de suite : un livre ouvert la nuit, un
   réveil, un agenda.
 - Deux ou trois images construites par carrousel au plus (`images.b.construitesMax`), repli compris,
-  et pas plus de deux du même type (`images.b.memeTypeMax`), pour garder de vraies photos et de la
-  variété.
+  et jamais deux du même type (`images.b.memeTypeMax`) : deux pages de notes se ressemblent trop.
 - Types (`moteur/carrousels/construites.mjs`) : conversation, liste (« ███ » cache un mot), onglets,
   carte de vocabulaire (photo de l'objet, mot étranger caché), page de notes, agenda, et un type libre
   (petit HTML écrit par le modèle avec les jetons de la DA, nettoyé). Une image construite remplit

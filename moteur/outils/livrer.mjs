@@ -7,6 +7,7 @@
 //                          « prevu » (posts prevoir --sortie), ou mis à jour s'il y est encore « prevu »
 //   --a-blanc              contrôle et affiche, n'écrit rien
 //   --jours 2026-12-18,2026-12-19   seulement les posts de ces jours (les posts déjà publiés du bloc ne bougent pas)
+//   --sujets L9,R8         seulement ces sujets (avec --jours ou non)
 //   --reserve T4           sujet de réserve : copié à côté du post conditionnel (`si` du calendrier), hors registre
 //
 // Un carrousel dont la couverture, la position produit, la DA, la variante de couverture ou le nombre d'images ne suit
@@ -112,8 +113,9 @@ export async function main(argv = process.argv.slice(2)) {
   const liste = postsDuBloc(lireCycle(cycle, COMPTE), bloc);
   if (!liste.length) throw new Error(`aucun post au bloc ${bloc} du cycle ${cycle}`);
   const jours = opt("jours")?.split(",").map((j) => j.trim()).filter(Boolean) ?? null;
-  const choisis = jours ? liste.filter((p) => jours.includes(p.date)) : liste;
-  if (!choisis.length) throw new Error(`aucun post du bloc ${bloc} aux jours ${jours.join(", ")}`);
+  const sujets = opt("sujets")?.split(",").map((j) => j.trim().toUpperCase()).filter(Boolean) ?? null;
+  const choisis = liste.filter((p) => (!jours || jours.includes(p.date)) && (!sujets || sujets.includes(p.sujet)));
+  if (!choisis.length) throw new Error(`aucun post du bloc ${bloc} pour ces jours et ces sujets`);
   const aLivrer = [...choisis, ...(reserve ? choisis.filter((p) => p.si).map((p) => ({ ...p, sujet: reserve, cible: lireSujet(reserve, { cycle }).cible, reserve: true })) : [])];
 
   // Tout est contrôlé avant la première écriture.
@@ -144,7 +146,7 @@ export async function main(argv = process.argv.slice(2)) {
     writeFileSync(join(dest, "legende.txt"), legendeAvecTitre(p.couverture, readFileSync(join(p.sortie, "description.txt"), "utf8")));
   }
   // Registre : un post « prevu » par canal, jamais deux fois. La réserve n'y entre que si elle part.
-  for (const p of liste) {
+  for (const p of choisis) {
     const le = versIso(`${p.date}T${p.heure}`);
     const deja = lireRegistre(COMPTE).find((r) => r.canal === p.canal && r.prevu_le === le);
     if (deja) {
