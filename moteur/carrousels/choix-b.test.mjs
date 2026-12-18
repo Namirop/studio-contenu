@@ -149,3 +149,11 @@ test("choix b : le plafond d'images construites tient aussi au repli et à la re
   const types = await (async () => { const c2 = carrousel(); const f = fausses({ aveugleOk: (png) => png.startsWith("construite") }); f.deps.idees = async () => new Map([0, 1, 2].map((i) => [i, { idees: [construite(`c${i}`)], retenue: 0 }])); await choisirImagesB(c2, { reglages: { ...reglagesB(config), construitesMax: 3, memeTypeMax: 2 }, deps: f.deps }); return c2.slides.filter((s) => s.image?.construite).length; })();
   assert.equal(types, 2, "pas plus de deux listes");
 });
+
+test("choix b : jamais deux images construites de suite", async () => {
+  const c = carrousel();
+  const { deps } = fausses();
+  deps.idees = async () => new Map([0, 1, 2].map((i) => [i, { idees: [construite(`c${i}`), photo(`p${i}`)], retenue: 0 }]));
+  await choisirImagesB(c, { reglages: { ...reglagesB(config), construitesMax: 3, memeTypeMax: 3 }, deps });
+  assert.deepEqual(c.slides.slice(0, 3).map((s) => s.image.nature), ["construite", "photo", "construite"]);
+});

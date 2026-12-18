@@ -88,7 +88,10 @@ export async function choisirSlide(i, entree, { carrousel, reglages, etat, deps,
   };
 
   // Plafond des images construites du carrousel, et pas plus de `memeTypeMax` du même type : y compris au repli.
-  const admise = (idee) => idee.nature !== "construite" || (etat.construites < R.construitesMax && (etat.types[idee.construite.type] ?? 0) < R.memeTypeMax);
+  // Jamais deux images construites de suite : la slide à image d'avant doit être une photo (choix de Romain, 18/12).
+  const avant = carrousel.slides.slice(0, i).filter((x) => !sansImage(x)).at(-1);
+  const apresConstruite = Boolean(avant?.image?.construite);
+  const admise = (idee) => idee.nature !== "construite" || (!apresConstruite && etat.construites < R.construitesMax && (etat.types[idee.construite.type] ?? 0) < R.memeTypeMax);
   let choix = null;
   let tours = 0;
   for (const idee of ordre) {
