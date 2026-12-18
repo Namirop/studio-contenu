@@ -389,10 +389,12 @@ async function cmdRefaire(opts) {
   const dossier = join(dirname(source), `${AUJOURDHUI}-${nom}-${suffixe}`);
   if (opts["dry-run"]) { console.log(`[dry-run] ${source} → ${dossier} : idées, recherche, test à l'aveugle et contrôle par claude -p (0 $).`); return; }
   mkdirSync(dossier, { recursive: true });
-  for (const s of carrousel.slides) if (!sansImage(s)) s.image = {};
+  // --garder-images : mêmes images que la source (aucun appel de modèle), seuls la slide produit et le rendu changent.
+  if (!opts["garder-images"]) for (const s of carrousel.slides) if (!sansImage(s)) s.image = {};
   appliquerProduit(carrousel);
   const description = existsSync(join(source, "description.txt")) ? readFileSync(join(source, "description.txt"), "utf8") : null;
   console.log(`${source} → ${dossier}`);
+  if (opts["garder-images"]) return rendreEtEcrire(carrousel, dossier, ctx, { description, formats: formatsDe(opts, ctx.config) });
   await pipelineImages(carrousel, dossier, ctx, { description, formats: formatsDe(opts, ctx.config) });
 }
 
@@ -569,7 +571,7 @@ const AIDE = `carrousel.mjs — générateur de carrousels Kairn
   node carrousel.mjs images    <dossier>
   node carrousel.mjs generer   <fichier.json> [--sujet "..."] [--lang fr|en] [--type memo|science]
   node carrousel.mjs remplacer <dossier> --slide N (--candidate K | --requete "..." | --commons "...")
-  node carrousel.mjs refaire   <dossier> [--suffixe c]   DA b : mêmes textes, slide produit et images refaites à côté
+  node carrousel.mjs refaire   <dossier> [--suffixe c] [--garder-images]   DA b : slide produit et images refaites à côté
   node carrousel.mjs animer    <dossier> (--irm [--nb 4] | --effacement | --images a.png,b.png) [--lent]   couverture animée (TikTok)
   node carrousel.mjs declarer                          déclare à Unsplash les photos retenues (attend le quota)
 
