@@ -17,6 +17,7 @@
   },
   "description": {
     "etudesCitees": "Studies cited:",
-    "illustrations": "Illustrations:"
+    "illustrations": "Illustrations:",
+    "unsplash": {"une": "Photo by {auteurs} on Unsplash.", "plusieurs": "Photos by {auteurs} on Unsplash.", "et": "and"}
   }
 }

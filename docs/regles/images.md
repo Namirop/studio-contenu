@@ -44,6 +44,10 @@ Le choix doit être bon sans que personne ne le relise. Il est porté par `moteu
 
 Sous chaque slide, `planche.html` donne l'idée retenue et le résultat du test à l'aveugle.
 
+La légende crédite chaque photographe Unsplash (« Photos : Annie Spratt sur Unsplash. », règle de leur
+API) et chaque image sous licence CC BY : `moteur/carrousels/credits.mjs`, libellés dans
+`comptes/kairn/langues/<langue>.json`.
+
 ## Photo ou image construite
 
 - **Image construite** quand le sujet est un écran ou un objet numérique que les banques montrent

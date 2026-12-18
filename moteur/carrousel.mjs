@@ -46,6 +46,7 @@ import { cheminsCompte } from "./lib/chemins.mjs";
 import { execFileSync } from "node:child_process";
 import { choisirImagesB, depsReelles, reglagesB } from "./carrousels/choix-b.mjs";
 import { appliquerProduit } from "./carrousels/slide-produit.mjs";
+import { lignesCredits, poserCredits } from "./carrousels/credits.mjs";
 
 const RACINE = dirname(fileURLToPath(import.meta.url));
 const AUJOURDHUI = new Date().toISOString().slice(0, 10);
@@ -192,21 +193,15 @@ async function telechargerFonds(carrousel, dossier, ctx) {
 }
 
 // --- Rendu + planche + sorties ------------------------------------------------------------------
-/** Licence CC BY (Commons) : le crédit doit accompagner la publication → ligne dans la légende. */
+/**
+ * Crédits de la légende : les images sous licence CC BY (Commons, Wellcome), et les photographes Unsplash (règle de
+ * leur API : « Photos by … on Unsplash »). Une image construite remplace la photo : rien à créditer. Un nouveau rendu
+ * remplace les lignes de crédit au lieu d'en ajouter.
+ */
 function crediterIllustrations(carrousel, description) {
   if (description == null) return description;
-  const parAuteur = new Map();
-  for (const s of carrousel.slides) {
-    // Une image construite remplace la photo : la candidate notée n'est pas affichée, rien à créditer.
-    const c = s.image?.construite ? null : (s.image?.candidates || []).find((x) => x.id === s.image?.choisie);
-    if (c?.licence && /^cc[ -]by|^attribution$/i.test(c.licence)) parAuteur.set(`${c.auteur} (${c.licence})${c.source === "commons" ? ", via Wikimedia Commons" : ""}`, true);
-  }
-  if (!parAuteur.size) return description.split("\n").filter((l) => !l.startsWith(lireLangue(RACINE, carrousel.langue).description.illustrations)).join("\n").replace(/\n{3,}/g, "\n\n");
   const langue = lireLangue(RACINE, carrousel.langue);
-  const libelle = langue.description.illustrations;
-  const ligne = `${libelle} ${[...parAuteur.keys()].join(separateur(langue))}.`;
-  // Un changement de couverture remplace la ligne de crédit au lieu d'en ajouter une.
-  return insererAvantHashtags(description.split("\n").filter((l) => !l.startsWith(libelle)).join("\n").replace(/\n{3,}/g, "\n\n"), ligne);
+  return poserCredits(description, lignesCredits(carrousel, langue), langue);
 }
 
 async function rendreEtEcrire(carrousel, dossier, ctx, { description, formats }) {
