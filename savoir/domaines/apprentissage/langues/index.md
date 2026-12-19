@@ -6,8 +6,10 @@ role: Index des fiches apprentissage / langues (régénéré par moteur/savoir/i
 
 | Publié le | Créateur | Gagnant | Ratio | Hook | Accroche | Fiche |
 |---|---|---|--:|---|---|---|
+| 2026-12-08 | ygmaxime | portée | ×12,9 | recit | Parmi tous les stream de speed, ceux qui m'ont le plus marqué, c'était claireme… | [tiktok-7716962829143674151](tiktok-7716962829143674151.md) |
 | 2026-12-05 | mrmalalenglish | utilité | ×2,3 | question | vous souhaitez encourager quelqu'un en anglais lui redonner confiance ou lui re… | [tiktok-7715698971225754919](tiktok-7715698971225754919.md) |
 | 2026-12-03 | vocabulaire.anglais_ | utilité | ×1,8 | etiquette | LOOK Regarder / LOOK AFTER S'occuper de, prendre soin de | [tiktok-7715132401600482593](tiktok-7715132401600482593.md) |
+| 2026-12-02 | stephanedjaha | portée | ×139,7 | contradiction | tu ne sais pas lire tu ne sais pas écrire | [tiktok-7714616315717176597](tiktok-7714616315717176597.md) |
 | 2026-12-01 | betheone00 | utilité | ×3,1 | recit | j'ai appris à parler anglais en développant mes propres habitudes | [tiktok-7714280559354072342](tiktok-7714280559354072342.md) |
 | 2026-11-27 | rass.ducation | portée | ×89,7 | promesse | Ces phrases vont augmenter ton anglais | [tiktok-7712762327333932294](tiktok-7712762327333932294.md) |
 | 2026-11-26 | rass.ducation | utilité | ×13,6 | etiquette | Les Mots Essentiels en Anglais. Ne plus jamais les confondre. | [tiktok-7712455323738443015](tiktok-7712455323738443015.md) |
@@ -25,6 +27,7 @@ role: Index des fiches apprentissage / langues (régénéré par moteur/savoir/i
 | 2026-10-17 | betheone00 | portée | ×6,7 | question | tu veux parler anglais comme les acteurs dans les films | [tiktok-7697616852532448534](tiktok-7697616852532448534.md) |
 | 2026-10-09 | vocabulaire.anglais_ | série de 1 | ×5,0 | etiquette | Cut the crap. Always been great. Cut the crap, Terry. I'm drowning to, you know, | [serie-vocabulaire-anglais-titre-ou-fiche-pedagogique-5d77](serie-vocabulaire-anglais-titre-ou-fiche-pedagogique-5d77.md) |
 | 2026-10-05 | vocabulaire.anglais_ | portée | ×13,5 | question | — | [tiktok-7693240308930252064](tiktok-7693240308930252064.md) |
+| 2026-10-04 | dilassorrow | portée | ×9,0 | recit | Why I speak English fluently. Hello, my precious angels. | [tiktok-7692899494500764960](tiktok-7692899494500764960.md) |
 | 2026-10-03 | betheone00 | portée | ×11,2 | promesse | et si je te disais que tu pouvais améliorer ton anglais | [tiktok-7692385281525189910](tiktok-7692385281525189910.md) |
 | 2026-09-23 | mister_dura | série de 3 | ×2,0 à ×4,1 | etiquette | C'est très facile. It's a breeze. It's a breeze. | [serie-mister-dura-titre-ou-fiche-pedagogique-e71b](serie-mister-dura-titre-ou-fiche-pedagogique-e71b.md) |
 | 2026-09-23 | tulaura.b | utilité | ×2,0 | recit | Pourquoi tu mens ? | [tiktok-7688765313071975686](tiktok-7688765313071975686.md) |
@@ -64,10 +67,12 @@ role: Index des fiches apprentissage / langues (régénéré par moteur/savoir/i
 | 2026-06-16 | docteuremiazk | portée | ×8,0 | promesse | Andy Lick, la méthode la plus facile et la plus rapide pour apprendre | [tiktok-7652031166211542304](tiktok-7652031166211542304.md) |
 | 2026-06-15 | mister_dura | portée | ×7,4 | recit | Hello. Hello. Could you introduce yourself please? | [tiktok-7651558079456185633](tiktok-7651558079456185633.md) |
 | 2026-06-13 | tresor.english | portée | ×36,0 | question | You can make me. You can make me. | [tiktok-7650861119195630880](tiktok-7650861119195630880.md) |
+| 2026-06-10 | erina..smr | portée | ×84,8 | question | tu comprends l'anglais mais quand tu parles ton accent est horrible utilise le… | [tiktok-7649881947975486742](tiktok-7649881947975486742.md) |
 | 2026-06-09 | tresor.english | portée | ×57,3 | question | No guts, no glory. No guts, no glory. | [tiktok-7649418191357218080](tiktok-7649418191357218080.md) |
 | 2026-06-07 | digitalenglish0 | portée | ×1503,1 | etiquette | LES 50 PREMIERS VOCABULAIRES ANGLAIS — POUR DÉBUTANTS — Swipez pour commencer ➡️ | [tiktok-7648774465106480414](tiktok-7648774465106480414.md) |
 | 2026-06-02 | mathiasdegoute | portée | ×34,8 | contradiction | La plus grande détresse des personnes qui apprennent les langues vivantes | [tiktok-7645696108647271702](tiktok-7645696108647271702.md) |
 | 2026-06-02 | tulaura.b | utilité | ×1,7 | defi | Cette vidéo est pour tous ceux qui veulent améliorer leur anglais avant la | [tiktok-7646889520708816149](tiktok-7646889520708816149.md) |
+| 2026-06-01 | erina..smr | portée | ×40,3 | recit | j'ai 30 jours pour améliorer mon anglais si toi aussi tu veux travailler ta pro… | [tiktok-7646234995018763522](tiktok-7646234995018763522.md) |
 | 2026-05-29 | klnmind | portée | ×33,5 | etiquette | Jour 1 : pratique shadowing Méthode déclic oral | [tiktok-7645354592795905287](tiktok-7645354592795905287.md) |
 | 2026-05-25 | docteuremiazk | utilité | ×2,7 | etiquette | La deuxième étape par laquelle j'ai appris le français, ça | [tiktok-7643813413084319008](tiktok-7643813413084319008.md) |
 | 2026-05-21 | tulaura.b | utilité | ×2,8 | etiquette | C'est pas juste ! It's not fair ! | [tiktok-7641666791760071956](tiktok-7641666791760071956.md) |
@@ -79,6 +84,8 @@ role: Index des fiches apprentissage / langues (régénéré par moteur/savoir/i
 | 2026-03-29 | mrmalalenglish | portée | ×43,6 | question | Vous allez à la banque à l'étranger et vous ne savez pas quoi dire en anglais ? | [tiktok-7622695627645783318](tiktok-7622695627645783318.md) |
 | 2026-03-22 | coachenrusse | portée | ×68,6 | defi | Если ты приедешь и произнесешь эти русские слова, я пойду к Кампимону. Унива! | [tiktok-7620185361217604867](tiktok-7620185361217604867.md) |
 | 2026-03-18 | divinenks | portée | ×6,1 | recit | the languages I speak and how I learned them all. English. | [tiktok-7618642406195383574](tiktok-7618642406195383574.md) |
+| 2026-02-19 | stephanedjaha | portée | ×275,2 | etiquette | la lecture peut t'aider à apprendre 1 nouvelle langue | [tiktok-7608631772707851541](tiktok-7608631772707851541.md) |
+| 2026-02-15 | umbrix4 | portée | ×73,4 | promesse | This is a really cool method to learn up to 100 words a day. | [tiktok-7607219432577862933](tiktok-7607219432577862933.md) |
 | 2026-02-08 | docteuremiazk | utilité | ×4,6 | promesse | Meriomanateestlameilleuretechniquepourparlerenfrançaisplus | [tiktok-7604559043465710870](tiktok-7604559043465710870.md) |
 | 2026-02-07 | betheone00 | portée | ×34,0 | question | Tu veux parler anglais comme dans les films, pas comme dans les livres scolaire… | [tiktok-7604076091971489046](tiktok-7604076091971489046.md) |
 | 2026-02-01 | mathiasdegoute | portée | ×453,7 | contradiction | La conjugaison anglaise est 1, arnaque. Et je vous explique pourquoi, | [tiktok-7600532626029661443](tiktok-7600532626029661443.md) |

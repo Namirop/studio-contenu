@@ -6,12 +6,27 @@ role: Index des fiches apprentissage / etudiants (régénéré par moteur/savoir
 
 | Publié le | Créateur | Gagnant | Ratio | Hook | Accroche | Fiche |
 |---|---|---|--:|---|---|---|
+| 2026-12-08 | drjustinsung | portée | ×38,9 | contradiction | The most ineffective studying strategy of all time is probably reading and rere… | [tiktok-7716917498167233810](tiktok-7716917498167233810.md) |
+| 2026-12-04 | selenedepoche | utilité | ×2,6 | defi | en 1ère générale vous êtes censé avoir cent-vingt-huit heures de cours de | [tiktok-7715503452209614119](tiktok-7715503452209614119.md) |
+| 2026-12-02 | selenedepoche | utilité | ×1,3 | contradiction | hé tu savais qu'on pouvait anticiper les questions de dissertation genre devine… | [tiktok-7714780114688560423](tiktok-7714780114688560423.md) |
+| 2026-12-01 | selenedepoche | utilité | ×2,4 | recit | Très bien, nous allons pouvoir passer à la seconde partie de votre oral. Quelle… | [tiktok-7714402239812472103](tiktok-7714402239812472103.md) |
+| 2026-11-30 | selenedepoche | utilité | ×3,4 | promesse | 5 mots qui donnent envie de vous mettre devant et non c'est pas des mots | [tiktok-7714014183502859553](tiktok-7714014183502859553.md) |
+| 2026-11-27 | selenedepoche | utilité | ×1,3 | defi | quoi on est en deux-mille-vingt-six et tu sais toujours pas faire 1 dissertatio… | [tiktok-7712905434620906785](tiktok-7712905434620906785.md) |
 | 2026-11-25 | sylla.abou | portée | ×11,4 | question | Tu oublies beaucoup, tu as du mal à te concentrer, tu veux être un élève excell… | [tiktok-7712052874158656788](tiktok-7712052874158656788.md) |
+| 2026-11-16 | selenedepoche | utilité | ×1,4 | defi | Au cas où ton prof ne t'a pas donné la méthode de la dissertation | [tiktok-7708825365245922592](tiktok-7708825365245922592.md) |
+| 2026-11-15 | selenedepoche | utilité | ×1,5 | promesse | Les fiches qui vont sauver ton bac de philo 🙌🏽 | [tiktok-7708444820192218401](tiktok-7708444820192218401.md) |
 | 2026-11-13 | robin.stud | utilité | ×4,9 | promesse | Si tu n'as jamais rien compris aux fonctions en maths, je vais t'expliquer un t… | [tiktok-7707607584257117473](tiktok-7707607584257117473.md) |
+| 2026-11-13 | bibistudies_ | utilité | ×1,4 | defi | Hey guys, if you're doing the A levels of psychology, English or history, | [tiktok-7707668488445349153](tiktok-7707668488445349153.md) |
+| 2026-11-10 | conversationswithruby | portée | ×23,6 | contradiction | I have a cold and it reminded me of an article I wrote last year. | [tiktok-7706601031123225888](tiktok-7706601031123225888.md) |
 | 2026-11-07 | .isabellagrace0 | portée | ×85,0 | etiquette | Essay season is rolling around very quickly at university and I thought I would… | [tiktok-7705419387980827936](tiktok-7705419387980827936.md) |
+| 2026-11-04 | bibistudies_ | portée | ×21,4 | recit | Come and spend the afternoon studying with me. So unfortunately, getting ready… | [tiktok-7704384521680080161](tiktok-7704384521680080161.md) |
 | 2026-10-31 | livingthevegalifee | portée | ×68,1 | recit | I used to rewrite all my notes to study and then I would forget all the content… | [tiktok-7702885440940117278](tiktok-7702885440940117278.md) |
+| 2026-10-20 | reasonandreligion | portée | ×7,1 | promesse | If you wanna be a better writer, and you should want to be a better writer, bec… | [tiktok-7698760437583613197](tiktok-7698760437583613197.md) |
+| 2026-10-09 | bibistudies_ | utilité | ×1,7 | defi | If you have just started year 13 then I am gonna give you one big piece of advi… | [tiktok-7694670816377654550](tiktok-7694670816377654550.md) |
 | 2026-10-08 | sylla.abou | portée | ×7,1 | question | Tu as du mal à te concentrer tout simplement parce que tu viens de finir de scr… | [tiktok-7694406739365563654](tiktok-7694406739365563654.md) |
 | 2026-10-07 | delppy_ | portée | ×60,7 | promesse | If you keep reading a topic but nothing is entering your head, | [tiktok-7693966280130333959](tiktok-7693966280130333959.md) |
+| 2026-10-02 | selenedepoche | utilité | ×1,1 | promesse | Les fiches qui vont sauver ton bac de français ✨ | [tiktok-7692145724506524960](tiktok-7692145724506524960.md) |
+| 2026-09-30 | bibistudies_ | portée | ×5,4 | etiquette | Hey, guys, today I'm gonna be talking about how I make notes at university, | [tiktok-7691340849543744790](tiktok-7691340849543744790.md) |
 | 2026-09-23 | lucasmaths4 | série de 2 | ×1,6 à ×2,6 | defi | A tous les élèves de 5e, c'est-à-dire les 2014 qui viennent | [serie-lucasmaths4-interpellation-d-un-public-cible-et-urge-5461](serie-lucasmaths4-interpellation-d-un-public-cible-et-urge-5461.md) |
 | 2026-09-21 | delppy_ | utilité | ×3,5 | promesse | These 5 prompts are a university survival kit. | [tiktok-7687884941241126152](tiktok-7687884941241126152.md) |
 | 2026-09-20 | tattis.study | portée | ×25,5 | recit | Quand je suis arrivé en L1, j'avais un cours où il y avait 200 pages à apprendre | [tiktok-7687515300564127008](tiktok-7687515300564127008.md) |
@@ -44,10 +59,19 @@ role: Index des fiches apprentissage / etudiants (régénéré par moteur/savoir
 | 2026-05-20 | robin.stud | portée | ×13,5 | contradiction | Je ne comprends pas pourquoi les profs ne nous apprennent pas à apprendre alors… | [tiktok-7642009435614842145](tiktok-7642009435614842145.md) |
 | 2025-11-24 | lucasmaths4 | portée | ×90,6 | recit | Les enfants, je viens de m'acheter une voiture de luxe D'après vous, qu'est-ce… | [tiktok-7576336848671313174](tiktok-7576336848671313174.md) |
 | 2025-09-07 | docteuremiazk | portée | ×16,3 | promesse | N'a-t-ellecommelestroispiliersquim'ontpermisdepasser | [tiktok-7547356908122836246](tiktok-7547356908122836246.md) |
+| 2025-01-30 | booksandthingsexplained | portée | ×5,3 | etiquette | how to start self-studying (swipe) | [tiktok-7465732434257120517](tiktok-7465732434257120517.md) |
+| 2025-01-28 | living_with_n | portée | ×30,8 | etiquette | The Spaced Repetition Method 👩🏼‍🎓🖋️ >>>> | [tiktok-7465038150470077703](tiktok-7465038150470077703.md) |
+| 2024-05-29 | studywithsoybean | portée | ×5,6 | etiquette | Keep watching to see how to use AI as a study tool. Pull out your computer and… | [tiktok-7374438118788959534](tiktok-7374438118788959534.md) |
+| 2023-03-09 | studywithsoybean | portée | ×28,0 | defi | Keep watching if you often have trouble studying because you have so much energ… | [tiktok-7208578307229535531](tiktok-7208578307229535531.md) |
+| 2022-12-28 | studywithsoybean | utilité | ×1,9 | promesse | Studytok girls don’t gatekeep ✨ | [tiktok-7182271394716241198](tiktok-7182271394716241198.md) |
+| 2022-10-22 | studywithsoybean | portée | ×13,5 | promesse | Keep watching to see the best active studying method. All you're going to need… | [tiktok-7157408645653728554](tiktok-7157408645653728554.md) |
+| 2022-09-25 | studywithsoybean | portée | ×30,0 | promesse | Keep watching to see how to study better with spaced repetition. | [tiktok-7147355653109976366](tiktok-7147355653109976366.md) |
 
 ## Matière douteuse : ne pas utiliser
 
 Transcription inventée ou illisible. Les chiffres sont justes, le texte ne l'est pas.
 
 - [tiktok-7269049884836105505](tiktok-7269049884836105505.md) (libraryofamber) : aucune parole dans la transcription : musique ou générique seulement
+- [tiktok-7270827057163078945](tiktok-7270827057163078945.md) (bibistudies_) : aucune parole dans la transcription : musique ou générique seulement
+- [tiktok-7613064161223839009](tiktok-7613064161223839009.md) (selenedepoche) : aucune parole dans la transcription : musique ou générique seulement
 - [tiktok-7687198757678517537](tiktok-7687198757678517537.md) (learnwithlanto) : aucune parole dans la transcription : musique ou générique seulement

@@ -103,6 +103,12 @@ contenus:
         partages: 72
         enregistrements: 226
         abonnes: 42700
+      - le: 2026-12-18
+        vues: 5386
+        likes: 625
+        partages: 72
+        enregistrements: 226
+        abonnes: 42700
     hook: Aujourd'hui, je vais te présenter 4 techniques illégales pour reprendre ton année en main.
     couverture: 4 TECHNIQUES ILLÉGALES POUR RÉUSSIR TON ANNÉE SCOLAIRE
   - id: tiktok-7650819053858065697
@@ -145,7 +151,7 @@ contenus:
         abonnes: 40800
     hook: Je vais te donner 4 techniques illégales pour que tu restes au niveau pendant tes vacances.
     couverture: null
-empreinte: 065bb43cd5f86fe6
+empreinte: 325c9abd833193ad
 ---
 
 ## La recette
@@ -158,7 +164,7 @@ Fiches détaillées : [tiktok-7645186818308115745](tiktok-7645186818308115745.md
 
 | Publié le | Gagnant | Ratio | Vues | Enregistrements | Partages | Accroche | Contenu |
 |---|---|--:|--:|--:|--:|---|---|
-| 2026-09-11 | utilité | ×2,9 | 5 382 | 4,2 % | 1,3 % | Aujourd'hui, je vais te présenter 4 techniques illégales pour reprendre ton année en main. | [voir](https://www.tiktok.com/@robin.stud/video/7684253696292556064) |
+| 2026-09-11 | utilité | ×2,9 | 5 386 | 4,2 % | 1,3 % | Aujourd'hui, je vais te présenter 4 techniques illégales pour reprendre ton année en main. | [voir](https://www.tiktok.com/@robin.stud/video/7684253696292556064) |
 | 2026-07-14 | portée | ×7,9 | 14 600 | 8,0 % | 1,0 % | aujourd'hui j'vais te donner 4 techniques pour réussir ta prépa tellement facilement que ça va te paraître illégal | [voir](https://www.tiktok.com/@robin.stud/video/7662352118438743328) |
 | 2026-06-26 | utilité | ×1,5 | 54 500 | 4,7 % | 3,2 % | Je vais te donner 4 techniques illégales pour que tu restes au niveau pendant tes vacances. | [voir](https://www.tiktok.com/@robin.stud/video/7655649909927906593) |
 | 2026-06-13 | utilité | ×2,1 | 76 900 | 7,3 % | 2,4 % | Je vais te donner 4 techniques de mémorisation tellement puissantes que viser le 18 sur 20 sera trop facile pour toi. | [voir](https://www.tiktok.com/@robin.stud/video/7650819053858065697) |
